@@ -49,7 +49,7 @@ test('395-source directory generator creates one searchable source page per GTIN
   }
  }finally{f.dispose();}
 });
-test('owner-authorised guide prices do not activate checkout or offer schema',()=>{
+test('saved guide prices do not appear on the collection or product page',()=>{
  const f=fixture();
  try{
   f.put('assets/data/connective-owner-price-guide.json',JSON.stringify({
@@ -59,8 +59,9 @@ test('owner-authorised guide prices do not activate checkout or offer schema',()
   const out=f.run();assert.equal(out.status,0,out.stderr);
   const html=f.read('products/health-and-wellbeing/'+p2.ean+'/index.html');
   const collection=f.read('products/health-and-wellbeing/index.html');
-  assert(html.includes('Guide price £11.99'));
-  assert(collection.includes('Guide price £11.99'));
+  assert(!html.includes('£11.99'));
+  assert(!collection.includes('£11.99'));
+  assert(collection.includes('Not available to order online'));
   assert(!f.read('products/health-and-wellbeing/'+p1.ean+'/index.html').includes('Guide price'));
   assert(!html.includes('"offers"'));
   assert(!html.includes('Add to Bag'));
@@ -68,7 +69,7 @@ test('owner-authorised guide prices do not activate checkout or offer schema',()
   assert(html.includes('data-npr-retail-sku="NP-CP-'+p2.ean+'"'));
  }finally{f.dispose();}
 });
-test('guide register rejects unknown GTINs, duplicate entries and medicine offers',()=>{
+test('source pages no longer consume the historical guide price register',()=>{
  for(const entries of [
   [{gtin:'4004148013011',guideGrossMinor:100}],
   [{gtin:p2.ean,guideGrossMinor:120},{gtin:p2.ean,guideGrossMinor:121}],
@@ -79,7 +80,8 @@ test('guide register rejects unknown GTINs, duplicate entries and medicine offer
    f.put('assets/data/connective-owner-price-guide.json',JSON.stringify({
     schema:'novapharm.connective.owner-price-guide.v1',currency:'GBP',
     status:'OWNER_AUTHORISED_GUIDE_NOT_LIVE_PAYMENT_OFFER',entries}));
-   const out=f.run();assert.notEqual(out.status,0);
+   const out=f.run();assert.equal(out.status,0,out.stderr);
+   assert(!f.read('products/health-and-wellbeing/index.html').includes('npr-guide-price'));
   }finally{f.dispose();}
  }
 });
@@ -100,7 +102,7 @@ test('Vicks has first editorial priority without adding unapproved retail offers
    for(let i=0;i<2;i++){
     const result=f.run();assert.equal(result.status,0,result.stderr);
     const html=f.read('products/health-and-wellbeing/index.html');
-    assert(html.includes('Guide price £1.37'));
+    assert(!html.includes('£1.37'));
     assert.equal((html.match(/data-npr-vicks-spotlight/g)||[]).length,1);
     assert(html.includes('19 Vicks products')===false);
     assert(html.includes('1 Vicks products'));
@@ -109,8 +111,8 @@ test('Vicks has first editorial priority without adding unapproved retail offers
     assert(!html.includes('"offers"'));
     const detail=f.read('products/health-and-wellbeing/'+vicks.ean+'/index.html');
     assert(detail.includes('data-npr-retail-sku="NP-CP-'+vicks.ean+'"'));
-    assert(detail.includes('Guide price £1.37'));
-    assert(detail.includes('Final price and availability confirmed before payment'));
+    assert(!detail.includes('£1.37'));
+    assert(detail.includes('data-npr-order-notice'));
     assert(detail.includes('name="robots" content="noindex, follow"'));
     assert(!detail.includes('Add to Bag'));
    }
@@ -190,12 +192,11 @@ test('nine approved Vicks consumer units preserve exact 20 percent VAT and do no
  assert.equal(review.records.find(r=>r.gtin==='4030300573016').consumerPack.includes('42g'),true);
 });
 
-test('pending Vicks guide price remains visible until the live AWS offer replaces it',()=>{
+test('approved catalogue keeps the exact live offer slot without publishing Vicks guide amounts',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url));
  const generator=readFileSync(join(root,'scripts/generate-retail-expansion.mjs'),'utf8');
- assert(generator.includes('const pendingVicksGuide='));
- assert(generator.includes('r.vatBasisPoints===2000'));
- assert(generator.includes('r.paymentOfferAdmitted===false'));
- assert(generator.includes("'+pendingVicksGuide(p)+'<a class="));
- assert(generator.includes("'+pendingVicksGuide(p)+'<p>Online ordering"));
+ assert(!generator.includes('vicks-nine-owner-uk-retail-review'));
+ assert(!generator.includes('Guide price'));
+ assert(generator.includes("'+noCurrentOffer+'<a class="));
+ assert(generator.includes('data-npr-retail-sku="NP-CP-'));
 });
