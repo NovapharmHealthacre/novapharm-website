@@ -87,7 +87,8 @@
     "Open PR research must be reconciled after merge; no duplicate checkout offers",
     "International and marketplace listings may corroborate an EAN and size without verifying current UK packaging, composition or sale eligibility",
     "Finding an official brand catalogue resolves the brand source, not the current exact supplier GTIN or UK sale eligibility.",
-    "For all historical Valupak GTINs, match the manufacturer-published barcode AND unit size; three explicit barcode/pack discrepancies are held from automatic promotion."
+    "For all historical Valupak GTINs, match the manufacturer-published barcode AND unit size; three explicit barcode/pack discrepancies are held from automatic promotion.",
+    "Owner has selected Robbie/Connective GTINs as final authoritative identifiers; manufacturer links may be research evidence but cannot overwrite them."
   ],
   "records": [
     {
@@ -126,7 +127,10 @@
         "directionsStatus": "Not independently checked against exact current pack",
         "productClassStatus": "Food-supplement candidate; verify exact UK label",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008146",
@@ -164,7 +168,10 @@
         "directionsStatus": "Not independently checked against exact current pack",
         "productClassStatus": "Food-supplement candidate; verify exact UK label",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008160",
@@ -202,7 +209,10 @@
         "directionsStatus": "Not independently checked against exact current pack",
         "productClassStatus": "Food-supplement candidate; verify exact UK label",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017179",
@@ -240,7 +250,10 @@
         "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
         "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017186",
@@ -278,7 +291,10 @@
         "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
         "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148047503",
@@ -316,7 +332,10 @@
         "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
         "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148057076",
@@ -354,7 +373,10 @@
         "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
         "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
         "currentPackLabelInspected": false
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265220250",
@@ -383,7 +405,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/16413911000001104/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265221707",
@@ -412,7 +437,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://navera.co.uk/products/vitabiotics-jointace-gel-75ml",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265222391",
@@ -441,7 +469,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://supplyclub.co.uk/products/vitabiotics-jointace-patches-8s",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265222407",
@@ -470,7 +501,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-jointace-original-30-tablets/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265222476",
@@ -499,7 +533,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/joint-support/vitabiotics-jointace-collagen-tablets-30s/p/334367",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265222513",
@@ -528,7 +565,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.chemist.net/vitabiotics-jointace-rose-hip-30s-pd-12205",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265222544",
@@ -557,7 +597,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/17445811000001103/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265223350",
@@ -586,7 +629,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.chemist.net/vitabiotics-perfectil-platinum-tablets-60s-pd-12195",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265223398",
@@ -615,7 +661,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://silverlinepharm.com/product/vitabiotics-perfectil-skin-extra-support-56-tablets/",
-      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE"
+      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265223527",
@@ -644,7 +693,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/vitamins-for-men/vitabiotics-wellman-sport-tablets-30s/p/601829",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265223855",
@@ -673,7 +725,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/Health/c/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellbaby-natural-orange-flavour-syrup-150ml/p/232954",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265232062",
@@ -702,7 +757,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/conception/pregnancy-support/vitabiotics-pregnacare-breast-feed-84-tablets/p/285367",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265242252",
@@ -731,7 +789,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/Health/Vitamins-%2526-Supplements/Minerals/Diabetone%25C2%25AE-Original-30-Tablets/p/366801",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265242337",
@@ -760,7 +821,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/16252611000001109/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265243396",
@@ -789,7 +853,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.chemist.net/vitabiotics-menopace-night-30s-pd-12199",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265243792",
@@ -818,7 +885,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-omega-3-6-9-56-tablets/p/296360",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265244164",
@@ -847,7 +917,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.ebay.co.uk/p/21020021652",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265244423",
@@ -876,7 +949,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://kennedyspharmacy.com/products/vitabiotics-feroglobin-liquid-plus-200ml",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265244843",
@@ -905,7 +981,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.marksteypharmacy.co.uk/products/pregnacare-max-56-tablets-28-omega-3-capsules-84-tablets",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265244850",
@@ -934,7 +1013,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-pregnacare-new-mum-x56/p/515550",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265245284",
@@ -963,7 +1045,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/perfectil-max-triple-active-support-84-tablets/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265245949",
@@ -992,7 +1077,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-menopace-max-84-tablets-capsules/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265246298",
@@ -1021,7 +1109,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-max-84-tablets-capsules/p/471316",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265246342",
@@ -1050,7 +1141,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/wellbaby-vit-d-drops/p/471312",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265246359",
@@ -1079,7 +1173,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.chemist.net/vitabiotics-cardioace-max-capsules-84s-pd-20654",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265246441",
@@ -1108,7 +1205,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://psalmonica.com/vitabiotics-wellkid-immune-chewable-30-tablets/",
-      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE"
+      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265246694",
@@ -1137,7 +1237,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://lirpharmacy.com/products/vitabiotics-pregnacare-liquid-200ml",
-      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE"
+      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265247318",
@@ -1166,7 +1269,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-her-30-tablets/p/762271",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265247325",
@@ -1195,7 +1301,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-him-30-tablets/p/762274",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265247332",
@@ -1224,7 +1333,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://navera.co.uk/products/vitabiotics-wellteen-her-plus-56-tablets",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265247349",
@@ -1253,7 +1365,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-wellteen-him-plus-56-tablets-capsules/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265247394",
@@ -1282,7 +1397,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.ebay.co.uk/p/28030001579",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265250592",
@@ -1322,7 +1440,10 @@
         "issue": "Titanium dioxide E171 in historical 30-tablet Pregnacare Before Conception batch",
         "source": "https://vmvt.lrv.lt/media/viesa/saugykla/2024/3/vhq-NiksAHo.pdf",
         "followup": "Confirm current UK formulation and actual stocked batch before this product is considered eligible; this is not proof of a present UK recall"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265251117",
@@ -1351,7 +1472,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.ebay.com/p/14045540227",
-      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE"
+      "secondaryReferenceScope": "INTERNATIONAL_OR_MARKETPLACE_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265251292",
@@ -1380,7 +1504,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://sianwholesale.com/vitabiotics-pregnacare-conception-max-tablets-capsules-84.html",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265251858",
@@ -1409,7 +1536,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265252480",
@@ -1438,7 +1568,10 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://mysupplementshop.co.uk/collections/perfectil/products/vitabiotics-perfectil-biotherapy-body-oil-type-women",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "7350012553456",
@@ -1465,7 +1598,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "7350012553463",
@@ -1492,7 +1628,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "7350012553470",
@@ -1519,7 +1658,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5014154553904",
@@ -1546,7 +1688,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564739",
@@ -1573,7 +1718,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564807",
@@ -1600,7 +1748,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564982",
@@ -1627,7 +1778,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565835",
@@ -1654,7 +1808,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565941",
@@ -1681,7 +1838,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564234",
@@ -1708,7 +1868,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564241",
@@ -1735,7 +1898,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017018",
@@ -1762,7 +1928,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017063",
@@ -1789,7 +1958,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017704",
@@ -1816,7 +1988,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017766",
@@ -1843,7 +2018,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148047039",
@@ -1870,7 +2048,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148059018",
@@ -1897,7 +2078,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060149820094",
@@ -1924,7 +2108,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060149820544",
@@ -1951,7 +2138,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560151",
@@ -1978,7 +2168,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560458",
@@ -2005,7 +2198,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335850606",
@@ -2032,7 +2228,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335851108",
@@ -2059,7 +2258,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560496",
@@ -2099,7 +2301,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560670",
@@ -2139,7 +2344,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216561660",
@@ -2179,7 +2387,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216561677",
@@ -2219,7 +2430,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562452",
@@ -2259,7 +2473,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562568",
@@ -2299,7 +2516,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562582",
@@ -2339,7 +2559,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562605",
@@ -2379,7 +2602,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562629",
@@ -2419,7 +2645,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562742",
@@ -2459,7 +2688,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563374",
@@ -2499,7 +2731,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563442",
@@ -2539,7 +2774,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563916",
@@ -2579,7 +2817,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563923",
@@ -2619,7 +2860,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563930",
@@ -2659,7 +2903,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564135",
@@ -2699,7 +2946,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564159",
@@ -2739,7 +2989,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564166",
@@ -2779,7 +3032,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008269",
@@ -2819,7 +3075,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564722",
@@ -2859,7 +3118,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564814",
@@ -2899,7 +3161,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564845",
@@ -2939,7 +3204,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565002",
@@ -2979,7 +3247,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565026",
@@ -3019,7 +3290,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565286",
@@ -3059,7 +3333,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565316",
@@ -3099,7 +3376,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565323",
@@ -3139,7 +3419,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565842",
@@ -3179,7 +3462,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565989",
@@ -3219,7 +3505,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569010",
@@ -3259,7 +3548,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569027",
@@ -3299,7 +3591,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569058",
@@ -3339,7 +3634,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569065",
@@ -3379,7 +3677,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569072",
@@ -3419,7 +3720,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569089",
@@ -3459,7 +3763,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569096",
@@ -3499,7 +3806,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569119",
@@ -3539,7 +3849,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569126",
@@ -3579,7 +3892,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5065010569188",
@@ -3619,7 +3935,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562643",
@@ -3664,7 +3983,10 @@
           "source": "https://promensil.co.uk/about/",
           "reason": "The brand describes its Cooling Spray as a medical device; do not assume consumer_non_medicinal eligibility."
         }
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148013157",
@@ -3708,7 +4030,10 @@
           "status": "REVIEW_ST_JOHNS_WORT_CLASS_AND_INTERACTIONS",
           "reason": "This St John's Wort product requires product-specific categorisation, warnings and interaction review before consumer checkout."
         }
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024187",
@@ -3748,7 +4073,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024231",
@@ -3792,7 +4120,10 @@
           "status": "REVIEW_ST_JOHNS_WORT_CLASS_AND_INTERACTIONS",
           "reason": "This St John's Wort product requires product-specific categorisation, warnings and interaction review before consumer checkout."
         }
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024279",
@@ -3832,7 +4163,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024330",
@@ -3872,7 +4206,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024347",
@@ -3912,7 +4249,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024361",
@@ -3952,7 +4292,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024378",
@@ -3992,7 +4335,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024408",
@@ -4032,7 +4378,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024439",
@@ -4072,7 +4421,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024453",
@@ -4112,7 +4464,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4006309024576",
@@ -4152,7 +4507,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560724",
@@ -4192,7 +4550,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216561318",
@@ -4232,7 +4593,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564173",
@@ -4272,7 +4636,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335003309",
@@ -4312,7 +4679,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335792005",
@@ -4352,7 +4722,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335792104",
@@ -4392,7 +4765,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216181655",
@@ -4432,7 +4808,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216356619",
@@ -4472,7 +4851,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216356640",
@@ -4512,7 +4894,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216433242",
@@ -4552,7 +4937,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216433280",
@@ -4592,7 +4980,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216433297",
@@ -4632,7 +5023,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216433303",
@@ -4672,7 +5066,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216436311",
@@ -4712,7 +5109,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216436342",
@@ -4752,7 +5152,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216918664",
@@ -4792,7 +5195,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216918725",
@@ -4832,7 +5238,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015019",
@@ -4872,7 +5281,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015057",
@@ -4912,7 +5324,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015071",
@@ -4952,7 +5367,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015088",
@@ -4992,7 +5410,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015095",
@@ -5032,7 +5453,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015101",
@@ -5072,7 +5496,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015187",
@@ -5112,7 +5539,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015361",
@@ -5152,7 +5582,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015439",
@@ -5192,7 +5625,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015507",
@@ -5232,7 +5668,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015514",
@@ -5272,7 +5711,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015583",
@@ -5312,7 +5754,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016122",
@@ -5352,7 +5797,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016177",
@@ -5392,7 +5840,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016351",
@@ -5432,7 +5883,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016573",
@@ -5472,7 +5926,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016658",
@@ -5512,7 +5969,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016733",
@@ -5552,7 +6012,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016771",
@@ -5592,7 +6055,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016801",
@@ -5632,7 +6098,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017020",
@@ -5672,7 +6141,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017037",
@@ -5712,7 +6184,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017150",
@@ -5752,7 +6227,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017167",
@@ -5792,7 +6270,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017242",
@@ -5832,7 +6313,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017259",
@@ -5872,7 +6356,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874030555",
@@ -5912,7 +6399,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874030562",
@@ -5952,7 +6442,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874030586",
@@ -5992,7 +6485,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874030630",
@@ -6032,7 +6528,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874032061",
@@ -6072,7 +6571,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "7350012553487",
@@ -6112,7 +6614,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "7350012555115",
@@ -6152,7 +6657,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560489",
@@ -6192,7 +6700,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560984",
@@ -6232,7 +6743,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216561189",
@@ -6272,7 +6786,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216562773",
@@ -6312,7 +6829,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563886",
@@ -6352,7 +6872,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563947",
@@ -6392,7 +6915,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216563985",
@@ -6432,7 +6958,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564005",
@@ -6472,7 +7001,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564142",
@@ -6512,7 +7044,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564609",
@@ -6552,7 +7087,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008115",
@@ -6592,7 +7130,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008153",
@@ -6632,7 +7173,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008177",
@@ -6672,7 +7216,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008184",
@@ -6712,7 +7259,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008191",
@@ -6752,7 +7302,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008214",
@@ -6792,7 +7345,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008221",
@@ -6832,7 +7388,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008245",
@@ -6872,7 +7431,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008252",
@@ -6912,7 +7474,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5000309008276",
@@ -6952,7 +7517,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5014154000002",
@@ -6992,7 +7560,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5014154563439",
@@ -7032,7 +7603,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564746",
@@ -7072,7 +7646,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564753",
@@ -7112,7 +7689,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564784",
@@ -7152,7 +7732,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564838",
@@ -7192,7 +7775,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564937",
@@ -7232,7 +7818,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564968",
@@ -7272,7 +7861,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565132",
@@ -7312,7 +7904,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565279",
@@ -7352,7 +7947,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565293",
@@ -7392,7 +7990,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216565330",
@@ -7432,7 +8033,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560502",
@@ -7472,7 +8076,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9323705001006",
@@ -7512,7 +8119,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9323705001037",
@@ -7552,7 +8162,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148017711",
@@ -7592,7 +8205,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148018121",
@@ -7632,7 +8248,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148047268",
@@ -7672,7 +8291,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148047527",
@@ -7712,7 +8334,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148057069",
@@ -7752,7 +8377,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148332401",
@@ -7792,7 +8420,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148339745",
@@ -7832,7 +8463,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148346286",
@@ -7872,7 +8506,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4004148348693",
@@ -7912,7 +8549,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560168",
@@ -7952,7 +8592,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560748",
@@ -7992,7 +8635,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560779",
@@ -8032,7 +8678,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216561295",
@@ -8072,7 +8721,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564081",
@@ -8112,7 +8764,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216564098",
@@ -8152,7 +8807,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335294004",
@@ -8192,7 +8850,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335872608",
@@ -8232,7 +8893,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335873001",
@@ -8272,7 +8936,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335873100",
@@ -8312,7 +8979,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335880009",
@@ -8352,7 +9022,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5012335880108",
@@ -8392,7 +9065,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540002247",
@@ -8432,7 +9108,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540157947",
@@ -8472,7 +9151,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540157978",
@@ -8512,7 +9194,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540158890",
@@ -8552,7 +9237,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540158920",
@@ -8592,7 +9280,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540158951",
@@ -8632,7 +9323,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540687383",
@@ -8672,7 +9366,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540687413",
@@ -8712,7 +9409,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540687444",
@@ -8752,7 +9452,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8006540687475",
@@ -8792,7 +9495,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "8700216181587",
@@ -8832,7 +9538,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5015672004817",
@@ -8872,7 +9581,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5015672004923",
@@ -8912,7 +9624,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5015672049405",
@@ -8952,7 +9667,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5015672484480",
@@ -8992,7 +9710,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060072600305",
@@ -9032,7 +9753,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060072600336",
@@ -9072,7 +9796,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060072602910",
@@ -9112,7 +9839,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060072603054",
@@ -9152,7 +9882,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060072606437",
@@ -9192,7 +9925,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015040",
@@ -9235,10 +9971,21 @@
         "packDiscrepancy": {
           "sourcePack": "60 tablets",
           "supplierPack": "50 tablets",
-          "reason": "Official Valupak GTIN 5024874015040 states 60 tablets; Connective supplier says 50. Do not accept until physical pack and source reconciled."
+          "reason": "Owner selects Robbie/Connective's GTIN as final. Supplier customer-pack description remains preferred catalogue candidate. Manufacturer variant differs; verify actual consumer unit and required label wording before payment admission, without replacing the GTIN."
         },
-        "sourceStatus": "BARCODE_PACK_CONFLICT_HOLD"
-      }
+        "sourceStatus": "SUPPLIER_GTIN_FINAL_PACK_VARIANT_REVIEW",
+        "ownerIdentityResolution": {
+          "decidedOn": "2026-11-29",
+          "canonicalGtin": "5024874015040",
+          "chosenAuthority": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+          "gtinReassignmentRequired": false,
+          "gtinConflict": false,
+          "note": "GTIN is final under owner instruction. Manufacturer/source disagreement is about consumer pack count or carton/blister presentation, not a different GTIN. Keep Robbie supplier pack wording as the catalogue candidate; confirm physical UK label presentation before admitting checkout."
+        }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015064",
@@ -9278,7 +10025,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015347",
@@ -9318,7 +10068,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015354",
@@ -9361,10 +10114,21 @@
         "packDiscrepancy": {
           "sourcePack": "30 tablets",
           "supplierPack": "25 tablets",
-          "reason": "Official Valupak GTIN 5024874015354 states 30 tablets; Connective supplier says 25. Do not accept until physical pack and source reconciled."
+          "reason": "Owner selects Robbie/Connective's GTIN as final. Supplier customer-pack description remains preferred catalogue candidate. Manufacturer variant differs; verify actual consumer unit and required label wording before payment admission, without replacing the GTIN."
         },
-        "sourceStatus": "BARCODE_PACK_CONFLICT_HOLD"
-      }
+        "sourceStatus": "SUPPLIER_GTIN_FINAL_PACK_VARIANT_REVIEW",
+        "ownerIdentityResolution": {
+          "decidedOn": "2026-11-29",
+          "canonicalGtin": "5024874015354",
+          "chosenAuthority": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+          "gtinReassignmentRequired": false,
+          "gtinConflict": false,
+          "note": "GTIN is final under owner instruction. Manufacturer/source disagreement is about consumer pack count or carton/blister presentation, not a different GTIN. Keep Robbie supplier pack wording as the catalogue candidate; confirm physical UK label presentation before admitting checkout."
+        }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874015422",
@@ -9404,7 +10168,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016207",
@@ -9447,10 +10214,21 @@
         "packDiscrepancy": {
           "sourcePack": "Pregnancy (Blister) 30 tablets",
           "supplierPack": "Pregnancy Carton 30 tablets",
-          "reason": "Official Valupak GTIN 5024874016207 identifies blister format; Connective supplier says carton. Confirm unit-of-sale packaging before admission."
+          "reason": "Owner selects Robbie/Connective's GTIN as final. Supplier customer-pack description remains preferred catalogue candidate. Manufacturer variant differs; verify actual consumer unit and required label wording before payment admission, without replacing the GTIN."
         },
-        "sourceStatus": "BARCODE_PACK_CONFLICT_HOLD"
-      }
+        "sourceStatus": "SUPPLIER_GTIN_FINAL_PACK_VARIANT_REVIEW",
+        "ownerIdentityResolution": {
+          "decidedOn": "2026-11-29",
+          "canonicalGtin": "5024874016207",
+          "chosenAuthority": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+          "gtinReassignmentRequired": false,
+          "gtinConflict": false,
+          "note": "GTIN is final under owner instruction. Manufacturer/source disagreement is about consumer pack count or carton/blister presentation, not a different GTIN. Keep Robbie supplier pack wording as the catalogue candidate; confirm physical UK label presentation before admitting checkout."
+        }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016535",
@@ -9490,7 +10268,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874016740",
@@ -9530,7 +10311,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874017051",
@@ -9570,7 +10354,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874030579",
@@ -9610,7 +10397,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5024874032221",
@@ -9650,7 +10440,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Exact GTIN and stated supplier pack size corroborated on official Valupak page; current physical UK label, image rights, VAT and offer still not verified"
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5013662180015",
@@ -9690,7 +10483,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5013662280012",
@@ -9730,7 +10526,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5013662600025",
@@ -9770,7 +10569,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5013662900163",
@@ -9810,7 +10612,10 @@
         "currentUKLabelVerified": false,
         "imageReusePermissionVerified": false,
         "notes": "Official website source discovery only. Product family, retail pack, legal class, labelling, VAT, rights and live offer remain separate assessments."
-      }
+      },
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040014351",
@@ -9837,7 +10642,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040014375",
@@ -9864,7 +10672,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040024749",
@@ -9891,7 +10702,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040025180",
@@ -9918,7 +10732,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040027160",
@@ -9945,7 +10762,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040038777",
@@ -9972,7 +10792,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043368",
@@ -9999,7 +10822,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043382",
@@ -10026,7 +10852,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043405",
@@ -10053,7 +10882,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043528",
@@ -10080,7 +10912,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043542",
@@ -10107,7 +10942,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043566",
@@ -10134,7 +10972,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043580",
@@ -10161,7 +11002,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043689",
@@ -10188,7 +11032,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043702",
@@ -10215,7 +11062,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043726",
@@ -10242,7 +11092,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043740",
@@ -10269,7 +11122,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043764",
@@ -10296,7 +11152,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043856",
@@ -10323,7 +11182,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043870",
@@ -10350,7 +11212,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043894",
@@ -10377,7 +11242,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040043931",
@@ -10404,7 +11272,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040111746",
@@ -10431,7 +11302,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040113924",
@@ -10458,7 +11332,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040114204",
@@ -10485,7 +11362,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040114587",
@@ -10512,7 +11392,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040120465",
@@ -10539,7 +11422,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040126276",
@@ -10566,7 +11452,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040135049",
@@ -10593,7 +11482,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040146168",
@@ -10620,7 +11512,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040147677",
@@ -10647,7 +11542,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040147738",
@@ -10674,7 +11572,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040148711",
@@ -10701,7 +11602,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040167347",
@@ -10728,7 +11632,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040167910",
@@ -10755,7 +11662,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040167934",
@@ -10782,7 +11692,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040167958",
@@ -10809,7 +11722,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040167972",
@@ -10836,7 +11752,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040171290",
@@ -10863,7 +11782,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040898104",
@@ -10890,7 +11812,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040908339",
@@ -10917,7 +11842,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040921598",
@@ -10944,7 +11872,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "4103040923363",
@@ -10971,7 +11902,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5060216560823",
@@ -10998,7 +11932,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740000310",
@@ -11025,7 +11962,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740000815",
@@ -11052,7 +11992,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740000846",
@@ -11079,7 +12022,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740001829",
@@ -11106,7 +12052,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740003205",
@@ -11133,7 +12082,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740003700",
@@ -11160,7 +12112,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740021322",
@@ -11187,7 +12142,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740021377",
@@ -11214,7 +12172,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740022626",
@@ -11241,7 +12202,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740023272",
@@ -11268,7 +12232,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740023289",
@@ -11295,7 +12262,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740024828",
@@ -11322,7 +12292,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740026273",
@@ -11349,7 +12322,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "9325740027294",
@@ -11376,7 +12352,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265227471",
@@ -11403,7 +12382,10 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     },
     {
       "gtin": "5021265243518",
@@ -11430,7 +12412,24 @@
       "vatVerified": false,
       "productClassificationVerified": false,
       "retailCatalogueApproved": false,
-      "awsPaymentOfferAdmitted": false
+      "awsPaymentOfferAdmitted": false,
+      "canonicalGtinSource": "ROBBIE_CONNECTIVE_SUPPLIER_REGISTER",
+      "canonicalGtinStatus": "OWNER_FINAL_CONFIRMED_2026_11_29",
+      "manufacturerReferenceCannotOverrideGtin": true
     }
-  ]
+  ],
+  "ownerGtinAuthority": {
+    "decidedOn": "2026-11-29",
+    "decision": "Robbie/Connective Pharma supplier GTIN is the final catalogue identifier for all 395 supplier items, including already active SKUs.",
+    "recordScope": "395-supplier-GTIN catalogue; 320 non-regulated unadmitted records are represented below; 65 published GTINs are unchanged; 10 regulatory-hold GTINs remain excluded from this review.",
+    "sourceFile": "src/content/connective-source-references.json",
+    "supplierOwnerApproval": "Owner in conversation: 'go with fro GTIN as Robbie one as the final'",
+    "hardRules": [
+      "Do not substitute a manufacturer's GTIN for the supplier-provided GTIN, even if a manufacturer page describes a different pack or GTIN.",
+      "Do not create a duplicate SKU for the same supplier GTIN.",
+      "Do not change product classification, VAT, pack description, prices or checkout activation solely because the GTIN decision is final.",
+      "For the three mismatched Valupak manufacturer descriptions, retain supplier pack as the proposed customer listing and record independent pack-size/presentation verification as outstanding.",
+      "Do not overwrite any of the 65 active product GTINs or admit the ten regulatory-review products as a consequence of this decision."
+    ]
+  }
 }
