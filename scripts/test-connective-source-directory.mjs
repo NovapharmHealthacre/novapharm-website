@@ -250,3 +250,27 @@ test('manufacturer research rejects unknown GTIN, altered Robbie identity and of
   }finally{f.dispose();}
  }
 });
+
+
+test('ten Vicks regulated supplier GTINs remain separate from non-medicine checkout',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url));
+ const load=p=>JSON.parse(readFileSync(join(root,p),'utf8'));
+ const research=load('docs/retail/connective-vicks-ten-uk-classification-20261129.json');
+ const supplier=load('src/content/connective-source-references.json').products;
+ const approved=load('src/content/approved-consumer-catalogue.json');
+ const live=new Set(approved.map(p=>p.ean));
+ const regulated=supplier.filter(p=>p.classificationReview==='medicine_class_review');
+ assert.equal(regulated.length,10);
+ assert.equal(research.records.length,10);
+ assert.equal(new Set(research.records.map(x=>x.gtin)).size,10);
+ for(const rec of research.records){
+  const p=regulated.find(x=>x.ean===rec.gtin);
+  assert(p && rec.sku==='NP-CP-'+rec.gtin);
+  assert.equal(rec.robbieGtinFinal,true);
+  assert(!live.has(rec.gtin));
+  assert.equal(rec.paymentOfferApproved,false);
+  assert.equal(rec.legalSaleRouteVerified,false);
+  assert.equal(rec.vatVerified,false);
+  assert(/^https:\/\//.test(rec.manufacturerOrAuthoritativeSource));
+ }
+});
