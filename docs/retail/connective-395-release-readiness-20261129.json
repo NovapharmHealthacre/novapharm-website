@@ -3,12 +3,12 @@
   "reviewedOn": "2026-11-29",
   "scope": "All 395 exact Robbie GTINs; catalogue snapshot only, no payment activation authority",
   "counts": {
-    "APPROVED_CATALOGUE": 65,
-    "CATALOGUE_REVIEW": 320,
+    "APPROVED_CATALOGUE": 67,
+    "CATALOGUE_REVIEW": 318,
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 212,
+    "productFamily": 210,
     "rangeOnly": 108,
     "noOfficialSource": 0
   },
@@ -3032,7 +3032,7 @@
       "name": "Jointace Original",
       "pack": "30 Tablets",
       "sku": "NP-CP-5021265222407",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/jointace-original-tablets",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -3040,10 +3040,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed public product page and image, then separately admit approved payment offer"
       ]
     },
     {
@@ -3052,7 +3049,7 @@
       "name": "Jointace Collagen",
       "pack": "30 Tablets",
       "sku": "NP-CP-5021265222476",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/jointace-collagen-tablets",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -3060,10 +3057,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed public product page and image, then separately admit approved payment offer"
       ]
     },
     {
