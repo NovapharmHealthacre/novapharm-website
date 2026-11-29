@@ -213,7 +213,10 @@ if(catalogueSeo.length){
  assert(sitemap.includes('</urlset>'),'Missing sitemap root');
  sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/novapharmhealthcare\.com\/products\/health-and-wellbeing\/[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
  sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/novapharmhealthcare\.com\/pharmacy-partners\/<\/loc>[\s\S]*?<\/url>/g,'');
- sitemap=sitemap.replace('</urlset>',catalogueSeo.map(p=>'<url><loc>'+escape(p.canonical)+'</loc></url>').join('')+'</urlset>');
+ const releaseManifest=JSON.parse(read('config/retail/approved-connective-checkout-release-20261126.json'));
+ const modifiedOn=releaseManifest.catalogueLastModifiedOn||releaseManifest.approvedOn;
+ assert(typeof modifiedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(modifiedOn)&&!Number.isNaN(Date.parse(modifiedOn)),'Missing reviewed catalogue modification date');
+ sitemap=sitemap.replace('</urlset>',catalogueSeo.map(p=>'<url><loc>'+escape(p.canonical)+'</loc><lastmod>'+modifiedOn+'</lastmod></url>').join('')+'</urlset>');
  write('sitemap.xml',sitemap);
 }
 const giftLink='<a href="/corporate-gifts/">Corporate gifts</a>';

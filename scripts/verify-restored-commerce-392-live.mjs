@@ -1,8 +1,13 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { validateCommerceSitemap } from "./lib/verified-commerce-sitemap.mjs";
+import { validateCommerceSitemap, approvedRetailRoutes } from "./lib/verified-commerce-sitemap.mjs";
 
 const origin="https://novapharmhealthcare.com";
 const stamp=Date.now();
+const approved=JSON.parse(readFileSync(new URL("../src/content/approved-consumer-catalogue.json",import.meta.url),"utf8"));
+const manifest=JSON.parse(readFileSync(new URL("../config/retail/approved-connective-checkout-release-20261126.json",import.meta.url),"utf8"));
+approvedRetailRoutes(approved);
+if(JSON.stringify(approved.map(p=>p.ean).sort())!==JSON.stringify([...manifest.approvedGtins].sort()))throw Error("Approved catalogue and owner manifest disagree");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const failures=[];
 const checks=[];
 async function read(path,mime){
@@ -73,8 +78,8 @@ await Promise.all([
     assert(html.includes("Medicine. Where it needs to be.")&&html.includes("Better access begins with better decisions."),"Approved Earth homepage rolled back");
   }),
   check("/products/","text/html",html=>{
-    assert(html.includes('data-products-editorial="approved-2026-11"')&&html.includes("Different products."),"Approved Products overview rolled back");
-    assert(html.includes('class="npd-commerce-link"')&&html.includes('/products/marketplace/')&&html.includes('/products/track/'),"Marketplace and order tracker links missing on Products overview");
+    assert(html.includes('data-products-editorial="approved-2026-11"')&&html.includes('data-novabeauty-signature="2026-11-29"')&&html.includes("Beautifully considered.<br>Essentially yours.")&&html.includes("data-nps-quick")&&html.includes("data-nps-bag-items"),"Approved Products overview rolled back");
+    assert(html.includes('href="/products/health-and-wellbeing/')&&html.includes('/products/marketplace/')&&html.includes('/products/track/'),"Marketplace and order tracker links missing on Products overview");
   }),
   check("/products/nutraxin/","text/html",html=>{
     assert(html.includes("nutraxin-retail-store.js")&&html.includes("19 Nutraxin"),"Approved Nutraxin collection missing");
@@ -111,7 +116,7 @@ await Promise.all([
   }),
   check("/sitemap.xml","xml",xml=>{
     const canonicalRegister=JSON.parse(readFileSync(new URL("../seo/generated/page-metadata-register.json",import.meta.url),"utf8"));
-    const verified=validateCommerceSitemap(xml,canonicalRegister);
+    const verified=validateCommerceSitemap(xml,canonicalRegister,approved);
     const exactUrls=new Set(verified.canonicals);
     assert(exactUrls.has("https://novapharmhealthcare.com/products/marketplace/"),"392-product Marketplace missing from sitemap");
     assert(exactUrls.has("https://novapharmhealthcare.com/products/esco/"),"373-reference ESCO collection missing from sitemap");
@@ -136,6 +141,21 @@ await Promise.all([
   check("/assets/css/commerce-marketplace.css","text/css",body=>assert(body.length>1000,"Marketplace CSS empty")),
   check("/assets/css/commerce-order-track.css","text/css",body=>assert(body.length>1000,"Order tracking CSS empty"))
 ]);
+// Verify every approved consumer detail independently of the general publication receipt.
+let cursor=0;
+await Promise.all(Array.from({length:6},async()=>{
+ while(cursor<approved.length){
+  const p=approved[cursor++];
+  const route="/products/health-and-wellbeing/"+p.ean+"/";
+  await check(route,"text/html",html=>{
+   assert(canonicalTagMatches(html,route),"Approved product canonical mismatch");
+   assert(html.includes('data-novabeauty-product-detail="approved"'),"Approved detail not deployed");
+   assert(html.includes('<h1>'+esc(p.name)+'</h1>')&&html.includes('data-npr-retail-sku="NP-CP-'+p.ean+'"'),"Product identity or purchase host missing");
+   assert(html.includes('src="'+esc(p.image)+'"'),"Exact product photograph missing");
+   for(const field of ["ingredients","directions","warnings"])assert(typeof p[field]==="string"&&p[field].trim()&&html.includes(esc(p[field])),"Approved label text differs: "+field);
+  });
+ }
+}));
 const summary={timestamp:new Date().toISOString(),site:origin,
   scope:"Read-only cache-bypassed GET of public Pages, 392-product index and static assets. NO order-status query, checkout, payment, account or customer records requested.",
   checked:checks.length,passed:checks.filter(x=>x.passed).length,failed:failures.length,checks};

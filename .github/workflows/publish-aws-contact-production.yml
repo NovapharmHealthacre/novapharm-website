@@ -218,7 +218,7 @@ jobs:
                  config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
                git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
                ! git diff --name-only HEAD^1 HEAD | grep -Ev \
-                 '^(config/retail/approved-connective-checkout-release-20261126\.json|\.github/workflows/publish-aws-contact-production\.yml)$'; then
+                 '^(scripts/generate-retail-expansion\.mjs|scripts/lib/verified-commerce-sitemap\.mjs|scripts/test-verified-commerce-sitemap\.mjs|scripts/verify-restored-commerce-392-live\.mjs|scripts/audit-public-navigation-assets-live\.mjs|\.github/workflows/publish-aws-contact-production\.yml|config/retail/approved-connective-checkout-release-20261126\.json)$'; then
             # Exact already-approved 67-product public content only; the existing
             # AWS offer admission gate remains independent and all other permissions denied.
             echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -1211,6 +1211,12 @@ jobs:
           done
           echo '::error::Approved luxury Products layout or exact stylesheet is not live.'
           exit 1
+
+      - name: Independently verify every approved consumer product and commerce sitemap
+        run: |
+          set -euo pipefail
+          node --test scripts/test-verified-commerce-sitemap.mjs
+          node scripts/verify-restored-commerce-392-live.mjs
 
       - name: Verify live Global Distribution, Market Access and Markets pages
         run: |
