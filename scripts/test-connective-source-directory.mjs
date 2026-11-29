@@ -382,3 +382,52 @@ test('reviewed supplier GTIN can graduate into approved catalogue without failin
   }finally{f.dispose();}
  }
 });
+
+
+test('exact Valupak manufacturer barcode ingredients remain browse-only and tampering fails closed',()=>{
+ const p={ean:'5024874015064',brand:'VALUPAK',name:"Valupak Vitamin B6 10mg Tabs 60'S",pack:'60 TABS',
+  supplierProductUrl:'https://www.connectivepharma.com/en/product/7384/valupak_vitamin_b6_10mg_tabs_60_s',
+  manufacturerProductUrl:null,supplierImageUrl:'https://www.connectivepharma.com/userfiles/images/test.jpeg',
+  classificationReview:'routine_class_review'};
+ const base={gtin:p.ean,name:p.name,pack:p.pack,manufacturerUrl:'https://valupak.co.uk/product/vp064/',
+  ingredientSummary:'Vitamin B6 as pyridoxine hydrochloride with calcium carbonate, cellulose, magnesium stearate and a hydroxypropyl methylcellulose coating.',
+  manufacturerBarcodeAndPackMatched:true,currentPhysicalPackLabelVerified:false,
+  mandatoryDirectionsAndWarningsVerified:false,retailOfferApproved:false};
+ function run(override={},evidenceOverride={}){
+  const f=fixture([p]);
+  f.put('docs/retail/connective-valupak-17-online-label-evidence-20261129.json',JSON.stringify({
+   schema:'novapharm.connective.valupak-online-label-evidence.v1',
+   records:[{gtin:p.ean,unitAndPackReviewStatus:'GTIN_PACK_MATCHED',
+    officialManufacturerUrl:base.manufacturerUrl,...evidenceOverride}]}));
+  f.put('src/content/connective-valupak-manufacturer-online-ingredients-20261129.json',JSON.stringify({
+   schema:'novapharm.connective.valupak-online-ingredients.v1',notRetailApproval:true,
+   products:[{...base,...override}]}));
+  const result=f.run();
+  return {f,result};
+ }
+ {
+  const {f,result}=run();
+  try{
+   assert.equal(result.status,0,result.stderr);
+   const html=f.read('products/health-and-wellbeing/'+p.ean+'/index.html');
+   assert(html.includes('Manufacturer ingredient reference'));
+   assert(html.includes('pyridoxine hydrochloride'));
+   assert(html.includes('not a full UK product label'));
+   assert(html.includes('Not available to order online'));
+   assert(!html.includes('Add to Bag'));
+   assert(!html.includes('grossMinor'));
+  }finally{f.dispose();}
+ }
+ for(const [entry,reference] of [
+   [{gtin:'5024874015065'},{}],
+   [{pack:'600 TABS'},{}],
+   [{manufacturerUrl:'https://bad.example.com/product/vp064/'},{}],
+   [{retailOfferApproved:true},{}],
+   [{currentPhysicalPackLabelVerified:true},{}],
+   [{mandatoryDirectionsAndWarningsVerified:true},{}],
+   [{}, {unitAndPackReviewStatus:'PACK_DESCRIPTION_CONFLICT'}]
+ ]){
+  const {f,result}=run(entry,reference);
+  try{assert.notEqual(result.status,0,'Unverified Valupak reference must fail closed');}finally{f.dispose();}
+ }
+});
