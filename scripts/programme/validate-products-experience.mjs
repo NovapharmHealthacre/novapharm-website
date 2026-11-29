@@ -11,8 +11,8 @@ const reference = "Nutraxin UK catalogue reference";
 // The approved storefront supersedes the old portfolio-first static page.
 // Keep runtime commerce fail-closed: no hard-coded prices or enabled purchase
 // buttons in the landing HTML, and every featured identity must be governed.
-if (!main.includes('id="np-products-title">Carefully selected.<br>For the everyday.</h1>')) throw new Error("Approved luxury Products heading missing.");
-if (!main.includes('id="nps-essentials"') || main.indexOf('id="nps-essentials"') >= main.indexOf('id="np-products-collections"')) throw new Error("Featured products must precede collection discovery.");
+if (!main.includes('id="np-products-title">Beautifully considered.<br>Essentially yours.</h1>')) throw new Error("Approved luxury Products heading missing.");
+if (!main.includes('id="nps-essentials"') || !main.includes('id="np-products-collections"') || main.indexOf('id="np-products-collections"') >= main.indexOf('id="nps-essentials"')) throw new Error("Approved NovaBeauty collections must precede featured product discovery.");
 const featured = [...main.matchAll(/<article class="nps-product" data-nps-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
 if (featured.length !== 4 || new Set(featured.map(m=>m[1])).size !== 4) throw new Error("Expected four distinct featured products.");
 for (const [_,slug,card] of featured) {

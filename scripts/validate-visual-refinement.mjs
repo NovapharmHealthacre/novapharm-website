@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 
 const root = resolve(process.cwd());
 const failures = [];
@@ -70,7 +71,7 @@ for (const [name, html] of Object.entries(pages)) {
   [pages.partners, 'class="npd-horizontal-steps"', "Partner qualification sequence"],
   [pages.technology, 'class="npi-roadmap-grid"', "Intelligence product development roadmap"],
   [pages.technology, 'class="npi-provenance-list"', "Intelligence evidence provenance taxonomy"],
-  [pages.products, "Carefully selected.", "Approved luxury Products hero"],
+  [pages.products, "Beautifully considered.", "Approved NovaBeauty hero"],
   [pages.products, 'href="/products/esco/"', "Products canonical ESCO route"],
   [pages.products, 'href="/products/nutraxin/"', "Products canonical Nutraxin route"],
   [pages.products, 'href="/products/strategic-portfolio/"', "Products strategic route"],
@@ -138,6 +139,14 @@ if (panelPositions.some((position) => position < 0) ||
   failures.push("Products hierarchy: approved consumer and professional collections must appear in order.");
 }
 
+// The sole inline-vector exception is the byte-exact, owner-approved NovaBeauty wordmark.
+// Preserve the icon-free corporate policy and reject any other inline SVG.
+const approvedRetailLogoHash = "92ff373fba5e5e02e2160d88f7387ac47e25d37345cab95d9eeaabf3c6c7fb8b";
+const retailLogoPattern = /<a\b[^>]*class="nb-wordmark"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/a>/;
+const retailLogo = pages.products.match(retailLogoPattern)?.[1];
+const retailLogoVerified = Boolean(retailLogo && createHash("sha256").update(retailLogo, "utf8").digest("hex") === approvedRetailLogoHash);
+if (!retailLogoVerified) failures.push("Products: missing or modified owner-approved NovaBeauty vector.");
+
 for (const prohibited of [
   "<svg",
   "lucide-react",
@@ -145,7 +154,10 @@ for (const prohibited of [
   ">NovaPharm is an MHRA-authorised pharmaceutical wholesaler<",
   "currently supplying NHS",
 ]) {
-  for (const [name, html] of Object.entries(pages)) forbidText(html, prohibited, `${name} production surface`);
+  for (const [name, html] of Object.entries(pages)) {
+    const inspected = prohibited === "<svg" && name === "products" && retailLogoVerified ? html.replace(retailLogo, "") : html;
+    forbidText(inspected, prohibited, `${name} production surface`);
+  }
 }
 
 if (pages.home.includes("<video")) failures.push("Homepage hero: video is not authorised until a measured, accessible production asset justifies its cost.");
