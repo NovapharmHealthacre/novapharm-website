@@ -19,7 +19,7 @@ const routes = [
   { path: "/oncology/", name: "oncology", required: "Oncology" },
   { path: "/cro/", name: "cro", required: "Clinical" },
   { path: "/technology/", name: "technology", required: "Medicine is complex." },
-  { path: "/products/", name: "products-overview", required: "Carefully selected. For the everyday." },
+  { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
   { path: "/products/nutraxin/bag/", name: "nutraxin-bag", required: "Your Bag." },
@@ -548,6 +548,9 @@ for (const [engineName, browserType] of engines) {
             if (route.name === "products-overview") {
               const label = engineName + " " + viewport.name + " Products";
               assert.equal(await page.locator(".nps-hero h1").count(),1,label+": approved luxury hero missing");
+              assert.equal(await page.locator(".nb-wordmark svg[aria-label='Nova Beauty and Healthcare']").count(),1,label+": approved NovaBeauty logo missing");
+              assert.ok(await page.locator(".nb-wordmark").isVisible(),label+": NovaBeauty logo must be visible");
+              assert.equal(await page.locator('[data-mega-trigger="products"]').innerText(),"NovaBeauty",label+": global NovaBeauty navigation missing");
               for (const routeHref of ["/products/nutraxin/","/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
                 assert.ok(await page.locator(`main a[href="${routeHref}"]`).count() >= 1,label+": destination missing: "+routeHref);
               }

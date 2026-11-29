@@ -512,7 +512,10 @@ jobs:
           node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync('_site/assets/data/esco-uk-guide-prices.json','utf8'));if(x.entriesTotal!==373||x.checkoutEnabled||x.paymentCollectionEnabled||!x.requestQuoteOnly||Object.keys(x.guidePrices).length!==373||Object.keys(x.visualPreviews).length!==373)process.exit(1)"
 
           # Require the owner-approved luxury storefront and governed shopping journey.
-          grep -Fq 'Carefully selected.<br>For the everyday.' _site/products/index.html
+          grep -Fq 'Beautifully considered.<br>Essentially yours.' _site/products/index.html
+          grep -Fq 'data-novabeauty-signature="2026-11-29"' _site/products/index.html
+          grep -Fq 'class="nb-wordmark"' _site/products/index.html
+          grep -Fq '>NovaBeauty</a>' _site/products/index.html
           grep -Fq 'nps-shelf-hero' _site/products/index.html
           grep -Fq 'nps-packshot' _site/products/index.html
           grep -Fq 'data-nps-quick' _site/products/index.html
@@ -1161,7 +1164,10 @@ jobs:
             if curl --fail --silent --show-error --location --max-time 20 \
               -H 'Cache-Control: no-cache, no-store' "$url" \
               -o /tmp/novapharm-live-products.html \
-              && grep -Fq 'Carefully selected.<br>For the everyday.' /tmp/novapharm-live-products.html \
+              && grep -Fq 'Beautifully considered.<br>Essentially yours.' /tmp/novapharm-live-products.html \
+              && grep -Fq 'data-novabeauty-signature="2026-11-29"' /tmp/novapharm-live-products.html \
+              && grep -Fq 'class="nb-wordmark"' /tmp/novapharm-live-products.html \
+              && grep -Fq '>NovaBeauty</a>' /tmp/novapharm-live-products.html \
               && grep -Fq 'nps-shelf-hero' /tmp/novapharm-live-products.html \
               && grep -Fq 'data-nps-quick' /tmp/novapharm-live-products.html \
               && grep -Fq 'data-nps-bag-items' /tmp/novapharm-live-products.html \
