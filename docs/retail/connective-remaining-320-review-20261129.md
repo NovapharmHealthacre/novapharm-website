@@ -20,6 +20,20 @@ _Review snapshot: 29 November 2026; read-only research; **not** payment admissio
 
 The underlying 320 supplier items span 16 brands; 77 contain a manufacturer-family URL in the current source register. A manufacturer link is not the same as manufacturer label validation.
 
+## Owner decision — final GTIN authority (29 November 2026)
+
+**Robbie/Connective Pharma's supplier GTIN is the final catalogue identifier for every product in the 395-GTIN source register.** The owner's uploaded price/activation queue has the same supplier GTINs for the 320 outstanding non-medicine items. All 65 already active GTINs and the 10 separate regulatory-hold identities are unchanged. A manufacturer's alternative GTIN, product-family barcode or packaging description must **not** automatically replace the supplier GTIN or create a second SKU.
+
+**Valupak: the three findings concern pack descriptions, not disputed GTIN digits.** The owner chose Robbie's GTIN as final; the proposed customer pack description also remains sourced from Robbie's record:
+
+| Final supplier GTIN | Supplier customer-pack proposal | Manufacturer reference discrepancy | Decision |
+| --- | --- | --- | --- |
+| `5024874015040` | Multi Vitamin & Iron, 50 tablets | Manufacturer source lists 60 tablets | **Keep supplier GTIN**; confirm physical consumer pack count before enabling payment |
+| `5024874015354` | Multi Vitamin and Minerals, 25 tablets | Manufacturer source lists 30 tablets | **Keep supplier GTIN**; confirm physical consumer pack count before enabling payment |
+| `5024874016207` | Pregnancy, 30 tablets, carton | Manufacturer source lists blister pack | **Keep supplier GTIN**; confirm carton/blister presentation before enabling payment |
+
+This owner choice **settles which GTIN NovaPharm uses**; it does not independently prove the physical pack size, current label, image rights, VAT or legal eligibility. All remaining regulatory and payment-admission checks stay in place. Do not ask again for a preferred GTIN or replace Robbie's GTIN from manufacturer sources. The explicit per-item `canonicalGtinSource` / `canonicalGtinStatus` fields in the JSON register encode this decision.
+
 ## Official manufacturer discovery — completed for the former 193 source-only records
 
 Every one of these **193 GTINs now has an identified official brand site**. Research found an official manufacturer product-family page for **93**, and an official brand category or range page for the other **100**. None remains at brand-homepage-only discovery. Each link, disposition and GTIN is tracked under `officialManufacturerDiscovery` in the JSON register. These sources establish where to conduct manufacturer review; an official category page is **not** proof of a current exact SKU.
@@ -56,7 +70,7 @@ Manufacturer pages yielded eight **matching exact GTIN plus supplier unit-size c
 | `5024874030579` | https://valupak.co.uk/product/vp579/ |
 | `5024874032221` | https://valupak.co.uk/product/vp221/ |
 
-**Three GTINs are positively associated with the manufacturer but have conflicting pack descriptions and must not be auto-approved:**
+**The following supplier GTINs are final under the owner's decision. The manufacturer references still differ on the pack size or presentation; keep the supplier GTIN and resolve only the physical-pack description before payment admission:**
 
 | GTIN | Supplier pack | Manufacturer pack | Official product |
 | --- | --- | --- | --- |
