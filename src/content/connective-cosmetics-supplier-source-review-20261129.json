@@ -5,10 +5,12 @@
   "purpose": "Preserve 58 Sebamed/Skin Doctors source candidates and manufacturer family URL research without leaking guide prices",
   "counts": {
     "total": 58,
-    "manufacturerFamilyLinks": 15,
-    "sourceLinksPending": 43,
+    "manufacturerFamilyLinks": 44,
+    "sourceLinksPending": 14,
     "ukPackVerified": 0,
-    "checkoutEligible": 0
+    "checkoutEligible": 0,
+    "rangeOnlyResearchReferences": 14,
+    "noOfficialBrandReference": 0
   },
   "records": [
     {
@@ -36,8 +38,8 @@
       "name": "Sebamed Baby Lotion 750ml",
       "supplierPack": "750ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7595/sebamed_baby_lotion_750ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-sebamed-body-lotion-100ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -45,7 +47,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "750ml variant shown on official page"
     },
     {
       "gtin": "4103040024749",
@@ -54,8 +57,8 @@
       "name": "Sebamed Liquid Face & Body Wash 1L Refill",
       "supplierPack": "1L",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7556/sebamed_liquid_face_body_wash_1l_refill",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/liquid-face-body-wash-200ml?variant=55851677385088",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -63,7 +66,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match only; exact refill variant unverified"
     },
     {
       "gtin": "4103040025180",
@@ -73,7 +77,7 @@
       "supplierPack": "75ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7562/sebamed_intensive_hand_cream_75ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -81,7 +85,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/pages/sebamed-ingredients",
+      "manufacturerDiscoveryNote": "Official ingredients guide names Nourishing Hand Cream 75ml; Intensive vs Nourishing identity unresolved"
     },
     {
       "gtin": "4103040027160",
@@ -91,7 +97,7 @@
       "supplierPack": "50ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7608/sebamed_anti_ageing_wrinkle_filler_50ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -99,7 +105,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
+      "manufacturerDiscoveryNote": "Official range announcement names Wrinkle Filler; current exact pack unresolved"
     },
     {
       "gtin": "4103040038777",
@@ -108,8 +116,8 @@
       "name": "Sebamed Lip Defense Balm Spf 30",
       "supplierPack": "4G",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7561/sebamed_lip_defense_balm_spf_30",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/lip-defence-balm-24g",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -117,7 +125,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Manufacturer title says 4.8g; supplier says 4g. Retain Robbie GTIN; pack size and SPF review required"
     },
     {
       "gtin": "4103040043368",
@@ -126,8 +135,8 @@
       "name": "Sebamed Anti-Hairloss Shampoo 200ml",
       "supplierPack": "200ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7574/sebamed_anti_hairloss_shampoo_200ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/anti-hairloss-shampoo-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -135,7 +144,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "200ml product family; review claims and exact current label"
     },
     {
       "gtin": "4103040043382",
@@ -199,7 +209,7 @@
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/5980/sebamed_shampoo_anti_dandruff",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -207,7 +217,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/shampoo",
+      "manufacturerDiscoveryNote": "Official shampoo collection lists Anti-Dandruff Shampoo; exact variant unresolved"
     },
     {
       "gtin": "4103040043566",
@@ -252,8 +264,8 @@
       "name": "Sebamed Intimate Wash 3.8",
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/6162/sebamed_intimate_wash_3_8",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/intimate-feminine-wash-3-8-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -261,7 +273,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "200ml family match; official ingredient and usage sections observed"
     },
     {
       "gtin": "4103040043702",
@@ -270,8 +283,8 @@
       "name": "Sebamed Olive Liquid Face & Body Wash 1L",
       "supplierPack": "1L",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7557/sebamed_olive_liquid_face_body_wash_1l",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/olive-face-body-wash",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -279,7 +292,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; confirm 1L variant"
     },
     {
       "gtin": "4103040043726",
@@ -288,8 +302,8 @@
       "name": "Sebamed Moisturising Lotion 200ml",
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7559/sebamed_moisturising_lotion_200ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/moisturising-lotion-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -297,7 +311,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "200ml family match"
     },
     {
       "gtin": "4103040043740",
@@ -306,8 +321,8 @@
       "name": "Sebamed Liquid Face & Body Wash",
       "supplierPack": "1000ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/6042/sebamed_liquid_face_body_wash",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/liquid-face-body-wash-200ml?variant=55851677385088",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -315,7 +330,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; confirm 1L variant"
     },
     {
       "gtin": "4103040043764",
@@ -325,7 +341,7 @@
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/6149/sebamed_medicated_liquid_face_body_wash",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -333,7 +349,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/body-wash",
+      "manufacturerDiscoveryNote": "Supplier medicated wording not confirmed by ordinary body wash family; class review"
     },
     {
       "gtin": "4103040043856",
@@ -342,8 +360,8 @@
       "name": "Sebamed Baby Lotion 100ml",
       "supplierPack": "100ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7594/sebamed_baby_lotion_100ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-sebamed-body-lotion-100ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -351,7 +369,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "100ml variant shown"
     },
     {
       "gtin": "4103040043870",
@@ -378,8 +397,8 @@
       "name": "Sebamed Clear Face Anti Pimple Gel 10ml",
       "supplierPack": "10ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7569/sebamed_clear_face_anti_pimple_gel_10ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/clear-face-anti-pimple-gel-10ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -387,7 +406,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Anti-Spot Gel 10ml official product family; confirm current branding"
     },
     {
       "gtin": "4103040043931",
@@ -396,8 +416,8 @@
       "name": "Sebamed Medicated Clear Face Care Gel",
       "supplierPack": "50ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/6148/sebamed_medicated_clear_face_care_gel",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/clear-face-care-gel-50ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -405,7 +425,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "50ml product family only; supplier says medicated, requiring classification and claims review"
     },
     {
       "gtin": "4103040111746",
@@ -415,7 +436,7 @@
       "supplierPack": "1L",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7572/sebamed_anti_dandruff_shampoo_1l",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -423,7 +444,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/shampoo",
+      "manufacturerDiscoveryNote": "Anti-Dandruff Shampoo family, 1L variant unresolved"
     },
     {
       "gtin": "4103040113924",
@@ -432,8 +455,8 @@
       "name": "Sebamed Baby Bubble Bath 200ml",
       "supplierPack": "200ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7589/sebamed_baby_bubble_bath_200ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-bubble-bath-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -441,7 +464,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "200ml family match"
     },
     {
       "gtin": "4103040114204",
@@ -450,8 +474,8 @@
       "name": "Sebamed Baby Shampoo 500ml",
       "supplierPack": "500ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7593/sebamed_baby_shampoo_500ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/childrens-shampoo?currency=GBP&variant=22197355282550",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -459,7 +483,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Manufacturer title 500ml"
     },
     {
       "gtin": "4103040114587",
@@ -469,7 +494,7 @@
       "supplierPack": "150ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7599/sebamed_baby_skincare_oil_150ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -477,7 +502,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/baby-children",
+      "manufacturerDiscoveryNote": "Baby range only; current exact skincare oil not located"
     },
     {
       "gtin": "4103040120465",
@@ -486,8 +513,8 @@
       "name": "Baby cream extra soft",
       "supplierPack": "50ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7597/sebamed_baby_cream_extra_soft_50ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-cream-extra-soft-50ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -495,7 +522,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "50ml family match"
     },
     {
       "gtin": "4103040126276",
@@ -522,8 +550,8 @@
       "name": "Sebamed Clear Face Deep Cleansing Toner 150ml",
       "supplierPack": "150ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7567/sebamed_clear_face_deep_cleansing_toner_150ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/clear-face-facial-toner-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -531,7 +559,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Manufacturer page title 150ml despite older URL; verify variant"
     },
     {
       "gtin": "4103040146168",
@@ -541,7 +570,7 @@
       "supplierPack": "200ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7607/sebamed_anti_ageing_q10_firming_body_lotion_200ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -549,7 +578,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
+      "manufacturerDiscoveryNote": "Historical official announcement names Q10 Firming Body Lotion; current variant unresolved"
     },
     {
       "gtin": "4103040147677",
@@ -559,7 +590,7 @@
       "supplierPack": "50ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7606/sebamed_anti_ageing_q10_protection_cream_50ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -567,7 +598,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
+      "manufacturerDiscoveryNote": "Historical official announcement names Q10 Protection Cream; current variant unresolved"
     },
     {
       "gtin": "4103040147738",
@@ -576,8 +609,8 @@
       "name": "Sebamed Baby Body Milk 200ml",
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7598/sebamed_baby_body_milk_200ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-body-milk-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -585,7 +618,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "200ml family match"
     },
     {
       "gtin": "4103040148711",
@@ -594,8 +628,8 @@
       "name": "Sebamed Baby Bubble Bath 500ml",
       "supplierPack": "500ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7590/sebamed_baby_bubble_bath_500ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-bubble-bath-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -603,7 +637,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; confirm 500ml variant"
     },
     {
       "gtin": "4103040167347",
@@ -612,8 +647,8 @@
       "name": "Baby diaper rash cream",
       "supplierPack": "100ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7596/sebamed_baby_diaper_rash_cream_100ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/baby-diaper-rash-cream-100ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -621,7 +656,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "100ml family match; review rash-related claims"
     },
     {
       "gtin": "4103040167910",
@@ -631,7 +667,7 @@
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7600/sebamed_anti_dry_derma_soft_wash_emulsion_200ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -639,7 +675,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/dry",
+      "manufacturerDiscoveryNote": "Dry skin collection only; exact emulsion unresolved"
     },
     {
       "gtin": "4103040167934",
@@ -649,7 +687,7 @@
       "supplierPack": "50ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7603/sebamed_anti_dry_night_intensive_cream_50ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -657,7 +695,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/pages/faq",
+      "manufacturerDiscoveryNote": "Manufacturer FAQ names Anti-Dry Intense Night Cream; exact current pack unresolved"
     },
     {
       "gtin": "4103040167958",
@@ -667,7 +707,7 @@
       "supplierPack": "50ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7602/sebamed_anti_dry_day_defence_cream_50ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -675,7 +715,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/dry",
+      "manufacturerDiscoveryNote": "Dry skin collection only; exact Day Defence cream unresolved"
     },
     {
       "gtin": "4103040167972",
@@ -685,7 +727,7 @@
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7604/sebamed_anti_dry_hydrating_body_lotion_200ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -693,7 +735,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/pages/faq",
+      "manufacturerDiscoveryNote": "FAQ names Anti-Dry Hydrating Body Lotion; current pack unresolved"
     },
     {
       "gtin": "4103040171290",
@@ -702,8 +746,8 @@
       "name": "Sebamed Anti-Ageing Q10 Lifting Eye Cream 15ml",
       "supplierPack": "15ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7605/sebamed_anti_ageing_q10_lifting_eye_cream_15ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/anti-ageing-q10-lifting-eye-cream",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -711,7 +755,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "15ml official product title"
     },
     {
       "gtin": "4103040898104",
@@ -721,7 +766,7 @@
       "supplierPack": "200ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7601/sebamed_anti_dry_revitalizing_shampoo_200ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -729,7 +774,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/hair-care",
+      "manufacturerDiscoveryNote": "Haircare range only; exact revitalising shampoo unresolved"
     },
     {
       "gtin": "4103040908339",
@@ -739,7 +786,7 @@
       "supplierPack": "75ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7563/sebamed_cracked_heel_balm_75ml",
       "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyStatus": "OFFICIAL_RANGE_REFERENCE_EXACT_VARIANT_UNRESOLVED",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -747,7 +794,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerResearchRangeUrl": "https://www.sebamed.co.uk/collections/dry",
+      "manufacturerDiscoveryNote": "Dry skin collection only; exact 75ml heel balm unresolved"
     },
     {
       "gtin": "4103040921598",
@@ -756,8 +805,8 @@
       "name": "Sebamed Anti-Hairloss Shampoo 1L",
       "supplierPack": "1L",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7575/sebamed_anti_hairloss_shampoo_1l",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/anti-hairloss-shampoo-200ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -765,7 +814,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match only; 1L variant and hair-loss claims unverified"
     },
     {
       "gtin": "4103040923363",
@@ -774,8 +824,8 @@
       "name": "Sebamed Moisturising Lotion 750ml",
       "supplierPack": "750ml",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7560/sebamed_moisturising_lotion_750ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://www.sebamed.co.uk/products/sebamed-moisturising-body-lotion-750ml",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -783,7 +833,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "750ml product title; image description says 1000ml, verify variant"
     },
     {
       "gtin": "5060216560823",
@@ -810,8 +861,8 @@
       "name": "Skin Doctors Hair NO More Inhibitor Spray 120ml",
       "supplierPack": "120ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7408/skin_doctors_hair_no_more_inhibitor_spray_120ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/products/skin-doctors-hair-no-more-inhibitor-spray",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -819,7 +870,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; confirm 120ml and claims"
     },
     {
       "gtin": "9325740000815",
@@ -828,8 +880,8 @@
       "name": "Skin Doctors Antarctilyne Plump 3 50ml",
       "supplierPack": "50ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7403/skin_doctors_antarctilyne_plump_3_50ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/product/skin-doctors-antarctilyne-plump3/",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -837,7 +889,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; confirm 50ml exact GTIN"
     },
     {
       "gtin": "9325740000846",
@@ -846,8 +899,8 @@
       "name": "Skin Doctors (Radiance And Renew) Gamma Hydroxy 50ml",
       "supplierPack": "50ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7402/skin_doctors_radiance_and_renew_gamma_hydroxy_50ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/products/radiance-and-renew",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -855,7 +908,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Current name Radiance & Renew; 50ml family; sunscreen precaution and formula-change review"
     },
     {
       "gtin": "9325740001829",
@@ -882,8 +936,8 @@
       "name": "Skin Doctors Eyetuck 15ml",
       "supplierPack": "15ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7407/skin_doctors_eyetuck_15ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/products/eyetuck",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -891,7 +945,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "15ml family; exact barcode unverified"
     },
     {
       "gtin": "9325740003700",
@@ -954,8 +1009,8 @@
       "name": "Skin Doctors Relaxaderm Advance 30ml",
       "supplierPack": "30ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7413/skin_doctors_relaxaderm_advance_30ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/products/skin-doctors-relaxaderm-advance",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -963,7 +1018,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; 30ml and claims review"
     },
     {
       "gtin": "9325740023272",
@@ -1008,8 +1064,8 @@
       "name": "Skin Doctors SD White & Bright 50ml",
       "supplierPack": "50ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7414/skin_doctors_sd_white_bright_50ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/product/sd-white-and-bright/",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "CLAIM_OR_COSMETIC_CLASSIFICATION_REVIEW",
@@ -1017,7 +1073,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; 50ml, brightening and UV claims review"
     },
     {
       "gtin": "9325740026273",
@@ -1026,8 +1083,8 @@
       "name": "Skin Doctors Exfoliating Crystals 100ml",
       "supplierPack": "100ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7406/skin_doctors_exfoliating_crystals_100ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/products/exfoliating-crystals",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -1035,7 +1092,8 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "100ml family; use directions and current formula review"
     },
     {
       "gtin": "9325740027294",
@@ -1044,8 +1102,8 @@
       "name": "Skin Doctors PH Balancing Cleanser 100ml",
       "supplierPack": "100ML",
       "supplierCatalogueUrl": "https://www.connectivepharma.com/en/product/7412/skin_doctors_ph_balancing_cleanser_100ml",
-      "manufacturerFamilyUrl": null,
-      "manufacturerFamilyStatus": "OFFICIAL_PRODUCT_URL_NOT_FOUND",
+      "manufacturerFamilyUrl": "https://skindoctors.co.uk/product/skin-doctors-ph-balancing-cleanser/",
+      "manufacturerFamilyStatus": "PRODUCT_FAMILY_URL_NOT_GTIN_PROOF",
       "manufacturerVariantPackMatched": null,
       "manufacturerGtinIndependentlyVerified": false,
       "classReview": "ROUTINE_COSMETIC_CLASS_REVIEW",
@@ -1053,7 +1111,9 @@
       "ukPackLabelVerified": false,
       "imageRightsVerified": false,
       "vatVerified": false,
-      "paymentOfferAdmitted": false
+      "paymentOfferAdmitted": false,
+      "manufacturerDiscoveryNote": "Family match; 100ml exact barcode and current formula unverified"
     }
-  ]
+  ],
+  "discoveryUpdatedOn": "2026-11-29"
 }
