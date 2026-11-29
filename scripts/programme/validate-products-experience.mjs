@@ -11,8 +11,18 @@ const reference = "Nutraxin UK catalogue reference";
 // The approved storefront supersedes the old portfolio-first static page.
 // Keep runtime commerce fail-closed: no hard-coded prices or enabled purchase
 // buttons in the landing HTML, and every featured identity must be governed.
-if (!main.includes('id="np-products-title">Carefully selected.<br>For the everyday.</h1>')) throw new Error("Approved luxury Products heading missing.");
-if (!main.includes('id="nps-essentials"') || main.indexOf('id="nps-essentials"') >= main.indexOf('id="np-products-collections"')) throw new Error("Featured products must precede collection discovery.");
+// The owner-approved NovaBeauty signature storefront (PR #1356) places
+// curated collections and discovery ahead of the featured Nutraxin shelf.
+// Validate the approved design explicitly, not merely any nonempty heading.
+if (!/<main\b[^>]*\bdata-novabeauty-signature="2026-11-29"[^>]*>/i.test(html)) throw new Error("Approved NovaBeauty signature missing.");
+if (!main.includes('id="np-products-title">Beautifully considered.<br>Essentially yours.</h1>')) throw new Error("Approved NovaBeauty Products heading missing.");
+const editorialSections = ["np-products-collections", "nps-discovery", "nps-all-products", "nps-essentials", "nb-brands", "nps-professional"];
+let previousSectionIndex = -1;
+for (const id of editorialSections) {
+  const index = main.indexOf('id="' + id + '"');
+  if (index < 0 || index <= previousSectionIndex) throw new Error("Approved NovaBeauty section missing or out of order: " + id);
+  previousSectionIndex = index;
+}
 const featured = [...main.matchAll(/<article class="nps-product" data-nps-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
 if (featured.length !== 4 || new Set(featured.map(m=>m[1])).size !== 4) throw new Error("Expected four distinct featured products.");
 for (const [_,slug,card] of featured) {
@@ -83,4 +93,4 @@ if (priorityIndex < firstSectionIndex || priorityIndex > productsComponent.index
 }
 if (!productsComponent.includes('href="/products/nutraxin/"')) throw new Error("Corporate application uses a legacy Nutraxin route.");
 
-console.log("Products experience validation passed: approved luxury storefront, four governed featured products, 19 canonical detail routes, compatibility redirects, and fail-closed commerce.");
+console.log("Products experience validation passed: approved NovaBeauty signature storefront, four governed featured products, 19 canonical detail routes, compatibility redirects, and fail-closed commerce.");
