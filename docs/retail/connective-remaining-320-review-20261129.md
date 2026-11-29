@@ -11,15 +11,15 @@ _Review snapshot: 29 November 2026; read-only research; **not** payment admissio
 ## Review lanes (mutually exclusive)
 | Lane | Products | Meaning |
 | --- | ---: | --- |
-| Exact UK GTIN/pack independently corroborated | 7 | Manufacturer family/formula page and independent UK exact GTIN/pack reference found; current label and image rights not certified |
+| Independent exact GTIN/pack reference found | 44 | Seven UK manufacturer-plus-pack reviews, and 37 Vitabiotics cross-references; current UK labels, image rights and VAT are not certified |
 | Research work already in open PRs | 60 | 58 Sebamed/Skin Doctors in #1348 and 2 Vitabiotics in #1326; do not duplicate |
-| Manufacturer-family source available | 60 | Official family link available from supplier register; independently confirm exact formulation, pack, ingredients, warnings and VAT |
+| Manufacturer-family source available | 23 | Official family link available from supplier register; independently confirm exact formulation, pack, ingredients, warnings and VAT |
 | Supplier-only discovery | 193 | No manufacturer-family URL recorded; discover an official product source and exact pack first |
 | **Total** | **320** | None admitted to checkout by this review |
 
 The underlying 320 supplier items span 16 brands; 77 contain a manufacturer-family URL in the current source register. A manufacturer link is not the same as manufacturer label validation.
 
-## Seven new exact-pack source reconciliations
+## Seven UK manufacturer and exact-pack source reconciliations
 | GTIN | Product / pack | Manufacturer source | Independent exact-pack source |
 | --- | --- | --- | --- |
 | `5000309008108` | CENTRUM Centrum Advance 100 — 100 | https://centrum.co.uk/products/multivitamins/centrum-advance | https://openprescribing.net/dmd/ampp/7587511000001108/ |
@@ -31,6 +31,52 @@ The underlying 320 supplier items span 16 brands; 77 contain a manufacturer-fami
 | `4004148057076` | SALUS Floradix Iron Formula — 250 ML | https://floradix.co.uk/product/floradix-liquid-iron/ | https://kennedyspharmacy.com/products/floradix-liquid-iron-and-vitamin-formula-250ml |
 
 For Centrum Advance, the UK manufacturer's page discusses the product family, and UK dm+d/OpenPrescribing entries independently identify the 30, 60 and 100 tablet GTINs. For Floradix and Floravital, the UK manufacturer describes both 250ml and 500ml variants and provides formulation/directions; individual UK sellers corroborate the GTIN-to-bottle-size combinations. These are useful research advances, **not** confirmation that physical warehouse packs have been inspected or that artwork can be republished.
+
+## Additional 37 Vitabiotics GTIN-to-pack source matches
+
+These additional independent sources link exact supplier GTINs to their listed pack sizes. All 37 have an official manufacturer-family link in the supplier register; eight of those official product pages were separately opened during this review. Secondary references are research only and are **not** evidence of inspected UK stock or current product-label compliance. 33 are UK-oriented retailer/reference URLs and 4 are international or marketplace sources requiring further UK corroboration.
+
+| GTIN | Product and supplier pack | Exact-GTIN public reference |
+| --- | --- | --- |
+| `5021265220250` | Osteocare Liquid, 200ml | https://openprescribing.net/dmd/ampp/16413911000001104/ |
+| `5021265221707` | Jointace Gel, 75 ml | https://navera.co.uk/products/vitabiotics-jointace-gel-75ml |
+| `5021265222391` | Jointace Patch, 8 Patches | https://supplyclub.co.uk/products/vitabiotics-jointace-patches-8s |
+| `5021265222407` | Jointace Original, 30 Tablets | https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-jointace-original-30-tablets/ |
+| `5021265222476` | Jointace Collagen, 30 Tablets | https://www.superdrug.com/health/vitamins-supplements/joint-support/vitabiotics-jointace-collagen-tablets-30s/p/334367 |
+| `5021265222513` | Jointace Rose Hip, 30 Tablets | https://www.chemist.net/vitabiotics-jointace-rose-hip-30s-pd-12205 |
+| `5021265222544` | Jointace Max, 84 Tablets/Capsules | https://openprescribing.net/dmd/ampp/17445811000001103/ |
+| `5021265223350` | Perfectil Platinum Radiance, 60 Tablets | https://www.chemist.net/vitabiotics-perfectil-platinum-tablets-60s-pd-12195 |
+| `5021265223398` | Perfectil Skin, 56 Tablets/Capsules | https://silverlinepharm.com/product/vitabiotics-perfectil-skin-extra-support-56-tablets/ |
+| `5021265223527` | Wellman Sport, 30 Tablets | https://www.superdrug.com/health/vitamins-supplements/vitamins-for-men/vitabiotics-wellman-sport-tablets-30s/p/601829 |
+| `5021265223855` | Wellbaby Multi-vitamin Liquid, 150ml | https://www.superdrug.com/Health/c/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellbaby-natural-orange-flavour-syrup-150ml/p/232954 |
+| `5021265232062` | Pregnacare Breastfeeding, 84 Tablets | https://www.superdrug.com/health/conception/pregnancy-support/vitabiotics-pregnacare-breast-feed-84-tablets/p/285367 |
+| `5021265242252` | Diabetone Original, 30 Tablets | https://www.superdrug.com/Health/Vitamins-%2526-Supplements/Minerals/Diabetone%25C2%25AE-Original-30-Tablets/p/366801 |
+| `5021265242337` | Liverel Original, 60 Tablets | https://openprescribing.net/dmd/ampp/16252611000001109/ |
+| `5021265243396` | Menopace Night, 30 Tablets | https://www.chemist.net/vitabiotics-menopace-night-30s-pd-12199 |
+| `5021265243792` | Wellwoman Plus Omega 3-6-9, 56 Tablets/Capsules | https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-omega-3-6-9-56-tablets/p/296360 |
+| `5021265244164` | Wellman Plus Omega 3-6-9, 56 Tablets/Capsules | https://www.ebay.co.uk/p/21020021652 |
+| `5021265244423` | Feroglobin Liquid Plus, 200ml | https://kennedyspharmacy.com/products/vitabiotics-feroglobin-liquid-plus-200ml |
+| `5021265244843` | Pregnacare Max, 84 Tablets/Capsules | https://www.marksteypharmacy.co.uk/products/pregnacare-max-56-tablets-28-omega-3-capsules-84-tablets |
+| `5021265244850` | Pregnacare New Mum, 56 Tablets | https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-pregnacare-new-mum-x56/p/515550 |
+| `5021265245284` | Perfectil Max, 84 Tablets/Capsules | https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/perfectil-max-triple-active-support-84-tablets/ |
+| `5021265245949` | Menopace Max, 84 Tablets/Capsules | https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-menopace-max-84-tablets-capsules/ |
+| `5021265246298` | Wellwoman Max, 84 Tablets/Capsules | https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-max-84-tablets-capsules/p/471316 |
+| `5021265246342` | Wellbaby Vitamin D Drops, 30ml | https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/wellbaby-vit-d-drops/p/471312 |
+| `5021265246359` | Cardioace Max, 84 Capsules | https://www.chemist.net/vitabiotics-cardioace-max-capsules-84s-pd-20654 |
+| `5021265246441` | Wellkid Immune Chewable, 30 Chewable Tablets | https://psalmonica.com/vitabiotics-wellkid-immune-chewable-30-tablets/ |
+| `5021265246694` | Pregnacare Liquid, 200ml | https://lirpharmacy.com/products/vitabiotics-pregnacare-liquid-200ml |
+| `5021265247318` | Wellteen Her, 30 Tablets | https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-her-30-tablets/p/762271 |
+| `5021265247325` | Wellteen Him, 30 Tablets | https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-him-30-tablets/p/762274 |
+| `5021265247332` | Wellteen Her Plus, 56 Tablets/Capsules | https://navera.co.uk/products/vitabiotics-wellteen-her-plus-56-tablets |
+| `5021265247349` | Wellteen Him Plus, 56 Tablets/Capsules | https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-wellteen-him-plus-56-tablets-capsules/ |
+| `5021265247394` | Wellkid Soft Jelly Pastilles, 30 Jelly Pastilles / Orange | https://www.ebay.co.uk/p/28030001579 |
+| `5021265250592` | Pregnacare Conception, 30 Tablets | https://www.savers.co.uk/health-wellbeing/vitamins-supplements/womens-vitamins/vitabiotics-pregnacare-conception-30s/p/492191 |
+| `5021265251117` | Neuromind Plus, 56 Tablets/Capsules | https://www.ebay.com/p/14045540227 |
+| `5021265251292` | Pregnacare Conception Max, 84 Tablets/capsules | https://sianwholesale.com/vitabiotics-pregnacare-conception-max-tablets-capsules-84.html |
+| `5021265251858` | Feroglobin Baby Drops, 30ml | https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops |
+| `5021265252480` | Perfectil Biotherapy Body Oil, 125ml | https://mysupplementshop.co.uk/collections/perfectil/products/vitabiotics-perfectil-biotherapy-body-oil-type-women |
+
+**Targeted historical batch review:** A [22 January 2024 Lithuanian food-safety notice](https://vmvt.lrv.lt/media/viesa/saugykla/2024/3/vhq-NiksAHo.pdf) identifies Pregnacare Before Conception GTIN `5021265250592`, batch `159380` (expiry 31 January 2025) and titanium dioxide E171. It does **not** establish a current UK recall; confirm current UK formulation and stock batch before admitting this item.
 
 ## Admission blockers remain product-specific
 1. Verify current UK pack/label against each GTIN and collect required ingredients/allergens, directions and warnings.
