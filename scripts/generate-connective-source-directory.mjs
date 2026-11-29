@@ -266,6 +266,51 @@ if (!existsSync(path(sourceFile))) {
       manufacturerInfo.set(entry.ean,entry);
     }
   }
+  // Exact manufacturer GTIN and ingredient-reference details are research
+  // material only. They can never create a retail offer or certify a UK label.
+  const valupakOnline = new Map();
+  const valupakOnlineFile = 'src/content/connective-valupak-manufacturer-online-ingredients-20261129.json';
+  if (existsSync(path(valupakOnlineFile))) {
+    const ingredientData = JSON.parse(read(valupakOnlineFile));
+    assert(ingredientData.schema === 'novapharm.connective.valupak-online-ingredients.v1' &&
+      ingredientData.notRetailApproval === true && Array.isArray(ingredientData.products),
+      'Invalid Valupak manufacturer reference scope');
+    if (process.env.NPR_SOURCE_TEST !== '1') {
+      assert.equal(ingredientData.products.length, 13, 'Incomplete exact-GTIN Valupak ingredient cohort');
+    }
+    const evidenceFile = 'docs/retail/connective-valupak-17-online-label-evidence-20261129.json';
+    assert(existsSync(path(evidenceFile)), 'Official Valupak GTIN evidence missing');
+    const evidence = JSON.parse(read(evidenceFile));
+    assert(evidence.schema === 'novapharm.connective.valupak-online-label-evidence.v1' &&
+      Array.isArray(evidence.records), 'Invalid Valupak evidence');
+    const matched = new Map(evidence.records.filter(r =>
+      r.unitAndPackReviewStatus === 'GTIN_PACK_MATCHED').map(r => [r.gtin, r]));
+    for (const entry of ingredientData.products) {
+      assert(entry && !valupakOnline.has(entry.gtin), 'Duplicate Valupak manufacturer reference');
+      const original = products.find(p => p.ean === entry.gtin);
+      const barcodeEvidence = matched.get(entry.gtin);
+      assert(original && original.brand === 'VALUPAK' &&
+        original.classificationReview !== 'medicine_class_review' &&
+        original.name === entry.name && original.pack === entry.pack,
+        'Valupak record changed Robbie supplier product identity');
+      assert(barcodeEvidence && barcodeEvidence.officialManufacturerUrl === entry.manufacturerUrl,
+        'Valupak manufacturer GTIN/pack not independently corroborated');
+      assert(safeUrl(entry.manufacturerUrl, 'manufacturer') &&
+        new URL(entry.manufacturerUrl).hostname === 'valupak.co.uk',
+        'Valupak manufacturer URL not official');
+      assert(entry.manufacturerBarcodeAndPackMatched === true &&
+        entry.currentPhysicalPackLabelVerified === false &&
+        entry.mandatoryDirectionsAndWarningsVerified === false &&
+        entry.retailOfferApproved === false,
+        'Valupak research cannot assert pack or payment eligibility');
+      assert(typeof entry.ingredientSummary === 'string' &&
+        entry.ingredientSummary.length >= 40 &&
+        entry.ingredientSummary.length <= 550,
+        'Incomplete Valupak ingredient summary');
+      valupakOnline.set(entry.gtin, entry);
+    }
+  }
+
   // Commercial editorial priority only: order the Vicks source collection first.
   // This changes neither regulated product eligibility nor AWS payment admission.
   const groups = [...brands.values()].sort((a,b)=>{
@@ -316,6 +361,7 @@ if (!existsSync(path(sourceFile))) {
   for (const p of remaining) {
     const route=collectionRoute+p.ean+'/';
     const label=manufacturerInfo.get(p.ean);
+    const valupakIngredient=valupakOnline.get(p.ean);
     const officialReference=reviewedSources.get(p.ean);
     const manufacturerInformation=officialReference
       ? '<section class="npr-wrap npr-section npr-official-manufacturer-reference">'+
@@ -326,7 +372,9 @@ if (!existsSync(path(sourceFile))) {
       : '';
 
     const labelNotice=label
-      ? `<p class="npr-reference" data-npr-order-notice>Manufacturer's online product information, reviewed 26 November 2026. The current UK pack label is not yet certified. Online ordering is not available for this item yet.</p>`
+      ? `<p class="npr-reference" data-npr-order-notice>Manufacturer's online product information has been reviewed. The current UK pack label is not yet certified. Online ordering is not available for this item yet.</p>`
+      : valupakIngredient
+      ? `<p class="npr-reference" data-npr-order-notice>Manufacturer online ingredients are available for reference only. Current UK pack label, complete directions, warnings and checkout eligibility remain unverified. Not available to order online.</p>`
       : `<p class="npr-reference" data-npr-order-notice>Full ingredients, directions, warnings and final ordering terms must be confirmed on this page before checkout is available.</p>`;
     const labelDetails=label
       ? `<section class="npr-wrap npr-section npr-source-manufacturer-details" aria-labelledby="manufacturer-info-heading"><h2 id="manufacturer-info-heading">Manufacturer information</h2>`+
@@ -335,6 +383,11 @@ if (!existsSync(path(sourceFile))) {
         `<h3>Directions</h3><p>${escapeHtml(label.directions)}</p>`+
         `<h3>Precautions</h3><p>${escapeHtml(label.precautions)}</p>`+
         `<p class="npr-reference">Check the actual packaging before use.</p></section>`
+      : '';
+    const valupakDetails=valupakIngredient
+      ? `<section class="npr-wrap npr-section npr-source-manufacturer-details" aria-label="Valupak online ingredient reference"><h2>Manufacturer ingredient reference</h2>`+
+        `<p>${escapeHtml(valupakIngredient.ingredientSummary)}</p>`+
+        `<p class="npr-reference">This is a summary of the manufacturer's online formula, not a full UK product label. Product-specific directions, mandatory warnings, current physical pack and retail approval have not been verified. Refer to the actual supplied packaging before use.</p></section>`
       : '';
     // Sourcing URLs are validation inputs, not customer destinations. All
     // purchases use the existing NovaPharm retail bag and approved offer path.
@@ -352,7 +405,7 @@ if (!existsSync(path(sourceFile))) {
       `<p>Pack: ${escapeHtml(p.pack)} · Brand: ${escapeHtml(p.brand)} · GTIN: ${escapeHtml(p.ean)}</p>`+
       `<p>All available products are ordered directly from NovaPharm Healthcare through our secure checkout.</p>`+
       `<a href="${collectionRoute}" class="npr-card-action">Explore more products <span aria-hidden="true">→</span></a></section>`+
-      labelDetails+manufacturerInformation+`</main>`;
+      labelDetails+valupakDetails+manufacturerInformation+`</main>`;
     const schema={'@context':'https://schema.org','@type':'Product','@id':baseUrl+route+'#product',name:p.name,gtin13:p.ean,brand:{'@type':'Brand',name:p.brand},url:baseUrl+route};
     metadataPage(shell, route, `${p.name} | NovaPharm Healthcare`, `${p.brand} ${p.name}. ${p.pack}. Source-backed UK product reference.`,main,{script:'/assets/js/nutraxin-retail-store.js',schema});
   }
