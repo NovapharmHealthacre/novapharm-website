@@ -581,3 +581,10 @@ body[data-route="/products/"] .np-store{font-family:var(--np-type-ui,-apple-syst
 .np-store .nps-logo-attribution{text-align:left;margin:4px 0 0;font-size:11px}
 @media(max-width:640px){.np-store .nps-brand-grid[data-nps-brand-logo-directory]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 0}.np-store .nps-brand-grid .nps-brand-mark{min-height:94px;padding:8px}.np-store .nps-brand-grid .nps-brand-mark>img{max-width:100%;max-height:44px}.np-store .nps-brand-grid .nps-brand-mark--salus>img,.np-store .nps-brand-grid .nps-brand-mark--seven-seas>img,.np-store .nps-brand-grid .nps-brand-mark--vicks>img{max-height:60px}.np-store .nps-brand-grid .nps-brand-mark--vitabiotics>img{max-height:76px}}
 @media(prefers-reduced-motion:reduce){.np-store .nps-brand-grid .nps-brand-mark,.np-store .nps-brand-grid .nps-brand-mark>img{transition:none}.np-store .nps-brand-grid .nps-brand-mark:hover>img{transform:none}}
+
+/* Health and wellbeing uses the Products storefront components, not a second design system. */
+.nps-health-store{background:#fff;color:#0B0B0E;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.nps-health-store .nps-discovery h1{font-size:clamp(30px,3.5vw,44px);line-height:1.12;letter-spacing:-.04em;font-weight:600;margin:0 0 16px}
+.nps-health-store .nps-collection-intro{color:#525156;margin:0 0 24px}
+.nps-health-store .nps-discovery{padding-bottom:48px}
+.nps-health-store [data-nps-collection-ui] .nps-shop-nav{scroll-margin-top:100px}

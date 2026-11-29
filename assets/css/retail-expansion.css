@@ -69,3 +69,6 @@
 .npr-main .npr-guide-price span{display:block;margin-top:5px;color:#53535a;font-size:12px;font-weight:400;letter-spacing:normal;line-height:1.55}
 .npr-main .npr-card-copy .npr-guide-price{margin:6px 0 14px;font-size:clamp(18px,1.6vw,21px)}
 @media(max-width:600px){.npr-main .npr-guide-price{font-size:22px}.npr-main .npr-card-copy .npr-guide-price{font-size:18px}}
+
+/* Brand-filtered collection hides unrelated navigation and promotional content. */
+.npr-main .npr-categories[hidden],.npr-main [data-npr-vicks-spotlight][hidden]{display:none!important}
