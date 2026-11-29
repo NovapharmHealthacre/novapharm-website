@@ -5,6 +5,7 @@
  * No prices, warehouse availability, Add-to-Bag controls or medicine claims are
  * generated until the authoritative catalogue/checkout has approved an offer.
  */
+import { addSharedHealthStorefront } from './shared-health-storefront.mjs';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -90,6 +91,7 @@ function metadataPage(shell, route, title, description, main, {indexable=false, 
   html = html.replace('</head>', extra+'</head>');
   assert.equal((html.match(/<main\b/gi)||[]).length, 1, 'Duplicate main landmark');
   assert.equal((html.match(/<h1\b/gi)||[]).length, 1, 'Expected one H1');
+  if(route===collectionRoute) html=addSharedHealthStorefront(html);
   write(route.slice(1)+'index.html', html);
 }
 
@@ -190,7 +192,7 @@ if (!existsSync(path(sourceFile))) {
       assert(html.includes('</main>'), 'Approved collection main missing');
       html=html.replace('</main>', '<!-- npr-additional-reference-start --><div data-npr-additional-reference>'+vicksSpotlight+groupHtml+'</div><!-- npr-additional-reference-end --></main>');
     }
-    write(target,html);
+    write(target,html.includes('</head>')?addSharedHealthStorefront(html):html);
   } else {
     metadataPage(shell, collectionRoute, 'Health and wellbeing products | NovaPharm Healthcare',
       `Browse ${products.length} health and wellbeing products by brand and product name.`, intro, {indexable:true,

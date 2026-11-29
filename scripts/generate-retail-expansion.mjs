@@ -1,3 +1,4 @@
+import { addSharedHealthStorefront } from './shared-health-storefront.mjs';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -66,6 +67,7 @@ function page(route,title,description,main,seo=null){
  html=head+html.slice(headEnd);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.equal((html.match(/<main\b/g)||[]).length,1);
+ if(route==='/products/health-and-wellbeing/') html=addSharedHealthStorefront(html);
  write(route.slice(1)+'index.html',html);
 }
 const products=JSON.parse(read('assets/data/nutraxin-retail-catalogue.json')).products;
