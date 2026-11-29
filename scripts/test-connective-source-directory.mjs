@@ -200,3 +200,53 @@ test('approved catalogue keeps the exact live offer slot without publishing Vick
  assert(generator.includes("'+noCurrentOffer+'<a class="));
  assert(generator.includes('data-npr-retail-sku="NP-CP-'));
 });
+
+
+test('owner-final GTIN manufacturer reference is shown only on unapproved source pages, without a payable offer',()=>{
+ const product={...p2,brand:'VITABIOTICS'};
+ const f=fixture([p1,product]);
+ try{
+  f.put('docs/retail/connective-remaining-320-review-20261129.json',JSON.stringify({
+   schema:'novapharm.connective.remaining-320-review.v1',
+   records:[{gtin:product.ean,name:product.name,brand:product.brand,supplierPack:product.pack,
+    canonicalGtinSource:'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER',
+    canonicalGtinStatus:'OWNER_FINAL_CONFIRMED_2026_11_29',
+    manufacturerFamilyUrl:'https://www.vitabiotics.com/products/pregnacare-original-tablets'}]
+  }));
+  const result=f.run();assert.equal(result.status,0,result.stderr);
+  const page=f.read('products/health-and-wellbeing/'+product.ean+'/index.html');
+  assert(page.includes('View manufacturer product information'));
+  assert(page.includes('href="https://www.vitabiotics.com/products/pregnacare-original-tablets"'));
+  assert(page.includes('rel="noopener noreferrer"'));
+  assert(page.includes('data-npr-retail-sku="NP-CP-'+product.ean+'"'));
+  assert(page.includes('before checkout is available'));
+  assert(!page.includes('Add to Bag'));
+  assert(!page.includes('grossMinor'));
+  assert(!page.includes('availableQuantity'));
+  const other=f.read('products/health-and-wellbeing/'+p1.ean+'/index.html');
+  assert(!other.includes('View manufacturer product information'));
+ }finally{f.dispose();}
+});
+test('manufacturer research rejects unknown GTIN, altered Robbie identity and off-brand links',()=>{
+ const product={...p2,brand:'VITABIOTICS'};
+ for(const override of [
+  {gtin:'5021265220175'},
+  {canonicalGtinSource:'MANUFACTURER_INFERRED'},
+  {manufacturerFamilyUrl:'https://malicious.example.com/product'},
+  {supplierPack:'500 tablets'}
+ ]){
+  const f=fixture([p1,product]);
+  try{
+   f.put('docs/retail/connective-remaining-320-review-20261129.json',JSON.stringify({
+    schema:'novapharm.connective.remaining-320-review.v1',
+    records:[{gtin:product.ean,name:product.name,brand:product.brand,supplierPack:product.pack,
+     canonicalGtinSource:'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER',
+     canonicalGtinStatus:'OWNER_FINAL_CONFIRMED_2026_11_29',
+     manufacturerFamilyUrl:'https://www.vitabiotics.com/products/pregnacare-original-tablets',
+     ...override}]
+   }));
+   const result=f.run();
+   assert.notEqual(result.status,0,'Unsafe manufacturer research should fail closed');
+  }finally{f.dispose();}
+ }
+});
