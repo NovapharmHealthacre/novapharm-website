@@ -130,3 +130,45 @@ test("Private Connective offer import rejects unverified commercial and stock ev
  const result=spawn(process.execPath,[script,"--self-test"],{encoding:"utf8"});
  assert.equal(result.status,0,result.stdout+result.stderr);
 });
+
+test("Brand logos use stable collection filters and exact catalogue brand matching",async()=>{
+ const {matchesCollectionBrand,matchesCollectionProduct}=await import("../assets/js/connective-collection-search.js");
+ const {readFileSync}=await import("node:fs");
+ const brands=["biogaia","bioglan","centrum","salus","seven-seas","vicks","vitabiotics"];
+ for(const path of ["../src/content/products-editorial.html","../products/index.html"]){
+  const html=readFileSync(new URL(path,import.meta.url),"utf8");
+  for(const brand of brands){
+   assert(html.includes('href="/products/health-and-wellbeing/?brand='+brand+'" class="nps-brand-mark'));
+  }
+  assert(html.includes('href="/products/nutraxin/" class="nps-brand-mark'));
+ }
+ for(const brand of brands){
+  for(const other of brands){
+   assert.equal(matchesCollectionBrand(other.toUpperCase().replaceAll("-"," "),brand),other===brand);
+  }
+ }
+ assert(matchesCollectionBrand("SALUS","salus"));
+ assert(!matchesCollectionBrand("VICKS","vick"));
+ assert(!matchesCollectionBrand("VITABIOTICS","vicks"));
+ assert(matchesCollectionBrand("CENTRUM",""));
+ assert(matchesCollectionProduct("SALUS Floradix Herb Tea","floradix"));
+});
+test("Brand-only catalogue hides unrelated cards in mixed approved and source groups",async()=>{
+ const {initializeCollection}=await import("../assets/js/connective-collection-search.js");
+ const makeCard=(brand,name)=>({hidden:false,querySelector:s=>({textContent:s.endsWith(".npr-kicker")?brand:brand+" "+name})});
+ const vicks=makeCard("VICKS","Menthol"),centrum=makeCard("CENTRUM","Advance"),other=makeCard("VICKS","VapoRub"),salus=makeCard("SALUS","Floradix");
+ const makeGroup=cards=>({hidden:false,querySelectorAll:()=>cards,querySelector:()=>({textContent:""})});
+ const groups=[makeGroup([vicks,centrum]),makeGroup([other]),makeGroup([salus])];
+ const input={value:"",addEventListener:(event,fn)=>{input.update=fn;}},heading={},empty={},nav={},spotlight={},status={insertAdjacentElement:(where,link)=>{status.link=link;}};
+ const doc={querySelector:s=>({"[data-npr-collection-query]":input,"[data-npr-collection-status]":status,"[data-npr-collection-empty]":empty,".npr-main h1":heading}[s]),querySelectorAll:s=>s==="[data-npr-collection-section]"?groups:[nav,spotlight],createElement:()=>({})};
+ initializeCollection(doc,"?brand=vicks");
+ assert.equal(heading.textContent,"Vicks products.");
+ assert.equal(status.textContent,"Showing 2 products");
+ assert.equal(status.link.href,"/products/health-and-wellbeing/");
+ assert(!vicks.hidden && !other.hidden && centrum.hidden && salus.hidden);
+ assert(groups[2].hidden && nav.hidden && spotlight.hidden);
+ input.value="menthol";input.update();
+ assert(!vicks.hidden && other.hidden && centrum.hidden && groups[1].hidden);
+ assert.equal(status.textContent,"Showing 1 of 2 matching products");
+ input.value="no match";input.update();assert.equal(empty.hidden,false);
+});
