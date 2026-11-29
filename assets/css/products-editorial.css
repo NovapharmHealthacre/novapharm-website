@@ -588,3 +588,53 @@ body[data-route="/products/"] .np-store{font-family:var(--np-type-ui,-apple-syst
 .nps-health-store .nps-collection-intro{color:#525156;margin:0 0 24px}
 .nps-health-store .nps-discovery{padding-bottom:48px}
 .nps-health-store [data-nps-collection-ui] .nps-shop-nav{scroll-margin-top:100px}
+
+/* NovaBeauty signature retail: owner-approved vector, restrained editorial
+   composition. Scoped to the consumer landing; commerce data remains untouched. */
+.np-store[data-novabeauty-signature]{--nb-ivory:#F8F7F3;--nb-ink:#0B0B0E;--nb-line:#DEDCD5;--nb-crimson:#9D1B32}
+.np-store[data-novabeauty-signature] .nb-masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:29px 21px}
+.np-store[data-novabeauty-signature] .nb-wordmark{display:block;width:min(440px,62%);flex-shrink:0;line-height:0}
+.np-store[data-novabeauty-signature] .nb-wordmark svg{display:block;width:100%;height:auto}
+.np-store[data-novabeauty-signature] .nb-masthead-actions{display:flex;align-items:center;gap:clamp(12px,2.1vw,32px)}
+.np-store[data-novabeauty-signature] .nb-masthead-actions a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:14px;color:var(--nb-ink);text-decoration:none;white-space:nowrap}
+.np-store[data-novabeauty-signature] .nb-masthead-actions a:hover,.np-store[data-novabeauty-signature] .nb-retail-nav a:hover{color:var(--nb-crimson);text-decoration:underline;text-underline-offset:5px}
+.np-store[data-novabeauty-signature] .nb-retail-nav{display:flex;justify-content:space-between;gap:8px 22px;border-bottom:0;flex-wrap:wrap;padding-block:0 12px}
+.np-store[data-novabeauty-signature] .nb-retail-nav a{font-size:14px;margin:0;white-space:nowrap;min-height:44px}
+.np-store[data-novabeauty-signature] .nb-intro-band{background:var(--nb-ivory);text-align:center;padding:13px 20px;border-block:1px solid #EFEEE9;font-size:13px;color:#525156}
+.np-store[data-novabeauty-signature] .nps-hero{display:flex;flex-direction:column;gap:0;width:100%;padding:clamp(42px,6vw,90px) 0 0;margin:0;background:var(--nb-ivory);text-align:center}
+.np-store[data-novabeauty-signature] .nps-hero-copy{width:min(960px,calc(100% - 36px));margin:0 auto;padding:0}
+.np-store[data-novabeauty-signature] .nps-kicker{letter-spacing:.17em;font-size:11px;font-weight:500}
+.np-store[data-novabeauty-signature] .nps-hero h1{font-size:clamp(44px,6.5vw,96px);letter-spacing:-.058em;line-height:1.04;font-weight:500;margin:20px auto}
+.np-store[data-novabeauty-signature] .nps-hero-copy>p:not(.nps-kicker){font-size:clamp(16px,1.65vw,21px);margin:0 auto 18px;max-width:46ch;line-height:1.6}
+.np-store[data-novabeauty-signature] .nb-editorial-link{background:transparent;color:var(--nb-ink);border:0;border-bottom:1px solid #77716b;padding:7px 0;gap:10px;min-height:44px;font-weight:500}
+.np-store[data-novabeauty-signature] .nb-editorial-link:hover{background:transparent;color:var(--nb-crimson);border-color:var(--nb-crimson)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage{width:min(1100px,100%);height:clamp(250px,35vw,480px);aspect-ratio:auto;margin:18px auto 0;min-height:0}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage::before{inset:0;background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage::after{height:12%;background:#EAE7DF}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero{inset:0 6% 7%;gap:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero>picture>img:not(:only-child){width:100%;left:0;height:100%;object-fit:contain;object-position:center bottom;transform:none}
+.np-store[data-novabeauty-signature] h2{font-size:clamp(30px,3.6vw,52px);font-weight:500;letter-spacing:-.045em}
+.np-store[data-novabeauty-signature] #np-products-collections{background:#fff;padding-block:clamp(48px,6vw,90px)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-grid{gap:clamp(18px,3vw,44px)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-art{background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-white-gallery{background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] .nps-discovery{padding-block:38px 28px;border-top:1px solid var(--nb-line)}
+.np-store[data-novabeauty-signature] .nps-featured,.np-store[data-novabeauty-signature] .nps-brands{padding-block:clamp(44px,5vw,80px)}
+.np-store[data-novabeauty-signature] .nps-filter-row>label>select{border-radius:0;border-color:var(--nb-line)}
+.np-store[data-novabeauty-signature] .nps-category-tabs>button[aria-pressed="true"]{background:var(--nb-ink);color:#fff}
+.np-store[data-novabeauty-signature] .nps-product h3,.np-store[data-novabeauty-signature] .nps-catalogue-item h3{font-weight:500}
+.np-store[data-novabeauty-signature] .nps-product-actions .nps-outline,.np-store[data-novabeauty-signature] .nps-catalogue-item .nps-outline{border-color:#BDBAB3}
+.np-store[data-novabeauty-signature] .nps-outline:hover{background:var(--nb-ink);color:#fff;border-color:var(--nb-ink)}
+.np-store[data-novabeauty-signature] .nps-packshot,.np-store[data-novabeauty-signature] .nps-catalogue-item .nps-catalogue-photo{background:#fff}
+.np-store[data-novabeauty-signature] .nps-approach h2{font-weight:450;max-width:820px;margin-inline:auto;text-wrap:balance}
+.np-store[data-novabeauty-signature] #nps-discovery,.np-store[data-novabeauty-signature] #nb-brands{scroll-margin-top:112px}
+@media(max-width:640px){
+ .np-store[data-novabeauty-signature] .nb-masthead{align-items:flex-start;flex-direction:column;gap:5px;padding-block:19px 8px}
+ .np-store[data-novabeauty-signature] .nb-wordmark{width:min(100%,320px)}
+ .np-store[data-novabeauty-signature] .nb-masthead-actions{justify-content:space-between;width:100%}
+ .np-store[data-novabeauty-signature] .nb-retail-nav{justify-content:flex-start;gap:0 16px;padding-bottom:5px}
+ .np-store[data-novabeauty-signature] .nb-retail-nav a{font-size:13px}
+ .np-store[data-novabeauty-signature] .nps-hero h1{font-size:clamp(36px,9vw,56px)}
+ .np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage{height:clamp(160px,58vw,285px)}
+ .np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero{inset:2% 3% 8%}
+}

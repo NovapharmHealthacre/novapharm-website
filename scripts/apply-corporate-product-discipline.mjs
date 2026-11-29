@@ -67,7 +67,7 @@ const globalNavigation = [
   ["Capabilities", "/capabilities/", "capabilities"],
   ["Distribution", "/distribution/", "distribution"],
   ["Oncology", "/oncology/", "oncology"],
-  ["Products", "/products/", "products"],
+  ["NovaBeauty", "/products/", "products"],
   ["Intelligence", "/technology/", "intelligence"],
   ["Insights", "/news-insights/", "insights"],
   ["Contact", "/contact/", "contact"],
@@ -98,9 +98,9 @@ const megaNavigation = {
     ["Connect", [["Discuss an opportunity", "/contact/?enquiry=Oncology"]]]
   ],
   products: [
-    ["Explore products", [["Products overview", "/products/"], ["Nutraxin", "/products/nutraxin/"], ["ESCO Anand", "/products/esco/"], ["Strategic portfolio", "/products/strategic-portfolio/"]]],
-    ["Discover", [["Oncology", "/oncology/"], ["Market access", "/services/"]]],
-    ["Partner", [["Distribution enquiries", "/contact/?enquiry=Distribution"], ["Business account", "/account-application/"]]]
+    ["Explore NovaBeauty", [["NovaBeauty and Healthcare", "/products/"], ["Shop all products", "/products/#nps-all-products"], ["Beauty", "/products/nutraxin/collagen/"], ["Health & wellbeing", "/products/health-and-wellbeing/"], ["Gifts & collections", "/corporate-gifts/"]]],
+    ["Discover our brands", [["Nutraxin", "/products/nutraxin/"], ["Vitabiotics", "/products/health-and-wellbeing/?brand=vitabiotics"], ["Centrum", "/products/health-and-wellbeing/?brand=centrum"], ["View all brands", "/products/#nb-brands"]]],
+    ["Professional & customer care", [["ESCO Anand", "/products/esco/"], ["Strategic portfolio", "/products/strategic-portfolio/"], ["My account", "/products/nutraxin/account/"], ["Track your order", "/products/track/"], ["Customer care", "/contact/"], ["Business account", "/account-application/"]]]
   ],
   intelligence: [
     ["Explore", [["NovaPharm Intelligence", "/technology/"], ["The Medicines Terminal", "/technology/#intelligence-platform"], ["NOVA & PANDORA", "/technology/#intelligence-ecosystem"]]],
