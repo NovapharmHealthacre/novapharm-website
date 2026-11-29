@@ -151,6 +151,107 @@ test('source catalogue rejects unsafe external links and invalid GTIN rather tha
  }
 });
 
+// Preserve every historical production-approved identity, but allow new
+// individually approved consumer products when the owner manifest agrees.
+const connectiveApprovedBaseline = Object.freeze([
+ '4004148013010',
+ '4004148013041',
+ '4004148013058',
+ '4004148013072',
+ '4004148013102',
+ '4004148013119',
+ '4004148013140',
+ '4004148013164',
+ '4004148013171',
+ '4004148013188',
+ '4004148013195',
+ '4004148013201',
+ '4004148013270',
+ '4004148013294',
+ '4004148043116',
+ '4030300022736',
+ '4030300022743',
+ '4030300022750',
+ '4030300023108',
+ '4030300573016',
+ '4030300573313',
+ '4103040003188',
+ '4103040004932',
+ '4103040036308',
+ '5010058089785',
+ '5010058089792',
+ '5021265220076',
+ '5021265220175',
+ '5021265220403',
+ '5021265221004',
+ '5021265221202',
+ '5021265221226',
+ '5021265221301',
+ '5021265221424',
+ '5021265221509',
+ '5021265221608',
+ '5021265221806',
+ '5021265222506',
+ '5021265222551',
+ '5021265222605',
+ '5021265222902',
+ '5021265223305',
+ '5021265223510',
+ '5021265223534',
+ '5021265224081',
+ '5021265227396',
+ '5021265243341',
+ '5021265243372',
+ '5021265243389',
+ '5021265244072',
+ '5021265244157',
+ '5021265244447',
+ '5021265245611',
+ '5021265247400',
+ '5021265248223',
+ '5021265249282',
+ '5021265249305',
+ '5021265251025',
+ '5021265251124',
+ '5060062999488',
+ '5060062999518',
+ '5060216565309',
+ '8001090507747',
+ '8700216455107',
+ '8700216455152',
+]);
+function assertApprovedCatalogueParity(approved, owner, source) {
+ const byId=new Map(approved.map(p=>[p.ean,p]));
+ const sourceById=new Map(source.products.map(p=>[p.ean,p]));
+ const manifest=new Set(owner.approvedGtins);
+ assert.equal(byId.size,approved.length,'Duplicate approved GTIN');
+ assert.equal(manifest.size,owner.approvedGtins.length,'Duplicate owner-approved GTIN');
+ assert.deepEqual([...manifest].sort(),[...byId.keys()].sort(),'Owner manifest and approved catalogue differ');
+ assert(connectiveApprovedBaseline.every(gtin=>byId.has(gtin)),
+  'A previously approved Connective GTIN was removed');
+ for(const p of approved){
+  const original=sourceById.get(p.ean);
+  assert(original && original.classificationReview!=='medicine_class_review',
+   'Unknown or regulated GTIN in consumer approval');
+  assert(p.identityConfirmed===true && p.imageRightsConfirmed===true && p.publicListingApproved===true,
+   'Catalogue eligibility flags missing');
+ }
+ return byId;
+}
+test('approval parity permits an eligible 66th GTIN but rejects removals, mismatches and regulated additions',()=>{
+ const approved=connectiveApprovedBaseline.map(ean=>({ean,identityConfirmed:true,imageRightsConfirmed:true,publicListingApproved:true}));
+ const candidate={ean:'5024874016535',identityConfirmed:true,imageRightsConfirmed:true,publicListingApproved:true};
+ const source={products:[...approved,candidate].map(p=>({ean:p.ean,classificationReview:'routine_class_review'}))};
+ const expanded=[...approved,candidate];
+ const owner={approvedGtins:expanded.map(p=>p.ean)};
+ assert.equal(assertApprovedCatalogueParity(expanded,owner,source).size,66);
+ assert.throws(()=>assertApprovedCatalogueParity(expanded.slice(1),{approvedGtins:owner.approvedGtins.slice(1)},source),/previously approved/);
+ assert.throws(()=>assertApprovedCatalogueParity(expanded,{approvedGtins:connectiveApprovedBaseline},source),/manifest/);
+ assert.throws(()=>assertApprovedCatalogueParity(expanded,owner,{products:source.products.map(p=>p.ean===candidate.ean?{...p,classificationReview:'medicine_class_review'}:p)}),/regulated/);
+ assert.throws(()=>assertApprovedCatalogueParity([...approved,{...candidate,publicListingApproved:false}],owner,source),/eligibility/);
+ assert.throws(()=>assertApprovedCatalogueParity([...expanded,candidate],owner,source),/Duplicate/);
+});
+
 test('nine approved Vicks consumer units preserve exact 20 percent VAT and do not include regulated products',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url));
  const load=(p)=>JSON.parse(readFileSync(join(root,p),'utf8'));
@@ -160,12 +261,8 @@ test('nine approved Vicks consumer units preserve exact 20 percent VAT and do no
  const guide=load('assets/data/connective-owner-price-guide.json');
  const review=load('docs/retail/vicks-nine-owner-uk-retail-review-20261128.json');
  assert.equal(source.products.length,395);
- assert.equal(approved.length,65);
- assert.equal(owner.approvedGtins.length,65);
  assert.equal(review.records.length,9);
- const byId=new Map(approved.map(p=>[p.ean,p]));
- assert.equal(byId.size,65);
- assert.deepEqual([...owner.approvedGtins].sort(),[...byId.keys()].sort());
+ const byId=assertApprovedCatalogueParity(approved,owner,source);
  const approvedVicks=approved.filter(p=>p.brand==='VICKS');
  assert.equal(approvedVicks.length,9);
  for(const entry of review.records){
