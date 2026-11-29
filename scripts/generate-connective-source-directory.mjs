@@ -177,6 +177,42 @@ if (!existsSync(path(sourceFile))) {
     }
   }
 
+  // Source-only skincare research from an earlier reviewed PR, merged without
+  // publishing its historical guide prices.  A product-family page is never an
+  // assertion that the manufacturer's page shows this supplier's exact barcode.
+  const cosmeticsFile = 'src/content/connective-cosmetics-supplier-source-review-20261129.json';
+  if (existsSync(path(cosmeticsFile))) {
+    const data = JSON.parse(read(cosmeticsFile));
+    assert.equal(data.schema,'novapharm.connective.cosmetics-supplier-source-review.v1',
+      'Unknown skincare research schema');
+    assert.equal(data.ownerGtinDecision,'ROBBIE_CONNECTIVE_FINAL','Wrong supplier GTIN authority');
+    assert(Array.isArray(data.records),'Skincare source records missing');
+    if(process.env.NPR_SOURCE_TEST !== '1') assert.equal(data.records.length,58,'Incomplete 58-supplier skincare research');
+    const found = new Set();
+    for(const r of data.records) {
+      assert(r && typeof r.gtin==='string' && !found.has(r.gtin),'Duplicate skincare GTIN');
+      found.add(r.gtin);
+      const parent = products.find(p=>p.ean===r.gtin);
+      assert(parent && parent.classificationReview!=='medicine_class_review' &&
+        parent.name===r.name && parent.brand===r.brand && parent.pack===r.supplierPack &&
+        r.sku==='NP-CP-'+r.gtin,'Skincare research identity mismatch');
+      assert(['SEBAMED','SKIN DOCTORS'].includes(r.brand),'Unrecognised skincare manufacturer');
+      assert(r.publicationApproved===false && r.ukPackLabelVerified===false &&
+        r.imageRightsVerified===false && r.vatVerified===false && r.paymentOfferAdmitted===false,
+        'Skincare research must not assert retail approval');
+      if(!r.manufacturerFamilyUrl)continue;
+      const u=new URL(r.manufacturerFamilyUrl);
+      assert(safeUrl(r.manufacturerFamilyUrl,'manufacturer') &&
+        allowedManufacturerHosts[r.brand]?.includes(u.hostname),
+        'Untrusted skincare manufacturer source '+r.gtin);
+      // The canonical 320-GTIN register takes precedence over supplementary PR
+      // research; only supply a missing official manufacturer-family reference.
+      if(!reviewedSources.has(r.gtin)) reviewedSources.set(r.gtin,{
+        url:r.manufacturerFamilyUrl,kind:'PRODUCT_FAMILY'
+      });
+    }
+  }
+
   const brands = new Map();
   for (const p of remaining) {
     const normalizedBrand = p.brand.toLocaleLowerCase('en-GB');
@@ -186,8 +222,14 @@ if (!existsSync(path(sourceFile))) {
   // Only source-linked, manufacturer-online information is shown here.
   // It is not evidence of checked physical pack labels, image rights, prices or stock.
   const manufacturerInfo = new Map();
-  const labelFile = 'src/content/connective-first-seven-manufacturer-info.json';
-  if (existsSync(path(labelFile))) {
+  // Reviewed online product information extends beyond the first seven records.
+  // These are source references, never evidence of an inspected current UK pack.
+  const labelFiles = [
+    'src/content/connective-first-seven-manufacturer-info.json',
+    'src/content/connective-two-manufacturer-online-details-20261127.json'
+  ];
+  for (const labelFile of labelFiles) {
+    if (!existsSync(path(labelFile))) continue;
     const labels = JSON.parse(read(labelFile));
     assert(labels.schema === 'novapharm-connective-manufacturer-online-reference-v1' &&
       labels.notLicenceEvidence === true && labels.requiresPackReview === true &&
