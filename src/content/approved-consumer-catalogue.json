@@ -1038,5 +1038,37 @@
     "identityConfirmed": true,
     "imageRightsConfirmed": true,
     "publicListingApproved": true
+  },
+  {
+    "ean": "5021265222407",
+    "description": "Food supplement with glucosamine, chondroitin, turmeric, ginger, vitamins and minerals. 30 tablets, 15 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF. Manufacturer's current online formula and exact GTIN/pack corroborated by UK retailer.",
+    "ingredients": "Glucosamine sulphate potassium chloride (CRUSTACEANS), maltodextrin, chondroitin sulphate sodium (FISH), microcrystalline cellulose (bulking agent), tablet coating (hydroxypropyl methylcellulose, polydextrose, medium-chain triglycerides, glycerin, calcium carbonate and copper chlorophyllin colours), ascorbic acid, silicon dioxide, stearic acid and magnesium stearate (anti-caking agents), D-alpha tocopheryl succinate (SOYA), turmeric extract, cyanocobalamin, zinc sulphate, manganese sulphate, cholecalciferol (DL-alpha tocopherol antioxidant), ginger root extract, copper sulphate, folic acid, sodium selenate. Per two tablets: glucosamine sulphate 2KCl 1000 mg (glucosamine 592 mg), chondroitin sulphate 400 mg, turmeric equivalent 2000 mg (49 mg extract; 46 mg curcuminoids), ginger equivalent 80 mg, vitamin D3 20 µg (400% NRV), E 40 mg α-TE (333%), C 60 mg (75%), folic acid 400 µg (200%), B12 20 µg (800%), zinc 10 mg (100%), copper 1000 µg (100%), manganese 4 mg (200%), selenium 120 µg (218%).",
+    "directions": "Adults: take two tablets daily with the main meal. Swallow whole using water or a cold drink; do not chew. Do not exceed the recommended daily amount.",
+    "warnings": "Contains CRUSTACEANS, FISH and SOYA; the manufacturing site may also handle nuts. Avoid if allergic to any ingredient. Adults only. Seek advice from a doctor or pharmacist before use if pregnant, breastfeeding, diabetic, taking anticoagulants, under medical supervision, affected by epilepsy or food allergies. Do not use alongside another Jointace supplement. Keep dry below 25°C and out of children's reach. Supplements are not a replacement for a varied, balanced diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Jointace Original",
+    "pack": "30 Tablets",
+    "category": "Joint & Bone Health",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265222407/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
+  },
+  {
+    "ean": "5021265222476",
+    "description": "Food supplement with type II collagen, glucosamine, chondroitin, ginger, vitamins and minerals. 30 tablets, 15 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF. Manufacturer's current online formulation; check actual packaging before use.",
+    "ingredients": "Glucosamine sulphate potassium chloride (CRUSTACEANS), maltodextrin, type II collagen, microcrystalline cellulose (bulking agent), chondroitin sulphate sodium (FISH), coating (hydroxypropyl methylcellulose, glycerin, polydextrose, talc, medium-chain triglycerides, calcium carbonate and iron oxide colours), ascorbic acid, silicon dioxide, stearic acid and magnesium stearate (anti-caking agents), D-alpha tocopheryl acid succinate (SOYA), cyanocobalamin, zinc sulphate, manganese sulphate, cholecalciferol (DL-alpha tocopherol antioxidant), dried ginger root extract, copper sulphate, folic acid, sodium selenate. Per two tablets: type II collagen complex 300 mg, glucosamine sulphate 2KCl 1000 mg (glucosamine 592 mg), chondroitin sulphate 100 mg, vitamin D3 20 µg (400% NRV), E 40 mg α-TE (333%), C 60 mg (75%), folic acid 400 µg (200%), B12 20 µg (800%), zinc 10 mg (100%), copper 1000 µg (100%), manganese 4 mg (200%), selenium 120 µg (218%), ginger equivalent 80 mg.",
+    "directions": "Adults: two tablets daily with the main meal, swallowed whole using water or a cold drink. Do not chew or exceed the recommended daily amount.",
+    "warnings": "Contains CRUSTACEANS, FISH and SOYA; the manufacturing site may also handle nuts. Avoid if allergic to any ingredient. Adults only. Seek advice from a doctor or pharmacist before use if pregnant, breastfeeding, diabetic, taking anticoagulants, under medical supervision, affected by epilepsy or food allergies. Do not use alongside another Jointace supplement. Keep dry below 25°C and out of children's reach. Supplements are not a replacement for a varied, balanced diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Jointace Collagen",
+    "pack": "30 Tablets",
+    "category": "Joint & Bone Health",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265222476/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
   }
 ]

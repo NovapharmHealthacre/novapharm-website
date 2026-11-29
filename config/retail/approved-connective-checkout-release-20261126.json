@@ -2,7 +2,7 @@
   "schema": "novapharm.retail-owner-release.v1",
   "approvedOn": "2026-11-28",
   "approval": "granted",
-  "scope": "sixty-five-reviewed-supplier-backed-consumer-offers",
+  "scope": "sixty-seven-reviewed-supplier-backed-consumer-offer-candidates",
   "checkoutApiOrigin": "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com",
   "checkoutCollection": "/products/health-and-wellbeing/",
   "sharedBag": "/products/nutraxin/bag/",
@@ -49,6 +49,8 @@
     "5021265221509",
     "5021265221608",
     "5021265221806",
+    "5021265222407",
+    "5021265222476",
     "5021265222506",
     "5021265222551",
     "5021265222605",
@@ -79,5 +81,5 @@
     "8700216455152"
   ],
   "publicationAttempt": 26,
-  "publicationFix": "Owner-requested live-only price display; preserve all 65 reviewed GTINs and the existing independent checkout, medicines, account and outbound email gates"
+  "publicationFix": "Preserve 65 approved products; two additional owner-authorised non-medicine catalogue entries from exact-GTIN manufacturer online evidence. Separate production offer admission required."
 }
