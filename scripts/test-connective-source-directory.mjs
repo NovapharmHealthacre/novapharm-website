@@ -351,3 +351,34 @@ test('skincare source review uses exact Robbie GTINs and only official manufactu
   }finally{f.dispose();}
  }
 });
+
+
+test('reviewed supplier GTIN can graduate into approved catalogue without failing the frozen 320-cohort guard',()=>{
+ const makeReview=ean=>{
+  const p=ean===p1.ean?p1:p2;
+  return {gtin:ean,brand:p.brand,name:p.name,supplierPack:p.pack,
+   canonicalGtinSource:'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER',
+   canonicalGtinStatus:'OWNER_FINAL_CONFIRMED_2026_11_29'};
+ };
+ for(const missing of [false,true]){
+  const f=fixture();
+  try{
+   const approved='products/health-and-wellbeing/'+p2.ean+'/index.html';
+   const approvedPage='<main><h1>Approved '+p2.name+'</h1><div data-npr-retail-sku="NP-CP-'+p2.ean+'"></div></main>';
+   f.put(approved,approvedPage);
+   f.put('products/health-and-wellbeing/index.html','<main><h1>Approved collection</h1></main>');
+   f.put('src/content/approved-consumer-catalogue.json',JSON.stringify([{ean:p2.ean}]));
+   f.put('docs/retail/connective-remaining-320-review-20261129.json',JSON.stringify({
+    schema:'novapharm.connective.remaining-320-review.v1',
+    records:missing?[makeReview(p2.ean)]:[makeReview(p1.ean),makeReview(p2.ean)]
+   }));
+   const out=f.run();
+   if(missing){assert.notEqual(out.status,0,'Missing unapproved GTIN must fail closed');continue;}
+   assert.equal(out.status,0,out.stderr);
+   assert.equal(f.read(approved),approvedPage,'Existing approved checkout page was overwritten');
+   const browse=f.read('products/health-and-wellbeing/'+p1.ean+'/index.html');
+   assert(browse.includes('data-npr-retail-sku="NP-CP-'+p1.ean+'"'));
+   assert(browse.includes('Online ordering is not available')||browse.includes('before checkout is available'));
+  }finally{f.dispose();}
+ }
+});
