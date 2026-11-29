@@ -57,7 +57,17 @@ function locsFromSitemap(xml) {
     throw Error("Unexpected unpaired sitemap tags");
   return locs;
 }
-export function validateCommerceSitemap(xml,register) {
+export function approvedRetailRoutes(catalogue) {
+  if(!Array.isArray(catalogue))throw Error("Invalid approved retail catalogue");
+  const ids=new Set();
+  for(const p of catalogue){
+    if(!p||!/^\d{13}$/.test(p.ean)||ids.has(p.ean)||p.publicListingApproved!==true||p.identityConfirmed!==true||p.imageRightsConfirmed!==true||
+      !["food_supplement","cosmetic","consumer_non_medicinal"].includes(p.productClass))throw Error("Invalid approved retail route");
+    ids.add(p.ean);
+  }
+  return ["/pharmacy-partners/",...(ids.size?["/products/health-and-wellbeing/",...[...ids].map(id=>"/products/health-and-wellbeing/"+id+"/")]:[])];
+}
+export function validateCommerceSitemap(xml,register,approvedRetailCatalogue=null) {
   if(typeof xml!=="string" || xml.length>1000000 ||
      !xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') ||
      !xml.includes("</urlset>") || !Array.isArray(register) || register.length<50)
@@ -69,7 +79,7 @@ export function validateCommerceSitemap(xml,register) {
       throw Error("Invalid approved canonical source");
     return x.canonical;
   });
-  for(const route of GENERATED_INDEXABLE_ROUTES){
+  for(const route of [...GENERATED_INDEXABLE_ROUTES,...(approvedRetailCatalogue===null?[]:approvedRetailRoutes(approvedRetailCatalogue))]){
     const canonical=BASE+route;
     if(!approved.includes(canonical))approved.push(canonical);
   }
