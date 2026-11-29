@@ -79,6 +79,10 @@ test("approved catalogue emits crawlable product content and never fabricates an
    assert(collection.includes('data-npr-collection-section'));
    assert(collection.includes('data-npr-retail-sku="NP-CP-4006381333931"'));
    assert(collection.includes('connective-collection-search.js'));
+   assert(collection.includes('data-nps-collection-ui hidden'));
+   for(const key of ['brand','category','format','availability','price','sort'])assert(collection.includes('data-nps-filter="'+key+'"'));
+   assert(collection.includes('data-nps-quick') && collection.includes('data-nps-bag'));
+   assert.equal((collection.match(/<h1\b/g)||[]).length,1);
    const landing=get("products/index.html");
    assert(landing.includes('href="/products/health-and-wellbeing/"'));
    assert(html.includes("Fixture warnings"));
@@ -171,4 +175,24 @@ test("Brand-only catalogue hides unrelated cards in mixed approved and source gr
  assert(!vicks.hidden && other.hidden && centrum.hidden && groups[1].hidden);
  assert.equal(status.textContent,"Showing 1 of 2 matching products");
  input.value="no match";input.update();assert.equal(empty.hidden,false);
+});
+
+test("Shared health storefront retains each generated product exactly once with no invented offers",async()=>{
+ const {collectionDiscoveryRecords}=await import("../assets/js/nutraxin-retail-store.js");
+ const makeCard=(gtin,brand,name)=>({querySelector:s=>({
+   "a.npr-card-link":{getAttribute:()=>"/products/health-and-wellbeing/"+gtin+"/"},
+   ".npr-card-copy h3":{textContent:name},
+   ".npr-card-copy .npr-kicker":{textContent:brand},
+   ".npr-pack-size":{textContent:"30 tablets"},
+   "img":{getAttribute:()=>"/assets/media/products/example.webp"}
+ }[s])});
+ const first=makeCard("4006381333931","VICKS","Example"),second=makeCard("4004148013010","SALUS","Tea");
+ const group=(id,cards)=>({id,querySelector:()=>({textContent:"Vitamins"}),querySelectorAll:()=>cards});
+ const top={querySelectorAll:()=>[group("category-0",[first]),group("brand-0",[first,second])]};
+ const rows=collectionDiscoveryRecords(top,{products:[]});
+ assert.equal(rows.length,2);
+ assert.equal(rows[0].category,"Vitamins");
+ assert.equal(rows[1].category,"Health & wellbeing");
+ assert(rows.every(p=>p.price===null&&p.buy===false));
+ assert.equal(rows[1].brand,"SALUS");
 });
