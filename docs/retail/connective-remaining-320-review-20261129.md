@@ -14,8 +14,8 @@ _Review snapshot: 29 November 2026; read-only research; **not** payment admissio
 | Independent exact GTIN/pack reference found | 44 | Seven UK manufacturer-plus-pack reviews, and 37 Vitabiotics cross-references; current UK labels, image rights and VAT are not certified |
 | Research work already in open PRs | 60 | 58 Sebamed/Skin Doctors in #1348 and 2 Vitabiotics in #1326; do not duplicate |
 | Manufacturer-family source available | 23 | Official family link available from supplier register; independently confirm exact formulation, pack, ingredients, warnings and VAT |
-| Official manufacturer product-family pages discovered | 93 | Manufacturer product-family reference found; exact current UK pack and label still require review |
-| Official manufacturer range/category discovered | 100 | Brand category/range found; exact variant and current GTIN still require matching |
+| Official manufacturer product-family pages discovered | 99 | Manufacturer product-family reference found; exact current UK pack and label still require review |
+| Official manufacturer range/category discovered | 94 | Brand category/range found; exact variant and current GTIN still require matching |
 | **Total** | **320** | None admitted to checkout by this review |
 
 The underlying 320 supplier items span 16 brands; 77 contain a manufacturer-family URL in the current source register. A manufacturer link is not the same as manufacturer label validation.
@@ -36,7 +36,7 @@ This owner choice **settles which GTIN NovaPharm uses**; it does not independent
 
 ## Official manufacturer discovery — completed for the former 193 source-only records
 
-Every one of these **193 GTINs now has an identified official brand site**. Research found an official manufacturer product-family page for **93**, and an official brand category or range page for the other **100**. None remains at brand-homepage-only discovery. Each link, disposition and GTIN is tracked under `officialManufacturerDiscovery` in the JSON register. These sources establish where to conduct manufacturer review; an official category page is **not** proof of a current exact SKU.
+Every one of these **193 GTINs now has an identified official brand site**. Research found an official manufacturer product-family page for **99**, and an official brand category or range page for the other **94**. None remains at brand-homepage-only discovery. Each link, disposition and GTIN is tracked under `officialManufacturerDiscovery` in the JSON register. These sources establish where to conduct manufacturer review; an official category page is **not** proof of a current exact SKU.
 
 | Official brand | Supplier GTINs | Product-family page | Official category/range | Brand catalogue |
 | --- | ---: | ---: | ---: | --- |
@@ -53,7 +53,7 @@ Every one of these **193 GTINs now has an identified official brand site**. Rese
 | SFI HEALTH | 9 | 9 | 0 | https://www.equazen.co.uk/products/ |
 | VALUPAK | 42 | 11 | 31 | https://valupak.co.uk/ |
 | WASSEN | 4 | 4 | 0 | https://wassen.com/collections/all |
-| **Total** | **193** | **93** | **100** | 13 official brand websites |
+| **Total** | **193** | **99** | **94** | 13 official brand websites |
 
 ### Manufacturer barcode and supplier pack-size findings
 
@@ -80,11 +80,26 @@ Manufacturer pages yielded eight **matching exact GTIN plus supplier unit-size c
 
 The [Promensil manufacturer](https://promensil.co.uk/faqs/) explicitly describes its Cooling Spray as a **medical device**, not simply an ordinary cosmetic or food supplement. Its supplier GTIN `5060216562643` requires a device-specific classification check. Salus St John's Wort GTINs `4004148013157` and `4006309024231` also remain flagged for category and interaction/warnings review.
 
+### Additional six official Valupak barcode reconciliations
+
+The manufacturer's own UK product pages independently show the exact Robbie GTINs below. Five also match the declared unit size and form, while one requires final packaging-presentation verification. Ingredient signals are recorded in the structured register; the source pages do not independently certify all directions, warnings or the current warehouse pack.
+
+| Final Robbie GTIN | Manufacturer product and count | Official source | Review |
+| --- | --- | --- | --- |
+| `5024874015057` | Vitamin C Chewable 80mg, 60 | https://valupak.co.uk/product/vp057/ | Barcode/count match; aspartame warning wording to check |
+| `5024874015071` | Vitamin E 100IU, 30 | https://valupak.co.uk/product/vp071/ | Barcode/count match |
+| `5024874015088` | Selenium & ACE, 30 | https://valupak.co.uk/product/vp088/ | Barcode/count match |
+| `5024874015101` | Calcium & Vitamin D, 30 | https://valupak.co.uk/product/vp101/ | Barcode/count match |
+| `5024874016771` | Vitamin C Chewable 500mg, 30 | https://valupak.co.uk/product/vp771/ | Barcode/count match |
+| `5024874017242` | Glucosamine & Vitamin C 1500mg, 30 blister tablets | https://valupak.co.uk/product/vp242/ | Barcode and count match; blister packaging and crustacean allergen labelling require review |
+
+**Current official barcode evidence:** 13 exact barcode and supplier pack matches, one barcode/quantity match awaiting presentation confirmation, three known manufacturer/supplier pack-description conflicts. The owner's rule to retain Robbie's GTIN remains in force for every item.
+
 ### Remaining work after manufacturer source discovery
 
-- **93** product-family matches: check exact current GTIN-to-pack consistency, label ingredients/allergens/directions/warnings, UK class/VAT and rights to use images.
-- **100** range-level matches: identify the precise current manufacturer product variation, or record an unavailable/discontinued exact pack, before the same label review.
-- **11** Valupak manufacturer barcode checks now recorded: eight exact GTIN/pack matches and three pack mismatches. **Do not promote a mismatch into payment admission.**
+- **99** product-family matches: check exact current GTIN-to-pack consistency, label ingredients/allergens/directions/warnings, UK class/VAT and rights to use images.
+- **94** range-level matches: identify the precise current manufacturer product variation, or record an unavailable/discontinued exact pack, before the same label review.
+- **17** Valupak manufacturer barcode checks now recorded: 13 exact GTIN/pack matches, one exact barcode and tablet quantity pending presentation confirmation, and three pack-description mismatches. **Do not promote a mismatch into payment admission.**
 - Existing 44 corroborations, 60 open-PR research records, and 23 other manufacturer-family candidates retain their independent review lanes.
 
 The output is research evidence, not a blanket manufacturer approval, a warehouse stock audit, a tax ruling or a new `RETAIL#APPROVED` offer. No private trade prices are published in this report.
