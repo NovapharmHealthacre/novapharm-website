@@ -22,6 +22,7 @@ const routes = [
   { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
+  { path: "/products/health-and-wellbeing/5021265223305/", name: "novabeauty-perfectil-detail", required: "Perfectil Original" },
   { path: "/products/nutraxin/bag/", name: "nutraxin-bag", required: "Your Bag." },
   { path: "/products/esco/", name: "esco-collection", required: "ESCO" },
   { path: "/products/marketplace/", name: "marketplace", required: "Everything, together." },
@@ -620,6 +621,16 @@ for (const [engineName, browserType] of engines) {
               assert.ok(await page.locator("footer a[href='/our-story/']").count());
             }
             await assertLayout(page, `${engineName} ${viewport.name} ${route.path}`);
+            if (route.name === "novabeauty-perfectil-detail") {
+              const detailLabel = engineName+" "+viewport.name+" Perfectil";
+              assert.equal(await page.locator('main[data-novabeauty-product-detail="approved"] .nbp-masthead').count(),1,detailLabel+": single NovaBeauty masthead");
+              assert.equal(await page.locator('.nx-store-topbar:visible,.npr-sticky:visible').count(),0,detailLabel+": duplicated navigation or purchase panel");
+              assert.equal(await page.locator('.npr-detail-hero [data-npr-retail-sku="NP-CP-5021265223305"]').count(),1,detailLabel+": original primary commerce host");
+              assert.ok(await page.locator('.nbp-information-grid .nbp-safety-copy').isVisible(),detailLabel+": product warnings must remain visible");
+              assert.ok(await page.locator('.nbp-multibrand-related .npr-card').count()>0,detailLabel+": related product fallback missing");
+              const columns=await page.locator('.npr-detail-hero').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+              assert.equal(columns,viewport.width<=900?1:2,detailLabel+": responsive hero columns");
+            }
             await assertFooterHeadings(page, `${engineName} ${viewport.name} ${route.path}`);
             if (route.name === "home" && viewport.name !== "tablet-768") {
               await page.emulateMedia({ contrast: "more" });

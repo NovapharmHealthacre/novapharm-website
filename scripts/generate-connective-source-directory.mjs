@@ -401,10 +401,10 @@ if (!existsSync(path(sourceFile))) {
       `<p>Part of NovaPharm's health and wellbeing collection.</p>`+
       labelNotice+`<div data-npr-retail-sku="NP-CP-${escapeHtml(p.ean)}"></div>`+
       `<div class="npr-source-links">${shoppingLinks}</div></div></section>`+
-      `<section class="npr-wrap npr-section"><h2>Product information</h2>`+
-      `<p>Pack: ${escapeHtml(p.pack)} · Brand: ${escapeHtml(p.brand)} · GTIN: ${escapeHtml(p.ean)}</p>`+
+      `<section class="npr-wrap npr-section nbp-overview"><div><p class="nbp-kicker">The details</p><h2>About this product.</h2>`+
       `<p>All available products are ordered directly from NovaPharm Healthcare through our secure checkout.</p>`+
-      `<a href="${collectionRoute}" class="npr-card-action">Explore more products <span aria-hidden="true">→</span></a></section>`+
+      `<a href="${collectionRoute}" class="npr-card-action">Explore more products <span aria-hidden="true">→</span></a></div>`+
+      `<div><p class="nbp-kicker">Product specifications</p><h2>At a glance.</h2><dl class="nbp-facts"><div><dt>Pack</dt><dd>${escapeHtml(p.pack)}</dd></div><div><dt>Brand</dt><dd>${escapeHtml(p.brand)}</dd></div><div><dt>GTIN</dt><dd>${escapeHtml(p.ean)}</dd></div></dl></div></section>`+
       labelDetails+valupakDetails+manufacturerInformation+`</main>`;
     const schema={'@context':'https://schema.org','@type':'Product','@id':baseUrl+route+'#product',name:p.name,gtin13:p.ean,brand:{'@type':'Brand',name:p.brand},url:baseUrl+route};
     metadataPage(shell, route, `${p.name} | NovaPharm Healthcare`, `${p.brand} ${p.name}. ${p.pack}. Source-backed UK product reference.`,main,{script:'/assets/js/nutraxin-retail-store.js',schema});
