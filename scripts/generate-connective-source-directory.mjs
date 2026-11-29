@@ -122,6 +122,61 @@ if (!existsSync(path(sourceFile))) {
     assert(existsSync(path(collectionRoute.slice(1)+'index.html')), 'Approved collection not generated');
   }
   const remaining = products.filter(p=>!approvedIds.has(p.ean));
+  // Every research-only supplier page may link to the matching official
+  // manufacturer source; a source link is not approval to sell or reuse images.
+  // The research register contains no supplier prices and must not be used to
+  // construct a payable offer or extend the existing retail manifest.
+  const reviewFile = 'docs/retail/connective-remaining-320-review-20261129.json';
+  const reviewedSources = new Map();
+  const allowedManufacturerHosts = {
+    BIOGAIA:['uk.biogaia.com'],
+    BIOGLAN:['bioglan.co.uk','www.bioglan.co.uk'],
+    CENTRUM:['centrum.co.uk','www.centrum.co.uk'],
+    EFAMOL:['www.efamol.com','efamol.com'],
+    HALIBORANGE:['www.haliborange.com','haliborange.com'],
+    HEALTHBIOTICS:['www.healthbiotics.co.uk','healthbiotics.co.uk','www.minadex.co.uk','www.califig.com'],
+    PROMENSIL:['promensil.co.uk','www.promensil.co.uk'],
+    SALUS:['floradix.co.uk','www.floradix.co.uk','www.salus-haus.com'],
+    SAMBUCOL:['sambucol.co.uk','www.sambucol.co.uk'],
+    'SEVEN SEAS':['seven-seas.co.uk','www.seven-seas.co.uk','origprod.seven-seas.co.uk'],
+    'SFI HEALTH':['www.equazen.co.uk','equazen.co.uk'],
+    VALUPAK:['valupak.co.uk','www.valupak.co.uk'],
+    WASSEN:['wassen.com','www.wassen.com'],
+    VITABIOTICS:['www.vitabiotics.com','vitabiotics.com'],
+    SEBAMED:['www.sebamed.co.uk','sebamed.co.uk'],
+    'SKIN DOCTORS':['skindoctors.co.uk','www.skindoctors.co.uk','skindoctors.com.au','www.skindoctors.com.au']
+  };
+  if (existsSync(path(reviewFile))) {
+    const review = JSON.parse(read(reviewFile));
+    assert.equal(review.schema,'novapharm.connective.remaining-320-review.v1','Unexpected manufacturer review schema');
+    assert(Array.isArray(review.records),'Manufacturer review records missing');
+    const expected = new Set(remaining.filter(p=>p.classificationReview!=='medicine_class_review').map(p=>p.ean));
+    if(process.env.NPR_SOURCE_TEST !== '1') {
+      assert.equal(expected.size,320,'Research-only GTIN set must be exactly 320');
+      assert.equal(review.records.length,320,'Research register must reconcile all 320 GTINs');
+    }
+    for(const r of review.records) {
+      assert(r && expected.has(r.gtin) && !reviewedSources.has(r.gtin),'Unexpected or duplicate manufacturer research GTIN');
+      assert.equal(r.canonicalGtinSource,'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER','Never override owner-selected supplier GTIN');
+      assert.equal(r.canonicalGtinStatus,'OWNER_FINAL_CONFIRMED_2026_11_29','Research GTIN has not been owner confirmed');
+      const original=products.find(p=>p.ean===r.gtin);
+      assert(original && original.name===r.name && original.brand===r.brand && original.pack===r.supplierPack,
+        'Research GTIN and supplier product/pack identity disagree');
+      let url=r.officialManufacturerDiscovery?.officialProductFamilyUrl ||
+        r.manufacturerFamilyUrl || r.ukManufacturerFormulaReference ||
+        r.officialManufacturerDiscovery?.officialRangeUrl ||
+        r.officialManufacturerDiscovery?.officialBrandCatalogueUrl || '';
+      if(url) {
+        const u=new URL(url);
+        assert(safeUrl(url,'manufacturer') && allowedManufacturerHosts[r.brand]?.includes(u.hostname),
+          'Untrusted official brand source: '+r.gtin);
+        const direct=Boolean(r.officialManufacturerDiscovery?.officialProductFamilyUrl ||
+          r.manufacturerFamilyUrl || r.ukManufacturerFormulaReference);
+        reviewedSources.set(r.gtin,{url,kind:direct?'PRODUCT_FAMILY':'RANGE_ONLY'});
+      }
+    }
+  }
+
   const brands = new Map();
   for (const p of remaining) {
     const normalizedBrand = p.brand.toLocaleLowerCase('en-GB');
@@ -201,6 +256,15 @@ if (!existsSync(path(sourceFile))) {
   for (const p of remaining) {
     const route=collectionRoute+p.ean+'/';
     const label=manufacturerInfo.get(p.ean);
+    const officialReference=reviewedSources.get(p.ean);
+    const manufacturerInformation=officialReference
+      ? '<section class="npr-wrap npr-section npr-official-manufacturer-reference">'+
+        '<h2>Manufacturer information source</h2>'+
+        '<p class="npr-reference">This link is an independent product research reference. The current UK product pack, all mandatory label information, image rights, price, VAT and ordering eligibility have not yet been confirmed.</p>'+
+        '<a class="npr-card-action" href="'+escapeHtml(officialReference.url)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+
+        (officialReference.kind==='PRODUCT_FAMILY'?'View manufacturer product information':'Browse official manufacturer range')+'</a></section>'
+      : '';
+
     const labelNotice=label
       ? `<p class="npr-reference" data-npr-order-notice>Manufacturer's online product information, reviewed 26 November 2026. The current UK pack label is not yet certified. Online ordering is not available for this item yet.</p>`
       : `<p class="npr-reference" data-npr-order-notice>Full ingredients, directions, warnings and final ordering terms must be confirmed on this page before checkout is available.</p>`;
@@ -228,7 +292,7 @@ if (!existsSync(path(sourceFile))) {
       `<p>Pack: ${escapeHtml(p.pack)} · Brand: ${escapeHtml(p.brand)} · GTIN: ${escapeHtml(p.ean)}</p>`+
       `<p>All available products are ordered directly from NovaPharm Healthcare through our secure checkout.</p>`+
       `<a href="${collectionRoute}" class="npr-card-action">Explore more products <span aria-hidden="true">→</span></a></section>`+
-      labelDetails+`</main>`;
+      labelDetails+manufacturerInformation+`</main>`;
     const schema={'@context':'https://schema.org','@type':'Product','@id':baseUrl+route+'#product',name:p.name,gtin13:p.ean,brand:{'@type':'Brand',name:p.brand},url:baseUrl+route};
     metadataPage(shell, route, `${p.name} | NovaPharm Healthcare`, `${p.brand} ${p.name}. ${p.pack}. Source-backed UK product reference.`,main,{script:'/assets/js/nutraxin-retail-store.js',schema});
   }
