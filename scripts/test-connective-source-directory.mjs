@@ -370,10 +370,10 @@ test('reviewed supplier GTIN can graduate into approved catalogue without failin
    f.put('src/content/approved-consumer-catalogue.json',JSON.stringify([{ean:p2.ean}]));
    f.put('docs/retail/connective-remaining-320-review-20261129.json',JSON.stringify({
     schema:'novapharm.connective.remaining-320-review.v1',
-    records:missing?[makeReview(p2.ean)]:[makeReview(p1.ean),makeReview(p2.ean)]
+    records:missing?[{...makeReview(p1.ean),gtin:'9999999999999'},makeReview(p2.ean)]:[makeReview(p1.ean),makeReview(p2.ean)]
    }));
    const out=f.run();
-   if(missing){assert.notEqual(out.status,0,'Missing unapproved GTIN must fail closed');continue;}
+   if(missing){assert.notEqual(out.status,0,'Unknown research GTIN must fail closed');continue;}
    assert.equal(out.status,0,out.stderr);
    assert.equal(f.read(approved),approvedPage,'Existing approved checkout page was overwritten');
    const browse=f.read('products/health-and-wellbeing/'+p1.ean+'/index.html');
