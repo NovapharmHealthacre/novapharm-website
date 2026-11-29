@@ -1,0 +1,77 @@
+/* NovaBeauty signature detail system: consumer pages only. */
+[data-novabeauty-product-detail]{--nbp-ivory:#F8F7F3;--nbp-ink:#0B0B0E;--nbp-line:#DEDCD5;--nbp-muted:#5D5A55;background:#fff;color:var(--nbp-ink)}
+[data-novabeauty-product-detail] .nbp-wrap{width:min(calc(100% - 48px),1240px);margin-inline:auto}
+[data-novabeauty-product-detail] .nbp-masthead{background:#fff;border-bottom:1px solid var(--nbp-line)}
+[data-novabeauty-product-detail] .nbp-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:24px 14px}
+[data-novabeauty-product-detail] .nbp-logo{display:block;width:min(360px,60%);line-height:0}
+[data-novabeauty-product-detail] .nbp-logo svg{width:100%;height:auto;display:block}
+[data-novabeauty-product-detail] .nbp-tools,[data-novabeauty-product-detail] .nbp-nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,32px);flex-wrap:wrap}
+[data-novabeauty-product-detail] .nbp-tools a,[data-novabeauty-product-detail] .nbp-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--nbp-ink);text-decoration:none}
+[data-novabeauty-product-detail] .nbp-nav{padding-block:0 5px}
+[data-novabeauty-product-detail] .nbp-tools a:hover,[data-novabeauty-product-detail] .nbp-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-novabeauty-product-detail] .nbp-kicker,[data-novabeauty-product-detail] .nbp-card-brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nbp-muted);font-weight:500}
+[data-novabeauty-product-detail] .nbp-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+[data-novabeauty-product-detail] .nbp-card{display:flex;flex-direction:column;min-width:0}
+[data-novabeauty-product-detail] .nbp-card-photo{display:grid;place-items:center;aspect-ratio:1;background:var(--nbp-ivory);overflow:hidden;padding:clamp(10px,2vw,24px);text-decoration:none}
+[data-novabeauty-product-detail] .nbp-card-photo img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}
+[data-novabeauty-product-detail] .nbp-card h3{font-size:clamp(15px,1.5vw,20px);line-height:1.35;font-weight:500;margin:6px 0;letter-spacing:-.02em}
+[data-novabeauty-product-detail] .nbp-card h3 a{color:inherit;text-decoration:none}
+[data-novabeauty-product-detail] .nbp-card-brand{margin:16px 0 0}
+[data-novabeauty-product-detail] .nbp-card-pack{color:var(--nbp-muted);font-size:14px;margin:0 0 14px}
+[data-novabeauty-product-detail] .nbp-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--nbp-line);margin-top:auto;min-height:44px;font-size:14px}
+[data-novabeauty-product-detail] .nbp-image-identity{text-align:center;font-size:18px;color:var(--nbp-muted)}
+[data-novabeauty-product-detail] .nbp-related-heading h2{margin:10px 0 22px}
+[data-novabeauty-product-detail] .nbp-zoom{display:block;position:absolute;right:14px;bottom:14px;padding:12px;background:#fff;color:var(--nbp-ink);border:1px solid var(--nbp-line);font-size:12px;text-decoration:none}
+[data-novabeauty-product-detail] :is(a,button,summary,select):focus-visible{outline:2px solid #9D1B32;outline-offset:4px}
+/* Nutraxin: retain the existing selectors and purchase/print contract. */
+@media screen{
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-hero{padding-block:16px 36px;min-height:0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-hero-grid{align-items:start;gap:clamp(24px,5vw,72px)}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-visual{position:relative;border:0;border-radius:0;box-shadow:none;background:var(--nbp-ivory);min-height:0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-copy h1{font-size:clamp(32px,4.1vw,58px);font-weight:500;line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-copy .npd-eyebrow{color:var(--nbp-muted);letter-spacing:.14em}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-copy .nx-store-panel{margin-block:20px;padding-block:16px 0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-meta{margin-block:18px}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-section{padding-block:clamp(28px,4vw,48px);min-height:0;margin-block:0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-section-soft{background:var(--nbp-ivory)}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-section h2{font-size:clamp(24px,3.1vw,38px);font-weight:500;line-height:1.2;letter-spacing:-.035em;margin:0 0 16px}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-evidence{gap:clamp(24px,5vw,72px)}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-evidence .npd-notice{border:0;border-top:1px solid var(--nbp-line);border-radius:0;background:transparent;box-shadow:none;margin:0;padding:16px 0;color:var(--nbp-ink)}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-evidence .npd-notice strong{font-weight:500;font-size:15px}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-product-evidence .npd-notice p{color:var(--nbp-muted);font-size:14px;line-height:1.65;margin:8px 0 0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-nutraxin-answers .npd-answer{margin:0;padding:0;border-bottom:1px solid var(--nbp-line)}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;min-height:48px;padding:12px 0}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer summary::-webkit-details-marker{display:none}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer summary::after{content:"+";font-size:22px;font-weight:300}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer[open] summary::after{content:"−"}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer h3{margin:0;font-size:16px;font-weight:500}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-answer p{margin:0 0 16px;color:var(--nbp-muted);line-height:1.65}
+body[data-page="product-portfolio/nutraxin"] .npd-product-detail[data-novabeauty-product-detail] .npd-final{background:var(--nbp-ivory)}
+/* Approved and reference-only multibrand pages share the same rhythm. */
+.npr-main[data-novabeauty-product-detail] .npr-detail-hero{padding-block:20px 40px;gap:clamp(24px,5vw,72px);align-items:start}
+.npr-main[data-novabeauty-product-detail] .npr-detail-copy{position:static}
+.npr-main[data-novabeauty-product-detail] .npr-detail-copy h1{font-size:clamp(32px,4.1vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.12}
+.npr-main[data-novabeauty-product-detail] .npr-hero-media,.npr-main[data-novabeauty-product-detail] .npr-image-link{border-radius:0;background:var(--nbp-ivory);box-shadow:none}
+.npr-main[data-novabeauty-product-detail] .npr-section{padding-block:clamp(28px,4vw,48px);min-height:0}
+.npr-main[data-novabeauty-product-detail] .npr-section h2{font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:-.035em}
+.npr-main[data-novabeauty-product-detail] .npr-section h3{font-weight:500;margin:24px 0 8px}
+.npr-main[data-novabeauty-product-detail] .npr-section p{margin:0 0 12px;line-height:1.7}
+.npr-main[data-novabeauty-product-detail] .npr-reference{color:var(--nbp-muted)}
+[data-novabeauty-product-detail] .nx-store-panel{border-radius:0;box-shadow:none}
+body .npd-product-detail[data-novabeauty-product-detail] .nx-store-options .nx-store-add,
+.npr-main[data-novabeauty-product-detail] .nx-store-options .nx-store-add{border-radius:0;background:var(--nbp-ink);color:#fff;border:1px solid var(--nbp-ink);min-height:48px;font-weight:500}
+body .npd-product-detail[data-novabeauty-product-detail] .nx-store-options .nx-store-buy-now,
+.npr-main[data-novabeauty-product-detail] .nx-store-options .nx-store-buy-now{background:#fff;color:var(--nbp-ink);border:1px solid #bcb9b2}
+body .npd-product-detail[data-novabeauty-product-detail] .nx-store-options .nx-store-qty,
+.npr-main[data-novabeauty-product-detail] .nx-store-options .nx-store-qty{border-radius:0;min-height:48px}
+[data-novabeauty-product-detail] .nx-store-add:disabled{opacity:.55;cursor:not-allowed}
+}
+@media(max-width:700px){
+[data-novabeauty-product-detail] .nbp-wrap{width:calc(100% - 32px)}
+[data-novabeauty-product-detail] .nbp-head{flex-wrap:wrap;gap:6px;padding-block:16px 5px}
+[data-novabeauty-product-detail] .nbp-logo{width:min(100%,300px)}
+[data-novabeauty-product-detail] .nbp-nav{gap:0 16px}
+[data-novabeauty-product-detail] .nbp-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-novabeauty-product-detail] .nbp-card-bottom{font-size:12px}
+}
+@media print{[data-novabeauty-product-detail] .nbp-masthead,[data-novabeauty-product-detail] .nbp-zoom,[data-novabeauty-product-detail] .nbp-related-grid{display:none}}

@@ -156,8 +156,8 @@ const answerSection = (p, ref, inStock) => {
     'aria-labelledby="nx-answers-' + htmlAttribute(p.slug) + '">' +
     '<div class="container"><h2 id="nx-answers-' + htmlAttribute(p.slug) +
     '">Questions about ' + htmlAttribute(p.name) + '</h2>' +
-    rows.map(([question, answer]) => '<div class="npd-answer"><h3>' +
-      htmlAttribute(question) + '</h3><p>' + htmlAttribute(answer) + '</p></div>').join("") +
+    rows.map(([question, answer]) => '<details class="npd-answer"><summary><h3>' +
+      htmlAttribute(question) + '</h3></summary><p>' + htmlAttribute(answer) + '</p></details>').join("") +
     '<p>Product background: <a href="https://nutraxin.uk.com/products/" ' +
     'rel="noopener noreferrer">Nutraxin UK product range</a>. ' +
     'Supplier catalogue details and retail pack information must be reconciled before use.</p>' +
