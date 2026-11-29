@@ -86,6 +86,12 @@ test("approved catalogue emits crawlable product content and never fabricates an
    const landing=get("products/index.html");
    assert(landing.includes('href="/products/health-and-wellbeing/"'));
    assert(html.includes("Fixture warnings"));
+   assert(html.includes("Fixture ingredient")&&html.includes("Fixture directions"));
+   assert(html.includes('class="npr-wrap npr-section nbp-overview"'));
+   assert(html.includes('class="nbp-information-band"'));
+   assert(html.includes("At a glance.")&&html.includes("Good to know."));
+   assert.equal((html.match(/data-npr-retail-sku="NP-CP-4006381333931"/g)||[]).length,1);
+   assert(!html.includes('class="npr-sticky"'));
    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
    assert.equal(schema.gtin13,approved.ean);assert.equal(schema["@type"],"Product");
    assert(!Object.hasOwn(schema,"offers"));

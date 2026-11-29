@@ -14,7 +14,7 @@ const approvedMap=new Map(approved.map(p=>[p.ean,p]));
 const logo=read("src/content/products-editorial.html").match(/<a\b[^>]*class="nb-wordmark"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/a>/)?.[1];
 assert(logo&&createHash("sha256").update(logo).digest("hex")==="92ff373fba5e5e02e2160d88f7387ac47e25d37345cab95d9eeaabf3c6c7fb8b","Approved retail wordmark required");
 const css="/assets/css/novabeauty-product-details.css";
-const nav='<header class="nbp-masthead"><div class="nbp-wrap nbp-head"><a class="nbp-logo" href="/products/" aria-label="Nova Beauty and Healthcare home">'+logo+'</a><div class="nbp-tools"><a href="/products/#nps-discovery">Search</a><a href="/products/nutraxin/account/">Account</a><a href="/products/nutraxin/bag/">Bag</a></div></div><nav class="nbp-wrap nbp-nav" aria-label="NovaBeauty shopping navigation"><a href="/products/#nps-all-products">Shop all</a><a href="/products/nutraxin/collagen/">Beauty</a><a href="/products/health-and-wellbeing/">Health &amp; wellbeing</a><a href="/products/#nb-brands">Brands</a><a href="/corporate-gifts/">Gifts</a></nav></header>';
+const nav='<header class="nbp-masthead"><div class="nbp-wrap nbp-head"><a class="nbp-logo" href="/products/" aria-label="Nova Beauty and Healthcare home">'+logo+'</a><div class="nbp-tools"><a href="/products/#nps-discovery">Search</a><a href="/products/nutraxin/account/">Account</a><a href="/products/nutraxin/bag/" class="nx-store-bag-link">Bag (<span data-nx-bag-count="true">0</span>)</a></div></div><nav class="nbp-wrap nbp-nav" aria-label="NovaBeauty shopping navigation"><a href="/products/#nps-all-products">Shop all</a><a href="/products/nutraxin/collagen/">Beauty</a><a href="/products/health-and-wellbeing/">Health &amp; wellbeing</a><a href="/products/#nb-brands">Brands</a><a href="/corporate-gifts/">Gifts</a></nav></header>';
 const href=p=>"/products/nutraxin/"+p.slug+"/";
 const cpHref=p=>"/products/health-and-wellbeing/"+p.ean+"/";
 const ready=p=>retail.delivery_verified===true&&retail.checkout_enabled===true&&retail.payment_collection_enabled===true&&p?.ordering_enabled===true&&p?.available_to_sell===true;
@@ -81,10 +81,15 @@ for(const p of reg){
 for(const p of source){
   const file=cpHref(p).slice(1)+"index.html",original=read(file),a=approvedMap.get(p.ean);
   let html=decorate(original,a?"approved":"reference");
+  assert(html.includes('class="npr-wrap npr-section nbp-overview"'),"Missing NovaBeauty product overview: "+p.ean);
+  assert(!html.includes('class="npr-sticky"'),"Duplicate sticky checkout on detail: "+p.ean);
+  const detailHero=html.match(/<section\b[^>]*npr-detail-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert(detailHero&&detailHero.includes('data-npr-retail-sku="NP-CP-'+p.ean+'"'),"Missing original hero commerce host: "+p.ean);
+  if(a) assert(html.includes('class="nbp-information-band"'),"Reviewed product information missing: "+p.ean);
   // Reviewed approved related cards already contain the existing live-offer hooks.
   // For source references only, show links to peers without assigning offers.
   if(!a){
-    const peers=source.filter(q=>q.ean!==p.ean&&q.brand===p.brand).slice(0,3);
+    const peers=source.filter(q=>q.ean!==p.ean&&q.brand.trim().toLowerCase()===p.brand.trim().toLowerCase()).slice(0,3);
     if(peers.length){
       const cards=peers.map(q=>{const x=approvedMap.get(q.ean);return card({url:cpHref(q),image:x?.image||q.supplierImageUrl||"",name:q.name,brand:q.brand,pack:q.pack});});
       html=html.replace("</main>",()=>'<section class="npr-wrap npr-section nbp-source-related">'+sectionCards("Explore more from "+p.brand+".",cards)+'</section></main>');
