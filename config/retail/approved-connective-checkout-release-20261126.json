@@ -80,7 +80,7 @@
     "8700216455107",
     "8700216455152"
   ],
-  "publicationAttempt": 28,
-  "publicationFix": "Exact same 67 approved identities; regenerate reviewed retail sitemap dates and independently verify public catalogue pages. No additional offers or customer permissions.",
+  "publicationAttempt": 29,
+  "publicationFix": "Reissue exact 67 approved products after adding reviewed sitemap-date fixture and regression assertion; all customer and medicine restrictions unchanged.",
   "catalogueLastModifiedOn": "2026-11-29"
 }

@@ -60,6 +60,7 @@ test("approved catalogue emits crawlable product content and never fabricates an
   put("seo/generated/page-metadata-register.json","[]");
   put("seo/generated/structured-data-register.json","[]");
   put("sitemap.xml",'<urlset><url><loc>https://novapharmhealthcare.com/products/</loc></url></urlset>');
+  put("config/retail/approved-connective-checkout-release-20261126.json",JSON.stringify({catalogueLastModifiedOn:"2026-11-29"}));
   const path="src/content/approved-consumer-catalogue.json";
   const route="products/health-and-wellbeing/4006381333931/index.html";
   for(const change of [{ean:"4006381333932"},{imageRightsConfirmed:false},{productClass:"medicine"},{warnings:""},{supplierCost:1}]){
@@ -96,6 +97,7 @@ test("approved catalogue emits crawlable product content and never fabricates an
    assert.equal(schema.gtin13,approved.ean);assert.equal(schema["@type"],"Product");
    assert(!Object.hasOwn(schema,"offers"));
    assert.equal(get("sitemap.xml").split("<loc>https://novapharmhealthcare.com/products/health-and-wellbeing/4006381333931/</loc>").length,2);
+   assert(get("sitemap.xml").includes("<loc>https://novapharmhealthcare.com/products/health-and-wellbeing/4006381333931/</loc><lastmod>2026-11-29</lastmod>"));
    const register=JSON.parse(get("seo/generated/page-metadata-register.json"));
    assert.equal(register.length,3); // Product, collection and pharmacy landing page.
    assert(register.some(p=>p.file===route));
