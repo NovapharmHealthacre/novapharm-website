@@ -274,3 +274,80 @@ test('ten Vicks regulated supplier GTINs remain separate from non-medicine check
   assert(/^https:\/\//.test(rec.manufacturerOrAuthoritativeSource));
  }
 });
+
+
+test('two more verified manufacturer-online reference records enrich browse-only Vitabiotics pages without offering checkout',()=>{
+ const f=fixture();
+ try{
+  const entry={ean:p2.ean,name:p2.name,manufacturerUrl:p2.manufacturerProductUrl,
+   ingredients:'Manufacturer online ingredients include nutrients and excipients; confirm exact UK pack.',
+   allergens:'Manufacturer online allergen references are provisional and require current pack verification.',
+   directions:'Follow the specific manufacturer directions with the main meal and water.',
+   precautions:'Do not exceed stated use. A food supplement does not replace a varied diet.',
+   sourceCheckedOn:'2026-11-29',status:'manufacturer_online_reference_pack_label_match_pending',
+   verifiedCurrentPackLabel:false,retailOfferApproved:false};
+  f.put('src/content/connective-two-manufacturer-online-details-20261127.json',JSON.stringify({
+   schema:'novapharm-connective-manufacturer-online-reference-v1',
+   notLicenceEvidence:true,requiresPackReview:true,products:[entry]
+  }));
+  const out=f.run();assert.equal(out.status,0,out.stderr);
+  const page=f.read('products/health-and-wellbeing/'+p2.ean+'/index.html');
+  assert(page.includes('Manufacturer information'));
+  assert(page.includes('Manufacturer online allergen references'));
+  assert(page.includes('current UK pack label is not yet certified'));
+  assert(page.includes('name="robots" content="noindex, follow"'));
+  assert(!page.includes('Add to Bag'));
+  assert(!page.includes('grossMinor'));
+  assert(!page.includes('availableQuantity'));
+ }finally{f.dispose();}
+});
+test('additional online manufacturer labels fail closed for a forged GTIN or retail-approval flag',()=>{
+ const sample={ean:p2.ean,name:p2.name,manufacturerUrl:p2.manufacturerProductUrl,
+  ingredients:'Manufacturer online ingredients are a reference, not a certified UK pack.',
+  allergens:'Manufacturer source indicates allergens; verify actual pack contents.',
+  directions:'For adults, follow the advised tablet intake with water and food.',
+  precautions:'Do not exceed the recommended amount; seek advice if taking medicines.',
+  sourceCheckedOn:'2026-11-29',status:'manufacturer_online_reference_pack_label_match_pending',
+  verifiedCurrentPackLabel:false,retailOfferApproved:false};
+ for(const patch of [{ean:'4004148013011'},{retailOfferApproved:true},{manufacturerUrl:'https://unsafe.example/label'}]){
+  const f=fixture();
+  try{
+   f.put('src/content/connective-two-manufacturer-online-details-20261127.json',JSON.stringify({
+    schema:'novapharm-connective-manufacturer-online-reference-v1',
+    notLicenceEvidence:true,requiresPackReview:true,products:[{...sample,...patch}]
+   }));
+   const out=f.run();assert.notEqual(out.status,0);
+  }finally{f.dispose();}
+ }
+});
+test('skincare source review uses exact Robbie GTINs and only official manufacturer reference links',()=>{
+ const seb={ean:'4103040043382',brand:'SEBAMED',name:'Sebamed Cleansing Bar',pack:'100G',
+  supplierProductUrl:'https://www.connectivepharma.com/en/product/6040/sebamed_cleansing_bar',
+  manufacturerProductUrl:null,
+  supplierImageUrl:'https://www.connectivepharma.com/userfiles/images/test.jpg',
+  classificationReview:'routine_class_review'};
+ const sample={gtin:seb.ean,sku:'NP-CP-'+seb.ean,brand:seb.brand,name:seb.name,supplierPack:seb.pack,
+  manufacturerFamilyUrl:'https://www.sebamed.co.uk/products/cleansing-bar-100g',
+  manufacturerFamilyStatus:'PRODUCT_FAMILY_URL_NOT_GTIN_PROOF',
+  manufacturerVariantPackMatched:true,manufacturerGtinIndependentlyVerified:false,
+  publicationApproved:false,ukPackLabelVerified:false,imageRightsVerified:false,
+  vatVerified:false,paymentOfferAdmitted:false};
+ for(const patch of [{},{sku:'NP-CP-9999999999999'},{manufacturerFamilyUrl:'https://evil.example/offer'},{paymentOfferAdmitted:true}]){
+  const f=fixture([p1,seb]);
+  try{
+   f.put('src/content/connective-cosmetics-supplier-source-review-20261129.json',JSON.stringify({
+    schema:'novapharm.connective.cosmetics-supplier-source-review.v1',
+    ownerGtinDecision:'ROBBIE_CONNECTIVE_FINAL',records:[{...sample,...patch}]
+   }));
+   const out=f.run();
+   if(Object.keys(patch).length){assert.notEqual(out.status,0);continue;}
+   assert.equal(out.status,0,out.stderr);
+   const page=f.read('products/health-and-wellbeing/'+seb.ean+'/index.html');
+   assert(page.includes('View manufacturer product information'));
+   assert(page.includes('href="https://www.sebamed.co.uk/products/cleansing-bar-100g"'));
+   assert(page.includes('data-npr-retail-sku="NP-CP-'+seb.ean+'"'));
+   assert(!page.includes('Add to Bag'));
+   assert(!page.includes('guideGrossMinor'));
+  }finally{f.dispose();}
+ }
+});
