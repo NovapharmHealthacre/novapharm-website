@@ -150,18 +150,32 @@ if (!existsSync(path(sourceFile))) {
     const review = JSON.parse(read(reviewFile));
     assert.equal(review.schema,'novapharm.connective.remaining-320-review.v1','Unexpected manufacturer review schema');
     assert(Array.isArray(review.records),'Manufacturer review records missing');
+    // The source register is a fixed historic cohort of 320 GTINs, not a
+    // requirement that 320 must stay unapproved forever.  On each checked
+    // retail release, the remaining subset shrinks without changing the
+    // source identity or requiring a research-register rewrite.
     const expected = new Set(remaining.filter(p=>p.classificationReview!=='medicine_class_review').map(p=>p.ean));
+    const seenReview = new Set();
     if(process.env.NPR_SOURCE_TEST !== '1') {
-      assert.equal(expected.size,320,'Research-only GTIN set must be exactly 320');
-      assert.equal(review.records.length,320,'Research register must reconcile all 320 GTINs');
+      assert.equal(review.records.length,320,'Initial 320-GTIN research cohort must stay complete');
+      assert.equal(products.length,395,'Supplier catalogue must keep 395 exact GTINs');
     }
+    assert(products.filter(p=>p.classificationReview==='medicine_class_review').every(p=>!approvedIds.has(p.ean)),
+      'Regulated-review GTINs cannot be promoted by the ordinary source directory');
     for(const r of review.records) {
-      assert(r && expected.has(r.gtin) && !reviewedSources.has(r.gtin),'Unexpected or duplicate manufacturer research GTIN');
+      assert(r && typeof r.gtin==='string' && !seenReview.has(r.gtin),
+        'Duplicate or malformed manufacturer research GTIN');
+      seenReview.add(r.gtin);
+      assert(expected.has(r.gtin)||approvedIds.has(r.gtin),
+        'Manufacturer research GTIN neither remaining nor promoted through approved catalogue');
       assert.equal(r.canonicalGtinSource,'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER','Never override owner-selected supplier GTIN');
       assert.equal(r.canonicalGtinStatus,'OWNER_FINAL_CONFIRMED_2026_11_29','Research GTIN has not been owner confirmed');
       const original=products.find(p=>p.ean===r.gtin);
       assert(original && original.name===r.name && original.brand===r.brand && original.pack===r.supplierPack,
         'Research GTIN and supplier product/pack identity disagree');
+      // Moved-to-approved products use the approved catalogue, not research
+      // source links.  Keep checking their historical Robbie identity above.
+      if(approvedIds.has(r.gtin))continue;
       let url=r.officialManufacturerDiscovery?.officialProductFamilyUrl ||
         r.manufacturerFamilyUrl || r.ukManufacturerFormulaReference ||
         r.officialManufacturerDiscovery?.officialRangeUrl ||
@@ -175,6 +189,46 @@ if (!existsSync(path(sourceFile))) {
         reviewedSources.set(r.gtin,{url,kind:direct?'PRODUCT_FAMILY':'RANGE_ONLY'});
       }
     }
+    // The full 395-GTIN production build enforces cohort completeness; test
+    // fixtures deliberately use tiny partial catalogues to exercise links.
+    if(process.env.NPR_SOURCE_TEST !== '1') assert([...expected].every(gtin=>seenReview.has(gtin)),
+      'Remaining non-medicine GTIN lacks a matching research record');
+  }
+
+  // Source-only skincare research from an earlier reviewed PR, merged without
+  // publishing its historical guide prices.  A product-family page is never an
+  // assertion that the manufacturer's page shows this supplier's exact barcode.
+  const cosmeticsFile = 'src/content/connective-cosmetics-supplier-source-review-20261129.json';
+  if (existsSync(path(cosmeticsFile))) {
+    const data = JSON.parse(read(cosmeticsFile));
+    assert.equal(data.schema,'novapharm.connective.cosmetics-supplier-source-review.v1',
+      'Unknown skincare research schema');
+    assert.equal(data.ownerGtinDecision,'ROBBIE_CONNECTIVE_FINAL','Wrong supplier GTIN authority');
+    assert(Array.isArray(data.records),'Skincare source records missing');
+    if(process.env.NPR_SOURCE_TEST !== '1') assert.equal(data.records.length,58,'Incomplete 58-supplier skincare research');
+    const found = new Set();
+    for(const r of data.records) {
+      assert(r && typeof r.gtin==='string' && !found.has(r.gtin),'Duplicate skincare GTIN');
+      found.add(r.gtin);
+      const parent = products.find(p=>p.ean===r.gtin);
+      assert(parent && parent.classificationReview!=='medicine_class_review' &&
+        parent.name===r.name && parent.brand===r.brand && parent.pack===r.supplierPack &&
+        r.sku==='NP-CP-'+r.gtin,'Skincare research identity mismatch');
+      assert(['SEBAMED','SKIN DOCTORS'].includes(r.brand),'Unrecognised skincare manufacturer');
+      assert(r.publicationApproved===false && r.ukPackLabelVerified===false &&
+        r.imageRightsVerified===false && r.vatVerified===false && r.paymentOfferAdmitted===false,
+        'Skincare research must not assert retail approval');
+      if(!r.manufacturerFamilyUrl)continue;
+      const u=new URL(r.manufacturerFamilyUrl);
+      assert(safeUrl(r.manufacturerFamilyUrl,'manufacturer') &&
+        allowedManufacturerHosts[r.brand]?.includes(u.hostname),
+        'Untrusted skincare manufacturer source '+r.gtin);
+      // The canonical 320-GTIN register takes precedence over supplementary PR
+      // research; only supply a missing official manufacturer-family reference.
+      if(!reviewedSources.has(r.gtin)) reviewedSources.set(r.gtin,{
+        url:r.manufacturerFamilyUrl,kind:'PRODUCT_FAMILY'
+      });
+    }
   }
 
   const brands = new Map();
@@ -186,8 +240,14 @@ if (!existsSync(path(sourceFile))) {
   // Only source-linked, manufacturer-online information is shown here.
   // It is not evidence of checked physical pack labels, image rights, prices or stock.
   const manufacturerInfo = new Map();
-  const labelFile = 'src/content/connective-first-seven-manufacturer-info.json';
-  if (existsSync(path(labelFile))) {
+  // Reviewed online product information extends beyond the first seven records.
+  // These are source references, never evidence of an inspected current UK pack.
+  const labelFiles = [
+    'src/content/connective-first-seven-manufacturer-info.json',
+    'src/content/connective-two-manufacturer-online-details-20261127.json'
+  ];
+  for (const labelFile of labelFiles) {
+    if (!existsSync(path(labelFile))) continue;
     const labels = JSON.parse(read(labelFile));
     assert(labels.schema === 'novapharm-connective-manufacturer-online-reference-v1' &&
       labels.notLicenceEvidence === true && labels.requiresPackReview === true &&
