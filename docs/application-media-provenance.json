@@ -212,6 +212,83 @@
         "/oncology/"
       ],
       "reviewStatus": "approved-illustrative-B2B-editorial-no-actual-product-or-clinical-outcome"
+    },
+    {
+      "path": "assets/media/intelligence-v7/favicon.svg",
+      "id": "intelligence-v7-favicon",
+      "source": "Derived N monogram from owner-supplied 29 November 2026 Intelligence logo package, embedded in approved V7 master",
+      "licence": "Owner-authorised identity use; derived favicon, not exact original ICO",
+      "semanticPurpose": "Intelligence browser identity",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/wordmark-white.svg",
+      "id": "intelligence-v7-wordmark-white",
+      "source": "Exact white-transparent SVG from owner-supplied NovaPharm-Intelligence-Complete-Logo-Set (29 November 2026); SHA-256 checked against ZIP",
+      "licence": "Owner-authorised NovaPharm Intelligence identity use",
+      "semanticPurpose": "Official monochrome wordmark",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/earth.webp",
+      "id": "intelligence-v7-earth",
+      "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
+      "licence": "Owner-approved concept artwork for NovaPharm project use; not documentary imagery",
+      "semanticPurpose": "NOVA and roadmap editorial illustration",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/sun.webp",
+      "id": "intelligence-v7-sun",
+      "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
+      "licence": "Owner-approved concept artwork for NovaPharm project use; not documentary imagery",
+      "semanticPurpose": "Medicines Terminal and roadmap editorial illustration",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/galaxy.webp",
+      "id": "intelligence-v7-galaxy",
+      "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
+      "licence": "Owner-approved concept artwork for NovaPharm project use; not documentary imagery",
+      "semanticPurpose": "PANDORA and roadmap editorial illustration",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/map-uk.webp",
+      "id": "intelligence-v7-map-uk",
+      "source": "NASA Earth Observatory Blue Marble historical satellite composite, cropped and rendered into UK map in approved V7 master; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+      "licence": "NASA imagery usage guidance applies; source attribution retained; no endorsement or live-feed claim",
+      "semanticPurpose": "Historical satellite basemap for UK synthetic research preview",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
+    },
+    {
+      "path": "assets/media/intelligence-v7/map-world.webp",
+      "id": "intelligence-v7-map-world",
+      "source": "NASA Earth Observatory Blue Marble historical satellite composite rendered into global map in approved V7 master; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+      "licence": "NASA imagery usage guidance applies; source attribution retained; no endorsement or live-feed claim",
+      "semanticPurpose": "Historical satellite basemap for global synthetic research preview",
+      "pageUsage": [
+        "/technology/v7/"
+      ],
+      "reviewStatus": "owner-approved V7 candidate; production acceptance pending"
     }
   ]
 }
