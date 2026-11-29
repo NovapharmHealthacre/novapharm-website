@@ -72,7 +72,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/7587511000001108/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://centrum.co.uk/products/multivitamins/centrum-advance",
+        "productFamily": "Centrum Advance multivitamin",
+        "ingredientOrNutrientObservations": "Manufacturer describes a multivitamin containing vitamin D, zinc and other vitamins/minerals; full ingredient/excipient declaration must be checked against the exact physical UK pack.",
+        "allergenOrDietaryObservations": "UK manufacturer website describes Centrum Advance as free from wheat, lactose, nuts and gluten; verify statement against the supplied pack.",
+        "directionsStatus": "Not independently checked against exact current pack",
+        "productClassStatus": "Food-supplement candidate; verify exact UK label",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "5000309008146",
@@ -100,7 +110,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/7587311000001102/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://centrum.co.uk/products/multivitamins/centrum-advance",
+        "productFamily": "Centrum Advance multivitamin",
+        "ingredientOrNutrientObservations": "Manufacturer describes a multivitamin containing vitamin D, zinc and other vitamins/minerals; full ingredient/excipient declaration must be checked against the exact physical UK pack.",
+        "allergenOrDietaryObservations": "UK manufacturer website describes Centrum Advance as free from wheat, lactose, nuts and gluten; verify statement against the supplied pack.",
+        "directionsStatus": "Not independently checked against exact current pack",
+        "productClassStatus": "Food-supplement candidate; verify exact UK label",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "5000309008160",
@@ -128,7 +148,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://openprescribing.net/dmd/ampp/7587411000001109/",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://centrum.co.uk/products/multivitamins/centrum-advance",
+        "productFamily": "Centrum Advance multivitamin",
+        "ingredientOrNutrientObservations": "Manufacturer describes a multivitamin containing vitamin D, zinc and other vitamins/minerals; full ingredient/excipient declaration must be checked against the exact physical UK pack.",
+        "allergenOrDietaryObservations": "UK manufacturer website describes Centrum Advance as free from wheat, lactose, nuts and gluten; verify statement against the supplied pack.",
+        "directionsStatus": "Not independently checked against exact current pack",
+        "productClassStatus": "Food-supplement candidate; verify exact UK label",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "4004148017179",
@@ -156,7 +186,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://www.stockmymedicine.co.uk/products/floradix-floravital-iron-vit-liquid",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://floradix.co.uk/product/floravital-liquid-iron/",
+        "productFamily": "Salus Floravital Liquid Iron",
+        "ingredientOrNutrientObservations": "UK manufacturer page lists ferrous gluconate iron; B-group vitamins and vitamin C; herbal and fruit extract bases. The ingredient proportions and recipe differ between Floravital and Floradix, so do not merge product-family ingredients.",
+        "allergenOrDietaryObservations": "Manufacturer describes Floravital as yeast-free, gluten-free and suitable for vegans; confirm exact current UK label.",
+        "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
+        "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "4004148017186",
@@ -184,7 +224,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://kennedyspharmacy.com/collections/floradix/products/floradix-floravital-liquid-iron-and-vitamin-formula-500ml",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://floradix.co.uk/product/floravital-liquid-iron/",
+        "productFamily": "Salus Floravital Liquid Iron",
+        "ingredientOrNutrientObservations": "UK manufacturer page lists ferrous gluconate iron; B-group vitamins and vitamin C; herbal and fruit extract bases. The ingredient proportions and recipe differ between Floravital and Floradix, so do not merge product-family ingredients.",
+        "allergenOrDietaryObservations": "Manufacturer describes Floravital as yeast-free, gluten-free and suitable for vegans; confirm exact current UK label.",
+        "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
+        "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "4004148047503",
@@ -212,7 +262,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://kennedyspharmacy.com/collections/floradix-iron-supplements/products/floradix-liquid-iron-and-vitamin-formula-500ml",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://floradix.co.uk/product/floradix-liquid-iron/",
+        "productFamily": "Salus Floradix Liquid Iron",
+        "ingredientOrNutrientObservations": "UK manufacturer page lists ferrous gluconate iron; B-group vitamins and vitamin C; herbal and fruit extract bases. The ingredient proportions and recipe differ between Floravital and Floradix, so do not merge product-family ingredients.",
+        "allergenOrDietaryObservations": "Manufacturer's UK online ingredient list contains wheat germ extract, yeast extract and honey. Do not label as gluten-free or vegan; confirm exact current UK allergens.",
+        "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
+        "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "4004148057076",
@@ -240,7 +300,17 @@
       "retailCatalogueApproved": false,
       "awsPaymentOfferAdmitted": false,
       "gtinPackCrossReferenceUrl": "https://kennedyspharmacy.com/products/floradix-liquid-iron-and-vitamin-formula-250ml",
-      "secondaryReferenceScope": "UK_REFERENCE"
+      "secondaryReferenceScope": "UK_REFERENCE",
+      "manufacturerOnlineContent": {
+        "reviewedOn": "2026-11-29",
+        "source": "https://floradix.co.uk/product/floradix-liquid-iron/",
+        "productFamily": "Salus Floradix Liquid Iron",
+        "ingredientOrNutrientObservations": "UK manufacturer page lists ferrous gluconate iron; B-group vitamins and vitamin C; herbal and fruit extract bases. The ingredient proportions and recipe differ between Floravital and Floradix, so do not merge product-family ingredients.",
+        "allergenOrDietaryObservations": "Manufacturer's UK online ingredient list contains wheat germ extract, yeast extract and honey. Do not label as gluten-free or vegan; confirm exact current UK allergens.",
+        "directionsOnlineReference": "UK manufacturer describes 10 ml twice daily for adults and ages 12+, 10 ml once daily at ages 6–11, and 5 ml once daily at ages 3–5; these are reference directions, not certified exact UK pack instructions.",
+        "storageOnlineReference": "Manufacturer directs refrigeration after opening and following the on-pack instructions.",
+        "currentPackLabelInspected": false
+      }
     },
     {
       "gtin": "5021265220250",
