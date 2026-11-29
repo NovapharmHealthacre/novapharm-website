@@ -14,10 +14,66 @@ _Review snapshot: 29 November 2026; read-only research; **not** payment admissio
 | Independent exact GTIN/pack reference found | 44 | Seven UK manufacturer-plus-pack reviews, and 37 Vitabiotics cross-references; current UK labels, image rights and VAT are not certified |
 | Research work already in open PRs | 60 | 58 Sebamed/Skin Doctors in #1348 and 2 Vitabiotics in #1326; do not duplicate |
 | Manufacturer-family source available | 23 | Official family link available from supplier register; independently confirm exact formulation, pack, ingredients, warnings and VAT |
-| Supplier-only discovery | 193 | No manufacturer-family URL recorded; discover an official product source and exact pack first |
+| Official manufacturer product-family pages discovered | 93 | Manufacturer product-family reference found; exact current UK pack and label still require review |
+| Official manufacturer range/category discovered | 100 | Brand category/range found; exact variant and current GTIN still require matching |
 | **Total** | **320** | None admitted to checkout by this review |
 
 The underlying 320 supplier items span 16 brands; 77 contain a manufacturer-family URL in the current source register. A manufacturer link is not the same as manufacturer label validation.
+
+## Official manufacturer discovery — completed for the former 193 source-only records
+
+Every one of these **193 GTINs now has an identified official brand site**. Research found an official manufacturer product-family page for **93**, and an official brand category or range page for the other **100**. None remains at brand-homepage-only discovery. Each link, disposition and GTIN is tracked under `officialManufacturerDiscovery` in the JSON register. These sources establish where to conduct manufacturer review; an official category page is **not** proof of a current exact SKU.
+
+| Official brand | Supplier GTINs | Product-family page | Official category/range | Brand catalogue |
+| --- | ---: | ---: | ---: | --- |
+| BIOGAIA | 2 | 2 | 0 | https://uk.biogaia.com/shop |
+| BIOGLAN | 28 | 10 | 18 | https://bioglan.co.uk/shop/ |
+| CENTRUM | 11 | 10 | 1 | https://centrum.co.uk/products |
+| EFAMOL | 2 | 2 | 0 | https://www.efamol.com/shop |
+| HALIBORANGE | 20 | 10 | 10 | https://www.haliborange.com/shop/ |
+| HEALTHBIOTICS | 10 | 0 | 10 | https://www.healthbiotics.co.uk/ |
+| PROMENSIL | 4 | 3 | 1 | https://promensil.co.uk/store/ |
+| SALUS | 21 | 9 | 12 | https://floradix.co.uk/products/ |
+| SAMBUCOL | 9 | 6 | 3 | https://sambucol.co.uk/shop/ |
+| SEVEN SEAS | 31 | 17 | 14 | https://seven-seas.co.uk/products |
+| SFI HEALTH | 9 | 9 | 0 | https://www.equazen.co.uk/products/ |
+| VALUPAK | 42 | 11 | 31 | https://valupak.co.uk/ |
+| WASSEN | 4 | 4 | 0 | https://wassen.com/collections/all |
+| **Total** | **193** | **93** | **100** | 13 official brand websites |
+
+### Manufacturer barcode and supplier pack-size findings
+
+Manufacturer pages yielded eight **matching exact GTIN plus supplier unit-size combinations** on Valupak's official website. This is strong product-identity evidence, but does not independently certify the current physical UK labels, image licensing, VAT or payment eligibility.
+
+| Valupak GTIN | Manufacturer product link |
+| --- | --- |
+| `5024874015064` | https://valupak.co.uk/product/vp064/ |
+| `5024874015347` | https://valupak.co.uk/product/vp347/ |
+| `5024874015422` | https://valupak.co.uk/product/vp422/ |
+| `5024874016535` | https://valupak.co.uk/product/vp535/ |
+| `5024874016740` | https://valupak.co.uk/product/vp740/ |
+| `5024874017051` | https://valupak.co.uk/product/vp051/ |
+| `5024874030579` | https://valupak.co.uk/product/vp579/ |
+| `5024874032221` | https://valupak.co.uk/product/vp221/ |
+
+**Three GTINs are positively associated with the manufacturer but have conflicting pack descriptions and must not be auto-approved:**
+
+| GTIN | Supplier pack | Manufacturer pack | Official product |
+| --- | --- | --- | --- |
+| `5024874015040` | 50 tablets | 60 tablets | https://valupak.co.uk/product/vp040/ |
+| `5024874015354` | 25 tablets | 30 tablets | https://valupak.co.uk/product/vp354/ |
+| `5024874016207` | Pregnancy Carton 30 tablets | Pregnancy (Blister) 30 tablets | https://valupak.co.uk/product/vp207/ |
+
+The [Promensil manufacturer](https://promensil.co.uk/faqs/) explicitly describes its Cooling Spray as a **medical device**, not simply an ordinary cosmetic or food supplement. Its supplier GTIN `5060216562643` requires a device-specific classification check. Salus St John's Wort GTINs `4004148013157` and `4006309024231` also remain flagged for category and interaction/warnings review.
+
+### Remaining work after manufacturer source discovery
+
+- **93** product-family matches: check exact current GTIN-to-pack consistency, label ingredients/allergens/directions/warnings, UK class/VAT and rights to use images.
+- **100** range-level matches: identify the precise current manufacturer product variation, or record an unavailable/discontinued exact pack, before the same label review.
+- **11** Valupak manufacturer barcode checks now recorded: eight exact GTIN/pack matches and three pack mismatches. **Do not promote a mismatch into payment admission.**
+- Existing 44 corroborations, 60 open-PR research records, and 23 other manufacturer-family candidates retain their independent review lanes.
+
+The output is research evidence, not a blanket manufacturer approval, a warehouse stock audit, a tax ruling or a new `RETAIL#APPROVED` offer. No private trade prices are published in this report.
 
 ## Seven UK manufacturer and exact-pack source reconciliations
 | GTIN | Product / pack | Manufacturer source | Independent exact-pack source |
