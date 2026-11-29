@@ -144,7 +144,7 @@ if (!existsSync(path(sourceFile))) {
     WASSEN:['wassen.com','www.wassen.com'],
     VITABIOTICS:['www.vitabiotics.com','vitabiotics.com'],
     SEBAMED:['www.sebamed.co.uk','sebamed.co.uk'],
-    'SKIN DOCTORS':['skindoctors.com.au','www.skindoctors.com.au']
+    'SKIN DOCTORS':['skindoctors.co.uk','www.skindoctors.co.uk','skindoctors.com.au','www.skindoctors.com.au']
   };
   if (existsSync(path(reviewFile))) {
     const review = JSON.parse(read(reviewFile));
