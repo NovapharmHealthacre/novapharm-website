@@ -150,18 +150,32 @@ if (!existsSync(path(sourceFile))) {
     const review = JSON.parse(read(reviewFile));
     assert.equal(review.schema,'novapharm.connective.remaining-320-review.v1','Unexpected manufacturer review schema');
     assert(Array.isArray(review.records),'Manufacturer review records missing');
+    // The source register is a fixed historic cohort of 320 GTINs, not a
+    // requirement that 320 must stay unapproved forever.  On each checked
+    // retail release, the remaining subset shrinks without changing the
+    // source identity or requiring a research-register rewrite.
     const expected = new Set(remaining.filter(p=>p.classificationReview!=='medicine_class_review').map(p=>p.ean));
+    const seenReview = new Set();
     if(process.env.NPR_SOURCE_TEST !== '1') {
-      assert.equal(expected.size,320,'Research-only GTIN set must be exactly 320');
-      assert.equal(review.records.length,320,'Research register must reconcile all 320 GTINs');
+      assert.equal(review.records.length,320,'Initial 320-GTIN research cohort must stay complete');
+      assert.equal(products.length,395,'Supplier catalogue must keep 395 exact GTINs');
     }
+    assert(products.filter(p=>p.classificationReview==='medicine_class_review').every(p=>!approvedIds.has(p.ean)),
+      'Regulated-review GTINs cannot be promoted by the ordinary source directory');
     for(const r of review.records) {
-      assert(r && expected.has(r.gtin) && !reviewedSources.has(r.gtin),'Unexpected or duplicate manufacturer research GTIN');
+      assert(r && typeof r.gtin==='string' && !seenReview.has(r.gtin),
+        'Duplicate or malformed manufacturer research GTIN');
+      seenReview.add(r.gtin);
+      assert(expected.has(r.gtin)||approvedIds.has(r.gtin),
+        'Manufacturer research GTIN neither remaining nor promoted through approved catalogue');
       assert.equal(r.canonicalGtinSource,'ROBBIE_CONNECTIVE_SUPPLIER_REGISTER','Never override owner-selected supplier GTIN');
       assert.equal(r.canonicalGtinStatus,'OWNER_FINAL_CONFIRMED_2026_11_29','Research GTIN has not been owner confirmed');
       const original=products.find(p=>p.ean===r.gtin);
       assert(original && original.name===r.name && original.brand===r.brand && original.pack===r.supplierPack,
         'Research GTIN and supplier product/pack identity disagree');
+      // Moved-to-approved products use the approved catalogue, not research
+      // source links.  Keep checking their historical Robbie identity above.
+      if(approvedIds.has(r.gtin))continue;
       let url=r.officialManufacturerDiscovery?.officialProductFamilyUrl ||
         r.manufacturerFamilyUrl || r.ukManufacturerFormulaReference ||
         r.officialManufacturerDiscovery?.officialRangeUrl ||
@@ -175,6 +189,8 @@ if (!existsSync(path(sourceFile))) {
         reviewedSources.set(r.gtin,{url,kind:direct?'PRODUCT_FAMILY':'RANGE_ONLY'});
       }
     }
+    assert([...expected].every(gtin=>seenReview.has(gtin)),
+      'Remaining non-medicine GTIN lacks a matching research record');
   }
 
   // Source-only skincare research from an earlier reviewed PR, merged without
