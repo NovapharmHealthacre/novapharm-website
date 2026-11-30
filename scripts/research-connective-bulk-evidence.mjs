@@ -66,7 +66,22 @@ export async function pool(rows,worker,concurrency=4){
   }));
   return result;
 }
-export async function buildReview(source,manifest,catalogue,request=getPage){
+// The later reviewed register supplies exact-GTIN-indexed research leads, never approval.
+export function reviewedSourceIndex(source,readiness){
+  if(readiness===null)return new Map();
+  assert(readiness?.schema==='novapharm.connective.catalogue-wide-release-readiness.v1','Invalid reviewed source register');
+  assert(Array.isArray(readiness.records)&&readiness.records.length===395,'Incomplete reviewed source register');
+  const supplier=new Map(source.products.map(p=>[p.ean,p]));
+  const indexed=new Map();
+  for(const row of readiness.records){
+    assert(supplier.has(row.gtin)&&!indexed.has(row.gtin),'Unknown or duplicate reviewed GTIN');
+    const p=supplier.get(row.gtin);
+    assert(row.brand===p.brand&&row.name===p.name&&row.pack===p.pack,'Reviewed source identity mismatch');
+    indexed.set(row.gtin,row);
+  }
+  return indexed;
+}
+export async function buildReview(source,manifest,catalogue,request=getPage,readiness=null){
   assert(source.schema==='novapharm-connective-source-references-v1');
   assert(source.products.length===395);
   const ids=new Set(source.products.map(p=>p.ean));
@@ -76,6 +91,7 @@ export async function buildReview(source,manifest,catalogue,request=getPage){
   const listed=new Set(catalogue.map(p=>p.ean));
   assert(listed.size===catalogue.length && listed.size===approved.size);
   assert([...approved].every(id=>ids.has(id)&&listed.has(id)));
+  const reviewed=reviewedSourceIndex(source,readiness);
   const records=await pool(source.products,async p=>{
     const base={gtin:p.ean,brand:p.brand,name:p.name,pack:p.pack,
       classification:p.classificationReview,publicationApproved:false,paymentAdmissionAuthorized:false};
@@ -91,12 +107,16 @@ export async function buildReview(source,manifest,catalogue,request=getPage){
       supplier={url:r.url,gtinMentioned:hasExactGtin(r.html,p.ean),...extractPublicCandidate(r.html)};
       links=discoverLinks(r.html,r.url);
     }catch(e){supplierError=String(e.message??e).slice(0,120);}
+    const reviewedRow=reviewed.get(p.ean);
+    const family=safeManufacturer(reviewedRow?.officialProductFamilyUrl)?.href;
+    const range=safeManufacturer(reviewedRow?.officialRangeUrl)?.href;
     const direct=safeManufacturer(p.manufacturerProductUrl)?.href;
-    const candidates=[...new Set([direct,...links].filter(Boolean))];
+    // A range page can be a useful discovery lead, but never label evidence.
+    const candidates=[...new Set([family,direct,...links].filter(Boolean))].filter(u=>u!==range);
     const official=[];
-    // Only follow a supplied direct link or a unique supplier-linked candidate.
-    // Multiple discovered links are preserved for review, not assumed equivalent.
-    const fetchable=direct?[direct]:(candidates.length===1?candidates:[]);
+    const supplied=[...new Set([family,direct].filter(Boolean))].filter(u=>u!==range);
+    // Follow at most two GTIN-indexed product-family leads, or one unique supplier link.
+    const fetchable=supplied.length?supplied:(candidates.length===1?candidates:[]);
     for(const u of fetchable){
       try{
         // An official manufacturer URL may also be the supplier reference.
@@ -108,9 +128,10 @@ export async function buildReview(source,manifest,catalogue,request=getPage){
     }
     const complete=official.some(o=>o.hasProductInformation);
     const review=complete?'MANUFACTURER_LABEL_CANDIDATE_REVIEW':
-      candidates.length?'MANUFACTURER_LINK_REVIEW':
+      (candidates.length||range)?'MANUFACTURER_LINK_REVIEW':
       supplier?.hasProductInformation?'SUPPLIER_LABEL_CANDIDATE_REVIEW':'MANUFACTURER_DISCOVERY_REQUIRED';
     return {...base,review,supplier,supplierError,manufacturerLinks:candidates,manufacturerCandidates:official,
+      reviewedManufacturerFamilyUrl:family??null,reviewedManufacturerRangeUrl:range??null,
       exactPackVerified:false,physicalPackInspected:false};
   });
   return {schema:'novapharm.connective.bulk-evidence-review.v1',status:'READ_ONLY_NOT_PAYMENT_APPROVAL',
@@ -121,7 +142,8 @@ async function main(){
   const read=p=>JSON.parse(readFileSync(p,'utf8'));
   const result=await buildReview(read('src/content/connective-source-references.json'),
     read('config/retail/approved-connective-checkout-release-20261126.json'),
-    read('src/content/approved-consumer-catalogue.json'));
+    read('src/content/approved-consumer-catalogue.json'),getPage,
+    read('docs/retail/connective-395-release-readiness-20261129.json'));
   const out=process.argv[2]??'research/connective-bulk-evidence-review.json';
   mkdirSync(dirname(resolve(out)),{recursive:true});
   writeFileSync(resolve(out),JSON.stringify(result,null,2)+'\n');
