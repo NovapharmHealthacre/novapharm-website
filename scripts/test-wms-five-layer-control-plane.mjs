@@ -71,3 +71,52 @@ test("WMS dispatcher keeps the RBAC gate and separate snapshot read model",()=>{
   assert.match(base,/Recorded availability, not ATP/);
   assert.match(overlay,/OTIF, gross contribution and physical available-to-promise are not measured/);
 });
+
+test("paid retail queue reader is bounded, private, read-only and default-deny",async()=>{
+  const {readRetailFulfilmentQueue}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const ctx={userId:"synthetic-staff",accessScopes:["employee"]};
+  const id="NUT-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const record={pk:{S:"FULFILMENT#RETAIL"},sk:{S:"ORDER#"+id},orderId:{S:id},
+    paymentStatus:{S:"PAID"},status:{S:"AWAITING_WAREHOUSE_REVIEW"},
+    stockAllocated:{BOOL:false},dispatchAuthorised:{BOOL:false},email:{S:"not-for-output@example.invalid"},
+    manifestJson:{S:JSON.stringify({currency:"GBP",totalGrossMinor:2449,shippingGrossMinor:449,taxMinor:333,
+      lines:[{sku:"NUT-UK-MGCX-T60",name:"Magnesium 60 tablets",quantity:2,grossMinor:2000}]})}};
+  let called=0;
+  const queryItemPage=async p=>{called++;assert.equal(p.TableName,"novapharm-production-nutraxin-payment-ledger");
+    assert.equal(p.Limit,30);assert.equal(p.ExpressionAttributeValues[":partition"].S,"FULFILMENT#RETAIL");
+    assert.equal(p.ConsistentRead,true);return {Items:[record],LastEvaluatedKey:{pk:{S:"FULFILMENT#RETAIL"}}};};
+  await assert.rejects(readRetailFulfilmentQueue({userId:"customer",accessScopes:["customer"]},{enabled:true,queryItemPage}),/scope/);
+  assert.equal((await readRetailFulfilmentQueue(ctx,{queryItemPage})).state,"unavailable");
+  assert.equal(called,0);
+  const out=await readRetailFulfilmentQueue(ctx,{enabled:true,queryItemPage});
+  assert.equal(out.state,"observed");assert.equal(out.rows[0].quantity,2);assert.equal(out.truncated,true);
+  assert.equal(out.rows[0].total_minor,2000);assert.doesNotMatch(JSON.stringify(out),/example.invalid/);
+  for(const bad of [{...record,dispatchAuthorised:{BOOL:true}},{...record,manifestJson:{S:"{}"}}]){
+    assert.equal((await readRetailFulfilmentQueue(ctx,{enabled:true,queryItemPage:async()=>({Items:[bad]})})).state,"unavailable");
+  }
+});
+
+test("candidate retail queue IAM grants only one partition query",()=>{
+  const policy=JSON.parse(readFileSync("infra/aws/policies/retail-fulfilment-queue-reader-candidate.json","utf8"));
+  assert.deepEqual(policy,{Version:"2012-10-17",Statement:[{Effect:"Allow",Action:"dynamodb:Query",
+    Resource:"arn:aws:dynamodb:eu-north-1:250675045172:table/novapharm-production-nutraxin-payment-ledger",
+    Condition:{"ForAllValues:StringEquals":{"dynamodb:LeadingKeys":["FULFILMENT#RETAIL"]},Null:{"dynamodb:LeadingKeys":"false"}}}]});
+});
+
+test("AWS transport is opt-in, workload-only and issues just the fixed bounded query",async()=>{
+  const {createRetailFulfilmentTransport}=await import("../src/core/retail-fulfilment-aws-transport.mjs");
+  const env={NODE_ENV:"production",RETAIL_FULFILMENT_QUEUE_ENABLED:"true",AWS_CONTAINER_CREDENTIALS_RELATIVE_URI:"/v2/credentials/synthetic"};
+  let loads=0,sends=0;
+  class DynamoDBClient{constructor(config){assert.deepEqual(config,{region:"eu-north-1",maxAttempts:2});} async send(command,options){sends++;assert.ok(options.abortSignal);assert.equal(command.input.TableName,"novapharm-production-nutraxin-payment-ledger");return {Items:[]};}}
+  class QueryCommand{constructor(input){this.input=input;}}
+  const loadSdk=async()=>{loads++;return {DynamoDBClient,QueryCommand};};
+  for(const e of [{},{...env,RETAIL_FULFILMENT_QUEUE_ENABLED:"false"},{...env,BROWSER_VALIDATION_MODE:"true"},{...env,AWS_ACCESS_KEY_ID:"fake"},{...env,AWS_CONTAINER_CREDENTIALS_RELATIVE_URI:""}])
+    assert.equal(createRetailFulfilmentTransport({env:e,loadSdk}).enabled,false);
+  const transport=createRetailFulfilmentTransport({env,loadSdk});
+  assert.equal(transport.enabled,true);assert.equal(loads,0);
+  await assert.rejects(transport.queryItemPage({TableName:"other"}),/outside fixed query/);
+  assert.equal(loads,0);
+  const {readRetailFulfilmentQueue}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const result=await readRetailFulfilmentQueue({userId:"synthetic-employee",accessScopes:["employee"]},transport);
+  assert.equal(result.state,"observed");assert.equal(loads,1);assert.equal(sends,1);
+});
