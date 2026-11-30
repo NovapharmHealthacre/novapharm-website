@@ -1,0 +1,283 @@
+{
+  "schema": "novapharm.connective.remaining-314-source-resolution.v1",
+  "reviewedOn": "2026-11-30",
+  "scope": "Direct official UK or international product-family references, not verified current UK pack or payment approval.",
+  "counts": {
+    "pendingConsumer": 314,
+    "newProductFamilyReferences": 24,
+    "internationalManufacturer": 11,
+    "ukManufacturer": 13,
+    "exactBarcodeConfirmed": 0
+  },
+  "records": [
+    {
+      "gtin": "4103040027160",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Ageing Wrinkle Filler 50ml",
+      "supplierPack": "50ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/wrinkle-filler-2/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040043542",
+      "brand": "SEBAMED",
+      "name": "Sebamed Shampoo Anti-Dandruff",
+      "supplierPack": "200ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/anti-dandruff-shampoo-1/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040043764",
+      "brand": "SEBAMED",
+      "name": "Sebamed Medicated Liquid Face & Body Wash",
+      "supplierPack": "200ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/liquid-face-body-wash/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Supplier calls it medicated; cosmetic family only, check classification and exact formula.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040111746",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Dandruff Shampoo 1L",
+      "supplierPack": "1L",
+      "manufacturerUrl": "https://sebamed.com/en/p/anti-dandruff-shampoo-1/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "1L presentation not independently established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040114587",
+      "brand": "SEBAMED",
+      "name": "Sebamed Baby Skincare Oil 150ml",
+      "supplierPack": "150ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/skin-care-oil/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040146168",
+      "brand": "SEBAMED",
+      "name": "Anti-ageing Q10 firming body lotion",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://sebamed.com/en/p/q10-firming-body-lotion/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040147677",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Ageing Q10 Protection Cream 50ml",
+      "supplierPack": "50ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/q10-protection-cream/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040167910",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Dry Derma Soft Wash Emulsion 200ml",
+      "supplierPack": "200ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/derma-soft-wash-emulsion/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040167958",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Dry Day Defence Cream 50ml",
+      "supplierPack": "50ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/day-defence-cream/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040167972",
+      "brand": "SEBAMED",
+      "name": "Sebamed Anti-Dry Hydrating Body Lotion 200ml",
+      "supplierPack": "200ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/hydrating-body-lotion/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4103040898104",
+      "brand": "SEBAMED",
+      "name": "Anti-dry revitalizing shampoo",
+      "supplierPack": "200ml",
+      "manufacturerUrl": "https://sebamed.com/en/p/revitalizing-shampoo/",
+      "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+      "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5012335003309",
+      "brand": "SEVEN SEAS",
+      "name": "One-a-day capsules",
+      "supplierPack": "120",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-one-a-day-capsules",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Legacy generic name; verify cod liver oil identity and 120 count before accepting exact match.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "8700216181655",
+      "brand": "SEVEN SEAS",
+      "name": "Seven Seas Trying For A Baby, Prenatal Vitamins With Advanced* Folic Acid",
+      "supplierPack": "28",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/multivitamins/pregnancy-trying-for-a-baby",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Official page specifies 28 tablets and full nutrition/ingredients/directions; exact barcode still pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "8700216356619",
+      "brand": "SEVEN SEAS",
+      "name": "Max strength cod liver oil liquid",
+      "supplierPack": "450ML",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-max-strength-liquid",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "450ml variant not established.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "8700216356640",
+      "brand": "SEVEN SEAS",
+      "name": "Seven Seas Omega-3 Fish Oil Plus Cod Liver Oil Max Strength 100ml. With Vitamin D And Vitamin E",
+      "supplierPack": "100ML",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-max-strength-liquid",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "100ml variant requires confirmation.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "8700216918664",
+      "brand": "SEVEN SEAS",
+      "name": "Seven Seas Omega-3 Fish Oil High Strength Plus Cod Liver Oil & Vitamin D & Vitamin E",
+      "supplierPack": "120S",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/cod-liver-oil/omega-3-fish-oil-high-strength-plus-cod-liver-oil",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "120-count variant requires confirmation.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "8700216918725",
+      "brand": "SEVEN SEAS",
+      "name": "Seven Seas Omega-3 Fish Oil High Strength Plus Cod Liver Oil & Vitamin D & Vitamin E",
+      "supplierPack": "60",
+      "manufacturerUrl": "https://seven-seas.co.uk/products/cod-liver-oil/omega-3-fish-oil-high-strength-plus-cod-liver-oil",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "60-count variant requires confirmation.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216560724",
+      "brand": "SAMBUCOL",
+      "name": "Sambucol Extra Defence",
+      "supplierPack": "120ml",
+      "manufacturerUrl": "https://sambucol.co.uk/product/extra-defence-liquid-120ml/",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "120ml product family; website listing status is not supplier availability.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216561318",
+      "brand": "SAMBUCOL",
+      "name": "Sambucol Kids Teddies 60 Tablets",
+      "supplierPack": "60 TABS",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-kids-chewable-teddies-60s",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "60 chewable teddies; exact current GTIN/label pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216561660",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Biotic Balance Dark Chocballs 30 Balls",
+      "supplierPack": "30 BALLS",
+      "manufacturerUrl": "https://bioglan.co.uk/product/chocballs-for-adults/",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Dark chocolate family, verify 30 count and current formula.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216561677",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Biotic Balance Milk Chocballs 30 Balls",
+      "supplierPack": "30 BALLS",
+      "manufacturerUrl": "https://bioglan.co.uk/product/chocballs-for-kids/",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Milk chocolate family, verify 30 count and current formula.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5000309008269",
+      "brand": "CENTRUM",
+      "name": "Centrum Kids",
+      "supplierPack": "30",
+      "manufacturerUrl": "https://centrum.co.uk/products/kids-multivitamins/centrum-kids",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Official page specifies 30 chewable tablets; exact barcode and full mandatory declaration pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565002",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Omega 3 Syrup Orange",
+      "supplierPack": "300ml",
+      "manufacturerUrl": "https://www.haliborange.com/product/omega-3-dha-brain-support-syrup/",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "Official UK range identifies 300ml orange syrup, product page gives nutrients, fish allergen, directions and storage.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216564722",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Omega 3 Chewy Orange Flavour Capsules",
+      "supplierPack": "90",
+      "manufacturerUrl": "https://www.haliborange.com/product/omega-3-dha-brain-support-bursts-x90/",
+      "manufacturerMarket": "UK_MANUFACTURER",
+      "observation": "90-count orange bursts with fish allergen, nutrition, directions and storage; exact barcode and label pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    }
+  ],
+  "additionalClassificationException": {
+    "gtin": "5060216562643",
+    "source": "https://promensil.co.uk/about/",
+    "observation": "Official UK brand about page identifies 75ml cooling spray as a medical device. Keep outside routine cosmetic/supplement approval; confirm exact GTIN/device conformity and applicable sale route."
+  }
+}
