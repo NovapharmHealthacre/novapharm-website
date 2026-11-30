@@ -132,6 +132,7 @@ export async function buildReview(source,manifest,catalogue,request=getPage,read
       supplier?.hasProductInformation?'SUPPLIER_LABEL_CANDIDATE_REVIEW':'MANUFACTURER_DISCOVERY_REQUIRED';
     return {...base,review,supplier,supplierError,manufacturerLinks:candidates,manufacturerCandidates:official,
       reviewedManufacturerFamilyUrl:family??null,reviewedManufacturerRangeUrl:range??null,
+      reviewedManufacturerObservation:reviewedRow?.latestManufacturerObservation??null,
       exactPackVerified:false,physicalPackInspected:false};
   });
   return {schema:'novapharm.connective.bulk-evidence-review.v1',status:'READ_ONLY_NOT_PAYMENT_APPROVAL',
