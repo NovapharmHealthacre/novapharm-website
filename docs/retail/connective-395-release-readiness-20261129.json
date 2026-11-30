@@ -3,12 +3,12 @@
   "reviewedOn": "2026-11-29",
   "scope": "All 395 exact Robbie GTINs; catalogue snapshot only, no payment activation authority",
   "counts": {
-    "APPROVED_CATALOGUE": 69,
-    "CATALOGUE_REVIEW": 316,
+    "APPROVED_CATALOGUE": 71,
+    "CATALOGUE_REVIEW": 314,
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 208,
+    "productFamily": 206,
     "rangeOnly": 108,
     "noOfficialSource": 0
   },
@@ -3339,7 +3339,7 @@
       "name": "Osteocare Glucosamine and Chondroitin",
       "pack": "60 Tablets",
       "sku": "NP-CP-5021265227471",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/osteocare-glucosamine-and-chondroitin-tablets",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -3347,10 +3347,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {
@@ -3507,7 +3504,7 @@
       "name": "Wellwoman Plus Omega 3-6-9",
       "pack": "56 Tablets/Capsules",
       "sku": "NP-CP-5021265243792",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/wellwoman-plus-omega-3-6-9-tablets-and-capsules",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -3515,10 +3512,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {

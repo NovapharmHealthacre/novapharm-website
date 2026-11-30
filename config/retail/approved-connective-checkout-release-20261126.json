@@ -2,7 +2,7 @@
   "schema": "novapharm.retail-owner-release.v1",
   "approvedOn": "2026-11-28",
   "approval": "granted",
-  "scope": "sixty-nine-reviewed-supplier-backed-consumer-offer-candidates",
+  "scope": "seventy-one-reviewed-supplier-backed-consumer-offer-candidates",
   "checkoutApiOrigin": "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com",
   "checkoutCollection": "/products/health-and-wellbeing/",
   "sharedBag": "/products/nutraxin/bag/",
@@ -60,10 +60,12 @@
     "5021265223534",
     "5021265224081",
     "5021265227396",
+    "5021265227471",
     "5021265242337",
     "5021265243341",
     "5021265243372",
     "5021265243389",
+    "5021265243792",
     "5021265244072",
     "5021265244157",
     "5021265244447",
@@ -82,7 +84,7 @@
     "8700216455107",
     "8700216455152"
   ],
-  "publicationAttempt": 30,
-  "publicationFix": "Add two manufacturer-reviewed consumer supplements to the 67 existing approved products; separate AWS admission after live verification.",
+  "publicationAttempt": 31,
+  "publicationFix": "Add Osteocare Glucosamine and Chondroitin and Wellwoman Plus to the 69 existing approved products; separate AWS admission after live verification.",
   "catalogueLastModifiedOn": "2026-11-30"
 }

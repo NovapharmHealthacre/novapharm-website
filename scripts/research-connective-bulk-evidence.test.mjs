@@ -37,3 +37,32 @@ test('395-row reconciliation never admits new payments and holds medicines',asyn
   assert.equal(calls,785);
   await assert.rejects(buildReview(source,manifest,[],request));
 });
+
+test('bulk review consumes newer GTIN-indexed family links but never treats ranges or candidates as approval',async()=>{
+  const products=Array.from({length:395},(_,i)=>({ean:String(1000000000000+i),name:'Product '+i,brand:'Brand',pack:'30 Tablets',classificationReview:i===1?'medicine_class_review':'routine_class_review',supplierProductUrl:'https://www.connectivepharma.com/en/product/1/a'}));
+  const source={schema:'novapharm-connective-source-references-v1',products};
+  const manifest={approvedGtins:[products[0].ean]};
+  const catalogue=[{ean:products[0].ean}];
+  const readiness={schema:'novapharm.connective.catalogue-wide-release-readiness.v1',records:products.map(p=>({gtin:p.ean,brand:p.brand,name:p.name,pack:p.pack}))};
+  readiness.records[2].officialProductFamilyUrl='https://bioglan.co.uk/product/example/';
+  readiness.records[3].officialRangeUrl='https://seven-seas.co.uk/products';
+  readiness.records[4].officialProductFamilyUrl='https://evil.test/product/example';
+  const requested=[];
+  const request=async u=>{requested.push(u);return {url:u,html:'<h1>Product</h1><h2>Ingredients</h2><p>Example ingredients</p><h2>Directions</h2><p>Example directions</p><h2>Warnings</h2><p>Example warnings</p>'};};
+  const result=await buildReview(source,manifest,catalogue,request,readiness);
+  assert.equal(result.records[2].review,'MANUFACTURER_LABEL_CANDIDATE_REVIEW');
+  assert.equal(result.records[2].manufacturerCandidates.length,1);
+  assert.equal(result.records[2].exactPackVerified,false);
+  assert.equal(result.records[3].review,'MANUFACTURER_LINK_REVIEW');
+  assert.equal(result.records[3].manufacturerCandidates.length,0);
+  assert.equal(result.records[4].manufacturerCandidates.length,0);
+  assert(requested.includes('https://bioglan.co.uk/product/example/'));
+  assert(!requested.includes('https://seven-seas.co.uk/products'));
+  assert(!requested.some(u=>u.includes('evil.test')));
+  assert(result.records.every(x=>!x.paymentAdmissionAuthorized));
+  assert(result.records.slice(1).every(x=>!x.publicationApproved));
+  const invalid=structuredClone(readiness);invalid.records[3].pack='60 Tablets';
+  await assert.rejects(buildReview(source,manifest,catalogue,request,invalid),/identity mismatch/);
+  const duplicate=structuredClone(readiness);duplicate.records[3]=duplicate.records[2];
+  await assert.rejects(buildReview(source,manifest,catalogue,request,duplicate),/duplicate reviewed GTIN/);
+});
