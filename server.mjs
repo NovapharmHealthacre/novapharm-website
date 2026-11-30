@@ -1,3 +1,4 @@
+import { createRetailFulfilmentTransport } from "./src/core/retail-fulfilment-aws-transport.mjs";
 import "dotenv/config";
 import { observabilityStatus } from "./src/observability/azure-monitor.mjs";
 import { createServer } from "node:http";
@@ -977,7 +978,9 @@ export async function handleRequest(request, response) {
     if (enterpriseModuleMatch && request.method === "GET") {
       const session = await authenticated(request, response);
       if (!session) return;
-      json(response, 200, await enterpriseModuleSnapshot(enterpriseModuleMatch[1], enterpriseContext(session)));
+      const context = enterpriseContext(session);
+      const dependencies = enterpriseModuleMatch[1] === "employee.warehouse" ? { retailFulfilment: createRetailFulfilmentTransport() } : {};
+      json(response, 200, await enterpriseModuleSnapshot(enterpriseModuleMatch[1], context, dependencies));
       return;
     }
 
