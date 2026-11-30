@@ -8,8 +8,8 @@
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 288,
-    "rangeOnly": 26,
+    "productFamily": 297,
+    "rangeOnly": 17,
     "noOfficialSource": 0
   },
   "supplierWebsiteTerms": "https://www.connectivepharma.com/en/content/terms_and_conditions",
@@ -168,9 +168,9 @@
       "pack": "15",
       "sku": "NP-CP-4004148013157",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.salus.de/johanniskraut-01001315/",
       "officialRangeUrl": "https://floradix.co.uk/products/herbal-teas/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7474/floradix_st_john_s_wort_15_bags",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -179,7 +179,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "DE_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "GERMANY",
+        "source": "https://www.salus.de/johanniskraut-01001315/",
+        "observation": "Manufacturer explicitly lists exact GTIN and 15 bags/30g as a traditional herbal medicinal product in Germany. UK legal status and authorisation require separate review; no food supplement approval.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4004148013164",
@@ -1197,9 +1206,9 @@
       "pack": "75ml",
       "sku": "NP-CP-4103040025180",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamedromania.ro/product/crema-dermatologica-pentru-ingrijirea-intensiva-a-mainilor/",
       "officialRangeUrl": "https://www.sebamed.co.uk/pages/sebamed-ingredients",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7562/sebamed_intensive_hand_cream_75ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1208,7 +1217,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "ROMANIAN_BRAND_SITE_EXACT_GTIN",
+        "manufacturerMarket": "ROMANIA",
+        "source": "https://sebamedromania.ro/product/crema-dermatologica-pentru-ingrijirea-intensiva-a-mainilor/",
+        "observation": "Romanian brand site shows exact GTIN and 75ml. Current UK INCI and responsible person not established; not substitute for UK label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040027160",
@@ -1929,7 +1947,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/skin/night-creams/sebamed-anti-dry-night-intensive-cream-50ml/p/mp-00155324",
+        "observation": "UK retailer confirms 50ml and exact EAN. No exact manufacturer page located.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040167958",
@@ -2042,9 +2069,9 @@
       "pack": "75ml",
       "sku": "NP-CP-4103040908339",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamedromania.ro/product/balsam-dermatologic-pentru-calcaie/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/dry",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7563/sebamed_cracked_heel_balm_75ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2053,7 +2080,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "ROMANIAN_BRAND_SITE_EXACT_GTIN",
+        "manufacturerMarket": "ROMANIA",
+        "source": "https://sebamedromania.ro/product/balsam-dermatologic-pentru-calcaie/",
+        "observation": "Romanian brand site shows exact GTIN; supplier 75ml corroborated by https://www.wholesaleup.com/deal/sebamed-cracked-heel-balm-75ml-obqivv. UK label and responsible person still unverified.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040921598",
@@ -2548,9 +2584,9 @@
       "pack": "30",
       "sku": "NP-CP-5012335792005",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/163/seven_seas_multivitamins_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2559,7 +2595,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
+        "observation": "Exact 30 capsule EAN corroborated by https://www.superdrug.com/health/vitamins-supplements/cod-liver-oil/seven-seas-cod-liver-oil-multivitamins-30-caps/p/286651. Manufacturer formula includes fish and soy; exact current pack/formula and mandatory label review remain.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5012335792104",
@@ -2568,9 +2613,9 @@
       "pack": "90",
       "sku": "NP-CP-5012335792104",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/164/seven_seas_multivitamins_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2579,7 +2624,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
+        "observation": "Exact 90 capsule EAN corroborated by https://www.savers.co.uk/health-wellbeing/vitamins-supplements/joints-bones/seven-seas-cod-liver-oil-plus-multivitamin-capsules-90s/p/286851. Superdrug 90-count title contains a 30-count description; use supplier pack and verify label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5012335850606",
@@ -4594,9 +4648,9 @@
       "pack": "20 TABS",
       "sku": "NP-CP-5024874015439",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp439/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/energy/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7382/valupak_vitamin_b_c_oad_tabs_20_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4605,7 +4659,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://valupak.co.uk/product/vp439/",
+        "observation": "Official barcode and 20 tablets match; manufacturer specifies effervescent presentation. Verify directions, warnings and nutrient declaration. Current manufacturer lemon/lime and sucralose formula differs from same-barcode UK pharmacy orange/aspartame formula and its inconsistent nutrient table; no full declaration approved. https://www.chemist.net/valupak-effervescent-vitamin-b-c-energy-release-tablets-20s",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015507",
@@ -5004,9 +5067,9 @@
       "pack": "90 TABS",
       "sku": "NP-CP-5024874017020",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp020/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7369/valupak_glucosamine_sulphate_500mg_tabs_90_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5015,7 +5078,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://valupak.co.uk/product/vp020/",
+        "observation": "Official barcode, 500mg and 90 tablets match. Crustacean allergen. Exact UK dm+d corroboration https://openprescribing.net/dmd/ampp/11549011000001103/. Complete directions/warnings/nutrients remain. Current manufacturer excipients differ from Express Chemist and medino; pharmacy directions differ (up to three versus one tablet daily). Current dosage and formula reconciliation required. https://www.expresschemist.co.uk/valupak-glucosamine-sulphate-500-mg-90-tablets.html ; https://www.medino.com/product/valupak-glucosamine-sulphate-500mg-tablets-90-pack",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017037",
@@ -5954,7 +6026,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_BRAND_ARTICLE_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/womens-health-nurturing-wellness-with-bioglan/",
+        "observation": "Article describes Female Flora; equivalence to supplier Healthy Digestion Women not established. Supplier page shows exact barcode; no direct matching product page confirmed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562568",
@@ -5963,9 +6044,9 @@
       "pack": "60 CAPS",
       "sku": "NP-CP-5060216562568",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/blood-pressure-formula/",
       "officialRangeUrl": "https://bioglan.co.uk/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7506/bioglan_high_blood_pressure_formula_60_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5974,7 +6055,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY",
+        "manufacturerMarket": "UK",
+        "source": "https://bioglan.co.uk/product/blood-pressure-formula/",
+        "observation": "Brand page identifies fish/soy formulation and 30 daily servings. Exact GTIN not established; review authorised claims and UK product classification.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562582",
@@ -6037,9 +6127,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562629",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/womens-multivitamin-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7490/bioglan_adult_vitagummies_women_s_multi_vitamin_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6048,7 +6138,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://bioglan.co.uk/product/womens-multivitamin-vitagummies/",
+        "observation": "Indexed manufacturer page supplies formula; live redirect not retrievable. Exact 60 gummies EAN https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/bioglan-multi-vitamin-gummies-for-women-60-gummies/p/698006. Current label and mandatory warnings not established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562643",
@@ -6071,9 +6170,11 @@
       ],
       "latestManufacturerObservation": {
         "reviewedOn": "2026-11-30",
-        "identityReview": "REGULATORY_CLASSIFICATION_RECHECK_REQUIRED",
-        "observation": "Official UK brand about page identifies 75ml cooling spray as a medical device. Keep outside routine cosmetic/supplement approval; confirm exact GTIN/device conformity and applicable sale route.",
+        "identityReview": "DEVICE_CLASSIFICATION_RECHECK",
+        "manufacturerMarket": "UNCONFIRMED",
         "source": "https://promensil.co.uk/about/",
+        "observation": "Brand identifies 75ml cooling spray as medical device; exact conformity and UK sale route outstanding.",
+        "exactCurrentUKLabelVerified": false,
         "physicalPackInspected": false
       }
     },
@@ -6145,7 +6246,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "RANGE_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/biotic-balance/",
+        "observation": "No exact 50 billion individual product source confirmed; do not substitute a 20 billion or other variant.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563442",
@@ -6482,7 +6592,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_BRAND_RANGE_AND_FOREIGN_RETAIL_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/smartkids-landing-page/",
+        "observation": "Brand landing page names vitamin D product; foreign retailer exact 30 gummies barcode https://oman.sharafdg.com/product/bioglan-smartkids-vitamin-d-citrus-30gummies/. No UK label approval.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564173",
@@ -6502,7 +6621,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/sambucol-baby-drops-20ml-oral-liquid/p/798888",
+        "observation": "Exact 20ml EAN; not interchangeable with current brand kids liquid. Manufacturer product-specific declaration pending.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564234",
@@ -6872,7 +7000,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "IDENTITY_CONFLICT",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.haliborange.com/product/vitamin-c-effervescent-citrus-lemon/",
+        "observation": "Supplier says vitamin D; UK manufacturer lemon product is vitamin C and exact GTIN listed as vitamin C by https://www.qogita.com/products/9bc02dfd23ae4727b3126d8ca7671093/haliborange-vitamin-c-effervescent-lemon-tablets/. Do not rename or approve without reconciling actual supply.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565132",
@@ -7164,7 +7301,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.chemist.net/minadex-multivitamin-liquid-300ml-300ml",
+        "observation": "Exact 300ml EAN. Manufacturer https://www.minadex.co.uk/ only establishes range, current full label needed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569027",
@@ -7184,7 +7330,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.chemist.net/minadex-multivitamin-liquid-150ml-150ml",
+        "observation": "Exact 150ml EAN. Manufacturer range only, current full label needed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569058",
@@ -7204,7 +7359,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer explicitly names 60ml multivitamin drops PIP 432-6054. Marketplace exact EAN https://www.ebay.co.uk/itm/365563736199 is weak cross-reference; no complete current UK label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569065",
@@ -7224,7 +7388,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer identifies 60ml Ironbaby drops PIP 432-6062. International retailer exact EAN https://anapharmacy.com/product/minadex-iron-baby-drops-60ml/. No full current UK declaration.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569072",
@@ -7244,7 +7417,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer identifies 60ml D3/K2 drops PIP 432-6070. Marketplace https://www.ebay.co.uk/itm/335931229609 exact EAN has unrelated item specifics; not formula evidence.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569089",
@@ -7264,7 +7446,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://pharmacysaver.co.uk/collections/vitamins-minerals/products/minadex-multivitamin-gummies-60-gummies",
+        "observation": "Exact 60 gummies EAN but ingredient section appears abbreviated; not full label. Manufacturer range-only.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569096",
@@ -7284,7 +7475,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN_CLASS_RECHECK",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/health/stomach-bowel/laxatives/califig-syrup-of-figs-with-fibre-100ml/p/660701",
+        "observation": "Exact 100ml EAN; retailer categorises under laxatives, which is not proof of legal medicine status. Verify UK class and mandatory information.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569119",
@@ -7304,7 +7504,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_RANGE_ONLY",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/",
+        "observation": "Homepage names D3 spray. Exact 30ml label and barcode not independently established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569126",
@@ -7324,7 +7533,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_RANGE_ONLY",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/",
+        "observation": "Homepage names Immune Defence Drops. Exact 60ml label and barcode not independently established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569188",
@@ -7344,7 +7562,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MARKETPLACE_EXACT_GTIN_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.ebay.co.uk/itm/287059325292",
+        "observation": "10 x 15ml exact EAN from marketplace; insufficient for current label or classification. Manufacturer Califig range only.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "7350012553456",

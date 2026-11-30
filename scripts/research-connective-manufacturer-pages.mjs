@@ -14,7 +14,9 @@ const allowed = ['vitabiotics.com','sebamed.co.uk','floradix.co.uk','salus-haus.
   // UK manufacturer domains already recorded in the reviewed 395-GTIN readiness register.
   'bioglan.co.uk','seven-seas.co.uk','skindoctors.co.uk','healthbiotics.co.uk',
   'wassen.com','efamol.com','equazen.co.uk','promensil.co.uk','minadex.co.uk',
-  'califig.com','biogaia.com'];
+  'califig.com','biogaia.com',
+  // International references are research only; never evidence of a UK label.
+  'sebamed.com','sebamedromania.ro','salus.de'];
 const keep = value => String(value ?? '').replace(/\s+/g,' ').trim().slice(0,4000);
 export function safeManufacturer(raw) {
   if (typeof raw !== 'string' || raw.length > 1800) return null;
@@ -35,37 +37,57 @@ export function extractPublicCandidate(html) {
   const blocks = [];
   function visit(node) {
     const tag = node.tagName ?? '';
-    if (['script','style','svg','noscript'].includes(tag)) return;
-    if (/^h[1-6]$/.test(tag) || ['p','li','td','dd'].includes(tag)) {
+    const attrs=Object.fromEntries((node.attrs??[]).map(a=>[a.name,a.value]));
+    if (['script','style','svg','noscript','nav','footer','aside'].includes(tag)||
+        ['navigation','contentinfo'].includes(attrs.role)||'hidden' in attrs||attrs['aria-hidden']==='true') return;
+    if (/^h[1-6]$/.test(tag) || ['p','li','tr','dd','dt'].includes(tag)) {
       const value = keep(txt(node));
-      if (value && value.length > 2) blocks.push({kind: /^h[1-6]$/.test(tag)?'heading':'text', value});
+      if (value && value.length > 2) blocks.push({kind: /^h[1-6]$/.test(tag)?'heading':'text',tag,value});
+      if(tag==='tr') return; // preserve complete nutrient/table rows rather than isolated cells
     }
     for (const child of node.childNodes ?? []) visit(child);
   }
   visit(parse(html));
-  function section(pattern) {
+  // Prefer the actual product H1 over earlier country selectors or menu headings.
+  const title=blocks.find(x=>x.tag==='h1'&&x.value.length<180)?.value??null;
+  const headings={
+    ingredients:'(?:full |active )?ingredients(?: list)?|inci',
+    directions:'directions(?: for use)?|how to use|usage(?: instructions)?|recommended (?:use|intake|daily dose)|dosage',
+    warnings:'warnings?|precautions?|allerg(?:en|y) (?:advice|information)|important information|cautions?',
+    nutrition:'nutri(?:tional|tion|ent) (?:information|values|table|amounts)|supplement facts|each (?:tablet|capsule|serving) provides',
+    responsibleBusiness:'(?:uk )?responsible (?:person|business)|manufactured (?:by|for)|distributed by'
+  };
+  const combined=Object.values(headings).join('|');
+  function section(key) {
+    const pattern=new RegExp('^(?:'+headings[key]+')\\s*:?\\s*$','i');
+    const inline=new RegExp('^(?:'+headings[key]+')\\s*:\\s*(.+)$','i');
+    const boundary=new RegExp('^(?:'+combined+')(?:\\s*:|\\s*$)','i');
     const candidates=[];
     for(let i=0;i<blocks.length;i++){
-      if(blocks[i].kind!=='heading' || !pattern.test(blocks[i].value)) continue;
+      const match=blocks[i].value.match(inline);
+      if(match&&match[1].length>8)candidates.push(match[1].slice(0,3500));
+      if(!pattern.test(blocks[i].value))continue;
       const values=[];
-      for(let j=i+1;j<blocks.length && j<i+15;j++){
-        if(blocks[j].kind==='heading') break;
+      for(let j=i+1;j<blocks.length && j<i+31;j++){
+        if(blocks[j].kind==='heading'||boundary.test(blocks[j].value))break;
         const v=blocks[j].value;
-        if(v.length > 8 && !values.includes(v)) values.push(v);
-        if(values.join(' ').length > 3300) break;
+        if(v.length>2&&!values.includes(v))values.push(v);
+        if(values.join(' ').length>3300)break;
       }
-      if(values.length) candidates.push(values.join(' ').slice(0,3500));
+      if(values.length)candidates.push(values.join(' ').slice(0,3500));
     }
     return candidates.sort((a,b)=>b.length-a.length)[0]??null;
   }
-  const ingredients=section(/^(?:full |active )?ingredients(?: list)?$/i);
-  const directions=section(/^(?:directions(?: for use)?|how to use|usage(?: instructions)?)$/i);
-  const warnings=section(/^(?:warnings?|precautions?|allerg(?:en|y) advice|important information|cautions?)$/i);
-  const caution=blocks.filter(x=>x.kind==='text' &&
+  const ingredients=section('ingredients');
+  const directions=section('directions');
+  const warnings=section('warnings');
+  const nutrition=section('nutrition');
+  const responsibleBusiness=section('responsibleBusiness');
+  const caution=blocks.filter(x=>x.kind==='text'&&
     /(allerg|food supplement|do not exceed|not suitable|consult your doctor|avoid the eye|irritation|discontinue use|made in a site|store below)/i.test(x.value))
     .map(x=>x.value).filter(x=>x.length>=20).slice(0,12);
-  const title=blocks.find(x=>x.kind==='heading' && x.value.length<180)?.value??null;
   return {title,ingredients,directions,warnings:warnings??(caution.join(' ').slice(0,3500)||null),
+    nutritionCandidate:nutrition,responsibleBusinessCandidate:responsibleBusiness,
     cautionExtracts:caution.length,hasProductInformation:!!(ingredients&&directions&&(warnings||caution.length))};
 }
 function packMatch(supplierPack, manufacturerTitle) {

@@ -26,3 +26,23 @@ test('395 rows remain research-only and no network needed for empty manufacturer
   const r=await research(source,()=>{throw Error('network should not be used')});
   assert.equal(r.total,395);assert.equal(r.products[0].review,'MANUFACTURER_LINK_MISSING_OR_NOT_ALLOWLISTED');
 });
+
+test('inline manufacturer ingredients and nutrient rows are collected without navigation headings',()=>{
+  const x=extractPublicCandidate('<nav><h1>Country/region</h1><p>Warnings: not a product label</p></nav><h2>Choose a country</h2><main><h1>Example 90 tablets</h1><p><strong>INGREDIENTS:</strong> Glucosamine sulphate (CRUSTACEANS), cellulose.</p><p>Directions: Take one tablet daily with water.</p><h2>Nutritional information</h2><table><tr><th>Per tablet</th><th>Amount</th></tr><tr><td>Glucosamine</td><td>500 mg</td></tr></table><h2>Warnings</h2><p>Do not exceed the stated daily intake.</p><p>Manufactured by: Example Ltd, UK.</p></main>');
+  assert.equal(x.title,'Example 90 tablets');
+  assert.match(x.ingredients,/CRUSTACEANS/);
+  assert.match(x.directions,/one tablet/);
+  assert.match(x.nutritionCandidate,/Glucosamine 500 mg/);
+  assert.match(x.responsibleBusinessCandidate,/Example Ltd/);
+  assert(!x.warnings.includes('not a product label'));
+  assert(x.hasProductInformation);
+});
+test('ingredient-only pages never become complete candidates',()=>{
+  const x=extractPublicCandidate('<h1>Example</h1><p>Ingredients: cellulose, vitamin C.</p>');
+  assert(x.ingredients);
+  assert.equal(x.hasProductInformation,false);
+  assert.equal(x.nutritionCandidate,null);
+  assert(safeManufacturer('https://sebamed.com/en/p/example/'));
+  assert(safeManufacturer('https://www.salus.de/example/'));
+  assert.equal(safeManufacturer('https://salus.de.evil.test/example'),null);
+});

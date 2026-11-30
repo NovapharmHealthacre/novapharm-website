@@ -2,6 +2,9 @@ name: Connective 395 GTIN bulk evidence review
 on:
   pull_request:
     paths:
+      - 'docs/retail/connective-395-release-readiness-20261129.json'
+      - 'scripts/research-connective-manufacturer-pages.mjs'
+      - 'scripts/research-connective-manufacturer-pages.test.mjs'
       - 'scripts/research-connective-bulk-evidence.mjs'
       - 'scripts/research-connective-bulk-evidence.test.mjs'
       - 'scripts/reconcile-connective-payment-readiness.mjs'
@@ -23,7 +26,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --test scripts/research-connective-bulk-evidence.test.mjs
+      - run: node --test scripts/research-connective-manufacturer-pages.test.mjs scripts/research-connective-bulk-evidence.test.mjs
       - run: node --test scripts/reconcile-connective-payment-readiness.test.mjs
       - run: node scripts/research-connective-bulk-evidence.mjs research/connective-bulk-evidence-review.json
       - run: node scripts/reconcile-connective-payment-readiness.mjs research/connective-bulk-evidence-review.json research/connective-payment-readiness-matrix.json
