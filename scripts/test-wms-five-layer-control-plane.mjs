@@ -95,3 +95,10 @@ test("paid retail queue reader is bounded, private, read-only and default-deny",
     assert.equal((await readRetailFulfilmentQueue(ctx,{enabled:true,queryItemPage:async()=>({Items:[bad]})})).state,"unavailable");
   }
 });
+
+test("candidate retail queue IAM grants only one partition query",()=>{
+  const policy=JSON.parse(readFileSync("infra/aws/policies/retail-fulfilment-queue-reader-candidate.json","utf8"));
+  assert.deepEqual(policy,{Version:"2012-10-17",Statement:[{Effect:"Allow",Action:"dynamodb:Query",
+    Resource:"arn:aws:dynamodb:eu-north-1:250675045172:table/novapharm-production-nutraxin-payment-ledger",
+    Condition:{"ForAllValues:StringEquals":{"dynamodb:LeadingKeys":["FULFILMENT#RETAIL"]},Null:{"dynamodb:LeadingKeys":"false"}}}]});
+});
