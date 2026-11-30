@@ -433,19 +433,20 @@ jobs:
           # or its CSP-safe native runtime is missing from the staged public artifact.
           test -s _site/assets/css/intelligence-workspace-embedded.css
           test -s _site/assets/js/intelligence-workspace-embedded.js
-          grep -Fq 'id="npi-exp-shell"' _site/technology/index.html
-          grep -Fq 'src="/assets/js/intelligence-workspace-embedded.js"' _site/technology/index.html
+          grep -Fq 'id="npi-exp-shell"' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-workspace-embedded.js"' _site/technology/legacy/index.html
           technology_css_sha256="$(sha256sum _site/assets/css/intelligence-workspace-embedded.css)"
           technology_css_sha256="${technology_css_sha256%% *}"
-          grep -Fq "href=\"/assets/css/intelligence-workspace-embedded.css?v=20261111-forensic-design-v3&amp;sha256=${technology_css_sha256}\"" _site/technology/index.html
+          grep -Fq "href=\"/assets/css/intelligence-workspace-embedded.css?v=20261111-forensic-design-v3&amp;sha256=${technology_css_sha256}\"" _site/technology/legacy/index.html
           grep -Fq 'function renderSupplyMode(mode)' _site/assets/js/intelligence-workspace-embedded.js
           grep -Fq 'ILLUSTRATIVE PRODUCT EXPERIENCE' _site/assets/js/intelligence-workspace-embedded.js
           grep -Fq 'npi-workspace-live-experience' _site/assets/css/intelligence-workspace-embedded.css
           test -s _site/assets/js/intelligence-live-research.js
-          grep -Fq 'data-npi-research' _site/technology/index.html
-          grep -Fq 'src="/assets/js/intelligence-live-research.js"' _site/technology/index.html
-          grep -Fq 'US regulatory and trial searches send the medicine term' _site/technology/index.html
+          grep -Fq 'data-npi-research' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-live-research.js"' _site/technology/legacy/index.html
+          grep -Fq 'US regulatory and trial searches send the medicine term' _site/technology/legacy/index.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' _site/assets/js/intelligence-live-research.js
+          node scripts/verify-intelligence-v7-publication.mjs --artifact _site "$(git rev-parse HEAD)"
           # Three commercial routes must be included in the same verified release.
           distribution_css_sha256="$(sha256sum _site/assets/css/global-distribution-editorial.css)"
           distribution_css_sha256="${distribution_css_sha256%% *}"
@@ -1300,7 +1301,7 @@ jobs:
           technology_css_sha256="$(sha256sum assets/css/intelligence-workspace-embedded.css)"
           technology_css_sha256="${technology_css_sha256%% *}"
           key="npi-intel-$GITHUB_SHA-$(date +%s)"
-          curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/technology/?$key" -o /tmp/npi-live-technology.html
+          curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/technology/legacy/?$key" -o /tmp/npi-live-technology.html
           curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/assets/js/intelligence-live-research.js?$key" -o /tmp/npi-live-intelligence.js
           curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/contact/?$key" -o /tmp/npi-live-contact.html
           grep -Fq 'data-npi-research' /tmp/npi-live-technology.html
@@ -1324,6 +1325,7 @@ jobs:
           grep -Fq 'US regulatory and trial searches send the medicine term' /tmp/npi-live-technology.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' /tmp/npi-live-intelligence.js
           grep -Fq 'data-live-b2b-enquiry-form' /tmp/npi-live-contact.html
+          node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"
           echo 'Live Intelligence official research and existing AWS-backed contact verified.'
       - name: Verify exact published brand/source receipts and retained managed Contact
         env:
