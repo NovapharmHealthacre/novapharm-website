@@ -8,8 +8,8 @@
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 264,
-    "rangeOnly": 50,
+    "productFamily": 297,
+    "rangeOnly": 17,
     "noOfficialSource": 0
   },
   "supplierWebsiteTerms": "https://www.connectivepharma.com/en/content/terms_and_conditions",
@@ -168,9 +168,9 @@
       "pack": "15",
       "sku": "NP-CP-4004148013157",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.salus.de/johanniskraut-01001315/",
       "officialRangeUrl": "https://floradix.co.uk/products/herbal-teas/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7474/floradix_st_john_s_wort_15_bags",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -179,7 +179,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "DE_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "GERMANY",
+        "source": "https://www.salus.de/johanniskraut-01001315/",
+        "observation": "Manufacturer explicitly lists exact GTIN and 15 bags/30g as a traditional herbal medicinal product in Germany. UK legal status and authorisation require separate review; no food supplement approval.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4004148013164",
@@ -1197,9 +1206,9 @@
       "pack": "75ml",
       "sku": "NP-CP-4103040025180",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamedromania.ro/product/crema-dermatologica-pentru-ingrijirea-intensiva-a-mainilor/",
       "officialRangeUrl": "https://www.sebamed.co.uk/pages/sebamed-ingredients",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7562/sebamed_intensive_hand_cream_75ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1208,7 +1217,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "ROMANIAN_BRAND_SITE_EXACT_GTIN",
+        "manufacturerMarket": "ROMANIA",
+        "source": "https://sebamedromania.ro/product/crema-dermatologica-pentru-ingrijirea-intensiva-a-mainilor/",
+        "observation": "Romanian brand site shows exact GTIN and 75ml. Current UK INCI and responsible person not established; not substitute for UK label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040027160",
@@ -1217,9 +1235,9 @@
       "pack": "50ml",
       "sku": "NP-CP-4103040027160",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/wrinkle-filler-2/",
       "officialRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7608/sebamed_anti_ageing_wrinkle_filler_50ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1228,7 +1246,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040036308",
@@ -1354,9 +1380,9 @@
       "pack": "200ml",
       "sku": "NP-CP-4103040043542",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/anti-dandruff-shampoo-1/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/shampoo",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/5980/sebamed_shampoo_anti_dandruff",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1365,7 +1391,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040043566",
@@ -1494,9 +1528,9 @@
       "pack": "200ml",
       "sku": "NP-CP-4103040043764",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/liquid-face-body-wash/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/body-wash",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/6149/sebamed_medicated_liquid_face_body_wash",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1505,7 +1539,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Supplier calls it medicated; cosmetic family only, check classification and exact formula.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040043856",
@@ -1594,9 +1636,9 @@
       "pack": "1L",
       "sku": "NP-CP-4103040111746",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/anti-dandruff-shampoo-1/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/shampoo",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7572/sebamed_anti_dandruff_shampoo_1l",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1605,7 +1647,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "1L presentation not independently established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040113924",
@@ -1654,9 +1704,9 @@
       "pack": "150ml",
       "sku": "NP-CP-4103040114587",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/skin-care-oil/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/baby-children",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7599/sebamed_baby_skincare_oil_150ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1665,7 +1715,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040120465",
@@ -1734,9 +1792,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4103040146168",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/q10-firming-body-lotion/",
       "officialRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7607/sebamed_anti_ageing_q10_firming_body_lotion_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1745,7 +1803,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040147677",
@@ -1754,9 +1820,9 @@
       "pack": "50ml",
       "sku": "NP-CP-4103040147677",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/q10-protection-cream/",
       "officialRangeUrl": "https://www.sebamed.co.uk/blogs/news/new-anti-ageing-range",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7606/sebamed_anti_ageing_q10_protection_cream_50ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1765,7 +1831,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040147738",
@@ -1834,9 +1908,9 @@
       "pack": "200ml",
       "sku": "NP-CP-4103040167910",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/derma-soft-wash-emulsion/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/dry",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7600/sebamed_anti_dry_derma_soft_wash_emulsion_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1845,7 +1919,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040167934",
@@ -1865,7 +1947,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/skin/night-creams/sebamed-anti-dry-night-intensive-cream-50ml/p/mp-00155324",
+        "observation": "UK retailer confirms 50ml and exact EAN. No exact manufacturer page located.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040167958",
@@ -1874,9 +1965,9 @@
       "pack": "50ml",
       "sku": "NP-CP-4103040167958",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/day-defence-cream/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/dry",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7602/sebamed_anti_dry_day_defence_cream_50ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1885,7 +1976,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040167972",
@@ -1894,9 +1993,9 @@
       "pack": "200ml",
       "sku": "NP-CP-4103040167972",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/hydrating-body-lotion/",
       "officialRangeUrl": "https://www.sebamed.co.uk/pages/faq",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7604/sebamed_anti_dry_hydrating_body_lotion_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1905,7 +2004,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040171290",
@@ -1934,9 +2041,9 @@
       "pack": "200ml",
       "sku": "NP-CP-4103040898104",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamed.com/en/p/revitalizing-shampoo/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/hair-care",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7601/sebamed_anti_dry_revitalizing_shampoo_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1945,7 +2052,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "INTERNATIONAL_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer international product family confirmed, UK GTIN, formulation, responsible person and pack not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040908339",
@@ -1954,9 +2069,9 @@
       "pack": "75ml",
       "sku": "NP-CP-4103040908339",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sebamedromania.ro/product/balsam-dermatologic-pentru-calcaie/",
       "officialRangeUrl": "https://www.sebamed.co.uk/collections/dry",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7563/sebamed_cracked_heel_balm_75ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -1965,7 +2080,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "ROMANIAN_BRAND_SITE_EXACT_GTIN",
+        "manufacturerMarket": "ROMANIA",
+        "source": "https://sebamedromania.ro/product/balsam-dermatologic-pentru-calcaie/",
+        "observation": "Romanian brand site shows exact GTIN; supplier 75ml corroborated by https://www.wholesaleup.com/deal/sebamed-cracked-heel-balm-75ml-obqivv. UK label and responsible person still unverified.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4103040921598",
@@ -2292,9 +2416,9 @@
       "pack": "30",
       "sku": "NP-CP-5000309008269",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://centrum.co.uk/products/kids-multivitamins/centrum-kids",
       "officialRangeUrl": "https://centrum.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/391/centrum_kids",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2303,7 +2427,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Official page specifies 30 chewable tablets; exact barcode and full mandatory declaration pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5000309008276",
@@ -2404,9 +2536,9 @@
       "pack": "120",
       "sku": "NP-CP-5012335003309",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-one-a-day-capsules",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/166/seven_seas_one_a_day_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2415,7 +2547,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Legacy generic name; verify cod liver oil identity and 120 count before accepting exact match.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5012335294004",
@@ -2444,9 +2584,9 @@
       "pack": "30",
       "sku": "NP-CP-5012335792005",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/163/seven_seas_multivitamins_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2455,7 +2595,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
+        "observation": "Exact 30 capsule EAN corroborated by https://www.superdrug.com/health/vitamins-supplements/cod-liver-oil/seven-seas-cod-liver-oil-multivitamins-30-caps/p/286651. Manufacturer formula includes fish and soy; exact current pack/formula and mandatory label review remain.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5012335792104",
@@ -2464,9 +2613,9 @@
       "pack": "90",
       "sku": "NP-CP-5012335792104",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/164/seven_seas_multivitamins_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -2475,7 +2624,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-plus-multivitamin-capsules",
+        "observation": "Exact 90 capsule EAN corroborated by https://www.savers.co.uk/health-wellbeing/vitamins-supplements/joints-bones/seven-seas-cod-liver-oil-plus-multivitamin-capsules-90s/p/286851. Superdrug 90-count title contains a 30-count description; use supplier pack and verify label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5012335850606",
@@ -4490,9 +4648,9 @@
       "pack": "20 TABS",
       "sku": "NP-CP-5024874015439",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp439/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/energy/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7382/valupak_vitamin_b_c_oad_tabs_20_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4501,7 +4659,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://valupak.co.uk/product/vp439/",
+        "observation": "Official barcode and 20 tablets match; manufacturer specifies effervescent presentation. Verify directions, warnings and nutrient declaration. Current manufacturer lemon/lime and sucralose formula differs from same-barcode UK pharmacy orange/aspartame formula and its inconsistent nutrient table; no full declaration approved. https://www.chemist.net/valupak-effervescent-vitamin-b-c-energy-release-tablets-20s",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015507",
@@ -4900,9 +5067,9 @@
       "pack": "90 TABS",
       "sku": "NP-CP-5024874017020",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp020/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7369/valupak_glucosamine_sulphate_500mg_tabs_90_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4911,7 +5078,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_EXACT_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://valupak.co.uk/product/vp020/",
+        "observation": "Official barcode, 500mg and 90 tablets match. Crustacean allergen. Exact UK dm+d corroboration https://openprescribing.net/dmd/ampp/11549011000001103/. Complete directions/warnings/nutrients remain. Current manufacturer excipients differ from Express Chemist and medino; pharmacy directions differ (up to three versus one tablet daily). Current dosage and formula reconciliation required. https://www.expresschemist.co.uk/valupak-glucosamine-sulphate-500-mg-90-tablets.html ; https://www.medino.com/product/valupak-glucosamine-sulphate-500mg-tablets-90-pack",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017037",
@@ -5607,9 +5783,9 @@
       "pack": "120ml",
       "sku": "NP-CP-5060216560724",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sambucol.co.uk/product/extra-defence-liquid-120ml/",
       "officialRangeUrl": "https://sambucol.co.uk/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/4323/sambucol_extra_defence",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5618,7 +5794,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "120ml product family; website listing status is not supplier availability.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216560748",
@@ -5747,9 +5931,9 @@
       "pack": "60 TABS",
       "sku": "NP-CP-5060216561318",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://sambucol.co.uk/products/sambucol-kids-chewable-teddies-60s",
       "officialRangeUrl": "https://sambucol.co.uk/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7427/sambucol_kids_teddies_60_tablets",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5758,7 +5942,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "60 chewable teddies; exact current GTIN/label pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216561660",
@@ -5767,9 +5959,9 @@
       "pack": "30 BALLS",
       "sku": "NP-CP-5060216561660",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/chocballs-for-adults/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7498/bioglan_biotic_balance_dark_chocballs_30_balls",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5778,7 +5970,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Dark chocolate family, verify 30 count and current formula.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216561677",
@@ -5787,9 +5987,9 @@
       "pack": "30 BALLS",
       "sku": "NP-CP-5060216561677",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/chocballs-for-kids/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7501/bioglan_biotic_balance_milk_chocballs_30_balls",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5798,7 +5998,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Milk chocolate family, verify 30 count and current formula.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562452",
@@ -5818,7 +6026,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_BRAND_ARTICLE_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/womens-health-nurturing-wellness-with-bioglan/",
+        "observation": "Article describes Female Flora; equivalence to supplier Healthy Digestion Women not established. Supplier page shows exact barcode; no direct matching product page confirmed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562568",
@@ -5827,9 +6044,9 @@
       "pack": "60 CAPS",
       "sku": "NP-CP-5060216562568",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/blood-pressure-formula/",
       "officialRangeUrl": "https://bioglan.co.uk/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7506/bioglan_high_blood_pressure_formula_60_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5838,7 +6055,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY",
+        "manufacturerMarket": "UK",
+        "source": "https://bioglan.co.uk/product/blood-pressure-formula/",
+        "observation": "Brand page identifies fish/soy formulation and 30 daily servings. Exact GTIN not established; review authorised claims and UK product classification.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562582",
@@ -5901,9 +6127,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562629",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/womens-multivitamin-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7490/bioglan_adult_vitagummies_women_s_multi_vitamin_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5912,7 +6138,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_FAMILY_AND_RETAIL_GTIN",
+        "manufacturerMarket": "UK",
+        "source": "https://bioglan.co.uk/product/womens-multivitamin-vitagummies/",
+        "observation": "Indexed manufacturer page supplies formula; live redirect not retrievable. Exact 60 gummies EAN https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/bioglan-multi-vitamin-gummies-for-women-60-gummies/p/698006. Current label and mandatory warnings not established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562643",
@@ -5932,7 +6167,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "DEVICE_CLASSIFICATION_RECHECK",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://promensil.co.uk/about/",
+        "observation": "Brand identifies 75ml cooling spray as medical device; exact conformity and UK sale route outstanding.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562742",
@@ -6002,7 +6246,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "RANGE_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/biotic-balance/",
+        "observation": "No exact 50 billion individual product source confirmed; do not substitute a 20 billion or other variant.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563442",
@@ -6339,7 +6592,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_BRAND_RANGE_AND_FOREIGN_RETAIL_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://bioglan.co.uk/smartkids-landing-page/",
+        "observation": "Brand landing page names vitamin D product; foreign retailer exact 30 gummies barcode https://oman.sharafdg.com/product/bioglan-smartkids-vitamin-d-citrus-30gummies/. No UK label approval.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564173",
@@ -6359,7 +6621,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/sambucol-baby-drops-20ml-oral-liquid/p/798888",
+        "observation": "Exact 20ml EAN; not interchangeable with current brand kids liquid. Manufacturer product-specific declaration pending.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564234",
@@ -6428,9 +6699,9 @@
       "pack": "90",
       "sku": "NP-CP-5060216564722",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/omega-3-dha-brain-support-bursts-x90/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/omega-3/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/151/haliborange_omega_3_chewy_orange_flavour_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6439,7 +6710,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "90-count orange bursts with fish allergen, nutrition, directions and storage; exact barcode and label pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564739",
@@ -6682,9 +6961,9 @@
       "pack": "300ml",
       "sku": "NP-CP-5060216565002",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/omega-3-dha-brain-support-syrup/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/omega-3/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/3395/haliborange_omega_3_syrup_orange",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6693,7 +6972,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Official UK range identifies 300ml orange syrup, product page gives nutrients, fish allergen, directions and storage.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565026",
@@ -6713,7 +7000,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "IDENTITY_CONFLICT",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.haliborange.com/product/vitamin-c-effervescent-citrus-lemon/",
+        "observation": "Supplier says vitamin D; UK manufacturer lemon product is vitamin C and exact GTIN listed as vitamin C by https://www.qogita.com/products/9bc02dfd23ae4727b3126d8ca7671093/haliborange-vitamin-c-effervescent-lemon-tablets/. Do not rename or approve without reconciling actual supply.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565132",
@@ -7005,7 +7301,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.chemist.net/minadex-multivitamin-liquid-300ml-300ml",
+        "observation": "Exact 300ml EAN. Manufacturer https://www.minadex.co.uk/ only establishes range, current full label needed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569027",
@@ -7025,7 +7330,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.chemist.net/minadex-multivitamin-liquid-150ml-150ml",
+        "observation": "Exact 150ml EAN. Manufacturer range only, current full label needed.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569058",
@@ -7045,7 +7359,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer explicitly names 60ml multivitamin drops PIP 432-6054. Marketplace exact EAN https://www.ebay.co.uk/itm/365563736199 is weak cross-reference; no complete current UK label.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569065",
@@ -7065,7 +7388,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer identifies 60ml Ironbaby drops PIP 432-6062. International retailer exact EAN https://anapharmacy.com/product/minadex-iron-baby-drops-60ml/. No full current UK declaration.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569072",
@@ -7085,7 +7417,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_ANNOUNCEMENT_PIP",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/blog/product-announcements/new-entry",
+        "observation": "Manufacturer identifies 60ml D3/K2 drops PIP 432-6070. Marketplace https://www.ebay.co.uk/itm/335931229609 exact EAN has unrelated item specifics; not formula evidence.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569089",
@@ -7105,7 +7446,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://pharmacysaver.co.uk/collections/vitamins-minerals/products/minadex-multivitamin-gummies-60-gummies",
+        "observation": "Exact 60 gummies EAN but ingredient section appears abbreviated; not full label. Manufacturer range-only.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569096",
@@ -7125,7 +7475,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_RETAIL_EXACT_GTIN_CLASS_RECHECK",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.superdrug.com/health/stomach-bowel/laxatives/califig-syrup-of-figs-with-fibre-100ml/p/660701",
+        "observation": "Exact 100ml EAN; retailer categorises under laxatives, which is not proof of legal medicine status. Verify UK class and mandatory information.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569119",
@@ -7145,7 +7504,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_RANGE_ONLY",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/",
+        "observation": "Homepage names D3 spray. Exact 30ml label and barcode not independently established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569126",
@@ -7165,7 +7533,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "UK_MANUFACTURER_RANGE_ONLY",
+        "manufacturerMarket": "UK",
+        "source": "https://www.minadex.co.uk/",
+        "observation": "Homepage names Immune Defence Drops. Exact 60ml label and barcode not independently established.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569188",
@@ -7185,7 +7562,16 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MARKETPLACE_EXACT_GTIN_ONLY",
+        "manufacturerMarket": "UNCONFIRMED",
+        "source": "https://www.ebay.co.uk/itm/287059325292",
+        "observation": "10 x 15ml exact EAN from marketplace; insufficient for current label or classification. Manufacturer Califig range only.",
+        "exactCurrentUKLabelVerified": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "7350012553456",
@@ -7550,9 +7936,9 @@
       "pack": "28",
       "sku": "NP-CP-8700216181655",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/pregnancy-trying-for-a-baby",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7709/seven_seas_trying_for_a_baby_prenatal_vitamins_with_advanced_folic_acid",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7561,7 +7947,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "Official page specifies 28 tablets and full nutrition/ingredients/directions; exact barcode still pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216356619",
@@ -7570,9 +7964,9 @@
       "pack": "450ML",
       "sku": "NP-CP-8700216356619",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-max-strength-liquid",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7707/seven_seas_omega_3_fish_oil_plus_cod_liver_oil_max_strength_450ml_liquid_with_vitamins_d_and_e",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7581,7 +7975,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "450ml variant not established.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216356640",
@@ -7590,9 +7992,9 @@
       "pack": "100ML",
       "sku": "NP-CP-8700216356640",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/cod-liver-oil-max-strength-liquid",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7711/seven_seas_omega_3_fish_oil_plus_cod_liver_oil_max_strength_100ml_with_vitamin_d_and_vitamin_e",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7601,7 +8003,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "100ml variant requires confirmation.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216433242",
@@ -7900,9 +8310,9 @@
       "pack": "120S",
       "sku": "NP-CP-8700216918664",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/omega-3-fish-oil-high-strength-plus-cod-liver-oil",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7712/seven_seas_omega_3_fish_oil_high_strength_plus_cod_liver_oil_vitamin_d_vitamin_e",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7911,7 +8321,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "120-count variant requires confirmation.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216918725",
@@ -7920,9 +8338,9 @@
       "pack": "60",
       "sku": "NP-CP-8700216918725",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/cod-liver-oil/omega-3-fish-oil-high-strength-plus-cod-liver-oil",
       "officialRangeUrl": "https://seven-seas.co.uk/products",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7710/seven_seas_omega_3_fish_oil_high_strength_plus_cod_liver_oil_vitamin_d_vitamin_e",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7931,7 +8349,15 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerMarket": "UK_MANUFACTURER",
+        "exactPackNotEstablished": true,
+        "observation": "60-count variant requires confirmation.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "9323705001006",
