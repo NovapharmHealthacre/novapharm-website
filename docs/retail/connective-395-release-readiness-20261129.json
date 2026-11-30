@@ -8,8 +8,8 @@
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 241,
-    "rangeOnly": 73,
+    "productFamily": 264,
+    "rangeOnly": 50,
     "noOfficialSource": 0
   },
   "supplierWebsiteTerms": "https://www.connectivepharma.com/en/content/terms_and_conditions",
@@ -704,9 +704,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024187",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/stinging-nettle-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7475/floradix_stinging_nettle_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -715,7 +715,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024231",
@@ -724,9 +731,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024231",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/st-johns-wort-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7453/floradix_st_johns_wort_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -735,7 +742,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "St John's wort requires separate interaction and classification review; do not infer consumer eligibility.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024279",
@@ -744,9 +758,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024279",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/dandelion-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7435/floradix_dandelion_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -755,7 +769,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024330",
@@ -764,9 +785,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024330",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/black-radish-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7432/floradix_black_radish_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -775,7 +796,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024347",
@@ -784,9 +812,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024347",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/celery-root-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7433/floradix_celery_root_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -795,7 +823,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Celery root is a declarable allergen; verify mandatory label emphasis.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024361",
@@ -804,9 +839,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024361",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/plantain-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7451/floradix_plantain_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -815,7 +850,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024378",
@@ -824,9 +866,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024378",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/thyme-plant-extract/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7477/floradix_thyme_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -835,7 +877,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024408",
@@ -844,9 +893,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024408",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/hawthorn-plant-extract/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7438/floradix_hawthorn_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -855,7 +904,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024439",
@@ -864,9 +920,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024439",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/horsetail-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7439/floradix_horsetail_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -875,7 +931,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024453",
@@ -884,9 +947,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024453",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/artichoke-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7431/floradix_artichoke_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -895,7 +958,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024576",
@@ -904,9 +974,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024576",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/manna-fig-syrup/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7445/floradix_manna_fig_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -915,7 +985,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4030300022736",
@@ -5456,9 +5533,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5060216560496",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/biotic-balance-ultimate-flora/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7496/bioglan_biotic_balance_20_billion_30_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5467,7 +5544,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "20 billion product family; current pack and strain composition need verification.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216560502",
@@ -5496,9 +5580,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5060216560670",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/red-krill-oil-500mg/",
       "officialRangeUrl": "https://bioglan.co.uk/red-krill-oil/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7511/bioglan_red_krill_oil_30_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5507,7 +5591,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Supplier name lacks strength; 500mg candidate only.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216560724",
@@ -5756,9 +5847,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562582",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/vitamin-d3-1000iu-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7489/bioglan_adult_vitagummies_vitamin_d3_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5767,7 +5858,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562605",
@@ -5776,9 +5874,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562605",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/family-multivitamin-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7488/bioglan_adult_vitagummies_family_multi_vitamin_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5787,7 +5885,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562629",
@@ -5906,9 +6011,9 @@
       "pack": "250G",
       "sku": "NP-CP-5060216563442",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/inulin/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7507/bioglan_inulin_powder_250g",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5917,7 +6022,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563886",
@@ -6436,9 +6548,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216564814",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/multivitamin-softies-strawberry-x60/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/multivitamins/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/3392/haliborange_multivitamin_fruit_softies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6447,7 +6559,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Supplier does not specify flavour; strawberry presentation is a candidate only.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564838",
@@ -6476,9 +6595,9 @@
       "pack": "30",
       "sku": "NP-CP-5060216564845",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/calcium-vitamin-d-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/bones-teeth/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/125/haliborange_calcium_and_vitamin_d_softies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6487,7 +6606,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564937",
@@ -6636,9 +6762,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565286",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/immune-support-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7301/haliborange_adult_immune_lime_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6647,7 +6773,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565293",
@@ -6693,9 +6826,9 @@
       "pack": "45 Gummies",
       "sku": "NP-CP-5060216565316",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/high-strength-vitamin-d3-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7304/haliborange_adult_vitamin_d3_orange_45s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6704,7 +6837,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Page title states 45 gummies although slug contains x30; verify current GTIN and presentation.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565323",
@@ -6713,9 +6853,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565323",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/calm-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7305/haliborange_adult_calm_cherry_30s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6724,7 +6864,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565330",
@@ -6773,9 +6920,9 @@
       "pack": "5 ml",
       "sku": "NP-CP-5060216565842",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/halibaby-live-culture-drops/",
       "officialRangeUrl": "https://www.haliborange.com/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7307/haliborange_halibaby_oral_live_culture_drops_5ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6784,7 +6931,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565941",
@@ -6813,9 +6967,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565989",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/iron-energy-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7308/haliborange_iron_mixed_berry_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6824,7 +6978,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569010",
