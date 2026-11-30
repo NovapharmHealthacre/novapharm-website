@@ -12,6 +12,7 @@ import { parseVerifiedTrialView, type VerifiedTrialView } from "../lib/intellige
 import { AccountAccessHelp } from "./account-access-help";
 import styles from "./intelligence-sign-in.module.css";
 import { IntelligenceTrialOverview } from "./intelligence-trial-overview";
+import { IntelligencePublicPreview } from "./intelligence-public-preview";
 
 /**
  * Cognito handles credential verification and mandatory TOTP. A separate,
@@ -25,20 +26,21 @@ type ApprovedCustomer = Readonly<{
 
 const publicSite = "https://novapharmhealthcare.com";
 const navigation = [
-  { label: "Platform", href: `${publicSite}/technology/#intelligence-platform` },
+  { label: "Platform", href: "#platform" },
   { label: "Workspaces", href: `${publicSite}/technology/#intelligence-workspace-directory` },
   { label: "Data", href: `${publicSite}/technology/#intelligence-research` },
-  { label: "Security", href: `${publicSite}/trust-centre/` },
+  { label: "Security", href: "#security" },
   { label: "Pricing", href: `${publicSite}/technology/#intelligence-pricing` },
 ] as const;
 
 function IntelligenceLogo({ small = false }: Readonly<{ small?: boolean }>) {
   return (
     <Image
-      src="/assets/brand/novapharm-intelligence-logo.svg"
+      src="/assets/media/intelligence-v7/wordmark-white.svg"
       alt="NovaPharm Intelligence"
-      width={1950}
-      height={337}
+      width={1400}
+      height={350}
+      unoptimized
       priority
       className={small ? styles["logoInside"] : styles["logoHeader"]}
     />
@@ -78,7 +80,7 @@ export function IntelligenceSignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState<TotpChallenge | null>(null);
-  const [phase, setPhase] = useState<"password" | "mfa" | "confirmed" | "identity-only" | "managed" | "founder-unavailable">("password");
+  const [phase, setPhase] = useState<"email" | "choice" | "password" | "mfa" | "confirmed" | "identity-only" | "managed" | "founder-unavailable">("email");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -171,9 +173,14 @@ export function IntelligenceSignIn() {
     setPhase("identity-only");
   }
 
+  function unavailableMethod(method: "Google" | "Passkey") {
+    setError(`${method} sign-in is not enabled yet. Continue with your email and password.`);
+  }
+
   async function submitCredentials(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     if (busy) return;
+    if (phase !== "password" && phase !== "mfa") return;
     setBusy(true);
     setError("");
     try {
@@ -207,7 +214,7 @@ export function IntelligenceSignIn() {
       });
       if (response.ok) {
         setCustomer(null);
-        setPhase("password");
+        setPhase("email");
         setChallenge(null);
       }
     } catch {
@@ -221,7 +228,7 @@ export function IntelligenceSignIn() {
     setPassword("");
     setCode("");
     setChallenge(null);
-    setPhase("password");
+    setPhase("email");
     setError("");
   };
 
@@ -247,22 +254,23 @@ export function IntelligenceSignIn() {
 
         <div className={styles["layout"]}>
           <section className={styles["intro"]} aria-labelledby="intelligence-signin-title">
-            <p className={styles["eyebrow"]}>SECURE PORTAL</p>
+            <p className={styles["eyebrow"]}>NovaPharm Intelligence / Secure portal</p>
             <h1 id="intelligence-signin-title">
               {customer ? <>Your Medicines Terminal.<span>Protected by evidence.</span></> :
-                <>A more human<br />intelligence for <span>medicine.</span></>}
+                <>Intelligence.<br />Within reach.</>}
             </h1>
             <div className={styles["fineRule"]} aria-hidden="true" />
             <p className={styles["introDescription"]}>
               {customer ? "Your verified session is active. Data and workspaces remain governed by approved access rights." :
-                "Understand the medicine. Understand the market."}
+                "A professional workspace for medicine, evidence and the markets that connect them."}
             </p>
+            {!customer && <a className={styles["explore"]} href="#platform">Explore the workspace ↓</a>}
           </section>
 
           <section className={styles["signInCard"]} aria-labelledby="intelligence-signin-card-title">
-            <IntelligenceLogo small />
-            <h2 id="intelligence-signin-card-title">{customer ? "Your secure workspace." : "Sign in to your secure workspace."}</h2>
-            {!customer && phase === "password" ? <p className={styles["providerNote"]}>Registering a sign-in does not approve a business account, activate a subscription or grant access to private workspaces or medicine data.</p> : null}
+            <p className={styles["eyebrow"]}>Secure access</p>
+            <h2 id="intelligence-signin-card-title">{customer ? "Your secure workspace." : "Welcome back."}</h2>
+            {!customer && <p className={styles["authIntro"]}>Sign in to NovaPharm Intelligence.</p>}
             {customer ? (
               <>
                 <p className={styles["sessionMessage"]}>Verified {customer.plan} subscription · {customer.role} seat.</p>
@@ -271,6 +279,45 @@ export function IntelligenceSignIn() {
                 <button className={styles["primaryAction"]} type="button" onClick={() => { void signOut(); }} disabled={signingOut}>
                   {signingOut ? "Signing out…" : "Sign out securely"}
                 </button>
+              </>
+            ) : phase === "email" || phase === "choice" ? (
+              <>
+                {phase === "email" ? (
+                  <form className={styles["signInForm"]} onSubmit={(event) => {
+                    event.preventDefault();
+                    if (!event.currentTarget.reportValidity()) return;
+                    setEmail(email.trim().toLowerCase());
+                    setError("");
+                    setPhase("choice");
+                  }}>
+                    <label className={styles["fieldLabel"]} htmlFor="npi-email-first">Email address</label>
+                    <input id="npi-email-first" className={styles["field"]} type="email"
+                      name="username" autoComplete="username" required maxLength={254}
+                      value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" />
+                    <button className={styles["primaryAction"]} type="submit">Continue <span aria-hidden="true">→</span></button>
+                  </form>
+                ) : (
+                  <>
+                    <button className={styles["recoveryButton"]} type="button" onClick={reset}>← Change email</button>
+                    <p className={styles["selectedEmail"]}>{email}</p>
+                    <h3 className={styles["chooseTitle"]}>Choose how to sign in.</h3>
+                    <button className={styles["primaryAction"]} type="button" onClick={() => { setError(""); setPhase("password"); }}>Continue with password</button>
+                  </>
+                )}
+                <div className={styles["divider"]}><span>or</span></div>
+                <button className={styles["methodAction"]} type="button" onClick={() => unavailableMethod("Passkey")}>
+                  Sign in with a passkey <small>Not yet enabled</small>
+                </button>
+                <button className={styles["methodAction"]} type="button" onClick={() => unavailableMethod("Google")}>
+                  Continue with Google <small>Not yet enabled</small>
+                </button>
+                {error && <p className={styles["formError"]} role="status">{error}</p>}
+                <a className={styles["recoveryAction"]} href="/auth/customer/start">Use managed secure sign-in</a>
+                <a className={styles["recoveryAction"]} href="/auth/customer/start?mode=reset">Forgot your password?</a>
+                <div className={styles["authBottom"]}>
+                  <p>New to NovaPharm Intelligence? <a href="/auth/customer/register">Create an account</a></p>
+                  <p>Registering a sign-in does not approve a business account, activate a subscription or grant access to private workspaces or medicine data.</p>
+                </div>
               </>
             ) : phase === "identity-only" ? (
               <div role="status" className={styles["identityStatus"]}>
@@ -329,8 +376,9 @@ export function IntelligenceSignIn() {
                         id="npi-email" className={styles["field"]} type="email"
                         name="username" autoComplete="username" required maxLength={254}
                         value={email} onChange={(event) => setEmail(event.target.value)}
-                        placeholder="Email" disabled={busy}
+                        placeholder="Email" readOnly disabled={busy}
                       />
+                      <button className={styles["recoveryButton"]} type="button" onClick={reset}>Change email</button>
                       <div className={styles["passwordBox"]}>
                         <label className={styles["srOnly"]} htmlFor="npi-password">Password</label>
                         <input
@@ -366,12 +414,13 @@ export function IntelligenceSignIn() {
                 )}
               </>
             )}
-            {customer || phase === "password" ? <AccountAccessHelp audience="intelligence" authenticated={Boolean(customer)} /> : null}
+            {customer || phase === "email" ? <AccountAccessHelp audience="intelligence" authenticated={Boolean(customer)} /> : null}
           </section>
         </div>
 
+        {!customer && <IntelligencePublicPreview />}
         <footer className={styles["footer"]}>
-          <span className={styles["purpose"]}>A more human intelligence for a healthier world.</span>
+          <span className={styles["purpose"]}>Medicine. Evidence. Analytics.</span>
           <div className={styles["footerLinks"]}>
             <a href={`${publicSite}/technology/#intelligence-research`}>Official medicine sources</a>
             <a href={`${publicSite}/legal/privacy/`}>How we protect business account information</a>
