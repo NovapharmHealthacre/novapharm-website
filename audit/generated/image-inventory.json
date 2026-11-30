@@ -2451,11 +2451,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 9,
-      "referenceCount": 13,
+      "usageCount": 8,
+      "referenceCount": 12,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
-        "apps/portal/components/intelligence-sign-in.tsx",
         "config/brand-identities.json",
         "scripts/programme/install-three-brand-release.mjs",
         "scripts/test-intelligence-technology-page.mjs",
@@ -9766,9 +9765,11 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 5,
+      "usageCount": 4,
+      "referenceCount": 7,
       "usageFiles": [
+        "apps/portal/components/intelligence-sign-in.module.css",
+        "apps/portal/test/intelligence-human-entry.test.ts",
         "docs/application-media-provenance.json",
         "technology/v7/index.html"
       ],
@@ -9886,9 +9887,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 2,
+      "usageCount": 3,
+      "referenceCount": 3,
       "usageFiles": [
+        "apps/portal/components/intelligence-public-preview.tsx",
         "assets/js/intelligence-v7.js",
         "docs/application-media-provenance.json"
       ],
@@ -9926,9 +9928,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 2,
+      "usageCount": 3,
+      "referenceCount": 3,
       "usageFiles": [
+        "apps/portal/components/intelligence-public-preview.tsx",
         "assets/js/intelligence-v7.js",
         "docs/application-media-provenance.json"
       ],
@@ -10006,9 +10009,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 4,
+      "usageCount": 3,
+      "referenceCount": 5,
       "usageFiles": [
+        "apps/portal/components/intelligence-sign-in.tsx",
         "docs/application-media-provenance.json",
         "technology/v7/index.html"
       ],
@@ -16186,12 +16190,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 5,
+      "usageCount": 2,
+      "referenceCount": 2,
       "usageFiles": [
-        "apps/portal/components/intelligence-sign-in.module.css",
         "apps/portal/scripts/sync-public-assets.mjs",
-        "apps/portal/test/intelligence-human-entry.test.ts",
         "creative-assets/asset-register.json"
       ],
       "exactDuplicateGroup": null,
