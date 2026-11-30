@@ -193,6 +193,10 @@ jobs:
             # Preserve the existing ordinary customer-production gate verbatim.
             echo "hold=false" >> "$GITHUB_OUTPUT"
           elif [ "$RELEASE_EVENT" = "push" ] && \
+               node scripts/verify-consumer-receipt-release.mjs; then
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact merged consumer receipt repair publication approved; general customer-production permissions remain denied."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
                node scripts/verify-nutraxin-reprice-release.mjs; then
             # Owner-approved existing retail price revision only; no wider customer access.
             echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -518,6 +522,7 @@ jobs:
           jq -e '.enabled == true and .pool_id == "eu-north-1_SLNUKZypt" and .account_url == "https://novapharmhealthcare.com/products/nutraxin/account/" and .api_origin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com"' _site/assets/data/nutraxin-consumer-auth.json
           test -s _site/products/nutraxin/account/index.html
           test -s _site/assets/js/nutraxin-consumer-account.js
+          grep -Fq 'Itemised payment receipt' _site/assets/js/nutraxin-consumer-account.js
           test -s _site/assets/css/nutraxin-consumer-account.css
           grep -Fq 'data-nx-account-signup' _site/products/nutraxin/account/index.html
           grep -Fq 'data-nx-account-orders' _site/products/nutraxin/account/index.html
@@ -815,6 +820,7 @@ jobs:
                 && curl --fail --silent --show-error --max-time 15 "https://novapharmhealthcare.com/assets/js/nutraxin-consumer-account.js?${cache}" -o /tmp/novapharm-account.js \
                 && grep -Fq 'code_challenge_method' /tmp/novapharm-account.js \
                 && grep -Fq '/forgotPassword' /tmp/novapharm-account.js \
+                && grep -Fq 'Itemised payment receipt' /tmp/novapharm-account.js \
                 && curl --fail --silent --show-error --max-time 15 "https://novapharmhealthcare.com/assets/css/nutraxin-consumer-account.css?${cache}" -o /tmp/novapharm-account.css; then
                 passed=true
                 break
