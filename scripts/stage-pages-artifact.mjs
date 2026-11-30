@@ -482,6 +482,9 @@ if (cname !== "novapharmhealthcare.com") {
 }
 
 // A GitHub Pages upload must never silently publish stale LTR-only markup.
+// Promote only the staged public copy, after the legacy generator has passed its existing checks.
+const { promoteIntelligenceV7 } = await import("./promote-intelligence-v7.mjs");
+promoteIntelligenceV7(output, execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim());
 const { validatePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 const rtlValidation = validatePublicRtlArtifacts(output);
 console.log("Validated RTL bootstrap on " + rtlValidation.valid + " staged public HTML pages.");

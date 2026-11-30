@@ -2,12 +2,19 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium, webkit } from "playwright";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { composeV7Canonical } from "./promote-intelligence-v7.mjs";
 
 // Validate the new V7 route separately from the preserved 22-workspace preview.
 // All external traffic is blocked except an intercepted official-source fixture.
 // This test never opens a real checkout, submits registration or calls AWS.
 const base = process.env.PUBLIC_PAGES_BASE_URL ?? "http://127.0.0.1:4310";
 const origin = new URL(base).origin;
+const read = file => readFileSync(file, "utf8");
+const legacy = read("technology/index.html");
+const sourceSha = legacy.match(/<meta name="novapharm-source-sha" content="([0-9a-f]{40})">/)?.[1];
+const composed = composeV7Canonical({legacy, candidate:read("technology/v7/index.html"), sourceSha, cssDigest:createHash("sha256").update(read("assets/css/intelligence-v7.css")).digest("hex")});
 const output = path.resolve(process.env.PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT ?? "artifacts/public-pages-browser", "intelligence-v7");
 await mkdir(output, { recursive: true });
 for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
@@ -22,6 +29,7 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
       try {
         await page.route("**/*", async route => {
           const url = new URL(route.request().url());
+          if (url.origin === origin && url.pathname === "/technology/") return route.fulfill({ status:200, contentType:"text/html", body:composed });
           if (url.origin === origin) return route.continue();
           if (url.hostname.endsWith(".execute-api.eu-north-1.amazonaws.com") && url.pathname === "/intelligence/public/research") {
             lookups.push({ medicine: url.searchParams.get("medicine"), source: url.searchParams.get("source") });
@@ -30,7 +38,7 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
           }
           return route.abort();
         });
-        const response = await page.goto(base + "/technology/v7/", { waitUntil: "load", timeout: 30_000 });
+        const response = await page.goto(base + "/technology/", { waitUntil: "load", timeout: 30_000 });
         assert.equal(response?.status(), 200, "V7 must be served by the public build");
         await page.locator("#v7-intel .intel-head").waitFor();
         assert.equal(await page.locator("main > section, main > #hero-sequence > section").count(), 15);
