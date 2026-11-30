@@ -654,6 +654,40 @@ def verified_consumer(event):
         return None
 
 
+def account_paid_receipt(summary):
+    """Only called after verified Cognito ownership and PAID state."""
+    try:
+        lines = json.loads(summary["approvedLinesJson"]["S"])
+        total = int(summary["totalGrossMinor"]["N"])
+        shipping = int(summary["shippingGrossMinor"]["N"])
+        tax = int(summary["taxMinor"]["N"])
+        discount = int(summary.get("discountGrossMinor", {}).get("N", "0"))
+        if summary.get("currency") != {"S":"GBP"} or not 0 <= tax <= total or not 0 <= shipping <= total or discount < 0:
+            return None
+        if not isinstance(lines, list) or not 1 <= len(lines) <= 100:
+            return None
+        products = []
+        delivery_seen = False
+        for line in lines:
+            sku, name, qty, gross = (line[k] for k in ("sku","name","quantity","grossMinor"))
+            if (not isinstance(sku,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",sku) or
+                not isinstance(name,str) or not 1 <= len(name) <= 200 or
+                type(qty) is not int or qty < 1 or type(gross) is not int or gross < 0):
+                return None
+            if sku == "DELIVERY-APPROVED":
+                if delivery_seen or qty != 1 or shipping <= 0 or gross != shipping or name != "Approved delivery and handling":
+                    return None
+                delivery_seen = True
+                continue
+            products.append({"sku":sku,"name":name,"quantity":qty,"grossMinor":gross})
+        if not products or sum(x["grossMinor"] for x in products)+shipping != total:
+            return None
+        return {"currency":"GBP","lines":products,"totalGrossMinor":total,
+                "shippingGrossMinor":shipping,"taxMinor":tax,"discountGrossMinor":discount}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return None
+
+
 def account_orders(customer):
     # A caller can query only its own server-derived partition key.
     try:
@@ -676,7 +710,12 @@ def account_orders(customer):
             state=summary.get("status",{}).get("S","PROCESSING")
             if state not in ("PAID","CHECKOUT_OPEN","OPENING_CHECKOUT","APPROVED_FOR_PAYMENT","PAYMENT_FAILED","CHECKOUT_EXPIRED"):
                 state="PROCESSING"
-            orders.append({"orderId":order_id,"status":state})
+            record={"orderId":order_id,"status":state}
+            if state == "PAID":
+                receipt=account_paid_receipt(summary)
+                if receipt is not None:
+                    record["receipt"]=receipt
+            orders.append(record)
         return reply(200,{"orders":orders})
     except ClientError:
         return error(503,"account_orders_temporarily_unavailable")

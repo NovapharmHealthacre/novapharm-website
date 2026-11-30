@@ -446,6 +446,19 @@ class ProductsPaymentTests(unittest.TestCase):
         self.assertEqual(API.handler(changed,None)["statusCode"],409)
         self.assertEqual(len(DB.rows),2)
 
+    def test_paid_receipt_reconciles_delivery_and_quantities(self):
+        row={"currency":{"S":"GBP"},"totalGrossMinor":{"N":"2449"},
+             "shippingGrossMinor":{"N":"449"},"taxMinor":{"N":"333"},
+             "approvedLinesJson":{"S":json.dumps([
+                 {"sku":"NUT-UK-MGCX-T60","name":"Magnesium 60 tablets","quantity":2,"grossMinor":2000},
+                 {"sku":"DELIVERY-APPROVED","name":"Approved delivery and handling","quantity":1,"grossMinor":449}])}}
+        receipt=API.account_paid_receipt(row)
+        self.assertEqual(receipt["lines"][0]["quantity"],2)
+        self.assertEqual(len(receipt["lines"]),1)
+        self.assertEqual(receipt["totalGrossMinor"],2449)
+        row["totalGrossMinor"]={"N":"2450"}
+        self.assertIsNone(API.account_paid_receipt(row))
+
     def test_public_readiness_is_products_site_only(self):
         x=API.handler(self.event("/readiness"),None)
         self.assertEqual(x["statusCode"],200)
