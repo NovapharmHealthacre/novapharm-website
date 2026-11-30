@@ -175,7 +175,7 @@
     "pnpm": ">=11.9.0 <12"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "3.1181.0",
+    "@aws-sdk/client-dynamodb": "3.1179.0",
     "@azure/identity": "4.14.1",
     "@azure/monitor-opentelemetry": "1.21.0",
     "@azure/storage-blob": "12.34.0",

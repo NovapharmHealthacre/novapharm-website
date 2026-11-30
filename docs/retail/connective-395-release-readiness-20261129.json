@@ -8,8 +8,8 @@
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 206,
-    "rangeOnly": 108,
+    "productFamily": 264,
+    "rangeOnly": 50,
     "noOfficialSource": 0
   },
   "supplierWebsiteTerms": "https://www.connectivepharma.com/en/content/terms_and_conditions",
@@ -704,9 +704,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024187",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/stinging-nettle-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7475/floradix_stinging_nettle_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -715,7 +715,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024231",
@@ -724,9 +731,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024231",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/st-johns-wort-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7453/floradix_st_johns_wort_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -735,7 +742,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "St John's wort requires separate interaction and classification review; do not infer consumer eligibility.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024279",
@@ -744,9 +758,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024279",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/dandelion-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7435/floradix_dandelion_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -755,7 +769,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024330",
@@ -764,9 +785,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024330",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/black-radish-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7432/floradix_black_radish_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -775,7 +796,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024347",
@@ -784,9 +812,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024347",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/celery-root-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7433/floradix_celery_root_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -795,7 +823,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Celery root is a declarable allergen; verify mandatory label emphasis.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024361",
@@ -804,9 +839,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024361",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/plantain-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7451/floradix_plantain_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -815,7 +850,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024378",
@@ -824,9 +866,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024378",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/thyme-plant-extract/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7477/floradix_thyme_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -835,7 +877,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024408",
@@ -844,9 +893,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024408",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/hawthorn-plant-extract/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7438/floradix_hawthorn_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -855,7 +904,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024439",
@@ -864,9 +920,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024439",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/horsetail-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7439/floradix_horsetail_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -875,7 +931,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024453",
@@ -884,9 +947,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024453",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/artichoke-plant-juice/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7431/floradix_artichoke_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -895,7 +958,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4006309024576",
@@ -904,9 +974,9 @@
       "pack": "200ML",
       "sku": "NP-CP-4006309024576",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://floradix.co.uk/product/manna-fig-syrup/",
       "officialRangeUrl": "https://floradix.co.uk/products/fresh-plant-juices/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7445/floradix_manna_fig_200ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -915,7 +985,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "4030300022736",
@@ -4109,9 +4186,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874015019",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp019/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/womens-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7354/valupak_evening_primrose_oil_500mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4120,7 +4197,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015019",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015040",
@@ -4229,9 +4317,9 @@
       "pack": "60 TABS",
       "sku": "NP-CP-5024874015095",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp095/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/energy/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7383/valupak_vitamin_b_complex_oad_tabs_60_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4240,7 +4328,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015095",
+        "manufacturerUnitCount": 60,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015101",
@@ -4269,9 +4368,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874015187",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp187/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/cardio-vascular/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7356/valupak_garlic_3mg_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4280,7 +4379,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015187",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015347",
@@ -4329,9 +4439,9 @@
       "pack": "50 TABS",
       "sku": "NP-CP-5024874015361",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp361/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/multivitamins-nutrition/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7376/valupak_multi_vitamin_oad_tabs_50_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4340,7 +4450,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015361",
+        "manufacturerUnitCount": 60,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_EXCEPTION",
+        "exception": "Supplier lists 50 tablets; manufacturer lists 60 for same barcode",
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015422",
@@ -4389,9 +4510,9 @@
       "pack": "20 TABS",
       "sku": "NP-CP-5024874015507",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp507/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/immune-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7387/valupak_vitamin_c_zinc_oad_tabs_20_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4400,7 +4521,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015507",
+        "manufacturerUnitCount": 20,
+        "manufacturerFormat": "Effervescent",
+        "identityReview": "EXACT_BARCODE_EXCEPTION",
+        "exception": "Supplier describes once-a-day tablets; manufacturer specifies effervescent format, verify exact directions and supplied presentation",
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015514",
@@ -4409,9 +4541,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874015514",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp514/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/womens-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7379/valupak_pregnancy_oad_tabs_30_s_pot",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4420,7 +4552,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015514",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874015583",
@@ -4429,9 +4572,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874015583",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp583/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/cardio-vascular/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7350/valupak_cod_liver_oil_550mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4440,7 +4583,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874015583",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016122",
@@ -4449,9 +4603,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874016122",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp122/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/multivitamins-nutrition/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7371/valupak_hair_nails_skin_oad_tabs_30_s_carton",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4460,7 +4614,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016122",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016177",
@@ -4469,9 +4634,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874016177",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp177/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/cardio-vascular/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7351/valupak_co_q_10_30mg_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4480,7 +4645,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016177",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016207",
@@ -4509,9 +4685,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874016351",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp351/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/multivitamins-nutrition/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7373/valupak_multi_vitamin_chewable_oad_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4520,7 +4696,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016351",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016535",
@@ -4549,9 +4736,9 @@
       "pack": "60 TABS",
       "sku": "NP-CP-5024874016573",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp573/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/immune-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7393/valupak_zinc_10mg_tabs_60_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4560,7 +4747,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016573",
+        "manufacturerUnitCount": 60,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016658",
@@ -4569,9 +4767,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874016658",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp658/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/womens-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7352/valupak_cranberry_2000mg_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4580,7 +4778,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016658",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016733",
@@ -4589,9 +4798,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874016733",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp733/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7368/valupak_glucosamine_sulphate_500mg_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4600,7 +4809,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016733",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874016740",
@@ -4649,9 +4869,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874016801",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp801/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/cardio-vascular/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7377/valupak_omega_3_fish_oil_18_12_1000mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4660,7 +4880,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874016801",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017020",
@@ -4689,9 +4920,9 @@
       "pack": "90 TABS",
       "sku": "NP-CP-5024874017037",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp037/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7361/valupak_glucosamine_chondroitin_400_100mg_tabs_90_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4700,7 +4931,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874017037",
+        "manufacturerUnitCount": 90,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017051",
@@ -4729,9 +4971,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874017150",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp150/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/cardio-vascular/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7348/valupak_cod_liver_oil_1000mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4740,7 +4982,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874017150",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017167",
@@ -4749,9 +5002,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874017167",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp167/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/womens-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7353/valupak_evening_primrose_oil_1000mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4760,7 +5013,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874017167",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874017242",
@@ -4789,9 +5053,9 @@
       "pack": "30 TABS",
       "sku": "NP-CP-5024874017259",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp259/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7362/valupak_glucosamine_chondroitin_500_400mg_tabs_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4800,7 +5064,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874017259",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_EXCEPTION",
+        "exception": "Manufacturer heading 500/400mg glucosamine/chondroitin conflicts with ingredient list omitting chondroitin and claim of 1500mg glucosamine",
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874030555",
@@ -4809,9 +5084,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874030555",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp555/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7366/valupak_glucosamine_sulphate_500mg_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4820,7 +5095,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874030555",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874030562",
@@ -4829,9 +5115,9 @@
       "pack": "90 CAPS",
       "sku": "NP-CP-5024874030562",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp562/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7367/valupak_glucosamine_sulphate_500mg_caps_90_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4840,7 +5126,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874030562",
+        "manufacturerUnitCount": 90,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874030579",
@@ -4869,9 +5166,9 @@
       "pack": "90 CAPS",
       "sku": "NP-CP-5024874030586",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp586/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/joint-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7358/valupak_glucosamine_chondroitin_400_100mg_caps_90_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4880,7 +5177,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874030586",
+        "manufacturerUnitCount": 90,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874030630",
@@ -4889,9 +5197,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5024874030630",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp630/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/immune-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7392/valupak_vitamin_e_400iu_caps_30_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4900,7 +5208,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874030630",
+        "manufacturerUnitCount": 30,
+        "manufacturerFormat": "Capsules",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874032061",
@@ -4909,9 +5228,9 @@
       "pack": "60 TABS",
       "sku": "NP-CP-5024874032061",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://valupak.co.uk/product/vp061/",
       "officialRangeUrl": "https://valupak.co.uk/product-category/immune-health/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7390/valupak_vitamin_d3_1000iu_tabs_60_s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -4920,7 +5239,18 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "manufacturerBarcode": "5024874032061",
+        "manufacturerUnitCount": 60,
+        "manufacturerFormat": "Tablets",
+        "identityReview": "EXACT_BARCODE_AND_UNIT_MATCH",
+        "exception": null,
+        "ingredientsAvailableOnline": true,
+        "mandatoryDirectionsWarningsAndNutritionComplete": false,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5024874032221",
@@ -5203,9 +5533,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5060216560496",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/biotic-balance-ultimate-flora/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7496/bioglan_biotic_balance_20_billion_30_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5214,7 +5544,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "20 billion product family; current pack and strain composition need verification.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216560502",
@@ -5243,9 +5580,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-5060216560670",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/red-krill-oil-500mg/",
       "officialRangeUrl": "https://bioglan.co.uk/red-krill-oil/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7511/bioglan_red_krill_oil_30_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5254,7 +5591,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Supplier name lacks strength; 500mg candidate only.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216560724",
@@ -5503,9 +5847,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562582",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/vitamin-d3-1000iu-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7489/bioglan_adult_vitagummies_vitamin_d3_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5514,7 +5858,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562605",
@@ -5523,9 +5874,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216562605",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/family-multivitamin-vitagummies/",
       "officialRangeUrl": "https://bioglan.co.uk/vitagummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7488/bioglan_adult_vitagummies_family_multi_vitamin_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5534,7 +5885,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562629",
@@ -5583,9 +5941,9 @@
       "pack": "30",
       "sku": "NP-CP-5060216562742",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-smartkids-brain-formula?variant=59099426586949",
       "officialRangeUrl": "https://bioglan.co.uk/smartkids/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7520/bioglan_smartkids_brain_formula_citrus_30_capsules",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5594,7 +5952,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216562773",
@@ -5643,9 +6011,9 @@
       "pack": "250G",
       "sku": "NP-CP-5060216563442",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://bioglan.co.uk/product/inulin/",
       "officialRangeUrl": "https://bioglan.co.uk/biotic-balance/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7507/bioglan_inulin_powder_250g",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5654,7 +6022,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563886",
@@ -5683,9 +6058,9 @@
       "pack": "20 TABS",
       "sku": "NP-CP-5060216563916",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-collagen-effervescent?variant=59099425538373",
       "officialRangeUrl": "https://bioglan.co.uk/beauty-collagen/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7493/bioglan_beauty_collagen_effervescent_20_tablets",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5694,7 +6069,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563923",
@@ -5703,9 +6088,9 @@
       "pack": "90 TABS",
       "sku": "NP-CP-5060216563923",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-collagen-tablets?variant=59021215990085",
       "officialRangeUrl": "https://bioglan.co.uk/beauty-collagen/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7492/bioglan_beauty_collagen_90_tablets",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5714,7 +6099,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563930",
@@ -5723,9 +6118,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216563930",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-collagen-gummies?variant=59099425571141",
       "officialRangeUrl": "https://bioglan.co.uk/beauty-collagen/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7491/bioglan_beauty_collagen_60_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5734,7 +6129,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216563947",
@@ -5843,9 +6248,9 @@
       "pack": "30",
       "sku": "NP-CP-5060216564135",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-smartkids-healthy-eyes?variant=59099426685253",
       "officialRangeUrl": "https://bioglan.co.uk/smartkids/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7516/bioglan_smartkids_healthy_eyes_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5854,7 +6259,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564142",
@@ -5883,9 +6298,9 @@
       "pack": "30",
       "sku": "NP-CP-5060216564159",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.bioglan.co.uk/products/bioglan-smartkids-happy-tummies?variant=59099426652485",
       "officialRangeUrl": "https://bioglan.co.uk/smartkids/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7514/bioglan_smartkids_happy_tummies_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -5894,7 +6309,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564166",
@@ -6123,9 +6548,9 @@
       "pack": "60",
       "sku": "NP-CP-5060216564814",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/multivitamin-softies-strawberry-x60/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/multivitamins/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/3392/haliborange_multivitamin_fruit_softies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6134,7 +6559,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Supplier does not specify flavour; strawberry presentation is a candidate only.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564838",
@@ -6163,9 +6595,9 @@
       "pack": "30",
       "sku": "NP-CP-5060216564845",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/calcium-vitamin-d-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/bones-teeth/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/125/haliborange_calcium_and_vitamin_d_softies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6174,7 +6606,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216564937",
@@ -6323,9 +6762,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565286",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/immune-support-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7301/haliborange_adult_immune_lime_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6334,7 +6773,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565293",
@@ -6380,9 +6826,9 @@
       "pack": "45 Gummies",
       "sku": "NP-CP-5060216565316",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/high-strength-vitamin-d3-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7304/haliborange_adult_vitamin_d3_orange_45s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6391,7 +6837,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Page title states 45 gummies although slug contains x30; verify current GTIN and presentation.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565323",
@@ -6400,9 +6853,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565323",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/calm-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7305/haliborange_adult_calm_cherry_30s",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6411,7 +6864,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565330",
@@ -6460,9 +6920,9 @@
       "pack": "5 ml",
       "sku": "NP-CP-5060216565842",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/halibaby-live-culture-drops/",
       "officialRangeUrl": "https://www.haliborange.com/shop/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7307/haliborange_halibaby_oral_live_culture_drops_5ml",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6471,7 +6931,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5060216565941",
@@ -6500,9 +6967,9 @@
       "pack": "30 Gummies",
       "sku": "NP-CP-5060216565989",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://www.haliborange.com/product/iron-energy-gummies-x30/",
       "officialRangeUrl": "https://www.haliborange.com/product-category/gummies/",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7308/haliborange_iron_mixed_berry_30_gummies",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -6511,7 +6978,14 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "exactPackNotEstablished": true,
+        "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "5065010569010",
@@ -7136,9 +7610,9 @@
       "pack": "30CPS+30TBL",
       "sku": "NP-CP-8700216433242",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-collagen",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7688/seven_seas_jointcare_collagen_with_omega_3_and_glucosamine",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7147,7 +7621,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216433280",
@@ -7156,9 +7640,9 @@
       "pack": "30 CAPS",
       "sku": "NP-CP-8700216433280",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-essential",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7684/seven_seas_jonitcare_essential_30_caps",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7167,7 +7651,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216433297",
@@ -7176,9 +7670,9 @@
       "pack": "60 CAPS",
       "sku": "NP-CP-8700216433297",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-essential",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7683/seven_seas_jointcare_essential_with_omega_3_glucosamine_and_chondroitin",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7187,7 +7681,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": "Manufacturer selector includes 60 capsules but description states 30; exact variant label requires corroboration",
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216433303",
@@ -7196,9 +7700,9 @@
       "pack": "30CPS+30TBL",
       "sku": "NP-CP-8700216433303",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-calcium",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7687/seven_seas_jointcare_calcium_with_omega_3_and_glucosamine",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7207,7 +7711,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216436311",
@@ -7216,9 +7730,9 @@
       "pack": "30CPS+30TBL",
       "sku": "NP-CP-8700216436311",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-max-glucosamine",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7686/seven_seas_jointcare_max_glucosamine_with_omega_3_and_chondroitin",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7227,7 +7741,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216436342",
@@ -7236,9 +7760,9 @@
       "pack": "30CPS+30TBL",
       "sku": "NP-CP-8700216436342",
       "disposition": "CATALOGUE_REVIEW",
-      "officialProductFamilyUrl": null,
+      "officialProductFamilyUrl": "https://seven-seas.co.uk/products/multivitamins/jointcare-turmeric",
       "officialRangeUrl": "https://seven-seas.co.uk/products/filter/jointcare",
-      "sourceStatus": "RANGE_REFERENCE",
+      "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
       "supplierReference": "https://www.connectivepharma.com/en/product/7685/seven_seas_jointcare_turmeric_with_omega_3_glucosamine",
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
@@ -7247,7 +7771,17 @@
         "Verify image usage permission or first-party pack photography",
         "Verify UK product class and VAT",
         "Review and admit via approved catalogue and payment release"
-      ]
+      ],
+      "latestManufacturerObservation": {
+        "reviewedOn": "2026-11-30",
+        "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+        "manufacturerBarcode": null,
+        "manufacturerUnitCount": null,
+        "manufacturerFormat": null,
+        "exactPackNotEstablished": true,
+        "exception": null,
+        "physicalPackInspected": false
+      }
     },
     {
       "gtin": "8700216455107",
