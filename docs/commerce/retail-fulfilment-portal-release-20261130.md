@@ -25,3 +25,10 @@ AWS IAM SimulateCustomPolicy (candidate policy alone, 30 November 2026) allowed 
 No new AWS resources were provisioned and no IAM permissions were attached by this draft.
 
 The shared server.mjs is deliberately unchanged: its separately reviewed private research release has an exact-blob guard. The existing enterprise module dispatcher selects the opt-in AWS transport only after base employee module authentication and authorization. Do not weaken or update the independent research pin to ship this warehouse integration.
+
+## Production identity and staging build follow-up — 30 November 2026
+
+- Merged warehouse release: 7fe26b5db6b083434d336dd7ba46f59d13549e15. The role-only CloudFormation stack novapharm-production-retail-fulfilment-api-identity was submitted using the exact merged partition-scoped policy. Its sole resource is an ECS task role restricted to this AWS account/region, tagged unbound. No task, IAM PassRole grant, public endpoint, DNS or database change. Readback at this check: CREATE_COMPLETE.
+- Existing CodeBuild staging portal project started an exact-SHA image build (80fd13cf-a2e1-423c-b91c-a73db9a1b088). Status at readback: SUCCEEDED; not a production deployment.
+- RDS inventory returned zero instances and clusters in eu-north-1. Current portal service remains staging-only and is not a persistent enterprise API. The workforce broker now has an EntraP1 OIDC provider and code-flow client, but the sole callback is localhost; no production callback or role/tenant acceptance. No changes made to broker or existing sessions.
+- Existing portal production matrix requires zero incremental monthly expenditure and per-module runtime evidence. No paid persistent database or always-on compute provisioned. Verify cost and identity approvals before binding the role, creating workload resources or changing DNS. Existing CodeBuild invocation may incur usage charges under current AWS plan.
