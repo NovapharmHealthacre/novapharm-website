@@ -10,7 +10,11 @@ import {parse} from 'parse5';
 
 const allowed = ['vitabiotics.com','sebamed.co.uk','floradix.co.uk','salus-haus.com',
   'haliborange.com','vicks.co.uk','lansinoh.co.uk','centrum.co.uk','sambucol.co.uk',
-  'bioglan.com','valupak.co.uk','seven-seas.com','skin-doctors.com','healthbiotics.com'];
+  'bioglan.com','valupak.co.uk','seven-seas.com','skin-doctors.com','healthbiotics.com',
+  // UK manufacturer domains already recorded in the reviewed 395-GTIN readiness register.
+  'bioglan.co.uk','seven-seas.co.uk','skindoctors.co.uk','healthbiotics.co.uk',
+  'wassen.com','efamol.com','equazen.co.uk','promensil.co.uk','minadex.co.uk',
+  'califig.com','biogaia.com'];
 const keep = value => String(value ?? '').replace(/\s+/g,' ').trim().slice(0,4000);
 export function safeManufacturer(raw) {
   if (typeof raw !== 'string' || raw.length > 1800) return null;
