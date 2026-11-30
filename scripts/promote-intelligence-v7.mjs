@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync, lstatSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync, fstatSync, constants } from "node:fs";
 import { resolve } from "node:path";
 
 const origin = "https://novapharmhealthcare.com";
@@ -104,8 +104,15 @@ export function composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }) 
 export function promoteIntelligenceV7(root, sourceSha) {
   const read = relative => {
     const file = resolve(root, relative);
-    assert.ok(lstatSync(file).isFile() && !lstatSync(file).isSymbolicLink(), "V7 inputs must be regular files");
-    return readFileSync(file, "utf8");
+    // Open without following a final-component symlink, then validate and read
+    // the same open descriptor. A pathname replacement cannot change the object read.
+    const fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+    try {
+      assert.ok(fstatSync(fd).isFile(), "V7 inputs must be regular files");
+      return readFileSync(fd, "utf8");
+    } finally {
+      closeSync(fd);
+    }
   };
   const legacy = read(livePath);
   const candidate = read(candidatePath);

@@ -12,6 +12,9 @@ on:
       - "assets/data/nutraxin-gtin-uk.json"
       - ".github/workflows/publish-aws-contact-production.yml"
       - "scripts/build-site.mjs"
+      # Isolated Intelligence design paths are intentionally excluded; shared release changes still require commerce validation.
+      - "scripts/stage-pages-artifact.mjs"
+      - "assets/data/nutraxin-uk-search-intents.json"
       - "products/nutraxin/**"
       - "assets/data/nutraxin-retail-catalogue.json"
       - "docs/nutraxin-product-register.json"
