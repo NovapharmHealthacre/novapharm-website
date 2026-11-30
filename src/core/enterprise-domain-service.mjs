@@ -78,10 +78,10 @@ export async function enterpriseModuleSnapshot(code, context, dependencies = {})
   }
 
   const snapshot = await base.enterpriseModuleSnapshot(code, context);
-  if (snapshot.module.area === "employee" && snapshot.module.slug === "warehouse") {
+  if (dependencies.retailFulfilment?.enabled === true && snapshot.module.code === "employee.warehouse") {
     const view = rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
-    if (dependencies.retailFulfilment?.enabled === true) return appendRetailFulfilmentSnapshot(view, context, dependencies.retailFulfilment);
-    return view;
+    return appendRetailFulfilmentSnapshot(view, context, dependencies.retailFulfilment);
   }
+  if (snapshot.module.area === "employee" && snapshot.module.slug === "warehouse") return rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
   return snapshot;
 }
