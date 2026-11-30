@@ -1,12 +1,13 @@
 name: Resolve retail queue SDK locks (isolated)
 on:
-  push:
-    branches: [chore/resolve-retail-queue-sdk-locks]
+  pull_request:
+    branches: [main]
     paths: ['.github/workflows/resolve-retail-queue-sdk-locks.yml']
 permissions:
   contents: read
 jobs:
   resolve:
+    if: github.event.pull_request.head.ref == 'chore/resolve-retail-queue-sdk-locks' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
