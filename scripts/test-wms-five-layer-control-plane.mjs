@@ -71,3 +71,27 @@ test("WMS dispatcher keeps the RBAC gate and separate snapshot read model",()=>{
   assert.match(base,/Recorded availability, not ATP/);
   assert.match(overlay,/OTIF, gross contribution and physical available-to-promise are not measured/);
 });
+
+test("paid retail queue reader is bounded, private, read-only and default-deny",async()=>{
+  const {readRetailFulfilmentQueue}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const ctx={userId:"synthetic-staff",accessScopes:["employee"]};
+  const id="NUT-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const record={pk:{S:"FULFILMENT#RETAIL"},sk:{S:"ORDER#"+id},orderId:{S:id},
+    paymentStatus:{S:"PAID"},status:{S:"AWAITING_WAREHOUSE_REVIEW"},
+    stockAllocated:{BOOL:false},dispatchAuthorised:{BOOL:false},email:{S:"not-for-output@example.invalid"},
+    manifestJson:{S:JSON.stringify({currency:"GBP",totalGrossMinor:2449,shippingGrossMinor:449,taxMinor:333,
+      lines:[{sku:"NUT-UK-MGCX-T60",name:"Magnesium 60 tablets",quantity:2,grossMinor:2000}]})}};
+  let called=0;
+  const queryItemPage=async p=>{called++;assert.equal(p.TableName,"novapharm-production-nutraxin-payment-ledger");
+    assert.equal(p.Limit,30);assert.equal(p.ExpressionAttributeValues[":partition"].S,"FULFILMENT#RETAIL");
+    assert.equal(p.ConsistentRead,true);return {Items:[record],LastEvaluatedKey:{pk:{S:"FULFILMENT#RETAIL"}}};};
+  await assert.rejects(readRetailFulfilmentQueue({userId:"customer",accessScopes:["customer"]},{enabled:true,queryItemPage}),/scope/);
+  assert.equal((await readRetailFulfilmentQueue(ctx,{queryItemPage})).state,"unavailable");
+  assert.equal(called,0);
+  const out=await readRetailFulfilmentQueue(ctx,{enabled:true,queryItemPage});
+  assert.equal(out.state,"observed");assert.equal(out.rows[0].quantity,2);assert.equal(out.truncated,true);
+  assert.equal(out.rows[0].total_minor,2000);assert.doesNotMatch(JSON.stringify(out),/example.invalid/);
+  for(const bad of [{...record,dispatchAuthorised:{BOOL:true}},{...record,manifestJson:{S:"{}"}}]){
+    assert.equal((await readRetailFulfilmentQueue(ctx,{enabled:true,queryItemPage:async()=>({Items:[bad]})})).state,"unavailable");
+  }
+});

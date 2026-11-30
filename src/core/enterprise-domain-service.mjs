@@ -1,3 +1,4 @@
+import { appendRetailFulfilmentSnapshot } from "./retail-fulfilment-read-model.mjs";
 import { nowIso } from "../data/database.mjs";
 import * as base from "./enterprise-domain-service-base.mjs";
 import { authoredExecutiveView } from "./executive-module-views.mjs";
@@ -65,7 +66,7 @@ function authoriseDirectOverlay(code, context) {
   return module;
 }
 
-export async function enterpriseModuleSnapshot(code, context) {
+export async function enterpriseModuleSnapshot(code, context, dependencies = {}) {
   const candidate = portalModuleByCode.get(code);
   if (candidate && directOverlayModule(candidate)) {
     const module = authoriseDirectOverlay(code, context);
@@ -77,6 +78,10 @@ export async function enterpriseModuleSnapshot(code, context) {
   }
 
   const snapshot = await base.enterpriseModuleSnapshot(code, context);
-  if (snapshot.module.area === "employee" && snapshot.module.slug === "warehouse") return rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
+  if (snapshot.module.area === "employee" && snapshot.module.slug === "warehouse") {
+    const view = rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
+    if (dependencies.retailFulfilment?.enabled === true) return appendRetailFulfilmentSnapshot(view, context, dependencies.retailFulfilment);
+    return view;
+  }
   return snapshot;
 }
