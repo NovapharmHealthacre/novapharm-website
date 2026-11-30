@@ -23,3 +23,5 @@ AWS IAM SimulateCustomPolicy (candidate policy alone, 30 November 2026) allowed 
 5. Keep physical stock, warehouse QA, dispatch and carrier evidence independent. No inferred allocation, ATP, dispatch, delivery, or refund authority.
 
 No new AWS resources were provisioned and no IAM permissions were attached by this draft.
+
+The shared server.mjs is deliberately unchanged: its separately reviewed private research release has an exact-blob guard. The existing enterprise module dispatcher selects the opt-in AWS transport only after base employee module authentication and authorization. Do not weaken or update the independent research pin to ship this warehouse integration.

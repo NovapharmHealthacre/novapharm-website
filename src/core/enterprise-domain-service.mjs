@@ -1,3 +1,4 @@
+import { createRetailFulfilmentTransport } from "./retail-fulfilment-aws-transport.mjs";
 import { appendRetailFulfilmentSnapshot } from "./retail-fulfilment-read-model.mjs";
 import { nowIso } from "../data/database.mjs";
 import * as base from "./enterprise-domain-service-base.mjs";
@@ -78,9 +79,11 @@ export async function enterpriseModuleSnapshot(code, context, dependencies = {})
   }
 
   const snapshot = await base.enterpriseModuleSnapshot(code, context);
-  if (dependencies.retailFulfilment?.enabled === true && snapshot.module.code === "employee.warehouse") {
+  const retailFulfilment = snapshot.module.code === "employee.warehouse"
+    ? (dependencies.retailFulfilment ?? createRetailFulfilmentTransport()) : null;
+  if (retailFulfilment?.enabled === true && snapshot.module.code === "employee.warehouse") {
     const view = rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
-    return appendRetailFulfilmentSnapshot(view, context, dependencies.retailFulfilment);
+    return appendRetailFulfilmentSnapshot(view, context, retailFulfilment);
   }
   if (snapshot.module.area === "employee" && snapshot.module.slug === "warehouse") return rollingWarehouseView(await enrichWarehouseControlSnapshot(snapshot));
   return snapshot;
