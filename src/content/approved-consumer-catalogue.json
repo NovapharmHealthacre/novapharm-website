@@ -1102,5 +1102,37 @@
     "identityConfirmed": true,
     "imageRightsConfirmed": true,
     "publicListingApproved": true
+  },
+  {
+    "ean": "5021265227471",
+    "category": "Joint & Bone Health",
+    "description": "Adult calcium, vitamin and mineral food supplement with glucosamine, chondroitin and ginger root extract. 60 tablets. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF.",
+    "ingredients": "Calcium carbonate; glucosamine sulphate (CRUSTACEANS, potassium chloride form, USP); magnesium hydroxide; maltodextrin; chondroitin sulphate sodium (FISH, USP); crosslinked cellulose gum; coating (hydroxypropyl methylcellulose, glycerin, polydextrose, talc, medium-chain triglycerides, calcium carbonate and iron oxide colours); anti-caking agents (stearic acid, magnesium stearate, silicon dioxide); ascorbic acid; zinc sulphate; cholecalciferol (DL-alpha tocopherol antioxidant); ginger root extract; copper sulphate; manganese sulphate; sodium selenate. Per 3 tablets: glucosamine sulphate 2KCl 750 mg, chondroitin sulphate 300 mg, ginger root equivalent 75 mg, vitamin D3 25 µg (500% NRV), C 80 mg (100%), calcium 800 mg (100%), magnesium 150 mg (40%), zinc 15 mg (150%), copper 1000 µg (100%), manganese 0.5 mg (25%), selenium 50 µg (91%).",
+    "directions": "Adults: take two or three tablets daily with the main meal, swallowed whole with water or a cold drink. Do not exceed the recommended daily intake. Replaces other Osteocare and Jointace supplements.",
+    "warnings": "Contains FISH and CRUSTACEANS; do not take if allergic to fish or shellfish. Manufactured where nuts may be handled. Not suitable for children. Consult a doctor or pharmacist if under medical supervision, with epilepsy, food allergies or allergy to ingredients; people with diabetes or taking anticoagulants must seek medical advice before use. Store dry below 25°C and away from children's sight and reach. Food supplements do not replace a balanced, varied diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Osteocare Glucosamine and Chondroitin",
+    "pack": "60 Tablets",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265227471/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
+  },
+  {
+    "ean": "5021265243792",
+    "category": "Women's health supplements",
+    "description": "Adult dual-pack food supplement, comprising 28 micronutrient tablets and 28 omega 3-6-9 oil capsules. 28 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF.",
+    "ingredients": "Tablet: bulking agents dibasic calcium phosphate and microcrystalline cellulose; magnesium oxide; ascorbic acid; coating (hydroxypropyl methylcellulose, glycerin, calcium carbonate and copper chlorophyllin colours); D-alpha tocopheryl acid succinate (SOYA); ferrous fumarate; zinc sulphate; nicotinamide; hydroxypropylcellulose; para-aminobenzoic acid; cyanocobalamin; citrus bioflavonoids; anti-caking agents stearic acid, silicon dioxide and magnesium stearate; thiamin mononitrate; pyridoxine HCl; beta-carotene; cholecalciferol; calcium pantothenate; polyvinylpyrrolidone; riboflavin; manganese sulphate; copper sulphate; phytomenadione; folic acid; sodium selenate; chromium trichloride; biotin. Capsule: omega-3 FISH oil; shell (bovine halal gelatin, glycerin, natural orange flavour); evening primrose oil; starflower oil; olive oil (EP grade); DL-alpha tocopheryl acetate. Per tablet: citrus bioflavonoids 10 mg, beta-carotene 2 mg, PABA 30 mg, vitamin D3 20 µg (400% NRV), E 30 mg α-TE (250%), K 90 µg (120%), C 60 mg (75%), B1 10 mg (909%), B2 5 mg (357%), niacin 32 mg NE (200%), B6 10 mg (714%), folic acid 400 µg (200%), B12 20 µg (800%), biotin 50 µg (100%), pantothenic acid 6 mg (100%), magnesium 100 mg (27%), iron 14 mg (100%), zinc 15 mg (150%), copper 1000 µg (100%), manganese 2 mg (100%), selenium 110 µg (200%), chromium 50 µg (125%). Per capsule: fish oil 400 mg (omega-3 185 mg), starflower oil 100 mg (omega-6 17 mg), evening primrose oil 100 mg (omega-6 8.5 mg), olive oil 60 mg (omega-9 28 mg), vitamin E 6.6 mg α-TE (55%).",
+    "directions": "Take one tablet from the purple blister and one capsule from the aqua blister daily with your main meal, on a full stomach. Swallow whole with water or a cold drink. Do not exceed the daily intake. No additional Wellwoman multivitamin is required.",
+    "warnings": "Contains SOYA and FISH; produced where nuts may be handled. Do not take if allergic to these ingredients. Not suitable for children. Consult a doctor or pharmacist before use if pregnant, breastfeeding, under medical supervision, with epilepsy, haemochromatosis, food allergies or allergy to ingredients. Contains vitamin K: those taking anticoagulants must not take this except on medical advice. Contains iron; excess can harm young children. Seek medical advice in case of overdose. Store dry below 25°C out of children's sight and reach. Food supplements do not replace a balanced, varied diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Wellwoman Plus Omega 3-6-9",
+    "pack": "56 Tablets/Capsules",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265243792/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
   }
 ]
