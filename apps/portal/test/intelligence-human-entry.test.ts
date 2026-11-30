@@ -54,3 +54,10 @@ test("customer registration binds enumerated GBP plan and cycle to the signed id
   assert.match(core, /requestedPlanBoundToSignedCookie/);
   assert.doesNotMatch(route, /checkout\.stripe\.com|createIntelligenceSubscriptionCheckout|billingGrant|grantAccess/);
 });
+
+test("workspace preview uses native accessible button grouping", () => {
+  const preview = source("components/intelligence-public-preview.tsx");
+  assert.match(preview, /<fieldset className=\{styles\["previewTabs"\]\}>/);
+  assert.match(preview, /<legend className=\{styles\["srOnly"\]\}>Workspace preview<\/legend>/);
+  assert.match(preview, /aria-pressed=\{view === "terminal"\}/);
+});
