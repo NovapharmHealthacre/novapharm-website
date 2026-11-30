@@ -45,7 +45,7 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
         assert.equal(await page.locator("h1").count(), 1);
         assert.equal(await page.locator("main").count(), 1);
         assert.equal(await page.locator("[data-action]").count(), 0, "Prototype checkout dialogs must not remain");
-        const reject = page.locator('[data-consent-action="reject"]');
+        const reject = page.locator('.cookie-banner [data-consent-action="reject"]');
         if (await reject.isVisible()) await reject.click();
 
         // Scroll to each chapter using the actual scroll-driven presentation.

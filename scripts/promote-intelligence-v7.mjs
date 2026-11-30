@@ -78,7 +78,7 @@ export function composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }) 
   html = html.replace(/<img\b[^>]*\bsrc="https:\/\/upload\.wikimedia\.org\/[^"]+"[^>]*>/gi, "");
   html = html.replace(/class="filmphoto" data-photo=""/g, 'class="filmphoto photo-failed" data-photo=""');
   html = replaceOnce(html, "Release candidate; celestial imagery is illustrative.", "Celestial imagery is illustrative.");
-  html = replaceOnce(html, "Internet access is required for reference photography.", "Reference photographs are linked to their source records; external image files are not loaded here.");
+  must(html, "Reference photographs are linked to their source records; external image files are not loaded here.");
   html = replaceOnce(html, '<a href="/technology/">Current Intelligence page</a>', '<a href="/technology/legacy/#intelligence-workspace-directory">Full 22-workspace experience</a>');
   // Old links across the corporate estate still resolve to the new sections.
   for (const [oldId, newId] of Object.entries({
