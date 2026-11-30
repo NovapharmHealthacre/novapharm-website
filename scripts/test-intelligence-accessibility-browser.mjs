@@ -87,3 +87,6 @@ for (const [engine, browserType] of [["chromium", chromium], ["webkit", webkit]]
   }
 }
 console.log("Intelligence 22-workspace preview accessibility: Chromium and WebKit interactions, focus, dialog trap, chart tables and Axe severe violations passed.");
+
+// Retain the original workspace acceptance above and add the approved V7 route.
+await import("./test-intelligence-v7-browser.mjs");
