@@ -20,8 +20,12 @@ jobs:
       - name: Resolve official SDK and lock both package managers
         run: |
           set -euo pipefail
-          npm install --package-lock-only --ignore-scripts --save-exact @aws-sdk/client-dynamodb
+          npm view @aws-sdk/client-dynamodb time --json > /tmp/sdk-published.json
+          SDK_VERSION=$(node --input-type=module -e 'import {readFileSync} from "node:fs";const times=JSON.parse(readFileSync("/tmp/sdk-published.json","utf8"));const cutoff=Date.now()-48*3600*1000;const stable=Object.entries(times).filter(([v,t])=>/^3\.\d+\.\d+$/.test(v)&&Date.parse(t)<cutoff).sort(([a],[b])=>{const x=a.split(".").map(Number),y=b.split(".").map(Number);return y[1]-x[1]||y[2]-x[2]});if(!stable.length)process.exit(1);console.log(stable[0][0]);')
+          echo "Selected SDK version with at least 48 hours release age: $SDK_VERSION"
+          npm install --package-lock-only --ignore-scripts --save-exact "@aws-sdk/client-dynamodb@$SDK_VERSION"
           npx --yes pnpm@11.9.0 install --lockfile-only --ignore-scripts
+          npx --yes pnpm@11.9.0 install --lockfile-only --frozen-lockfile --ignore-scripts
           npm ci --ignore-scripts
           node --input-type=module -e 'import {DynamoDBClient,QueryCommand} from "@aws-sdk/client-dynamodb"; if(!DynamoDBClient||!QueryCommand) process.exit(1)'
           git diff --check
