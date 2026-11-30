@@ -15,7 +15,7 @@ export function IntelligencePublicPreview() {
         <p className={styles["eyebrow"]}>02 / The workspace</p>
         <h2>One connected view.</h2>
         <p>Move from medicine identity to geography and evidence without losing the source behind each observation.</p>
-        <div className={styles["previewTabs"]} aria-label="Workspace preview">
+        <div className={styles["previewTabs"]} role="group" aria-label="Workspace preview">
           <button type="button" aria-pressed={view === "terminal"} onClick={() => setView("terminal")}>Medicines Terminal</button>
           <button type="button" aria-pressed={view === "geography"} onClick={() => setView("geography")}>Geography</button>
           <button type="button" aria-pressed={view === "nova"} onClick={() => setView("nova")}>NOVA Research</button>

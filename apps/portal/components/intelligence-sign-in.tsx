@@ -10,9 +10,9 @@ import {
 } from "../lib/cognito-card-auth";
 import { parseVerifiedTrialView, type VerifiedTrialView } from "../lib/intelligence-trial-view";
 import { AccountAccessHelp } from "./account-access-help";
+import { IntelligencePublicPreview } from "./intelligence-public-preview";
 import styles from "./intelligence-sign-in.module.css";
 import { IntelligenceTrialOverview } from "./intelligence-trial-overview";
-import { IntelligencePublicPreview } from "./intelligence-public-preview";
 
 /**
  * Cognito handles credential verification and mandatory TOTP. A separate,
