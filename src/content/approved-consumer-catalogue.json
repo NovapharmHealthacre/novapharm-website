@@ -1070,5 +1070,37 @@
     "identityConfirmed": true,
     "imageRightsConfirmed": true,
     "publicListingApproved": true
+  },
+  {
+    "ean": "5021265250592",
+    "category": "Pregnancy & Maternity",
+    "description": "Preconception food supplement with vitamins, minerals, inositol, N-acetyl cysteine and coenzyme Q10. 30 tablets, 30 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF.",
+    "ingredients": "Maltodextrin; bulking agent microcrystalline cellulose; ascorbic acid; magnesium oxide; inositol; N-acetyl cysteine; coating (hydroxypropyl methylcellulose, polydextrose, talc, medium-chain triglycerides, glycerin, calcium carbonate and iron oxide colours); ferrous fumarate; zinc sulphate; cyanocobalamin; anti-caking agents silicon dioxide, stearic acid and magnesium stearate; nicotinamide; coenzyme Q10; beta-carotene (DL-alpha tocopherol antioxidant); thiamin mononitrate; pyridoxine HCl; cholecalciferol (DL-alpha tocopherol antioxidant); calcium pantothenate; riboflavin; D-alpha tocopheryl acid succinate (SOYA); copper sulphate; folic acid; potassium iodide; biotin; sodium selenate. Per tablet: inositol 50 mg, N-acetyl cysteine 50 mg, beta-carotene 3 mg, CoQ10 20 mg, vitamin D3 20 µg (400% NRV), E 4 mg α-TE (33%), C 90 mg (113%), B1 8 mg (727%), B2 5 mg (357%), niacin 20 mg NE (125%), B6 10 mg (714%), folic acid 400 µg (200%), B12 20 µg (800%), biotin 150 µg (300%), pantothenic acid 6 mg (100%), magnesium 60 mg (16%), iron 14 mg (100%), zinc 15 mg (150%), copper 1000 µg (100%), selenium 50 µg (91%), iodine 150 µg (100%).",
+    "directions": "Take one tablet daily with your main meal, on a full stomach. Swallow whole with water or a cold drink. Do not exceed the daily amount or take an additional multivitamin. Can be used from the start of trying to conceive or up to three months beforehand; after pregnancy is confirmed, use up remaining tablets before switching to a pregnancy-specific formula.",
+    "warnings": "Contains SOYA. Manufactured where nuts and peanuts may be handled; unsuitable for people allergic to nuts or peanuts. Ask a doctor or pharmacist before use if under medical supervision, with epilepsy, a thyroid condition, haemochromatosis, food allergies or allergy to ingredients. Some users report delayed menstrual cycles: a delay is not proof of pregnancy; take a pregnancy test and consult a healthcare professional. Excess iron can harm young children. Keep dry below 25°C and away from children's sight and reach. Food supplements do not replace a balanced, varied diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Pregnacare Conception",
+    "pack": "30 Tablets",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265250592/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
+  },
+  {
+    "ean": "5021265242337",
+    "category": "Vitamins & Minerals",
+    "description": "Adult food supplement containing vitamins, minerals, choline, artichoke and grapefruit extracts, and amino acids. 60 tablets, 30 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF. Not a treatment for liver disease.",
+    "ingredients": "Bulking agents (microcrystalline cellulose, pregelatinised starch, dibasic calcium phosphate, potato starch); choline bitartrate; ascorbic acid; N-acetyl cysteine; DL-alpha tocopheryl acetate; inositol; L-carnitine tartrate; coating (hydroxypropyl methylcellulose, glycerin, ethylcellulose, iron oxide colours); L-lysine monohydrochloride; anti-caking agents (magnesium stearate, purified talc, silicon dioxide); polyvinylpyrrolidone; zinc sulphate; ethyl cellulose; calcium pantothenate; L-glutathione; nicotinamide; thiamine mononitrate; ferrous fumarate; manganese sulphate; pyridoxine HCl; beta-carotene; polyvinylpolypyrrolidone; cyanocobalamin; riboflavin; coenzyme Q10; artichoke extract; copper sulphate; concentrated grapefruit extract; cholecalciferol; folic acid; sodium selenate. Per two tablets: L-carnitine tartrate 100 mg, choline bitartrate 220 mg, inositol 100 mg, NAC 100 mg, artichoke and grapefruit extracts equivalent to 100 mg each, L-lysine 50 mg, L-glutathione 30 mg, CoQ10 5 mg, beta-carotene 2 mg, vitamin D3 20 µg (400% NRV), E 30 mg α-TE (250%), C 150 mg (188%), B1 10 mg (909%), B2 6 mg (429%), niacin 18 mg NE (113%), B6 8 mg (571%), folic acid 400 µg (200%), B12 30 µg (1200%), pantothenic acid 20 mg (333%), iron 6 mg (43%), zinc 15 mg (150%), copper 1000 µg (100%), manganese 4 mg (200%), selenium 150 µg (273%).",
+    "directions": "Adults: take two tablets daily with your main meal, on a full stomach. Swallow whole with water or a cold drink. Do not exceed the recommended intake. No additional multivitamin is required.",
+    "warnings": "Not a treatment for liver disease. Not suitable for children. Manufactured at a site that may handle nuts. Consult a doctor or pharmacist before use if taking medication (including medicines with grapefruit interactions), under medical supervision, pregnant, breastfeeding, with epilepsy, haemochromatosis, food allergies or allergy to ingredients. Excess iron can harm young children. Seek medical advice in case of overdose. Store dry below 25°C out of children's sight and reach. Supplements do not replace a balanced, varied diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Liverel Original",
+    "pack": "60 Tablets",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265242337/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
   }
 ]

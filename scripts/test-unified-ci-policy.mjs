@@ -56,3 +56,20 @@ test("exact Nutraxin repricing publication authorizes only the reviewed pricing-
     assert.throws(()=>verifyNutraxinReprice({...facts,...changes}));
   }
 });
+
+test("consumer receipt publication is confined to the merged repair and preserves private-production hold", async ()=>{
+  const {verifyConsumerReceiptRelease,APPROVAL,RELEASE_PARENT,APPROVED_PATHS,PINNED}=await import("./verify-consumer-receipt-release.mjs");
+  const {REVIEWED_CONTACT_BLOBS}=await import("./verify-public-branding-only-release.mjs");
+  const approval=JSON.parse(readFileSync(join(REPO_ROOT,APPROVAL),"utf8"));
+  const constraints=JSON.parse(readFileSync(join(REPO_ROOT,"config/intelligence/owner-production-constraints.json"),"utf8"));
+  const facts={approval,constraints,sourceBlobs:{...PINNED},contactBlobs:{...REVIEWED_CONTACT_BLOBS},parent:RELEASE_PARENT,changedPaths:APPROVED_PATHS,eventName:"push"};
+  assert.equal(verifyConsumerReceiptRelease(facts),true);
+  for(const changes of [
+    {eventName:"workflow_dispatch"},{parent:"0".repeat(40)},
+    {changedPaths:[...APPROVED_PATHS,"apps/portal/index.ts"]},
+    {approval:{...approval,allowHistoricalOrderReplay:true}},
+    {approval:{...approval,allowMedicinesCheckout:true}},
+    {constraints:{...constraints,productionPermissions:{...constraints.productionPermissions,activatePublicCustomerAccess:true}}},
+    {sourceBlobs:{...PINNED,"assets/js/nutraxin-consumer-account.js":"0".repeat(40)}}
+  ]) assert.throws(()=>verifyConsumerReceiptRelease({...facts,...changes}));
+});
