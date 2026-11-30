@@ -1,0 +1,31 @@
+name: Resolve retail queue SDK locks (isolated)
+on:
+  push:
+    branches: [chore/resolve-retail-queue-sdk-locks]
+    paths: ['.github/workflows/resolve-retail-queue-sdk-locks.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Resolve official SDK and lock both package managers
+        run: |
+          set -euo pipefail
+          npm install --package-lock-only --ignore-scripts --save-exact @aws-sdk/client-dynamodb
+          npx --yes pnpm@11.9.0 install --lockfile-only --ignore-scripts
+          npm ci --ignore-scripts
+          node --input-type=module -e 'import {DynamoDBClient,QueryCommand} from "@aws-sdk/client-dynamodb"; if(!DynamoDBClient||!QueryCommand) process.exit(1)'
+          git diff --check
+      - name: Emit only dependency lock patch for reviewed handoff
+        run: |
+          git diff -- package.json package-lock.json pnpm-lock.yaml > /tmp/retail-sdk-lock.patch
+          test -s /tmp/retail-sdk-lock.patch
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const s=readFileSync("/tmp/retail-sdk-lock.patch").toString("base64"); for(let i=0;i<s.length;i+=2000) console.log("SDKLOCK_"+String(i/2000).padStart(5,"0")+"="+s.slice(i,i+2000));'
