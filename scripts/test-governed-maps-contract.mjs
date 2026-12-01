@@ -95,3 +95,23 @@ test("indoor mapping refuses to claim a surveyed venue is included", () => {
   assert.match(policy, /imdf-validations-1\.0\.3\.csv/);
   assert.match(policy, /venue-owner approval/i);
 });
+
+test("Atlas Google basemap uses a configured protected route and build secret, with explicit opt-in", () => {
+  const policy = read("packages/security/src/index.ts");
+  const proxy = read("apps/portal/proxy.ts");
+  const map = read("apps/portal/components/atlas-google-map.tsx");
+  const atlas = read("apps/portal/components/atlas-v3-workspace.tsx");
+  const docker = read("deployment/aws/Dockerfile.intelligence-lambda");
+  assert.match(policy, /readonly googleMapsJs\?: boolean/);
+  assert.ok(policy.includes("frame-src https://*.apple-mapkit.com"));
+  assert.ok(proxy.includes("intelligenceHost && Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY)"));
+  assert.ok(proxy.includes('request.cookies.has("np_session")'));
+  assert.match(map, /if \(!enabled\) return/);
+  assert.match(map, /window.location.hostname !== allowedHost/);
+  assert.match(map, /script.nonce = nonce/);
+  assert.match(atlas, /<AtlasGoogleMap/);
+  assert.match(atlas, /<AtlasMap selected=/);
+  assert.match(docker, /--mount=type=secret,id=atlas_maps_web_key/);
+  assert.doesNotMatch(docker, /(?:ARG|ENV) NEXT_PUBLIC_GOOGLE_MAPS_API_KEY/);
+  assert.doesNotMatch(map, /navigator\.geolocation|watchPosition|getCurrentPosition/);
+});

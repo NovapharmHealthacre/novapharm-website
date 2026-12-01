@@ -39,7 +39,7 @@ export function buildPublicSecurityPolicy(input: PublicSecurityPolicyInput): Pub
     `connect-src ${connectSources.join(" ")}`,
     "media-src 'self'",
     `worker-src 'self' blob:${input.mapKitJs ? " https://*.apple-mapkit.com" : ""}`,
-    ...(input.mapKitJs || input.googleMapsJs ? ["frame-src" + (input.mapKitJs ? " https://*.apple-mapkit.com" : "") + (input.googleMapsJs ? " https://*.google.com" : "")] : []),
+    ...(input.mapKitJs ? [`frame-src https://*.apple-mapkit.com${input.googleMapsJs ? " https://*.google.com" : ""}`] : input.googleMapsJs ? ["frame-src https://*.google.com"] : []),
     "manifest-src 'self'",
   ];
   if (input.secureTransport) directives.push("upgrade-insecure-requests");
