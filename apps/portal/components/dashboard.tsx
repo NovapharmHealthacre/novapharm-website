@@ -374,6 +374,7 @@ export function Dashboard({ module, subview, locale = "en-GB" }: Readonly<{ modu
             <a href="/portal/orders/">My Orders</a>
           </div>
         </section> : null}
+        {module.area === "admin" && user?.accessScopes.includes("admin") ? <p><a href="/admin/marketing/">Open NovaPharm Marketing (draft workspace)</a></p> : null}
         {user ? <AreaSwitcher user={user} /> : null}
         <p className="workflow-status" aria-live="polite">{status}</p>
         {loading ? <div className="loading-state"><Activity aria-hidden="true" className="np-symbol" /><span>Loading authorised records…</span></div> : null}
