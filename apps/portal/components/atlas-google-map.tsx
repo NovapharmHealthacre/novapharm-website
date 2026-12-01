@@ -100,7 +100,7 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
         <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: market.lat, lng: market.lon }); map.current?.setZoom(6); }}>Selected market</button>
         <button type="button" disabled={status !== "ready"} aria-pressed={satellite} onClick={() => setSatellite(!satellite)}>Satellite</button>
       </div>
-      <div ref={element} role="region" aria-label="Interactive Google map" style={{ width: "100%", height: "clamp(280px, 48vw, 560px)" }} />
+      <div ref={element} style={{ width: "100%", height: "clamp(280px, 48vw, 560px)" }} />
     </>}
     <p role="status">{status === "failed" ? "Google Maps unavailable. Continue using the independent reference map below." : status === "loading" ? "Loading Google Maps…" : status === "ready" ? `${market.name} · reference ring, not analytical intensity.` : "Google map has not been loaded."}</p>
   </section>;
