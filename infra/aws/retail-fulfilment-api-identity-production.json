@@ -1,0 +1,82 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Dedicated unbound ECS task identity for read-only paid retail picking queue; no runtime, network or customer access created.",
+  "Resources": {
+    "RetailFulfilmentTaskRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "novapharm-production-retail-fulfilment-api-task",
+        "Description": "Dedicated retail fulfilment reader; assign only to approved enterprise API task",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ecs-tasks.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": "250675045172"
+                },
+                "ArnLike": {
+                  "aws:SourceArn": "arn:aws:ecs:eu-north-1:250675045172:*"
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "ReadOnlyRetailFulfilmentPartition",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "dynamodb:Query",
+                  "Resource": "arn:aws:dynamodb:eu-north-1:250675045172:table/novapharm-production-nutraxin-payment-ledger",
+                  "Condition": {
+                    "ForAllValues:StringEquals": {
+                      "dynamodb:LeadingKeys": [
+                        "FULFILMENT#RETAIL"
+                      ]
+                    },
+                    "Null": {
+                      "dynamodb:LeadingKeys": "false"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Application",
+            "Value": "RetailFulfilmentAPI"
+          },
+          {
+            "Key": "Environment",
+            "Value": "production"
+          },
+          {
+            "Key": "ActivationState",
+            "Value": "unbound"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "TaskRoleArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "RetailFulfilmentTaskRole",
+          "Arn"
+        ]
+      }
+    }
+  }
+}
