@@ -67,6 +67,7 @@ function AtlasMap({ selected, compare, color, kind, onSelect }: {
   const [night, setNight] = useState(false);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [expanded, setExpanded] = useState(false);
+  const [overlay, setOverlay] = useState(true);
   const country = byId.get(selected);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -100,14 +101,14 @@ function AtlasMap({ selected, compare, color, kind, onSelect }: {
             path.closePath();
           }
         }
-        ctx.fillStyle = id === selected && kind === "choropleth" ? color : id === compare ? "#8297c0" : night ? "#354759" : "#d9dfd8";
+        ctx.fillStyle = overlay && id === selected && kind === "choropleth" ? color : id === compare ? "#8297c0" : night ? "#354759" : "#d9dfd8";
         ctx.strokeStyle = id === selected ? color : night ? "#637586" : "#ffffff";
         ctx.lineWidth = id === selected ? 1.5 : 0.6;
         ctx.fill(path, "evenodd");
         ctx.stroke(path);
         if (byId.has(id)) nextPaths.push({ id, path });
       }
-      if (country) {
+      if (country && overlay) {
         const [x, y] = project(country.lon, country.lat);
         drawScopeMarker(ctx, x, y, kind, color);
       }
@@ -117,7 +118,7 @@ function AtlasMap({ selected, compare, color, kind, onSelect }: {
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [selected, compare, color, kind, country, zoom, night, pan]);
+  }, [selected, compare, color, kind, country, zoom, night, pan, overlay]);
   return <div style={{ ...panel, padding: 0, overflow: "hidden" }}>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 12, alignItems: "center" }}>
       <strong>Global geography</strong>
@@ -130,6 +131,8 @@ function AtlasMap({ selected, compare, color, kind, onSelect }: {
       <button type="button" aria-label="Pan south" onClick={() => setPan((p) => ({ ...p, y: Math.max(-90, p.y - 10 / zoom) }))}>South</button>
       <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Compact map" : "Expand map"}</button>
       <button type="button" aria-pressed={night} onClick={() => setNight(!night)}>Night geography</button>
+      <button type="button" aria-pressed={overlay} onClick={() => setOverlay(!overlay)}>Intelligence overlay</button>
+      <button type="button" onClick={() => { setZoom(4); setPan({ x: 0, y: 0 }); }}>Market detail</button>
     </div>
     <canvas ref={canvasRef} aria-label="Natural Earth country boundaries. Use country selector for keyboard access."
       style={{ display: "block", width: "100%", height: expanded ? "clamp(320px, 72vh, 850px)" : "clamp(240px, 42vw, 520px)" }}
@@ -156,9 +159,13 @@ export function AtlasV3Workspace() {
   const [therapy, setTherapy] = useState(catalog.therapies[0] ?? "");
   const [layerIndex, setLayerIndex] = useState(0);
   const [mode, setMode] = useState("Explore");
+  const [basemap, setBasemap] = useState("reference");
+  const [objective, setObjective] = useState("Evaluate market opportunity");
+  const decisionRef = useRef<HTMLElement>(null);
+  const evidenceRef = useRef<HTMLElement>(null);
   const [comparison, setComparison] = useState("IND");
   const [workingNotes, setWorkingNotes] = useState<Record<string, { hypothesis: string; action: string; reviewed: string[] }>>({});
-  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null]);
+  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective]);
   const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
   function updateNotes(patch: Partial<typeof notes>) {
     setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
@@ -174,7 +181,7 @@ export function AtlasV3Workspace() {
   function exportBrief() {
     const brief = { product: "NovaPharm Atlas", status: "Research scope only; no verified market metric or recommendation",
       market: country?.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
-      evidenceRequired: layer?.drivers, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
+      objective, evidenceRequired: layer?.drivers, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
     const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -182,12 +189,14 @@ export function AtlasV3Workspace() {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  return <section aria-label="NovaPharm Atlas" style={{ color: "#0b0b0e", background: "#fff", padding: "clamp(12px, 2vw, 24px)", display: "grid", gap: 16 }}>
+  return <section className="atlas-v4" aria-label="NovaPharm Atlas" style={{ color: "#0b0b0e", background: "#f8f7f3", padding: "clamp(12px, 2vw, 24px)", display: "grid", gap: 16 }}>
+    <style>{` .atlas-v4 button { cursor:pointer; min-height:44px; border:1px solid #dedcd5; border-radius:8px; padding:8px 12px; background:#fff; color:#0b0b0e; } .atlas-v4 button[aria-pressed=true] { background:#0b0b0e; color:#fff; } .atlas-v4 input:not([type=checkbox]), .atlas-v4 select, .atlas-v4 textarea { color:#0b0b0e; background:#fff; border:1px solid #dedcd5; border-radius:8px; min-height:44px; padding:10px; max-width:100%; width:100%; } .atlas-v4 button:focus-visible,.atlas-v4 input:focus-visible,.atlas-v4 select:focus-visible,.atlas-v4 textarea:focus-visible { outline:3px solid #2546d8; outline-offset:2px; } .atlas-v4-mapdesk { display:grid; grid-template-columns:minmax(180px, 0.8fr) minmax(0, 3fr) minmax(200px, 1fr); background:#fff; border:1px solid #dedcd5; border-radius:14px; overflow:hidden; align-items:start; } .atlas-v4-layers { display:grid; gap:6px; padding:12px; min-width:0; } .atlas-v4-layers button { width:100%; } .atlas-v4-mapbody { min-width:0; padding:10px; border-inline:1px solid #dedcd5; } .atlas-v4-summary { padding:16px; min-width:0; overflow-wrap:anywhere; } @media(max-width:1100px) { .atlas-v4-mapdesk { grid-template-columns:minmax(170px, 0.8fr) minmax(0, 3fr); } .atlas-v4-summary { grid-column:1/-1; border-top:1px solid #dedcd5; } } @media(max-width:650px) { .atlas-v4-mapdesk { grid-template-columns:minmax(0,1fr); } .atlas-v4-layers { display:flex; flex-wrap:wrap; } .atlas-v4-layers button { width:auto; max-width:100%; } .atlas-v4-mapbody { border-inline:0; } } `}</style>
     <header style={{ borderBottom: "1px solid #dedcd5", paddingBottom: 16 }}>
       <p style={{ ...caption, color: blue }}>ATLAS / GLOBAL HEALTHCARE INTELLIGENCE</p>
-      <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", letterSpacing: "-0.04em", marginBlock: 8 }}>Intelligence, in perspective.</h1>
-      <p>Understand the landscape. Investigate the evidence. Decide what comes next.</p>
-      <p role="note" style={caption}>Research workspace candidate · no live global analytical scores. Existing governed evidence remains separate below.</p>
+      <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", letterSpacing: "-0.04em", marginBlock: 8 }}>The world, in perspective.</h1>
+      <p>From global market signals to local geography. Investigate the evidence, then make the decision.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><button type="button" onClick={() => evidenceRef.current?.scrollIntoView({ block: "start" })}>Inspect evidence</button><button type="button" onClick={() => decisionRef.current?.scrollIntoView({ block: "start" })}>Build decision brief</button></div>
+      <p role="note" style={caption}>MAPS EDITION · Evidence-only workspace · No synthetic market scores. Existing governed evidence remains separate below.</p>
     </header>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: 12 }}>
       <label style={{ display: "grid", gap: 6 }}>Search country or territory ({countries.length})
@@ -211,22 +220,27 @@ export function AtlasV3Workspace() {
         </select>}
       </label>
     </div>
-    <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+    <div className="atlas-v4-mapdesk">
+    <fieldset className="atlas-v4-layers" style={{ border: 0, margin: 0, minWidth: 0 }}>
       <legend style={{ ...caption, marginBottom: 8 }}>Intelligence layers</legend>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div className="atlas-v4-layers">
       {catalog.layers.map((item, index) => {
         const LayerIcon = layerIcons[item.kind as keyof typeof layerIcons] ?? TrendingUp;
         const active = layerIndex === index;
         return <button type="button" key={item.name} aria-pressed={active}
           style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, border: active ? "1px solid #0b0b0e" : "1px solid #dedcd5", borderRadius: 10, padding: "10px 13px", background: active ? "#0b0b0e" : "#fff", color: active ? "#fff" : "#0b0b0e", textAlign: "left", fontWeight: active ? 600 : 400 }}
-          onClick={() => setLayerIndex(index)}><LayerIcon aria-hidden="true" size={18} strokeWidth={1.6} />{item.name}</button>;
+          onClick={() => setLayerIndex(index)}><LayerIcon aria-hidden="true" size={18} strokeWidth={1.6} /><span>{item.name}<small style={{ display: "block", fontWeight: 400 }}>{item.subtitle}</small></span></button>;
       })}
       </div>
     </fieldset>
-    <AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} />
-    <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} />
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: 12 }}>
-      <article style={panel}>
+    <div className="atlas-v4-mapbody">
+      <p style={caption}>{layer.name} · {therapy}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}><button type="button" aria-pressed={basemap === "reference"} onClick={() => setBasemap("reference")}>Reference map</button><button type="button" aria-pressed={basemap === "google"} onClick={() => setBasemap("google")}>Google Maps</button></div>
+      <div hidden={basemap !== "google"}><AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} /></div>
+      <div hidden={basemap !== "reference"}><AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} /></div>
+      <p style={caption}>250 markets · 51 therapeutic filters · 8 layers · No location permission requested</p>
+    </div>
+      <article className="atlas-v4-summary">
         <p style={caption}>{layer.name.toUpperCase()} / {country.region}</p>
         <h2>{country.name}</h2>
         <p>{therapy}</p>
@@ -238,30 +252,38 @@ export function AtlasV3Workspace() {
         <p>Accepted comparable observations required. No score, ranking or forecast is inferred.</p>
         {mode === "Compare" && <p>Comparison: {other?.name} · comparative evidence not admitted.</p>}
         {mode === "Foresight" && <p>Scenario model gated pending accepted time series and backtests.</p>}
+        <button type="button" onClick={() => evidenceRef.current?.scrollIntoView({ block: "start" })}>Inspect evidence &amp; assumptions</button>
       </article>
-      <article style={panel}>
+    </div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 12 }}>
+      <article ref={evidenceRef} style={{ ...panel, background: "#fff" }}>
         <p style={{ ...caption, borderTop: "4px solid #d52b2f", paddingTop: 10 }}>ATLAS RESEARCH DESK</p>
         <h2>Evidence, before insight.</h2>
         <p>{candidate ? `${candidate.candidateSourceCount} registered publisher candidate(s)` : "National source discovery required"}. Candidate metadata is not licensed pharmaceutical data.</p>
         {candidate?.candidateSources.map((source) => <p key={source.candidateKey}>{source.provider} · rights review required</p>)}
         <h3>What drives the outcome?</h3>
         {layer.drivers.map((driver) => <div key={driver} style={{ paddingBlock: 8, borderBottom: "1px solid #dedcd5" }}>{driver} <span style={caption}>· evidence required</span></div>)}
-        <p style={caption}>Analytical charts appear only when compatible admitted observations exist.</p>
+        <h3>Evidence review coverage</h3>
+        <div style={{ display: "grid", gap: 8 }}>{[{ label: "Self-reviewed topics", count: notes.reviewed.length }, { label: "Topics requiring evidence", count: layer.drivers.length }].map((item) => <div key={item.label}><div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{item.label}</span><strong>{item.count}</strong></div><div style={{ height: 8, background: "#ebe9e2", borderRadius: 4 }}><div style={{ height: 8, width: `${item.count / Math.max(1, layer.drivers.length) * 100}%`, background: "#2546d8", borderRadius: 4 }} /></div></div>)}</div>
+        <p style={caption}>Review counts describe workflow progress only, not verified data coverage. Analytical charts appear only when compatible admitted observations exist.</p>
+        <h3>Evidence &amp; lineage</h3><p>Country → regulator → authorisation → medicine → manufacturer → procurement → supply risk.</p><p style={caption}>Proposed relationships; not an ingested knowledge graph.</p>
       </article>
-      <article style={panel}>
+      <article ref={decisionRef} style={{ ...panel, background: "#fff" }}>
         <p style={{ ...caption, color: blue }}>PROJECT PANDORA / DECISION WORKSPACE</p>
         <h2>From insight to conviction.</h2>
         <p>{country.name} · {therapy} · {layer.name}</p>
+        <h3>01 / Frame</h3><label style={{ display: "grid", gap: 6 }}>Decision objective<select value={objective} onChange={(event) => setObjective(event.target.value)}>{["Evaluate market opportunity", "Enter a new market", "Launch a medicine or device", "Find an alternative supplier", "Evaluate pricing and access", "Assess a regulatory pathway", "Investigate a clinical opportunity", "Mitigate a supply risk"].map((item) => <option key={item}>{item}</option>)}</select></label>
         <label style={{ display: "grid", gap: 6 }}>Working hypothesis<textarea value={notes.hypothesis} onChange={(event) => updateNotes({ hypothesis: event.target.value })} maxLength={2000} rows={3} /></label>
         <fieldset style={{ border: 0, margin: "12px 0", padding: 0 }}>
-          <legend>Evidence review checklist</legend>
+          <legend>02 / Investigate · Evidence review checklist</legend>
           <p style={caption}>{notes.reviewed.length} of {layer.drivers.length} topics self-reviewed. This is not evidence admission or independent verification.</p>
           {layer.drivers.map((driver) => <label key={driver} style={{ display: "flex", alignItems: "center", gap: 8, paddingBlock: 6 }}><input type="checkbox" checked={notes.reviewed.includes(driver)} onChange={(event) => updateNotes({ reviewed: event.target.checked ? [...notes.reviewed, driver] : notes.reviewed.filter((item) => item !== driver) })} />{driver}</label>)}
         </fieldset>
-        <label style={{ display: "grid", gap: 6 }}>Next action<textarea value={notes.action} onChange={(event) => updateNotes({ action: event.target.value })} maxLength={2000} rows={3} /></label>
+        <h3>03 / Decide</h3><p>Decision readiness: evidence not admitted.</p><label style={{ display: "grid", gap: 6 }}>Next action<textarea value={notes.action} onChange={(event) => updateNotes({ action: event.target.value })} maxLength={2000} rows={3} /></label>
         <p style={caption}>Notes are scoped to the chosen market, therapy, layer and analysis mode; held in memory only. Export only non-sensitive research notes.</p>
         <button type="button" onClick={exportBrief}>Export research brief</button>
       </article>
     </div>
+    <article style={{ ...panel, background: "#fff" }}><p style={caption}>MARKET UNIVERSE / COMPARATIVE INTELLIGENCE</p><h2>Market in context.</h2><p>Selected and comparison markets · click a market to investigate it. Comparable pharmaceutical observations are not yet available.</p><div style={{ overflowX: "auto" }}><table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}><thead><tr>{["Market", "Region", "Publisher candidates", "Analytical evidence"].map((item) => <th key={item} scope="col" style={{ padding: 8, borderBottom: "1px solid #dedcd5" }}>{item}</th>)}</tr></thead><tbody>{(mode === "Compare" && other && other.id !== country.id ? [country, other] : [country]).map((item) => <tr key={item.id}><td><button type="button" onClick={() => setSelected(item.id)}>{item.name}</button></td><td>{item.region}</td><td>{sourceByCode.get(item.iso2)?.candidateSourceCount ?? "Discovery required"}</td><td>Not available</td></tr>)}</tbody></table></div></article>
   </section>;
 }
