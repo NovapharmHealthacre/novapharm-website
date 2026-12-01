@@ -39,7 +39,7 @@ test('bulk delta consumes all 395, excludes two newly approved and never admits 
 test('archived approvals, identities and regulatory holds fail closed',()=>{
  const f=fixture();
  f.archive.records[10].gtin='9999999999999';
- assert.throws(()=>reconcileArchivedBulk(...Object.values(f)),/identity|duplicate|Unknown|mismatch/);
+ assert.throws(()=>reconcileArchivedBulk(...Object.values(f)),/identity|duplicate|Unknown|mismatch|Prior approval must never be revoked/);
  const g=fixture();g.source.products[0].classificationReview='medicine_class_review';
  assert.throws(()=>reconcileArchivedBulk(...Object.values(g)),/Regulated/);
 });
