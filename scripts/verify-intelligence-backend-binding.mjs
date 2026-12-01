@@ -52,7 +52,7 @@ export async function verifyIntelligenceBackend(value, { fetchImplementation = g
   for (const path of protectedPaths) {
     const response = await request(path, "application/json");
     if (![401, 403].includes(response.status)) throw new Error(path.split("?")[0] + " must explicitly deny anonymous access; HTTP " + response.status);
-    if (!/\\bno-store\\b/i.test(response.headers.get("cache-control") ?? "")) throw new Error("Protected API must deny with no-store.");
+    if (!/\bno-store\b/i.test(response.headers.get("cache-control") ?? "")) throw new Error("Protected API must deny with no-store.");
     await response.body?.cancel();
     checks.push({ path: path.split("?")[0], status: response.status });
   }
