@@ -14,7 +14,8 @@
       "nutraxin-products-checkout",
       "portal",
       "status",
-      "technology"
+      "technology",
+      "workforce-identity-proof"
     ],
     "packages": [
       "accessibility",
@@ -72,11 +73,17 @@
         "packages/forms",
         "packages/platform-mode",
         "packages/portal-contracts",
-        "packages/security"
+        "packages/security",
+        "apps/workforce-identity-proof",
+        "src/core/cognito-workforce-id-proof.mjs",
+        "infra/aws/workforce-identity-proof-staging.json"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
-        "scripts/test-production-security.mjs"
+        "scripts/test-production-security.mjs",
+        "scripts/test-workforce-entra-id-proof.mjs",
+        "scripts/test-workforce-https-proof.mjs",
+        "scripts/test-workforce-https-deployment.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
@@ -242,6 +249,8 @@
     "public-pages-browser-acceptance.yml",
     "publish-aws-contact-production.yml",
     "supply-chain.yml",
-    "verify-sitewide-published-design.yml"
+    "verify-sitewide-published-design.yml",
+    "workforce-entra-proof.yml",
+    "workforce-https-proof.yml"
   ]
 }

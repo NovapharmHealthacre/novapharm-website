@@ -1134,5 +1134,37 @@
     "identityConfirmed": true,
     "imageRightsConfirmed": true,
     "publicListingApproved": true
+  },
+  {
+    "ean": "5021265222513",
+    "category": "Joint & Bone Health",
+    "description": "Adult food supplement containing glucosamine, MSM, rose hip, chondroitin, ginger, vitamins and minerals. 30 tablets, 15 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF.",
+    "ingredients": "Glucosamine sulphate USP (potassium chloride form, from CRUSTACEANS); methyl sulphonyl methane (MSM); bulking agent microcrystalline cellulose; maltodextrin; chondroitin sulphate sodium USP (from FISH); ascorbic acid; tablet coating (hydroxypropyl methylcellulose, polydextrose, talc, medium chain triglycerides, calcium carbonate and iron oxide colours); anti-caking agents silicon dioxide, stearic acid and magnesium stearate; cyanocobalamin; zinc sulphate; rose hip extract; manganese sulphate; cholecalciferol (DL-alpha tocopherol antioxidant); ginger root extract; copper sulphate; folic acid; sodium selenate. Per two tablets: glucosamine sulphate 2KCl 1000 mg, MSM 500 mg, rose hip extract equivalent 100 mg, chondroitin sulphate 100 mg, ginger root extract equivalent 80 mg, vitamin D3 20 µg (400% NRV), C 60 mg (75%), folic acid 400 µg (200%), B12 20 µg (800%), zinc 10 mg (100%), copper 1000 µg (100%), manganese 4 mg (200%), selenium 120 µg (218%).",
+    "directions": "Adults: take two tablets daily with the main meal. Swallow whole with water or a cold drink; do not chew. Do not exceed the recommended intake. This formula replaces other Jointace supplements.",
+    "warnings": "Contains FISH and CRUSTACEANS. Do not use if allergic to fish or shellfish. Made in a facility that may handle nuts. Not suitable for children. Seek medical advice before use if pregnant, breastfeeding, under medical supervision, taking medication, with epilepsy, hyperthyroidism, diabetes, food allergies or allergy to any ingredient; those taking anticoagulants must consult their doctor. In case of overdose seek medical advice immediately. Store dry below 25°C out of children's sight and reach. Food supplements do not replace a varied, balanced diet and healthy lifestyle. Not intended to treat or prevent disease.",
+    "brand": "VITABIOTICS",
+    "name": "Jointace Rose Hip",
+    "pack": "30 Tablets",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265222513/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
+  },
+  {
+    "ean": "5021265223350",
+    "category": "Beauty and nail supplements",
+    "description": "Adult food supplement with marine collagen, vitamins, minerals, and botanical extracts. 60 tablets, 30 daily servings. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF.",
+    "ingredients": "Maltodextrin; bulking agent microcrystalline cellulose; bio-marine collagen (FISH); magnesium oxide; ascorbic acid; silicon dioxide; D-alpha tocopheryl acetate (SOYA, FISH gelatin); tablet coating (glycerin, hydroxypropyl methylcellulose, polydextrose, talc, medium-chain triglycerides, calcium carbonate and iron oxide colours); calcium pantothenate; blackcurrant seed oil powder (mixed natural tocopherols from SOYA, ascorbyl palmitate antioxidants); alpha lipoic acid; zinc sulphate; ferrous fumarate; L-cysteine hydrochloride; beta-carotene (DL-alpha tocopherol antioxidant); anti-caking agents stearic acid and magnesium stearate; nicotinamide; purified sea kelp extract; standardised green tea extract (polyphenols, catechins, caffeine 4%); grape seed extract; thiamin mononitrate; pyridoxine HCl; cyanocobalamin; tomato extract; pine bark extract; cholecalciferol (DL-alpha tocopherol antioxidant); riboflavin; coenzyme Q10; copper sulphate; chromium trichloride; manganese sulphate; folic acid; sodium selenate; biotin. Per two tablets: marine collagen 200 mg, grape seed extract 15 mg (95% proanthocyanidins), pine bark extract 8 mg (95% proanthocyanidins), green tea extract 20 mg (55% polyphenols), tomato extract 10 mg (lycopene 0.5 mg), blackcurrant seed oil 50 mg, alpha lipoic acid 40 mg, CoQ10 5 mg, beta-carotene 4 mg, vitamin D3 12.5 µg (250% NRV), E 50 mg α-TE (417%), C 90 mg (113%), B1 8 mg (727%), B2 4 mg (286%), niacin 18 mg NE (113%), B6 10 mg (714%), folic acid 400 µg (200%), B12 9 µg (360%), biotin 150 µg (300%), pantothenic acid 40 mg (667%), magnesium 100 mg (27%), iron 12 mg (86%), zinc 15 mg (150%), copper 1 mg (100%), manganese 0.5 mg (25%), selenium 100 µg (182%), chromium 50 µg (125%), iodine 200 µg (133%), silicon 50 mg, L-cysteine 20 mg.",
+    "directions": "Adults aged 18 or over: take two tablets daily with the main meal, on a full stomach. Swallow whole with water or a cold drink. Do not exceed the recommended intake. Replaces other Perfectil supplements and multivitamins.",
+    "warnings": "Contains FISH and SOYA. Made in a facility that may handle nuts and peanuts. Not suitable for anyone under 18, pregnant or breastfeeding, or for use on an empty stomach or with other green tea products. Daily intake provides at least 8 mg catechins including at least 4 mg epigallocatechin-3-gallate (EGCG); do not consume more than 800 mg EGCG per day. Contains 0.4 mg caffeine per tablet; not recommended for caffeine-sensitive individuals. Consult a doctor or pharmacist before use if under medical supervision, with epilepsy, thyroid disease, haemochromatosis, food allergies or allergy to ingredients. Excess iron can harm young children. Store dry below 25°C away from children's sight and reach. Food supplements do not replace a varied, balanced diet and healthy lifestyle.",
+    "brand": "VITABIOTICS",
+    "name": "Perfectil Platinum Radiance",
+    "pack": "60 Tablets",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265223350/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
   }
 ]
