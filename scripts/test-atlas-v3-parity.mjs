@@ -60,3 +60,13 @@ test("web Atlas differentiates layer scope without presenting fictional measures
   assert.match(source, /selfReviewedDrivers: notes\.reviewed/);
   assert.match(source, /not evidence admission or independent verification/);
 });
+
+test("Atlas controls distinguish semantic interface icons from map markers", () => {
+  const web = read("apps/portal/components/atlas-v3-workspace.tsx");
+  const ios = read("native/novapharm-intelligence-ios/App/AtlasV3View.swift");
+  for (const name of ["TrendingUp", "Pill", "Stethoscope", "CreditCard", "Package", "ShieldCheck", "FlaskConical", "TriangleAlert"]) assert.ok(web.includes(name), name);
+  for (const name of ["chart.line.uptrend.xyaxis", "pills", "stethoscope", "creditcard", "shippingbox", "checkmark.shield", "testtube.2", "exclamationmark.triangle"]) assert.ok(ios.includes('"' + name + '"'), name);
+  assert.match(ios, /UIImage\(systemName: name\) == nil/);
+  assert.match(web, /aria-hidden="true" size=\{18\}/);
+  assert.match(web, /drawScopeMarker/);
+});
