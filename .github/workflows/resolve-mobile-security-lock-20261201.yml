@@ -1,0 +1,45 @@
+name: Resolve mobile security lock (isolated)
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/resolve-mobile-security-lock-20261201.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.event.pull_request.head.ref == 'security/resolve-mobile-cross-spawn-20261201' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: native/novapharm-intelligence-mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Resolve verified patched transitive dependency
+        run: |
+          set -euo pipefail
+          npm view cross-spawn@7.1.0 version dist.integrity --json
+          npm pkg set overrides.cross-spawn=7.1.0
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module -e 'import fs from "node:fs"; const lock=JSON.parse(fs.readFileSync("package-lock.json","utf8")); const entries=Object.entries(lock.packages).filter(([k])=>k.endsWith("/cross-spawn")); if(!entries.length||entries.some(([,v])=>v.version!=="7.1.0"||!v.integrity?.startsWith("sha512-")||!v.resolved?.startsWith("https://registry.npmjs.org/")))process.exit(1);'
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+          npm run typecheck
+          npm run test:contracts
+          git diff --check
+      - name: Export reviewed lock candidate only
+        run: |
+          mkdir -p /tmp/mobile-security-lock
+          cp package.json package-lock.json /tmp/mobile-security-lock/
+          git diff -- package.json package-lock.json > /tmp/mobile-security-lock/changes.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mobile-security-lock-candidate
+          path: /tmp/mobile-security-lock/
+          if-no-files-found: error
+          retention-days: 3
