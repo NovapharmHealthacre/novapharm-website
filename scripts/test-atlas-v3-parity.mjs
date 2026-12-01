@@ -80,3 +80,18 @@ test("Android uses native original semantic icons and separate research map mark
   assert.match(source, /equal-sized scope markers identify selection, not observed values/);
   for (const layer of catalog.layers) assert.ok(source.includes('"' + layer.kind + '"'), layer.kind);
 });
+
+test("Expo layer icons and iOS reference map share the eight semantic layer kinds", () => {
+  const mobile = read("native/novapharm-intelligence-mobile/AtlasScopeScreen.tsx");
+  const ios = read("native/novapharm-intelligence-ios/App/AtlasV3View.swift");
+  for (const layer of catalog.layers) {
+    assert.ok(mobile.includes(layer.kind + ": {"), layer.kind);
+    assert.ok(ios.includes('"' + layer.kind + '"'), layer.kind);
+  }
+  assert.match(mobile, /function AtlasLayerIcon/);
+  assert.match(mobile, /AtlasLayerIcon kind=\{item.kind\}/);
+  assert.match(mobile, /accessibilityState=\{\{ selected: active \}\}/);
+  assert.match(ios, /scopeMarker\(kind: layer.kind, at: point\)/);
+  assert.match(ios, /equal-sized scope markers identify selection, not observed values/);
+  assert.match(ios, /layer\.mapColor/);
+});
