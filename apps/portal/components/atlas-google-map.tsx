@@ -7,15 +7,17 @@ type Market = { name: string; lat: number; lon: number };
 type MapHandle = { setCenter: (center: Coordinate) => void; setZoom: (zoom: number) => void; setMapTypeId: (type: string) => void };
 type CircleHandle = { setMap: (map: MapHandle | null) => void };
 type MapsLibrary = {
+  importLibrary?: (name: string) => Promise<unknown>;
   Map: new (element: HTMLElement, options: Record<string, unknown>) => MapHandle;
   Circle: new (options: Record<string, unknown>) => CircleHandle;
 };
 type MapsWindow = Window & { google?: { maps?: MapsLibrary }; novaAtlasMapsReady?: () => void; gm_authFailure?: () => void };
+export const atlasMapsConfigured = Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY);
 const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 const allowedHost = "intelligence.novapharmhealthcare.com";
 let pending: Promise<MapsLibrary> | undefined;
 
-function loadMaps(): Promise<MapsLibrary> {
+export function loadMaps(): Promise<MapsLibrary> {
   const browser = window as MapsWindow;
   if (!key || window.location.protocol !== "https:" || window.location.hostname !== allowedHost) return Promise.reject(new Error("Maps is not configured for this origin."));
   if (pending) return pending;

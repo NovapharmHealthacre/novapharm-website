@@ -6,6 +6,7 @@ import sourceDirectory from "../../../docs/intelligence/country-101-client-catal
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
 import { AtlasGoogleMap } from "./atlas-google-map";
+import { AtlasPhotorealisticMap, AtlasInstitution, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
@@ -160,16 +161,16 @@ export function AtlasV3Workspace() {
   const [layerIndex, setLayerIndex] = useState(0);
   const [mode, setMode] = useState("Explore");
   const [basemap, setBasemap] = useState("reference");
+  const [geoLevel, setGeoLevel] = useState<GeoLevel>("global");
+  const [cityID, setCityID] = useState("GBR-london");
+  const [facilityID, setFacilityID] = useState("uch");
+  const [facilityType, setFacilityType] = useState("All");
+  const [threeDApproved, setThreeDApproved] = useState(false);
   const [objective, setObjective] = useState("Evaluate market opportunity");
   const decisionRef = useRef<HTMLElement>(null);
   const evidenceRef = useRef<HTMLElement>(null);
   const [comparison, setComparison] = useState("IND");
   const [workingNotes, setWorkingNotes] = useState<Record<string, { hypothesis: string; action: string; reviewed: string[] }>>({});
-  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective]);
-  const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
-  function updateNotes(patch: Partial<typeof notes>) {
-    setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
-  }
   const country = byId.get(selected);
   const layer = catalog.layers[layerIndex] ?? catalog.layers[0];
   const candidate = country ? sourceByCode.get(country.iso2) : undefined;
@@ -177,11 +178,23 @@ export function AtlasV3Workspace() {
   const matches = useMemo(() => countries.filter((item) =>
     [item.name, item.id, item.iso2, item.aliases].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [query]);
   const therapies = catalog.therapies.filter((item) => item.toLocaleLowerCase().includes(therapyQuery.trim().toLocaleLowerCase()));
+  const cities = atlasCities.filter((item) => item.country === selected);
+  const city = cities.find((item) => item.id === cityID) ?? cities[0];
+  const facilities = atlasFacilities.filter((item) => item.city === city?.id && (facilityType === "All" || item.type === facilityType));
+  const facility = facilities.find((item) => item.id === facilityID) ?? facilities[0];
+  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective, geoLevel, geoLevel !== "global" ? city?.id ?? null : null, geoLevel === "facility" ? facility?.id ?? null : null]);
+  const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
+  function updateNotes(patch: Partial<typeof notes>) {
+    setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
+  }
   if (!country || !layer) return null;
+  const focus = geoLevel === "facility" ? facility ?? city ?? country : geoLevel === "national" ? city ?? country : country;
+  const geoPoints = geoLevel === "global" ? [country] : geoLevel === "national" ? cities : facilities;
+  function chooseGeoPoint(id: string) { if (geoLevel === "national") { setCityID(id); } else if (geoLevel === "facility") { setFacilityID(id); } else { setSelected(id); } }
   function exportBrief() {
     const brief = { product: "NovaPharm Atlas", status: "Research scope only; no verified market metric or recommendation",
       market: country?.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
-      objective, evidenceRequired: layer?.drivers, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
+      objective, evidenceRequired: layer?.drivers, geography: { level: geoLevel, city: geoLevel !== "global" ? city?.name : null, facility: geoLevel === "facility" ? facility?.name : null }, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
     const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -193,7 +206,7 @@ export function AtlasV3Workspace() {
     <style>{` .atlas-v4 button { cursor:pointer; min-height:44px; border:1px solid #dedcd5; border-radius:8px; padding:8px 12px; background:#fff; color:#0b0b0e; } .atlas-v4 button[aria-pressed=true] { background:#0b0b0e; color:#fff; } .atlas-v4 input:not([type=checkbox]), .atlas-v4 select, .atlas-v4 textarea { color:#0b0b0e; background:#fff; border:1px solid #dedcd5; border-radius:8px; min-height:44px; padding:10px; max-width:100%; width:100%; } .atlas-v4 button:focus-visible,.atlas-v4 input:focus-visible,.atlas-v4 select:focus-visible,.atlas-v4 textarea:focus-visible { outline:3px solid #2546d8; outline-offset:2px; } .atlas-v4-mapdesk { display:grid; grid-template-columns:minmax(180px, 0.8fr) minmax(0, 3fr) minmax(200px, 1fr); background:#fff; border:1px solid #dedcd5; border-radius:14px; overflow:hidden; align-items:start; } .atlas-v4-layers { display:grid; gap:6px; padding:12px; min-width:0; } .atlas-v4-layers button { width:100%; } .atlas-v4-mapbody { min-width:0; padding:10px; border-inline:1px solid #dedcd5; } .atlas-v4-summary { padding:16px; min-width:0; overflow-wrap:anywhere; } @media(max-width:1100px) { .atlas-v4-mapdesk { grid-template-columns:minmax(170px, 0.8fr) minmax(0, 3fr); } .atlas-v4-summary { grid-column:1/-1; border-top:1px solid #dedcd5; } } @media(max-width:650px) { .atlas-v4-mapdesk { grid-template-columns:minmax(0,1fr); } .atlas-v4-layers { display:flex; flex-wrap:wrap; } .atlas-v4-layers button { width:auto; max-width:100%; } .atlas-v4-mapbody { border-inline:0; } } `}</style>
     <header style={{ borderBottom: "1px solid #dedcd5", paddingBottom: 16 }}>
       <p style={{ ...caption, color: blue }}>ATLAS / GLOBAL HEALTHCARE INTELLIGENCE</p>
-      <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", letterSpacing: "-0.04em", marginBlock: 8 }}>The world, in perspective.</h1>
+      <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", letterSpacing: "-0.04em", marginBlock: 8 }}>Intelligence, at every scale.</h1>
       <p>From global market signals to local geography. Investigate the evidence, then make the decision.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><button type="button" onClick={() => evidenceRef.current?.scrollIntoView({ block: "start" })}>Inspect evidence</button><button type="button" onClick={() => decisionRef.current?.scrollIntoView({ block: "start" })}>Build decision brief</button></div>
       <p role="note" style={caption}>MAPS EDITION · Evidence-only workspace · No synthetic market scores. Existing governed evidence remains separate below.</p>
@@ -220,6 +233,7 @@ export function AtlasV3Workspace() {
         </select>}
       </label>
     </div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(170px, 100%), 1fr))", gap: 8 }}>{([{ id: "global", title: "01 / Global intelligence", sub: "Understand the world." }, { id: "national", title: "02 / National & regional", sub: "Understand the market." }, { id: "facility", title: "03 / Facility intelligence", sub: "Understand the institution." }] as const).map((item) => <button type="button" key={item.id} aria-pressed={geoLevel === item.id} onClick={() => setGeoLevel(item.id)} style={{ textAlign: "left", minHeight: 64 }}><strong>{item.title}</strong><small style={{ display: "block" }}>{item.sub}</small></button>)}</div>
     <div className="atlas-v4-mapdesk">
     <fieldset className="atlas-v4-layers" style={{ border: 0, margin: 0, minWidth: 0 }}>
       <legend style={{ ...caption, marginBottom: 8 }}>Intelligence layers</legend>
@@ -234,15 +248,21 @@ export function AtlasV3Workspace() {
       </div>
     </fieldset>
     <div className="atlas-v4-mapbody">
+      <p style={caption}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
       <p style={caption}>{layer.name} · {therapy}</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}><button type="button" aria-pressed={basemap === "reference"} onClick={() => setBasemap("reference")}>Reference map</button><button type="button" aria-pressed={basemap === "google"} onClick={() => setBasemap("google")}>Google Maps</button></div>
+      {geoLevel !== "global" && <label style={{ display: "grid", gap: 6 }}>Regional directory ({cities.length} reference cities)<select value={city?.id ?? ""} onChange={(event) => setCityID(event.target.value)}>{!cities.length && <option value="">No regional directory records</option>}{cities.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}</select></label>}
+      {geoLevel === "facility" && <><label style={{ display: "grid", gap: 6 }}>Institution type<select value={facilityType} onChange={(event) => setFacilityType(event.target.value)}>{["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map((item) => <option key={item}>{item}</option>)}</select></label><label style={{ display: "grid", gap: 6 }}>Institution<select value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>{!facilities.length && <option value="">No source-linked records</option>}{facilities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}><button type="button" aria-pressed={basemap === "reference"} onClick={() => setBasemap("reference")}>Reference map</button><button type="button" aria-pressed={basemap === "google"} onClick={() => setBasemap("google")}>Google Maps 2D</button><button type="button" aria-pressed={basemap === "3d"} onClick={() => setBasemap("3d")}>Photorealistic 3D</button></div>
+      {basemap === "3d" && <>{!threeDApproved ? <div style={panel}><h3>Explore the world in 3D</h3><p>3D map loads may incur Google Maps charges. Building imagery varies by location. Open only when needed.</p><button type="button" onClick={() => setThreeDApproved(true)}>Load 3D map</button></div> : <AtlasPhotorealisticMap focus={focus} points={geoPoints} level={geoLevel} onPoint={chooseGeoPoint} enabled={true} />}</>}
       <div hidden={basemap !== "google"}><AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} /></div>
       <div hidden={basemap !== "reference"}><AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} /></div>
       <p style={caption}>250 markets · 51 therapeutic filters · 8 layers · No location permission requested</p>
     </div>
       <article className="atlas-v4-summary">
         <p style={caption}>{layer.name.toUpperCase()} / {country.region}</p>
-        <h2>{country.name}</h2>
+        <h2>{geoLevel === "facility" ? facility?.name ?? city?.name ?? country.name : geoLevel === "national" ? city?.name ?? country.name : country.name}</h2>
+        {geoLevel === "facility" && <AtlasInstitution facility={facility} />}
+        {geoLevel !== "global" && <p>Regional and institution-specific analytical data is not admitted. Directory records are source-linked examples, not comprehensive coverage.</p>}
         <p>{therapy}</p>
         <p>{layer.heading}</p>
         <p>{layer.question}</p>
