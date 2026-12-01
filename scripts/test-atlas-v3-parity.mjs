@@ -49,3 +49,14 @@ test("all clients expose Atlas without releasing synthetic pharmaceutical scores
     assert.doesNotMatch(source, /atlas-v3-design-reference\.html|const sample=|Math\.random\(/);
   }
 });
+
+test("web Atlas differentiates layer scope without presenting fictional measures", () => {
+  const source = read("apps/portal/components/atlas-v3-workspace.tsx");
+  for (const layer of catalog.layers) assert.ok(source.includes(layer.kind), layer.kind);
+  assert.match(source, /kind=\{layer\.kind\}/);
+  assert.match(source, /Equal-sized reference symbols/);
+  assert.match(source, /not observed values/);
+  assert.match(source, /scopeKey = JSON\.stringify\(\[selected, therapy, layerIndex, mode,/);
+  assert.match(source, /selfReviewedDrivers: notes\.reviewed/);
+  assert.match(source, /not evidence admission or independent verification/);
+});
