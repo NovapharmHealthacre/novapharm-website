@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const sharedCatalog = "apps/portal/data/atlas-v3-catalog.json";
+const sharedGeography = "apps/portal/data/atlas-v3-geography.json";
+const catalog = JSON.parse(read(sharedCatalog));
+const shapes = JSON.parse(read(sharedGeography));
+test("Atlas scope covers the approved 250 markets, 51 therapy scopes and 8 distinct layers", () => {
+  assert.equal(catalog.countries.length, 250);
+  assert.equal(new Set(catalog.countries.map((item) => item.id)).size, 250);
+  assert.equal(catalog.therapies.length, 51);
+  assert.equal(catalog.layers.length, 8);
+  assert.equal(new Set(catalog.layers.map((item) => item.kind)).size, 8);
+  assert.equal(new Set(catalog.layers.map((item) => item.question)).size, 8);
+  for (const country of catalog.countries) {
+    assert.ok(Number.isFinite(country.lat) && Math.abs(country.lat) <= 90);
+    assert.ok(Number.isFinite(country.lon) && Math.abs(country.lon) <= 180);
+    assert.ok(country.name && country.iso2 && typeof country.aliases === "string");
+  }
+  assert.ok(shapes.length >= 150);
+  for (const [, , polygons] of shapes) {
+    for (const polygon of polygons) for (const ring of polygon) for (const [lon, lat] of ring) {
+      assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180);
+      assert.ok(Number.isFinite(lat) && Math.abs(lat) <= 90);
+    }
+  }
+});
+test("native resource copies are byte-identical to canonical assets", () => {
+  for (const path of ["native/novapharm-intelligence-ios/App/AtlasV3Catalog.json", "native/novapharm-intelligence-android/app/src/main/assets/atlas-v3-catalog.json"]) assert.equal(read(path), read(sharedCatalog));
+  for (const path of ["native/novapharm-intelligence-ios/App/AtlasV3Geography.json", "native/novapharm-intelligence-android/app/src/main/assets/atlas-v3-geography.json"]) assert.equal(read(path), read(sharedGeography));
+});
+test("all clients expose Atlas without releasing synthetic pharmaceutical scores", () => {
+  const integrations = [
+    ["apps/portal/components/medicines-intelligence.tsx", "AtlasV3Workspace"],
+    ["native/novapharm-intelligence-mobile/MapsResearchScreen.tsx", "AtlasScopeScreen"],
+    ["native/novapharm-intelligence-ios/App/NovaRootView.swift", "AtlasV3View"],
+    ["native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaResearchActivity.kt", "NovaAtlasV3Screen"]
+  ];
+  for (const [path, marker] of integrations) assert.ok(read(path).includes(marker), path);
+  for (const path of [
+    "apps/portal/components/atlas-v3-workspace.tsx",
+    "native/novapharm-intelligence-mobile/AtlasScopeScreen.tsx",
+    "native/novapharm-intelligence-ios/App/AtlasV3View.swift",
+    "native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaAtlasV3Screen.kt"
+  ]) {
+    const source = read(path);
+    assert.match(source, /not available/i);
+    assert.doesNotMatch(source, /atlas-v3-design-reference\.html|const sample=|Math\.random\(/);
+  }
+});
