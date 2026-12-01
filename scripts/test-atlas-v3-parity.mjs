@@ -105,7 +105,7 @@ test("Maps Edition preserves evidence-only semantics and adds a decision workflo
   ]) {
     const source = read(path);
     assert.match(source, /MAPS EDITION/);
-    assert.match(source, /The world, in perspective/);
+    assert.match(source, /(?:The world, in perspective|Intelligence, at every scale)/);
     assert.match(source, /01 \/ Frame/);
     assert.match(source, /02 \/ Investigate/);
     assert.match(source, /03 \/ Decide/);
@@ -119,4 +119,23 @@ test("Maps Edition preserves evidence-only semantics and adds a decision workflo
   assert.match(web, /scopeKey = JSON\.stringify/);
   assert.match(web, /objective, evidenceRequired/);
   assert.doesNotMatch(web, /Math\.random\(/);
+});
+
+test("Atlas geographic directory has scoped reference coordinates and official institution sources", () => {
+  const directory = JSON.parse(read("apps/portal/data/atlas-geographic-directory.json"));
+  assert.equal(directory.cities.length, 18);
+  assert.equal(directory.facilities.length, 3);
+  assert.equal(new Set(directory.cities.map((item) => item.id)).size, directory.cities.length);
+  for (const site of directory.facilities) {
+    assert.ok(directory.cities.some((city) => city.id === site.city));
+    assert.ok(site.source.startsWith("https://"));
+    assert.ok(Math.abs(site.lat) <= 90 && Math.abs(site.lon) <= 180);
+  }
+  const component = read("apps/portal/components/atlas-geographic-intelligence.tsx");
+  for (const token of ["Map3DElement", "Marker3DInteractiveElement", "flyCameraTo", "flyCameraAround", "stopCameraAnimation", "prefers-reduced-motion", "gmp-error", "maps3d"]) assert.ok(component.includes(token), token);
+  assert.doesNotMatch(component, /navigator\.geolocation|Math\.random\(/);
+  const web = read("apps/portal/components/atlas-v3-workspace.tsx");
+  assert.match(web, /Load 3D map/);
+  assert.match(web, /AtlasInstitution/);
+  assert.match(web, /geography: \{ level: geoLevel/);
 });
