@@ -1,16 +1,6 @@
 name: Connective 395 GTIN bulk evidence review
+# Full manufacturer re-crawl is a deliberate manual operation; routine work uses archived-delta.
 on:
-  pull_request:
-    paths:
-      # Reviewed register changes use the archived-delta workflow; avoid rescanning 395 URLs.
-      # Full manufacturer re-crawl remains available through workflow_dispatch.
-      - 'scripts/research-connective-manufacturer-pages.mjs'
-      - 'scripts/research-connective-manufacturer-pages.test.mjs'
-      - 'scripts/research-connective-bulk-evidence.mjs'
-      - 'scripts/research-connective-bulk-evidence.test.mjs'
-      - 'scripts/reconcile-connective-payment-readiness.mjs'
-      - 'scripts/reconcile-connective-payment-readiness.test.mjs'
-      - '.github/workflows/connective-bulk-evidence-review.yml'
   workflow_dispatch:
 permissions:
   contents: read
