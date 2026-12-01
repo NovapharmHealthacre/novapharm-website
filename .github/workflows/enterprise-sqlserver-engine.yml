@@ -4,6 +4,7 @@ on:
     paths:
       - 'database/azure/**'
       - 'src/data/providers/azure-sql.mjs'
+      - 'src/data/staging/rds-sqlserver-*.mjs'
       - 'scripts/test-enterprise-sqlserver-engine.mjs'
       - '.github/workflows/enterprise-sqlserver-engine.yml'
 permissions:
@@ -27,4 +28,5 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test src/data/staging/rds-sqlserver-contract.test.mjs
           node scripts/test-enterprise-sqlserver-engine.mjs

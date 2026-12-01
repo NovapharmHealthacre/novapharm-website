@@ -5,6 +5,8 @@ import { readdir } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import sql from "mssql";
 import { AzureSqlProvider } from "../src/data/providers/azure-sql.mjs";
+import { bootstrap as acceptanceBootstrap, database as acceptanceDatabase, migrate as acceptanceMigrate,
+  migrationManifest, runtimeStage } from "../src/data/staging/rds-sqlserver-acceptance.mjs";
 
 // Disposable real-engine test. Never accept external DB hosts, credentials or data.
 assert.equal(process.env.GITHUB_ACTIONS, "true");
@@ -105,7 +107,10 @@ try {
     throw new Error("synthetic rollback");
   }), /synthetic rollback/);
   await runtime.close(); runtime = null;
-  reopened = provider("np_ci_runtime", runtimePassword);
+  reopened = new AzureSqlProvider({}, { connectionOptions: {
+    server: "127.0.0.1", port, database, user: "np_ci_runtime", password: runtimePassword,
+    options: { encrypt: true, trustServerCertificate: true },
+  } });
   await reopened.initialize();
   const sessions = await reopened.all("SELECT id, revoked_at FROM auth_sessions WHERE username = ? ORDER BY id", [username]);
   assert.equal(sessions.length, 2);
@@ -120,8 +125,25 @@ try {
   const replay = await reopened.one("SELECT consumed_at FROM security_replay_tokens WHERE token_hash = ?", [hash]);
   assert.equal(new Date(replay.consumed_at).toISOString(), time.toISOString());
   assert.equal((await reopened.one("SELECT entity_id FROM audit_logs WHERE id = ?", ["ci-audit"])).entity_id, "ci-revoked");
+  const acceptanceEnv = {
+    NP_RDS_MIGRATOR_PASSWORD: "Test9" + randomBytes(24).toString("hex"),
+    NP_RDS_RUNTIME_PASSWORD: "Test8" + randomBytes(24).toString("hex"),
+  };
+  const loopback = (user, password, dbName = acceptanceDatabase) => ({
+    server: "127.0.0.1", port, user, password, database: dbName,
+    options: { encrypt: true, trustServerCertificate: true, abortTransactionOnError: true },
+  });
+  await acceptanceBootstrap(sql, loopback("sa", adminPassword, "master"), acceptanceEnv);
+  const manifest = await migrationManifest();
+  const migrationOptions = loopback("np_acceptance_migrator", acceptanceEnv.NP_RDS_MIGRATOR_PASSWORD);
+  await acceptanceMigrate(sql, migrationOptions, manifest);
+  await assert.rejects(acceptanceMigrate(sql, migrationOptions, manifest), { code: "ERR_ASSERTION" });
+  const runtimeOptions = loopback("np_acceptance_runtime", acceptanceEnv.NP_RDS_RUNTIME_PASSWORD);
+  await runtimeStage("seed", runtimeOptions, manifest);
+  await runtimeStage("readback", runtimeOptions, manifest);
   console.log(JSON.stringify({ status: "passed", engine: edition, migrations: expected.length, sessionPersistence: true,
-    replayUniqueness: true, rollback: true, auditPersistence: true, runtimeDdlDenied: true, applicationHistoryImmutable: true, productionConnected: false }));
+    replayUniqueness: true, rollback: true, auditPersistence: true, runtimeDdlDenied: true, applicationHistoryImmutable: true,
+    stagingSqlWorkflowOnLoopback: true, productionConnected: false }));
 } finally {
   for (const connection of [reopened, runtime, migrate, master]) {
     try { await connection?.close(); } catch { /* Disposable container is removed below. */ }
