@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import UIKit
 
 private struct AtlasCountry: Decodable, Identifiable {
     let id: String
@@ -18,7 +19,23 @@ private struct AtlasLayer: Decodable, Identifiable {
     let question: String
     let drivers: [String]
     let color: String
+    let kind: String
     var id: String { name }
+    var symbol: String {
+        let name: String
+        switch kind {
+        case "choropleth": name = "chart.line.uptrend.xyaxis"
+        case "bubble": name = "pills"
+        case "diamond": name = "stethoscope"
+        case "bar": name = "creditcard"
+        case "network": name = "shippingbox"
+        case "square": name = "checkmark.shield"
+        case "rings": name = "testtube.2"
+        case "risk": name = "exclamationmark.triangle"
+        default: name = "globe"
+        }
+        return UIImage(systemName: name) == nil ? "globe" : name
+    }
 }
 
 private struct AtlasCatalog: Decodable {
@@ -85,7 +102,7 @@ struct AtlasV3View: View {
                     }.buttonStyle(.bordered)
                     Picker("Intelligence layer", selection: $layerIndex) {
                         ForEach(catalog.layers.indices, id: \.self) { index in
-                            Text(catalog.layers[index].name).tag(index)
+                            Label(catalog.layers[index].name, systemImage: catalog.layers[index].symbol).tag(index)
                         }
                     }.pickerStyle(.menu)
                     map(country: country)
@@ -96,7 +113,7 @@ struct AtlasV3View: View {
                     }.buttonStyle(.bordered)
                     Text("Natural Earth · simplified boundaries. Selected market only, not measured intensity.").font(.caption).foregroundStyle(.secondary)
                     Divider()
-                    Text(layer.name.uppercased()).font(.caption).foregroundStyle(accent)
+                    Label(layer.name.uppercased(), systemImage: layer.symbol).font(.caption.weight(.semibold)).symbolRenderingMode(.monochrome).foregroundStyle(accent)
                     Text(layer.heading).font(.title2.weight(.semibold))
                     Text(layer.question)
                     Text("\(layer.metric): Not available").font(.headline)
