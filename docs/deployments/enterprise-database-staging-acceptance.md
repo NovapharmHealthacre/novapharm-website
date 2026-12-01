@@ -1,0 +1,15 @@
+# Enterprise database deployment acceptance (AWS staging)
+
+Status: candidate only; no database migration or production cutover authorised by this document.
+
+The current repository implements SQLite and Azure SQL providers. DynamoDB fulfilment queues and Atlas intelligence collections remain separate; neither is a drop-in replacement for the SQL-backed 54-module portal. AWS RDS PostgreSQL would require a new provider, SQL portability review, schema migration and real-engine testing. AWS RDS SQL Server would require verification of the existing Azure-specific authentication and SQL migration assumptions; compatibility is not established.
+
+## Release evidence and boundaries
+
+- Run `npm run test:enterprise-migrations` against a clean synthetic SQLite file. This includes restart persistence of active and revoked sessions, replay-token uniqueness, audit retention, transaction rollback, migration checksum and foreign-key checks.
+- Run `npm run test:enterprise-portal` and `npm run test:backup-restore`. Synthetic results do not establish cloud durability.
+- Before selecting cloud storage, price the full regional configuration: compute, volume, backup, networking, logs and taxes. Respect the owner-approved USD 30 spending ceiling and existing usage. Do not create an always-on resource without a bounded estimate.
+- Do not use SQLite WAL on a shared network filesystem or ephemeral ECS container storage as a durable multi-replica database. A single-writer block-volume pilot is not a production HA database.
+- Require a real isolated engine, encryption in transit and at rest, separate migration/runtime roles, durable session revocation and replay state after process/task replacement, tested restore, explicit customer isolation, and authenticated module acceptance before production approval.
+- Do not migrate production data, credentials or sessions, modify customer or Intelligence sign-in, grant entitlements, or change DNS. Preserve the separate production signoff gate.
+- Workforce HTTPS authentication is independently blocked by the regional Lambda concurrency quota. Do not remove reserved concurrency or bypass Microsoft MFA.
