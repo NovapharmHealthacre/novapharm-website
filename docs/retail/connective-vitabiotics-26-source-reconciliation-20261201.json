@@ -10,7 +10,8 @@
     "individualRegulatoryOrLabelConflictFlags": 4,
     "fullUKRetailLabelApprovals": 0,
     "newPublicCatalogueApprovals": 0,
-    "newPaymentOffers": 0
+    "newPaymentOffers": 0,
+    "productPackFrontImagesVisuallyInspected": 5
   },
   "sourceHierarchy": [
     "Supplier identity and UK pack: Robbie Connective 395 register",
@@ -45,7 +46,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265221707",
@@ -66,7 +68,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265222391",
@@ -87,7 +90,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265222544",
@@ -108,7 +112,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265223398",
@@ -129,7 +134,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265223527",
@@ -150,7 +156,9 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": true,
+      "ownerPackFrontReviewNote": "Wellman Sport front matches official named variant; only front shown, not complete UK label."
     },
     {
       "gtin": "5021265232062",
@@ -171,7 +179,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265242252",
@@ -192,7 +201,9 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": true,
+      "ownerPackFrontReviewNote": "Diabetone Original front matches manufacturer product identity; outer-back formula not inspected."
     },
     {
       "gtin": "5021265243396",
@@ -213,7 +224,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265244164",
@@ -234,7 +246,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265244850",
@@ -255,7 +268,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265245284",
@@ -276,7 +290,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265245949",
@@ -297,7 +312,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265246298",
@@ -318,7 +334,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265246359",
@@ -339,7 +356,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265246441",
@@ -360,7 +378,9 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": true,
+      "ownerPackFrontReviewNote": "Wellkid Immune Chewable front visibly states ages 4–12; matches current manufacturer directions."
     },
     {
       "gtin": "5021265246694",
@@ -381,7 +401,9 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": true,
+      "ownerPackFrontReviewNote": "Pregnacare Liquid front bottle and box match manufacturer named liquid variant; pack-back not inspected."
     },
     {
       "gtin": "5021265247318",
@@ -402,7 +424,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265247325",
@@ -423,7 +446,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265247332",
@@ -444,7 +468,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265247349",
@@ -465,7 +490,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265247394",
@@ -486,7 +512,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265251117",
@@ -507,7 +534,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265251292",
@@ -528,7 +556,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     },
     {
       "gtin": "5021265251858",
@@ -549,7 +578,9 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": true,
+      "ownerPackFrontReviewNote": "Feroglobin Baby Drops front visibly states ages 4–24 months; matches current manufacturer directions."
     },
     {
       "gtin": "5021265252480",
@@ -570,7 +601,8 @@
       "productSpecificImageRightsDocumented": false,
       "gbResponsiblePersonOrDeviceComplianceVerified": false,
       "ukClassAndVATVerified": false,
-      "paymentAdmissionEligible": false
+      "paymentAdmissionEligible": false,
+      "ownerPackFrontInRepoAndVisuallyInspected": false
     }
   ]
 }
