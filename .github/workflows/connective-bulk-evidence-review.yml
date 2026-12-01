@@ -2,7 +2,8 @@ name: Connective 395 GTIN bulk evidence review
 on:
   pull_request:
     paths:
-      - 'docs/retail/connective-395-release-readiness-20261129.json'
+      # Reviewed register changes use the archived-delta workflow; avoid rescanning 395 URLs.
+      # Full manufacturer re-crawl remains available through workflow_dispatch.
       - 'scripts/research-connective-manufacturer-pages.mjs'
       - 'scripts/research-connective-manufacturer-pages.test.mjs'
       - 'scripts/research-connective-bulk-evidence.mjs'
