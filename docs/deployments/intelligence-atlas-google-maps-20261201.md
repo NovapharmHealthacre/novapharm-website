@@ -8,3 +8,11 @@ The map is optional, loaded only on an explicit action. The existing independent
 CSP changes are limited to the protected Intelligence geography route when configured. No unsafe-eval relaxation is introduced; Google documentation's example contains unsafe-eval, so browser compatibility requires explicit production-origin testing before enabling the candidate. If unavailable, the independent map remains accessible.
 
 Before release, check actual account billing, restrictions, approved quotas, route authorization, browser CSP, asset delivery and authentic board sessions. No paid API requests or deployment are initiated by this code change. The existing private API and database deployment blocker remains.
+
+## AWS build configuration
+
+Use the owner-approved existing restricted web key. Store its value as a Standard SecureString parameter named `/novapharm/intelligence/production/google-maps-web-key` in eu-north-1. Direct credential submission was not available in the connected workflow; owner enters the value in the AWS console. Do not record its value here.
+
+The existing CodeBuild role needs only ssm:GetParameters on the exact parameter ARN (and decrypt permission if a customer-managed KMS key is selected). Supply a PARAMETER_STORE environment override named NEXT_PUBLIC_GOOGLE_MAPS_API_KEY whose value is the parameter name. On the reviewed build invocation, use DOCKER_BUILDKIT=1 and add `--secret id=atlas_maps_web_key,env=NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` to the existing Docker build command. Preserve the source SHA and candidate release-gate assertions. Force a fresh build stage when key configuration changes because a BuildKit secret value does not invalidate layer caches.
+
+The key is deliberately compiled into the browser bundle and is visible to web clients; security depends on the existing origin and API restrictions, quotas and monitoring. BuildKit avoids putting the value in Docker ARG/ENV metadata or source history. Do not use this key for native SDKs or server APIs.
