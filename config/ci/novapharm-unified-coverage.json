@@ -76,14 +76,18 @@
         "packages/security",
         "apps/workforce-identity-proof",
         "src/core/cognito-workforce-id-proof.mjs",
-        "infra/aws/workforce-identity-proof-staging.json"
+        "infra/aws/workforce-identity-proof-staging.json",
+        "src/data/providers/azure-sql.mjs",
+        "database/azure"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
         "scripts/test-production-security.mjs",
         "scripts/test-workforce-entra-id-proof.mjs",
         "scripts/test-workforce-https-proof.mjs",
-        "scripts/test-workforce-https-deployment.mjs"
+        "scripts/test-workforce-https-deployment.mjs",
+        "scripts/test-enterprise-sqlserver-engine.mjs",
+        "scripts/test-enterprise-migrations.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
@@ -251,6 +255,7 @@
     "supply-chain.yml",
     "verify-sitewide-published-design.yml",
     "workforce-entra-proof.yml",
-    "workforce-https-proof.yml"
+    "workforce-https-proof.yml",
+    "enterprise-sqlserver-engine.yml"
   ]
 }

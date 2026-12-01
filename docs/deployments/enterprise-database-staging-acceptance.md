@@ -13,3 +13,7 @@ The current repository implements SQLite and Azure SQL providers. DynamoDB fulfi
 - Require a real isolated engine, encryption in transit and at rest, separate migration/runtime roles, durable session revocation and replay state after process/task replacement, tested restore, explicit customer isolation, and authenticated module acceptance before production approval.
 - Do not migrate production data, credentials or sessions, modify customer or Intelligence sign-in, grant entitlements, or change DNS. Preserve the separate production signoff gate.
 - Workforce HTTPS authentication is independently blocked by the regional Lambda concurrency quota. Do not remove reserved concurrency or bypass Microsoft MFA.
+
+## Real-engine candidate
+
+The dedicated GitHub-hosted SQL Server Express acceptance job starts a disposable digest-pinned Microsoft SQL Server 2022 container bound only to loopback. It uses newly generated test-only credentials, a synthetic empty database, the existing provider and all eleven SQL migrations, then checks restricted runtime DDL access, restart of the provider connection, rollback, replay uniqueness and audit retention. No cloud credentials or production records enter the job. The self-signed certificate exception is limited to this loopback test; actual AWS connectivity requires verified TLS. CI success would establish engine-level compatibility for tested paths only, not RDS deployment, database task-replacement durability, production access or all module operations. The job has a ten-minute limit; no AWS resources are created.
