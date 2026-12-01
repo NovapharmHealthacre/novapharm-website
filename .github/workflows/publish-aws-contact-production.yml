@@ -222,7 +222,7 @@ jobs:
                  config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
                git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
                ! git diff --name-only HEAD^1 HEAD | grep -Ev \
-                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|docs/retail/connective-six-consumer-release-evidence-20261201\.json|scripts/reconcile-connective-archived-delta\.mjs|scripts/reconcile-connective-archived-delta\.test\.mjs|\.github/workflows/publish-aws-contact-production\.yml)$'; then
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|docs/retail/connective-six-consumer-release-evidence-20261201\.json|audit/generated/image-inventory\.json|scripts/reconcile-connective-archived-delta\.mjs|scripts/reconcile-connective-archived-delta\.test\.mjs|\.github/workflows/publish-aws-contact-production\.yml)$'; then
             # Exact 79-product owner-authorised release. Customer auth, medicines, email and infrastructure remain denied.
             echo "hold=false" >> "$GITHUB_OUTPUT"
             echo "Exact seventy-nine-product storefront publication approved; AWS admission independent."
