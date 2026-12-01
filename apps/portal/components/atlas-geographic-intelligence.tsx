@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { atlasMapsConfigured, loadMaps } from "./atlas-google-map";
 import directory from "../data/atlas-geographic-directory.json";
+import { atlasMapsConfigured, loadMaps } from "./atlas-google-map";
 
 export type GeoLevel = "global" | "national" | "facility";
 type Point = { id: string; name: string; lat: number; lon: number };
 type Camera = { center: { lat: number; lng: number; altitude: number }; range: number; tilt: number; heading: number };
 type Map3D = HTMLElement & {
-  flyCameraTo(options: { endCamera: Camera; durationMillis: number }): Promise<void>;
-  flyCameraAround(options: { camera: Camera; durationMillis: number; repeatCount: number }): Promise<void>;
-  stopCameraAnimation(): Promise<void>;
+  flyCameraTo(options: { endCamera: Camera; durationMillis: number }): void | Promise<void>;
+  flyCameraAround(options: { camera: Camera; durationMillis: number; repeatCount: number }): void | Promise<void>;
+  stopCameraAnimation(): void | Promise<void>;
   center: Camera["center"]; range: number; tilt: number; heading: number; mode: string;
 };
 type Maps3D = { Map3DElement: new (options: Camera & { mode: string }) => Map3D; Marker3DInteractiveElement?: new (options: Record<string, unknown>) => HTMLElement; MarkerInteractiveElement?: new (options: Record<string, unknown>) => HTMLElement };
@@ -67,7 +67,7 @@ export function AtlasPhotorealisticMap({ focus, points, level, onPoint, enabled 
       instance.style.width = "100%";
       instance.style.height = "100%";
       instance.addEventListener("gmp-error", fail);
-      instance.addEventListener("gmp-click", () => { void instance.stopCameraAnimation().catch(() => undefined); });
+      instance.addEventListener("gmp-click", () => { void Promise.resolve(instance.stopCameraAnimation()).catch(() => undefined); });
       map.current = instance;
       container.current.replaceChildren(instance);
       setStatus("ready");
@@ -77,21 +77,23 @@ export function AtlasPhotorealisticMap({ focus, points, level, onPoint, enabled 
       cancelled = true;
       window.clearTimeout(timer);
       window.removeEventListener("nova-atlas-map-auth-failure", fail);
-      if (map.current) { void map.current.stopCameraAnimation().catch(() => undefined); map.current.remove(); }
+      if (map.current) { void Promise.resolve(map.current.stopCameraAnimation()).catch(() => undefined); map.current.remove(); }
       map.current = null; lib.current = null; markers.current = [];
     };
   }, [enabled]);
   useEffect(() => {
     const instance = map.current;
     if (status !== "ready" || !instance) return;
-    const target = cameraRef.current;
+    const target: Camera = { center: { lat: focus.lat, lng: focus.lon, altitude: 0 }, range: level === "global" ? 14000000 : level === "national" ? 750000 : 1400, tilt: level === "facility" ? 55 : 0, heading: 0 };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    void instance.stopCameraAnimation().then(() => {
-      if (map.current !== instance) return;
+    let superseded = false;
+    void Promise.resolve().then(() => instance.stopCameraAnimation()).then(() => {
+      if (superseded || map.current !== instance) return;
       if (reduced) { instance.center = target.center; instance.range = target.range; instance.tilt = target.tilt; instance.heading = target.heading; return; }
       return instance.flyCameraTo({ endCamera: target, durationMillis: 1800 });
-    }).catch(() => { if (map.current === instance) setStatus("failed"); });
-  }, [status, focus.id, focus.lat, focus.lon, level]);
+    }).catch(() => { if (!superseded && map.current === instance) setStatus("failed"); });
+    return () => { superseded = true; };
+  }, [status, focus.lat, focus.lon, level]);
   useEffect(() => {
     if (status !== "ready" || !map.current || !lib.current) return;
     const Marker = lib.current.Marker3DInteractiveElement ?? lib.current.MarkerInteractiveElement;
@@ -101,7 +103,7 @@ export function AtlasPhotorealisticMap({ focus, points, level, onPoint, enabled 
     if (!overlay) return;
     for (const point of points) {
       const marker = new Marker({ position: { lat: point.lat, lng: point.lon, altitude: 0 }, label: point.name, altitudeMode: "CLAMP_TO_GROUND" });
-      marker.addEventListener("gmp-click", () => onPoint(point.id));
+      marker.addEventListener("gmp-click", (event) => { event.stopPropagation(); onPoint(point.id); });
       map.current.append(marker); markers.current.push(marker);
     }
     return () => { for (const marker of markers.current) marker.remove(); markers.current = []; };
@@ -115,9 +117,9 @@ export function AtlasPhotorealisticMap({ focus, points, level, onPoint, enabled 
       <button type="button" aria-pressed={overlay} disabled={status !== "ready"} onClick={() => setOverlay(!overlay)}>Reference markers</button>
       <button type="button" disabled={status !== "ready" || level !== "facility"} onClick={() => {
         const instance = map.current;
-        if (instance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void instance.flyCameraAround({ camera: cameraRef.current, durationMillis: 12000, repeatCount: 1 }).catch(() => setStatus("failed"));
+        if (instance && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void Promise.resolve().then(() => instance.flyCameraAround({ camera: cameraRef.current, durationMillis: 12000, repeatCount: 1 })).catch(() => setStatus("failed"));
       }}>Orbit institution</button>
-      <button type="button" disabled={status !== "ready"} onClick={() => { void map.current?.stopCameraAnimation().catch(() => undefined); }}>Stop motion</button>
+      <button type="button" disabled={status !== "ready"} onClick={() => { void Promise.resolve(map.current?.stopCameraAnimation()).catch(() => undefined); }}>Stop motion</button>
     </div>
     <div ref={container} style={{ minHeight: 360, height: "clamp(360px, 55vw, 700px)", background: "#e9edf0" }} />
     <p role="status">{status === "failed" ? "3D map unavailable. Switch to Reference map or Google Maps 2D." : status === "ready" ? "3D map initialized · building coverage varies by location; terrain may appear without building meshes." : "Loading 3D map…"}</p>

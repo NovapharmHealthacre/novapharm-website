@@ -139,3 +139,13 @@ test("Atlas geographic directory has scoped reference coordinates and official i
   assert.match(web, /AtlasInstitution/);
   assert.match(web, /geography: \{ level: geoLevel/);
 });
+
+test("3D camera handles void or asynchronous provider methods without stale selection updates", () => {
+  const source = read("apps/portal/components/atlas-geographic-intelligence.tsx");
+  assert.match(source, /void \| Promise<void>/);
+  assert.match(source, /Promise\.resolve\(\)\.then\(\(\) => instance\.stopCameraAnimation\(\)\)/);
+  assert.match(source, /superseded \|\| map\.current !== instance/);
+  assert.match(source, /\[status, focus\.lat, focus\.lon, level\]/);
+  assert.match(source, /event\.stopPropagation\(\); onPoint\(point\.id\)/);
+  assert.doesNotMatch(source, /stopCameraAnimation\(\)\.catch/);
+});
