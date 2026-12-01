@@ -5,8 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
+import { AtlasInstitution, AtlasPhotorealisticMap, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 import { AtlasGoogleMap } from "./atlas-google-map";
-import { AtlasPhotorealisticMap, AtlasInstitution, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
