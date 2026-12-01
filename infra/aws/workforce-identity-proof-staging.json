@@ -93,7 +93,7 @@
       "DependsOn": "Logs",
       "Properties": {
         "FunctionName": "novapharm-staging-workforce-identity-proof",
-        "Runtime": "nodejs22.x",
+        "Runtime": "nodejs24.x",
         "Handler": "apps/workforce-identity-proof/runtime.handler",
         "Role": {
           "Fn::GetAtt": [
