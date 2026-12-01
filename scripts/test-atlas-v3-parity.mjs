@@ -49,3 +49,49 @@ test("all clients expose Atlas without releasing synthetic pharmaceutical scores
     assert.doesNotMatch(source, /atlas-v3-design-reference\.html|const sample=|Math\.random\(/);
   }
 });
+
+test("web Atlas differentiates layer scope without presenting fictional measures", () => {
+  const source = read("apps/portal/components/atlas-v3-workspace.tsx");
+  for (const layer of catalog.layers) assert.ok(source.includes(layer.kind), layer.kind);
+  assert.match(source, /kind=\{layer\.kind\}/);
+  assert.match(source, /Equal-sized reference symbols/);
+  assert.match(source, /not observed values/);
+  assert.match(source, /scopeKey = JSON\.stringify\(\[selected, therapy, layerIndex, mode,/);
+  assert.match(source, /selfReviewedDrivers: notes\.reviewed/);
+  assert.match(source, /not evidence admission or independent verification/);
+});
+
+test("Atlas controls distinguish semantic interface icons from map markers", () => {
+  const web = read("apps/portal/components/atlas-v3-workspace.tsx");
+  const ios = read("native/novapharm-intelligence-ios/App/AtlasV3View.swift");
+  for (const name of ["TrendingUp", "Pill", "Stethoscope", "CreditCard", "Package", "ShieldCheck", "FlaskConical", "TriangleAlert"]) assert.ok(web.includes(name), name);
+  for (const name of ["chart.line.uptrend.xyaxis", "pills", "stethoscope", "creditcard", "shippingbox", "checkmark.shield", "testtube.2", "exclamationmark.triangle"]) assert.ok(ios.includes('"' + name + '"'), name);
+  assert.match(ios, /UIImage\(systemName: name\) == nil/);
+  assert.match(web, /aria-hidden="true" size=\{18\}/);
+  assert.match(web, /drawScopeMarker/);
+});
+
+test("Android uses native original semantic icons and separate research map markers", () => {
+  const source = read("native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaAtlasV3Screen.kt");
+  assert.match(source, /class AtlasLayerIcon/);
+  assert.match(source, /setCompoundDrawablesRelativeWithIntrinsicBounds/);
+  assert.match(source, /control\.isSelected = active/);
+  assert.match(source, /map\.layerKind = selectedLayer\.getString\("kind"\)/);
+  assert.match(source, /equal-sized scope markers identify selection, not observed values/);
+  for (const layer of catalog.layers) assert.ok(source.includes('"' + layer.kind + '"'), layer.kind);
+});
+
+test("Expo layer icons and iOS reference map share the eight semantic layer kinds", () => {
+  const mobile = read("native/novapharm-intelligence-mobile/AtlasScopeScreen.tsx");
+  const ios = read("native/novapharm-intelligence-ios/App/AtlasV3View.swift");
+  for (const layer of catalog.layers) {
+    assert.ok(mobile.includes(layer.kind + ": {"), layer.kind);
+    assert.ok(ios.includes('"' + layer.kind + '"'), layer.kind);
+  }
+  assert.match(mobile, /function AtlasLayerIcon/);
+  assert.match(mobile, /AtlasLayerIcon kind=\{item.kind\}/);
+  assert.match(mobile, /accessibilityState=\{\{ selected: active \}\}/);
+  assert.match(ios, /scopeMarker\(kind: layer.kind, at: point\)/);
+  assert.match(ios, /equal-sized scope markers identify selection, not observed values/);
+  assert.match(ios, /layer\.mapColor/);
+});
