@@ -131,6 +131,17 @@ async function provisionTestUser({ username, role, customerId = null }) {
   return password;
 }
 
+// Discovery documents must revalidate quickly after each catalogue release.
+for (const url of ["/robots.txt", "/sitemap.xml", "/sitemap-insights.xml", "/sitemap-images.xml"]) {
+  const discovery = await request({ url });
+  assert.equal(discovery.statusCode, 200, url);
+  assert.equal(discovery.headers["Cache-Control"], "public, max-age=0, s-maxage=300, must-revalidate", url);
+  assert.ok(discovery.body.length > 0, url);
+}
+const publicHome = await request({ url: "/" });
+assert.equal(publicHome.statusCode, 200);
+assert.match(publicHome.headers["Cache-Control"], /s-maxage=300/);
+
 const csrfResponse = await request({ url: "/api/security/csrf" });
 assert.equal(csrfResponse.statusCode, 200);
 assert.match(csrfResponse.payload.csrfToken, /^[a-f0-9]{48}$/);
