@@ -11,6 +11,27 @@ import android.os.Bundle
 class NovaResearchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(NovaSparseCircuitResearchScreen.create(this, summary = null))
+        showHome()
+    }
+    private var atlasOpen = false
+
+    private fun showHome() {
+        atlasOpen = false
+        val root = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
+        root.addView(android.widget.Button(this).apply {
+            text = "Atlas — global healthcare intelligence"
+            setOnClickListener {
+                atlasOpen = true
+                setContentView(NovaAtlasV3Screen.create(this@NovaResearchActivity, ::showHome))
+            }
+        })
+        root.addView(NovaSparseCircuitResearchScreen.create(this, summary = null),
+            android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+    }
+
+    @Deprecated("Compatibility with the existing research preview activity")
+    override fun onBackPressed() {
+        if (atlasOpen) showHome() else super.onBackPressed()
     }
 }
