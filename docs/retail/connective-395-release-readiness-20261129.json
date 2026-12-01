@@ -3,12 +3,12 @@
   "reviewedOn": "2026-11-29",
   "scope": "All 395 exact Robbie GTINs; catalogue snapshot only, no payment activation authority",
   "counts": {
-    "APPROVED_CATALOGUE": 73,
-    "CATALOGUE_REVIEW": 312,
+    "APPROVED_CATALOGUE": 79,
+    "CATALOGUE_REVIEW": 306,
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 295,
+    "productFamily": 289,
     "rangeOnly": 17,
     "noOfficialSource": 0
   },
@@ -3958,7 +3958,7 @@
       "name": "Wellbaby Vitamin D Drops",
       "pack": "30ml",
       "sku": "NP-CP-5021265246342",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/wellbaby-vitamin-d-drops",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -3966,10 +3966,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {
@@ -5582,7 +5579,7 @@
       "name": "Sambucol Black Elderberry Liquid Extract Immuno Forte",
       "pack": "120ml",
       "sku": "NP-CP-5060149820094",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://sambucol.co.uk/products/sambucol-immuno-forte-liquid",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -5590,10 +5587,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {
@@ -5622,7 +5616,7 @@
       "name": "Sambucol Black Elderberry Original Liquid 120ml",
       "pack": "120ML",
       "sku": "NP-CP-5060216560151",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://sambucol.co.uk/product/sambucol-original/",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -5630,10 +5624,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {
@@ -5776,7 +5767,7 @@
       "name": "Sambucol Extra Defence",
       "pack": "120ml",
       "sku": "NP-CP-5060216560724",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://sambucol.co.uk/product/extra-defence-liquid-120ml/",
       "officialRangeUrl": "https://sambucol.co.uk/shop/",
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -5784,10 +5775,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ],
       "latestManufacturerObservation": {
         "reviewedOn": "2026-11-30",
@@ -5824,7 +5812,7 @@
       "name": "Sambucol Immuno Forte 30 Capsules",
       "pack": "30 CAPS",
       "sku": "NP-CP-5060216560779",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://sambucol.co.uk/product/immuno-forte-capsules/",
       "officialRangeUrl": "https://sambucol.co.uk/shop/",
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -5832,10 +5820,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ]
     },
     {
@@ -5924,7 +5909,7 @@
       "name": "Sambucol Kids Teddies 60 Tablets",
       "pack": "60 TABS",
       "sku": "NP-CP-5060216561318",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://sambucol.co.uk/products/sambucol-kids-chewable-teddies-60s",
       "officialRangeUrl": "https://sambucol.co.uk/shop/",
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -5932,10 +5917,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Verify deployed approved product details before separate payment offer admission"
       ],
       "latestManufacturerObservation": {
         "reviewedOn": "2026-11-30",
