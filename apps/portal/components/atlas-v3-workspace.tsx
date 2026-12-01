@@ -163,11 +163,14 @@ export function AtlasV3Workspace() {
         </select>}
       </label>
     </div>
-    <div role="group" style={{ display: "flex", flexWrap: "wrap", gap: 8 }} aria-label="Intelligence layers">
+    <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+      <legend style={{ ...caption, marginBottom: 8 }}>Intelligence layers</legend>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
       {catalog.layers.map((item, index) => <button type="button" key={item.name} aria-pressed={layerIndex === index}
         style={{ border: "1px solid #dedcd5", borderRadius: 8, padding: "10px 12px", background: layerIndex === index ? item.color : "#fff", color: layerIndex === index ? "#fff" : "#0b0b0e" }}
         onClick={() => setLayerIndex(index)}>{item.name}</button>)}
-    </div>
+      </div>
+    </fieldset>
     <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} onSelect={setSelected} />
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: 12 }}>
       <article style={panel}>
