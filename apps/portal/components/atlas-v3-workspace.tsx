@@ -1,5 +1,6 @@
 "use client";
 
+import { CreditCard, FlaskConical, Package, Pill, ShieldCheck, Stethoscope, TrendingUp, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 import catalog from "../data/atlas-v3-catalog.json";
@@ -14,6 +15,11 @@ const sourceByCode = new Map(sourceDirectory.countries.map((country) => [country
 const blue = "#2546D8";
 const panel = { border: "1px solid #dedcd5", borderRadius: 16, padding: 18, minWidth: 0 } as const;
 const caption = { color: "#565b66", fontSize: 12, letterSpacing: "0.04em" } as const;
+
+const layerIcons = {
+  choropleth: TrendingUp, bubble: Pill, diamond: Stethoscope, bar: CreditCard,
+  network: Package, square: ShieldCheck, rings: FlaskConical, risk: TriangleAlert,
+};
 
 const layerGlyphs: Record<string, string> = {
   choropleth: "Selected market boundary", bubble: "Demand research marker", diamond: "Device research marker",
@@ -207,9 +213,13 @@ export function AtlasV3Workspace() {
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <legend style={{ ...caption, marginBottom: 8 }}>Intelligence layers</legend>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      {catalog.layers.map((item, index) => <button type="button" key={item.name} aria-pressed={layerIndex === index}
-        style={{ border: "1px solid #dedcd5", borderRadius: 8, padding: "10px 12px", background: layerIndex === index ? item.color : "#fff", color: layerIndex === index ? "#fff" : "#0b0b0e" }}
-        onClick={() => setLayerIndex(index)}>{item.name}</button>)}
+      {catalog.layers.map((item, index) => {
+        const LayerIcon = layerIcons[item.kind as keyof typeof layerIcons] ?? TrendingUp;
+        const active = layerIndex === index;
+        return <button type="button" key={item.name} aria-pressed={active}
+          style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, border: active ? "1px solid #0b0b0e" : "1px solid #dedcd5", borderRadius: 10, padding: "10px 13px", background: active ? "#0b0b0e" : "#fff", color: active ? "#fff" : "#0b0b0e", textAlign: "left", fontWeight: active ? 600 : 400 }}
+          onClick={() => setLayerIndex(index)}><LayerIcon aria-hidden="true" size={18} strokeWidth={1.6} />{item.name}</button>;
+      })}
       </div>
     </fieldset>
     <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} />
