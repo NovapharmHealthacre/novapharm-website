@@ -87,7 +87,8 @@
         "scripts/test-workforce-https-proof.mjs",
         "scripts/test-workforce-https-deployment.mjs",
         "scripts/test-enterprise-sqlserver-engine.mjs",
-        "scripts/test-enterprise-migrations.mjs"
+        "scripts/test-enterprise-migrations.mjs",
+        "scripts/test-intelligence-backend-binding.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
