@@ -15,6 +15,7 @@ test("runtime reads only dedicated secret, never when disabled or healthy",async
 });
 test("CloudFormation proof default-off and least privilege",()=>{
   const p=JSON.parse(readFileSync(new URL("../infra/aws/workforce-identity-proof-staging.json",import.meta.url)));
+  assert.equal(p.Resources.Function.Properties.Runtime,"nodejs24.x");
   assert.equal(p.Parameters.ProofEnabled.Default,"false");
   assert.equal(p.Resources.Function.Properties.ReservedConcurrentExecutions,2);
   assert.deepEqual(Object.values(p.Resources).filter(x=>x.Type==="AWS::ApiGatewayV2::Route").map(x=>x.Properties.RouteKey).sort(),["GET /healthz","GET /workforce/callback","GET /workforce/start"]);
