@@ -6,10 +6,10 @@ import { isNovaMlWorkspaceSlug, novaMlWorkspaceCatalogue } from "../data/nova-ml
 import type { MedicinesIntelligenceSubview } from "../data/routes";
 import { gatewayJson, type PortalUser, professionalError } from "../lib/gateway";
 import { observedTrendPoints } from "../lib/observed-chart-series";
+import { AtlasV3Workspace } from "./atlas-v3-workspace";
 import { ClinicalTrialsDiscovery } from "./clinical-trials-discovery";
 import { CountrySourceCoverage } from "./country-source-coverage";
 import { GovernedHealthcareMap } from "./governed-healthcare-map";
-import { AtlasV3Workspace } from "./atlas-v3-workspace";
 import styles from "./medicines-intelligence.module.css";
 import { NovaMlWorkspace } from "./nova-ml-workspaces";
 import { ObservedMedicineWorkspace } from "./observed-medicine-workspaces";
