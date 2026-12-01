@@ -7,10 +7,21 @@ const region = "eu-north-1";
 const logGroup = "/aws/ecs/novapharm-staging-enterprise-db-pilot";
 const tags = [{ Key: "Environment", Value: "staging" }, { Key: "DataClassification", Value: "synthetic-only" }];
 const statement = (Action, Resource) => ({ Effect: "Allow", Action, Resource });
+export const acceptanceStackName = "novapharm-staging-enterprise-rds-acceptance-20261201";
+export const acceptanceSecretNames = {
+  MigratorPassword: acceptanceStackName + "-migrator",
+  RuntimePassword: acceptanceStackName + "-runtime",
+};
+export const acceptanceRoleNames = {
+  BootstrapRole: acceptanceStackName + "-bootstrap",
+  MigrationRole: acceptanceStackName + "-migration",
+  RuntimeRole: acceptanceStackName + "-runtime",
+};
 
-const password = () => ({
+const password = Name => ({
   Type: "AWS::SecretsManager::Secret",
   Properties: {
+    Name,
     GenerateSecretString: {
       PasswordLength: 48, ExcludePunctuation: true, RequireEachIncludedType: true,
     },
@@ -26,14 +37,22 @@ export function stagingTemplate() {
       ImageDigest: { Type: "String", AllowedPattern: "^sha256:[0-9a-f]{64}$" },
       SourceSha: { Type: "String", AllowedPattern: "^[0-9a-f]{40}$" },
       StopBeforeUtc: { Type: "String", AllowedPattern: "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+      SecretsEndpointId: { Type: "String", AllowedPattern: "^vpce-[a-f0-9]+$" },
       PilotHost: { Type: "String", AllowedPattern: "^novapharm-staging-enterprise-database-pilot[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
       RestoreHost: { Type: "String", Default: "", AllowedPattern: "^$|^novapharm-staging-enterprise-database-restore[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
       MasterSecretArn: { Type: "String", AllowedPattern: "^arn:aws:secretsmanager:eu-north-1:250675045172:secret:rds!db-[a-f0-9-]+-[A-Za-z0-9]+$" },
       MasterKeyArn: { Type: "String", AllowedPattern: "^arn:aws:kms:eu-north-1:250675045172:key/[a-f0-9-]+$" },
     },
     Conditions: { HasRestore: { "Fn::Not": [{ "Fn::Equals": [ref("RestoreHost"), ""] }] } },
-    Resources: { MigratorPassword: password(), RuntimePassword: password() },
-    Outputs: {},
+    Resources: {
+      MigratorPassword: password(acceptanceSecretNames.MigratorPassword),
+      RuntimePassword: password(acceptanceSecretNames.RuntimePassword),
+    },
+    Outputs: {
+      MigratorSecretArn: { Value: ref("MigratorPassword") },
+      RuntimeSecretArn: { Value: ref("RuntimePassword") },
+      WorkloadStopsAtUtc: { Value: ref("StopBeforeUtc") },
+    },
   };
 
   function phase(name, mode, role, secretNames, host, condition) {
@@ -72,6 +91,7 @@ export function stagingTemplate() {
     t.Resources[id] = {
       Type: "AWS::IAM::Role",
       Properties: {
+        RoleName: acceptanceRoleNames[id],
         AssumeRolePolicyDocument: { Version: "2012-10-17", Statement: [{
           Effect: "Allow", Principal: { Service: "ecs-tasks.amazonaws.com" }, Action: "sts:AssumeRole",
           Condition: { StringEquals: { "aws:SourceAccount": "250675045172" } },
@@ -83,7 +103,13 @@ export function stagingTemplate() {
               a + "ecr:eu-north-1:250675045172:repository/novapharm/staging/api"),
             statement(["logs:CreateLogStream", "logs:PutLogEvents"],
               a + "logs:eu-north-1:250675045172:log-group:" + logGroup + ":log-stream:*"),
-            statement("secretsmanager:GetSecretValue", secrets.map(ref)),
+            {
+              ...statement("secretsmanager:GetSecretValue", secrets.map(ref)),
+              Condition: {
+                StringEquals: { "aws:SourceVpce": ref("SecretsEndpointId") },
+                DateLessThan: { "aws:CurrentTime": ref("StopBeforeUtc") },
+              },
+            },
             ...(hasKms ? [{
               ...statement("kms:Decrypt", ref("MasterKeyArn")),
               Condition: { StringEquals: { "kms:ViaService": "secretsmanager.eu-north-1.amazonaws.com",
@@ -94,6 +120,7 @@ export function stagingTemplate() {
         Tags: tags,
       },
     };
+    t.Outputs[id + "Arn"] = { Value: { "Fn::GetAtt": [id, "Arn"] } };
   };
 
   dbRole("BootstrapRole", ["MasterSecretArn", "MigratorPassword", "RuntimePassword"], true);
