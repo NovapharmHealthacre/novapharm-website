@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
+import { AtlasGoogleMap } from "./atlas-google-map";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
@@ -222,6 +223,7 @@ export function AtlasV3Workspace() {
       })}
       </div>
     </fieldset>
+    <AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} />
     <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} />
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: 12 }}>
       <article style={panel}>
