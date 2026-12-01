@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
-import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
@@ -163,7 +163,7 @@ export function AtlasV3Workspace() {
         </select>}
       </label>
     </div>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} aria-label="Intelligence layers">
+    <div role="group" style={{ display: "flex", flexWrap: "wrap", gap: 8 }} aria-label="Intelligence layers">
       {catalog.layers.map((item, index) => <button type="button" key={item.name} aria-pressed={layerIndex === index}
         style={{ border: "1px solid #dedcd5", borderRadius: 8, padding: "10px 12px", background: layerIndex === index ? item.color : "#fff", color: layerIndex === index ? "#fff" : "#0b0b0e" }}
         onClick={() => setLayerIndex(index)}>{item.name}</button>)}
