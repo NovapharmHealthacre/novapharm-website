@@ -7,6 +7,9 @@ RUN npm ci --ignore-scripts
 RUN npm run build --workspace=@novapharm/api
 RUN node scripts/package-unified-estate.mjs --api-only
 RUN node scripts/test-unified-release-artifacts.mjs --api-only
+RUN mkdir -p /workspace/rds-trust \
+ && wget -q -O /workspace/rds-trust/eu-north-1-bundle.pem https://truststore.pki.rds.amazonaws.com/eu-north-1/eu-north-1-bundle.pem \
+ && printf '%s  %s\n' 8d8dc42958c7b9351846609d552b4b38f3b19c92c9d4816b2f814fd148fe18be /workspace/rds-trust/eu-north-1-bundle.pem | sha256sum -c -
 
 FROM node:24-alpine3.23
 ARG SOURCE_SHA
@@ -17,6 +20,8 @@ LABEL org.opencontainers.image.revision="${SOURCE_SHA}" \
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4173 RETAIL_FULFILMENT_QUEUE_ENABLED=false
 WORKDIR /app
 COPY --from=builder --chown=node:node /workspace/artifacts/azure-release/api/ /app/
+COPY --from=builder /workspace/rds-trust/ /app/trust/
+RUN printf '%s\n' "$SOURCE_SHA" > /app/trust/source-sha
 USER node
 EXPOSE 4173
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
