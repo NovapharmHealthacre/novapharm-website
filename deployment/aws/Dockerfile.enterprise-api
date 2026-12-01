@@ -1,14 +1,16 @@
 # Separate private API candidate. Build only; no production configuration or data.
-FROM node:24-bookworm-slim AS builder
+FROM node:24-alpine3.23 AS builder
 WORKDIR /workspace
+RUN apk upgrade --no-cache
 COPY . .
 RUN npm ci --ignore-scripts
 RUN npm run build --workspace=@novapharm/api
 RUN node scripts/package-unified-estate.mjs --api-only
 RUN node scripts/test-unified-release-artifacts.mjs --api-only
 
-FROM node:24-bookworm-slim
+FROM node:24-alpine3.23
 ARG SOURCE_SHA
+RUN apk upgrade --no-cache
 RUN printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$'
 LABEL org.opencontainers.image.revision="${SOURCE_SHA}" \
       novapharm.release-gate="private-candidate-not-approved"
