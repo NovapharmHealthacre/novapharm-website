@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {handler} from "../apps/workforce-identity-proof/index.mjs";
+const origin="https://abcdefghij.execute-api.eu-north-1.amazonaws.com";
+const env={WORKFORCE_PROOF_ENABLED:"true",WORKFORCE_PROOF_ORIGIN:origin,WORKFORCE_PILOT_EMAIL:"pilot@example.test",COGNITO_CLIENT_SECRET:"synthetic-secret-value-for-test",COGNITO_TRANSACTION_KEY:"synthetic-transaction-key-for-tests-only"};
+const event=(path,extra={})=>({rawPath:path,requestContext:{domainName:new URL(origin).hostname,stage:"$default",http:{method:"GET"}},...extra});
+test("default off, pinned origin, safe redirect and identity-only callback",async()=>{
+  assert.equal((await handler(event("/workforce/start"),{env:{}})).statusCode,503);
+  assert.equal((await handler(event("/workforce/start",{requestContext:{domainName:"wrong.test",stage:"$default",http:{method:"GET"}}}),{env})).statusCode,400);
+  const start=await handler(event("/workforce/start"),{env,now:1000000});
+  assert.equal(start.statusCode,302);const url=new URL(start.headers.location);
+  assert.equal(url.hostname,"novapharm-staging-250675045172.auth.eu-north-1.amazoncognito.com");
+  assert.equal(url.searchParams.get("redirect_uri"),origin+"/workforce/callback");
+  assert.equal(url.searchParams.get("code_challenge_method"),"S256");
+  assert.match(start.cookies[0],/Secure; HttpOnly; SameSite=Lax/);
+  const cookie=start.cookies[0].split(";")[0],state=url.searchParams.get("state");
+  const cb=event("/workforce/callback",{cookies:[cookie],rawQueryString:new URLSearchParams({code:"synthetic-code",state}).toString()});
+  let calls=0;
+  const options={env,now:1000100,fetcher:async(u,o)=>{calls++;assert.equal(u,url.origin+"/oauth2/token");assert.equal(o.redirect,"error");assert.equal(new URLSearchParams(o.body).get("redirect_uri"),origin+"/workforce/callback");return {ok:true,text:async()=>JSON.stringify({id_token:"synthetic-token"})};},verify:async(_t,o)=>{assert.equal(o.nonce,url.searchParams.get("nonce"));return {email:"pilot@example.test"};}};
+  const good=await handler(cb,options);assert.equal(good.statusCode,200);assert.match(good.body,/No portal session or role issued/);assert.match(good.cookies[0],/Max-Age=0/);assert.doesNotMatch(JSON.stringify(good),/synthetic-token|np_session|pilot@example/);
+  for(const bad of [{...cb,cookies:[]},{...cb,cookies:[cookie,cookie]},{...cb,rawQueryString:"code=synthetic-code&state=invalid"},{...cb,rawQueryString:cb.rawQueryString+"&state="+state}])assert.equal((await handler(bad,options)).statusCode,401);
+  assert.equal((await handler(cb,{...options,now:1300001})).statusCode,401);
+  assert.equal(calls,1);
+  assert.equal((await handler(cb,{...options,verify:async()=>({email:"wrong@example.test"})})).statusCode,401);
+});
