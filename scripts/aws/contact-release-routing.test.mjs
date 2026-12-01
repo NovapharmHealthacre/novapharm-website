@@ -1129,7 +1129,34 @@ test("four-country receipt router is an exact-blob private change, never blanket
   const server = readFileSync("server.mjs");
   const currentBlob = createHash("sha1")
     .update("blob " + server.length + "\0").update(server).digest("hex");
-  assert.equal(currentBlob, reviewedExtended, "Board-only server source review requires fresh sign-off on changes");
+  // PR #1408: owner-authorized public SEO cache-only change, 2026-12-01.
+  // Preserve historical board-only pins; this new blob is NOT a private
+  // publication exemption and must retain the normal public release gates.
+  const reviewedPublicSeo = "23b94e1724879a3bb8a1aa02eae8f12f6aae70e6";
+  assert.equal(currentBlob, reviewedPublicSeo, "Shared server source review requires fresh sign-off on changes");
+  const seoCacheBlock = [
+    '    // Crawl-control files change with the approved public catalogue. Do not',
+    '    // retain them under the long-lived asset cache policy after a release.',
+    '    const crawlerControl = ["/robots.txt", "/sitemap.xml", "/sitemap-insights.xml", "/sitemap-images.xml"].includes(pathname);',
+    '    const cacheControl = privateContent',
+    '      ? "no-store"',
+    '      : crawlerControl',
+    '        ? "public, max-age=0, s-maxage=300, must-revalidate"',
+    '        : type.startsWith("text/html")',
+    '          ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"',
+    '          : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";'
+  ].join("\n");
+  const originalCacheBlock = [
+    '    const cacheControl = privateContent',
+    '      ? "no-store"',
+    '      : type.startsWith("text/html")',
+    '        ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"',
+    '        : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";'
+  ].join("\n");
+  assert.equal(server.toString("utf8").split(seoCacheBlock).length, 2, "Exactly one reviewed public cache change");
+  const restored = Buffer.from(server.toString("utf8").replace(seoCacheBlock, originalCacheBlock));
+  assert.equal(createHash("sha1").update("blob " + restored.length + "\0").update(restored).digest("hex"), reviewedExtended,
+    "Reversing only the approved public cache delta must restore the reviewed private server exactly");
 
   const privateChanges = [
     "apps/portal/app/gateway/[...path]/route.ts",
@@ -1176,6 +1203,7 @@ test("four-country receipt router is an exact-blob private change, never blanket
     assert.match(serverCase, /original_blob/);
     assert.match(serverCase, /candidate_blob/);
     assert.match(serverCase, /private_only=false/);
+    assert.ok(!serverCase.includes(reviewedPublicSeo), file + " must not exempt the public SEO server blob");
 
     const consideredPrivate = files => files.some(classified) &&
       files.every(x => classified(x) || x === "server.mjs" ||
