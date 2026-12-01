@@ -49,3 +49,15 @@ test('navigation and marketing warnings do not qualify as label evidence',()=>{
  assert.equal(r.rows[73].labelSignals.fields.warningCandidate,false);
  assert(r.rows[73].missing.includes('verified_product_warning'));
 });
+
+test('bulk evidence progressively tracks 79 approved products without revisiting 395 manufacturer sites',()=>{
+  const f=fixture();
+  const six=f.source.products.slice(73,79);
+  for(const p of six){f.manifest.approvedGtins.push(p.ean);f.catalogue.push({ean:p.ean,publicListingApproved:true,identityConfirmed:true,imageRightsConfirmed:true});}
+  const r=reconcileArchivedBulk(...Object.values(f));
+  assert.equal(r.summary.ALREADY_CATALOGUE_APPROVED,79);
+  assert.equal(r.summary.PARTIAL_LABEL_CANDIDATE,57);
+  assert.equal(r.remainingConsumerReviews,306);
+  assert.equal(r.summary.REGULATORY_HOLD,10);
+  assert.equal(r.rows.filter(p=>p.paymentAdmittedByThisReview).length,0);
+});
