@@ -53,7 +53,8 @@ export async function verifyCognitoWorkforceIdToken(token, {
   }
   if (!Array.isArray(identities) || identities.length !== 1 ||
       identities[0]?.providerName !== "EntraP1" || identities[0]?.providerType !== "OIDC" ||
-      !/^[a-zA-Z0-9-]{6,128}$/.test(String(identities[0]?.userId ?? ""))) {
+      typeof identities[0]?.userId !== "string" ||
+      !/^[a-zA-Z0-9_-]{6,128}$/.test(identities[0].userId)) {
     throw new Error("Unapproved federated identity provider.");
   }
   if (typeof payload.email !== "string" || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(payload.email) || payload.email.length > 254) throw new Error("Required email claim missing.");
