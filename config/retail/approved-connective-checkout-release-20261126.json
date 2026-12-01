@@ -2,7 +2,7 @@
   "schema": "novapharm.retail-owner-release.v1",
   "approvedOn": "2026-11-28",
   "approval": "granted",
-  "scope": "eighty-six-reviewed-supplier-backed-consumer-offer-candidates",
+  "scope": "eighty-seven-reviewed-supplier-backed-consumer-offer-candidates",
   "checkoutApiOrigin": "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com",
   "checkoutCollection": "/products/health-and-wellbeing/",
   "sharedBag": "/products/nutraxin/bag/",
@@ -84,6 +84,7 @@
     "5021265250592",
     "5021265251025",
     "5021265251124",
+    "5021265251858",
     "5060062999488",
     "5060062999518",
     "5060149820094",
@@ -99,7 +100,7 @@
     "8700216455107",
     "8700216455152"
   ],
-  "publicationAttempt": 34,
-  "publicationFix": "Publish seven manufacturer-reviewed non-medicinal UK consumer supplement records with owner-authorised pack images, complete product information, current GTIN/pack identity, and independent AWS admission only after public deployment",
+  "publicationAttempt": 35,
+  "publicationFix": "Publish Feroglobin Baby Drops 30ml after official manufacturer, exact GTIN pharmacy and independent UK retailer label corroboration; physical stock and back label not independently inspected. AWS admission remains separate after verified publication.",
   "catalogueLastModifiedOn": "2026-12-01"
 }

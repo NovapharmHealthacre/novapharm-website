@@ -24342,11 +24342,12 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 2,
+      "usageCount": 3,
+      "referenceCount": 3,
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json",
-        "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+        "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json",
+        "src/content/approved-consumer-catalogue.json"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,

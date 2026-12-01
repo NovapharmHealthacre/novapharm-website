@@ -1,7 +1,7 @@
 {
   "schema": "novapharm.connective.staged-catalogue-content.v1",
   "reviewedOn": "2026-12-01",
-  "status": "STAGED_NOT_APPROVED_FOR_PUBLICATION",
+  "status": "ONE_PUBLIC_RELEASE_CANDIDATE_FOUR_HELD_NO_PAYMENT_ADMISSION",
   "sourceOfNutrients": "docs/retail/connective-vitabiotics-five-candidate-panels-20261201.json",
   "legalEvidence": [
     "https://www.gov.uk/guidance/food-labelling-giving-food-information-to-consumers",
@@ -43,7 +43,12 @@
         "publicListingApproved": false
       },
       "paymentAdmissionEligible": false,
-      "holdReason": "Online formula, dosage, supplier pack/GTIN and manufacturer contact reconciled; exact current UK pack's food business declaration and complete label equivalence still need authoritative confirmation. Do not publish, admit to payment, or infer physical stock from this file."
+      "holdReason": "Exact EAN listing reports alpha lipoic acid not listed on current manufacturer page. Do not blend formula versions; verify currently shipped pack.",
+      "additionalUKSourceReview": {
+        "source": "https://www.superdrug.com/health/vitamins-supplements/vitamins-for-men/vitabiotics-wellman-sport-tablets-30s/p/601829",
+        "other": "https://www.boots.com/wellness/vitabiotics-wellman-sport-30-tablets-10084474",
+        "reason": "Exact EAN listing reports alpha lipoic acid not listed on current manufacturer page. Do not blend formula versions; verify currently shipped pack."
+      }
     },
     {
       "gtin": "5021265246441",
@@ -79,7 +84,12 @@
         "publicListingApproved": false
       },
       "paymentAdmissionEligible": false,
-      "holdReason": "Online formula, dosage, supplier pack/GTIN and manufacturer contact reconciled; exact current UK pack's food business declaration and complete label equivalence still need authoritative confirmation. Do not publish, admit to payment, or infer physical stock from this file."
+      "holdReason": "Retailers report different compound-carrier ingredient declarations; Tesco matches current manufacturer, but Boots' expanded carrier version requires current pack clarification.",
+      "additionalUKSourceReview": {
+        "source": "https://www.boots.com/vitabiotics/vitabiotics-shop-the-range-/wellkid-immune-chewable-30-natural-orange-and-lemon-flavour-tablets-10201907",
+        "other": "https://www.tesco.com/shop/en-GB/products/312110859",
+        "reason": "Retailers report different compound-carrier ingredient declarations; Tesco matches current manufacturer, but Boots' expanded carrier version requires current pack clarification."
+      }
     },
     {
       "gtin": "5021265242252",
@@ -115,7 +125,12 @@
         "publicListingApproved": false
       },
       "paymentAdmissionEligible": false,
-      "holdReason": "Online formula, dosage, supplier pack/GTIN and manufacturer contact reconciled; exact current UK pack's food business declaration and complete label equivalence still need authoritative confirmation. Do not publish, admit to payment, or infer physical stock from this file."
+      "holdReason": "Exact EAN pharmacy describes a titanium-dioxide and propylene-glycol coating whereas current manufacturer uses polydextrose, talc, calcium carbonate and iron oxides. Verify actual current UK pack.",
+      "additionalUKSourceReview": {
+        "source": "https://www.chemist.net/vitabiotics-diabetone-original-tablets-30s-pd-12845",
+        "other": "https://www.vitabiotics.com/products/diabetone-original",
+        "reason": "Exact EAN pharmacy describes a titanium-dioxide and propylene-glycol coating whereas current manufacturer uses polydextrose, talc, calcium carbonate and iron oxides. Verify actual current UK pack."
+      }
     },
     {
       "gtin": "5021265246694",
@@ -151,13 +166,18 @@
         "publicListingApproved": false
       },
       "paymentAdmissionEligible": false,
-      "holdReason": "Online formula, dosage, supplier pack/GTIN and manufacturer contact reconciled; exact current UK pack's food business declaration and complete label equivalence still need authoritative confirmation. Do not publish, admit to payment, or infer physical stock from this file."
+      "holdReason": "Ocado lists a different beta-carotene carrier and ingredient order; exact EAN wholesale source provides closely matching current formula but ordering differs. Verify shipped UK label before release.",
+      "additionalUKSourceReview": {
+        "source": "https://www.ocado.com/products/vitabiotics-pregnacare-vitamins-minerals-liquid/354384011",
+        "other": "https://sianwholesale.com/vitabiotics-pregnacare-liquid-200ml.html",
+        "reason": "Ocado lists a different beta-carotene carrier and ingredient order; exact EAN wholesale source provides closely matching current formula but ordering differs. Verify shipped UK label before release."
+      }
     },
     {
       "gtin": "5021265251858",
       "source": "https://www.vitabiotics.com/products/feroglobin-baby-drops",
       "independentGTINReference": "https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops",
-      "independentBusinessAddressReference": "https://www.fruugo.co.uk/vitabiotics-feroglobin-baby-drops-30ml/p-310526469-694359694?ac=google&language=en",
+      "independentBusinessAddressReference": "https://www.tesco.com/shop/en-GB/products/315065815",
       "additionalAddressEvidence": null,
       "manufacturerAddressEvidence": "https://www.vitabiotics.com/pages/contact-us",
       "manufacturerAddress": "Vitabiotics Ltd, 1 Apsley Way, London, NW2 7HF, United Kingdom",
@@ -173,10 +193,10 @@
       "product": {
         "ean": "5021265251858",
         "category": "Baby Vitamins",
-        "description": "Strawberry flavoured vitamin and mineral drops containing iron, zinc and vitamin C for babies aged 4–24 months. 30ml. Manufacturer contact: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF, UK.",
-        "ingredients": "Glucose syrup; cane sugar; water; glycerin; ferrous sulphate; ascorbic acid; zinc sulphate; natural flavouring; acidity regulators (sodium citrate, sodium bicarbonate, citric acid); potassium sorbate preservative. Average per 1 ml daily: Vitamin C 12 mg (15% NRV); Iron 6 mg (43% NRV); Zinc 1.5 mg (15% NRV).",
-        "directions": "For ages 4–24 months: measure 0.5 ml with the supplied syringe twice daily. For infants up to six months, manufacturer advises dropwise delivery using nipple or bottle teat; clean and dry syringe after use and avoid steam sterilisation.",
-        "warnings": "Manufacturing site may handle nuts. Do not exceed dose or combine with another iron-containing supplement. Excess iron may harm young children. Consult clinician or pharmacist with medical supervision, epilepsy, haemochromatosis or allergies. Do not use if seal broken; keep capped, avoid fabrics, refrigerate once opened and discard after three months; store below 25°C before opening and away from children. Do not exceed the recommended intake. Supplements are not a substitute for a balanced and varied diet or healthy lifestyle..",
+        "description": "Strawberry-flavoured iron, vitamin C and zinc food supplement drops for babies aged 4–24 months. 30ml. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF, United Kingdom.",
+        "ingredients": "Glucose syrup; cane sugar; water; glycerin; iron (ferrous sulphate); vitamin C (ascorbic acid); zinc (zinc sulphate); natural flavouring; acidity regulators (sodium citrate, sodium bicarbonate, citric acid); preservative (potassium sorbate). Per daily 1ml: vitamin C 12mg (15% NRV); iron 6mg (43% NRV); zinc 1.5mg (15% NRV).",
+        "directions": "For babies aged 4–24 months, give 0.5ml twice daily using the supplied measuring syringe. Shake bottle well, insert syringe and invert bottle, draw to the 0.5ml mark and carefully give the drops onto the tongue. For babies up to six months, deliver drop by drop onto the nipple or bottle teat and allow the baby to suckle each drop. Rinse and dry syringe after use; do not steam sterilise. Retain carton and follow supplied pack directions. Do not exceed stated dose.",
+        "warnings": "Made at a site that may handle NUTS. Excess iron can harm very young children; do not combine with other iron-containing supplements. Seek medical or pharmacy advice if the child is under medical supervision, has epilepsy, haemochromatosis, food allergies or ingredient allergies. Supplements must not replace a varied balanced diet and healthy lifestyle. Do not use if seal is broken; keep cap tightly closed, avoid contact with fabrics, store dry below 25°C out of sight and reach of children, refrigerate after opening and use within three months.",
         "brand": "VITABIOTICS",
         "name": "Feroglobin Baby Drops",
         "pack": "30ml",
@@ -184,10 +204,19 @@
         "image": "/assets/media/products/connective/5021265251858/front-800.webp",
         "identityConfirmed": true,
         "imageRightsConfirmed": true,
-        "publicListingApproved": false
+        "publicListingApproved": true
       },
       "paymentAdmissionEligible": false,
-      "holdReason": "Online formula, dosage, supplier pack/GTIN and manufacturer contact reconciled; exact current UK pack's food business declaration and complete label equivalence still need authoritative confirmation. Do not publish, admit to payment, or infer physical stock from this file."
+      "holdReason": "No outstanding conflicting online label data found. Proposed public release only; separately confirm production publication, current supplier fulfilment and AWS offer admission before payment. Physical UK pack inspection remains unperformed.",
+      "onlineExactPackLabelCorroborated": true,
+      "onlineCorroboration": {
+        "manufacturer": "https://www.vitabiotics.com/products/feroglobin-baby-drops",
+        "exactGTINUKPharmacy": "https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops",
+        "ukRetailPackAndBusinessAddress": "https://www.tesco.com/shop/en-GB/products/315065815",
+        "finding": "Manufacturer and exact EAN pharmacy agree on all ingredients, nutrient amounts, age-specific directions and iron cautions; matching 30ml UK retailer data additionally explicitly names Vitabiotics Ltd at 1 Apsley Way as UK manufacturer. No independent physical back label inspection; no on-hand stock assertion."
+      },
+      "vatTreatmentFinal": true,
+      "publicReleaseCandidate": true
     }
   ]
 }
