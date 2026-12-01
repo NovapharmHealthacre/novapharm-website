@@ -95,3 +95,28 @@ test("Expo layer icons and iOS reference map share the eight semantic layer kind
   assert.match(ios, /equal-sized scope markers identify selection, not observed values/);
   assert.match(ios, /layer\.mapColor/);
 });
+
+test("Maps Edition preserves evidence-only semantics and adds a decision workflow across clients", () => {
+  for (const path of [
+    "apps/portal/components/atlas-v3-workspace.tsx",
+    "native/novapharm-intelligence-mobile/AtlasScopeScreen.tsx",
+    "native/novapharm-intelligence-ios/App/AtlasV3View.swift",
+    "native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaAtlasV3Screen.kt"
+  ]) {
+    const source = read(path);
+    assert.match(source, /MAPS EDITION/);
+    assert.match(source, /The world, in perspective/);
+    assert.match(source, /01 \/ Frame/);
+    assert.match(source, /02 \/ Investigate/);
+    assert.match(source, /03 \/ Decide/);
+    assert.match(source, /self-reviewed/i);
+    assert.match(source, /Google Maps/);
+  }
+  const web = read("apps/portal/components/atlas-v3-workspace.tsx");
+  assert.match(web, /atlas-v4-mapdesk/);
+  assert.match(web, /Evidence &amp; lineage/);
+  assert.match(web, /Market in context/);
+  assert.match(web, /scopeKey = JSON\.stringify/);
+  assert.match(web, /objective, evidenceRequired/);
+  assert.doesNotMatch(web, /Math\.random\(/);
+});
