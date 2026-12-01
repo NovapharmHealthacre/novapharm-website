@@ -5,6 +5,35 @@ import directory from "../../docs/intelligence/country-101-client-catalog-202611
 import { mobileDarkPalette, mobileLightPalette } from "./appearance";
 
 const countrySources = new Map(directory.countries.map((country) => [country.iso2, country]));
+
+// Original monochrome line artwork, rendered with React Native views.
+// No Apple assets, icon fonts, network calls or extra native dependencies.
+type AtlasSegment = readonly [number, number, number, number];
+type AtlasRing = readonly [number, number, number];
+type AtlasIconGeometry = { segments: readonly AtlasSegment[]; rings?: readonly AtlasRing[] };
+const atlasLayerIcons: Record<string, AtlasIconGeometry> = {
+  choropleth: { segments: [[3,5,3,19],[3,19,21,19],[6,15,11,10],[11,10,15,13],[15,13,21,5],[16,5,21,5],[21,5,21,10]] },
+  bubble: { segments: [[5,14,14,5],[10,19,19,10],[14,5,17,5],[17,5,19,7],[19,7,19,10],[5,14,5,17],[5,17,7,19],[7,19,10,19],[9,10,14,15]] },
+  diamond: { segments: [[4,3,4,9],[4,9,6,12],[6,12,9,13],[9,13,12,12],[12,12,14,9],[14,9,14,3],[9,13,9,17],[9,17,12,20],[12,20,17,20],[17,20,19,17],[19,17,19,12]], rings: [[19,9,3]] },
+  bar: { segments: [[3,6,21,6],[21,6,21,18],[21,18,3,18],[3,18,3,6],[3,10,21,10],[6,15,10,15]] },
+  network: { segments: [[3,7,12,3],[12,3,21,7],[21,7,21,17],[21,17,12,21],[12,21,3,17],[3,17,3,7],[3,7,12,11],[12,11,21,7],[12,11,12,21]] },
+  square: { segments: [[12,3,20,6],[20,6,19,15],[19,15,16,19],[16,19,12,22],[12,22,8,19],[8,19,5,15],[5,15,4,6],[4,6,12,3],[8,12,11,15],[11,15,16,9]] },
+  rings: { segments: [[9,3,15,3],[10,3,10,10],[10,10,4,19],[4,19,5,21],[5,21,19,21],[19,21,20,19],[20,19,14,10],[14,10,14,3],[7,15,17,15]] },
+  risk: { segments: [[12,3,22,20],[22,20,2,20],[2,20,12,3],[12,9,12,14]], rings: [[12,17,0.8]] },
+};
+
+function AtlasLayerIcon({ kind, color }: { kind: string; color: string }) {
+  const geometry = atlasLayerIcons[kind] ?? { segments: [], rings: [[12,12,8]] as const };
+  const weight = 1.6;
+  return <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 24, height: 24 }}>
+    {geometry.segments.map(([x1,y1,x2,y2]) => {
+      const length = Math.hypot(x2-x1,y2-y1);
+      const angle = Math.atan2(y2-y1,x2-x1) * 180 / Math.PI;
+      return <View key={JSON.stringify([x1,y1,x2,y2])} style={{ position: "absolute", width: length, height: weight, borderRadius: weight/2, backgroundColor: color, left: (x1+x2-length)/2, top: (y1+y2-weight)/2, transform: [{ rotate: angle + "deg" }] }} />;
+    })}
+    {geometry.rings?.map(([x,y,r]) => <View key={JSON.stringify([x,y,r])} style={{ position: "absolute", left: x-r, top: y-r, width: 2*r, height: 2*r, borderRadius: r, borderWidth: Math.min(weight,r), borderColor: color }} />)}
+  </View>;
+}
 export function AtlasScopeScreen({ darkMode = false }: { darkMode?: boolean }) {
   const palette = darkMode ? mobileDarkPalette : mobileLightPalette;
   const [query, setQuery] = useState("");
@@ -62,7 +91,13 @@ export function AtlasScopeScreen({ darkMode = false }: { darkMode?: boolean }) {
       {therapies.length > therapyLimit && <Pressable accessibilityRole="button" style={styles.choice} onPress={() => setTherapyLimit((value) => value + 24)}><Text style={styles.text}>Show more therapies</Text></Pressable>}
     </View>}
     <Text style={styles.caption}>INTELLIGENCE LAYERS</Text>
-    <View style={styles.row}>{catalog.layers.map((item, index) => <Pressable key={item.name} accessibilityRole="button" accessibilityState={{ selected: layerIndex === index }} style={[styles.choice, layerIndex === index && styles.selected]} onPress={() => setLayerIndex(index)}><Text style={layerIndex === index ? styles.selectedText : styles.text}>{item.name}</Text></Pressable>)}</View>
+    <View style={{ gap: 8 }}>{catalog.layers.map((item, index) => {
+      const active = layerIndex === index;
+      return <Pressable key={item.name} accessibilityLabel={item.name} accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.choice, { flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: 12 }, active && styles.selected]} onPress={() => setLayerIndex(index)}>
+        <AtlasLayerIcon kind={item.kind} color={active ? palette.canvas : palette.primary} />
+        <Text style={[active ? styles.selectedText : styles.text, { flex: 1 }]}>{item.name}</Text>
+      </Pressable>;
+    })}</View>
     <Text accessibilityRole="header" style={styles.heading}>{layer.heading}</Text>
     <Text style={styles.text}>{layer.question}</Text>
     <Text style={styles.caption}>{layer.metric} · not available. {sources ? sources.candidateSourceCount + " unapproved publisher candidate(s)." : "Source discovery required."}</Text>
