@@ -171,11 +171,6 @@ export function AtlasV3Workspace() {
   const evidenceRef = useRef<HTMLElement>(null);
   const [comparison, setComparison] = useState("IND");
   const [workingNotes, setWorkingNotes] = useState<Record<string, { hypothesis: string; action: string; reviewed: string[] }>>({});
-  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective, geoLevel, cityID, facilityID]);
-  const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
-  function updateNotes(patch: Partial<typeof notes>) {
-    setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
-  }
   const country = byId.get(selected);
   const layer = catalog.layers[layerIndex] ?? catalog.layers[0];
   const candidate = country ? sourceByCode.get(country.iso2) : undefined;
@@ -187,6 +182,11 @@ export function AtlasV3Workspace() {
   const city = cities.find((item) => item.id === cityID) ?? cities[0];
   const facilities = atlasFacilities.filter((item) => item.city === city?.id && (facilityType === "All" || item.type === facilityType));
   const facility = facilities.find((item) => item.id === facilityID) ?? facilities[0];
+  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective, geoLevel, geoLevel !== "global" ? city?.id ?? null : null, geoLevel === "facility" ? facility?.id ?? null : null]);
+  const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
+  function updateNotes(patch: Partial<typeof notes>) {
+    setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
+  }
   if (!country || !layer) return null;
   const focus = geoLevel === "facility" ? facility ?? city ?? country : geoLevel === "national" ? city ?? country : country;
   const geoPoints = geoLevel === "global" ? [country] : geoLevel === "national" ? cities : facilities;
