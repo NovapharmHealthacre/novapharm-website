@@ -63,6 +63,20 @@ try {
   const expected = (await readdir("database/azure")).filter(f => /^\d{3}_[a-z0-9_]+\.sql$/i.test(f)).sort();
   const applied = await migrate.all("SELECT version FROM schema_migrations ORDER BY version");
   assert.deepEqual(applied.map(x => x.version), expected);
+  // Exercise actual trigger semantics with the migration principal, not just permission denial.
+  await migrate.run("INSERT INTO account_applications(id, application_number, status, company_json, submitted_by_email, created_at, updated_at) VALUES(?, ?, ?, ?, ?, ?, ?)",
+    ["ci-application", "CI-APP-001", "submitted", "{}", username, time, time]);
+  await migrate.run("INSERT INTO application_status_history(id, application_id, to_status, actor, occurred_at) VALUES(?, ?, ?, ?, ?)",
+    ["ci-history", "ci-application", "submitted", username, time]);
+  for (const [statement, id] of [
+    ["UPDATE application_status_history SET to_status = 'approved' WHERE id = ?", "ci-history"],
+    ["DELETE FROM application_status_history WHERE id = ?", "ci-history"],
+    ["DELETE FROM account_applications WHERE id = ?", "ci-application"],
+  ]) {
+    await assert.rejects(migrate.run(statement, [id]), /Application status history is immutable/i);
+    assert.equal((await migrate.one("SELECT to_status FROM application_status_history WHERE id = ?", ["ci-history"]))?.to_status, "submitted");
+    assert.equal((await migrate.one("SELECT id FROM account_applications WHERE id = ?", ["ci-application"]))?.id, "ci-application");
+  }
   await migrate.run("CREATE USER np_ci_runtime FOR LOGIN np_ci_runtime");
   await migrate.run("GRANT SELECT ON dbo.schema_migrations TO np_ci_runtime");
   for (const table of ["users", "auth_sessions", "security_replay_tokens", "audit_logs"]) {
@@ -107,7 +121,7 @@ try {
   assert.equal(new Date(replay.consumed_at).toISOString(), time.toISOString());
   assert.equal((await reopened.one("SELECT entity_id FROM audit_logs WHERE id = ?", ["ci-audit"])).entity_id, "ci-revoked");
   console.log(JSON.stringify({ status: "passed", engine: edition, migrations: expected.length, sessionPersistence: true,
-    replayUniqueness: true, rollback: true, auditPersistence: true, runtimeDdlDenied: true, productionConnected: false }));
+    replayUniqueness: true, rollback: true, auditPersistence: true, runtimeDdlDenied: true, applicationHistoryImmutable: true, productionConnected: false }));
 } finally {
   for (const connection of [reopened, runtime, migrate, master]) {
     try { await connection?.close(); } catch { /* Disposable container is removed below. */ }
