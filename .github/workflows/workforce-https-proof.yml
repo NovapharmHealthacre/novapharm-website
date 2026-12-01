@@ -1,0 +1,19 @@
+name: Workforce HTTPS identity proof
+on:
+  pull_request:
+    paths:
+      - 'apps/workforce-identity-proof/**'
+      - 'scripts/test-workforce-https-proof.mjs'
+      - '.github/workflows/workforce-https-proof.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node --test scripts/test-workforce-entra-id-proof.mjs scripts/test-workforce-https-proof.mjs
