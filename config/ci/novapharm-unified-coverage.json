@@ -75,13 +75,15 @@
         "packages/portal-contracts",
         "packages/security",
         "apps/workforce-identity-proof",
-        "src/core/cognito-workforce-id-proof.mjs"
+        "src/core/cognito-workforce-id-proof.mjs",
+        "infra/aws/workforce-identity-proof-staging.json"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
         "scripts/test-production-security.mjs",
         "scripts/test-workforce-entra-id-proof.mjs",
-        "scripts/test-workforce-https-proof.mjs"
+        "scripts/test-workforce-https-proof.mjs",
+        "scripts/test-workforce-https-deployment.mjs"
       ]
     },
     "pharma-data-and-regulatory": {

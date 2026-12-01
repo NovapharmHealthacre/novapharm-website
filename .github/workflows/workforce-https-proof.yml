@@ -4,6 +4,8 @@ on:
     paths:
       - 'apps/workforce-identity-proof/**'
       - 'scripts/test-workforce-https-proof.mjs'
+      - 'scripts/test-workforce-https-deployment.mjs'
+      - 'infra/aws/workforce-identity-proof-staging.json'
       - '.github/workflows/workforce-https-proof.yml'
 permissions:
   contents: read
@@ -16,4 +18,4 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: 24
-      - run: node --test scripts/test-workforce-entra-id-proof.mjs scripts/test-workforce-https-proof.mjs
+      - run: node --test scripts/test-workforce-entra-id-proof.mjs scripts/test-workforce-https-proof.mjs scripts/test-workforce-https-deployment.mjs
