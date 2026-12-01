@@ -70,3 +70,13 @@ test("Atlas controls distinguish semantic interface icons from map markers", () 
   assert.match(web, /aria-hidden="true" size=\{18\}/);
   assert.match(web, /drawScopeMarker/);
 });
+
+test("Android uses native original semantic icons and separate research map markers", () => {
+  const source = read("native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaAtlasV3Screen.kt");
+  assert.match(source, /class AtlasLayerIcon/);
+  assert.match(source, /setCompoundDrawablesRelativeWithIntrinsicBounds/);
+  assert.match(source, /control\.isSelected = active/);
+  assert.match(source, /map\.layerKind = selectedLayer\.getString\("kind"\)/);
+  assert.match(source, /equal-sized scope markers identify selection, not observed values/);
+  for (const layer of catalog.layers) assert.ok(source.includes('"' + layer.kind + '"'), layer.kind);
+});
