@@ -1,0 +1,46 @@
+name: Atlas mobile lockfile repair evidence
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/atlas-mobile-lockfile-repair-evidence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-mobile-lockfile-repair-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  resolve:
+    if: github.event.pull_request.number == 1393
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: native/novapharm-intelligence-mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Resolve only the critical cross-spawn advisory in an isolated runner
+        run: |
+          cp package-lock.json /tmp/atlas-mobile-before.json
+          npm view cross-spawn@7.1.0 version dist.integrity dist.tarball dependencies --json
+          npm pkg set overrides.cross-spawn=7.1.0
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          const before=JSON.parse(fs.readFileSync('/tmp/atlas-mobile-before.json','utf8'));
+          const after=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const changes=Object.fromEntries(Object.keys({...before.packages,...after.packages}).filter(k=>JSON.stringify(before.packages[k])!==JSON.stringify(after.packages[k])).map(k=>[k,after.packages[k]??null]));
+          for(const [name,item] of Object.entries(after.packages)) {
+            if(name && (!item.resolved?.startsWith('https://registry.npmjs.org/') || !item.integrity?.startsWith('sha512-'))) throw new Error('Unapproved resolution: '+name);
+          }
+          console.log('ATLAS_LOCK_REPAIR_CHANGES='+JSON.stringify(changes));
+          NODE
+      - name: Verify isolated repaired dependency graph
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --no-fund
