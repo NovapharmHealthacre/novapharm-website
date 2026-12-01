@@ -41,7 +41,7 @@ export function reconcileArchivedBulk(source,readiness,manifest,catalogue,archiv
   const reviewed=index(readiness.records,'gtin','reviewed');
   const historic=index(archive.records,'gtin','archive');
   const approved=new Set(manifest.approvedGtins);
-  assert(approved.size===73&&approved.size===manifest.approvedGtins.length,'Expected exact 73-product reviewed release');
+  assert(approved.size>=73&&approved.size<=385&&approved.size===manifest.approvedGtins.length,'Expected a bounded, unique reviewed non-medicinal release');
   assert(Array.isArray(catalogue)&&catalogue.length===approved.size,'Public catalogue count mismatch');
   assert([...approved].every(g=>sources.has(g)),'Unknown approved product');
   assert(catalogue.every(p=>approved.has(p.ean)&&p.publicListingApproved===true&&p.identityConfirmed===true&&p.imageRightsConfirmed===true),'Approved public catalogue mismatch');
@@ -77,13 +77,14 @@ export function reconcileArchivedBulk(source,readiness,manifest,catalogue,archiv
       paymentAdmittedByThisReview:false});
   }
   const summary=counts(rows);
-  assert(rows.length===395&&summary.ALREADY_CATALOGUE_APPROVED===73&&summary.REGULATORY_HOLD===10&&
-    (summary.PARTIAL_LABEL_CANDIDATE??0)+(summary.MANUFACTURER_SOURCE_FOLLOWUP??0)===312,'Unexpected release totals');
+  const remainingConsumerReviews=385-approved.size;
+  assert(rows.length===395&&summary.ALREADY_CATALOGUE_APPROVED===approved.size&&summary.REGULATORY_HOLD===10&&
+    (summary.PARTIAL_LABEL_CANDIDATE??0)+(summary.MANUFACTURER_SOURCE_FOLLOWUP??0)===remainingConsumerReviews,'Unexpected release totals');
   return {schema:'novapharm.connective.reused-evidence-bulk-delta.v1',
-    basis:'archived 2026-11-30 manufacturer scan; current GitHub source and 73-GTIN manifest',
+    basis:`archived 2026-11-30 manufacturer scan; current GitHub source and ${approved.size}-GTIN manifest`,
     status:'TRIAGE_ONLY_NO_NEW_PRODUCT_OR_PAYMENT_APPROVAL',
     reusedScanRunId:46467959631,
-    total:395,summary,remainingConsumerReviews:312,
+    total:395,summary,remainingConsumerReviews,
     noWebsiteRefetch:true,awsLedgerChecked:false,
     rows};
 }
