@@ -1,6 +1,9 @@
 package com.novapharm.intelligence.research
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.widget.CheckBox
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
@@ -70,8 +73,8 @@ object NovaAtlasV3Screen {
         }
         button("Back to Intelligence", onBack)
         text("ATLAS / GLOBAL HEALTHCARE INTELLIGENCE", 13f)
-        text("Intelligence, in perspective.", 28f)
-        text("Offline research preview · no verified global market metrics or live pharmaceutical feeds.")
+        text("The world, in perspective.", 28f)
+        text("MAPS EDITION · Evidence-only research · no verified global market metrics or live pharmaceutical feeds.")
         val catalog = try { JSONObject(read(context, "atlas-v3-catalog.json")) } catch (_: Exception) {
             text("Atlas catalogue unavailable."); return scroll
         }
@@ -102,15 +105,47 @@ object NovaAtlasV3Screen {
         button("Zoom in") { map.zoom = (map.zoom * 1.5).coerceAtMost(12.0); map.invalidate() }
         button("Zoom out") { map.zoom = (map.zoom / 1.5).coerceAtLeast(1.0); map.invalidate() }
         button("World view") { map.zoom = 1.0; map.invalidate() }
+        button("Market detail") { map.zoom = 4.0; map.invalidate() }
+        button("Toggle night geography") { map.night = !map.night; map.invalidate() }
+        button("Toggle intelligence overlay") { map.overlay = !map.overlay; map.invalidate() }
+        button("Explore in Google Maps") {
+            val coordinates = selectedCountry.getDouble("lat").toString() + "," + selectedCountry.getDouble("lon")
+            val uri = Uri.parse("https://www.google.com/maps/search/").buildUpon().appendQueryParameter("api", "1").appendQueryParameter("query", coordinates).build()
+            try { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            catch (_: android.content.ActivityNotFoundException) { android.widget.Toast.makeText(context, "No external Maps application available.", android.widget.Toast.LENGTH_SHORT).show() }
+        }
+        text("External Maps opens only the public country reference coordinate. No device location requested.", 13f)
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val brief = text("", 18f)
         val evidence = text("")
         text("PANDORA / DECISION WORKSPACE", 13f)
         text("From insight to conviction.", 23f)
-        column.addView(EditText(context).apply { hint = "Working hypothesis"; contentDescription = hint })
-        column.addView(EditText(context).apply { hint = "Next action"; contentDescription = hint })
+        text("01 / Frame", 17f)
+        val hypothesis = EditText(context).apply { hint = "Working hypothesis"; contentDescription = hint }
+        column.addView(hypothesis)
+        text("02 / Investigate", 17f)
+        val reviewStatus = text("", 13f)
+        val reviewControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        column.addView(reviewControls)
+        text("03 / Decide · Evidence not admitted", 17f)
+        val nextAction = EditText(context).apply { hint = "Next action"; contentDescription = hint }
+        column.addView(nextAction)
+        var previousScope = ""
         text("In-memory research notes only. No saved dossier or recommendation.", 13f)
         fun refresh() {
+            val scope = JSONArray(listOf(selectedCountry.getString("id"), selectedTherapy, selectedLayer.getString("kind"))).toString()
+            if (scope != previousScope) {
+                previousScope = scope
+                hypothesis.text.clear(); nextAction.text.clear()
+                reviewControls.removeAllViews()
+                val drivers = strings(selectedLayer.getJSONArray("drivers"))
+                fun updateCoverage() {
+                    val count = (0 until reviewControls.childCount).count { (reviewControls.getChildAt(it) as CheckBox).isChecked }
+                    reviewStatus.text = "$count / ${drivers.size} self-reviewed topics · not verified evidence"
+                }
+                drivers.forEach { driver -> reviewControls.addView(CheckBox(context).apply { text = driver; setOnCheckedChangeListener { _, _ -> updateCoverage() } }) }
+                updateCoverage()
+            }
             map.country = selectedCountry
             map.selectionColor = Color.parseColor(selectedLayer.getString("color"))
             map.layerKind = selectedLayer.getString("kind")
@@ -233,12 +268,14 @@ object NovaAtlasV3Screen {
     private class AtlasMapView(context: Context, private val geography: JSONArray) : View(context) {
         var country: JSONObject? = null
         var zoom = 1.0
+        var night = false
+        var overlay = true
         var selectionColor = BLUE
         var layerKind = "choropleth"
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
-            canvas.drawColor(0xffe9f0f4.toInt())
+            canvas.drawColor(if (night) 0xff142436.toInt() else 0xffe9f0f4.toInt())
             val selected = country ?: return
             val scale = minOf(width / 360.0, height / 180.0) * zoom
             val centerLon = if (zoom == 1.0) 0.0 else selected.getDouble("lon")
@@ -262,13 +299,14 @@ object NovaAtlasV3Screen {
                     }
                 }
                 paint.style = Paint.Style.FILL
-                paint.color = if (shape.getString(0) == selected.getString("id") && layerKind == "choropleth") selectionColor else 0xffd9dfd8.toInt()
+                paint.color = if (overlay && shape.getString(0) == selected.getString("id") && layerKind == "choropleth") selectionColor else if (night) 0xff354759.toInt() else 0xffd9dfd8.toInt()
                 canvas.drawPath(path, paint)
                 paint.style = Paint.Style.STROKE
-                paint.color = if (shape.getString(0) == selected.getString("id")) selectionColor else Color.WHITE
+                paint.color = if (overlay && shape.getString(0) == selected.getString("id")) selectionColor else if (night) 0xff637586.toInt() else Color.WHITE
                 paint.strokeWidth = if (shape.getString(0) == selected.getString("id")) 1.5f else 0.6f
                 canvas.drawPath(path, paint)
             }
+            if (!overlay) return
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 2f
             paint.color = selectionColor

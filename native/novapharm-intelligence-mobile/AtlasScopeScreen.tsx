@@ -46,6 +46,10 @@ export function AtlasScopeScreen({ darkMode = false }: { darkMode?: boolean }) {
   const [countryLimit, setCountryLimit] = useState(12);
   const [therapyLimit, setTherapyLimit] = useState(12);
   const [status, setStatus] = useState("");
+  const [decisions, setDecisions] = useState<Record<string, { hypothesis: string; action: string; reviewed: string[] }>>({});
+  const scope = JSON.stringify([id, therapy, layerIndex]);
+  const decision = decisions[scope] ?? { hypothesis: "", action: "", reviewed: [] };
+  function updateDecision(patch: Partial<typeof decision>) { setDecisions((current) => ({ ...current, [scope]: { ...(current[scope] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } })); }
   const country = catalog.countries.find((item) => item.id === id);
   const layer = catalog.layers[layerIndex];
   const sources = country ? countrySources.get(country.iso2) : undefined;
@@ -64,17 +68,17 @@ export function AtlasScopeScreen({ darkMode = false }: { darkMode?: boolean }) {
     selectedText: { color: palette.canvas, fontSize: 15, fontWeight: "600" },
   });
   if (!country || !layer) return null;
-  async function openMap() {
+  async function openMap(google = false) {
     if (!country) return;
     const coords = encodeURIComponent(country.lat + "," + country.lon);
-    const url = Platform.OS === "ios" ? "https://maps.apple.com/?ll=" + coords : "https://www.google.com/maps/search/?api=1&query=" + coords;
+    const url = !google && Platform.OS === "ios" ? "https://maps.apple.com/?ll=" + coords : "https://www.google.com/maps/search/?api=1&query=" + coords;
     try { await Linking.openURL(url); setStatus("External map opened at a public country reference point."); }
     catch { setStatus("Could not open external map."); }
   }
   return <View style={styles.panel}>
     <Text style={styles.caption}>ATLAS / GLOBAL HEALTHCARE INTELLIGENCE</Text>
-    <Text accessibilityRole="header" style={styles.heading}>Intelligence, in perspective.</Text>
-    <Text style={styles.caption}>Research preview · no verified global market scores or live feeds.</Text>
+    <Text accessibilityRole="header" style={styles.heading}>The world, in perspective.</Text>
+    <Text style={styles.caption}>MAPS EDITION · Evidence-only research · no verified global market scores or live feeds.</Text>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: showCountries }} style={styles.choice} onPress={() => setShowCountries(!showCountries)}>
       <Text style={styles.text}>{country.name} · {catalog.countries.length} markets</Text>
     </Pressable>
@@ -104,6 +108,17 @@ export function AtlasScopeScreen({ darkMode = false }: { darkMode?: boolean }) {
     {layer.drivers.map((driver) => <Text key={driver} style={styles.text}>{driver} · evidence required</Text>)}
     <Pressable accessibilityRole="button" style={styles.choice} onPress={() => void openMap()}><Text style={styles.text}>Explore {country.name} in external Maps</Text></Pressable>
     <Text style={styles.caption}>Opening Maps shares only the selected public country reference coordinate with the map provider. No device location or account information.</Text>
+    <Pressable accessibilityRole="button" style={styles.choice} onPress={() => void openMap(true)}><Text style={styles.text}>Explore in Google Maps</Text></Pressable>
     <Text accessibilityLiveRegion="polite" style={styles.caption}>{status}</Text>
+    <Text style={styles.caption}>PROJECT PANDORA / DECISION WORKSPACE</Text>
+    <Text accessibilityRole="header" style={styles.heading}>From insight to conviction.</Text>
+    <Text style={styles.text}>01 / Frame</Text>
+    <TextInput accessibilityLabel="Working hypothesis" style={styles.input} multiline value={decision.hypothesis} onChangeText={(hypothesis) => updateDecision({ hypothesis })} maxLength={2000} placeholder="Working hypothesis" placeholderTextColor={palette.tertiary} />
+    <Text style={styles.text}>02 / Investigate</Text>
+    {layer.drivers.map((driver) => <Pressable key={driver} accessibilityRole="checkbox" accessibilityState={{ checked: decision.reviewed.includes(driver) }} style={styles.choice} onPress={() => updateDecision({ reviewed: decision.reviewed.includes(driver) ? decision.reviewed.filter((item) => item !== driver) : [...decision.reviewed, driver] })}><Text style={styles.text}>{decision.reviewed.includes(driver) ? "Reviewed · " : "Review · "}{driver}</Text></Pressable>)}
+    <Text style={styles.caption}>{decision.reviewed.length} / {layer.drivers.length} self-reviewed topics · not verified evidence</Text>
+    <Text style={styles.text}>03 / Decide · Evidence not admitted</Text>
+    <TextInput accessibilityLabel="Next action" style={styles.input} multiline value={decision.action} onChangeText={(action) => updateDecision({ action })} maxLength={2000} placeholder="Next action" placeholderTextColor={palette.tertiary} />
+    <Text style={styles.caption}>Research notes are scoped to the selected country, therapy and layer; held in memory only.</Text>
   </View>;
 }
