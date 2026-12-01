@@ -113,7 +113,9 @@ export function stagingTemplate() {
             ...(hasKms ? [{
               ...statement("kms:Decrypt", ref("MasterKeyArn")),
               Condition: { StringEquals: { "kms:ViaService": "secretsmanager.eu-north-1.amazonaws.com",
-                "kms:EncryptionContext:SecretARN": ref("MasterSecretArn") } },
+                "kms:EncryptionContext:SecretARN": ref("MasterSecretArn") },
+                DateLessThan: { "aws:CurrentTime": ref("StopBeforeUtc") },
+              },
             }] : []),
           ],
         } }],

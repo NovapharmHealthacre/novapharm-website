@@ -19,6 +19,12 @@ test("only an unexpired synthetic pilot can mutate, and restore is a different e
   assert.throws(() => target("restore", baseline, now));
   const clone = { ...baseline, NP_RDS_SQL_HOST: stem + "restore" + suffix };
   assert.equal(target("restore", clone, now), clone.NP_RDS_SQL_HOST);
+  for (const [mode, minutes] of [["bootstrap", 75], ["migrate", 65], ["seed", 55], ["readback", 10], ["restore", 10]]) {
+    const env = mode === "restore" ? clone : baseline;
+    const edge = Date.parse(env.NP_RDS_STOP_BEFORE_UTC) - minutes * 60_000;
+    assert.equal(target(mode, env, edge), env.NP_RDS_SQL_HOST);
+    assert.throws(() => target(mode, env, edge + 1000));
+  }
   for (const mode of ["bootstrap", "migrate", "seed"]) assert.throws(() => target(mode, clone, now));
   for (const changes of [
     { NP_RDS_STOP_BEFORE_UTC: "2026-12-01T15:09:59Z" },
