@@ -125,7 +125,8 @@
         "native/novapharm-intelligence-storekit"
       ],
       "tests": [
-        "scripts/test-novapharm-native-ios-source-parity.mjs"
+        "scripts/test-novapharm-native-ios-source-parity.mjs",
+        "scripts/test-atlas-v3-parity.mjs"
       ]
     },
     "android-and-expo": {

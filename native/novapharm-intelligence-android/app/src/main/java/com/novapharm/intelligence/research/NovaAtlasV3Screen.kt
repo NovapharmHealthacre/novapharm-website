@@ -3,6 +3,10 @@ package com.novapharm.intelligence.research
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.PixelFormat
+import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.graphics.Paint
 import android.graphics.Path
 import android.os.Build
@@ -92,14 +96,13 @@ object NovaAtlasV3Screen {
         val therapySpinner = Spinner(context).apply { contentDescription = "Select therapeutic area" }
         column.addView(therapySpinner)
         text("Intelligence layer", 14f)
-        val layerSpinner = Spinner(context).apply { contentDescription = "Select intelligence layer" }
-        column.addView(layerSpinner)
+        val layerButtons = mutableListOf<Button>()
         val map = AtlasMapView(context, geo)
         column.addView(map, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (280 * context.resources.displayMetrics.density).toInt()))
         button("Zoom in") { map.zoom = (map.zoom * 1.5).coerceAtMost(12.0); map.invalidate() }
         button("Zoom out") { map.zoom = (map.zoom / 1.5).coerceAtLeast(1.0); map.invalidate() }
         button("World view") { map.zoom = 1.0; map.invalidate() }
-        text("Natural Earth · simplified boundaries. Colour marks selection, not measured intensity.", 13f)
+        text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val brief = text("", 18f)
         val evidence = text("")
         text("PANDORA / DECISION WORKSPACE", 13f)
@@ -110,6 +113,15 @@ object NovaAtlasV3Screen {
         fun refresh() {
             map.country = selectedCountry
             map.selectionColor = Color.parseColor(selectedLayer.getString("color"))
+            map.layerKind = selectedLayer.getString("kind")
+            layerButtons.forEachIndexed { index, control ->
+                val active = layers[index] == selectedLayer
+                control.isSelected = active
+                control.alpha = 1f
+                control.setTextColor(if (active) Color.WHITE else context.getColor(R.color.nova_research_primary))
+                control.backgroundTintList = android.content.res.ColorStateList.valueOf(if (active) 0xff0b0b0e.toInt() else context.getColor(R.color.nova_research_canvas))
+                control.setCompoundDrawablesRelativeWithIntrinsicBounds(AtlasLayerIcon(layers[index].getString("kind"), control.currentTextColor, context.resources.displayMetrics.density), null, null, null)
+            }
             map.contentDescription = "Country reference map: " + selectedCountry.getString("name")
             map.invalidate()
             brief.text = selectedCountry.getString("name") + " · " + selectedTherapy + "\n" +
@@ -149,17 +161,80 @@ object NovaAtlasV3Screen {
         }
         filterCountries("")
         filterTherapies("")
-        bind(layerSpinner, layers.map { it.getString("name") }, 0) { selectedLayer = layers[it]; refresh() }
+        val layerControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        // Insert controls directly after the existing layer label, before the map.
+        column.addView(layerControls, column.indexOfChild(map))
+        for (layer in layers) {
+            val control = Button(context).apply {
+                text = layer.getString("name")
+                isAllCaps = false
+                gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
+                minHeight = (48 * resources.displayMetrics.density).toInt()
+                compoundDrawablePadding = (10 * resources.displayMetrics.density).toInt()
+                setOnClickListener { selectedLayer = layer; refresh() }
+            }
+            layerButtons.add(control)
+            layerControls.addView(control)
+        }
         watch(countrySearch, ::filterCountries)
         watch(therapySearch, ::filterTherapies)
         refresh()
         return scroll
     }
 
+    /** Original native line artwork. No Apple glyphs, fonts or copied symbol paths. */
+    private class AtlasLayerIcon(private val kind: String, color: Int, density: Float) : Drawable() {
+        private val size = (22 * density).toInt().coerceAtLeast(1)
+        private val pen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color; style = Paint.Style.STROKE; strokeWidth = 1.7f
+            strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+        }
+        override fun getIntrinsicWidth() = size
+        override fun getIntrinsicHeight() = size
+        override fun setAlpha(alpha: Int) { pen.alpha = alpha; invalidateSelf() }
+        override fun setColorFilter(colorFilter: ColorFilter?) { pen.colorFilter = colorFilter; invalidateSelf() }
+        @Suppress("DEPRECATION")
+        override fun getOpacity() = PixelFormat.TRANSLUCENT
+        override fun draw(canvas: Canvas) {
+            canvas.save()
+            canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
+            canvas.scale(bounds.width() / 24f, bounds.height() / 24f)
+            fun line(vararg coords: Float) {
+                val path = Path()
+                path.moveTo(coords[0], coords[1])
+                for (index in 2 until coords.size step 2) path.lineTo(coords[index], coords[index + 1])
+                canvas.drawPath(path, pen)
+            }
+            fun rect(l: Float, t: Float, r: Float, b: Float, radius: Float = 2f) {
+                canvas.drawRoundRect(RectF(l, t, r, b), radius, radius, pen)
+            }
+            when (kind) {
+                "choropleth" -> { line(3f, 19f, 3f, 5f); line(3f, 19f, 21f, 19f); line(6f, 15f, 11f, 10f, 15f, 13f, 21f, 5f); line(16f, 5f, 21f, 5f, 21f, 10f) }
+                "bubble" -> {
+                    canvas.save(); canvas.rotate(-42f, 12f, 12f)
+                    rect(7f, 3f, 17f, 21f, 5f); line(7f, 12f, 17f, 12f); canvas.restore()
+                }
+                "diamond" -> {
+                    line(4f, 3f, 4f, 9f, 6f, 12f, 9f, 13f, 12f, 12f, 14f, 9f, 14f, 3f)
+                    line(9f, 13f, 9f, 17f, 12f, 20f, 17f, 20f, 19f, 17f, 19f, 12f)
+                    canvas.drawCircle(19f, 9f, 3f, pen)
+                }
+                "bar" -> { rect(3f, 6f, 21f, 18f); line(3f, 10f, 21f, 10f); line(6f, 15f, 10f, 15f) }
+                "network" -> { line(3f, 7f, 12f, 3f, 21f, 7f, 21f, 17f, 12f, 21f, 3f, 17f, 3f, 7f, 12f, 11f, 21f, 7f); line(12f, 11f, 12f, 21f) }
+                "square" -> { line(12f, 3f, 20f, 6f, 19f, 15f, 16f, 19f, 12f, 22f, 8f, 19f, 5f, 15f, 4f, 6f, 12f, 3f); line(8f, 12f, 11f, 15f, 16f, 9f) }
+                "rings" -> { line(9f, 3f, 15f, 3f); line(10f, 3f, 10f, 10f, 4f, 19f, 5f, 21f, 19f, 21f, 20f, 19f, 14f, 10f, 14f, 3f); line(7f, 15f, 17f, 15f) }
+                "risk" -> { line(12f, 3f, 22f, 20f, 2f, 20f, 12f, 3f); line(12f, 9f, 12f, 14f); canvas.drawPoint(12f, 17f, pen) }
+                else -> canvas.drawCircle(12f, 12f, 8f, pen)
+            }
+            canvas.restore()
+        }
+    }
+
     private class AtlasMapView(context: Context, private val geography: JSONArray) : View(context) {
         var country: JSONObject? = null
         var zoom = 1.0
         var selectionColor = BLUE
+        var layerKind = "choropleth"
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
@@ -187,16 +262,40 @@ object NovaAtlasV3Screen {
                     }
                 }
                 paint.style = Paint.Style.FILL
-                paint.color = if (shape.getString(0) == selected.getString("id")) selectionColor else 0xffd9dfd8.toInt()
+                paint.color = if (shape.getString(0) == selected.getString("id") && layerKind == "choropleth") selectionColor else 0xffd9dfd8.toInt()
                 canvas.drawPath(path, paint)
                 paint.style = Paint.Style.STROKE
-                paint.color = Color.WHITE
-                paint.strokeWidth = 0.6f
+                paint.color = if (shape.getString(0) == selected.getString("id")) selectionColor else Color.WHITE
+                paint.strokeWidth = if (shape.getString(0) == selected.getString("id")) 1.5f else 0.6f
                 canvas.drawPath(path, paint)
             }
-            paint.style = Paint.Style.FILL
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2f
             paint.color = selectionColor
-            canvas.drawCircle(x(selected.getDouble("lon")), y(selected.getDouble("lat")), 5f, paint)
+            val px = x(selected.getDouble("lon")); val py = y(selected.getDouble("lat"))
+            val r = 9f * resources.displayMetrics.density
+            fun polygon(vararg coords: Float) {
+                val marker = Path().apply {
+                    moveTo(px + coords[0] * r, py + coords[1] * r)
+                    for (i in 2 until coords.size step 2) lineTo(px + coords[i] * r, py + coords[i + 1] * r)
+                    close()
+                }
+                canvas.drawPath(marker, paint)
+            }
+            when (layerKind) {
+                "diamond" -> polygon(0f, -1f, 1f, 0f, 0f, 1f, -1f, 0f)
+                "bar" -> canvas.drawRect(px-r/2, py-r, px+r/2, py+r, paint)
+                "square" -> canvas.drawRect(px-r, py-r, px+r, py+r, paint)
+                "network" -> {
+                    canvas.drawCircle(px, py, r, paint)
+                    canvas.drawLine(px-r, py, px+r, py, paint)
+                    canvas.drawLine(px, py-r, px, py+r, paint)
+                }
+                "rings" -> { canvas.drawCircle(px, py, r, paint); canvas.drawCircle(px, py, r/2, paint) }
+                "risk" -> polygon(0f, -1f, 1f, 1f, -1f, 1f)
+                "bubble" -> canvas.drawCircle(px, py, r, paint)
+                else -> canvas.drawCircle(px, py, r/2, paint)
+            }
         }
     }
 }

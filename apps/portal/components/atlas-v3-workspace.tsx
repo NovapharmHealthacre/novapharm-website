@@ -1,5 +1,6 @@
 "use client";
 
+import { CreditCard, FlaskConical, Package, Pill, ShieldCheck, Stethoscope, TrendingUp, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
 import catalog from "../data/atlas-v3-catalog.json";
@@ -15,13 +16,56 @@ const blue = "#2546D8";
 const panel = { border: "1px solid #dedcd5", borderRadius: 16, padding: 18, minWidth: 0 } as const;
 const caption = { color: "#565b66", fontSize: 12, letterSpacing: "0.04em" } as const;
 
-function AtlasMap({ selected, compare, color, onSelect }: {
-  selected: string; compare: string | null; color: string; onSelect: (id: string) => void;
+const layerIcons = {
+  choropleth: TrendingUp, bubble: Pill, diamond: Stethoscope, bar: CreditCard,
+  network: Package, square: ShieldCheck, rings: FlaskConical, risk: TriangleAlert,
+};
+
+const layerGlyphs: Record<string, string> = {
+  choropleth: "Selected market boundary", bubble: "Demand research marker", diamond: "Device research marker",
+  bar: "Pricing research marker", network: "Supply research node", square: "Regulatory research marker",
+  rings: "Clinical research marker", risk: "Risk research marker",
+};
+
+function drawScopeMarker(ctx: CanvasRenderingContext2D, x: number, y: number, kind: string, color: string) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  switch (kind) {
+    case "diamond":
+      ctx.moveTo(0, -10); ctx.lineTo(10, 0); ctx.lineTo(0, 10); ctx.lineTo(-10, 0); ctx.closePath(); break;
+    case "bar":
+      ctx.rect(-4, -10, 8, 20); break;
+    case "square":
+      ctx.rect(-8, -8, 16, 16); break;
+    case "network":
+      ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.moveTo(-12, 0); ctx.lineTo(12, 0);
+      ctx.moveTo(0, -12); ctx.lineTo(0, 12); break;
+    case "rings":
+      ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.moveTo(6, 0); ctx.arc(0, 0, 6, 0, Math.PI * 2); break;
+    case "risk":
+      ctx.moveTo(0, -11); ctx.lineTo(10, 8); ctx.lineTo(-10, 8); ctx.closePath(); break;
+    case "bubble":
+      ctx.arc(0, 0, 10, 0, Math.PI * 2); break;
+    default:
+      ctx.arc(0, 0, 4, 0, Math.PI * 2); break;
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function AtlasMap({ selected, compare, color, kind, onSelect }: {
+  selected: string; compare: string | null; color: string; kind: string; onSelect: (id: string) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paths = useRef<{ id: string; path: Path2D }[]>([]);
   const [zoom, setZoom] = useState(1);
   const [night, setNight] = useState(false);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [expanded, setExpanded] = useState(false);
   const country = byId.get(selected);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -39,8 +83,8 @@ function AtlasMap({ selected, compare, color, onSelect }: {
       ctx.fillStyle = night ? "#142436" : "#e9f0f4";
       ctx.fillRect(0, 0, width, height);
       const scale = Math.min(width / 360, height / 180) * zoom;
-      const centerLon = zoom === 1 ? 0 : country?.lon ?? 0;
-      const centerLat = zoom === 1 ? 0 : country?.lat ?? 0;
+      const centerLon = (zoom === 1 ? 0 : country?.lon ?? 0) + pan.x;
+      const centerLat = (zoom === 1 ? 0 : country?.lat ?? 0) + pan.y;
       const project = (lon: number, lat: number): [number, number] =>
         [width / 2 + (lon - centerLon) * scale, height / 2 - (lat - centerLat) * scale];
       const nextPaths: { id: string; path: Path2D }[] = [];
@@ -55,22 +99,16 @@ function AtlasMap({ selected, compare, color, onSelect }: {
             path.closePath();
           }
         }
-        ctx.fillStyle = id === selected ? color : id === compare ? "#8297c0" : night ? "#354759" : "#d9dfd8";
-        ctx.strokeStyle = night ? "#637586" : "#ffffff";
-        ctx.lineWidth = 0.6;
+        ctx.fillStyle = id === selected && kind === "choropleth" ? color : id === compare ? "#8297c0" : night ? "#354759" : "#d9dfd8";
+        ctx.strokeStyle = id === selected ? color : night ? "#637586" : "#ffffff";
+        ctx.lineWidth = id === selected ? 1.5 : 0.6;
         ctx.fill(path, "evenodd");
         ctx.stroke(path);
         if (byId.has(id)) nextPaths.push({ id, path });
       }
       if (country) {
         const [x, y] = project(country.lon, country.lat);
-        ctx.beginPath();
-        ctx.arc(x, y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        drawScopeMarker(ctx, x, y, kind, color);
       }
       paths.current = nextPaths;
     };
@@ -78,17 +116,22 @@ function AtlasMap({ selected, compare, color, onSelect }: {
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [selected, compare, color, country, zoom, night]);
+  }, [selected, compare, color, kind, country, zoom, night, pan]);
   return <div style={{ ...panel, padding: 0, overflow: "hidden" }}>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 12, alignItems: "center" }}>
       <strong>Global geography</strong>
       <button type="button" onClick={() => setZoom((value) => Math.max(1, value / 1.5))} aria-label="Zoom out">−</button>
       <button type="button" onClick={() => setZoom((value) => Math.min(12, value * 1.5))} aria-label="Zoom in">+</button>
-      <button type="button" onClick={() => setZoom(1)}>World</button>
+      <button type="button" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>World</button>
+      <button type="button" aria-label="Pan west" onClick={() => setPan((p) => ({ ...p, x: Math.max(-180, p.x - 20 / zoom) }))}>West</button>
+      <button type="button" aria-label="Pan east" onClick={() => setPan((p) => ({ ...p, x: Math.min(180, p.x + 20 / zoom) }))}>East</button>
+      <button type="button" aria-label="Pan north" onClick={() => setPan((p) => ({ ...p, y: Math.min(90, p.y + 10 / zoom) }))}>North</button>
+      <button type="button" aria-label="Pan south" onClick={() => setPan((p) => ({ ...p, y: Math.max(-90, p.y - 10 / zoom) }))}>South</button>
+      <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Compact map" : "Expand map"}</button>
       <button type="button" aria-pressed={night} onClick={() => setNight(!night)}>Night geography</button>
     </div>
     <canvas ref={canvasRef} aria-label="Natural Earth country boundaries. Use country selector for keyboard access."
-      style={{ display: "block", width: "100%", height: "clamp(240px, 42vw, 520px)" }}
+      style={{ display: "block", width: "100%", height: expanded ? "clamp(320px, 72vh, 850px)" : "clamp(240px, 42vw, 520px)" }}
       onClick={(event) => {
         const canvas = event.currentTarget;
         const context = canvas.getContext("2d");
@@ -99,9 +142,9 @@ function AtlasMap({ selected, compare, color, onSelect }: {
         const match = paths.current.find(({ path }) =>
           context.isPointInPath(path, event.clientX - bounds.left, event.clientY - bounds.top, "evenodd"));
         context.restore();
-        if (match) onSelect(match.id);
+        if (match) { setPan({ x: 0, y: 0 }); onSelect(match.id); }
       }} />
-    <p style={{ ...caption, padding: "0 12px 10px" }}>Natural Earth · simplified boundaries. Colour identifies selection, not measured intensity. No patient or facility locations.</p>
+    <p style={{ ...caption, padding: "0 12px 10px" }}>Natural Earth · {layerGlyphs[kind]}. Equal-sized reference symbols identify research scope only, not observed values, supply flows or measured intensity. No patient or facility locations.</p>
   </div>;
 }
 
@@ -113,8 +156,12 @@ export function AtlasV3Workspace() {
   const [layerIndex, setLayerIndex] = useState(0);
   const [mode, setMode] = useState("Explore");
   const [comparison, setComparison] = useState("IND");
-  const [hypothesis, setHypothesis] = useState("");
-  const [action, setAction] = useState("");
+  const [workingNotes, setWorkingNotes] = useState<Record<string, { hypothesis: string; action: string; reviewed: string[] }>>({});
+  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null]);
+  const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
+  function updateNotes(patch: Partial<typeof notes>) {
+    setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
+  }
   const country = byId.get(selected);
   const layer = catalog.layers[layerIndex] ?? catalog.layers[0];
   const candidate = country ? sourceByCode.get(country.iso2) : undefined;
@@ -126,7 +173,7 @@ export function AtlasV3Workspace() {
   function exportBrief() {
     const brief = { product: "NovaPharm Atlas", status: "Research scope only; no verified market metric or recommendation",
       market: country?.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
-      evidenceRequired: layer?.drivers, hypothesis, nextAction: action };
+      evidenceRequired: layer?.drivers, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
     const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -166,12 +213,16 @@ export function AtlasV3Workspace() {
     <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       <legend style={{ ...caption, marginBottom: 8 }}>Intelligence layers</legend>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      {catalog.layers.map((item, index) => <button type="button" key={item.name} aria-pressed={layerIndex === index}
-        style={{ border: "1px solid #dedcd5", borderRadius: 8, padding: "10px 12px", background: layerIndex === index ? item.color : "#fff", color: layerIndex === index ? "#fff" : "#0b0b0e" }}
-        onClick={() => setLayerIndex(index)}>{item.name}</button>)}
+      {catalog.layers.map((item, index) => {
+        const LayerIcon = layerIcons[item.kind as keyof typeof layerIcons] ?? TrendingUp;
+        const active = layerIndex === index;
+        return <button type="button" key={item.name} aria-pressed={active}
+          style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, border: active ? "1px solid #0b0b0e" : "1px solid #dedcd5", borderRadius: 10, padding: "10px 13px", background: active ? "#0b0b0e" : "#fff", color: active ? "#fff" : "#0b0b0e", textAlign: "left", fontWeight: active ? 600 : 400 }}
+          onClick={() => setLayerIndex(index)}><LayerIcon aria-hidden="true" size={18} strokeWidth={1.6} />{item.name}</button>;
+      })}
       </div>
     </fieldset>
-    <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} onSelect={setSelected} />
+    <AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} />
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: 12 }}>
       <article style={panel}>
         <p style={caption}>{layer.name.toUpperCase()} / {country.region}</p>
@@ -198,9 +249,15 @@ export function AtlasV3Workspace() {
       <article style={panel}>
         <p style={{ ...caption, color: blue }}>PROJECT PANDORA / DECISION WORKSPACE</p>
         <h2>From insight to conviction.</h2>
-        <label style={{ display: "grid", gap: 6 }}>Working hypothesis<textarea value={hypothesis} onChange={(event) => setHypothesis(event.target.value)} maxLength={2000} rows={3} /></label>
-        <label style={{ display: "grid", gap: 6 }}>Next action<textarea value={action} onChange={(event) => setAction(event.target.value)} maxLength={2000} rows={3} /></label>
-        <p style={caption}>Notes are local to this view and not persisted. Export only non-sensitive research notes.</p>
+        <p>{country.name} · {therapy} · {layer.name}</p>
+        <label style={{ display: "grid", gap: 6 }}>Working hypothesis<textarea value={notes.hypothesis} onChange={(event) => updateNotes({ hypothesis: event.target.value })} maxLength={2000} rows={3} /></label>
+        <fieldset style={{ border: 0, margin: "12px 0", padding: 0 }}>
+          <legend>Evidence review checklist</legend>
+          <p style={caption}>{notes.reviewed.length} of {layer.drivers.length} topics self-reviewed. This is not evidence admission or independent verification.</p>
+          {layer.drivers.map((driver) => <label key={driver} style={{ display: "flex", alignItems: "center", gap: 8, paddingBlock: 6 }}><input type="checkbox" checked={notes.reviewed.includes(driver)} onChange={(event) => updateNotes({ reviewed: event.target.checked ? [...notes.reviewed, driver] : notes.reviewed.filter((item) => item !== driver) })} />{driver}</label>)}
+        </fieldset>
+        <label style={{ display: "grid", gap: 6 }}>Next action<textarea value={notes.action} onChange={(event) => updateNotes({ action: event.target.value })} maxLength={2000} rows={3} /></label>
+        <p style={caption}>Notes are scoped to the chosen market, therapy, layer and analysis mode; held in memory only. Export only non-sensitive research notes.</p>
         <button type="button" onClick={exportBrief}>Export research brief</button>
       </article>
     </div>
