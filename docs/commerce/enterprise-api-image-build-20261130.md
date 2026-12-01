@@ -1,0 +1,7 @@
+# Enterprise API staging image pipeline
+
+The private enterprise API image candidate passed an isolated GitHub Docker build, packaged synthetic startup and offline SDK import at commit 8961b2a84fb3aa47f48fc7da8ed2d3f5c3449a51. No production connection was exercised.
+
+AWS stack novapharm-staging-enterprise-api-codebuild was submitted on 30 November 2026; readback status: CREATE_IN_PROGRESS. The template alongside this document is the exact stack template. It provisions a manual-only CodeBuild project, separate source/build role and log group. It uses the existing GitHub CodeConnections repository, immutable encrypted staging API ECR repository and exact SHA, with an ancestor-of-main check. No frontend role expansion, webhook trigger, production data access, runtime task or DNS change. Start only after the exact source revision merges and all required checks pass. Verify digest, build logs and repository scan before promoting.
+
+This is not a running API. Live production needs the persistent approved enterprise database, workforce HTTPS callback and verified role assignment, isolated runtime and ingress, cost approval, monitoring, backups and acceptance. Current inspected eu-north-1 estate has no RDS instances, EFS filesystems, EC2 instances or running ECS tasks. Do not use synthetic SQLite as production data. Project creation does not start a build or an always-on compute workload; build minutes, image storage and logs may incur AWS usage charges.

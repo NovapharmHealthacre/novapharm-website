@@ -1,0 +1,22 @@
+# Separate private API candidate. Build only; no production configuration or data.
+FROM node:24-bookworm-slim AS builder
+WORKDIR /workspace
+COPY . .
+RUN npm ci --ignore-scripts
+RUN npm run build --workspace=@novapharm/api
+RUN node scripts/package-unified-estate.mjs --api-only
+RUN node scripts/test-unified-release-artifacts.mjs --api-only
+
+FROM node:24-bookworm-slim
+ARG SOURCE_SHA
+RUN printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$'
+LABEL org.opencontainers.image.revision="${SOURCE_SHA}" \
+      novapharm.release-gate="private-candidate-not-approved"
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4173 RETAIL_FULFILMENT_QUEUE_ENABLED=false
+WORKDIR /app
+COPY --from=builder --chown=node:node /workspace/artifacts/azure-release/api/ /app/
+USER node
+EXPOSE 4173
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:4173/api/health/live').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+CMD ["node","apps/api/dist/server.js"]
