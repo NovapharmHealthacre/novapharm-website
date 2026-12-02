@@ -1,0 +1,163 @@
+{
+  "schema": "novapharm.connective.valupak-online-ingredients.v1",
+  "scope": "Exact Robbie GTINs with independently matching manufacturer barcode and unit; online ingredient summaries only, not full label or authorisation",
+  "notRetailApproval": true,
+  "products": [
+    {
+      "gtin": "5024874015057",
+      "name": "Valupak Vitamin C - Chewable 80mg Tabs 60'S",
+      "pack": "60 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp057/",
+      "ingredientSummary": "Vitamin C including ascorbic acid and sodium ascorbate; sorbitol, maltodextrin, orange flavour, and the sweetener aspartame. Aspartame is a source of phenylalanine.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015064",
+      "name": "Valupak Vitamin B6 10mg Tabs 60'S",
+      "pack": "60 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp064/",
+      "ingredientSummary": "Vitamin B6 as pyridoxine hydrochloride with calcium carbonate, cellulose, magnesium stearate, and a hydroxypropyl methylcellulose-based coating.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015071",
+      "name": "Valupak Vitamin E 100iu Caps 30'S",
+      "pack": "30 CAPS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp071/",
+      "ingredientSummary": "Vitamin E as dl-alpha tocopheryl acetate, in a gelatin and glycerine capsule shell. Gelatin is animal-derived.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015088",
+      "name": "Valupak Selenium A, C & E Oad Tabs 30'S",
+      "pack": "30 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp088/",
+      "ingredientSummary": "Selenium from L-selenomethionine with vitamins A, C and E; the online formula also lists calcium carbonate, cellulose, silicon dioxide and magnesium stearate.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015101",
+      "name": "Valupak Calcium & Vitamin D 400mg Tabs 30'S",
+      "pack": "30 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp101/",
+      "ingredientSummary": "Calcium carbonate and vitamin D3 (cholecalciferol), with sucrose, peppermint flavour, citric acid, and anti-caking agents.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015347",
+      "name": "Valupak Folic Acid 400ug Tabs 90'S",
+      "pack": "90 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp347/",
+      "ingredientSummary": "Folic acid, dextrose, microcrystalline cellulose and magnesium stearate according to the current manufacturer online ingredient reference.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874015422",
+      "name": "Valupak Vitamin C 1000mg Tabs 20'S",
+      "pack": "20 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp422/",
+      "ingredientSummary": "Vitamin C as ascorbic acid with citric acid, bicarbonate and calcium carbonate, sorbitol, inulin, fruit flavours and the sweetener sucralose.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874016535",
+      "name": "Valupak Magnesium 187.5mg Tabs 30'S",
+      "pack": "30 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp535/",
+      "ingredientSummary": "Magnesium oxide with cellulose, magnesium stearate and silicon dioxide; the tablet coating includes calcium carbonate, hydroxypropyl methylcellulose and isomalt.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874016740",
+      "name": "Valupak Glucosamine & Chondroitin 400/100mg Tabs 30'S",
+      "pack": "30 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp740/",
+      "ingredientSummary": "Glucosamine sulphate sourced from crustaceans and chondroitin sulphate sourced from birds, with cellulose, dicalcium phosphate and tablet coating agents.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874016771",
+      "name": "Valupak Vitamin C - Chewable 500mg Tabs 30'S",
+      "pack": "30 TABS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp771/",
+      "ingredientSummary": "Vitamin C supplied as sodium ascorbate and ascorbic acid with sorbitol, orange flavour, magnesium stearate and the sweetener sucralose.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874017051",
+      "name": "Valupak Omega 3 Fish Oil (18:12) 1000mg Caps 90'S",
+      "pack": "90 CAPS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp051/",
+      "ingredientSummary": "Fish body oil in a gelatin and glycerine capsule shell. Contains fish; the manufacturer identifies gelatin without verifying its animal source.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874030579",
+      "name": "Valupak Glucosamine & Chondroitin 400/100mg Caps 30'S",
+      "pack": "30 CAPS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp579/",
+      "ingredientSummary": "Glucosamine sulphate from crustaceans and chondroitin sulphate from avian sources, with cellulose, magnesium stearate and a gelatin capsule shell.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    },
+    {
+      "gtin": "5024874032221",
+      "name": "Valupak Vitamin D3 1000iu Caps 30'S",
+      "pack": "30 CAPS",
+      "manufacturerUrl": "https://valupak.co.uk/product/vp221/",
+      "ingredientSummary": "Vitamin D3 as cholecalciferol with maltodextrin, cellulose, hydroxypropyl methylcellulose capsule material, magnesium stearate and silicon dioxide.",
+      "reviewedOn": "2026-11-29",
+      "manufacturerBarcodeAndPackMatched": true,
+      "currentPhysicalPackLabelVerified": false,
+      "mandatoryDirectionsAndWarningsVerified": false,
+      "retailOfferApproved": false
+    }
+  ]
+}

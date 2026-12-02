@@ -187,7 +187,7 @@
       "Type": "AWS::Lambda::Function",
       "Properties": {
         "FunctionName": "novapharm-production-contact-intake",
-        "Runtime": "nodejs22.x",
+        "Runtime": "nodejs24.x",
         "Handler": "index.handler",
         "Role": {
           "Fn::GetAtt": [

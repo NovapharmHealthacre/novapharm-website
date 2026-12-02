@@ -1,0 +1,134 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "One-off private acceptance task only. No ECS service, public ingress, database writes or customer sessions.",
+  "Resources": {
+    "AcceptanceLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/ecs/novapharm-staging-enterprise-api-acceptance",
+        "RetentionInDays": 7
+      }
+    },
+    "ExecutionRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ecs-tasks.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": "250675045172"
+                },
+                "ArnLike": {
+                  "aws:SourceArn": "arn:aws:ecs:eu-north-1:250675045172:*"
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "PullOnlyStagingApiAndWriteAcceptanceLogs",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "ecr:GetAuthorizationToken",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:BatchCheckLayerAvailability",
+                    "ecr:BatchGetImage",
+                    "ecr:GetDownloadUrlForLayer"
+                  ],
+                  "Resource": "arn:aws:ecr:eu-north-1:250675045172:repository/novapharm/staging/api"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "${AcceptanceLogs.Arn}:*"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "AcceptanceTask": {
+      "Type": "AWS::ECS::TaskDefinition",
+      "Properties": {
+        "Family": "novapharm-staging-enterprise-api-acceptance",
+        "RequiresCompatibilities": [
+          "FARGATE"
+        ],
+        "NetworkMode": "awsvpc",
+        "Cpu": "256",
+        "Memory": "512",
+        "ExecutionRoleArn": {
+          "Fn::GetAtt": [
+            "ExecutionRole",
+            "Arn"
+          ]
+        },
+        "TaskRoleArn": "arn:aws:iam::250675045172:role/novapharm-production-retail-fulfilment-api-task",
+        "RuntimePlatform": {
+          "CpuArchitecture": "X86_64",
+          "OperatingSystemFamily": "LINUX"
+        },
+        "ContainerDefinitions": [
+          {
+            "Name": "acceptance",
+            "Image": "250675045172.dkr.ecr.eu-north-1.amazonaws.com/novapharm/staging/api@sha256:9e407e8c3ac58e2119dfb44b6740af960858c8bbbe77f1fac3a24b6300cb01b7",
+            "Essential": true,
+            "EntryPoint": [
+              "node"
+            ],
+            "Command": [
+              "--input-type=module",
+              "-e",
+              "import assert from \"node:assert/strict\";import {createRetailFulfilmentTransport} from \"./src/core/retail-fulfilment-aws-transport.mjs\";import {readRetailFulfilmentQueue} from \"./src/core/retail-fulfilment-read-model.mjs\";const t=createRetailFulfilmentTransport();assert.equal(t.enabled,true);await assert.rejects(readRetailFulfilmentQueue({userId:\"isolated-acceptance\",accessScopes:[\"customer\"]},t),e=>e.statusCode===403);const result=await readRetailFulfilmentQueue({userId:\"isolated-acceptance\",accessScopes:[\"employee\"]},t);assert.equal(result.state,\"observed\",\"Dedicated ECS role query not verified\");console.log(JSON.stringify({status:\"retail_queue_workload_acceptance_passed\",state:result.state,rowCount:result.rows.length,truncated:result.truncated,customerDenied:true,noWrites:true}));"
+            ],
+            "Environment": [
+              {
+                "Name": "RETAIL_FULFILMENT_QUEUE_ENABLED",
+                "Value": "true"
+              }
+            ],
+            "ReadonlyRootFilesystem": true,
+            "LogConfiguration": {
+              "LogDriver": "awslogs",
+              "Options": {
+                "awslogs-group": {
+                  "Ref": "AcceptanceLogs"
+                },
+                "awslogs-region": "eu-north-1",
+                "awslogs-stream-prefix": "acceptance"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "TaskDefinitionArn": {
+      "Value": {
+        "Ref": "AcceptanceTask"
+      }
+    }
+  }
+}

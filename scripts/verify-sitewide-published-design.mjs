@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { LIVE_ORIGIN, verifyPublishedHtml, PUBLIC_ROUTES } from "./verify-public-brand-source-live.mjs";
+import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
 
 const products = [
   "artoflex-90-tablets", "collagen-complex-90-tablets", "collagen-gold-30-sachets",
@@ -94,7 +95,9 @@ for (let i = 0; i < routes.length; i += 5) {
     try {
       const html = route === "/" ? home : await get(route);
       const errors = verifyPublishedHtml(html, route, source);
-      if (route !== "/legal/accessibility/" &&
+      if (route === "/technology/" && html.includes('data-intelligence-design="v7-final"')) {
+        verifyV7Canonical(html, source);
+      } else if (route !== "/legal/accessibility/" &&
           ((html.match(/<header class="site-header npd-header"/g) || []).length !== 1 ||
            (html.match(/<footer class="site-footer npd-footer"/g) || []).length !== 1))
         errors.push("Shared header/footer missing or duplicated");
