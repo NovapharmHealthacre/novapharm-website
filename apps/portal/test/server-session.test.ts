@@ -4,6 +4,7 @@ import test from "node:test";
 import { resolvePortalView } from "../data/routes";
 import type { PortalUser } from "../lib/gateway";
 import { sessionDecision, verifiedPortalSession } from "../lib/server-session";
+import { trustedPortalApiOrigin } from "../lib/api-origin";
 
 const cookieValue = "session-identifier-12345." + "a".repeat(64);
 const user: PortalUser = {
@@ -169,4 +170,39 @@ test("Science research route inherits board-only verified session gate", () => {
   assert.equal(sessionDecision(science, user), "allow");
   assert.equal(sessionDecision(science, { ...user, accessScopes: ["admin"] }), "allow");
   assert.equal(sessionDecision(science, { ...user, mustChangePassword: true }), "change-password");
+});
+
+test("dedicated Intelligence BFF and session lookup require explicit identical internal and approved origins", async () => {
+  const approved = "https://api-intelligence.novapharmhealthcare.com";
+  const env = {
+    PORTAL_ORIGIN: "https://intelligence.novapharmhealthcare.com",
+    NPI_PRIVATE_API_PILOT: "true",
+    INTERNAL_API_ORIGIN: approved,
+    APPROVED_INTELLIGENCE_API_ORIGIN: approved,
+  };
+  const options = { production: true, validationMode: false, environment: env };
+  assert.equal(trustedPortalApiOrigin(approved, options), approved);
+  let calls = 0;
+  const fetchImpl: typeof fetch = async () => { calls++; return Response.json({ user }); };
+  for (const [origin, patch] of [
+    [approved, { INTERNAL_API_ORIGIN: undefined }],
+    [approved, { APPROVED_INTELLIGENCE_API_ORIGIN: undefined }],
+    [approved, { INTERNAL_API_ORIGIN: "https://another.novapharmhealthcare.com" }],
+    [approved, { NPI_PRIVATE_API_PILOT: "yes" }],
+    ["https://portal.novapharmhealthcare.com", {}],
+    ["https://evil.example", {}],
+    [approved + "/path", {}],
+    ["https://user:password@api-intelligence.novapharmhealthcare.com", {}],
+  ] as const) {
+    const environment = { ...env, ...patch };
+    assert.equal(trustedPortalApiOrigin(origin, { ...options, environment }), null);
+    assert.equal(await verifiedPortalSession({ cookieValue, apiOrigin: origin, production: true, validationMode: false, environment, fetchImpl }), null);
+  }
+  assert.equal(calls, 0);
+  assert.deepEqual(await verifiedPortalSession({ cookieValue, apiOrigin: approved, production: true, validationMode: false, environment: env, fetchImpl }), user);
+  assert.equal(calls, 1);
+  assert.equal(trustedPortalApiOrigin(approved, { ...options, environment: { ...env, NPI_PRIVATE_API_PILOT: undefined, INTERNAL_API_ORIGIN: undefined } }), null);
+  assert.equal(trustedPortalApiOrigin(approved, { ...options, validationMode: true }), null);
+  assert.equal(trustedPortalApiOrigin("https://user:pass@example.invalid", { production: true, validationMode: false, environment: {} }), null);
+  assert.equal(trustedPortalApiOrigin("http://example.invalid", { production: false, validationMode: false, environment: {} }), null);
 });
