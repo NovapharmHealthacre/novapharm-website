@@ -461,15 +461,43 @@
       "name": "Nutraxin Men's Multivitamin Complex",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "Both publishers declare per two tablets; actual UK label required",
       "formulation": [
         {
           "name": "Vitamin A (beta-carotene)",
-          "amount": "66 µg"
+          "amount": "Under review"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "38 mg"
+          "name": "Vitamin B1",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B2",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B3",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "100 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "20 µg"
         },
         {
           "name": "Vitamin C",
@@ -477,23 +505,79 @@
         },
         {
           "name": "Vitamin D",
-          "amount": "400 IU"
+          "amount": "400 IU (10 µg)"
         },
         {
           "name": "Vitamin E",
+          "amount": "10 mg (publisher-declared mass)"
+        },
+        {
+          "name": "Choline",
+          "amount": "13.5 mg"
+        },
+        {
+          "name": "Inositol",
+          "amount": "33 mg"
+        },
+        {
+          "name": "Copper",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Zinc",
+          "amount": "15 mg"
+        },
+        {
+          "name": "Calcium",
+          "amount": "280 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "30 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "600 µg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "20 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "70 µg"
+        },
+        {
+          "name": "Alpha-lipoic acid",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Bilberry extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Green tea extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Tomato extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Panax ginseng extract",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Saw palmetto extract",
           "amount": "10 mg"
         },
         {
-          "name": "Mineral complex",
-          "amount": "269 mg"
+          "name": "Pumpkin seed extract",
+          "amount": "10 mg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "46.5 mg"
-        },
-        {
-          "name": "Botanical and antioxidant blend",
-          "amount": "91 mg"
+          "name": "Nettle root extract",
+          "amount": "40 mg"
         }
       ],
       "cataloguePage": 6,
@@ -502,7 +586,7 @@
       "imageSha256": "d1f1913c410e341f094ed377573e30d48aaf391a1b23cae8e80050e5fe43ab57",
       "altText": "Nutraxin Men's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading contains a spelling error; public name is normalised without altering the supplied pack artwork."
+        "Both publishers declare two tablets per serving. The catalogue vitamin A value of 66 µg conflicts with the UK publisher beta-carotene notation 1000 IU (0.66 mg) and Turkish publisher 1000 IU (0.68 mg); vitamin A equivalence remains unresolved. Calcium 280 mg agrees, but the UK nutrient table names calcium sulphate and Turkish table calcium carbonate. The UK publisher repeats bilberry 2 mg; Turkish publisher and exact-GTIN retailer list it once. Retain one provisional bilberry entry; verify actual UK pack before release. Vitamin E mass agrees, but IU equivalence requires review. Grouped catalogue figures are retained in the audit record. Full ingredients, allergens, botanical specifications, green tea caffeine and EGCG, medication interactions, time-release evidence and safety warnings require actual UK pack review. Public name remains normalised without altering artwork."
       ]
     },
     {
