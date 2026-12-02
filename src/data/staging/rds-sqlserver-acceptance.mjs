@@ -5,8 +5,8 @@ import { pathToFileURL } from "node:url";
 import { AzureSqlProvider } from "../providers/azure-sql.mjs";
 
 export const database = "novapharm_rds_acceptance";
-const pilot = "novapharm-staging-enterprise-database-pilot";
-const restore = "novapharm-staging-enterprise-database-restore";
+const pilot = "novapharm-staging-enterprise-database-pilot-v2";
+const restore = "novapharm-staging-enterprise-database-restore-v2";
 const migrator = "np_acceptance_migrator";
 const runtime = "np_acceptance_runtime";
 const caPath = "/app/trust/eu-north-1-bundle.pem";
@@ -18,13 +18,14 @@ const expiry = new Date("2026-12-02T00:00:00.000Z");
 const digest = input => createHash("sha256").update(input).digest("hex");
 const replayHash = digest(fixtureId);
 const stages = new Set(["bootstrap", "migrate", "seed", "readback", "restore"]);
+const stageMinutes = { bootstrap: 75, migrate: 65, seed: 55, readback: 10, restore: 10 };
 
 export function target(mode, env, now = Date.now()) {
   assert.ok(stages.has(mode), "Unrecognised acceptance stage");
   assert.equal(env.NP_RDS_ACCEPTANCE_SCOPE, "eu-north-1/synthetic-only");
   assert.match(env.NP_RDS_SOURCE_SHA ?? "", /^[a-f0-9]{40}$/);
   const deadline = Date.parse(env.NP_RDS_STOP_BEFORE_UTC);
-  assert.ok(Number.isFinite(deadline) && deadline - now > 10 * 60_000 &&
+  assert.ok(Number.isFinite(deadline) && deadline - now >= stageMinutes[mode] * 60_000 &&
     deadline - now <= 6 * 60 * 60_000, "Acceptance deadline is outside the bounded pilot window");
   const name = mode === "restore" ? restore : pilot;
   const prefix = new RegExp("^" + name + "\\.[a-z0-9]+\\.eu-north-1\\.rds\\.amazonaws\\.com$");
