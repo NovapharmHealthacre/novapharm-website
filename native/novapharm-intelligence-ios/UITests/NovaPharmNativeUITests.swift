@@ -80,7 +80,22 @@ final class NovaPharmNativeUITests: XCTestCase {
         search.typeText("Algeria")
         let count = app.descendants(matching: .any)["novapharm.countries.count"]
         XCTAssertTrue(count.waitForExistence(timeout: 15))
-        XCTAssertTrue(count.label.contains("1"), "Algeria search must return a single scope")
+        // LabeledContent may expose its count as a value or in the combined label.
+        // Wait for an exact numeric token, never a substring of 101 or 10.
+        let oneResult = NSPredicate { _, _ in
+            guard count.exists else { return false }
+            if let value = count.value as? String, !value.isEmpty {
+                let numbers = value.split(whereSeparator: { !$0.isNumber }).map(String.init)
+                if !numbers.isEmpty { return numbers == ["1"] }
+            }
+            let numbers = count.label.split(whereSeparator: { !$0.isNumber }).map(String.init)
+            return numbers == ["1"]
+        }
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: oneResult, object: nil)], timeout: 15),
+            .completed,
+            "Algeria search must return exactly one scope"
+        )
         search.typeText("\n")
         let algeria = app.buttons["novapharm.country.DZ"]
         XCTAssertTrue(algeria.waitForExistence(timeout: 15))
