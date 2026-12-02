@@ -14,7 +14,13 @@ type Shape = readonly [string, string, readonly (readonly Ring[])[]];
 const geography = rawGeography as unknown as readonly Shape[];
 const countries = catalog.countries;
 const byId = new Map(countries.map((country) => [country.id, country]));
-const sourceByCode = new Map(globalRegister.markets.map(market => [market.iso2, {candidateSourceCount:market.nationalSourceIds.length,candidateSources:globalRegister.sources.filter(source=>market.nationalSourceIds.includes(source.id)).map(source=>({candidateKey:source.id,provider:source.publisher}))}]));
+const sourceByCode = new Map(globalRegister.markets.map(market => {
+  const nationalIds: readonly string[] = market.nationalSourceIds;
+  return [market.iso2, {
+    candidateSourceCount: nationalIds.length,
+    candidateSources: globalRegister.sources.filter(source => nationalIds.includes(source.id)).map(source => ({ candidateKey: source.id, provider: source.publisher })),
+  }] as const;
+}));
 const blue = "#2546D8";
 const panel = { border: "1px solid #dedcd5", borderRadius: 16, padding: 18, minWidth: 0 } as const;
 const caption = { color: "#565b66", fontSize: 12, letterSpacing: "0.04em" } as const;
