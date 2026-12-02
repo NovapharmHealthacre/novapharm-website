@@ -85,6 +85,13 @@ struct AtlasV3View: View {
     @State private var showTherapies = false
     @State private var hypothesis = ""
     @State private var nextAction = ""
+    @State private var reviewed = Set<String>()
+    @State private var night = false
+    @State private var overlay = true
+    #if canImport(GoogleMaps)
+    @State private var embeddedMaps = false
+    #endif
+    @Environment(\.openURL) private var openURL
     private let accent = Color(red: 37.0 / 255, green: 70.0 / 255, blue: 216.0 / 255)
 
     var body: some View {
@@ -94,8 +101,8 @@ struct AtlasV3View: View {
                 let layer = catalog.layers[layerIndex]
                 VStack(alignment: .leading, spacing: 18) {
                     Text("ATLAS / GLOBAL HEALTHCARE INTELLIGENCE").font(.caption.weight(.semibold)).foregroundStyle(accent)
-                    Text("Intelligence, in perspective.").font(.largeTitle.weight(.semibold))
-                    Text("Research preview · No verified global market metrics or live pharmaceutical feeds.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("The world, in perspective.").font(.largeTitle.weight(.semibold))
+                    Text("MAPS EDITION · Evidence-only research. No verified global market metrics or live pharmaceutical feeds.").font(.subheadline).foregroundStyle(.secondary)
                     Button { showCountries = true } label: {
                         VStack(alignment: .leading) {
                             Text("Country or territory · \(catalog.countries.count)").font(.caption).foregroundStyle(.secondary)
@@ -119,6 +126,23 @@ struct AtlasV3View: View {
                         Button("World") { zoom = 1 }
                         Button("Zoom in") { zoom = min(12, zoom * 1.5) }
                     }.buttonStyle(.bordered)
+                    HStack {
+                        Toggle("Night", isOn: $night)
+                        Toggle("Overlay", isOn: $overlay)
+                    }.toggleStyle(.button)
+                    Button("Market detail") { zoom = 4 }.buttonStyle(.bordered)
+                    Button("Explore in Google Maps") {
+                        var target = URLComponents(string: "https://www.google.com/maps/search/")
+                        target?.queryItems = [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "query", value: "\(country.lat),\(country.lon)")]
+                        if let url = target?.url { openURL(url) }
+                    }.buttonStyle(.bordered)
+                    #if canImport(GoogleMaps)
+                    Button("Open embedded Google Maps") { embeddedMaps = true }.buttonStyle(.bordered)
+                    .sheet(isPresented: $embeddedMaps) {
+                        AtlasGoogleMapsSheet(name: country.name, latitude: country.lat, longitude: country.lon)
+                    }
+                    #endif
+                    Text("External Maps opens the public country reference coordinate only. No device location requested.").font(.caption).foregroundStyle(.secondary)
                     Text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.").font(.caption).foregroundStyle(.secondary)
                     Divider()
                     Label(layer.name.uppercased(), systemImage: layer.symbol).font(.caption.weight(.semibold)).symbolRenderingMode(.monochrome).foregroundStyle(accent)
@@ -132,10 +156,25 @@ struct AtlasV3View: View {
                     Divider()
                     Text("PANDORA / DECISION WORKSPACE").font(.caption).foregroundStyle(accent)
                     Text("From insight to conviction.").font(.title2.weight(.semibold))
+                    Text("01 / Frame").font(.headline)
                     TextField("Working hypothesis", text: $hypothesis, axis: .vertical).textFieldStyle(.roundedBorder)
+                    Text("02 / Investigate").font(.headline)
+                    ForEach(layer.drivers, id: \.self) { driver in
+                        Button {
+                            if reviewed.contains(driver) { reviewed.remove(driver) } else { reviewed.insert(driver) }
+                        } label: { Label(driver, systemImage: reviewed.contains(driver) ? "checkmark.circle.fill" : "circle") }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(reviewed.contains(driver) ? .isSelected : [])
+                    }
+                    ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
+                    Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                    Text("03 / Decide · Evidence not admitted").font(.headline)
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)
                 }.padding()
+                .onChange(of: countryID) { _, _ in resetDecision() }
+                .onChange(of: therapy) { _, _ in resetDecision() }
+                .onChange(of: layerIndex) { _, _ in resetDecision() }
                 .sheet(isPresented: $showCountries) {
                     NavigationStack {
                         List(catalog.countries.filter { countryQuery.isEmpty || ($0.name + " " + $0.id + " " + $0.iso2 + " " + $0.aliases).localizedCaseInsensitiveContains(countryQuery) }) { item in
@@ -158,6 +197,8 @@ struct AtlasV3View: View {
         }.navigationTitle("Atlas")
     }
 
+    private func resetDecision() { hypothesis = ""; nextAction = ""; reviewed.removeAll() }
+
     private func map(country: AtlasCountry, layer: AtlasLayer) -> some View {
         Canvas { context, size in
             let scale = min(size.width / 360, size.height / 180) * zoom
@@ -178,13 +219,13 @@ struct AtlasV3View: View {
                     }
                 }
                 let selected = shape.id == country.id
-                context.fill(path, with: .color(selected && layer.kind == "choropleth" ? layer.mapColor : Color(red: 0.80, green: 0.84, blue: 0.80)), style: FillStyle(eoFill: true))
-                context.stroke(path, with: .color(selected ? layer.mapColor : .white), lineWidth: selected ? 1.5 : 0.5)
+                context.fill(path, with: .color(overlay && selected && layer.kind == "choropleth" ? layer.mapColor : (night ? Color(red: 0.22, green: 0.29, blue: 0.36) : Color(red: 0.80, green: 0.84, blue: 0.80))), style: FillStyle(eoFill: true))
+                context.stroke(path, with: .color(overlay && selected ? layer.mapColor : (night ? .gray : .white)), lineWidth: selected ? 1.5 : 0.5)
             }
             let point = project(country.lon, country.lat)
             let marker = scopeMarker(kind: layer.kind, at: point)
-            context.stroke(marker, with: .color(layer.mapColor), lineWidth: 2)
-        }.frame(height: 280).background(Color(red: 0.91, green: 0.94, blue: 0.96)).clipShape(RoundedRectangle(cornerRadius: 12))
+            if overlay { context.stroke(marker, with: .color(layer.mapColor), lineWidth: 2) }
+        }.frame(height: 280).background(night ? Color(red: 0.08, green: 0.14, blue: 0.21) : Color(red: 0.91, green: 0.94, blue: 0.96)).clipShape(RoundedRectangle(cornerRadius: 12))
             .accessibilityLabel("Country reference map. Selected: " + country.name + ". Layer: " + layer.name + ". Not a measured value.")
     }
 

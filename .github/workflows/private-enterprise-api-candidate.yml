@@ -27,6 +27,8 @@ jobs:
           test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' novapharm-enterprise-api:candidate)" = "$EXPECTED_SHA"
           test "$(docker inspect --format '{{index .Config.Labels "novapharm.release-gate"}}' novapharm-enterprise-api:candidate)" = private-candidate-not-approved
           test "$(docker inspect --format '{{.Config.User}}' novapharm-enterprise-api:candidate)" = node
+          test "$(docker run --rm --network none --entrypoint cat novapharm-enterprise-api:candidate /app/trust/source-sha)" = "$EXPECTED_SHA"
+          docker run --rm --network none --entrypoint node novapharm-enterprise-api:candidate --check /app/src/data/staging/rds-sqlserver-acceptance.mjs
           docker run --rm --network none --entrypoint node novapharm-enterprise-api:candidate --input-type=module -e 'import {DynamoDBClient,QueryCommand} from "@aws-sdk/client-dynamodb"; if(!DynamoDBClient||!QueryCommand||process.env.RETAIL_FULFILMENT_QUEUE_ENABLED!=="false")process.exit(1)'
           docker image inspect novapharm-enterprise-api:candidate --format 'Candidate image ID: {{.Id}}'
           echo "Build only. No push, cloud credentials, DNS, real data or deployment."
