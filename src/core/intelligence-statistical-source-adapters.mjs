@@ -70,8 +70,9 @@ export function createStatisticalReader({authorize,transport=globalThis.fetch,no
   if(!id(tenantId))deny();
   const plan=planStatisticalRead({adapterId,iso2,from,to});
   const scope={sourceId:plan.sourceId,tenantId,country:iso2,domain:plan.domain,purpose:"internal-evaluation"};
+  const permitBefore=await authorize({...scope});
   const before=now();
-  const grant=assertInternalEvaluationPermit({...scope,permit:await authorize({...scope}),now:before});
+  const grant=assertInternalEvaluationPermit({...scope,permit:permitBefore,now:before});
   const response=await transport(plan.url,{method:"GET",redirect:"error",cache:"no-store",credentials:"omit",headers:{accept:"application/json"},signal:AbortSignal.timeout(6000)});
   const raw=await bounded(response),completed=now();
   if(!Number.isSafeInteger(completed)||completed<before||completed>=Date.parse(grant.validUntil))deny();
