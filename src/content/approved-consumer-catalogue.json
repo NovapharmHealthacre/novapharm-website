@@ -1374,5 +1374,21 @@
     "identityConfirmed": true,
     "imageRightsConfirmed": true,
     "publicListingApproved": true
+  },
+  {
+    "ean": "5021265251858",
+    "category": "Baby Vitamins",
+    "description": "Strawberry-flavoured iron, vitamin C and zinc food supplement drops for babies aged 4–24 months. 30ml. UK manufacturer: Vitabiotics Ltd, 1 Apsley Way, London NW2 7HF, United Kingdom.",
+    "ingredients": "Glucose syrup; cane sugar; water; glycerin; iron (ferrous sulphate); vitamin C (ascorbic acid); zinc (zinc sulphate); natural flavouring; acidity regulators (sodium citrate, sodium bicarbonate, citric acid); preservative (potassium sorbate). Per daily 1ml: vitamin C 12mg (15% NRV); iron 6mg (43% NRV); zinc 1.5mg (15% NRV).",
+    "directions": "For babies aged 4–24 months, give 0.5ml twice daily using the supplied measuring syringe. Shake bottle well, insert syringe and invert bottle, draw to the 0.5ml mark and carefully give the drops onto the tongue. For babies up to six months, deliver drop by drop onto the nipple or bottle teat and allow the baby to suckle each drop. Rinse and dry syringe after use; do not steam sterilise. Retain carton and follow supplied pack directions. Do not exceed stated dose.",
+    "warnings": "Made at a site that may handle NUTS. Excess iron can harm very young children; do not combine with other iron-containing supplements. Seek medical or pharmacy advice if the child is under medical supervision, has epilepsy, haemochromatosis, food allergies or ingredient allergies. Supplements must not replace a varied balanced diet and healthy lifestyle. Do not use if seal is broken; keep cap tightly closed, avoid contact with fabrics, store dry below 25°C out of sight and reach of children, refrigerate after opening and use within three months.",
+    "brand": "VITABIOTICS",
+    "name": "Feroglobin Baby Drops",
+    "pack": "30ml",
+    "productClass": "food_supplement",
+    "image": "/assets/media/products/connective/5021265251858/front-800.webp",
+    "identityConfirmed": true,
+    "imageRightsConfirmed": true,
+    "publicListingApproved": true
   }
 ]
