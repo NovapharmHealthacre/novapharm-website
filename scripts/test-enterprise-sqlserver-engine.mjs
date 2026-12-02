@@ -134,7 +134,9 @@ try {
     options: { encrypt: true, trustServerCertificate: true, abortTransactionOnError: true },
   });
   await acceptanceBootstrap(sql, loopback("sa", adminPassword, "master"), acceptanceEnv);
-  const manifest = await migrationManifest();
+  const manifest = await migrationManifest({ disposableCiWmsMigration: true });
+  assert.deepEqual(manifest.map(([name]) => name), expected);
+  await assert.rejects(migrationManifest(), { code: "ERR_ASSERTION" });
   const migrationOptions = loopback("np_acceptance_migrator", acceptanceEnv.NP_RDS_MIGRATOR_PASSWORD);
   await acceptanceMigrate(sql, migrationOptions, manifest);
   await assert.rejects(acceptanceMigrate(sql, migrationOptions, manifest), { code: "ERR_ASSERTION" });
