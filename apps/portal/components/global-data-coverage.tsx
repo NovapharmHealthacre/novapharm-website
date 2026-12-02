@@ -15,7 +15,7 @@ export function GlobalDataCoverage({ iso2 }: { iso2: string }) {
     <p>250 geographical markets · 160 candidate sources · 30 domains · 7,500 research requirements. No live coverage is inferred.</p>
     <label htmlFor={selectId}>Data domain</label><select id={selectId} value={domain} onChange={e=>setDomain(e.target.value)}>{register.domains.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>
     <p>{selected.requiredFields}</p><p>Rights: not reviewed · Ingestion: not tested · Platform acceptance: not verified.</p>
-    <p>National publisher discovery: {market.nationalSourceIds.length?market.nationalSourceIds.length+" candidates":"Authority discovery required"}. Jurisdiction route: {market.discovery}; no inherited rights.</p>
+    <p>National publisher discovery: {market.nationalSourceIds.length?`${market.nationalSourceIds.length} candidates`:"Authority discovery required"}. Jurisdiction route: {market.discovery}; no inherited rights.</p>
     <ul>{candidates.map(s=><li key={s.id}>{s.publisher} · {s.scope} · {s.mode} · not admitted</li>)}</ul>
     <p>Candidate references do not establish availability, applicable national coverage, licence or customer access.</p>
   </article>;
