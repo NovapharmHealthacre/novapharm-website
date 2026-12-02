@@ -1,0 +1,92 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-12-01",
+  "status": "MANUFACTURER_REVIEWED_PENDING_PUBLICATION_AND_PAYMENT",
+  "scope": "Exact GTIN/pack from Robbie; first-party UK manufacturer current ingredient, nutrient, directions and warnings; independently matched exact GTIN where available. Owner-authorised stored original front photos manually inspected. Physical/side label not inspected; current online formula used. Separate live deployment and payment admission required.",
+  "physicalCurrentUKPackInspected": false,
+  "products": [
+    {
+      "gtin": "5060149820094",
+      "name": "Sambucol Black Elderberry Liquid Extract Immuno Forte",
+      "pack": "120ml",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-immuno-forte-liquid",
+      "independentGtinPackSourceUrl": "https://www.boots.com/sambucol-black-elderberry-liquid-extract-immuno-forte-formula-120-ml-10060181",
+      "image": "/assets/media/products/connective/5060149820094/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5060216560151",
+      "name": "Sambucol Black Elderberry Original Liquid 120ml",
+      "pack": "120ML",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-original-120ml",
+      "independentGtinPackSourceUrl": "https://www.chemist.net/sambucol-black-elderberry-original-liquid-120ml-pd-20395",
+      "image": "/assets/media/products/connective/5060216560151/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5060216560724",
+      "name": "Sambucol Extra Defence",
+      "pack": "120ml",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-extra-defence-liquid-120ml",
+      "independentGtinPackSourceUrl": "https://sianwholesale.com/sambucol-extra-defence-liquid-120ml.html",
+      "image": "/assets/media/products/connective/5060216560724/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5060216560779",
+      "name": "Sambucol Immuno Forte 30 Capsules",
+      "pack": "30 CAPS",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-immuno-forte-capsules-30s",
+      "independentGtinPackSourceUrl": "https://www.qogita.com/brands/sambucol/",
+      "image": "/assets/media/products/connective/5060216560779/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5060216561318",
+      "name": "Sambucol Kids Teddies 60 Tablets",
+      "pack": "60 TABS",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-kids-chewable-teddies-60s",
+      "independentGtinPackSourceUrl": "https://navera.co.uk/products/sambucol-teddies-60-pieces",
+      "image": "/assets/media/products/connective/5060216561318/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5021265246342",
+      "name": "Wellbaby Vitamin D Drops",
+      "pack": "30ml",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellbaby-vitamin-d-drops",
+      "independentGtinPackSourceUrl": "https://www.vitabiotics.com/products/wellbaby-vitamin-d-drops",
+      "image": "/assets/media/products/connective/5021265246342/front-800.webp",
+      "frontProductMatch": true,
+      "ownerImageRightsAttested": true,
+      "manufacturerOnlineLabelReviewed": true,
+      "vatBasisPoints": 2000,
+      "customerPaymentOfferAdmitted": false
+    }
+  ],
+  "excludedConflictingPack": {
+    "gtin": "5060149820544",
+    "reason": "Stored Sambucol Kids Liquid front photograph states ages 1-12 while current UK manufacturer online directions say ages 3-12; exact delivered pack version remains unresolved."
+  },
+  "vatAuthority": "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960"
+}

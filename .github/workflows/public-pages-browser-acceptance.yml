@@ -39,6 +39,13 @@ on:
       - scripts/managed-contact-layout.mjs
       - scripts/test-managed-contact-layout-browser.mjs
       - scripts/test-intelligence-accessibility-browser.mjs
+      - scripts/test-intelligence-v7-browser.mjs
+      - scripts/promote-intelligence-v7.mjs
+      - scripts/verify-intelligence-v7-publication.mjs
+      - technology/v7/**
+      - assets/css/intelligence-v7.css
+      - assets/js/intelligence-v7*.js
+      - assets/media/intelligence-v7/**
       - assets/js/intelligence-workspace-*.js
       - scripts/test-public-sitemap-geometry.mjs
       - package.json
@@ -82,6 +89,13 @@ on:
       - scripts/managed-contact-layout.mjs
       - scripts/test-managed-contact-layout-browser.mjs
       - scripts/test-intelligence-accessibility-browser.mjs
+      - scripts/test-intelligence-v7-browser.mjs
+      - scripts/promote-intelligence-v7.mjs
+      - scripts/verify-intelligence-v7-publication.mjs
+      - technology/v7/**
+      - assets/css/intelligence-v7.css
+      - assets/js/intelligence-v7*.js
+      - assets/media/intelligence-v7/**
       - assets/js/intelligence-workspace-*.js
       - scripts/test-public-sitemap-geometry.mjs
       - package.json

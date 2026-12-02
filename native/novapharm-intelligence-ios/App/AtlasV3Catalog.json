@@ -1,0 +1,2431 @@
+{
+  "schema": "novapharm.atlas.design-scope.v3",
+  "geographyAttribution": "Natural Earth simplified country boundaries; reference points from approved design prototype, not facility locations.",
+  "countries": [
+    {
+      "id": "AFG",
+      "name": "Afghanistan",
+      "iso2": "AF",
+      "lat": 33,
+      "lon": 65,
+      "region": "Asia",
+      "aliases": "AF Afġānistān Islamic Republic of Afghanistan Afghanistan"
+    },
+    {
+      "id": "ALB",
+      "name": "Albania",
+      "iso2": "AL",
+      "lat": 41,
+      "lon": 20,
+      "region": "Europe",
+      "aliases": "AL Shqipëri Shqipëria Shqipnia Republic of Albania Albania"
+    },
+    {
+      "id": "DZA",
+      "name": "Algeria",
+      "iso2": "DZ",
+      "lat": 28,
+      "lon": 3,
+      "region": "Africa",
+      "aliases": "DZ Dzayer Algérie People's Democratic Republic of Algeria Algeria"
+    },
+    {
+      "id": "ASM",
+      "name": "American Samoa",
+      "iso2": "AS",
+      "lat": -14.33333333,
+      "lon": -170,
+      "region": "Oceania",
+      "aliases": "AS Amerika Sāmoa Amelika Sāmoa Sāmoa Amelika  American Samoa"
+    },
+    {
+      "id": "AND",
+      "name": "Andorra",
+      "iso2": "AD",
+      "lat": 42.5,
+      "lon": 1.6,
+      "region": "Other",
+      "aliases": " Principality of Andorra Andorra"
+    },
+    {
+      "id": "AGO",
+      "name": "Angola",
+      "iso2": "AO",
+      "lat": -12.5,
+      "lon": 18.5,
+      "region": "Africa",
+      "aliases": "AO República de Angola ʁɛpublika de an'ɡɔla Republic of Angola Angola"
+    },
+    {
+      "id": "AIA",
+      "name": "Anguilla",
+      "iso2": "AI",
+      "lat": 18.25,
+      "lon": -63.16666666,
+      "region": "Americas",
+      "aliases": "AI  Anguilla"
+    },
+    {
+      "id": "ATA",
+      "name": "Antarctica",
+      "iso2": "AQ",
+      "lat": -80,
+      "lon": 0,
+      "region": "Antarctica",
+      "aliases": "  Antarctica"
+    },
+    {
+      "id": "ATG",
+      "name": "Antigua and Barbuda",
+      "iso2": "AG",
+      "lat": 17.05,
+      "lon": -61.8,
+      "region": "Americas",
+      "aliases": "AG  Antigua and Barbuda"
+    },
+    {
+      "id": "ARG",
+      "name": "Argentina",
+      "iso2": "AR",
+      "lat": -34,
+      "lon": -64,
+      "region": "South America",
+      "aliases": "AR Argentine Republic República Argentina Argentine Republic Argentina"
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "iso2": "AM",
+      "lat": 40,
+      "lon": 45,
+      "region": "Asia",
+      "aliases": "AM Hayastan Republic of Armenia Հայաստանի Հանրապետություն Republic of Armenia Armenia"
+    },
+    {
+      "id": "ABW",
+      "name": "Aruba",
+      "iso2": "AW",
+      "lat": 12.5,
+      "lon": -69.96666666,
+      "region": "Americas",
+      "aliases": "AW  Aruba"
+    },
+    {
+      "id": "AUS",
+      "name": "Australia",
+      "iso2": "AU",
+      "lat": -27,
+      "lon": 133,
+      "region": "Oceania",
+      "aliases": "AU  Australia"
+    },
+    {
+      "id": "AUT",
+      "name": "Austria",
+      "iso2": "AT",
+      "lat": 47.33333333,
+      "lon": 13.33333333,
+      "region": "Europe",
+      "aliases": "AT Österreich Osterreich Oesterreich Republic of Austria Austria"
+    },
+    {
+      "id": "AZE",
+      "name": "Azerbaijan",
+      "iso2": "AZ",
+      "lat": 40.5,
+      "lon": 47.5,
+      "region": "Asia",
+      "aliases": "AZ Republic of Azerbaijan Azərbaycan Respublikası Republic of Azerbaijan Azerbaijan"
+    },
+    {
+      "id": "BHS",
+      "name": "Bahamas",
+      "iso2": "BS",
+      "lat": 24.25,
+      "lon": -76,
+      "region": "North America",
+      "aliases": "BS Commonwealth of the Bahamas Commonwealth of the Bahamas Bahamas"
+    },
+    {
+      "id": "BHR",
+      "name": "Bahrain",
+      "iso2": "BH",
+      "lat": 26,
+      "lon": 50.55,
+      "region": "Asia",
+      "aliases": "BH Kingdom of Bahrain Mamlakat al-Baḥrayn Kingdom of Bahrain Bahrain"
+    },
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "iso2": "BD",
+      "lat": 24,
+      "lon": 90,
+      "region": "Asia",
+      "aliases": "BD People's Republic of Bangladesh Gônôprôjatôntri Bangladesh People's Republic of Bangladesh Bangladesh"
+    },
+    {
+      "id": "BRB",
+      "name": "Barbados",
+      "iso2": "BB",
+      "lat": 13.16666666,
+      "lon": -59.53333333,
+      "region": "Americas",
+      "aliases": "BB  Barbados"
+    },
+    {
+      "id": "BLR",
+      "name": "Belarus",
+      "iso2": "BY",
+      "lat": 53,
+      "lon": 28,
+      "region": "Europe",
+      "aliases": "BY Bielaruś Republic of Belarus Белоруссия Республика Беларусь Belorussiya Respublika Belarus’ Republic of Belarus Belarus"
+    },
+    {
+      "id": "BEL",
+      "name": "Belgium",
+      "iso2": "BE",
+      "lat": 50.83333333,
+      "lon": 4,
+      "region": "Europe",
+      "aliases": "BE België Belgie Belgien Belgique Kingdom of Belgium Koninkrijk België Royaume de Belgique Königreich Belgien Kingdom of Belgium Belgium"
+    },
+    {
+      "id": "BLZ",
+      "name": "Belize",
+      "iso2": "BZ",
+      "lat": 17.25,
+      "lon": -88.75,
+      "region": "North America",
+      "aliases": "BZ  Belize"
+    },
+    {
+      "id": "BEN",
+      "name": "Benin",
+      "iso2": "BJ",
+      "lat": 9.5,
+      "lon": 2.25,
+      "region": "Africa",
+      "aliases": "BJ Republic of Benin République du Bénin Republic of Benin Benin"
+    },
+    {
+      "id": "BMU",
+      "name": "Bermuda",
+      "iso2": "BM",
+      "lat": 32.33333333,
+      "lon": -64.75,
+      "region": "Americas",
+      "aliases": "BM The Islands of Bermuda The Bermudas Somers Isles  Bermuda"
+    },
+    {
+      "id": "BTN",
+      "name": "Bhutan",
+      "iso2": "BT",
+      "lat": 27.5,
+      "lon": 90.5,
+      "region": "Asia",
+      "aliases": "BT Kingdom of Bhutan Kingdom of Bhutan Bhutan"
+    },
+    {
+      "id": "BOL",
+      "name": "Bolivia",
+      "iso2": "BO",
+      "lat": -17,
+      "lon": -65,
+      "region": "South America",
+      "aliases": "BO Buliwya Wuliwya Plurinational State of Bolivia Estado Plurinacional de Bolivia Buliwya Mamallaqta Wuliwya Suyu Tetã Volívia Plurinational State of Bolivia Bolivia, Plurinational State of"
+    },
+    {
+      "id": "BES",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "iso2": "BQ",
+      "lat": 12.2,
+      "lon": -68.3,
+      "region": "Other",
+      "aliases": " Bonaire, Sint Eustatius and Saba Bonaire, Sint Eustatius and Saba"
+    },
+    {
+      "id": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "iso2": "BA",
+      "lat": 44,
+      "lon": 18,
+      "region": "Europe",
+      "aliases": "BA Bosnia-Herzegovina Босна и Херцеговина Republic of Bosnia and Herzegovina Bosnia and Herzegovina"
+    },
+    {
+      "id": "BWA",
+      "name": "Botswana",
+      "iso2": "BW",
+      "lat": -22,
+      "lon": 24,
+      "region": "Africa",
+      "aliases": "BW Republic of Botswana Lefatshe la Botswana Republic of Botswana Botswana"
+    },
+    {
+      "id": "BVT",
+      "name": "Bouvet Island",
+      "iso2": "BV",
+      "lat": -54.4,
+      "lon": 3.4,
+      "region": "Other",
+      "aliases": "  Bouvet Island"
+    },
+    {
+      "id": "BRA",
+      "name": "Brazil",
+      "iso2": "BR",
+      "lat": -10,
+      "lon": -55,
+      "region": "South America",
+      "aliases": "BR Brasil Federative Republic of Brazil República Federativa do Brasil Federative Republic of Brazil Brazil"
+    },
+    {
+      "id": "IOT",
+      "name": "British Indian Ocean Territory",
+      "iso2": "IO",
+      "lat": -6,
+      "lon": 71.5,
+      "region": "Africa",
+      "aliases": "IO  British Indian Ocean Territory"
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei",
+      "iso2": "BN",
+      "lat": 4.5,
+      "lon": 114.66666666,
+      "region": "Asia",
+      "aliases": "BN Nation of Brunei  the Abode of Peace  Brunei Darussalam"
+    },
+    {
+      "id": "BGR",
+      "name": "Bulgaria",
+      "iso2": "BG",
+      "lat": 43,
+      "lon": 25,
+      "region": "Europe",
+      "aliases": "BG Republic of Bulgaria Република България Republic of Bulgaria Bulgaria"
+    },
+    {
+      "id": "BFA",
+      "name": "Burkina Faso",
+      "iso2": "BF",
+      "lat": 13,
+      "lon": -2,
+      "region": "Africa",
+      "aliases": "BF  Burkina Faso"
+    },
+    {
+      "id": "BDI",
+      "name": "Burundi",
+      "iso2": "BI",
+      "lat": -3.5,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "BI Republic of Burundi Republika y'Uburundi République du Burundi Republic of Burundi Burundi"
+    },
+    {
+      "id": "CPV",
+      "name": "Cabo Verde",
+      "iso2": "CV",
+      "lat": 16,
+      "lon": -24,
+      "region": "Africa",
+      "aliases": "CV Republic of Cabo Verde República de Cabo Verde Republic of Cabo Verde Cabo Verde"
+    },
+    {
+      "id": "KHM",
+      "name": "Cambodia",
+      "iso2": "KH",
+      "lat": 13,
+      "lon": 105,
+      "region": "Asia",
+      "aliases": "KH Kingdom of Cambodia Kingdom of Cambodia Cambodia"
+    },
+    {
+      "id": "CMR",
+      "name": "Cameroon",
+      "iso2": "CM",
+      "lat": 6,
+      "lon": 12,
+      "region": "Africa",
+      "aliases": "CM Republic of Cameroon République du Cameroun Republic of Cameroon Cameroon"
+    },
+    {
+      "id": "CAN",
+      "name": "Canada",
+      "iso2": "CA",
+      "lat": 60,
+      "lon": -95,
+      "region": "North America",
+      "aliases": "CA  Canada"
+    },
+    {
+      "id": "CYM",
+      "name": "Cayman Islands",
+      "iso2": "KY",
+      "lat": 19.5,
+      "lon": -80.5,
+      "region": "Americas",
+      "aliases": "KY  Cayman Islands"
+    },
+    {
+      "id": "CAF",
+      "name": "Central African Republic",
+      "iso2": "CF",
+      "lat": 7,
+      "lon": 21,
+      "region": "Africa",
+      "aliases": "CF Central African Republic République centrafricaine  Central African Republic"
+    },
+    {
+      "id": "TCD",
+      "name": "Chad",
+      "iso2": "TD",
+      "lat": 15,
+      "lon": 19,
+      "region": "Africa",
+      "aliases": "TD Tchad Republic of Chad République du Tchad Republic of Chad Chad"
+    },
+    {
+      "id": "CHL",
+      "name": "Chile",
+      "iso2": "CL",
+      "lat": -30,
+      "lon": -71,
+      "region": "South America",
+      "aliases": "CL Republic of Chile República de Chile Republic of Chile Chile"
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "iso2": "CN",
+      "lat": 35,
+      "lon": 105,
+      "region": "Asia",
+      "aliases": "CN Zhōngguó Zhongguo Zhonghua People's Republic of China 中华人民共和国 Zhōnghuá Rénmín Gònghéguó People's Republic of China China"
+    },
+    {
+      "id": "CXR",
+      "name": "Christmas Island",
+      "iso2": "CX",
+      "lat": -10.5,
+      "lon": 105.66666666,
+      "region": "Oceania",
+      "aliases": "CX Territory of Christmas Island  Christmas Island"
+    },
+    {
+      "id": "CCK",
+      "name": "Cocos (Keeling) Islands",
+      "iso2": "CC",
+      "lat": -12.5,
+      "lon": 96.83333333,
+      "region": "Oceania",
+      "aliases": "CC Territory of the Cocos (Keeling) Islands Keeling Islands  Cocos (Keeling) Islands"
+    },
+    {
+      "id": "COL",
+      "name": "Colombia",
+      "iso2": "CO",
+      "lat": 4,
+      "lon": -72,
+      "region": "South America",
+      "aliases": "CO Republic of Colombia República de Colombia Republic of Colombia Colombia"
+    },
+    {
+      "id": "COM",
+      "name": "Comoros",
+      "iso2": "KM",
+      "lat": -12.16666666,
+      "lon": 44.25,
+      "region": "Africa",
+      "aliases": "KM Union of the Comoros Union des Comores Udzima wa Komori al-Ittiḥād al-Qumurī Union of the Comoros Comoros"
+    },
+    {
+      "id": "COK",
+      "name": "Cook Islands",
+      "iso2": "CK",
+      "lat": -21.23333333,
+      "lon": -159.76666666,
+      "region": "Oceania",
+      "aliases": "CK Kūki 'Āirani  Cook Islands"
+    },
+    {
+      "id": "CRI",
+      "name": "Costa Rica",
+      "iso2": "CR",
+      "lat": 10,
+      "lon": -84,
+      "region": "North America",
+      "aliases": "CR Republic of Costa Rica República de Costa Rica Republic of Costa Rica Costa Rica"
+    },
+    {
+      "id": "HRV",
+      "name": "Croatia",
+      "iso2": "HR",
+      "lat": 45.16666666,
+      "lon": 15.5,
+      "region": "Europe",
+      "aliases": "HR Hrvatska Republic of Croatia Republika Hrvatska Republic of Croatia Croatia"
+    },
+    {
+      "id": "CUB",
+      "name": "Cuba",
+      "iso2": "CU",
+      "lat": 21.5,
+      "lon": -80,
+      "region": "North America",
+      "aliases": "CU Republic of Cuba República de Cuba Republic of Cuba Cuba"
+    },
+    {
+      "id": "CUW",
+      "name": "Curaçao",
+      "iso2": "CW",
+      "lat": 12.2,
+      "lon": -69,
+      "region": "Other",
+      "aliases": " Curaçao Curaçao"
+    },
+    {
+      "id": "CYP",
+      "name": "Cyprus",
+      "iso2": "CY",
+      "lat": 35,
+      "lon": 33,
+      "region": "Asia",
+      "aliases": "CY Kýpros Kıbrıs Republic of Cyprus Κυπριακή Δημοκρατία Kıbrıs Cumhuriyeti Republic of Cyprus Cyprus"
+    },
+    {
+      "id": "CZE",
+      "name": "Czechia",
+      "iso2": "CZ",
+      "lat": 49.75,
+      "lon": 15.5,
+      "region": "Europe",
+      "aliases": "CZ Česká republika Česko Czech Republic Czechia"
+    },
+    {
+      "id": "CIV",
+      "name": "Côte d’Ivoire",
+      "iso2": "CI",
+      "lat": 8,
+      "lon": -5,
+      "region": "Africa",
+      "aliases": "CI Ivory Coast Republic of Côte d'Ivoire République de Côte d'Ivoire Republic of Côte d'Ivoire Côte d'Ivoire"
+    },
+    {
+      "id": "COD",
+      "name": "DR Congo",
+      "iso2": "CD",
+      "lat": 0,
+      "lon": 25,
+      "region": "Africa",
+      "aliases": "CD DR Congo Congo-Kinshasa DRC  Congo, The Democratic Republic of the"
+    },
+    {
+      "id": "DNK",
+      "name": "Denmark",
+      "iso2": "DK",
+      "lat": 56,
+      "lon": 10,
+      "region": "Europe",
+      "aliases": "DK Danmark Kingdom of Denmark Kongeriget Danmark Kingdom of Denmark Denmark"
+    },
+    {
+      "id": "DJI",
+      "name": "Djibouti",
+      "iso2": "DJ",
+      "lat": 11.5,
+      "lon": 43,
+      "region": "Africa",
+      "aliases": "DJ Jabuuti Gabuuti Republic of Djibouti République de Djibouti Gabuutih Ummuuno Jamhuuriyadda Jabuuti Republic of Djibouti Djibouti"
+    },
+    {
+      "id": "DMA",
+      "name": "Dominica",
+      "iso2": "DM",
+      "lat": 15.41666666,
+      "lon": -61.33333333,
+      "region": "Americas",
+      "aliases": "DM Dominique Wai‘tu kubuli Commonwealth of Dominica Commonwealth of Dominica Dominica"
+    },
+    {
+      "id": "DOM",
+      "name": "Dominican Republic",
+      "iso2": "DO",
+      "lat": 19,
+      "lon": -70.66666666,
+      "region": "North America",
+      "aliases": "DO  Dominican Republic"
+    },
+    {
+      "id": "ECU",
+      "name": "Ecuador",
+      "iso2": "EC",
+      "lat": -2,
+      "lon": -77.5,
+      "region": "South America",
+      "aliases": "EC Republic of Ecuador República del Ecuador Republic of Ecuador Ecuador"
+    },
+    {
+      "id": "EGY",
+      "name": "Egypt",
+      "iso2": "EG",
+      "lat": 27,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "EG Arab Republic of Egypt Arab Republic of Egypt Egypt"
+    },
+    {
+      "id": "SLV",
+      "name": "El Salvador",
+      "iso2": "SV",
+      "lat": 13.83333333,
+      "lon": -88.91666666,
+      "region": "North America",
+      "aliases": "SV Republic of El Salvador República de El Salvador Republic of El Salvador El Salvador"
+    },
+    {
+      "id": "GNQ",
+      "name": "Equatorial Guinea",
+      "iso2": "GQ",
+      "lat": 2,
+      "lon": 10,
+      "region": "Africa",
+      "aliases": "GQ Republic of Equatorial Guinea República de Guinea Ecuatorial République de Guinée équatoriale República da Guiné Equatorial Republic of Equatorial Guinea Equatorial Guinea"
+    },
+    {
+      "id": "ERI",
+      "name": "Eritrea",
+      "iso2": "ER",
+      "lat": 15,
+      "lon": 39,
+      "region": "Africa",
+      "aliases": "ER State of Eritrea ሃገረ ኤርትራ Dawlat Iritriyá ʾErtrā Iritriyā  the State of Eritrea Eritrea"
+    },
+    {
+      "id": "EST",
+      "name": "Estonia",
+      "iso2": "EE",
+      "lat": 59,
+      "lon": 26,
+      "region": "Europe",
+      "aliases": "EE Eesti Republic of Estonia Eesti Vabariik Republic of Estonia Estonia"
+    },
+    {
+      "id": "SWZ",
+      "name": "Eswatini",
+      "iso2": "SZ",
+      "lat": -26.5,
+      "lon": 31.5,
+      "region": "Africa",
+      "aliases": "SZ weSwatini Swatini Ngwane Kingdom of Swaziland Umbuso waseSwatini Kingdom of Eswatini Eswatini"
+    },
+    {
+      "id": "ETH",
+      "name": "Ethiopia",
+      "iso2": "ET",
+      "lat": 8,
+      "lon": 38,
+      "region": "Africa",
+      "aliases": "ET ʾĪtyōṗṗyā Federal Democratic Republic of Ethiopia የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ Federal Democratic Republic of Ethiopia Ethiopia"
+    },
+    {
+      "id": "FLK",
+      "name": "Falkland Islands (Malvinas)",
+      "iso2": "FK",
+      "lat": -51.75,
+      "lon": -59,
+      "region": "South America",
+      "aliases": "FK Islas Malvinas  Falkland Islands (Malvinas)"
+    },
+    {
+      "id": "FRO",
+      "name": "Faroe Islands",
+      "iso2": "FO",
+      "lat": 62,
+      "lon": -7,
+      "region": "Europe",
+      "aliases": "FO Føroyar Færøerne  Faroe Islands"
+    },
+    {
+      "id": "FJI",
+      "name": "Fiji",
+      "iso2": "FJ",
+      "lat": -18,
+      "lon": 175,
+      "region": "Oceania",
+      "aliases": "FJ Viti Republic of Fiji Matanitu ko Viti Fijī Gaṇarājya Republic of Fiji Fiji"
+    },
+    {
+      "id": "FIN",
+      "name": "Finland",
+      "iso2": "FI",
+      "lat": 64,
+      "lon": 26,
+      "region": "Europe",
+      "aliases": "FI Suomi Republic of Finland Suomen tasavalta Republiken Finland Republic of Finland Finland"
+    },
+    {
+      "id": "FRA",
+      "name": "France",
+      "iso2": "FR",
+      "lat": 46,
+      "lon": 2,
+      "region": "Europe",
+      "aliases": "FR French Republic République française French Republic France"
+    },
+    {
+      "id": "GUF",
+      "name": "French Guiana",
+      "iso2": "GF",
+      "lat": 4,
+      "lon": -53,
+      "region": "Americas",
+      "aliases": "GF Guiana Guyane  French Guiana"
+    },
+    {
+      "id": "PYF",
+      "name": "French Polynesia",
+      "iso2": "PF",
+      "lat": -15,
+      "lon": -140,
+      "region": "Oceania",
+      "aliases": "PF Polynésie française French Polynesia Pōrīnetia Farāni  French Polynesia"
+    },
+    {
+      "id": "ATF",
+      "name": "French Southern Territories",
+      "iso2": "TF",
+      "lat": -49.25,
+      "lon": 69.167,
+      "region": "Seven seas (open ocean)",
+      "aliases": "TF  French Southern Territories"
+    },
+    {
+      "id": "GAB",
+      "name": "Gabon",
+      "iso2": "GA",
+      "lat": -1,
+      "lon": 11.75,
+      "region": "Africa",
+      "aliases": "GA Gabonese Republic République Gabonaise Gabonese Republic Gabon"
+    },
+    {
+      "id": "GMB",
+      "name": "Gambia",
+      "iso2": "GM",
+      "lat": 13.46666666,
+      "lon": -16.56666666,
+      "region": "Africa",
+      "aliases": "GM Republic of the Gambia Republic of the Gambia Gambia"
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "iso2": "GE",
+      "lat": 42,
+      "lon": 43.5,
+      "region": "Asia",
+      "aliases": "GE Sakartvelo  Georgia"
+    },
+    {
+      "id": "DEU",
+      "name": "Germany",
+      "iso2": "DE",
+      "lat": 51,
+      "lon": 9,
+      "region": "Europe",
+      "aliases": "DE Federal Republic of Germany Bundesrepublik Deutschland Federal Republic of Germany Germany"
+    },
+    {
+      "id": "GHA",
+      "name": "Ghana",
+      "iso2": "GH",
+      "lat": 8,
+      "lon": -2,
+      "region": "Africa",
+      "aliases": "GH Republic of Ghana Ghana"
+    },
+    {
+      "id": "GIB",
+      "name": "Gibraltar",
+      "iso2": "GI",
+      "lat": 36.13333333,
+      "lon": -5.35,
+      "region": "Europe",
+      "aliases": "GI  Gibraltar"
+    },
+    {
+      "id": "GRC",
+      "name": "Greece",
+      "iso2": "GR",
+      "lat": 39,
+      "lon": 22,
+      "region": "Europe",
+      "aliases": "GR Elláda Hellenic Republic Ελληνική Δημοκρατία Hellenic Republic Greece"
+    },
+    {
+      "id": "GRL",
+      "name": "Greenland",
+      "iso2": "GL",
+      "lat": 72,
+      "lon": -40,
+      "region": "North America",
+      "aliases": "GL Grønland  Greenland"
+    },
+    {
+      "id": "GRD",
+      "name": "Grenada",
+      "iso2": "GD",
+      "lat": 12.11666666,
+      "lon": -61.66666666,
+      "region": "Americas",
+      "aliases": "GD  Grenada"
+    },
+    {
+      "id": "GLP",
+      "name": "Guadeloupe",
+      "iso2": "GP",
+      "lat": 16.25,
+      "lon": -61.583333,
+      "region": "Americas",
+      "aliases": "GP Gwadloup  Guadeloupe"
+    },
+    {
+      "id": "GUM",
+      "name": "Guam",
+      "iso2": "GU",
+      "lat": 13.46666666,
+      "lon": 144.78333333,
+      "region": "Oceania",
+      "aliases": "GU Guåhån  Guam"
+    },
+    {
+      "id": "GTM",
+      "name": "Guatemala",
+      "iso2": "GT",
+      "lat": 15.5,
+      "lon": -90.25,
+      "region": "North America",
+      "aliases": "GT Republic of Guatemala Guatemala"
+    },
+    {
+      "id": "GGY",
+      "name": "Guernsey",
+      "iso2": "GG",
+      "lat": 49.46666666,
+      "lon": -2.58333333,
+      "region": "Europe",
+      "aliases": "GG Bailiwick of Guernsey Bailliage de Guernesey  Guernsey"
+    },
+    {
+      "id": "GIN",
+      "name": "Guinea",
+      "iso2": "GN",
+      "lat": 11,
+      "lon": -10,
+      "region": "Africa",
+      "aliases": "GN Republic of Guinea République de Guinée Republic of Guinea Guinea"
+    },
+    {
+      "id": "GNB",
+      "name": "Guinea-Bissau",
+      "iso2": "GW",
+      "lat": 12,
+      "lon": -15,
+      "region": "Africa",
+      "aliases": "GW Republic of Guinea-Bissau República da Guiné-Bissau Republic of Guinea-Bissau Guinea-Bissau"
+    },
+    {
+      "id": "GUY",
+      "name": "Guyana",
+      "iso2": "GY",
+      "lat": 5,
+      "lon": -59,
+      "region": "South America",
+      "aliases": "GY Co-operative Republic of Guyana Republic of Guyana Guyana"
+    },
+    {
+      "id": "HTI",
+      "name": "Haiti",
+      "iso2": "HT",
+      "lat": 19,
+      "lon": -72.41666666,
+      "region": "North America",
+      "aliases": "HT Republic of Haiti République d'Haïti Repiblik Ayiti Republic of Haiti Haiti"
+    },
+    {
+      "id": "HMD",
+      "name": "Heard Island and McDonald Islands",
+      "iso2": "HM",
+      "lat": -53.1,
+      "lon": 72.51666666,
+      "region": "Other",
+      "aliases": "HM  Heard Island and McDonald Islands"
+    },
+    {
+      "id": "HND",
+      "name": "Honduras",
+      "iso2": "HN",
+      "lat": 15,
+      "lon": -86.5,
+      "region": "North America",
+      "aliases": "HN Republic of Honduras República de Honduras Republic of Honduras Honduras"
+    },
+    {
+      "id": "HKG",
+      "name": "Hong Kong",
+      "iso2": "HK",
+      "lat": 22.25,
+      "lon": 114.16666666,
+      "region": "Asia",
+      "aliases": "HK 香港 Hong Kong Special Administrative Region of China Hong Kong"
+    },
+    {
+      "id": "HUN",
+      "name": "Hungary",
+      "iso2": "HU",
+      "lat": 47,
+      "lon": 20,
+      "region": "Europe",
+      "aliases": "HU Hungary Hungary"
+    },
+    {
+      "id": "ISL",
+      "name": "Iceland",
+      "iso2": "IS",
+      "lat": 65,
+      "lon": -18,
+      "region": "Europe",
+      "aliases": "IS Island Republic of Iceland Lýðveldið Ísland Republic of Iceland Iceland"
+    },
+    {
+      "id": "IND",
+      "name": "India",
+      "iso2": "IN",
+      "lat": 20,
+      "lon": 77,
+      "region": "Asia",
+      "aliases": "IN Bhārat Republic of India Bharat Ganrajya Republic of India India"
+    },
+    {
+      "id": "IDN",
+      "name": "Indonesia",
+      "iso2": "ID",
+      "lat": -5,
+      "lon": 120,
+      "region": "Asia",
+      "aliases": "ID Republic of Indonesia Republik Indonesia Republic of Indonesia Indonesia"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "iso2": "IR",
+      "lat": 32,
+      "lon": 53,
+      "region": "Asia",
+      "aliases": "IR Islamic Republic of Iran Jomhuri-ye Eslāmi-ye Irān Islamic Republic of Iran Iran, Islamic Republic of"
+    },
+    {
+      "id": "IRQ",
+      "name": "Iraq",
+      "iso2": "IQ",
+      "lat": 33,
+      "lon": 44,
+      "region": "Asia",
+      "aliases": "IQ Republic of Iraq Jumhūriyyat al-‘Irāq Republic of Iraq Iraq"
+    },
+    {
+      "id": "IRL",
+      "name": "Ireland",
+      "iso2": "IE",
+      "lat": 53,
+      "lon": -8,
+      "region": "Europe",
+      "aliases": "IE Éire Republic of Ireland Poblacht na hÉireann  Ireland"
+    },
+    {
+      "id": "IMN",
+      "name": "Isle of Man",
+      "iso2": "IM",
+      "lat": 54.25,
+      "lon": -4.5,
+      "region": "Europe",
+      "aliases": "IM Ellan Vannin Mann Mannin  Isle of Man"
+    },
+    {
+      "id": "ISR",
+      "name": "Israel",
+      "iso2": "IL",
+      "lat": 31.5,
+      "lon": 34.75,
+      "region": "Asia",
+      "aliases": "IL State of Israel Medīnat Yisrā'el State of Israel Israel"
+    },
+    {
+      "id": "ITA",
+      "name": "Italy",
+      "iso2": "IT",
+      "lat": 42.83333333,
+      "lon": 12.83333333,
+      "region": "Europe",
+      "aliases": "IT Italian Republic Repubblica italiana Italian Republic Italy"
+    },
+    {
+      "id": "JAM",
+      "name": "Jamaica",
+      "iso2": "JM",
+      "lat": 18.25,
+      "lon": -77.5,
+      "region": "North America",
+      "aliases": "JM  Jamaica"
+    },
+    {
+      "id": "JPN",
+      "name": "Japan",
+      "iso2": "JP",
+      "lat": 36,
+      "lon": 138,
+      "region": "Asia",
+      "aliases": "JP Nippon Nihon  Japan"
+    },
+    {
+      "id": "JEY",
+      "name": "Jersey",
+      "iso2": "JE",
+      "lat": 49.25,
+      "lon": -2.16666666,
+      "region": "Europe",
+      "aliases": "JE Bailiwick of Jersey Bailliage de Jersey Bailliage dé Jèrri  Jersey"
+    },
+    {
+      "id": "JOR",
+      "name": "Jordan",
+      "iso2": "JO",
+      "lat": 31,
+      "lon": 36,
+      "region": "Asia",
+      "aliases": "JO Hashemite Kingdom of Jordan al-Mamlakah al-Urdunīyah al-Hāshimīyah Hashemite Kingdom of Jordan Jordan"
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "iso2": "KZ",
+      "lat": 48,
+      "lon": 68,
+      "region": "Asia",
+      "aliases": "KZ Qazaqstan Казахстан Republic of Kazakhstan Қазақстан Республикасы Qazaqstan Respublïkası Республика Казахстан Respublika Kazakhstan Republic of Kazakhstan Kazakhstan"
+    },
+    {
+      "id": "KEN",
+      "name": "Kenya",
+      "iso2": "KE",
+      "lat": 1,
+      "lon": 38,
+      "region": "Africa",
+      "aliases": "KE Republic of Kenya Jamhuri ya Kenya Republic of Kenya Kenya"
+    },
+    {
+      "id": "KIR",
+      "name": "Kiribati",
+      "iso2": "KI",
+      "lat": 1.41666666,
+      "lon": 173,
+      "region": "Oceania",
+      "aliases": "KI Republic of Kiribati Ribaberiki Kiribati Republic of Kiribati Kiribati"
+    },
+    {
+      "id": "XKX",
+      "name": "Kosovo",
+      "iso2": "XK",
+      "lat": 42.6,
+      "lon": 20.9,
+      "region": "Europe",
+      "aliases": ""
+    },
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "iso2": "KW",
+      "lat": 29.5,
+      "lon": 45.75,
+      "region": "Asia",
+      "aliases": "KW State of Kuwait Dawlat al-Kuwait State of Kuwait Kuwait"
+    },
+    {
+      "id": "KGZ",
+      "name": "Kyrgyzstan",
+      "iso2": "KG",
+      "lat": 41,
+      "lon": 75,
+      "region": "Asia",
+      "aliases": "KG Киргизия Kyrgyz Republic Кыргыз Республикасы Kyrgyz Respublikasy Kyrgyz Republic Kyrgyzstan"
+    },
+    {
+      "id": "LAO",
+      "name": "Laos",
+      "iso2": "LA",
+      "lat": 18,
+      "lon": 105,
+      "region": "Asia",
+      "aliases": "LA Lao Lao People's Democratic Republic Sathalanalat Paxathipatai Paxaxon Lao  Lao People's Democratic Republic"
+    },
+    {
+      "id": "LVA",
+      "name": "Latvia",
+      "iso2": "LV",
+      "lat": 57,
+      "lon": 25,
+      "region": "Europe",
+      "aliases": "LV Republic of Latvia Latvijas Republika Republic of Latvia Latvia"
+    },
+    {
+      "id": "LBN",
+      "name": "Lebanon",
+      "iso2": "LB",
+      "lat": 33.83333333,
+      "lon": 35.83333333,
+      "region": "Asia",
+      "aliases": "LB Lebanese Republic Al-Jumhūrīyah Al-Libnānīyah Lebanese Republic Lebanon"
+    },
+    {
+      "id": "LSO",
+      "name": "Lesotho",
+      "iso2": "LS",
+      "lat": -29.5,
+      "lon": 28.5,
+      "region": "Africa",
+      "aliases": "LS Kingdom of Lesotho Muso oa Lesotho Kingdom of Lesotho Lesotho"
+    },
+    {
+      "id": "LBR",
+      "name": "Liberia",
+      "iso2": "LR",
+      "lat": 6.5,
+      "lon": -9.5,
+      "region": "Africa",
+      "aliases": "LR Republic of Liberia Republic of Liberia Liberia"
+    },
+    {
+      "id": "LBY",
+      "name": "Libya",
+      "iso2": "LY",
+      "lat": 25,
+      "lon": 17,
+      "region": "Africa",
+      "aliases": "LY State of Libya Dawlat Libya Libya Libya"
+    },
+    {
+      "id": "LIE",
+      "name": "Liechtenstein",
+      "iso2": "LI",
+      "lat": 47.26666666,
+      "lon": 9.53333333,
+      "region": "Europe",
+      "aliases": "LI Principality of Liechtenstein Fürstentum Liechtenstein Principality of Liechtenstein Liechtenstein"
+    },
+    {
+      "id": "LTU",
+      "name": "Lithuania",
+      "iso2": "LT",
+      "lat": 56,
+      "lon": 24,
+      "region": "Europe",
+      "aliases": "LT Republic of Lithuania Lietuvos Respublika Republic of Lithuania Lithuania"
+    },
+    {
+      "id": "LUX",
+      "name": "Luxembourg",
+      "iso2": "LU",
+      "lat": 49.75,
+      "lon": 6.16666666,
+      "region": "Europe",
+      "aliases": "LU Grand Duchy of Luxembourg Grand-Duché de Luxembourg Großherzogtum Luxemburg Groussherzogtum Lëtzebuerg Grand Duchy of Luxembourg Luxembourg"
+    },
+    {
+      "id": "MAC",
+      "name": "Macao",
+      "iso2": "MO",
+      "lat": 22.16666666,
+      "lon": 113.55,
+      "region": "Asia",
+      "aliases": "MO 澳门 Macao Special Administrative Region of the People's Republic of China 中華人民共和國澳門特別行政區 Região Administrativa Especial de Macau da República Popular da China Macao Special Administrative Region of China Macao"
+    },
+    {
+      "id": "MDG",
+      "name": "Madagascar",
+      "iso2": "MG",
+      "lat": -20,
+      "lon": 47,
+      "region": "Africa",
+      "aliases": "MG Republic of Madagascar Repoblikan'i Madagasikara République de Madagascar Republic of Madagascar Madagascar"
+    },
+    {
+      "id": "MWI",
+      "name": "Malawi",
+      "iso2": "MW",
+      "lat": -13.5,
+      "lon": 34,
+      "region": "Africa",
+      "aliases": "MW Republic of Malawi Republic of Malawi Malawi"
+    },
+    {
+      "id": "MYS",
+      "name": "Malaysia",
+      "iso2": "MY",
+      "lat": 2.5,
+      "lon": 112.5,
+      "region": "Asia",
+      "aliases": "MY  Malaysia"
+    },
+    {
+      "id": "MDV",
+      "name": "Maldives",
+      "iso2": "MV",
+      "lat": 3.25,
+      "lon": 73,
+      "region": "Asia",
+      "aliases": "MV Maldive Islands Republic of the Maldives Dhivehi Raajjeyge Jumhooriyya Republic of Maldives Maldives"
+    },
+    {
+      "id": "MLI",
+      "name": "Mali",
+      "iso2": "ML",
+      "lat": 17,
+      "lon": -4,
+      "region": "Africa",
+      "aliases": "ML Republic of Mali République du Mali Republic of Mali Mali"
+    },
+    {
+      "id": "MLT",
+      "name": "Malta",
+      "iso2": "MT",
+      "lat": 35.83333333,
+      "lon": 14.58333333,
+      "region": "Europe",
+      "aliases": "MT Republic of Malta Repubblika ta' Malta Republic of Malta Malta"
+    },
+    {
+      "id": "MHL",
+      "name": "Marshall Islands",
+      "iso2": "MH",
+      "lat": 9,
+      "lon": 168,
+      "region": "Oceania",
+      "aliases": "MH Republic of the Marshall Islands Aolepān Aorōkin M̧ajeļ Republic of the Marshall Islands Marshall Islands"
+    },
+    {
+      "id": "MTQ",
+      "name": "Martinique",
+      "iso2": "MQ",
+      "lat": 14.666667,
+      "lon": -61,
+      "region": "Americas",
+      "aliases": "MQ  Martinique"
+    },
+    {
+      "id": "MRT",
+      "name": "Mauritania",
+      "iso2": "MR",
+      "lat": 20,
+      "lon": -12,
+      "region": "Africa",
+      "aliases": "MR Islamic Republic of Mauritania al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah Islamic Republic of Mauritania Mauritania"
+    },
+    {
+      "id": "MUS",
+      "name": "Mauritius",
+      "iso2": "MU",
+      "lat": -20.28333333,
+      "lon": 57.55,
+      "region": "Africa",
+      "aliases": "MU Republic of Mauritius République de Maurice Republic of Mauritius Mauritius"
+    },
+    {
+      "id": "MYT",
+      "name": "Mayotte",
+      "iso2": "YT",
+      "lat": -12.83333333,
+      "lon": 45.16666666,
+      "region": "Africa",
+      "aliases": "YT Department of Mayotte Département de Mayotte  Mayotte"
+    },
+    {
+      "id": "MEX",
+      "name": "Mexico",
+      "iso2": "MX",
+      "lat": 23,
+      "lon": -102,
+      "region": "North America",
+      "aliases": "MX Mexicanos United Mexican States Estados Unidos Mexicanos United Mexican States Mexico"
+    },
+    {
+      "id": "FSM",
+      "name": "Micronesia",
+      "iso2": "FM",
+      "lat": 6.91666666,
+      "lon": 158.25,
+      "region": "Oceania",
+      "aliases": "FM Federated States of Micronesia Federated States of Micronesia Micronesia, Federated States of"
+    },
+    {
+      "id": "MDA",
+      "name": "Moldova",
+      "iso2": "MD",
+      "lat": 47,
+      "lon": 29,
+      "region": "Europe",
+      "aliases": "MD Republic of Moldova Republica Moldova Republic of Moldova Moldova, Republic of"
+    },
+    {
+      "id": "MCO",
+      "name": "Monaco",
+      "iso2": "MC",
+      "lat": 43.73333333,
+      "lon": 7.4,
+      "region": "Europe",
+      "aliases": "MC Principality of Monaco Principauté de Monaco Principality of Monaco Monaco"
+    },
+    {
+      "id": "MNG",
+      "name": "Mongolia",
+      "iso2": "MN",
+      "lat": 46,
+      "lon": 105,
+      "region": "Asia",
+      "aliases": "MN  Mongolia"
+    },
+    {
+      "id": "MNE",
+      "name": "Montenegro",
+      "iso2": "ME",
+      "lat": 42.7,
+      "lon": 19.3,
+      "region": "Europe",
+      "aliases": " Montenegro Montenegro"
+    },
+    {
+      "id": "MSR",
+      "name": "Montserrat",
+      "iso2": "MS",
+      "lat": 16.75,
+      "lon": -62.2,
+      "region": "Americas",
+      "aliases": "MS  Montserrat"
+    },
+    {
+      "id": "MAR",
+      "name": "Morocco",
+      "iso2": "MA",
+      "lat": 32,
+      "lon": -5,
+      "region": "Africa",
+      "aliases": "MA Kingdom of Morocco Al-Mamlakah al-Maġribiyah Kingdom of Morocco Morocco"
+    },
+    {
+      "id": "MOZ",
+      "name": "Mozambique",
+      "iso2": "MZ",
+      "lat": -18.25,
+      "lon": 35,
+      "region": "Africa",
+      "aliases": "MZ Republic of Mozambique República de Moçambique Republic of Mozambique Mozambique"
+    },
+    {
+      "id": "MMR",
+      "name": "Myanmar",
+      "iso2": "MM",
+      "lat": 21,
+      "lon": 96,
+      "region": "Asia",
+      "aliases": " Republic of Myanmar Myanmar"
+    },
+    {
+      "id": "NAM",
+      "name": "Namibia",
+      "iso2": "NA",
+      "lat": -22,
+      "lon": 17,
+      "region": "Africa",
+      "aliases": "NA Namibië Republic of Namibia Republic of Namibia Namibia"
+    },
+    {
+      "id": "NRU",
+      "name": "Nauru",
+      "iso2": "NR",
+      "lat": -0.53333333,
+      "lon": 166.91666666,
+      "region": "Oceania",
+      "aliases": "NR Naoero Pleasant Island Republic of Nauru Ripublik Naoero Republic of Nauru Nauru"
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "iso2": "NP",
+      "lat": 28,
+      "lon": 84,
+      "region": "Asia",
+      "aliases": "NP Federal Democratic Republic of Nepal Loktāntrik Ganatantra Nepāl Federal Democratic Republic of Nepal Nepal"
+    },
+    {
+      "id": "NLD",
+      "name": "Netherlands",
+      "iso2": "NL",
+      "lat": 52.5,
+      "lon": 5.75,
+      "region": "Europe",
+      "aliases": "NL Holland Nederland Kingdom of the Netherlands Netherlands"
+    },
+    {
+      "id": "NCL",
+      "name": "New Caledonia",
+      "iso2": "NC",
+      "lat": -21.5,
+      "lon": 165.5,
+      "region": "Oceania",
+      "aliases": "NC  New Caledonia"
+    },
+    {
+      "id": "NZL",
+      "name": "New Zealand",
+      "iso2": "NZ",
+      "lat": -41,
+      "lon": 174,
+      "region": "Oceania",
+      "aliases": "NZ Aotearoa  New Zealand"
+    },
+    {
+      "id": "NIC",
+      "name": "Nicaragua",
+      "iso2": "NI",
+      "lat": 13,
+      "lon": -85,
+      "region": "North America",
+      "aliases": "NI Republic of Nicaragua República de Nicaragua Republic of Nicaragua Nicaragua"
+    },
+    {
+      "id": "NER",
+      "name": "Niger",
+      "iso2": "NE",
+      "lat": 16,
+      "lon": 8,
+      "region": "Africa",
+      "aliases": "NE Nijar Republic of Niger République du Niger Republic of the Niger Niger"
+    },
+    {
+      "id": "NGA",
+      "name": "Nigeria",
+      "iso2": "NG",
+      "lat": 10,
+      "lon": 8,
+      "region": "Africa",
+      "aliases": "NG Nijeriya Naíjíríà Federal Republic of Nigeria Federal Republic of Nigeria Nigeria"
+    },
+    {
+      "id": "NIU",
+      "name": "Niue",
+      "iso2": "NU",
+      "lat": -19.03333333,
+      "lon": -169.86666666,
+      "region": "Oceania",
+      "aliases": "NU Niue Niue"
+    },
+    {
+      "id": "NFK",
+      "name": "Norfolk Island",
+      "iso2": "NF",
+      "lat": -29.03333333,
+      "lon": 167.95,
+      "region": "Oceania",
+      "aliases": "NF Territory of Norfolk Island Teratri of Norf'k Ailen  Norfolk Island"
+    },
+    {
+      "id": "PRK",
+      "name": "North Korea",
+      "iso2": "KP",
+      "lat": 40,
+      "lon": 127,
+      "region": "Asia",
+      "aliases": "KP Democratic People's Republic of Korea 조선민주주의인민공화국 Chosŏn Minjujuŭi Inmin Konghwaguk Democratic People's Republic of Korea Korea, Democratic People's Republic of"
+    },
+    {
+      "id": "MKD",
+      "name": "North Macedonia",
+      "iso2": "MK",
+      "lat": 41.83333333,
+      "lon": 22,
+      "region": "Europe",
+      "aliases": "MK Republic of Macedonia Република Македонија Republic of North Macedonia North Macedonia"
+    },
+    {
+      "id": "MNP",
+      "name": "Northern Mariana Islands",
+      "iso2": "MP",
+      "lat": 15.2,
+      "lon": 145.75,
+      "region": "Oceania",
+      "aliases": "MP Commonwealth of the Northern Mariana Islands Sankattan Siha Na Islas Mariånas Commonwealth of the Northern Mariana Islands Northern Mariana Islands"
+    },
+    {
+      "id": "NOR",
+      "name": "Norway",
+      "iso2": "NO",
+      "lat": 62,
+      "lon": 10,
+      "region": "Europe",
+      "aliases": "NO Norge Noreg Kingdom of Norway Kongeriket Norge Kongeriket Noreg Kingdom of Norway Norway"
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "iso2": "OM",
+      "lat": 21,
+      "lon": 57,
+      "region": "Asia",
+      "aliases": "OM Sultanate of Oman Salṭanat ʻUmān Sultanate of Oman Oman"
+    },
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "iso2": "PK",
+      "lat": 30,
+      "lon": 70,
+      "region": "Asia",
+      "aliases": "PK Pākistān Islamic Republic of Pakistan Islāmī Jumhūriya'eh Pākistān Islamic Republic of Pakistan Pakistan"
+    },
+    {
+      "id": "PLW",
+      "name": "Palau",
+      "iso2": "PW",
+      "lat": 7.5,
+      "lon": 134.5,
+      "region": "Oceania",
+      "aliases": "PW Republic of Palau Beluu er a Belau Republic of Palau Palau"
+    },
+    {
+      "id": "PSE",
+      "name": "Palestine",
+      "iso2": "PS",
+      "lat": 31.9,
+      "lon": 35.2,
+      "region": "Asia",
+      "aliases": " the State of Palestine Palestine, State of"
+    },
+    {
+      "id": "PAN",
+      "name": "Panama",
+      "iso2": "PA",
+      "lat": 9,
+      "lon": -80,
+      "region": "North America",
+      "aliases": "PA Republic of Panama República de Panamá Republic of Panama Panama"
+    },
+    {
+      "id": "PNG",
+      "name": "Papua New Guinea",
+      "iso2": "PG",
+      "lat": -6,
+      "lon": 147,
+      "region": "Oceania",
+      "aliases": "PG Independent State of Papua New Guinea Independen Stet bilong Papua Niugini Independent State of Papua New Guinea Papua New Guinea"
+    },
+    {
+      "id": "PRY",
+      "name": "Paraguay",
+      "iso2": "PY",
+      "lat": -23,
+      "lon": -58,
+      "region": "South America",
+      "aliases": "PY Republic of Paraguay República del Paraguay Tetã Paraguái Republic of Paraguay Paraguay"
+    },
+    {
+      "id": "PER",
+      "name": "Peru",
+      "iso2": "PE",
+      "lat": -10,
+      "lon": -76,
+      "region": "South America",
+      "aliases": "PE Republic of Peru  República del Perú Republic of Peru Peru"
+    },
+    {
+      "id": "PHL",
+      "name": "Philippines",
+      "iso2": "PH",
+      "lat": 13,
+      "lon": 122,
+      "region": "Asia",
+      "aliases": "PH Republic of the Philippines Repúblika ng Pilipinas Republic of the Philippines Philippines"
+    },
+    {
+      "id": "PCN",
+      "name": "Pitcairn",
+      "iso2": "PN",
+      "lat": -25.06666666,
+      "lon": -130.1,
+      "region": "Oceania",
+      "aliases": "PN Pitcairn Henderson Ducie and Oeno Islands  Pitcairn"
+    },
+    {
+      "id": "POL",
+      "name": "Poland",
+      "iso2": "PL",
+      "lat": 52,
+      "lon": 20,
+      "region": "Europe",
+      "aliases": "PL Republic of Poland Rzeczpospolita Polska Republic of Poland Poland"
+    },
+    {
+      "id": "PRT",
+      "name": "Portugal",
+      "iso2": "PT",
+      "lat": 39.5,
+      "lon": -8,
+      "region": "Europe",
+      "aliases": "PT Portuguesa Portuguese Republic República Portuguesa Portuguese Republic Portugal"
+    },
+    {
+      "id": "PRI",
+      "name": "Puerto Rico",
+      "iso2": "PR",
+      "lat": 18.25,
+      "lon": -66.5,
+      "region": "North America",
+      "aliases": "PR Commonwealth of Puerto Rico Estado Libre Asociado de Puerto Rico  Puerto Rico"
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "iso2": "QA",
+      "lat": 25.5,
+      "lon": 51.25,
+      "region": "Asia",
+      "aliases": "QA State of Qatar Dawlat Qaṭar State of Qatar Qatar"
+    },
+    {
+      "id": "COG",
+      "name": "Republic of the Congo",
+      "iso2": "CG",
+      "lat": -1,
+      "lon": 15,
+      "region": "Africa",
+      "aliases": "CG Congo-Brazzaville Republic of the Congo Congo"
+    },
+    {
+      "id": "ROU",
+      "name": "Romania",
+      "iso2": "RO",
+      "lat": 46,
+      "lon": 25,
+      "region": "Europe",
+      "aliases": "RO Rumania Roumania România  Romania"
+    },
+    {
+      "id": "RUS",
+      "name": "Russia",
+      "iso2": "RU",
+      "lat": 60,
+      "lon": 100,
+      "region": "Europe",
+      "aliases": "RU Rossiya Russian Federation Российская Федерация Rossiyskaya Federatsiya  Russian Federation"
+    },
+    {
+      "id": "RWA",
+      "name": "Rwanda",
+      "iso2": "RW",
+      "lat": -2,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "RW Republic of Rwanda Repubulika y'u Rwanda République du Rwanda Rwandese Republic Rwanda"
+    },
+    {
+      "id": "REU",
+      "name": "Réunion",
+      "iso2": "RE",
+      "lat": -21.15,
+      "lon": 55.5,
+      "region": "Africa",
+      "aliases": "RE Reunion  Réunion"
+    },
+    {
+      "id": "BLM",
+      "name": "Saint Barthélemy",
+      "iso2": "BL",
+      "lat": 17.9,
+      "lon": -62.8,
+      "region": "Other",
+      "aliases": "  Saint Barthélemy"
+    },
+    {
+      "id": "SHN",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "iso2": "SH",
+      "lat": -15.95,
+      "lon": -5.7,
+      "region": "Africa",
+      "aliases": "SH  Saint Helena, Ascension and Tristan da Cunha"
+    },
+    {
+      "id": "KNA",
+      "name": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "lat": 17.33333333,
+      "lon": -62.75,
+      "region": "Americas",
+      "aliases": "KN Federation of Saint Christopher and Nevis  Saint Kitts and Nevis"
+    },
+    {
+      "id": "LCA",
+      "name": "Saint Lucia",
+      "iso2": "LC",
+      "lat": 13.88333333,
+      "lon": -60.96666666,
+      "region": "Americas",
+      "aliases": "LC  Saint Lucia"
+    },
+    {
+      "id": "MAF",
+      "name": "Saint Martin (French part)",
+      "iso2": "MF",
+      "lat": 18.08,
+      "lon": -63.05,
+      "region": "Other",
+      "aliases": "  Saint Martin (French part)"
+    },
+    {
+      "id": "SPM",
+      "name": "Saint Pierre and Miquelon",
+      "iso2": "PM",
+      "lat": 46.83333333,
+      "lon": -56.33333333,
+      "region": "Americas",
+      "aliases": "PM Collectivité territoriale de Saint-Pierre-et-Miquelon  Saint Pierre and Miquelon"
+    },
+    {
+      "id": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "lat": 13.25,
+      "lon": -61.2,
+      "region": "Americas",
+      "aliases": "VC  Saint Vincent and the Grenadines"
+    },
+    {
+      "id": "WSM",
+      "name": "Samoa",
+      "iso2": "WS",
+      "lat": -13.58333333,
+      "lon": -172.33333333,
+      "region": "Oceania",
+      "aliases": "WS Independent State of Samoa Malo Saʻoloto Tutoʻatasi o Sāmoa Independent State of Samoa Samoa"
+    },
+    {
+      "id": "SMR",
+      "name": "San Marino",
+      "iso2": "SM",
+      "lat": 43.76666666,
+      "lon": 12.41666666,
+      "region": "Europe",
+      "aliases": "SM Republic of San Marino Repubblica di San Marino Republic of San Marino San Marino"
+    },
+    {
+      "id": "STP",
+      "name": "Sao Tome and Principe",
+      "iso2": "ST",
+      "lat": 1,
+      "lon": 7,
+      "region": "Africa",
+      "aliases": "ST Democratic Republic of São Tomé and Príncipe República Democrática de São Tomé e Príncipe Democratic Republic of Sao Tome and Principe Sao Tome and Principe"
+    },
+    {
+      "id": "SAU",
+      "name": "Saudi Arabia",
+      "iso2": "SA",
+      "lat": 25,
+      "lon": 45,
+      "region": "Asia",
+      "aliases": "SA Kingdom of Saudi Arabia Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah Kingdom of Saudi Arabia Saudi Arabia"
+    },
+    {
+      "id": "SEN",
+      "name": "Senegal",
+      "iso2": "SN",
+      "lat": 14,
+      "lon": -14,
+      "region": "Africa",
+      "aliases": "SN Republic of Senegal République du Sénégal Republic of Senegal Senegal"
+    },
+    {
+      "id": "SRB",
+      "name": "Serbia",
+      "iso2": "RS",
+      "lat": 44.1305021,
+      "lon": 16.4284181,
+      "region": "Europe",
+      "aliases": "Srbija Republic of Serbia Republika Srbija Republic of Serbia Serbia"
+    },
+    {
+      "id": "SYC",
+      "name": "Seychelles",
+      "iso2": "SC",
+      "lat": -4.58333333,
+      "lon": 55.66666666,
+      "region": "Africa",
+      "aliases": "SC Republic of Seychelles Repiblik Sesel République des Seychelles Republic of Seychelles Seychelles"
+    },
+    {
+      "id": "SLE",
+      "name": "Sierra Leone",
+      "iso2": "SL",
+      "lat": 8.5,
+      "lon": -11.5,
+      "region": "Africa",
+      "aliases": "SL Republic of Sierra Leone Republic of Sierra Leone Sierra Leone"
+    },
+    {
+      "id": "SGP",
+      "name": "Singapore",
+      "iso2": "SG",
+      "lat": 1.36666666,
+      "lon": 103.8,
+      "region": "Asia",
+      "aliases": "SG Singapura Republik Singapura 新加坡共和国 Republic of Singapore Singapore"
+    },
+    {
+      "id": "SXM",
+      "name": "Sint Maarten (Dutch part)",
+      "iso2": "SX",
+      "lat": 18.04,
+      "lon": -63.06,
+      "region": "Other",
+      "aliases": " Sint Maarten (Dutch part) Sint Maarten (Dutch part)"
+    },
+    {
+      "id": "SVK",
+      "name": "Slovakia",
+      "iso2": "SK",
+      "lat": 48.66666666,
+      "lon": 19.5,
+      "region": "Europe",
+      "aliases": "SK Slovak Republic Slovenská republika Slovak Republic Slovakia"
+    },
+    {
+      "id": "SVN",
+      "name": "Slovenia",
+      "iso2": "SI",
+      "lat": 46.11666666,
+      "lon": 14.81666666,
+      "region": "Europe",
+      "aliases": "SI Republic of Slovenia Republika Slovenija Republic of Slovenia Slovenia"
+    },
+    {
+      "id": "SLB",
+      "name": "Solomon Islands",
+      "iso2": "SB",
+      "lat": -8,
+      "lon": 159,
+      "region": "Oceania",
+      "aliases": "SB  Solomon Islands"
+    },
+    {
+      "id": "SOM",
+      "name": "Somalia",
+      "iso2": "SO",
+      "lat": 10,
+      "lon": 49,
+      "region": "Africa",
+      "aliases": "SO aṣ-Ṣūmāl Federal Republic of Somalia Jamhuuriyadda Federaalka Soomaaliya Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya Federal Republic of Somalia Somalia"
+    },
+    {
+      "id": "ZAF",
+      "name": "South Africa",
+      "iso2": "ZA",
+      "lat": -29,
+      "lon": 24,
+      "region": "Africa",
+      "aliases": "ZA RSA Suid-Afrika Republic of South Africa Republic of South Africa South Africa"
+    },
+    {
+      "id": "SGS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "iso2": "GS",
+      "lat": -54.5,
+      "lon": -37,
+      "region": "Americas",
+      "aliases": "GS South Georgia and the South Sandwich Islands  South Georgia and the South Sandwich Islands"
+    },
+    {
+      "id": "KOR",
+      "name": "South Korea",
+      "iso2": "KR",
+      "lat": 37,
+      "lon": 127.5,
+      "region": "Asia",
+      "aliases": "KR Republic of Korea  Korea, Republic of"
+    },
+    {
+      "id": "SSD",
+      "name": "South Sudan",
+      "iso2": "SS",
+      "lat": 7,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "SS Republic of South Sudan South Sudan"
+    },
+    {
+      "id": "ESP",
+      "name": "Spain",
+      "iso2": "ES",
+      "lat": 40,
+      "lon": -4,
+      "region": "Europe",
+      "aliases": "ES Kingdom of Spain Reino de España Kingdom of Spain Spain"
+    },
+    {
+      "id": "LKA",
+      "name": "Sri Lanka",
+      "iso2": "LK",
+      "lat": 7,
+      "lon": 81,
+      "region": "Asia",
+      "aliases": "LK ilaṅkai Democratic Socialist Republic of Sri Lanka Democratic Socialist Republic of Sri Lanka Sri Lanka"
+    },
+    {
+      "id": "SDN",
+      "name": "Sudan",
+      "iso2": "SD",
+      "lat": 15,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "SD Republic of the Sudan Jumhūrīyat as-Sūdān Republic of the Sudan Sudan"
+    },
+    {
+      "id": "SUR",
+      "name": "Suriname",
+      "iso2": "SR",
+      "lat": 4,
+      "lon": -56,
+      "region": "South America",
+      "aliases": "SR Sarnam Sranangron Republic of Suriname Republiek Suriname Republic of Suriname Suriname"
+    },
+    {
+      "id": "SJM",
+      "name": "Svalbard and Jan Mayen",
+      "iso2": "SJ",
+      "lat": 78,
+      "lon": 20,
+      "region": "Europe",
+      "aliases": "SJ Svalbard and Jan Mayen Islands  Svalbard and Jan Mayen"
+    },
+    {
+      "id": "SWE",
+      "name": "Sweden",
+      "iso2": "SE",
+      "lat": 62,
+      "lon": 15,
+      "region": "Europe",
+      "aliases": "SE Kingdom of Sweden Konungariket Sverige Kingdom of Sweden Sweden"
+    },
+    {
+      "id": "CHE",
+      "name": "Switzerland",
+      "iso2": "CH",
+      "lat": 47,
+      "lon": 8,
+      "region": "Europe",
+      "aliases": "CH Swiss Confederation Schweiz Suisse Svizzera Svizra Swiss Confederation Switzerland"
+    },
+    {
+      "id": "SYR",
+      "name": "Syria",
+      "iso2": "SY",
+      "lat": 35,
+      "lon": 38,
+      "region": "Asia",
+      "aliases": "SY Syrian Arab Republic Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah  Syrian Arab Republic"
+    },
+    {
+      "id": "TWN",
+      "name": "Taiwan",
+      "iso2": "TW",
+      "lat": 23.5,
+      "lon": 121,
+      "region": "Asia",
+      "aliases": "TW Táiwān Republic of China 中華民國 Zhōnghuá Mínguó Taiwan, Province of China Taiwan, Province of China"
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "iso2": "TJ",
+      "lat": 39,
+      "lon": 71,
+      "region": "Asia",
+      "aliases": "TJ Toçikiston Republic of Tajikistan Ҷумҳурии Тоҷикистон Çumhuriyi Toçikiston Republic of Tajikistan Tajikistan"
+    },
+    {
+      "id": "TZA",
+      "name": "Tanzania",
+      "iso2": "TZ",
+      "lat": -6,
+      "lon": 35,
+      "region": "Africa",
+      "aliases": "TZ United Republic of Tanzania Jamhuri ya Muungano wa Tanzania United Republic of Tanzania Tanzania, United Republic of"
+    },
+    {
+      "id": "THA",
+      "name": "Thailand",
+      "iso2": "TH",
+      "lat": 15,
+      "lon": 100,
+      "region": "Asia",
+      "aliases": "TH Prathet Thai Kingdom of Thailand ราชอาณาจักรไทย Ratcha Anachak Thai Kingdom of Thailand Thailand"
+    },
+    {
+      "id": "TLS",
+      "name": "Timor-Leste",
+      "iso2": "TL",
+      "lat": -8.83333333,
+      "lon": 125.91666666,
+      "region": "Asia",
+      "aliases": "TL East Timor Democratic Republic of Timor-Leste República Democrática de Timor-Leste Repúblika Demokrátika Timór-Leste Democratic Republic of Timor-Leste Timor-Leste"
+    },
+    {
+      "id": "TGO",
+      "name": "Togo",
+      "iso2": "TG",
+      "lat": 8,
+      "lon": 1.16666666,
+      "region": "Africa",
+      "aliases": "TG Togolese Togolese Republic République Togolaise Togolese Republic Togo"
+    },
+    {
+      "id": "TKL",
+      "name": "Tokelau",
+      "iso2": "TK",
+      "lat": -9,
+      "lon": -172,
+      "region": "Oceania",
+      "aliases": "TK  Tokelau"
+    },
+    {
+      "id": "TON",
+      "name": "Tonga",
+      "iso2": "TO",
+      "lat": -20,
+      "lon": -175,
+      "region": "Oceania",
+      "aliases": "TO Kingdom of Tonga Tonga"
+    },
+    {
+      "id": "TTO",
+      "name": "Trinidad and Tobago",
+      "iso2": "TT",
+      "lat": 11,
+      "lon": -61,
+      "region": "North America",
+      "aliases": "TT Republic of Trinidad and Tobago Republic of Trinidad and Tobago Trinidad and Tobago"
+    },
+    {
+      "id": "TUN",
+      "name": "Tunisia",
+      "iso2": "TN",
+      "lat": 34,
+      "lon": 9,
+      "region": "Africa",
+      "aliases": "TN Republic of Tunisia al-Jumhūriyyah at-Tūnisiyyah Republic of Tunisia Tunisia"
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "iso2": "TM",
+      "lat": 40,
+      "lon": 60,
+      "region": "Asia",
+      "aliases": "TM  Turkmenistan"
+    },
+    {
+      "id": "TCA",
+      "name": "Turks and Caicos Islands",
+      "iso2": "TC",
+      "lat": 21.75,
+      "lon": -71.6,
+      "region": "Other",
+      "aliases": "  Turks and Caicos Islands"
+    },
+    {
+      "id": "TUV",
+      "name": "Tuvalu",
+      "iso2": "TV",
+      "lat": -8,
+      "lon": 178,
+      "region": "Oceania",
+      "aliases": "TV  Tuvalu"
+    },
+    {
+      "id": "TUR",
+      "name": "Türkiye",
+      "iso2": "TR",
+      "lat": 39,
+      "lon": 35,
+      "region": "Asia",
+      "aliases": "TR Turkiye Republic of Turkey Türkiye Cumhuriyeti Republic of Türkiye Türkiye"
+    },
+    {
+      "id": "UGA",
+      "name": "Uganda",
+      "iso2": "UG",
+      "lat": 1,
+      "lon": 32,
+      "region": "Africa",
+      "aliases": "UG Republic of Uganda Jamhuri ya Uganda Republic of Uganda Uganda"
+    },
+    {
+      "id": "UKR",
+      "name": "Ukraine",
+      "iso2": "UA",
+      "lat": 49,
+      "lon": 32,
+      "region": "Europe",
+      "aliases": "UA Ukrayina  Ukraine"
+    },
+    {
+      "id": "ARE",
+      "name": "United Arab Emirates",
+      "iso2": "AE",
+      "lat": 24,
+      "lon": 54,
+      "region": "Asia",
+      "aliases": "AE UAE  United Arab Emirates"
+    },
+    {
+      "id": "GBR",
+      "name": "United Kingdom",
+      "iso2": "GB",
+      "lat": 54,
+      "lon": -2.5,
+      "region": "Europe",
+      "aliases": " United Kingdom of Great Britain and Northern Ireland United Kingdom"
+    },
+    {
+      "id": "USA",
+      "name": "United States",
+      "iso2": "US",
+      "lat": 38,
+      "lon": -97,
+      "region": "North America",
+      "aliases": "US USA United States of America United States of America United States"
+    },
+    {
+      "id": "UMI",
+      "name": "United States Minor Outlying Islands",
+      "iso2": "UM",
+      "lat": 19.3,
+      "lon": 166.6,
+      "region": "Other",
+      "aliases": "  United States Minor Outlying Islands"
+    },
+    {
+      "id": "URY",
+      "name": "Uruguay",
+      "iso2": "UY",
+      "lat": -33,
+      "lon": -56,
+      "region": "South America",
+      "aliases": "UY Oriental Republic of Uruguay República Oriental del Uruguay Eastern Republic of Uruguay Uruguay"
+    },
+    {
+      "id": "UZB",
+      "name": "Uzbekistan",
+      "iso2": "UZ",
+      "lat": 41,
+      "lon": 64,
+      "region": "Asia",
+      "aliases": "UZ Republic of Uzbekistan O‘zbekiston Respublikasi Ўзбекистон Республикаси Republic of Uzbekistan Uzbekistan"
+    },
+    {
+      "id": "VUT",
+      "name": "Vanuatu",
+      "iso2": "VU",
+      "lat": -16,
+      "lon": 167,
+      "region": "Oceania",
+      "aliases": "VU Republic of Vanuatu Ripablik blong Vanuatu République de Vanuatu Republic of Vanuatu Vanuatu"
+    },
+    {
+      "id": "VAT",
+      "name": "Vatican City",
+      "iso2": "VA",
+      "lat": 41.9,
+      "lon": 12.45,
+      "region": "Other",
+      "aliases": "  Holy See (Vatican City State)"
+    },
+    {
+      "id": "VEN",
+      "name": "Venezuela",
+      "iso2": "VE",
+      "lat": 8,
+      "lon": -66,
+      "region": "South America",
+      "aliases": "VE Bolivarian Republic of Venezuela República Bolivariana de Venezuela Bolivarian Republic of Venezuela Venezuela, Bolivarian Republic of"
+    },
+    {
+      "id": "VNM",
+      "name": "Vietnam",
+      "iso2": "VN",
+      "lat": 16.16666666,
+      "lon": 107.83333333,
+      "region": "Asia",
+      "aliases": "VN Socialist Republic of Vietnam Cộng hòa Xã hội chủ nghĩa Việt Nam Socialist Republic of Viet Nam Viet Nam"
+    },
+    {
+      "id": "VGB",
+      "name": "Virgin Islands, British",
+      "iso2": "VG",
+      "lat": 18.45,
+      "lon": -64.6,
+      "region": "Other",
+      "aliases": " British Virgin Islands Virgin Islands, British"
+    },
+    {
+      "id": "VIR",
+      "name": "Virgin Islands, U.S.",
+      "iso2": "VI",
+      "lat": 18.34,
+      "lon": -64.9,
+      "region": "Other",
+      "aliases": " Virgin Islands of the United States Virgin Islands, U.S."
+    },
+    {
+      "id": "WLF",
+      "name": "Wallis and Futuna",
+      "iso2": "WF",
+      "lat": -13.3,
+      "lon": -176.2,
+      "region": "Oceania",
+      "aliases": "WF Territory of the Wallis and Futuna Islands Territoire des îles Wallis et Futuna  Wallis and Futuna"
+    },
+    {
+      "id": "ESH",
+      "name": "Western Sahara",
+      "iso2": "EH",
+      "lat": 24.5,
+      "lon": -13,
+      "region": "Africa",
+      "aliases": "EH Taneẓroft Tutrimt  Western Sahara"
+    },
+    {
+      "id": "YEM",
+      "name": "Yemen",
+      "iso2": "YE",
+      "lat": 15,
+      "lon": 48,
+      "region": "Asia",
+      "aliases": "YE Yemeni Republic al-Jumhūriyyah al-Yamaniyyah Republic of Yemen Yemen"
+    },
+    {
+      "id": "ZMB",
+      "name": "Zambia",
+      "iso2": "ZM",
+      "lat": -15,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "ZM Republic of Zambia Republic of Zambia Zambia"
+    },
+    {
+      "id": "ZWE",
+      "name": "Zimbabwe",
+      "iso2": "ZW",
+      "lat": -20,
+      "lon": 30,
+      "region": "Africa",
+      "aliases": "ZW Republic of Zimbabwe Republic of Zimbabwe Zimbabwe"
+    },
+    {
+      "id": "ALA",
+      "name": "Åland Islands",
+      "iso2": "AX",
+      "lat": 60.2,
+      "lon": 20,
+      "region": "Other",
+      "aliases": "  Åland Islands"
+    }
+  ],
+  "therapies": [
+    "All therapeutic areas",
+    "A — Alimentary tract and metabolism",
+    "B — Blood and blood forming organs",
+    "C — Cardiovascular system",
+    "D — Dermatologicals",
+    "G — Genito-urinary system and sex hormones",
+    "H — Systemic hormonal preparations (excluding sex hormones and insulins)",
+    "J — Antiinfectives for systemic use",
+    "L — Antineoplastic and immunomodulating agents",
+    "M — Musculo-skeletal system",
+    "N — Nervous system",
+    "P — Antiparasitic products, insecticides and repellents",
+    "R — Respiratory system",
+    "S — Sensory organs",
+    "V — Various",
+    "Oncology / solid tumours",
+    "Oncology / haematological malignancies",
+    "Diabetes & metabolic disorders",
+    "Cardiology & hypertension",
+    "Neurology & neurodegenerative diseases",
+    "Mental health & psychiatry",
+    "Rare diseases & orphan medicines",
+    "Immunology & autoimmune diseases",
+    "Vaccines & infectious disease",
+    "Gastroenterology",
+    "Nephrology & renal care",
+    "Endocrinology",
+    "Pulmonology & respiratory",
+    "Haematology",
+    "Ophthalmology",
+    "ENT & audiology",
+    "Women’s health & fertility",
+    "Urology",
+    "Paediatrics",
+    "Geriatrics",
+    "Pain management & anaesthesia",
+    "Transplantation",
+    "Palliative & supportive care",
+    "Medical devices / all",
+    "Medical devices / diagnostics & IVD",
+    "Medical devices / wound care",
+    "Medical devices / cardiovascular",
+    "Medical devices / orthopaedics",
+    "Medical devices / surgical instruments",
+    "Medical devices / imaging",
+    "Medical devices / respiratory",
+    "Medical devices / digital health",
+    "Medical devices / dental",
+    "Medical devices / infusion & delivery",
+    "Medical devices / ophthalmic",
+    "Medical devices / rehabilitation"
+  ],
+  "layers": [
+    {
+      "name": "Market opportunity",
+      "subtitle": "Where to compete",
+      "metric": "Opportunity index",
+      "color": "#2546d8",
+      "kind": "choropleth",
+      "heading": "Prioritise the market",
+      "question": "Test addressable demand, competitive density and market-entry cost before committing capital.",
+      "drivers": [
+        "Demand growth",
+        "Commercial access",
+        "Competitive intensity",
+        "Entry economics"
+      ]
+    },
+    {
+      "name": "Medicine demand",
+      "subtitle": "Prescribing & unmet need",
+      "metric": "Demand index",
+      "color": "#147f85",
+      "kind": "bubble",
+      "heading": "Identify unmet need",
+      "question": "Compare prescribing, disease burden and treatment access. Validate volume against local prescribing datasets.",
+      "drivers": [
+        "Disease burden",
+        "Prescribing activity",
+        "Treatment gap",
+        "Demographic pressure"
+      ]
+    },
+    {
+      "name": "Medical devices",
+      "subtitle": "Devices & diagnostics",
+      "metric": "Device opportunity index",
+      "color": "#5e4db2",
+      "kind": "diamond",
+      "heading": "Find device access gaps",
+      "question": "Assess device categories, procurement pathways and hospital infrastructure before selecting a portfolio.",
+      "drivers": [
+        "Procedure demand",
+        "Installed base",
+        "Procurement access",
+        "Distribution readiness"
+      ]
+    },
+    {
+      "name": "Pricing & access",
+      "subtitle": "Value & reimbursement",
+      "metric": "Access index",
+      "color": "#95652b",
+      "kind": "bar",
+      "heading": "Evaluate price and access",
+      "question": "Separate list price from net price; inspect reimbursement and procurement rules before comparing markets.",
+      "drivers": [
+        "Reimbursement",
+        "Affordability",
+        "Tender access",
+        "Price transparency"
+      ]
+    },
+    {
+      "name": "Supply network",
+      "subtitle": "Manufacturing & logistics",
+      "metric": "Supply capacity index",
+      "color": "#177b61",
+      "kind": "network",
+      "heading": "Map supply dependencies",
+      "question": "Identify concentration and qualified alternative suppliers. Routes shown are illustrative corridors, not actual trade flows.",
+      "drivers": [
+        "API concentration",
+        "Manufacturing capacity",
+        "Logistics access",
+        "Supplier diversity"
+      ]
+    },
+    {
+      "name": "Regulatory landscape",
+      "subtitle": "Approvals & readiness",
+      "metric": "Regulatory readiness index",
+      "color": "#4866a6",
+      "kind": "square",
+      "heading": "Evaluate authorisation pathways",
+      "question": "Review local regulator requirements, authorisation status and post-market obligations for the specific product.",
+      "drivers": [
+        "Authorisation pathway",
+        "Review clarity",
+        "Evidence requirements",
+        "Local obligations"
+      ]
+    },
+    {
+      "name": "Clinical research",
+      "subtitle": "Trials & emerging evidence",
+      "metric": "Research activity index",
+      "color": "#8055a5",
+      "kind": "rings",
+      "heading": "Trace emerging evidence",
+      "question": "Explore registered trials, sponsors and indications. Trial activity is not a measure of therapeutic effectiveness.",
+      "drivers": [
+        "Trial activity",
+        "Research infrastructure",
+        "Sponsor diversity",
+        "Evidence maturity"
+      ]
+    },
+    {
+      "name": "Risk exposure",
+      "subtitle": "Shortages & disruption",
+      "metric": "Risk exposure index",
+      "color": "#b94d43",
+      "kind": "risk",
+      "heading": "Stress-test dependencies",
+      "question": "Investigate concentration, shortage notices and disruption scenarios. A higher index represents higher illustrative exposure.",
+      "drivers": [
+        "Supply concentration",
+        "Shortage signals",
+        "Geopolitical exposure",
+        "Logistics vulnerability"
+      ]
+    }
+  ]
+}

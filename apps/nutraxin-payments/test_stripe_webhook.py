@@ -114,6 +114,36 @@ class WebhookTests(unittest.TestCase):
         self.assertEqual(writes[3]["Update"]["ExpressionAttributeValues"][":updated"]["S"],"PAID")
         self.assertIn("stripeSessionId = :session",writes[3]["Update"]["ConditionExpression"])
 
+    def test_retail_paid_event_creates_atomic_private_picking_manifest(self):
+        order="NUT-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+        p={**WH.reconcile(event(),durable()),"orderId":order,"amountMinor":2449}
+        summary={"ownerCommercialPolicy":{"S":"multibrand_uk_direct_v1"},"currency":{"S":"GBP"},
+            "totalGrossMinor":{"N":"2449"},"shippingGrossMinor":{"N":"449"},
+            "taxMinor":{"N":"333"},"productNetMinor":{"N":"1667"},
+            "approvedLinesJson":{"S":json.dumps([
+                {"sku":"NUT-UK-MGCX-T60","name":"Magnesium 60 tablets","quantity":2,"grossMinor":2000},
+                {"sku":"DELIVERY-APPROVED","name":"Approved delivery and handling","quantity":1,"grossMinor":449}])}}
+        DDB.items[("ORDER#"+order,"SUMMARY")]=summary
+        self.assertTrue(WH.record_once(event(),p))
+        writes=DDB.transacted[0]
+        self.assertEqual(len(writes),5)
+        item=writes[4]["Put"]["Item"]
+        self.assertEqual(item["pk"]["S"],"FULFILMENT#RETAIL")
+        self.assertEqual(item["status"]["S"],"AWAITING_WAREHOUSE_REVIEW")
+        self.assertFalse(item["stockAllocated"]["BOOL"])
+        self.assertFalse(item["dispatchAuthorised"]["BOOL"])
+        manifest=json.loads(item["manifestJson"]["S"])
+        self.assertEqual(manifest["lines"][0]["quantity"],2)
+        self.assertEqual(len(manifest["lines"]),1)
+        self.assertEqual(manifest["totalGrossMinor"],2449)
+        self.assertNotIn("email",item)
+        self.assertEqual(writes[4]["Put"]["ConditionExpression"],"attribute_not_exists(pk)")
+        summary["totalGrossMinor"]={"N":"2450"}
+        review=WH.retail_fulfilment_write(p)["Put"]["Item"]
+        self.assertEqual(review["status"]["S"],"RECONCILIATION_REQUIRED")
+        self.assertNotIn("manifestJson",review)
+        self.assertIsNone(WH.retail_fulfilment_write({**p,"action":"EXPIRED"}))
+
     def test_two_distinct_paid_events_same_session_are_idempotent(self):
         details=WH.reconcile(event(),durable())
         order=details["orderId"]

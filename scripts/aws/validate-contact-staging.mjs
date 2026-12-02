@@ -18,6 +18,7 @@ assert.equal(embedded.trimEnd(), handler.trimEnd(), "Deployed Lambda handler mus
 assert.match(handler, /SYNTHETIC_STAGING_ONLY/, "Test-only marker required");
 assert.match(handler, /Staging only\. Public submissions are disabled\./, "Anonymous requests must be rejected");
 assert.match(handler, /timingSafeEqual/, "Guard key comparison must use constant-time equality");
+assert.match(yaml, /^      Runtime: nodejs24\.x$/m, "Use the supported Node.js 24 Lambda runtime");
 assert.match(yaml, /RegionLock:/);
 assert.match(yaml, /"eu-north-1"/);
 assert.match(yaml, /NoEcho: true/, "Secret must not be echoed in the CloudFormation template");

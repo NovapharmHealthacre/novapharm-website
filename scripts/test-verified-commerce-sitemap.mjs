@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validateCommerceSitemap,NUTRAXIN_CATEGORY_ROUTES,GENERATED_INDEXABLE_ROUTES} from "./lib/verified-commerce-sitemap.mjs";
+import {validateCommerceSitemap,NUTRAXIN_CATEGORY_ROUTES,GENERATED_INDEXABLE_ROUTES,approvedRetailRoutes} from "./lib/verified-commerce-sitemap.mjs";
 const register=JSON.parse(readFileSync(new URL("../seo/generated/page-metadata-register.json",import.meta.url),"utf8"));
 const source=readFileSync(new URL("../sitemap.xml",import.meta.url),"utf8");
 const add=(xml,route)=>xml.replace("</urlset>",'<url><loc>https://novapharmhealthcare.com'+route+'</loc><lastmod>2026-11-20</lastmod></url></urlset>');
@@ -44,4 +44,14 @@ test("already registered generated routes are not double counted",()=>{
   const legal=structuredClone(register);
   legal.push({route:"/distribution/",canonical:"https://novapharmhealthcare.com/distribution/",indexable:true});
   assert.equal(validateCommerceSitemap(full,legal).count,expectedCount);
+});
+
+test("generated retail sitemap permits exactly approved routes, not source-only or regulated identities",()=>{
+ const p={ean:"5021265222407",publicListingApproved:true,identityConfirmed:true,imageRightsConfirmed:true,productClass:"food_supplement"};
+ const expanded=approvedRetailRoutes([p]).reduce(add,full);
+ assert.equal(validateCommerceSitemap(expanded,register,[p]).count,expectedCount+3);
+ assert.throws(()=>validateCommerceSitemap(full,register,[p]));
+ assert.throws(()=>validateCommerceSitemap(add(expanded,"/products/health-and-wellbeing/5021265222476/"),register,[p]));
+ assert.throws(()=>validateCommerceSitemap(expanded,register,[{...p,productClass:"medicine"}]));
+ assert.throws(()=>approvedRetailRoutes([p,p]));
 });
