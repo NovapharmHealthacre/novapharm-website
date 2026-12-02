@@ -51,9 +51,14 @@ test("Healthcare and Intelligence primary vector bytes match uploaded packages",
   assert.equal(sha256(logos.distribution), brand.brands.distribution.primaryVectorZipSha256);
 });
 
-test("Intelligence historical approved vector retained and new blue replaces public secure entry", () => {
+test("Intelligence historical and blue vectors retained; approved V7 monochrome secure entry", () => {
   assert.ok(text("assets/brand/novapharm-intelligence-approved.svg").includes("#657486"));
-  assert.match(text("apps/portal/components/intelligence-sign-in.tsx"), /novapharm-intelligence-logo\.svg/);
+  assert.match(text("apps/portal/components/intelligence-sign-in.tsx"), /\/assets\/media\/intelligence-v7\/wordmark-white\.svg/);
+  const portalMark = text(["assets", "media", "intelligence-v7", "wordmark-white.svg"].join("/"));
+  assert.match(portalMark, /<svg\b/);
+  assert.match(portalMark, /<path\b/);
+  assert.match(portalMark, /fill="#FFFFFF"/);
+  assert.doesNotMatch(portalMark, /<script\b|<foreignObject\b|javascript:|<image\b|<text\b/i);
   assert.match(text("native/novapharm-intelligence-ios/App/NovaTheme.swift"), /red: 37\.0 \/ 255, green: 70\.0 \/ 255, blue: 216\.0 \/ 255/);
   assert.match(text("native/novapharm-intelligence-android/app/src/main/res/values/colors.xml"), /#2546D8/);
 });

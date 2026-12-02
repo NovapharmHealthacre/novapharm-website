@@ -59,6 +59,15 @@ if (navToggle && siteNav) {
 /* Desktop category navigation: ordinary anchor links remain the no-JS fallback. */
 const megaHeader = document.querySelector("[data-site-header]");
 if (megaHeader) {
+  // Upgrade existing static public shells without altering link behaviour.
+  const retailTrigger=megaHeader.querySelector('[data-mega-trigger="products"]');
+  const retailPanel=megaHeader.querySelector('[data-mega-panel="products"]');
+  if (retailTrigger && retailTrigger.textContent.trim()==="Products") retailTrigger.textContent="NovaBeauty";
+  if (retailPanel && !retailPanel.textContent.includes("Explore NovaBeauty")) {
+    const template=document.createElement("template");
+    template.innerHTML="<nav class=\"container npd-mega-inner\" aria-label=\"NovaBeauty and Healthcare category navigation\"><div class=\"npd-mega-column\"><p>Explore NovaBeauty</p><a href=\"/products/\" class=\"npd-mega-feature\">NovaBeauty and Healthcare</a><a href=\"/products/#nps-all-products\">Shop all products</a><a href=\"/products/nutraxin/collagen/\">Beauty</a><a href=\"/products/health-and-wellbeing/\">Health &amp; wellbeing</a><a href=\"/corporate-gifts/\">Gifts &amp; collections</a></div><div class=\"npd-mega-column\"><p>Discover our brands</p><a href=\"/products/nutraxin/\" class=\"npd-mega-feature\">Nutraxin</a><a href=\"/products/health-and-wellbeing/?brand=vitabiotics\">Vitabiotics</a><a href=\"/products/health-and-wellbeing/?brand=centrum\">Centrum</a><a href=\"/products/#nb-brands\">View all brands</a></div><div class=\"npd-mega-column\"><p>Professional &amp; customer care</p><a href=\"/products/esco/\" class=\"npd-mega-feature\">ESCO Anand</a><a href=\"/products/strategic-portfolio/\">Strategic portfolio</a><a href=\"/products/nutraxin/account/\">My account</a><a href=\"/products/track/\">Track your order</a><a href=\"/contact/\">Customer care</a><a href=\"/account-application/\">Business account</a></div></nav>";
+    retailPanel.replaceChildren(template.content.cloneNode(true));
+  }
   const triggers = [...megaHeader.querySelectorAll("[data-mega-trigger]")];
   const panels = [...megaHeader.querySelectorAll("[data-mega-panel]")];
   const desktop = window.matchMedia("(min-width: 1181px)");

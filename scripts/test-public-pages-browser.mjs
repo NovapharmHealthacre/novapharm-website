@@ -19,9 +19,10 @@ const routes = [
   { path: "/oncology/", name: "oncology", required: "Oncology" },
   { path: "/cro/", name: "cro", required: "Clinical" },
   { path: "/technology/", name: "technology", required: "Medicine is complex." },
-  { path: "/products/", name: "products-overview", required: "Carefully selected. For the everyday." },
+  { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
+  { path: "/products/health-and-wellbeing/5021265223305/", name: "novabeauty-perfectil-detail", required: "Perfectil Original" },
   { path: "/products/nutraxin/bag/", name: "nutraxin-bag", required: "Your Bag." },
   { path: "/products/esco/", name: "esco-collection", required: "ESCO" },
   { path: "/products/marketplace/", name: "marketplace", required: "Everything, together." },
@@ -548,6 +549,9 @@ for (const [engineName, browserType] of engines) {
             if (route.name === "products-overview") {
               const label = engineName + " " + viewport.name + " Products";
               assert.equal(await page.locator(".nps-hero h1").count(),1,label+": approved luxury hero missing");
+              assert.equal(await page.locator(".nb-wordmark svg[aria-label='Nova Beauty and Healthcare']").count(),1,label+": approved NovaBeauty logo missing");
+              assert.ok(await page.locator(".nb-wordmark").isVisible(),label+": NovaBeauty logo must be visible");
+              assert.equal(await page.locator('[data-mega-trigger="products"]').innerText(),"NovaBeauty",label+": global NovaBeauty navigation missing");
               for (const routeHref of ["/products/nutraxin/","/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
                 assert.ok(await page.locator(`main a[href="${routeHref}"]`).count() >= 1,label+": destination missing: "+routeHref);
               }
@@ -562,6 +566,17 @@ for (const [engineName, browserType] of engines) {
               assert.ok(geometry,label+": product media exceeds viewport");
               assert.equal(await page.locator("[data-nps-bag-link]").count(),1,label+": shared Bag link missing");
               assert.equal(await page.locator(".nps-brand-grid a").count(),8,label+": brand directory incomplete");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] img").count(),8,label+": original brand marks missing");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] .nps-brand-name").count(),0,label+": duplicate brand captions should not be shown");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] a[aria-label]").count(),8,label+": brand accessible names missing");
+              const brandColumns=await page.locator("[data-nps-brand-logo-directory]").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+              assert.equal(brandColumns,viewport.width<=640?2:4,label+": incorrect brand-grid columns");
+              for(const logo of await page.locator("[data-nps-brand-logo-directory] img").all()){
+                await logo.scrollIntoViewIfNeeded();
+                await logo.evaluate(async image=>{await image.decode();});
+                assert.ok(await logo.evaluate(image=>image.complete&&image.naturalWidth>20&&image.naturalHeight>20),label+": local brand logo missing or failed to decode");
+              }
+              assert.ok(await page.locator("[data-nps-brand-logo-directory] img").evaluateAll(images=>images.every(image=>image.getAttribute("src")?.startsWith("/assets/media/brands/")&&image.hasAttribute("alt"))),label+": brand marks must use sourced images and accessible labels");
               // Check composition geometry, not merely decoded pixels. A
               // previous half-width selector passed the original smoke test.
               const editorial = await page.locator(".nps-shelf-nutraxin picture>img").evaluateAll(imgs=>imgs.map(img=>({image:img.getBoundingClientRect().width,cell:img.parentElement.getBoundingClientRect().width})));
@@ -606,6 +621,16 @@ for (const [engineName, browserType] of engines) {
               assert.ok(await page.locator("footer a[href='/our-story/']").count());
             }
             await assertLayout(page, `${engineName} ${viewport.name} ${route.path}`);
+            if (route.name === "novabeauty-perfectil-detail") {
+              const detailLabel = engineName+" "+viewport.name+" Perfectil";
+              assert.equal(await page.locator('main[data-novabeauty-product-detail="approved"] .nbp-masthead').count(),1,detailLabel+": single NovaBeauty masthead");
+              assert.equal(await page.locator('.nx-store-topbar:visible,.npr-sticky:visible').count(),0,detailLabel+": duplicated navigation or purchase panel");
+              assert.equal(await page.locator('.npr-detail-hero [data-npr-retail-sku="NP-CP-5021265223305"]').count(),1,detailLabel+": original primary commerce host");
+              assert.ok(await page.locator('.nbp-information-grid .nbp-safety-copy').isVisible(),detailLabel+": product warnings must remain visible");
+              assert.ok(await page.locator('.nbp-multibrand-related .npr-card').count()>0,detailLabel+": related product fallback missing");
+              const columns=await page.locator('.npr-detail-hero').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+              assert.equal(columns,viewport.width<=900?1:2,detailLabel+": responsive hero columns");
+            }
             await assertFooterHeadings(page, `${engineName} ${viewport.name} ${route.path}`);
             if (route.name === "home" && viewport.name !== "tablet-768") {
               await page.emulateMedia({ contrast: "more" });

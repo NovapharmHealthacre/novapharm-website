@@ -81,6 +81,8 @@ await import("./generate-retail-expansion.mjs");
 // Browse-only source references; approved, purchasable product pages always win.
 await import("./generate-connective-source-directory.mjs");
 await import("./generate-products-discovery-references.mjs");
+// Apply the approved retail detail experience to all generated consumer references.
+await import("./apply-novabeauty-product-details.mjs");
 const { finalizePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 finalizePublicRtlArtifacts();
 

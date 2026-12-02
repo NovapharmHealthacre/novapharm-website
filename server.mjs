@@ -1379,11 +1379,16 @@ export async function handleRequest(request, response) {
 
     const type = mime[extname(filePath).toLowerCase()] || "application/octet-stream";
     const privateContent = isWithinDirectory(secureContentRoot, filePath);
+    // Crawl-control files change with the approved public catalogue. Do not
+    // retain them under the long-lived asset cache policy after a release.
+    const crawlerControl = ["/robots.txt", "/sitemap.xml", "/sitemap-insights.xml", "/sitemap-images.xml"].includes(pathname);
     const cacheControl = privateContent
       ? "no-store"
-      : type.startsWith("text/html")
-        ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"
-        : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";
+      : crawlerControl
+        ? "public, max-age=0, s-maxage=300, must-revalidate"
+        : type.startsWith("text/html")
+          ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"
+          : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";
     const staticHeaders = securityHeaders({ "Content-Type": type, "Cache-Control": cacheControl }, { allowPrivateInline: privateContent });
     if (privateContent || pathname === "/portal" || pathname.startsWith("/portal/") || pathname.startsWith("/employee/") || pathname.startsWith("/admin/") || pathname.startsWith("/board/") || pathname.startsWith("/docs/")) {
       staticHeaders["X-Robots-Tag"] = "noindex, nofollow, noarchive";

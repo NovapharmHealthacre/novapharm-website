@@ -1,0 +1,37 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-11-30",
+  "status": "MANUFACTURER_REVIEWED_PENDING_PUBLICATION_AND_PAYMENT",
+  "physicalCurrentUKPackInspected": false,
+  "scope": "Robbie final GTIN and pack. Manufacturer online ingredients and nutrition, directions and warnings reviewed; exact UK GTIN cross-reference and owner-authorised existing manufacturer front images. No physical pack inspection asserted.",
+  "products": [
+    {
+      "gtin": "5021265250592",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/pregnacare-conception-tablets",
+      "independentGtinPackSourceUrl": "https://www.savers.co.uk/health-wellbeing/vitamins-supplements/womens-vitamins/vitabiotics-pregnacare-conception-30s/p/492191",
+      "compositionCrossReference": "https://perdose.co.uk/p/vitabiotics-pregnacare-conception-30-tablets/",
+      "pack": "30 Tablets",
+      "imageBlob": "d556fe24cc4c3af81e5b684481fa56ade6cb4eb4",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5021265242337",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/liverel-original-tablets",
+      "independentGtinPackSourceUrl": "https://openprescribing.net/dmd/ampp/16252611000001109/",
+      "compositionCrossReference": "https://www.debenhams.com/product/vitabiotics-liverel-tablets-x-60_p-4aa3a5a6-43b4-469b-9167-d0f40fd05edd",
+      "pack": "60 Tablets",
+      "imageBlob": "64166548b4859ec0b954cc6e6a5f9c830ac9fc6c",
+      "imageFrontMatch": true,
+      "imageNote": "Front image matches Liverel product family; count not shown on front, Robbie and dm+d confirm 60 tablets.",
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    }
+  ],
+  "vatAuthority": "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960"
+}
