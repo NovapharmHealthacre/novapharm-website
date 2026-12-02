@@ -17,6 +17,7 @@ import { PharmaScopeBrand } from "./pharmascope-brand";
 import { ProfessionalWorkspace } from "./professional-workspaces";
 import { ScienceResearchWorkspace } from "./science-research-workspace";
 import { UsFdaEvidence } from "./us-fda-evidence";
+import { SupplyResearchPreview } from "./supply-research-preview";
 import { UsFdaLabelDiscovery } from "./us-fda-label-discovery";
 
 type Metric = Readonly<{ key: string; label: string; value: number; format?: string }>;
@@ -1042,6 +1043,10 @@ export function MedicinesIntelligence({ loading, onLogout, onRefresh, parentStat
     central = <ProfessionalWorkspace kind={current} detail={detail} analytics={analytics} />;
   }
   else if (isNovaMlWorkspaceSlug(current)) central = <NovaMlWorkspace key={current} kind={current} />;
+  else if (current === "supply-intelligence") {
+    const workspace = intelligenceWorkspaceBySlug.get(current);
+    central = <><UnavailableEvidence title={workspace?.title ?? "Supply Intelligence"} statement={workspace?.summary ?? "Operational supply evidence is gated."} requirements={workspace?.requirements ?? ["Approved source evidence"]} /><SupplyResearchPreview /></>;
+  }
   else if (current === "campaigns") central = <UnavailableEvidence title="Campaigns" statement="No outreach campaign is active. Imported business contacts are marketing-ineligible by default and are not exposed in this view." requirements={["Lawful-purpose and channel review", "Contact evidence and suppression controls", "Human-approved content and target snapshot", "Audited delivery integration"]} />;
   else {
     const workspace = intelligenceWorkspaceBySlug.get(current);
