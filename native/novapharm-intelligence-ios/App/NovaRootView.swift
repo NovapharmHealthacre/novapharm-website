@@ -88,6 +88,10 @@ private struct IntelligenceHomeView: View {
                     WorkspaceListView(area: .intelligence)
                 }
                 .accessibilityIdentifier("novapharm.intelligence.workspaces")
+                NavigationLink("Supply Intelligence — offline analytical preview") {
+                    NovaSupplyResearchView()
+                }
+                .accessibilityIdentifier("novapharm.intelligence.supply-research")
                 Text("Existing read-only website foundations are not mobile services. Source rights and tenant authentication remain blocked.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

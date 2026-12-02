@@ -120,6 +120,8 @@ struct AtlasV3View: View {
                             Label(catalog.layers[index].name, systemImage: catalog.layers[index].symbol).tag(index)
                         }
                     }.pickerStyle(.menu)
+                    Text("Source coverage · " + sourceCoverage(country.iso2)).font(.subheadline)
+                        .accessibilityIdentifier("novapharm.atlas.source-coverage")
                     map(country: country, layer: layer)
                     HStack {
                         Button("Zoom out") { zoom = max(1, zoom / 1.5) }
@@ -195,6 +197,15 @@ struct AtlasV3View: View {
                 ContentUnavailableView("Atlas catalogue unavailable", systemImage: "map", description: Text("The offline research assets could not be loaded."))
             }
         }.navigationTitle("Atlas")
+    }
+
+    private func sourceCoverage(_ iso2: String) -> String {
+        guard let scope = NovaCountryCatalog.all.first(where: { $0.iso2 == iso2 }) else {
+            return "Reference geography only; no reviewed national source scope."
+        }
+        return scope.coverage == .sourceCandidatesOnly
+            ? "\(scope.candidateSourceCount) publisher candidates; rights not reviewed, data not admitted."
+            : "Geography research only; no publisher candidate, data not admitted."
     }
 
     private func resetDecision() { hypothesis = ""; nextAction = ""; reviewed.removeAll() }
