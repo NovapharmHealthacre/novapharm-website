@@ -349,43 +349,127 @@
       "name": "Nutraxin Multivitamin Mineral Energy",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "UK and Turkish publisher composition per tablet; physical UK label required",
       "formulation": [
         {
-          "name": "Vitamin A",
-          "amount": "17 µg"
+          "name": "Vitamin A (beta-carotene)",
+          "amount": "170 µg RE"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "19 mg"
+          "name": "Vitamin B1 (thiamin)",
+          "amount": "0.6 mg"
+        },
+        {
+          "name": "Vitamin B2 (riboflavin)",
+          "amount": "0.6 mg"
+        },
+        {
+          "name": "Vitamin B3 (niacin)",
+          "amount": "10 mg NE"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "2.5 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "50 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "200 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "3 µg"
+        },
+        {
+          "name": "Choline",
+          "amount": "6 mg"
+        },
+        {
+          "name": "Inositol",
+          "amount": "0.014 mg"
         },
         {
           "name": "Vitamin C",
           "amount": "80 mg"
         },
         {
-          "name": "Vitamin D",
-          "amount": "400 IU"
+          "name": "Vitamin D3",
+          "amount": "10 µg (400 IU)"
         },
         {
           "name": "Vitamin E",
-          "amount": "10 mg"
+          "amount": "10 mg α-TE"
         },
         {
-          "name": "Mineral complex",
-          "amount": "180 mg"
+          "name": "Copper",
+          "amount": "200 µg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "6.014 mg"
+          "name": "Zinc",
+          "amount": "6 mg"
         },
         {
-          "name": "Bioflavonoids",
+          "name": "Iron",
           "amount": "5 mg"
         },
         {
-          "name": "Energy blend",
+          "name": "Iodine",
+          "amount": "38 µg"
+        },
+        {
+          "name": "Calcium",
           "amount": "125 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "8 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "0.3 mg"
+        },
+        {
+          "name": "Magnesium",
+          "amount": "60 mg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "10 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "36 µg"
+        },
+        {
+          "name": "Citrus bioflavonoids",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Panax ginseng",
+          "amount": "50 mg"
+        },
+        {
+          "name": "Coenzyme Q10",
+          "amount": "10 mg"
+        },
+        {
+          "name": "L-carnitine",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Taurine",
+          "amount": "50 mg"
+        },
+        {
+          "name": "Ginger",
+          "amount": "2.5 mg"
         }
       ],
       "cataloguePage": 6,
@@ -394,7 +478,7 @@
       "imageSha256": "1c6be163f18afb066bb0f455adf3abf3f47f904f2ad669fd089e3ac73f40be4f",
       "altText": "Nutraxin Multivitamin Mineral Energy box and 60-tablet bottle",
       "notes": [
-        "Several grouped amounts are small or unusually precise and require confirmation against approved labelling."
+        "Both Nutraxin publishers list vitamin A as 170 µg RE per tablet, rather than 17 µg in the supplied catalogue. Individual publisher nutrient amounts replace grouped catalogue figures; the UK publisher repeats ginger while the Turkish publisher lists it once. Retain the original catalogue figures in the audit record; no combined energy blend or mineral total is asserted. Physical UK label, full ingredients, time-release claim, botanical specifications, medicine interactions and warnings remain unverified."
       ]
     },
     {
