@@ -420,3 +420,18 @@ test("retail offer retry is bounded and fails closed",async()=>{
  calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:403};}}),null);assert.equal(calls,1);
  calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:503};}}),null);assert.equal(calls,2);
 });
+
+test("rate-limited offer retrieval honours bounded backoff, never loops or reuses stale offers",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0, waits=[];
+ const pause=async ms=>waits.push(ms);
+ const response=(value)=>({ok:false,status:429,headers:{get:()=>value}});
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("3");}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[3000]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("60");}}),null);
+ assert.equal(calls,1);assert.deepEqual(waits,[]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response(null);}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[1500]);
+});

@@ -1200,12 +1200,22 @@ function pathIsProducts(path) { return path === "/products/" || path === "/produ
 // Retry transient transport failures only. Never use cached or invented offers.
 export async function fetchRetailOffers({request=fetch, pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
   for(let attempt=0;attempt<2;attempt++){
+    let delay=350;
     try{
       const response=await request(CHECKOUT_API_ORIGIN+"/retail/offers",{cache:"no-store",credentials:"omit",mode:"cors",signal:AbortSignal.timeout(9000)});
       if(response.ok)return await response.json();
       if(![429,500,502,503,504].includes(response.status))return null;
+      if(response.status===429){
+        const retryAfter=response.headers?.get("Retry-After");
+        let serverDelay=0;
+        if(retryAfter){
+          serverDelay=/^\d+$/.test(retryAfter)?Number(retryAfter)*1000:Math.max(0,Date.parse(retryAfter)-Date.now());
+          if(!Number.isFinite(serverDelay)||serverDelay>5000)return null;
+        }
+        delay=Math.max(1500,serverDelay);
+      }
     }catch{}
-    if(attempt===0)await pause(350);
+    if(attempt===0)await pause(delay);
   }
   return null;
 }
