@@ -6,6 +6,11 @@ on:
       - "src/content/**"
       - "src/seo/**"
       - "scripts/build-site.mjs"
+      - "scripts/apply-project-912-buying-guides.mjs"
+      - "scripts/test-project-912-buying-guides.mjs"
+      - "assets/data/nutraxin-uk-category-intents.json"
+      - "assets/data/nutraxin-uk-search-intents.json"
+      - "docs/nutraxin-product-register.json"
       - "scripts/enhance-seo-authority.mjs"
       - "scripts/generate-commerce-marketplace.mjs"
       - "scripts/test-commerce-marketplace.mjs"
@@ -59,6 +64,11 @@ jobs:
 
       - name: Build public authority system
         run: npm run build:public-only
+
+      - name: Verify canonical buying-guide coverage and generated page parity
+        run: |
+          node --test scripts/test-project-912-buying-guides.mjs
+          node scripts/apply-project-912-buying-guides.mjs --check
 
       - name: Verify 392 marketplace canonical discovery and structured data
         run: node --test scripts/test-commerce-marketplace.mjs
