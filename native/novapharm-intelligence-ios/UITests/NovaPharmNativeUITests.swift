@@ -72,11 +72,16 @@ final class NovaPharmNativeUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["novapharm.countries.readonly-notice"].exists)
         // Lazy List elements can exist without having a stable on-screen tap target.
         // Use the actual directory search to isolate Algeria before exercising navigation.
-        let search = app.searchFields.firstMatch
+        let search = app.textFields["novapharm.countries.search"]
         XCTAssertTrue(search.waitForExistence(timeout: 15))
-        XCTAssertTrue(search.isHittable)
+        for _ in 0..<5 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(search.isHittable, "Country search must be interactable")
         search.tap()
         search.typeText("Algeria")
+        let count = app.descendants(matching: .any)["novapharm.countries.count"]
+        XCTAssertTrue(count.waitForExistence(timeout: 15))
+        XCTAssertTrue(count.label.contains("1"), "Algeria search must return a single scope")
+        search.typeText("\n")
         let algeria = app.buttons["novapharm.country.DZ"]
         XCTAssertTrue(algeria.waitForExistence(timeout: 15))
         for _ in 0..<5 where !algeria.isHittable {
