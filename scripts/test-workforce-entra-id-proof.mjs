@@ -15,6 +15,15 @@ test("pinned workforce broker verifies only fresh Entra federated ID tokens", as
   assert.equal(valid.provider,"entra-workforce-cognito");
   assert.equal(valid.providerSubject,"synthetic-entra-subject");
   assert.equal(Object.hasOwn(valid,"role"),false);
+  // Microsoft Entra OIDC subject identifiers may be opaque base64url strings.
+  const opaqueSubject = "abc_DEF-0123456789".padEnd(43,"x");
+  const identity = userId => [{providerName:"EntraP1",providerType:"OIDC",userId}];
+  const opaque = await verify(jwt({...claims,identities:identity(opaqueSubject)}),config);
+  assert.equal(opaque.providerSubject,opaqueSubject);
+  assert.equal(Object.hasOwn(opaque,"role"),false);
+  for (const invalid of ["bad/subject","bad+subject","bad.subject","bad subject","short","x".repeat(129),123456,["abc_DEF"]]) {
+    await assert.rejects(verify(jwt({...claims,identities:identity(invalid)}),config));
+  }
   for(const patch of [{iss:"https://example.test"},{aud:"wrong-client"},{token_use:"access"},{nonce:"wrong"},{exp:now-1},{auth_time:now-301},{auth_time:undefined},{email:undefined},{identities:[]},{identities:[{providerName:"COGNITO",providerType:"Cognito",userId:"synthetic"}]}])await assert.rejects(verify(jwt({...claims,...patch}),config));
   await assert.rejects(verify(jwt(claims),{...config,nonce:undefined}));
   await assert.rejects(verify(jwt(claims,generateKeyPairSync("rsa",{modulusLength:2048}).privateKey),config));
