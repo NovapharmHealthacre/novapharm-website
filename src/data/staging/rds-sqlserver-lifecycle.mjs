@@ -375,7 +375,7 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
     Properties: {
       Name: name, GroupName: ref("Group"), State: "ENABLED",
       ScheduleExpression: "rate(5 minutes)", ScheduleExpressionTimezone: "UTC",
-      StartDate: cleanupStartUtc, EndDate: endUtc, FlexibleTimeWindow: { Mode: "OFF" },
+      StartDate: new Date(cleanupStartUtc).toISOString(), EndDate: new Date(endUtc).toISOString(), FlexibleTimeWindow: { Mode: "OFF" },
       Target: {
         Arn: "arn:aws:scheduler:::aws-sdk:" + target, RoleArn: get(roleName, "Arn"), Input: JSON.stringify(input),
         RetryPolicy: { MaximumEventAgeInSeconds: 600, MaximumRetryAttempts: 3 },
