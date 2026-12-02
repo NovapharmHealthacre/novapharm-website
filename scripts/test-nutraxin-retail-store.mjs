@@ -410,3 +410,13 @@ test("verified multi-brand offers share the bag and stale offers remain removabl
  assert.deepEqual(safeBasket(lines,mixed.products),lines);assert.equal(basketSubtotal(lines,mixed),3349);
  const unavailable=mergeRetailOffers(catalogue,null,lines);assert.deepEqual(safeBasket(lines,unavailable.products),lines);assert.equal(basketSubtotal(lines,unavailable),null);assert.equal(merchantSaleReady(unavailable.products.at(-1),unavailable),false);
 });
+
+test("retail offer retry is bounded and fails closed",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0;
+ const pause=async()=>{};
+ const result=await fetchRetailOffers({pause,request:async()=>{calls++;if(calls===1)throw Error("transport");return {ok:true,json:async()=>({schema:"novapharm-retail-offers-v1",products:[]})};}});
+ assert.equal(calls,2);assert.equal(result.schema,"novapharm-retail-offers-v1");
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:403};}}),null);assert.equal(calls,1);
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:503};}}),null);assert.equal(calls,2);
+});

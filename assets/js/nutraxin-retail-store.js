@@ -1197,6 +1197,19 @@ function mountGiftPreview(main) {
 
 function pathIsProducts(path) { return path === "/products/" || path === "/products"; }
 
+// Retry transient transport failures only. Never use cached or invented offers.
+export async function fetchRetailOffers({request=fetch, pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const response=await request(CHECKOUT_API_ORIGIN+"/retail/offers",{cache:"no-store",credentials:"omit",mode:"cors",signal:AbortSignal.timeout(9000)});
+      if(response.ok)return await response.json();
+      if(![429,500,502,503,504].includes(response.status))return null;
+    }catch{}
+    if(attempt===0)await pause(350);
+  }
+  return null;
+}
+
 async function init() {
   if (typeof document === "undefined") return;
   const path = window.location.pathname;
@@ -1218,8 +1231,7 @@ async function init() {
     const needsExtra=pathIsProducts(path)||path.startsWith(MULTIBRAND_URL)||(Array.isArray(saved)&&saved.some(line=>CP_SKU.test(line?.sku||"")));
     try {
       if(needsExtra){
-      const extra=await fetch(CHECKOUT_API_ORIGIN+"/retail/offers",{cache:"no-store",credentials:"omit",mode:"cors",signal:AbortSignal.timeout(9000)});
-      if(extra.ok) offers=await extra.json();
+      offers=await fetchRetailOffers();
       }
     }catch{}
     runStore(mergeRetailOffers(catalogue,offers,saved));
