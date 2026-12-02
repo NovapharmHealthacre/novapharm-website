@@ -5,8 +5,8 @@ import { pathToFileURL } from "node:url";
 import { AzureSqlProvider } from "../providers/azure-sql.mjs";
 
 export const database = "novapharm_rds_acceptance";
-const pilot = "novapharm-staging-enterprise-database-pilot";
-const restore = "novapharm-staging-enterprise-database-restore";
+const pilot = "novapharm-staging-enterprise-database-pilot-v2";
+const restore = "novapharm-staging-enterprise-database-restore-v2";
 const migrator = "np_acceptance_migrator";
 const runtime = "np_acceptance_runtime";
 const caPath = "/app/trust/eu-north-1-bundle.pem";

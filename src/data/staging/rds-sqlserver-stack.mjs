@@ -7,7 +7,7 @@ const region = "eu-north-1";
 const logGroup = "/aws/ecs/novapharm-staging-enterprise-db-pilot";
 const tags = [{ Key: "Environment", Value: "staging" }, { Key: "DataClassification", Value: "synthetic-only" }];
 const statement = (Action, Resource) => ({ Effect: "Allow", Action, Resource });
-export const acceptanceStackName = "novapharm-staging-enterprise-rds-acceptance-20261201";
+export const acceptanceStackName = "novapharm-staging-enterprise-rds-acceptance-20261202";
 export const acceptanceSecretNames = {
   MigratorPassword: acceptanceStackName + "-migrator",
   RuntimePassword: acceptanceStackName + "-runtime",
@@ -38,8 +38,8 @@ export function stagingTemplate() {
       SourceSha: { Type: "String", AllowedPattern: "^[0-9a-f]{40}$" },
       StopBeforeUtc: { Type: "String", AllowedPattern: "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
       SecretsEndpointId: { Type: "String", AllowedPattern: "^vpce-[a-f0-9]+$" },
-      PilotHost: { Type: "String", AllowedPattern: "^novapharm-staging-enterprise-database-pilot[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
-      RestoreHost: { Type: "String", Default: "", AllowedPattern: "^$|^novapharm-staging-enterprise-database-restore[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
+      PilotHost: { Type: "String", AllowedPattern: "^novapharm-staging-enterprise-database-pilot-v2[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
+      RestoreHost: { Type: "String", Default: "", AllowedPattern: "^$|^novapharm-staging-enterprise-database-restore-v2[.][a-z0-9]+[.]eu-north-1[.]rds[.]amazonaws[.]com$" },
       MasterSecretArn: { Type: "String", AllowedPattern: "^arn:aws:secretsmanager:eu-north-1:250675045172:secret:rds!db-[a-f0-9-]+-[A-Za-z0-9]+$" },
       MasterKeyArn: { Type: "String", AllowedPattern: "^arn:aws:kms:eu-north-1:250675045172:key/[a-f0-9-]+$" },
     },

@@ -5,9 +5,10 @@ import { acceptanceRoleNames, acceptanceSecretNames, acceptanceStackName } from 
 
 const account = "250675045172";
 const region = "eu-north-1";
-const restoreInstance = "novapharm-staging-enterprise-database-restore";
-const pilotInstance = "novapharm-staging-enterprise-database-pilot";
-const group = "novapharm-staging-enterprise-rds-expiry-20261201";
+const restoreInstance = "novapharm-staging-enterprise-database-restore-v2";
+const pilotInstance = "novapharm-staging-enterprise-database-pilot-v2";
+export const privateAccessStackName = "novapharm-staging-enterprise-database-private-access-v2";
+const group = "novapharm-staging-enterprise-rds-expiry-20261202";
 const arn = service => "arn:aws:" + service + ":" + region + ":" + account + ":";
 const iam = "arn:aws:iam::" + account + ":role/";
 const secret = arn("secretsmanager") + "secret:";
@@ -116,7 +117,7 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
   const namedRoles = Object.values(acceptanceRoleNames).map(name => iam + name);
   return {
     AWSTemplateFormatVersion: "2010-09-09",
-    Description: "Independent finite cleanup for the disposable acceptance stack and restored instance only.",
+    Description: "Independent finite cleanup for the disposable acceptance stack and exact replacement pilot and restore instances.",
     Resources: {
       Group: { Type: "AWS::Scheduler::ScheduleGroup", Properties: { Name: group } },
       WorkloadDeletionRole: role([
@@ -128,6 +129,16 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
         // for the named stack can use this policy, and only within the deletion window.
         statement(["ecs:DescribeTaskDefinition", "ecs:DeregisterTaskDefinition"], "*", viaCloudFormation),
       ]),
+      PilotDeletionRole: role([
+        statement("rds:DeleteDBInstance", arn("rds") + "db:" + pilotInstance, {
+          ...time, StringEquals: {
+            "aws:ResourceTag/Environment": "staging", "aws:ResourceTag/DataClassification": "synthetic-only",
+            "aws:ResourceTag/Purpose": acceptanceStackName,
+          },
+        }),
+      ]),
+      PilotDeletion: schedule("delete-synthetic-pilot-v2", "PilotDeletionRole", "rds:deleteDBInstance",
+        { DbInstanceIdentifier: pilotInstance, SkipFinalSnapshot: true, DeleteAutomatedBackups: true }),
       RestoreDeletionRole: role([
         statement("rds:DeleteDBInstance", arn("rds") + "db:" + restoreInstance, {
           ...time, StringEquals: {
@@ -142,6 +153,25 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
         { DbInstanceIdentifier: restoreInstance, SkipFinalSnapshot: true, DeleteAutomatedBackups: true }),
     },
     Outputs: { CleanupStartUtc: { Value: cleanupStartUtc }, CleanupEndUtc: { Value: endUtc } },
+  };
+}
+
+export function pilotRequest(cleanupStartUtc, now = Date.now()) {
+  lease(cleanupStartUtc, now);
+  return {
+    DBInstanceIdentifier: pilotInstance, Engine: "sqlserver-ex", EngineVersion: "16.00.4305.5.v1",
+    DBInstanceClass: "db.t3.micro", LicenseModel: "license-included", AllocatedStorage: 20,
+    StorageType: "gp3", StorageEncrypted: true, PubliclyAccessible: false, MultiAZ: false,
+    DBSubnetGroupName: "novapharm-staging-enterprise-database-network-databasesubnets-vqm72ju9l7oi",
+    VpcSecurityGroupIds: ["sg-0dad6509290627250"],
+    DBParameterGroupName: "novapharm-staging-enterprise-database-pilot-forcetls-s8atgc2sx1vm",
+    MasterUsername: "np_pilot_admin", ManageMasterUserPassword: true, BackupRetentionPeriod: 1,
+    CopyTagsToSnapshot: false, DeletionProtection: false, AutoMinorVersionUpgrade: true,
+    CACertificateIdentifier: "rds-ca-rsa2048-g1", EnablePerformanceInsights: false, MonitoringInterval: 0,
+    Tags: [
+      { Key: "Project", Value: "NovaPharmEnterprise" }, { Key: "Environment", Value: "staging" },
+      { Key: "DataClassification", Value: "synthetic-only" }, { Key: "Purpose", Value: acceptanceStackName },
+    ],
   };
 }
 
@@ -168,9 +198,10 @@ export function restoreRequest({ seedAtUtc, earliestUtc, restoreAtUtc, latestUtc
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, first, second, master] = process.argv.slice(2);
   const json = file => JSON.parse(readFileSync(file, "utf8"));
-  assert.ok(["guard", "endpoint", "lease", "restore-request"].includes(mode), "Unrecognised render mode");
+  assert.ok(["guard", "endpoint", "lease", "pilot-request", "restore-request"].includes(mode), "Unrecognised render mode");
   const output = mode === "guard" ? cleanupTemplate(first) :
     mode === "lease" ? lease(first) :
+      mode === "pilot-request" ? pilotRequest(first) :
       mode === "endpoint" ? endpointTemplate(json(first), json(second), master) : restoreRequest(json(first));
   console.log(JSON.stringify(output, null, 2));
 }

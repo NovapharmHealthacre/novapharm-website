@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { database, sqlOptions, target } from "./rds-sqlserver-acceptance.mjs";
 import { acceptanceRoleNames, acceptanceSecretNames, acceptanceStackName, stagingTemplate } from "./rds-sqlserver-stack.mjs";
-import { cleanupTemplate, endpointTemplate, lease, restoreRequest } from "./rds-sqlserver-lifecycle.mjs";
+import { cleanupTemplate, endpointTemplate, lease, pilotRequest, restoreRequest } from "./rds-sqlserver-lifecycle.mjs";
 
 const now = Date.parse("2026-12-01T15:00:00Z");
 const stem = "novapharm-staging-enterprise-database-";
@@ -11,13 +11,13 @@ const baseline = {
   NP_RDS_ACCEPTANCE_SCOPE: "eu-north-1/synthetic-only",
   NP_RDS_SOURCE_SHA: "a".repeat(40),
   NP_RDS_STOP_BEFORE_UTC: "2026-12-01T18:00:00Z",
-  NP_RDS_SQL_HOST: stem + "pilot" + suffix,
+  NP_RDS_SQL_HOST: stem + "pilot-v2" + suffix,
 };
 
 test("only an unexpired synthetic pilot can mutate, and restore is a different endpoint", () => {
   assert.equal(target("migrate", baseline, now), baseline.NP_RDS_SQL_HOST);
   assert.throws(() => target("restore", baseline, now));
-  const clone = { ...baseline, NP_RDS_SQL_HOST: stem + "restore" + suffix };
+  const clone = { ...baseline, NP_RDS_SQL_HOST: stem + "restore-v2" + suffix };
   assert.equal(target("restore", clone, now), clone.NP_RDS_SQL_HOST);
   for (const [mode, minutes] of [["bootstrap", 75], ["migrate", 65], ["seed", 55], ["readback", 10], ["restore", 10]]) {
     const env = mode === "restore" ? clone : baseline;
@@ -32,7 +32,7 @@ test("only an unexpired synthetic pilot can mutate, and restore is a different e
     { NP_RDS_ACCEPTANCE_SCOPE: "production" },
     { NP_RDS_SOURCE_SHA: "main" },
     { NP_RDS_SQL_HOST: "127.0.0.1" },
-    { NP_RDS_SQL_HOST: stem + "pilot" + suffix + ".invalid" },
+    { NP_RDS_SQL_HOST: stem + "pilot-v2" + suffix + ".invalid" },
     { NP_RDS_SQL_HOST: "customer-production" + suffix },
   ]) assert.throws(() => target("migrate", { ...baseline, ...changes }, now));
 });
@@ -122,7 +122,7 @@ test("independent guard is time-bounded to named acceptance and restore resource
   assert.equal(lease(cleanupStart, now).stopBeforeUtc, workloadDeadline);
   assert.throws(() => lease(cleanupStart, Date.parse("2026-12-01T17:25:00Z")));
   const { Resources } = cleanupTemplate(cleanupStart, now);
-  for (const id of ["WorkloadDeletion", "RestoreDeletion"]) {
+  for (const id of ["WorkloadDeletion", "RestoreDeletion", "PilotDeletion"]) {
     const p = Resources[id].Properties;
     assert.equal(p.StartDate, cleanupStart);
     assert.equal(p.EndDate, "2026-12-01T20:23:15Z");
@@ -130,7 +130,7 @@ test("independent guard is time-bounded to named acceptance and restore resource
   }
   assert.deepEqual(JSON.parse(Resources.WorkloadDeletion.Properties.Target.Input), { StackName: acceptanceStackName });
   assert.deepEqual(JSON.parse(Resources.RestoreDeletion.Properties.Target.Input), {
-    DbInstanceIdentifier: "novapharm-staging-enterprise-database-restore",
+    DbInstanceIdentifier: "novapharm-staging-enterprise-database-restore-v2",
     SkipFinalSnapshot: true, DeleteAutomatedBackups: true,
   });
   const role = Resources.WorkloadDeletionRole.Properties.Policies[0].PolicyDocument.Statement;
@@ -154,4 +154,21 @@ test("restore requires an observed post-fixture backup point and preserves priva
   assert.throws(() => restoreRequest({ ...input, restoreAtUtc: input.seedAtUtc }, point));
   assert.throws(() => restoreRequest({ ...input, latestUtc: input.seedAtUtc }, point));
   assert.throws(() => restoreRequest(input, Date.parse("2026-12-01T18:00:00Z")));
+});
+
+test("replacement pilot cannot be targeted by the original deletion schedule", () => {
+  const req = pilotRequest(cleanupStart, now);
+  assert.equal(req.DBInstanceIdentifier, "novapharm-staging-enterprise-database-pilot-v2");
+  assert.equal(req.PubliclyAccessible, false);
+  assert.equal(req.StorageEncrypted, true);
+  assert.equal(req.ManageMasterUserPassword, true);
+  assert.equal(req.BackupRetentionPeriod, 1);
+  assert.equal(req.MasterUserPassword, undefined);
+  const { Resources } = cleanupTemplate(cleanupStart, now);
+  const deletion = Resources.PilotDeletion.Properties;
+  assert.equal(JSON.parse(deletion.Target.Input).DbInstanceIdentifier, req.DBInstanceIdentifier);
+  assert.equal(Resources.PilotDeletionRole.Properties.Policies[0].PolicyDocument.Statement[0].Resource, "arn:aws:rds:eu-north-1:250675045172:db:" + req.DBInstanceIdentifier);
+  assert.throws(() => pilotRequest(cleanupStart, Date.parse("2026-12-01T17:25:00Z")));
+  assert.throws(() => target("migrate", {...baseline, NP_RDS_SQL_HOST: stem + "pilot" + suffix}, now));
+  assert.throws(() => target("restore", {...baseline, NP_RDS_SQL_HOST: stem + "restore" + suffix}, now));
 });
