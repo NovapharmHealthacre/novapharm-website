@@ -92,6 +92,8 @@ private struct IntelligenceHomeView: View {
                     NovaSupplyResearchView()
                 }
                 .accessibilityIdentifier("novapharm.intelligence.supply-research")
+                NavigationLink("NOVA and PANDORA — offline research") { NovaEvaluationView() }
+                    .accessibilityIdentifier("novapharm.intelligence.evaluation-research")
                 Text("Existing read-only website foundations are not mobile services. Source rights and tenant authentication remain blocked.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
