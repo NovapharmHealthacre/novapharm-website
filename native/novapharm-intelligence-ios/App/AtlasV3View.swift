@@ -88,6 +88,9 @@ struct AtlasV3View: View {
     @State private var reviewed = Set<String>()
     @State private var night = false
     @State private var overlay = true
+    #if canImport(GoogleMaps)
+    @State private var embeddedMaps = false
+    #endif
     @Environment(\.openURL) private var openURL
     private let accent = Color(red: 37.0 / 255, green: 70.0 / 255, blue: 216.0 / 255)
 
@@ -133,6 +136,12 @@ struct AtlasV3View: View {
                         target?.queryItems = [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "query", value: "\(country.lat),\(country.lon)")]
                         if let url = target?.url { openURL(url) }
                     }.buttonStyle(.bordered)
+                    #if canImport(GoogleMaps)
+                    Button("Open embedded Google Maps") { embeddedMaps = true }.buttonStyle(.bordered)
+                    .sheet(isPresented: $embeddedMaps) {
+                        AtlasGoogleMapsSheet(name: country.name, latitude: country.lat, longitude: country.lon)
+                    }
+                    #endif
                     Text("External Maps opens the public country reference coordinate only. No device location requested.").font(.caption).foregroundStyle(.secondary)
                     Text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.").font(.caption).foregroundStyle(.secondary)
                     Divider()

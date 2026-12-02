@@ -114,6 +114,18 @@ object NovaAtlasV3Screen {
             try { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             catch (_: android.content.ActivityNotFoundException) { android.widget.Toast.makeText(context, "No external Maps application available.", android.widget.Toast.LENGTH_SHORT).show() }
         }
+        val embeddedMaps = android.content.ComponentName(context.packageName, "com.novapharm.intelligence.research.AtlasGoogleMapsActivity")
+        val embeddedAvailable = try { context.packageManager.getActivityInfo(embeddedMaps, 0); true }
+            catch (_: android.content.pm.PackageManager.NameNotFoundException) { false }
+        if (embeddedAvailable) {
+            button("Open embedded Google Maps") {
+                val target = Intent().setComponent(embeddedMaps).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra("atlas_lat", selectedCountry.getDouble("lat"))
+                    .putExtra("atlas_lon", selectedCountry.getDouble("lon"))
+                    .putExtra("atlas_name", selectedCountry.getString("name"))
+                context.startActivity(target)
+            }
+        }
         text("External Maps opens only the public country reference coordinate. No device location requested.", 13f)
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val brief = text("", 18f)
