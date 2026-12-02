@@ -111,8 +111,10 @@ await boundedMap([...pagePaths],6,async path=>{
     if(!/<html\b/i.test(html))throw Error("HTML document missing");
     if(path==="/products/"){
       if(!html.includes('data-products-editorial="approved-2026-11"') ||
-         !html.includes("Different products.") ||
-         !html.includes("One purpose.") ||
+         !html.includes('data-novabeauty-signature="2026-11-29"') ||
+         !html.includes("Beautifully considered.<br>Essentially yours.") ||
+         !html.includes("data-nps-quick") ||
+         !html.includes("data-nps-bag-items") ||
          !html.includes("/products/esco/") ||
          !html.includes("/products/nutraxin/") ||
          !html.includes("/assets/css/products-editorial.css"))
@@ -169,8 +171,10 @@ try {
     throw Error("392-SKU public Commerce data contract violated");
 } catch(error) { failures.push({path:"/assets/data/commerce-marketplace.json",issue:String(error).slice(0,150)}); }
 const targets=[...outbound.keys()].filter(x=>x!=='/');
-if(targets.length>800) failures.push({path:"/",issue:"Unexpected internal link/asset expansion: "+targets.length});
-const inspected=targets.slice(0,800);
+// Bounded safety limit, but check ALL known public targets within it, not only the first 800.
+const targetLimit=2500;
+if(targets.length>targetLimit) failures.push({path:"/",issue:"Unexpected internal link/asset expansion: "+targets.length});
+const inspected=targets.slice(0,targetLimit);
 let assets=0,links=0;
 await boundedMap(inspected,8,async target=>{
   try {

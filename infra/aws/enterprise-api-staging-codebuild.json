@@ -1,0 +1,174 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Isolated enterprise API immutable staging image build only; no API hosting or production data access",
+  "Parameters": {
+    "GitHubConnectionArn": {
+      "Type": "String",
+      "Default": "arn:aws:codeconnections:eu-north-1:250675045172:connection/84ae9bf2-6dbb-427a-9605-57fadb0ef2fd",
+      "AllowedPattern": "^arn:aws:codeconnections:eu-north-1:250675045172:connection/[a-f0-9-]+$"
+    }
+  },
+  "Resources": {
+    "BuildLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/codebuild/novapharm-staging-enterprise-api-image",
+        "RetentionInDays": 14
+      }
+    },
+    "BuildRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "codebuild.amazonaws.com"
+                ]
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "NovapharmEnterpriseApiStagingImageOnly",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:GetAuthorizationToken"
+                  ],
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:BatchCheckLayerAvailability",
+                    "ecr:InitiateLayerUpload",
+                    "ecr:UploadLayerPart",
+                    "ecr:CompleteLayerUpload",
+                    "ecr:PutImage",
+                    "ecr:BatchGetImage"
+                  ],
+                  "Resource": "arn:aws:ecr:eu-north-1:250675045172:repository/novapharm/staging/api"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "${BuildLogGroup.Arn}:*"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "codeconnections:GetConnection",
+                    "codeconnections:GetConnectionToken"
+                  ],
+                  "Resource": "arn:aws:codeconnections:eu-north-1:250675045172:connection/84ae9bf2-6dbb-427a-9605-57fadb0ef2fd"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "codeconnections:UseConnection",
+                  "Resource": "arn:aws:codeconnections:eu-north-1:250675045172:connection/84ae9bf2-6dbb-427a-9605-57fadb0ef2fd",
+                  "Condition": {
+                    "StringEquals": {
+                      "codeconnections:FullRepositoryId": "NovapharmHealthacre/novapharm-website",
+                      "codeconnections:ProviderAction": "GitPull"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "PortalImageBuild": {
+      "Type": "AWS::CodeBuild::Project",
+      "Properties": {
+        "Name": "novapharm-staging-enterprise-api-image",
+        "ServiceRole": {
+          "Fn::GetAtt": [
+            "BuildRole",
+            "Arn"
+          ]
+        },
+        "Source": {
+          "Type": "GITHUB",
+          "Location": "https://github.com/NovapharmHealthacre/novapharm-website.git",
+          "Auth": {
+            "Type": "CODECONNECTIONS",
+            "Resource": {
+              "Ref": "GitHubConnectionArn"
+            }
+          },
+          "GitCloneDepth": 0,
+          "BuildSpec": "version: 0.2\nenv:\n  shell: bash\nphases:\n  pre_build:\n    commands:\n      - 'set -euo pipefail'\n      - '[[ \"$EXPECTED_SHA\" =~ ^[0-9a-f]{40}$ ]]'\n      - 'test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SHA\"'\n      - 'git fetch origin main'\n      - 'git merge-base --is-ancestor \"$EXPECTED_SHA\" origin/main'\n      - 'aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 250675045172.dkr.ecr.eu-north-1.amazonaws.com'\n  build:\n    commands:\n      - |\n        set -euo pipefail\n        image=\"250675045172.dkr.ecr.eu-north-1.amazonaws.com/novapharm/staging/api:$EXPECTED_SHA\"\n        docker build --pull --file deployment/aws/Dockerfile.enterprise-api --build-arg \"SOURCE_SHA=$EXPECTED_SHA\" --tag \"$image\" .\n        test \"$(docker inspect --format '{{index .Config.Labels \"org.opencontainers.image.revision\"}}' \"$image\")\" = \"$EXPECTED_SHA\"\n        test \"$(docker inspect --format '{{index .Config.Labels \"novapharm.release-gate\"}}' \"$image\")\" = private-candidate-not-approved\n        test \"$(docker inspect --format '{{.Config.User}}' \"$image\")\" = node\n        docker run --rm --network none --entrypoint node \"$image\" --input-type=module -e 'import {DynamoDBClient,QueryCommand} from \"@aws-sdk/client-dynamodb\"; if(!DynamoDBClient||!QueryCommand||process.env.RETAIL_FULFILMENT_QUEUE_ENABLED!==\"false\")process.exit(1)'\n        docker push \"$image\"\n  post_build:\n    commands:\n      - 'echo \"Staging API candidate only; no runtime, identity binding or DNS change.\"'\n"
+        },
+        "Artifacts": {
+          "Type": "NO_ARTIFACTS"
+        },
+        "Environment": {
+          "Type": "LINUX_CONTAINER",
+          "ComputeType": "BUILD_GENERAL1_SMALL",
+          "Image": "aws/codebuild/standard:7.0",
+          "PrivilegedMode": true,
+          "EnvironmentVariables": [
+            {
+              "Name": "EXPECTED_SHA",
+              "Type": "PLAINTEXT",
+              "Value": "UNSET"
+            }
+          ]
+        },
+        "LogsConfig": {
+          "CloudWatchLogs": {
+            "Status": "ENABLED",
+            "GroupName": {
+              "Ref": "BuildLogGroup"
+            }
+          }
+        },
+        "TimeoutInMinutes": 30,
+        "QueuedTimeoutInMinutes": 30,
+        "ConcurrentBuildLimit": 1,
+        "Tags": [
+          {
+            "Key": "application",
+            "Value": "novapharm"
+          },
+          {
+            "Key": "environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "data-classification",
+            "Value": "no-customer-data"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "ProjectName": {
+      "Value": {
+        "Ref": "PortalImageBuild"
+      }
+    },
+    "ExpectedEcrRepo": {
+      "Value": "250675045172.dkr.ecr.eu-north-1.amazonaws.com/novapharm/staging/api"
+    }
+  }
+}

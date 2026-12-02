@@ -15,6 +15,7 @@
       "portal",
       "status",
       "technology",
+      "workforce-identity-proof",
       "wms-price-publisher"
     ],
     "packages": [
@@ -73,11 +74,22 @@
         "packages/forms",
         "packages/platform-mode",
         "packages/portal-contracts",
-        "packages/security"
+        "packages/security",
+        "apps/workforce-identity-proof",
+        "src/core/cognito-workforce-id-proof.mjs",
+        "infra/aws/workforce-identity-proof-staging.json",
+        "src/data/providers/azure-sql.mjs",
+        "database/azure"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
-        "scripts/test-production-security.mjs"
+        "scripts/test-production-security.mjs",
+        "scripts/test-workforce-entra-id-proof.mjs",
+        "scripts/test-workforce-https-proof.mjs",
+        "scripts/test-workforce-https-deployment.mjs",
+        "scripts/test-enterprise-sqlserver-engine.mjs",
+        "scripts/test-enterprise-migrations.mjs",
+        "scripts/test-intelligence-backend-binding.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
@@ -124,7 +136,8 @@
         "native/novapharm-intelligence-storekit"
       ],
       "tests": [
-        "scripts/test-novapharm-native-ios-source-parity.mjs"
+        "scripts/test-novapharm-native-ios-source-parity.mjs",
+        "scripts/test-atlas-v3-parity.mjs"
       ]
     },
     "android-and-expo": {
@@ -253,6 +266,9 @@
     "publish-aws-contact-production.yml",
     "supply-chain.yml",
     "verify-sitewide-published-design.yml",
+    "workforce-entra-proof.yml",
+    "workforce-https-proof.yml",
+    "enterprise-sqlserver-engine.yml",
     "wms-commerce-product-master.yml"
   ]
 }

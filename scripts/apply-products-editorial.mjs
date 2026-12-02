@@ -27,8 +27,8 @@ const meg=html.match(/<div class="npd-mega" id="npd-mega-products"[\s\S]*?<\/div
 if (meg && !meg.includes('href="/products/esco/"')) {
   html=html.replace(meg,meg.replace('<a href="/products/strategic-portfolio/">',escoLink+'<a href="/products/strategic-portfolio/">'));
 }
-html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Explore NovaPharm\'s Nutraxin wellness products, ESCO Anand hospital and laboratory equipment, and strategic pharmaceutical portfolio.">');
-const required=['Carefully selected.','For the everyday.','data-nps-quick','data-nps-bag-items','data-nps-slug','href="/products/nutraxin/"','href="/products/esco/"','href="/products/strategic-portfolio/"','href="/products/health-and-wellbeing/"','Regulated wholesale supply has not commenced'];
+html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Discover NovaBeauty and Healthcare, Nutraxin wellness products, ESCO Anand equipment and the NovaPharm strategic pharmaceutical portfolio.">');
+const required=['Beautifully considered.','Essentially yours.','data-novabeauty-signature','data-nps-quick','data-nps-bag-items','data-nps-slug','href="/products/nutraxin/"','href="/products/esco/"','href="/products/strategic-portfolio/"','href="/products/health-and-wellbeing/"','Regulated wholesale supply has not commenced'];
 if (required.some(x=>!html.includes(x)) || (html.match(/<h1\b/g)||[]).length!==1 || (html.match(/<main\b/g)||[]).length!==1) throw new Error("Approved Products copy, routes, headings or regulated footer failed validation.");
 writeFileSync(pagePath,html,"utf8");
 console.log("Applied approved luxury Products design, genuine images, four collection routes and preserved regulated footer.");
