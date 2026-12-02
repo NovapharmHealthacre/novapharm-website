@@ -313,7 +313,7 @@
       "name": "Nutraxin Magnesium Daily",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Turkish publisher declares per two tablets; UK pack serving requires confirmation",
       "formulation": [
         {
           "name": "Magnesium",
@@ -337,7 +337,9 @@
       "imageBase": "magnesium-daily-60-tablets",
       "imageSha256": "55c37155a37ababcc95699f0252f457ae6d84a72983ce30dd7eb313f6032b410",
       "altText": "Nutraxin Magnesium Daily box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "The Turkish manufacturer and exact-GTIN retailer corroborate 250 mg magnesium per two tablets (125 mg per tablet). The indexed UK publisher introduction instead describes 250 mg per tablet; full UK publisher page retrieval was unsuccessful. The catalogue amounts are retained as two-tablet Turkish publisher evidence, not independently verified UK pack composition. Confirm the actual UK label, complete ingredients, allergens, recommended portion and safety warnings; do not infer UK dietary suitability or magnesium compound identity."
+      ]
     },
     {
       "id": "nutraxin-multivitamin-mineral-energy-60-tablets",
