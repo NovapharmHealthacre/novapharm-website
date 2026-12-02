@@ -40,6 +40,275 @@ function exactSecret(value, name) {
   return value;
 }
 
+export function privateAccessTemplate(masterArn) {
+  assert.match(masterArn, /^arn:aws:secretsmanager:eu-north-1:250675045172:secret:rds!db-[a-f0-9-]+-[A-Za-z0-9]{6}$/);
+  const template = {
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Isolated replacement private synthetic RDS endpoints; exact managed master secret and staging repository only.",
+  "Resources": {
+    "EndpointSecurity": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "Private staging endpoints only; HTTPS from enterprise workload",
+        "VpcId": "vpc-096c5fbb6bb915237",
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "SourceSecurityGroupId": "sg-057bb04aa4427d44a"
+          }
+        ],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": "10.81.0.0/24"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "NovaPharmEnterprise"
+          },
+          {
+            "Key": "Environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "novapharm-staging-enterprise-rds-acceptance-20261202"
+          }
+        ]
+      }
+    },
+    "WorkloadHttpsEgress": {
+      "Type": "AWS::EC2::SecurityGroupEgress",
+      "Properties": {
+        "GroupId": "sg-057bb04aa4427d44a",
+        "IpProtocol": "tcp",
+        "FromPort": 443,
+        "ToPort": 443,
+        "DestinationSecurityGroupId": {
+          "Fn::GetAtt": [
+            "EndpointSecurity",
+            "GroupId"
+          ]
+        }
+      }
+    },
+    "EcrApi": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": "vpc-096c5fbb6bb915237",
+        "VpcEndpointType": "Interface",
+        "ServiceName": "com.amazonaws.eu-north-1.ecr.api",
+        "SubnetIds": [
+          "subnet-0e9c42fdd697e8f9d"
+        ],
+        "SecurityGroupIds": [
+          {
+            "Fn::GetAtt": [
+              "EndpointSecurity",
+              "GroupId"
+            ]
+          }
+        ],
+        "PrivateDnsEnabled": true,
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": [
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:BatchCheckLayerAvailability"
+              ],
+              "Resource": "arn:aws:ecr:eu-north-1:250675045172:repository/novapharm/staging/api"
+            },
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "ecr:GetAuthorizationToken",
+              "Resource": "*"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "NovaPharmEnterprise"
+          },
+          {
+            "Key": "Environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "novapharm-staging-enterprise-rds-acceptance-20261202"
+          }
+        ]
+      }
+    },
+    "EcrDocker": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": "vpc-096c5fbb6bb915237",
+        "VpcEndpointType": "Interface",
+        "ServiceName": "com.amazonaws.eu-north-1.ecr.dkr",
+        "SubnetIds": [
+          "subnet-0e9c42fdd697e8f9d"
+        ],
+        "SecurityGroupIds": [
+          {
+            "Fn::GetAtt": [
+              "EndpointSecurity",
+              "GroupId"
+            ]
+          }
+        ],
+        "PrivateDnsEnabled": true,
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": [
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:BatchCheckLayerAvailability"
+              ],
+              "Resource": "arn:aws:ecr:eu-north-1:250675045172:repository/novapharm/staging/api"
+            },
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "ecr:GetAuthorizationToken",
+              "Resource": "*"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "NovaPharmEnterprise"
+          },
+          {
+            "Key": "Environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "novapharm-staging-enterprise-rds-acceptance-20261202"
+          }
+        ]
+      }
+    },
+    "Logs": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": "vpc-096c5fbb6bb915237",
+        "VpcEndpointType": "Interface",
+        "ServiceName": "com.amazonaws.eu-north-1.logs",
+        "SubnetIds": [
+          "subnet-0e9c42fdd697e8f9d"
+        ],
+        "SecurityGroupIds": [
+          {
+            "Fn::GetAtt": [
+              "EndpointSecurity",
+              "GroupId"
+            ]
+          }
+        ],
+        "PrivateDnsEnabled": true,
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:eu-north-1:250675045172:log-group:/aws/ecs/novapharm-staging-enterprise-db-pilot:*"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "NovaPharmEnterprise"
+          },
+          {
+            "Key": "Environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "novapharm-staging-enterprise-rds-acceptance-20261202"
+          }
+        ]
+      }
+    },
+    "Secrets": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": "vpc-096c5fbb6bb915237",
+        "VpcEndpointType": "Interface",
+        "ServiceName": "com.amazonaws.eu-north-1.secretsmanager",
+        "SubnetIds": [
+          "subnet-0e9c42fdd697e8f9d"
+        ],
+        "SecurityGroupIds": [
+          {
+            "Fn::GetAtt": [
+              "EndpointSecurity",
+              "GroupId"
+            ]
+          }
+        ],
+        "PrivateDnsEnabled": true,
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": [
+                "secretsmanager:GetSecretValue"
+              ],
+              "Resource": "MASTER_SECRET_ARN"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "NovaPharmEnterprise"
+          },
+          {
+            "Key": "Environment",
+            "Value": "staging"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "novapharm-staging-enterprise-rds-acceptance-20261202"
+          }
+        ]
+      }
+    }
+  }
+};
+  template.Resources.Secrets.Properties.PolicyDocument.Statement[0].Resource = masterArn;
+  return template;
+}
+
 export function endpointTemplate(baseline, outputs, masterArn, now = Date.now()) {
   assert.match(masterArn, /^arn:aws:secretsmanager:eu-north-1:250675045172:secret:rds!db-[a-f0-9-]+-[A-Za-z0-9]{6}$/);
   const existing = baseline?.Resources?.Secrets;
@@ -117,7 +386,7 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
   const namedRoles = Object.values(acceptanceRoleNames).map(name => iam + name);
   return {
     AWSTemplateFormatVersion: "2010-09-09",
-    Description: "Independent finite cleanup for the disposable acceptance stack and exact replacement pilot and restore instances.",
+    Description: "Independent finite cleanup for the disposable acceptance stack, private endpoints, and exact replacement pilot and restore instances.",
     Resources: {
       Group: { Type: "AWS::Scheduler::ScheduleGroup", Properties: { Name: group } },
       WorkloadDeletionRole: role([
@@ -129,6 +398,28 @@ export function cleanupTemplate(pilotCleanupStartUtc, now = Date.now()) {
         // for the named stack can use this policy, and only within the deletion window.
         statement(["ecs:DescribeTaskDefinition", "ecs:DeregisterTaskDefinition"], "*", viaCloudFormation),
       ]),
+      EndpointDeletionRole: role([
+        statement("cloudformation:DeleteStack", arn("cloudformation") + "stack/" + privateAccessStackName + "/*", time),
+        statement(["cloudformation:DescribeStacks", "cloudformation:DescribeStackResources", "cloudformation:ListStackResources"],
+          arn("cloudformation") + "stack/" + privateAccessStackName + "/*", viaCloudFormation),
+        statement(["ec2:DescribeVpcEndpoints", "ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules", "ec2:DescribeVpcs", "ec2:DescribeSubnets"],
+          "*", viaCloudFormation),
+        statement("ec2:DeleteVpcEndpoints", arn("ec2") + "vpc-endpoint/*", {
+          ...viaCloudFormation, StringEquals: {
+            "ec2:ResourceTag/Project": "NovaPharmEnterprise", "ec2:ResourceTag/Environment": "staging",
+            "ec2:ResourceTag/Purpose": acceptanceStackName,
+          },
+        }),
+        statement("ec2:DeleteSecurityGroup", arn("ec2") + "security-group/*", {
+          ...viaCloudFormation, StringEquals: {
+            "ec2:ResourceTag/Project": "NovaPharmEnterprise", "ec2:ResourceTag/Environment": "staging",
+            "ec2:ResourceTag/Purpose": acceptanceStackName,
+          },
+        }),
+        statement("ec2:RevokeSecurityGroupEgress", arn("ec2") + "security-group/sg-057bb04aa4427d44a", viaCloudFormation),
+      ]),
+      EndpointDeletion: schedule("delete-synthetic-endpoints-v2", "EndpointDeletionRole", "cloudformation:deleteStack",
+        { StackName: privateAccessStackName }),
       PilotDeletionRole: role([
         statement("rds:DeleteDBInstance", arn("rds") + "db:" + pilotInstance, {
           ...time, StringEquals: {
@@ -198,10 +489,11 @@ export function restoreRequest({ seedAtUtc, earliestUtc, restoreAtUtc, latestUtc
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, first, second, master] = process.argv.slice(2);
   const json = file => JSON.parse(readFileSync(file, "utf8"));
-  assert.ok(["guard", "endpoint", "lease", "pilot-request", "restore-request"].includes(mode), "Unrecognised render mode");
+  assert.ok(["guard", "endpoint", "private-access", "lease", "pilot-request", "restore-request"].includes(mode), "Unrecognised render mode");
   const output = mode === "guard" ? cleanupTemplate(first) :
     mode === "lease" ? lease(first) :
       mode === "pilot-request" ? pilotRequest(first) :
+      mode === "private-access" ? privateAccessTemplate(first) :
       mode === "endpoint" ? endpointTemplate(json(first), json(second), master) : restoreRequest(json(first));
   console.log(JSON.stringify(output, null, 2));
 }

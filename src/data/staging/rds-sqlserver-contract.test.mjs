@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { database, sqlOptions, target } from "./rds-sqlserver-acceptance.mjs";
 import { acceptanceRoleNames, acceptanceSecretNames, acceptanceStackName, stagingTemplate } from "./rds-sqlserver-stack.mjs";
-import { cleanupTemplate, endpointTemplate, lease, pilotRequest, restoreRequest } from "./rds-sqlserver-lifecycle.mjs";
+import { cleanupTemplate, endpointTemplate, lease, pilotRequest, privateAccessStackName, privateAccessTemplate, restoreRequest } from "./rds-sqlserver-lifecycle.mjs";
 
 const now = Date.parse("2026-12-01T15:00:00Z");
 const stem = "novapharm-staging-enterprise-database-";
@@ -122,7 +122,7 @@ test("independent guard is time-bounded to named acceptance and restore resource
   assert.equal(lease(cleanupStart, now).stopBeforeUtc, workloadDeadline);
   assert.throws(() => lease(cleanupStart, Date.parse("2026-12-01T17:25:00Z")));
   const { Resources } = cleanupTemplate(cleanupStart, now);
-  for (const id of ["WorkloadDeletion", "RestoreDeletion", "PilotDeletion"]) {
+  for (const id of ["WorkloadDeletion", "RestoreDeletion", "PilotDeletion", "EndpointDeletion"]) {
     const p = Resources[id].Properties;
     assert.equal(p.StartDate, cleanupStart);
     assert.equal(p.EndDate, "2026-12-01T20:23:15Z");
@@ -171,4 +171,25 @@ test("replacement pilot cannot be targeted by the original deletion schedule", (
   assert.throws(() => pilotRequest(cleanupStart, Date.parse("2026-12-01T17:25:00Z")));
   assert.throws(() => target("migrate", {...baseline, NP_RDS_SQL_HOST: stem + "pilot" + suffix}, now));
   assert.throws(() => target("restore", {...baseline, NP_RDS_SQL_HOST: stem + "restore" + suffix}, now));
+});
+
+test("replacement private endpoints and cleanup are isolated from the previous pilot", () => {
+  const template = privateAccessTemplate(masterArn);
+  const resources = template.Resources;
+  assert.equal(Object.values(resources).filter(x => x.Type === "AWS::EC2::VPCEndpoint").length, 4);
+  assert.equal(resources.Secrets.Properties.PolicyDocument.Statement[0].Resource, masterArn);
+  for (const item of Object.values(resources).filter(x => x.Properties.Tags)) {
+    assert.equal(item.Properties.Tags.find(t => t.Key === "Purpose").Value, acceptanceStackName);
+  }
+  assert.throws(() => privateAccessTemplate(secretArn + "*"));
+  assert.equal(endpointTemplate(template, endpointOutputs, masterArn, now).Resources.Secrets.Properties.PolicyDocument.Statement.length,4);
+  const guard = cleanupTemplate(cleanupStart, now).Resources;
+  assert.equal(JSON.parse(guard.EndpointDeletion.Properties.Target.Input).StackName, privateAccessStackName);
+  assert.equal(privateAccessStackName, "novapharm-staging-enterprise-database-private-access-v2");
+  const policy = guard.EndpointDeletionRole.Properties.Policies[0].PolicyDocument.Statement;
+  assert.equal(policy[0].Resource, "arn:aws:cloudformation:eu-north-1:250675045172:stack/" + privateAccessStackName + "/*");
+  for (const s of policy.filter(s => ["ec2:DeleteVpcEndpoints","ec2:DeleteSecurityGroup"].includes(s.Action))) {
+    assert.equal(s.Condition.StringEquals["ec2:ResourceTag/Purpose"], acceptanceStackName);
+    assert.equal(s.Condition.Bool["aws:ViaAWSService"],"true");
+  }
 });
