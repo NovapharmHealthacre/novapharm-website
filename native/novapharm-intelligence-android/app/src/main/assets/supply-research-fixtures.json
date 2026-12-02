@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "productionAccepted": false,
+  "spend": {
+    "input": {
+      "currency": "GBP",
+      "period": "2026-11",
+      "lines": [
+        {
+          "id": "L1",
+          "supplierId": "Supplier-A",
+          "categoryId": "API",
+          "amountMinor": 450000,
+          "currency": "GBP",
+          "period": "2026-11"
+        },
+        {
+          "id": "L2",
+          "supplierId": "Supplier-B",
+          "categoryId": "Packaging",
+          "amountMinor": 120000,
+          "currency": "GBP",
+          "period": "2026-11"
+        },
+        {
+          "id": "L3",
+          "supplierId": "Supplier-A",
+          "categoryId": "Manufacturing",
+          "amountMinor": 240000,
+          "currency": "GBP",
+          "period": "2026-11"
+        },
+        {
+          "id": "L4",
+          "supplierId": "Supplier-C",
+          "categoryId": "QA",
+          "amountMinor": 60000,
+          "currency": "GBP",
+          "period": "2026-11"
+        },
+        {
+          "id": "L5",
+          "supplierId": "Supplier-D",
+          "categoryId": "Logistics",
+          "amountMinor": 80000,
+          "currency": "GBP",
+          "period": "2026-11"
+        }
+      ]
+    },
+    "expected": {
+      "totalMinor": 950000,
+      "topThreeShareBasisPoints": 9368,
+      "supplierCount": 4
+    }
+  },
+  "benchmark": {
+    "input": {
+      "metricId": "accepted_units_per_hour",
+      "unit": "units_per_hour",
+      "period": "2026-11",
+      "cohortId": "synthetic_sites",
+      "observations": [
+        {
+          "entityId": "S0",
+          "metricId": "accepted_units_per_hour",
+          "unit": "units_per_hour",
+          "period": "2026-11",
+          "cohortId": "synthetic_sites",
+          "value": 80
+        },
+        {
+          "entityId": "S1",
+          "metricId": "accepted_units_per_hour",
+          "unit": "units_per_hour",
+          "period": "2026-11",
+          "cohortId": "synthetic_sites",
+          "value": 100
+        },
+        {
+          "entityId": "S2",
+          "metricId": "accepted_units_per_hour",
+          "unit": "units_per_hour",
+          "period": "2026-11",
+          "cohortId": "synthetic_sites",
+          "value": 110
+        },
+        {
+          "entityId": "S3",
+          "metricId": "accepted_units_per_hour",
+          "unit": "units_per_hour",
+          "period": "2026-11",
+          "cohortId": "synthetic_sites",
+          "value": 125
+        },
+        {
+          "entityId": "S4",
+          "metricId": "accepted_units_per_hour",
+          "unit": "units_per_hour",
+          "period": "2026-11",
+          "cohortId": "synthetic_sites",
+          "value": 150
+        }
+      ]
+    },
+    "expected": {
+      "median": 110,
+      "sampleSize": 5
+    }
+  },
+  "batchCost": {
+    "input": {
+      "currency": "GBP",
+      "components": [
+        {
+          "id": "L1",
+          "currency": "GBP",
+          "amountMinor": 450000
+        },
+        {
+          "id": "L2",
+          "currency": "GBP",
+          "amountMinor": 120000
+        },
+        {
+          "id": "L3",
+          "currency": "GBP",
+          "amountMinor": 240000
+        },
+        {
+          "id": "L4",
+          "currency": "GBP",
+          "amountMinor": 60000
+        },
+        {
+          "id": "L5",
+          "currency": "GBP",
+          "amountMinor": 80000
+        }
+      ],
+      "acceptedUnits": 10000
+    },
+    "expected": {
+      "totalMinor": 950000,
+      "unitCostMinorRounded": 95
+    }
+  }
+}
