@@ -1,0 +1,471 @@
+{
+  "schema": "novapharm.intelligence.global-api-masterplan.v1",
+  "basePath": "/api/v1/intelligence",
+  "productionAccepted": false,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/geography/countries",
+      "status": "candidate-metadata-handler",
+      "domains": [
+        "D01"
+      ],
+      "gate": "Directory; paginated search of 250 reference markets",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/geography/{iso2}/overview",
+      "status": "candidate-metadata-handler",
+      "domains": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D10"
+      ],
+      "gate": "Planning metadata only; national observations require accepted evidence",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/geography/{iso2}/regions",
+      "status": "blocked",
+      "domains": [
+        "D01",
+        "D02",
+        "D04",
+        "D15"
+      ],
+      "gate": "Accepted regional boundaries and compatible observations",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/geography/{iso2}/institutions",
+      "status": "blocked",
+      "domains": [
+        "D07",
+        "D08",
+        "D09",
+        "D19",
+        "D24"
+      ],
+      "gate": "Verified facility identity, source rights and geographical coverage",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/geography/{iso2}/coverage",
+      "status": "candidate-metadata-handler",
+      "domains": [
+        "D01"
+      ],
+      "gate": "All 30 planning domains; actual freshness unavailable",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/atlas/layers",
+      "status": "candidate-metadata-handler",
+      "domains": [
+        "D01"
+      ],
+      "gate": "Eight existing Atlas layer definitions; no observed metrics",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/atlas/tiles",
+      "status": "blocked",
+      "domains": [
+        "D01"
+      ],
+      "gate": "Approved tile provider, terms, credentials and cost acceptance",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/medicines/search",
+      "status": "existing-contract-review",
+      "domains": [
+        "D10"
+      ],
+      "gate": "Existing protected /medicines/search; global acceptance outstanding",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/devices/search",
+      "status": "blocked",
+      "domains": [
+        "D11"
+      ],
+      "gate": "Accepted device identifiers and national authorisation",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/markets/compare",
+      "status": "blocked",
+      "domains": [
+        "D13",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "gate": "Comparable observed units, periods and denominators",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/regulatory",
+      "status": "existing-contract-review",
+      "domains": [
+        "D12",
+        "D23"
+      ],
+      "gate": "Existing limited protected FDA route is not global regulation",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/pricing",
+      "status": "blocked",
+      "domains": [
+        "D13",
+        "D14"
+      ],
+      "gate": "Approved price, currency, pack and payer evidence",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/supply",
+      "status": "blocked",
+      "domains": [
+        "D19",
+        "D20",
+        "D21",
+        "D22"
+      ],
+      "gate": "Source-approved suppliers and stock; tenant isolation",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/clinical/trials",
+      "status": "existing-contract-review",
+      "domains": [
+        "D24"
+      ],
+      "gate": "Existing limited protected clinical-trial candidate; national acceptance needed",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/forecasts",
+      "status": "blocked",
+      "domains": [
+        "D02",
+        "D04",
+        "D15",
+        "D17",
+        "D22"
+      ],
+      "gate": "Versioned backtests, prediction intervals and approved model",
+      "productionAccepted": false
+    },
+    {
+      "method": "POST",
+      "path": "/nova/research",
+      "status": "blocked",
+      "domains": [
+        "D10",
+        "D12",
+        "D24",
+        "D25"
+      ],
+      "gate": "Evidence-grounded retrieval, model gateway, approved citations and abstention",
+      "productionAccepted": false
+    },
+    {
+      "method": "POST",
+      "path": "/pandora/scenarios",
+      "status": "blocked",
+      "domains": [
+        "D17",
+        "D18",
+        "D20",
+        "D28",
+        "D29",
+        "D30"
+      ],
+      "gate": "Tenant-scoped scenarios; human sign-off; no autonomous decisions",
+      "productionAccepted": false
+    },
+    {
+      "method": "GET",
+      "path": "/evidence",
+      "status": "blocked",
+      "domains": [
+        "D10",
+        "D12",
+        "D24",
+        "D25"
+      ],
+      "gate": "Accepted immutable evidence manifests and scoped rights",
+      "productionAccepted": false
+    }
+  ],
+  "workspaceDependencies": [
+    {
+      "workspace": "medicine-search",
+      "domains": [
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "medicine-overview",
+      "domains": [
+        "D10",
+        "D12",
+        "D13",
+        "D14",
+        "D22",
+        "D24"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "identity",
+      "domains": [
+        "D10",
+        "D11"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "evidence",
+      "domains": [
+        "D23",
+        "D24",
+        "D25"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "observed-market",
+      "domains": [
+        "D13",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "geography",
+      "domains": [
+        "D01",
+        "D02",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "market-structure",
+      "domains": [
+        "D17",
+        "D20",
+        "D27"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "forecasts",
+      "domains": [
+        "D02",
+        "D04",
+        "D15",
+        "D16",
+        "D17",
+        "D22"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "signals",
+      "domains": [
+        "D12",
+        "D22",
+        "D23",
+        "D24"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "medicine-tape",
+      "domains": [
+        "D12",
+        "D13",
+        "D15",
+        "D16",
+        "D17",
+        "D22"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "supply-intelligence",
+      "domains": [
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D30"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "regulatory-intelligence",
+      "domains": [
+        "D10",
+        "D11",
+        "D12",
+        "D23"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "pricing-reimbursement",
+      "domains": [
+        "D13",
+        "D14"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "tender-intelligence",
+      "domains": [
+        "D18"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "portfolio",
+      "domains": [
+        "D10",
+        "D12",
+        "D17",
+        "D22",
+        "D30"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "biotech-intelligence",
+      "domains": [
+        "D24",
+        "D25",
+        "D26",
+        "D27"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "capital-intelligence",
+      "domains": [
+        "D03",
+        "D27",
+        "D28"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "decision-workspace",
+      "domains": [
+        "D17",
+        "D18",
+        "D20",
+        "D28",
+        "D29",
+        "D30"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "watchlists",
+      "domains": [
+        "D10",
+        "D12",
+        "D22",
+        "D23",
+        "D24"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "alerts",
+      "domains": [
+        "D12",
+        "D22",
+        "D23",
+        "D24",
+        "D29"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "reports",
+      "domains": [
+        "D01",
+        "D10",
+        "D15",
+        "D16",
+        "D17",
+        "D24",
+        "D25"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "workspace": "private-commercial",
+      "domains": [
+        "D17",
+        "D18",
+        "D20",
+        "D27",
+        "D28",
+        "D30"
+      ],
+      "productionAccepted": false
+    }
+  ],
+  "platforms": [
+    "web",
+    "ios",
+    "android"
+  ],
+  "rightsGate": [
+    "source identity and publisher terms",
+    "dataset/version and geographical scope",
+    "independent purpose-specific rights decision",
+    "bounded schema and snapshot verification",
+    "immutable archive and provenance",
+    "source-specific staging ingestion and reconciliation",
+    "authenticated negative tests and production approval"
+  ],
+  "commercialAndAiRights": "separate approvals; no inherited rights",
+  "models": {
+    "NOVA": "approved evidence and model gateway",
+    "NovaML": "backtests, uncertainty and monitored model performance",
+    "PANDORA": "tenant-isolated data and human decision authority"
+  }
+}
