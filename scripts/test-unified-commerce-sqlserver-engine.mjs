@@ -114,6 +114,31 @@ try {
   await assert.rejects(runtime.request().query("DELETE FROM dbo.commerce_review_intent_audit_candidates"),/permission|denied/i);
   await assert.rejects(runtime.request().query("UPDATE dbo.commerce_review_intent_candidates SET fingerprint=REPLICATE('0',64)"),/permission|denied/i);
   for(const k of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(committed[k],false);
+  // Concurrent callers use separate SERIALIZABLE transactions on the same pool.
+  // SQL Server may choose a deadlock victim: a blocked response is not a success.
+  // Replaying after the race must recover one immutable non-binding intent.
+  const concurrent = {...authority,basket:{...authority.basket,idempotencyKey:randomUUID()},
+    offers:authority.offers.map(o=>({...o,expiresAt:now+600000}))};
+  const reviews=await Promise.all([ledger().saveReview(concurrent),ledger().saveReview(concurrent)]);
+  assert.ok(reviews.some(x=>x.state==="review_persisted"),"At least one concurrent review must persist");
+  for(const x of reviews)assert.ok(x.state==="review_persisted"||(x.state==="blocked"&&x.reason==="review_persistence_unconfirmed"));
+  const saved=await ledger().saveReview(concurrent);
+  assert.equal(saved.state,"review_persisted");
+  assert.equal(saved.replayed,true);
+  const intents=await Promise.all([ledger().recordIntent(concurrent),ledger().recordIntent(concurrent)]);
+  assert.ok(intents.some(x=>x.state==="non_binding_intent_recorded"),"At least one concurrent intent must commit");
+  const replay=await ledger().recordIntent(concurrent);
+  assert.equal(replay.state,"non_binding_intent_recorded");
+  assert.equal(replay.replayed,true);
+  for(const x of intents){
+    assert.ok(x.state==="non_binding_intent_recorded"||(x.state==="blocked"&&x.reason==="intent_persistence_unconfirmed"));
+    if(x.state==="non_binding_intent_recorded")assert.equal(x.intentId,replay.intentId);
+  }
+  assert.equal(intents.filter(x=>x.state==="non_binding_intent_recorded"&&!x.replayed).length,1);
+  assert.equal((await runtime.request().query("SELECT COUNT(*) AS n FROM dbo.commerce_review_intent_audit_candidates")).recordset[0].n,2);
+  assert.equal((await runtime.request().query("SELECT COUNT(*) AS n FROM dbo.commerce_review_intent_candidates")).recordset[0].n,2);
+  for(const k of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(replay[k],false);
+  console.log("Concurrent review and intent contention, unique durable commit and replay passed (synthetic only).");
   console.log("SQL Express candidate schema, transaction rollback, reconnect replay, expiry, tenant/authority and DML restrictions passed (synthetic only).");
 }finally{
   for(const p of [runtime,admin,master])if(p)await p.close().catch(()=>{});
