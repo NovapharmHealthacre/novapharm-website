@@ -128,6 +128,12 @@ object NovaAtlasV3Screen {
         }
         text("External Maps opens only the public country reference coordinate. No device location requested.", 13f)
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
+        val countryCoverage = try {
+            val data = JSONObject(read(context, "atlas-source-coverage.json"))
+            require(!data.getBoolean("productionAccepted"))
+            objects(data.getJSONArray("countries")).associateBy { it.getString("iso2") }
+        } catch (_: Exception) { null }
+        val sourceCoverage = text("", 14f).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         val brief = text("", 18f)
         val evidence = text("")
         text("PANDORA / DECISION WORKSPACE", 13f)
@@ -157,6 +163,13 @@ object NovaAtlasV3Screen {
                 }
                 drivers.forEach { driver -> reviewControls.addView(CheckBox(context).apply { text = driver; setOnCheckedChangeListener { _, _ -> updateCoverage() } }) }
                 updateCoverage()
+            }
+            val scopeCoverage = countryCoverage?.get(selectedCountry.getString("iso2"))
+            sourceCoverage.text = "Source coverage · " + when {
+                countryCoverage == null -> "Coverage metadata unavailable; data not admitted."
+                scopeCoverage == null -> "Reference geography only; no reviewed national source scope."
+                scopeCoverage.getString("coverage") == "source-candidates-only" -> "${scopeCoverage.getInt("candidateSourceCount")} publisher candidates; rights not reviewed, data not admitted."
+                else -> "Geography research only; no publisher candidate, data not admitted."
             }
             map.country = selectedCountry
             map.selectionColor = Color.parseColor(selectedLayer.getString("color"))
