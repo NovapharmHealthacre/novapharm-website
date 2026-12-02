@@ -47,7 +47,7 @@ export function loadMaps(): Promise<MapsLibrary> {
   return pending;
 }
 
-export function AtlasGoogleMap({ market, color, kind }: { market: Market; color: string; kind: string }) {
+export function AtlasGoogleMap({ market, color, kind, scope = "global", zoom = 6 }: { market: Market; color: string; kind: string; scope?: "global" | "national" | "facility"; zoom?: number }) {
   const element = useRef<HTMLDivElement>(null);
   const map = useRef<MapHandle | null>(null);
   const maps = useRef<MapsLibrary | null>(null);
@@ -85,14 +85,16 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
     if (status !== "ready" || !map.current || !maps.current) return;
     const position = { lat: market.lat, lng: market.lon };
     map.current.setCenter(position);
+    map.current.setZoom(zoom);
     overlays.current.forEach((overlay) => { overlay.setMap(null); });
     overlays.current = [];
     if (!overlay) return;
-    // A fixed-radius reference ring, never a measured value or a facility coordinate.
-    const options = { map: map.current, center: position, radius: 45000, strokeColor: color, strokeOpacity: 1, strokeWeight: 2, fillOpacity: 0, clickable: false };
+    // Fixed display-only rings at each geographic scale, never measured intensity or boundaries.
+    const radius = scope === "facility" ? 100 : scope === "national" ? 5000 : 45000;
+    const options = { map: map.current, center: position, radius, strokeColor: color, strokeOpacity: 1, strokeWeight: 2, fillOpacity: 0, clickable: false };
     overlays.current = [new maps.current.Circle(options)];
-    if (kind === "rings") overlays.current.push(new maps.current.Circle({ ...options, radius: 22500 }));
-  }, [status, market, color, kind, overlay]);
+    if (kind === "rings") overlays.current.push(new maps.current.Circle({ ...options, radius: radius / 2 }));
+  }, [status, market, color, kind, overlay, scope, zoom]);
   useEffect(() => { if (status === "ready") map.current?.setMapTypeId(satellite ? "hybrid" : "roadmap"); }, [status, satellite]);
   if (!key) return <p>Google Maps is not configured in this build. Select Reference map to continue.</p>;
   return <section aria-label="Google Maps geographic reference" style={{ border: "1px solid #dedcd5", borderRadius: 16, padding: 12, display: "grid", gap: 8 }}>
@@ -102,7 +104,7 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
     {enabled && status !== "failed" && <>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: 20, lng: 0 }); map.current?.setZoom(2); }}>World</button>
-        <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: market.lat, lng: market.lon }); map.current?.setZoom(6); }}>Selected market</button>
+        <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: market.lat, lng: market.lon }); map.current?.setZoom(zoom); }}>Selected reference</button>
         <button type="button" disabled={status !== "ready"} aria-pressed={satellite} onClick={() => setSatellite(!satellite)}>Satellite</button>
         <button type="button" disabled={status !== "ready"} aria-pressed={overlay} onClick={() => setOverlay(!overlay)}>Intelligence overlay</button>
       </div>

@@ -28,7 +28,7 @@ const modules = [
 ];
 
 export function AtlasInstitution({ facility }: { facility: typeof atlasFacilities[number] | undefined }) {
-  if (!facility) return <p>No facility record in the admitted directory for this selection. Absence is not evidence that no institution exists.</p>;
+  if (!facility) return <p>No institution is selected in the source-linked reference directory. Absence of a record is not evidence that no institution exists.</p>;
   return <article aria-label="Institution intelligence profile" style={{ display: "grid", gap: 10 }}>
     <h3>{facility.name}</h3>
     <p>{facility.type} · {facility.address}</p>
