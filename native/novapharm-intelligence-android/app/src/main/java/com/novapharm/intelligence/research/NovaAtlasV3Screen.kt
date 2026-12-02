@@ -134,6 +134,8 @@ object NovaAtlasV3Screen {
             objects(data.getJSONArray("countries")).associateBy { it.getString("iso2") }
         } catch (_: Exception) { null }
         val sourceCoverage = text("", 14f).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val globalCoverage = NovaGlobalDataCoveragePanel(context)
+        column.addView(globalCoverage.view)
         val brief = text("", 18f)
         val evidence = text("")
         text("PANDORA / DECISION WORKSPACE", 13f)
@@ -165,12 +167,13 @@ object NovaAtlasV3Screen {
                 updateCoverage()
             }
             val scopeCoverage = countryCoverage?.get(selectedCountry.getString("iso2"))
-            sourceCoverage.text = "Source coverage · " + when {
+            sourceCoverage.text = "Legacy 101-market source coverage · " + when {
                 countryCoverage == null -> "Coverage metadata unavailable; data not admitted."
                 scopeCoverage == null -> "Reference geography only; no reviewed national source scope."
                 scopeCoverage.getString("coverage") == "source-candidates-only" -> "${scopeCoverage.getInt("candidateSourceCount")} publisher candidates; rights not reviewed, data not admitted."
                 else -> "Geography research only; no publisher candidate, data not admitted."
             }
+            globalCoverage.selectMarket(selectedCountry.getString("iso2"))
             map.country = selectedCountry
             map.selectionColor = Color.parseColor(selectedLayer.getString("color"))
             map.layerKind = selectedLayer.getString("kind")
