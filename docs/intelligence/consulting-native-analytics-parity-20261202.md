@@ -1,0 +1,5 @@
+# Native analytical parity and input hardening — 2 December 2026
+
+Stacked on #1435. Repair sparse JS cost arrays (previously skipped by Array.map), enforce exact half-integer median range (2^52−1), and implement offline Swift/Kotlin counterparts for batch costing, supplier spend concentration and comparable-cohort median. Native unit tests consume the exact shared synthetic JSON fixture, with rejection and suppression cases. Existing native workflows run these tests as part of Swift package and Android debug acceptance. No UI wiring, signed application, backend authority, live sources or customer release implied.
+
+Open gates: native compilation and exact-head CI; immutable production API origin, durable database and approved source/terminology rights; two-tenant authenticated acceptance; real device and accessibility validation. No changes to existing app release policies, manifests, auth, paid infrastructure or data ingestion. The shared source functions remain research-only; production disclosure control and real benchmark comparability need independent approval.

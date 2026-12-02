@@ -12,7 +12,7 @@ let package = Package(
                           "USFdaSourcePreviewView.swift", "CognitoFDAAuthSession.swift",
                           "AtlasV3View.swift", "AtlasGoogleMapsSheet.swift", "AtlasV3Catalog.json", "AtlasV3Geography.json"],
                 sources: ["WorkspaceCatalog.swift", "ReleasePolicy.swift", "CountryCatalog.swift",
-                          "USFdaSourceCatalog.swift", "ProtectedFdaGateway.swift"]),
+                          "USFdaSourceCatalog.swift", "ProtectedFdaGateway.swift", "NovaResearchAnalytics.swift"]),
         .testTarget(name: "NovaPharmNativeCoreTests",
                     dependencies: ["NovaPharmNativeCore"], path: "CoreTests")
     ]

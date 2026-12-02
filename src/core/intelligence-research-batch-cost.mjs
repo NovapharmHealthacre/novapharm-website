@@ -6,7 +6,7 @@ export function calculateResearchBatchCost(input) {
   if (!Number.isSafeInteger(acceptedUnits) || acceptedUnits < 1) throw new RangeError('positive accepted units required');
   if (!Array.isArray(components) || components.length < 1 || components.length > 1000) throw new RangeError('bounded component list required');
   const seen = new Set(); let total = 0n;
-  const breakdown = components.map(row => {
+  const breakdown = Array.from(components, row => {
     if (!row || typeof row.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(row.id) || seen.has(row.id)) throw new TypeError('unique component ID required');
     if (row.currency !== currency || !Number.isSafeInteger(row.amountMinor) || row.amountMinor < 0) throw new RangeError('nonnegative integer amount in same currency required');
     seen.add(row.id); total += BigInt(row.amountMinor);
