@@ -36,7 +36,28 @@ function readTransaction(config,event,state,now) {
     return data;
   } catch{return null;}
 }
-export async function handler(event,{env=process.env,fetcher=globalThis.fetch,verify=verifyCognitoWorkforceIdToken,now=Date.now()}={}) {
+// Fixed categories only: never emit claims, tokens, cookies, codes, email, URLs or exception text.
+const verificationReasons = new Map([
+  ["Unapproved Cognito pool or app client.","verifier_configuration"],
+  ["Malformed identity token.","token_format"],
+  ["Malformed JWT segments.","token_format"],
+  ["Unparseable identity token.","token_format"],
+  ["Unapproved signature algorithm.","signature_algorithm"],
+  ["Cognito signing keys unavailable.","jwks_unavailable"],
+  ["Oversized signing-key response.","jwks_format"],
+  ["Invalid Cognito signing keys.","jwks_format"],
+  ["Unexpected signing-key set.","jwks_format"],
+  ["Untrusted or ambiguous Cognito signing key.","jwks_key"],
+  ["Invalid Cognito signature.","signature_invalid"],
+  ["Issuer, audience, or token type mismatch.","token_binding"],
+  ["Identity nonce mismatch.","nonce_mismatch"],
+  ["Identity token expired or has invalid timestamps.","token_freshness"],
+  ["Invalid Cognito subject.","subject_format"],
+  ["Unapproved federated identity provider.","provider_identity"],
+  ["Required email claim missing.","email_claim"],
+]);
+const recordDiagnostic = reason => console.info(JSON.stringify({event:"workforce_identity_proof",reason}));
+export async function handler(event,{env=process.env,fetcher=globalThis.fetch,verify=verifyCognitoWorkforceIdToken,now=Date.now(),diagnostic=recordDiagnostic}={}) {
   if(event?.requestContext?.http?.method!=="GET")return page(405,"Method not allowed.");
   if(event.rawPath==="/healthz")return page(200,"Workforce identity proof only; no portal session issued.");
   const config=configuration(env);
@@ -49,18 +70,25 @@ export async function handler(event,{env=process.env,fetcher=globalThis.fetch,ve
     return {statusCode:302,headers:{...headers,location:target.toString()},cookies:[cookie+"="+tx.value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=300"],body:""};
   }
   if(event.rawPath!=="/workforce/callback")return page(404,"Not found.");
-  const fail=()=>page(401,"Microsoft identity could not be verified. Restart the sign-in test.",[clearCookie]);
+  const fail=reason=>{diagnostic(reason);return page(401,"Microsoft identity could not be verified. Restart the sign-in test.",[clearCookie]);};
+  let stage="callback_query";
   try{
     const query=new URLSearchParams(event.rawQueryString||"");
-    if(query.has("error")||query.getAll("state").length!==1||query.getAll("code").length!==1)return fail();
+    if(query.has("error"))return fail("upstream_oauth_error");
+    if(query.getAll("state").length!==1||query.getAll("code").length!==1)return fail("callback_query");
+    stage="transaction_invalid";
     const tx=readTransaction(config,event,query.get("state"),now),code=query.get("code");
-    if(!tx||!code||!/^[A-Za-z0-9._~-]{8,2048}$/.test(code))return fail();
+    if(!tx||!code||!/^[A-Za-z0-9._~-]{8,2048}$/.test(code))return fail("transaction_invalid");
+    stage="token_exchange_unavailable";
     const response=await fetcher(domain+"/oauth2/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded",authorization:"Basic "+Buffer.from(COGNITO_STAGING_CLIENT_ID+":"+config.secret).toString("base64")},body:new URLSearchParams({grant_type:"authorization_code",code,redirect_uri:config.callback,code_verifier:tx.verifier}).toString(),redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)});
-    if(!response.ok)return fail();
-    const raw=await response.text();if(raw.length>32000)return fail();
-    const data=JSON.parse(raw);if(typeof data.id_token!=="string")return fail();
+    if(!response.ok)return fail("token_exchange_rejected");
+    stage="token_response_invalid";
+    const raw=await response.text();if(raw.length>32000)return fail("token_response_invalid");
+    const data=JSON.parse(raw);if(typeof data.id_token!=="string")return fail("token_response_invalid");
+    stage="token_verification";
     const identity=await verify(data.id_token,{nonce:tx.nonce,fetchImplementation:fetcher,now:Math.floor(now/1000)});
-    if(identity.email!==config.pilot)return fail();
+    if(identity.email!==config.pilot)return fail("pilot_identity_mismatch");
+    diagnostic("identity_verified");
     return page(200,"Microsoft Entra identity verified. No portal session or role issued. MFA must be confirmed independently in Microsoft sign-in logs.",[clearCookie]);
-  }catch{return fail();}
+  }catch(error){return fail(stage==="token_verification"?(verificationReasons.get(error?.message)||"verification_unclassified"):stage);}
 }
