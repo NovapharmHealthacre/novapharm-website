@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
+import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
 
 const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
 const canonical=JSON.parse(readFileSync("apps/corporate/data/nutraxin-product-register.json","utf8"));
+
+test("delivered price includes VAT and one approved delivery charge for the quantity selected", () => {
+ const magnesium=catalogue.products.find(p=>p.sku==="NUT-UK-MGCX-T60");
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,catalogue),1548);
+ assert.equal(nutraxinDeliveredTotal(magnesium,2,catalogue),2647);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1.5,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal({...magnesium,available_to_sell:false},1,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,{...catalogue,delivery_verified:false}),null);
+});
 
 test("public Nutraxin retail catalogue matches all governed 19 SKUs and canonical slug/pack",()=>{
  assert.equal(catalogue.products.length,19);

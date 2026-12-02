@@ -127,6 +127,16 @@ export function basketSubtotal(bag, data) {
 
 export const formatGBP = (pence) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(pence / 100);
 
+export function nutraxinDeliveredTotal(product, quantity, data) {
+  if (!product || CP_SKU.test(product.sku) || !merchantSaleReady(product, data)) return null;
+  const itemPrice = publicPrice(product, data);
+  const delivery = data.provisional_uk_delivery_charge_pence;
+  if (itemPrice === null || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > MAX_PER_SKU ||
+      !Number.isSafeInteger(delivery) || delivery < 1) return null;
+  const total = itemPrice * quantity + delivery;
+  return Number.isSafeInteger(total) ? total : null;
+}
+
 function make(tag, className, value) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -143,8 +153,8 @@ function loadBag(data) {
   catch { return []; }
 }
 function saveBag(items) {
-  try { localStorage.setItem(BAG_KEY, JSON.stringify(items)); }
-  catch { /* Bag still works in this tab if storage is disabled. */ }
+  try { localStorage.setItem(BAG_KEY, JSON.stringify(items)); return true; }
+  catch { return false; }
 }
 function count(items) { return items.reduce((sum, item) => sum + item.quantity, 0); }
 function productUrl(product) { return (CP_SKU.test(product.sku)?MULTIBRAND_URL:SHOP_URL) + product.slug + "/"; }
@@ -312,8 +322,12 @@ function runStore(data) {
     }
     const existing = bag.find((item) => item.sku === sku);
     if (CP_SKU.test(sku) && (existing?.quantity||0)+qty>productMap.get(sku).availableQuantity) { toast("Requested quantity is not available."); return false; }
-    bag = safeBasket([...bag.filter((item) => item.sku !== sku), { sku, quantity: Math.min(MAX_PER_SKU, (existing?.quantity || 0) + qty) }], data.products);
-    saveBag(bag);
+    const next = safeBasket([...bag.filter((item) => item.sku !== sku), { sku, quantity: Math.min(MAX_PER_SKU, (existing?.quantity || 0) + qty) }], data.products);
+    if (!saveBag(next)) {
+      toast("Your Bag could not be saved. Allow site storage and try again.");
+      return false;
+    }
+    bag = next;
     updateNav();
     toast("Added to bag. Review your selection when you're ready.");
     emitRetailFunnelEvent("add_to_cart");
@@ -325,6 +339,11 @@ function runStore(data) {
   const collectionRecords=collectionUI?collectionDiscoveryRecords(top,data):[];
   const sharedCollection=!!collectionUI&&collectionRecords.length>0;
   if ((pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-slug]")) || sharedCollection) {
+    const shopPrice = (product, amount) => {
+      const total = nutraxinDeliveredTotal(product, 1, data);
+      return total === null ? formatGBP(amount) :
+        formatGBP(total) + " total for one pack with UK delivery · " + formatGBP(amount) + " per pack";
+    };
     const initialBrand=sharedCollection?new URLSearchParams(window.location.search).get("brand")||"":"";
     const brandKey=value=>String(value||"").trim().toLowerCase().replace(/[\s-]+/g,"-");
     const collectionHeading=sharedCollection?top.querySelector("h1"):null;
@@ -369,7 +388,14 @@ function runStore(data) {
         copy.append(quantity,less,more,remove);row.append(visual,copy);bagItems.append(row);
       }
       const subtotal=basketSubtotal(bag,data);
-      if(subtotal!==null)bagItems.append(make("p","nps-price","Subtotal · "+formatGBP(subtotal)));
+      if(subtotal!==null){
+        const delivery=deliveryMinor();
+        bagItems.append(make("p",null,"Items including VAT · "+formatGBP(subtotal)));
+        if(Number.isSafeInteger(delivery)){
+          if(delivery>0)bagItems.append(make("p",null,"Standard UK delivery · "+formatGBP(delivery)));
+          bagItems.append(make("p","nps-price","Total · "+formatGBP(subtotal+delivery)));
+        }
+      }
     };
     const showBag=()=>{refresh();if(typeof drawer.showModal==="function"){if(!drawer.open)drawer.showModal();}else window.location.assign(BAG_URL);};
     const addItem=p=>{bag=loadBag(data);if(put(p.sku,1)){if(quick.open)quick.close();showBag();}};
@@ -381,14 +407,14 @@ function runStore(data) {
       const p=slugMap.get(card.dataset.npsSlug);if(!p)continue;
       const price=card.querySelector("[data-nps-price]"),add=card.querySelector("[data-nps-add]"),view=card.querySelector("[data-nps-view]");
       const amount=publicPrice(p,data);
-      if(amount!==null){price.textContent=formatGBP(amount);price.hidden=false;}
+      if(amount!==null){price.textContent=shopPrice(p,amount);price.hidden=false;}
       if(merchantSaleReady(p,data)){add.hidden=false;add.disabled=false;add.onclick=()=>addItem(p);card.querySelector("[data-nps-fallback]").hidden=true;}
       if(typeof quick.showModal==="function"){
         view.hidden=false;view.onclick=()=>{
           const grid=make("div","nps-quick-grid"),img=make("img"),copy=make("div");
           img.src=p.image;img.alt=p.name;
           copy.append(make("p","nps-kicker","Nutraxin"),make("h2",null,p.name),make("p",null,p.pack));
-          if(amount!==null)copy.append(make("p","nps-price",formatGBP(amount)));
+          if(amount!==null)copy.append(make("p","nps-price",shopPrice(p,amount)));
           if(merchantSaleReady(p,data)){const btn=make("button","nps-button","Add to Bag");btn.type="button";btn.onclick=()=>addItem(p);copy.append(btn);}
           copy.append(anchor("Full product information",productUrl(p),"nps-link"));
           grid.append(img,copy);content.replaceChildren(grid);quick.showModal();
@@ -423,9 +449,9 @@ function runStore(data) {
       for(const p of selected.slice(0,limit)){
         const card=make("article","nps-catalogue-item"),visual=make("div","nps-catalogue-photo");
         if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>visual.replaceChildren(make("span",null,p.brand+" · Image unavailable"));visual.append(img)}else visual.append(make("span",null,p.brand+" · Product reference"));
-        const link=anchor("",p.url);link.append(visual);card.append(link,make("p","nps-kicker",p.brand),make("h3",null,p.name),make("p",null,p.pack||p.category),make("p","nps-price",p.price===null?(p.group==="Equipment"?"View guide price":"View product details"):formatGBP(p.price)));
+        const link=anchor("",p.url);link.append(visual);card.append(link,make("p","nps-kicker",p.brand),make("h3",null,p.name),make("p",null,p.pack||p.category),make("p","nps-price",p.price===null?(p.group==="Equipment"?"View guide price":"View product details"):shopPrice(p.offer,p.price)));
         if(p.buy&&p.offer){const add=make("button","nps-outline","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);card.append(add)}else card.append(anchor(p.group==="Equipment"?"Explore equipment":"View product",""+p.url,"nps-outline"));
-        const view=make("button","nps-quiet","Quick view");view.type="button";view.onclick=()=>{if(typeof quick.showModal!=="function"){window.location.assign(p.url);return}const copy=make("div");copy.append(make("p","nps-kicker",p.brand),make("h2",null,p.name),make("p",null,p.pack||p.category));if(p.price!==null)copy.append(make("p","nps-price",formatGBP(p.price)));if(p.buy&&p.offer){const add=make("button","nps-button","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);copy.append(add)}copy.append(anchor("Full product information",p.url,"nps-link"));const box=make("div","nps-quick-grid");if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;box.append(img)}box.append(copy);content.replaceChildren(box);quick.showModal()};card.append(view);grid.append(card);
+        const view=make("button","nps-quiet","Quick view");view.type="button";view.onclick=()=>{if(typeof quick.showModal!=="function"){window.location.assign(p.url);return}const copy=make("div");copy.append(make("p","nps-kicker",p.brand),make("h2",null,p.name),make("p",null,p.pack||p.category));if(p.price!==null)copy.append(make("p","nps-price",shopPrice(p.offer,p.price)));if(p.buy&&p.offer){const add=make("button","nps-button","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);copy.append(add)}copy.append(anchor("Full product information",p.url,"nps-link"));const box=make("div","nps-quick-grid");if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;box.append(img)}box.append(copy);content.replaceChildren(box);quick.showModal()};card.append(view);grid.append(card);
       }
       more.hidden=selected.length<=limit;
     }
@@ -1061,6 +1087,8 @@ function runStore(data) {
       const priceWrap = make("div");
       const price = make("span", "nx-store-price", productPriceLabel(p, data));
       const tax = make("p", "nx-store-vat-note", "20% UK VAT included · " + formatGBP(data.provisional_uk_delivery_charge_pence) + " standard UK delivery per order");
+      const delivered = nutraxinDeliveredTotal(p, 1, data);
+      if (delivered !== null) priceWrap.append(make("p", "nx-store-note", formatGBP(delivered) + " total for one pack with standard UK delivery"));
       priceWrap.append(price, tax);
       const add = make("button", "nx-store-add", "Add to Bag");
       add.type = "button";
@@ -1069,7 +1097,7 @@ function runStore(data) {
       buy.type = "button";
       add.disabled = !merchantSaleReady(p, data);
       buy.disabled = !merchantSaleReady(p, data);
-      buy.addEventListener("click", () => { put(p.sku, 1); window.location.assign(BAG_URL); });
+      buy.addEventListener("click", () => { if (put(p.sku, 1)) window.location.assign(BAG_URL); });
       footer.append(priceWrap, add, buy);
       shell.append(footer);
       if (range) {
@@ -1090,7 +1118,9 @@ function runStore(data) {
       const panel = make("section", "nx-store-panel");
       panel.setAttribute("aria-label", "Nutraxin shopping options");
       panel.append(make("p", "nx-store-kicker", "Nutraxin / Retail"));
-      panel.append(make("p", "nx-store-price", productPriceLabel(p, data)));
+      const delivered = make("p", "nx-store-price");
+      delivered.setAttribute("aria-live", "polite");
+      panel.append(delivered, make("p", "nx-store-note", productPriceLabel(p, data) + " per pack"));
       panel.append(make("p", "nx-store-note", "Includes 20% UK VAT. Standard UK delivery " + formatGBP(data.provisional_uk_delivery_charge_pence) + " per order. Buy securely with Stripe from your Bag."));
       const options = make("div", "nx-store-options");
       const label = make("label", "nx-store-qty-label", "Quantity");
@@ -1098,6 +1128,13 @@ function runStore(data) {
       for (let i = 1; i <= 10; i++) {
         const opt = make("option", null, String(i)); opt.value = String(i); quantity.append(opt);
       }
+      const showDeliveredTotal = () => {
+        const total = nutraxinDeliveredTotal(p, Number(quantity.value), data);
+        delivered.hidden = total === null;
+        delivered.textContent = total === null ? "" : formatGBP(total) + " total with standard UK delivery";
+      };
+      quantity.addEventListener("change", showDeliveredTotal);
+      showDeliveredTotal();
       label.append(quantity);
       const add = make("button", "nx-store-add", "Add to Bag");
       add.type = "button";
@@ -1105,7 +1142,8 @@ function runStore(data) {
       const buy = make("button","nx-store-add nx-store-buy-now","Buy now");
       buy.type="button";
       add.disabled = !merchantSaleReady(p, data);
-      buy.disabled = !merchantSaleReady(p, data);buy.addEventListener("click",()=>{put(p.sku,Number(quantity.value));window.location.assign(BAG_URL);});
+      buy.disabled = !merchantSaleReady(p, data);
+      buy.addEventListener("click", () => { if (put(p.sku, Number(quantity.value))) window.location.assign(BAG_URL); });
       options.append(label, add, buy, anchor("View Bag", BAG_URL, "nx-store-bag-link"));
       panel.append(options);
       const klarnaNotice = make("p", "nx-store-note nx-klarna-method");
