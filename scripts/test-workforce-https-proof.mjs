@@ -23,3 +23,23 @@ test("default off, pinned origin, safe redirect and identity-only callback",asyn
   assert.equal(calls,1);
   assert.equal((await handler(cb,{...options,verify:async()=>({email:"wrong@example.test"})})).statusCode,401);
 });
+
+test("callback diagnostics classify failures without logging credentials or changing the public response",async()=>{
+  const start=await handler(event("/workforce/start"),{env,now:1000000});
+  const url=new URL(start.headers.location),state=url.searchParams.get("state");
+  const cb=event("/workforce/callback",{cookies:[start.cookies[0].split(";")[0]],rawQueryString:new URLSearchParams({code:"synthetic-secret-code",state}).toString()});
+  const reasons=[];
+  const options={env,now:1000100,diagnostic:r=>reasons.push(r),fetcher:async()=>({ok:true,text:async()=>JSON.stringify({id_token:"synthetic-secret-token"})}),verify:async()=>{throw new Error("Identity nonce mismatch.");}};
+  const failure=await handler(cb,options);
+  assert.equal(failure.statusCode,401);
+  assert.deepEqual(reasons.splice(0),["nonce_mismatch"]);
+  assert.equal((await handler(cb,{...options,verify:async()=>{throw new Error("private-secret-value");}})).statusCode,401);
+  assert.deepEqual(reasons.splice(0),["verification_unclassified"]);
+  assert.equal((await handler(cb,{...options,fetcher:async()=>({ok:false})})).statusCode,401);
+  assert.deepEqual(reasons.splice(0),["token_exchange_rejected"]);
+  assert.equal((await handler({...cb,cookies:[]},options)).statusCode,401);
+  assert.deepEqual(reasons.splice(0),["transaction_invalid"]);
+  assert.equal((await handler(cb,{...options,verify:async()=>({email:"pilot@example.test"})})).statusCode,200);
+  assert.deepEqual(reasons,["identity_verified"]);
+  assert.doesNotMatch(JSON.stringify(failure),/synthetic-secret|nonce_mismatch|pilot@example/);
+});
