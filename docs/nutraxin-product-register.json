@@ -725,7 +725,7 @@
       "name": "Nutraxin L-Carnitine 700 mg",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Pack front states 700 mg; catalogue narrative states 1400 mg per serving",
+      "servingText": "UK publisher and exact-GTIN retailer declare 1400 mg per two tablets; actual UK pack required",
       "formulation": [
         {
           "name": "L-Carnitine",
@@ -738,7 +738,7 @@
       "imageSha256": "caad6b84ce9dec678ec2ade12a94f58455f85328758e971e0274fe45a37df22b",
       "altText": "Nutraxin L-Carnitine 700 mg box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading misspells Carnitine; serving quantity should be confirmed against approved labelling."
+        "The original catalogue heading misspells Carnitine. The UK publisher and exact-GTIN Markafarma listing corroborate 1400 mg per two tablets, equivalent to 700 mg per tablet. Turkish manufacturer confirms adult two-tablet daily directions and matching excipient names, but its numeric table was not accessible. Exact-GTIN retailers also use capsule terminology, including internally mixed capsule and tablet descriptions. Retain catalogue 60-tablet identity provisionally; verify the actual UK pack dosage form and barcode. Exact-GTIN retailer ingredient tables include titanium dioxide, absent from both official publisher tables. Verify actual complete ingredients, applicable market-specific additive requirements, allergen and cross-contact declarations, L-carnitine origin and ingredient-brand evidence, portion, warnings and lot. Do not infer free-from, vegan, halal, slimming or exercise-performance claims. Mandatory pre-purchase information must be available before ordering; pause ordering if not otherwise provided."
       ]
     },
     {
