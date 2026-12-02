@@ -623,7 +623,7 @@
       "name": "Nutraxin Collagen Complex",
       "packSize": "90 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Both publishers declare per three tablets; actual UK label required",
       "formulation": [
         {
           "name": "Fish collagen types I and III",
@@ -671,7 +671,9 @@
       "imageBase": "collagen-complex-90-tablets",
       "imageSha256": "4ba034e25ba553f03378a8761bae0ea4119fd48e965a2a3e263acba0eb7737aa",
       "altText": "Nutraxin Collagen Complex box and 90-tablet bottle",
-      "notes": []
+      "notes": [
+        "Both Nutraxin publishers and exact-GTIN retailer evidence corroborate the three-tablet serving. All ten listed quantities are per three tablets, not per tablet. Types I and III are fish-derived; the animal origin of the other collagen types is not specified by these publishers. Contains FISH according to both publishers. Do not take if allergic to fish. Verify the physical UK pack, complete ingredients, emphasised allergen declaration, other collagen species, cross-contact specification, recommended portion, warnings and batch before sale. Biotin may interfere with some laboratory tests; tell healthcare professionals about supplementation before testing. Mandatory pre-purchase food information must be accessible; if unavailable, pause ordering pending compliance review."
+      ]
     },
     {
       "id": "nutraxin-artoflex-90-tablets",
