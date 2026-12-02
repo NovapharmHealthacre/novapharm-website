@@ -158,6 +158,7 @@ def receipt_lines(row, amount):
     if not isinstance(lines, list) or not 1 <= len(lines) <= 100:
         raise ValueError("Verified order lines missing")
     cleaned = []
+    delivery_seen = False
     for line in lines:
         if not isinstance(line, dict):
             raise ValueError("Invalid order line")
@@ -168,9 +169,16 @@ def receipt_lines(row, amount):
             raise ValueError("Invalid approved order line")
         # Only first-party, SKU-allowlisted photographs; no remote input URLs.
         sku = line.get("sku")
+        if sku == "DELIVERY-APPROVED":
+            if delivery_seen or qty != 1 or shipping <= 0 or gross != shipping or name != "Approved delivery and handling":
+                raise ValueError("Invalid delivery line")
+            delivery_seen = True
+            continue
         image, pack = PRODUCT_IMAGES.get(sku, ("", "")) if isinstance(sku, str) else ("", "")
+        if isinstance(sku, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,100}", sku):
+            pack = (pack + " | " if pack else "") + "SKU: " + sku
         cleaned.append((name, qty, gross, image, pack))
-    if sum(line[2] for line in cleaned) + shipping != amount:
+    if not cleaned or sum(line[2] for line in cleaned) + shipping != amount:
         raise ValueError("Order lines do not reconcile to payment")
     return cleaned, shipping
 
@@ -244,7 +252,7 @@ def send_receipt(address, order_id, amount, lines, shipping, name="", placed="")
     return SES.send_email(
         FromEmailAddress="NovaPharm Healthcare <" + SENDER + ">",
         ReplyToAddresses=[SUPPORT],
-        Destination={"ToAddresses": [address]},
+        Destination={"ToAddresses": [address], **({"BccAddresses": [SENDER]} if address.lower() != SENDER.lower() else {})},
         Content={"Simple": {
             "Subject": {"Data": subject, "Charset": "UTF-8"},
             "Body": {"Text": {"Data": body, "Charset": "UTF-8"},

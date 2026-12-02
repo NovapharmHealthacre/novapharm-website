@@ -8,7 +8,10 @@ RUN apk upgrade --no-cache
 WORKDIR /workspace
 COPY . .
 RUN npm ci --ignore-scripts
-RUN npm run build --workspace=@novapharm/portal
+# Optional public browser key, injected only for the build. Never pass through ARG or ENV layers.
+RUN --mount=type=secret,id=atlas_maps_web_key,required=false \
+    if [ -f /run/secrets/atlas_maps_web_key ]; then export NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="$(cat /run/secrets/atlas_maps_web_key)"; fi; \
+    npm run build --workspace=@novapharm/portal
 
 FROM node:24-alpine3.23 AS runtime
 RUN apk upgrade --no-cache

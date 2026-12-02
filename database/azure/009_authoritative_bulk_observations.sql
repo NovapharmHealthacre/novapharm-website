@@ -78,6 +78,7 @@ BEGIN
   CREATE INDEX idx_pca_observation_geography_month ON dbo.fact_pca_community_dispensing_observations(geography_id, month_key);
 END;
 
+GO
 CREATE OR ALTER VIEW dbo.intelligence_epd_facts AS
 SELECT fact.id, fact.month_key, fact.medicine_id, fact.practice_id, fact.items, fact.quantity, fact.nic, fact.actual_cost, fact.ingestion_run_id
 FROM dbo.fact_epd_prescribing fact
@@ -89,6 +90,7 @@ FROM dbo.fact_epd_prescribing_observations fact
 JOIN dbo.ingestion_runs run ON run.id = fact.ingestion_run_id
 WHERE run.status = 'succeeded';
 
+GO
 CREATE OR ALTER VIEW dbo.intelligence_pca_facts AS
 SELECT fact.id, fact.month_key, fact.medicine_id, fact.geography_id, fact.items, fact.quantity, fact.nic, fact.actual_cost, fact.ingestion_run_id
 FROM dbo.fact_pca_community_dispensing fact
