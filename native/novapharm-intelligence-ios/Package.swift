@@ -10,7 +10,7 @@ let package = Package(
                 exclude: ["Assets.xcassets", "NovaRootView.swift", "NovaPharmNativeApp.swift",
                           "NovaTheme.swift", "OfflineBookmark.swift", "NovaCountryDirectoryView.swift",
                           "USFdaSourcePreviewView.swift", "CognitoFDAAuthSession.swift",
-                          "NovaEvaluationView.swift", "NovaPandoraFixtures.json", "NovaSupplyResearchView.swift", "SupplyResearchFixtures.json", "AtlasV3View.swift", "AtlasGoogleMapsSheet.swift", "AtlasV3Catalog.json", "AtlasV3Geography.json"],
+                          "NovaGlobalDataCoverageView.swift", "GlobalDataMasterplan.json", "NovaEvaluationView.swift", "NovaPandoraFixtures.json", "NovaSupplyResearchView.swift", "SupplyResearchFixtures.json", "AtlasV3View.swift", "AtlasGoogleMapsSheet.swift", "AtlasV3Catalog.json", "AtlasV3Geography.json"],
                 sources: ["WorkspaceCatalog.swift", "ReleasePolicy.swift", "CountryCatalog.swift",
                           "USFdaSourceCatalog.swift", "ProtectedFdaGateway.swift", "NovaResearchAnalytics.swift", "NovaEvaluationResearch.swift"]),
         .testTarget(name: "NovaPharmNativeCoreTests",
