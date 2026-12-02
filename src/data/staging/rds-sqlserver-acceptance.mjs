@@ -49,9 +49,18 @@ function generated(value) {
   return value;
 }
 
-export async function migrationManifest() {
+export async function migrationManifest({ disposableCiWmsMigration = false } = {}) {
   const names = (await readdir("database/azure")).filter(f => /^\d+.*\.sql$/i.test(f)).sort();
-  assert.equal(names.length, 11);
+  // Existing cloud pilot/recovery scope remains pinned to its original 11.
+  // The additional draft migration is exercised only in disposable hosted CI.
+  if (disposableCiWmsMigration) {
+    assert.equal(process.env.GITHUB_ACTIONS, "true");
+    assert.equal(process.env.RUNNER_ENVIRONMENT, "github-hosted");
+    assert.equal(names.length, 12);
+    assert.equal(names[11], "012_wms_commerce_drafts.sql");
+  } else {
+    assert.equal(names.length, 11);
+  }
   return Promise.all(names.map(async (file, i) => {
     assert.match(file, new RegExp("^" + String(i + 1).padStart(3, "0") + "_[a-z0-9_]+\\.sql$"));
     return [file, digest(await readFile("database/azure/" + file))];
