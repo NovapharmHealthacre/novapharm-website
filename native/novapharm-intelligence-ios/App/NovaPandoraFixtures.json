@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "productionAccepted": false,
+  "nova": {
+    "cases": [
+      {
+        "caseId": "A",
+        "expectedLabel": "supported",
+        "referenceSourceIds": [
+          "synthetic-1"
+        ]
+      },
+      {
+        "caseId": "B",
+        "expectedLabel": "insufficient",
+        "referenceSourceIds": []
+      },
+      {
+        "caseId": "C",
+        "expectedLabel": "contradicted",
+        "referenceSourceIds": [
+          "synthetic-2"
+        ]
+      },
+      {
+        "caseId": "D",
+        "expectedLabel": "supported",
+        "referenceSourceIds": [
+          "synthetic-3"
+        ]
+      }
+    ],
+    "predictionsA": [
+      {
+        "caseId": "A",
+        "outputLabel": "supported",
+        "citedSourceIds": [
+          "synthetic-1"
+        ],
+        "confidence": 0.9
+      },
+      {
+        "caseId": "B",
+        "outputLabel": "supported",
+        "citedSourceIds": [
+          "synthetic-wrong"
+        ],
+        "confidence": 0.8
+      },
+      {
+        "caseId": "C",
+        "outputLabel": "abstain",
+        "citedSourceIds": [],
+        "confidence": 0.6
+      },
+      {
+        "caseId": "D",
+        "outputLabel": "supported",
+        "citedSourceIds": [
+          "synthetic-3"
+        ],
+        "confidence": 0.9
+      }
+    ],
+    "predictionsB": [
+      {
+        "caseId": "A",
+        "outputLabel": "supported",
+        "citedSourceIds": [
+          "synthetic-1"
+        ],
+        "confidence": 0.9
+      },
+      {
+        "caseId": "B",
+        "outputLabel": "abstain",
+        "citedSourceIds": [],
+        "confidence": 0.9
+      },
+      {
+        "caseId": "C",
+        "outputLabel": "contradicted",
+        "citedSourceIds": [
+          "synthetic-2"
+        ],
+        "confidence": 0.8
+      },
+      {
+        "caseId": "D",
+        "outputLabel": "abstain",
+        "citedSourceIds": [],
+        "confidence": 0.6
+      }
+    ]
+  },
+  "pandora": {
+    "currency": "GBP",
+    "period": "2026-11",
+    "initiatives": [
+      {
+        "id": "demo-1",
+        "targetMinor": 1000000,
+        "illustrativeRealisedMinor": 600000
+      },
+      {
+        "id": "demo-2",
+        "targetMinor": 500000,
+        "illustrativeRealisedMinor": 200000
+      },
+      {
+        "id": "demo-3",
+        "targetMinor": 500000,
+        "illustrativeRealisedMinor": null
+      }
+    ]
+  }
+}
