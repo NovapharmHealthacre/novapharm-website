@@ -1,0 +1,1 @@
+export function calculateResearchBatchCost(input:{currency:string;components:ReadonlyArray<{id:string;currency:string;amountMinor:number}>;acceptedUnits:number}):Readonly<{currency:string;totalMinor:number;unitCostMinorRounded:number;acceptedUnits:number;researchOnly:true;productionAccepted:false;decisionAuthority:false}>;
