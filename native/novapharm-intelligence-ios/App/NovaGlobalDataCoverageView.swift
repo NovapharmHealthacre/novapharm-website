@@ -24,7 +24,7 @@ struct NovaGlobalDataCoverageView: View {
             if let register, let market = register.markets.first(where: { $0.iso2 == iso2 }),
                let domain = register.domains.first(where: { $0.id == domainID }) {
                 Text("250 markets · 160 sources · 30 domains · 7,500 research requirements").font(.caption)
-                Text(market.name + " · " + String(market.nationalSourceIds.count) national publisher candidates")
+                Text(market.name + " · " + String(market.nationalSourceIds.count) + " national publisher candidates")
                 Picker("Data domain", selection: $domainID) {
                     ForEach(register.domains) { d in Text(d.name).tag(d.id) }
                 }.pickerStyle(.menu)
