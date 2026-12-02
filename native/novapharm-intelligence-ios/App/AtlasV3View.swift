@@ -120,7 +120,7 @@ struct AtlasV3View: View {
                             Label(catalog.layers[index].name, systemImage: catalog.layers[index].symbol).tag(index)
                         }
                     }.pickerStyle(.menu)
-                    Text("Source coverage · " + sourceCoverage(country.iso2)).font(.subheadline)
+                    NovaGlobalDataCoverageView(iso2: country.iso2)
                         .accessibilityIdentifier("novapharm.atlas.source-coverage")
                     map(country: country, layer: layer)
                     HStack {

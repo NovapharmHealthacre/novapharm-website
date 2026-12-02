@@ -1,0 +1,20 @@
+name: Native global data register parity
+on:
+  pull_request:
+    paths:
+      - 'docs/intelligence/global-data-masterplan-20261202.json'
+      - 'native/novapharm-intelligence-ios/**'
+      - 'native/novapharm-intelligence-android/**'
+      - 'scripts/test-native-global-data-masterplan.mjs'
+      - '.github/workflows/native-global-data-masterplan.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node --test scripts/test-native-global-data-masterplan.mjs
