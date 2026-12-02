@@ -14,15 +14,24 @@ class NovaResearchActivity : Activity() {
         showHome()
     }
     private var atlasOpen = false
+    private var supplyOpen = false
 
     private fun showHome() {
         atlasOpen = false
+        supplyOpen = false
         val root = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
         root.addView(android.widget.Button(this).apply {
             text = "Atlas — global healthcare intelligence"
             setOnClickListener {
                 atlasOpen = true
                 setContentView(NovaAtlasV3Screen.create(this@NovaResearchActivity, ::showHome))
+            }
+        })
+        root.addView(android.widget.Button(this).apply {
+            text = "Supply Intelligence — offline analytical preview"
+            setOnClickListener {
+                supplyOpen = true
+                setContentView(NovaSupplyResearchScreen.create(this@NovaResearchActivity, ::showHome))
             }
         })
         root.addView(NovaSparseCircuitResearchScreen.create(this, summary = null),
@@ -32,6 +41,6 @@ class NovaResearchActivity : Activity() {
 
     @Deprecated("Compatibility with the existing research preview activity")
     override fun onBackPressed() {
-        if (atlasOpen) showHome() else super.onBackPressed()
+        if (atlasOpen || supplyOpen) showHome() else super.onBackPressed()
     }
 }

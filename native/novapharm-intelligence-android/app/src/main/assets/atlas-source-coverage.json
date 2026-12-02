@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-18",
+  "productionAccepted": false,
+  "countries": [
+    {
+      "iso2": "DZ",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "AR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "AM",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "AU",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "AT",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "BH",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "BD",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "BE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "BO",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "BW",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "BR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "BG",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "KH",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "CM",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "CA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "CL",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "CN",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "CO",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "CR",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "CI",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "HR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "CY",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "CZ",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "DK",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "DO",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "EC",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "EG",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "EE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "ET",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "FI",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "FR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "GE",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "DE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "GH",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "GR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "GT",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "HU",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "IS",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "IN",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 4
+    },
+    {
+      "iso2": "ID",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "IE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "IL",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "IT",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "JP",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "JO",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "KE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "KW",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "LV",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "LI",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "LT",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "LU",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "MY",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "MT",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "MX",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "MN",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "MA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "MM",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "NA",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "NP",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "NL",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "NZ",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "NG",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "NO",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "OM",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "PK",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "PA",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "PY",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "PE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "PH",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "PL",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "PT",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "QA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "RO",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "RU",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "RW",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SN",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "RS",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SG",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SK",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SI",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "ZA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "KR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "ES",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "LK",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "SE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "CH",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "TW",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "TZ",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "TH",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "TN",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "TR",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "UG",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "UA",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "AE",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "GB",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "US",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 2
+    },
+    {
+      "iso2": "UY",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "VN",
+      "coverage": "source-candidates-only",
+      "candidateSourceCount": 1
+    },
+    {
+      "iso2": "ZM",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    },
+    {
+      "iso2": "ZW",
+      "coverage": "research-geography-only",
+      "candidateSourceCount": 0
+    }
+  ]
+}
