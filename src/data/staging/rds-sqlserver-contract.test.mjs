@@ -193,3 +193,21 @@ test("replacement private endpoints and cleanup are isolated from the previous p
     assert.equal(s.Condition.Bool["aws:ViaAWSService"],"true");
   }
 });
+
+
+test("recovery task remains read-only in mode and credential scope; no master fallback", () => {
+  const { Resources } = stagingTemplate();
+  const restore = Resources.RestoreTask.Properties;
+  const container = restore.ContainerDefinitions[0];
+  assert.equal(Resources.RestoreTask.Condition, "HasRestore");
+  assert.deepEqual(container.EntryPoint, ["node", "src/data/staging/rds-sqlserver-acceptance.mjs"]);
+  assert.deepEqual(container.Command, ["restore"]);
+  assert.equal(restore.TaskRoleArn, undefined);
+  assert.deepEqual(restore.ExecutionRoleArn, { "Fn::GetAtt": ["RuntimeRole", "Arn"] });
+  assert.deepEqual(container.Secrets, [{ Name: "NP_RDS_RUNTIME_PASSWORD", ValueFrom: { Ref: "RuntimePassword" } }]);
+  assert.deepEqual(container.Environment.find(e => e.Name === "NP_RDS_SQL_HOST").Value, { Ref: "RestoreHost" });
+  assert.deepEqual(container.Environment.find(e => e.Name === "NP_RDS_STOP_BEFORE_UTC").Value, { Ref: "StopBeforeUtc" });
+  const policy = Resources.RuntimeRole.Properties.Policies[0].PolicyDocument.Statement;
+  assert.deepEqual(policy.find(s => s.Action === "secretsmanager:GetSecretValue").Resource, [{ Ref: "RuntimePassword" }]);
+  assert.equal(policy.some(s => s.Action === "kms:Decrypt"), false);
+});
