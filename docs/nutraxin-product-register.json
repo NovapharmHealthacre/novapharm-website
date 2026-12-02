@@ -407,39 +407,119 @@
       "name": "Nutraxin Women's Multivitamin Complex",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "Both publishers declare per two tablets; actual UK label required",
       "formulation": [
         {
-          "name": "Vitamin A",
-          "amount": "68 µg"
+          "name": "Vitamin B1",
+          "amount": "1.3 mg"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "42 mg"
+          "name": "Vitamin B2",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B3",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "9 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "120 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "22 µg"
         },
         {
           "name": "Vitamin C",
           "amount": "60 mg"
         },
         {
-          "name": "Vitamin D",
-          "amount": "400 IU"
-        },
-        {
           "name": "Vitamin E",
-          "amount": "10 mg"
+          "amount": "10 mg (publisher-declared mass)"
         },
         {
-          "name": "Mineral complex",
-          "amount": "516 mg"
+          "name": "Choline",
+          "amount": "13.5 mg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "46.5 mg"
+          "name": "Inositol",
+          "amount": "33 mg"
         },
         {
-          "name": "Botanical and antioxidant blend",
-          "amount": "78.5 mg"
+          "name": "Copper",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Zinc",
+          "amount": "4 mg"
+        },
+        {
+          "name": "Iron",
+          "amount": "11 mg"
+        },
+        {
+          "name": "Calcium",
+          "amount": "500 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "30 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "720 µg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "18 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "136 µg"
+        },
+        {
+          "name": "Alpha-lipoic acid",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Resveratrol",
+          "amount": "2.5 mg"
+        },
+        {
+          "name": "Bilberry extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Green tea extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Tomato extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Panax ginseng extract",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitex agnus-castus (chaste tree) extract",
+          "amount": "40 mg"
+        },
+        {
+          "name": "Horsetail extract",
+          "amount": "5 mg"
         }
       ],
       "cataloguePage": 6,
@@ -448,7 +528,7 @@
       "imageSha256": "6fcdbc23007d57cffb4fa3c9050d0f184467dc168c7f3027841c583a642d2e45",
       "altText": "Nutraxin Women's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading contains a spelling error; public name is normalised without altering the supplied pack artwork."
+        "Both publishers declare two tablets per serving. Catalogue vitamin A 68 µg conflicts with publisher beta-carotene notation 1000 IU (0.68 mg); vitamin A equivalence is unresolved. Vitamin D is reported as 400 IU (11.2 µg) by the UK publisher and 440 IU (11.2 µg) by the Turkish publisher; these conversions are inconsistent. Both quantities are withheld from the provisional numeric table pending UK label confirmation, not omitted from the ingredient identity. Selenium 136 µg agrees, but the UK publisher lists L-selenomethionine and the Turkish publisher sodium selenite. UK and Turkish botanical names and masses generally agree; actual extract specifications, caffeine/EGCG, pregnancy and breastfeeding suitability, medicine interactions, complete ingredients and warnings require review. The original grouped catalogue quantities are preserved in the audit. Public name remains normalised without altering artwork."
       ]
     },
     {
