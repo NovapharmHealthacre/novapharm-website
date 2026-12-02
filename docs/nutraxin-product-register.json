@@ -751,7 +751,7 @@
       "name": "Nutraxin Vitamin B12 Methylcobalamin",
       "packSize": "60 sublingual tablets",
       "dosageForm": "sublingual tablet",
-      "servingText": "Catalogue states per tablet",
+      "servingText": "Both publishers declare per one sublingual tablet; actual UK label required",
       "formulation": [
         {
           "name": "Vitamin B12 (methylcobalamin)",
@@ -763,7 +763,9 @@
       "imageBase": "vitamin-b12-60-sublingual-tablets",
       "imageSha256": "19c42e19c3bf2f2bd48c95cc3c0f315e16938a5484c964b8d3968618e17b72e2",
       "altText": "Nutraxin Vitamin B12 methylcobalamin box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "Both Nutraxin publishers and exact-GTIN Dermoeczanem corroborate 1000 µg methylcobalamin per sublingual tablet. The retailer size field incorrectly or inconsistently describes capsules while its title, composition and directions specify tablets; retain the 60-sublingual-tablet identity pending physical UK pack confirmation. Both publisher ingredient tables list mannitol and steviol glycosides alongside cherry flavour, microcrystalline cellulose, silica, beetroot powder, polyvinylpyrrolidone and magnesium salts of fatty acids. Confirm complete ingredients, allergen and cross-contact evidence, sweetener declaration, mannitol percentage and any applicable warning for more than 10% added polyols, actual UK pack, recommended portion and lot before sale. Do not infer vegan or free-from status or superior absorption, rapid dissolution or medicinal efficacy. Mandatory pre-purchase food information must be accessible; pause ordering if not otherwise provided."
+      ]
     }
   ]
 }
