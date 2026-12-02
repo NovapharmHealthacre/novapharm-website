@@ -267,7 +267,7 @@
       "name": "Nutraxin Magnesium Complex + Vitamin B6",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving corroborated as one tablet by both Nutraxin publishers",
       "formulation": [
         {
           "name": "Elemental magnesium",
@@ -300,7 +300,7 @@
       "imageSha256": "0d29786d88112d286f9d56731d5ce315695e794056a3e0b5a89b884bd7bbb113",
       "altText": "Nutraxin Magnesium Complex and Vitamin B6 box and 60-tablet bottle",
       "notes": [
-        "The source marks the first two magnesium values with an asterisk but does not define it on the catalogue page."
+        "The original catalogue asterisks remain undefined. Both Nutraxin publishers corroborate 125 mg elemental magnesium and 10 mg vitamin B6 per tablet; the four listed magnesium compound weights describe sources of elemental magnesium, not additional elemental magnesium. Exact-GTIN retailer evidence corroborates this distinction. UK physical label, full ingredients, recommended portion, allergens and safety warnings remain unverified."
       ]
     },
     {
