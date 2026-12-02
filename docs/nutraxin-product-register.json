@@ -201,7 +201,7 @@
       "name": "Nutraxin Vitamin MAX C + D + Zinc",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving clarified as two tablets by both Nutraxin publishers",
       "formulation": [
         {
           "name": "L-ascorbic acid",
@@ -221,7 +221,9 @@
       "imageBase": "vitamin-max-60-tablets",
       "imageSha256": "71730009d9d232b66798ba4d2cfe0dcaa89cf5c21deb0e78dff74f85dbad0a10",
       "altText": "Nutraxin Vitamin MAX C, D and Zinc box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "The Nutraxin UK and Turkish publishers declare the listed amounts per two tablets, not per individual tablet. The physical UK pack, complete ingredients, allergens, recommended portion and warnings remain unverified."
+      ]
     },
     {
       "id": "nutraxin-vitamin-max-15-effervescent-tablets",
