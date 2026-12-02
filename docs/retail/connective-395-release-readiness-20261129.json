@@ -3,12 +3,12 @@
   "reviewedOn": "2026-11-29",
   "scope": "All 395 exact Robbie GTINs; catalogue snapshot only, no payment activation authority",
   "counts": {
-    "APPROVED_CATALOGUE": 86,
-    "CATALOGUE_REVIEW": 299,
+    "APPROVED_CATALOGUE": 87,
+    "CATALOGUE_REVIEW": 298,
     "REGULATORY_REVIEW": 10
   },
   "remainingNonMedicineSourceCoverage": {
-    "productFamily": 282,
+    "productFamily": 281,
     "rangeOnly": 17,
     "noOfficialSource": 0
   },
@@ -4282,7 +4282,7 @@
       "name": "Feroglobin Baby Drops",
       "pack": "30ml",
       "sku": "NP-CP-5021265251858",
-      "disposition": "CATALOGUE_REVIEW",
+      "disposition": "APPROVED_CATALOGUE",
       "officialProductFamilyUrl": "https://www.vitabiotics.com/products/feroglobin-baby-drops",
       "officialRangeUrl": null,
       "sourceStatus": "PRODUCT_FAMILY_REFERENCE",
@@ -4290,10 +4290,7 @@
       "identitySource": "ROBBIE_CONNECTIVE_FINAL",
       "paymentAdmissionEligibleFromThisReview": false,
       "remaining": [
-        "Complete current UK pack/product information",
-        "Verify image usage permission or first-party pack photography",
-        "Verify UK product class and VAT",
-        "Review and admit via approved catalogue and payment release"
+        "Confirm current production publication and separately verified supplier-backed offer, price and expiry"
       ]
     },
     {
