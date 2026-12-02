@@ -141,8 +141,10 @@ final class NovaPharmNativeUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["Intelligence"].waitForExistence(timeout: 15))
         app.tabBars.buttons["Portal"].tap()
+        XCTAssertTrue(app.navigationBars["Customer Portal"].waitForExistence(timeout: 10))
         let dashboard = app.buttons["novapharm.workspace.customer-portal:dashboard"]
         XCTAssertTrue(dashboard.waitForExistence(timeout: 10))
+        XCTAssertTrue(dashboard.wait(for: \.isHittable, toEqual: true, timeout: 10))
         dashboard.tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 10))
 
@@ -164,6 +166,8 @@ final class NovaPharmNativeUITests: XCTestCase {
         app.launch()
         app.tabBars.buttons["Saved"].tap()
         XCTAssertTrue(savedLink.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Saved"].waitForExistence(timeout: 10))
+        XCTAssertTrue(savedLink.wait(for: \.isHittable, toEqual: true, timeout: 10))
         savedLink.tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 10))
         let remove = app.buttons["novapharm.bookmark.toggle"]
@@ -171,7 +175,12 @@ final class NovaPharmNativeUITests: XCTestCase {
         XCTAssertEqual(remove.label, "Remove saved shortcut")
         remove.tap()
         XCTAssertEqual(remove.label, "Save module shortcut")
-        app.tabBars.buttons["Saved"].tap()
+        // Return to the actual Saved list, not an already selected tab whose
+        // re-selection behaviour varies across iOS versions.
+        let back = app.navigationBars["Dashboard"].buttons["Saved"]
+        XCTAssertTrue(back.waitForExistence(timeout: 10))
+        back.tap()
+        XCTAssertTrue(app.navigationBars["Saved"].waitForExistence(timeout: 10))
         XCTAssertFalse(savedLink.exists)
     }
 }
