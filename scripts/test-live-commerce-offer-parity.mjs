@@ -7,6 +7,15 @@ const approved=JSON.parse(readFileSync("config/retail/approved-nutraxin-reprice-
 const expected=JSON.parse(readFileSync("config/retail/approved-connective-checkout-release-20261126.json","utf8")).approvedGtins;
 const allowed=new Map([[retail,new Set(["/readiness","/retail/offers"])],[esco,new Set(["/readiness"])]]);
 const rows=[],errors=[];
+// The production API has a shared 3 rps / burst 8 limit. Pace the actual
+// read-only requests across all tabs and both engines; do not change AWS,
+// cache offers, intercept responses or suppress 429 failures.
+let nextRequest=Promise.resolve();
+function pacedContinue(route){
+ const turn=nextRequest.then(async()=>{await route.continue();});
+ nextRequest=turn.catch(()=>{}).then(()=>new Promise(resolve=>setTimeout(resolve,1100)));
+ return turn;
+}
 const gbp=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(n/100);
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
@@ -16,7 +25,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    const req=route.request(),u=new URL(req.url()),method=req.method();
    if(method!=="GET"&&method!=="HEAD"&&method!=="OPTIONS")return route.abort();
    if(u.origin===site&& !/\/(?:api|checkout|webhook|order-requests)(?:\/|$)/i.test(u.pathname))return route.continue();
-   if(allowed.get(u.origin)?.has(u.pathname))return route.continue();
+   if(allowed.get(u.origin)?.has(u.pathname))return pacedContinue(route);
    return route.abort();
   });
   const page=await ctx.newPage();page.setDefaultTimeout(12000);
