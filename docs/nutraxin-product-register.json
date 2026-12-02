@@ -263,7 +263,7 @@
       "name": "Nutraxin Magnesium Complex + Vitamin B6",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving corroborated as one tablet by both Nutraxin publishers",
       "formulation": [
         {
           "name": "Elemental magnesium",
@@ -296,7 +296,7 @@
       "imageSha256": "0d29786d88112d286f9d56731d5ce315695e794056a3e0b5a89b884bd7bbb113",
       "altText": "Nutraxin Magnesium Complex and Vitamin B6 box and 60-tablet bottle",
       "notes": [
-        "The source marks the first two magnesium values with an asterisk but does not define it on the catalogue page."
+        "The original catalogue asterisks remain undefined. Both Nutraxin publishers corroborate 125 mg elemental magnesium and 10 mg vitamin B6 per tablet; the four listed magnesium compound weights describe sources of elemental magnesium, not additional elemental magnesium. Exact-GTIN retailer evidence corroborates this distinction. UK physical label, full ingredients, recommended portion, allergens and safety warnings remain unverified."
       ]
     },
     {
@@ -309,7 +309,7 @@
       "name": "Nutraxin Magnesium Daily",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Turkish publisher declares per two tablets; UK pack serving requires confirmation",
       "formulation": [
         {
           "name": "Magnesium",
@@ -333,7 +333,9 @@
       "imageBase": "magnesium-daily-60-tablets",
       "imageSha256": "55c37155a37ababcc95699f0252f457ae6d84a72983ce30dd7eb313f6032b410",
       "altText": "Nutraxin Magnesium Daily box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "The Turkish manufacturer and exact-GTIN retailer corroborate 250 mg magnesium per two tablets (125 mg per tablet). The indexed UK publisher introduction instead describes 250 mg per tablet; full UK publisher page retrieval was unsuccessful. The catalogue amounts are retained as two-tablet Turkish publisher evidence, not independently verified UK pack composition. Confirm the actual UK label, complete ingredients, allergens, recommended portion and safety warnings; do not infer UK dietary suitability or magnesium compound identity."
+      ]
     },
     {
       "id": "nutraxin-multivitamin-mineral-energy-60-tablets",
@@ -345,43 +347,127 @@
       "name": "Nutraxin Multivitamin Mineral Energy",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "UK and Turkish publisher composition per tablet; physical UK label required",
       "formulation": [
         {
-          "name": "Vitamin A",
-          "amount": "17 µg"
+          "name": "Vitamin A (beta-carotene)",
+          "amount": "170 µg RE"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "19 mg"
+          "name": "Vitamin B1 (thiamin)",
+          "amount": "0.6 mg"
+        },
+        {
+          "name": "Vitamin B2 (riboflavin)",
+          "amount": "0.6 mg"
+        },
+        {
+          "name": "Vitamin B3 (niacin)",
+          "amount": "10 mg NE"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "2.5 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "50 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "200 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "3 µg"
+        },
+        {
+          "name": "Choline",
+          "amount": "6 mg"
+        },
+        {
+          "name": "Inositol",
+          "amount": "0.014 mg"
         },
         {
           "name": "Vitamin C",
           "amount": "80 mg"
         },
         {
-          "name": "Vitamin D",
-          "amount": "400 IU"
+          "name": "Vitamin D3",
+          "amount": "10 µg (400 IU)"
         },
         {
           "name": "Vitamin E",
-          "amount": "10 mg"
+          "amount": "10 mg α-TE"
         },
         {
-          "name": "Mineral complex",
-          "amount": "180 mg"
+          "name": "Copper",
+          "amount": "200 µg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "6.014 mg"
+          "name": "Zinc",
+          "amount": "6 mg"
         },
         {
-          "name": "Bioflavonoids",
+          "name": "Iron",
           "amount": "5 mg"
         },
         {
-          "name": "Energy blend",
+          "name": "Iodine",
+          "amount": "38 µg"
+        },
+        {
+          "name": "Calcium",
           "amount": "125 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "8 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "0.3 mg"
+        },
+        {
+          "name": "Magnesium",
+          "amount": "60 mg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "10 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "36 µg"
+        },
+        {
+          "name": "Citrus bioflavonoids",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Panax ginseng",
+          "amount": "50 mg"
+        },
+        {
+          "name": "Coenzyme Q10",
+          "amount": "10 mg"
+        },
+        {
+          "name": "L-carnitine",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Taurine",
+          "amount": "50 mg"
+        },
+        {
+          "name": "Ginger",
+          "amount": "2.5 mg"
         }
       ],
       "cataloguePage": 6,
@@ -390,7 +476,7 @@
       "imageSha256": "1c6be163f18afb066bb0f455adf3abf3f47f904f2ad669fd089e3ac73f40be4f",
       "altText": "Nutraxin Multivitamin Mineral Energy box and 60-tablet bottle",
       "notes": [
-        "Several grouped amounts are small or unusually precise and require confirmation against approved labelling."
+        "Both Nutraxin publishers list vitamin A as 170 µg RE per tablet, rather than 17 µg in the supplied catalogue. Individual publisher nutrient amounts replace grouped catalogue figures; the UK publisher repeats ginger while the Turkish publisher lists it once. Retain the original catalogue figures in the audit record; no combined energy blend or mineral total is asserted. Physical UK label, full ingredients, time-release claim, botanical specifications, medicine interactions and warnings remain unverified."
       ]
     },
     {
@@ -403,39 +489,119 @@
       "name": "Nutraxin Women's Multivitamin Complex",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "Both publishers declare per two tablets; actual UK label required",
       "formulation": [
         {
-          "name": "Vitamin A",
-          "amount": "68 µg"
+          "name": "Vitamin B1",
+          "amount": "1.3 mg"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "42 mg"
+          "name": "Vitamin B2",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B3",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "9 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "120 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "22 µg"
         },
         {
           "name": "Vitamin C",
           "amount": "60 mg"
         },
         {
-          "name": "Vitamin D",
-          "amount": "400 IU"
-        },
-        {
           "name": "Vitamin E",
-          "amount": "10 mg"
+          "amount": "10 mg (publisher-declared mass)"
         },
         {
-          "name": "Mineral complex",
-          "amount": "516 mg"
+          "name": "Choline",
+          "amount": "13.5 mg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "46.5 mg"
+          "name": "Inositol",
+          "amount": "33 mg"
         },
         {
-          "name": "Botanical and antioxidant blend",
-          "amount": "78.5 mg"
+          "name": "Copper",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Zinc",
+          "amount": "4 mg"
+        },
+        {
+          "name": "Iron",
+          "amount": "11 mg"
+        },
+        {
+          "name": "Calcium",
+          "amount": "500 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "30 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "720 µg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "18 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "136 µg"
+        },
+        {
+          "name": "Alpha-lipoic acid",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Resveratrol",
+          "amount": "2.5 mg"
+        },
+        {
+          "name": "Bilberry extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Green tea extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Tomato extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Panax ginseng extract",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitex agnus-castus (chaste tree) extract",
+          "amount": "40 mg"
+        },
+        {
+          "name": "Horsetail extract",
+          "amount": "5 mg"
         }
       ],
       "cataloguePage": 6,
@@ -444,7 +610,7 @@
       "imageSha256": "6fcdbc23007d57cffb4fa3c9050d0f184467dc168c7f3027841c583a642d2e45",
       "altText": "Nutraxin Women's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading contains a spelling error; public name is normalised without altering the supplied pack artwork."
+        "Both publishers declare two tablets per serving. Catalogue vitamin A 68 µg conflicts with publisher beta-carotene notation 1000 IU (0.68 mg); vitamin A equivalence is unresolved. Vitamin D is reported as 400 IU (11.2 µg) by the UK publisher and 440 IU (11.2 µg) by the Turkish publisher; these conversions are inconsistent. Both quantities are withheld from the provisional numeric table pending UK label confirmation, not omitted from the ingredient identity. Selenium 136 µg agrees, but the UK publisher lists L-selenomethionine and the Turkish publisher sodium selenite. UK and Turkish botanical names and masses generally agree; actual extract specifications, caffeine/EGCG, pregnancy and breastfeeding suitability, medicine interactions, complete ingredients and warnings require review. The original grouped catalogue quantities are preserved in the audit. Public name remains normalised without altering artwork."
       ]
     },
     {
