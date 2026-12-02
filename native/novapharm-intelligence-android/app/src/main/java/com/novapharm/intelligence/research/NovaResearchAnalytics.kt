@@ -29,7 +29,7 @@ object NovaResearchAnalytics {
         val seen=mutableSetOf<String>();val suppliers=mutableMapOf<String,Long>();val categories=mutableMapOf<String,Long>();var total=0L
         for(row in lines){require(row.currency==currency&&row.period==period&&id(row.id)&&id(row.supplierId)&&id(row.categoryId)&&seen.add(row.id));total=add(total,row.amountMinor);suppliers[row.supplierId]=add(suppliers[row.supplierId]?:0,row.amountMinor);categories[row.categoryId]=add(categories[row.categoryId]?:0,row.amountMinor)}
         val top=suppliers.values.sortedDescending().take(3).sum()
-        val share=if(total==0L)null else ((BigInteger.valueOf(top)*BigInteger.valueOf(20000)+BigInteger.valueOf(total))/(BigInteger.valueOf(total)*BigInteger.TWO)).longValueExact()
+        val share=if(total==0L)null else ((BigInteger.valueOf(top)*BigInteger.valueOf(20000)+BigInteger.valueOf(total))/(BigInteger.valueOf(total)*BigInteger.valueOf(2L))).longValueExact()
         return SpendResult(total,suppliers.size,share,suppliers.toMap(),categories.toMap())
     }
     fun benchmark(metricId:String,unit:String,period:String,cohortId:String,observations:List<Observation>):BenchmarkResult{
