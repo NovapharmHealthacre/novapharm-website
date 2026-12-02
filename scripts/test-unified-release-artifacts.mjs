@@ -28,18 +28,29 @@ await fs.access(path.join(releaseRoot, "api", "node_modules", "@aws-sdk", "clien
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "identity", "package.json"));
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "abort-controller", "package.json"));
 
-// The packaged API imports this static research reference at server startup.
-// It must exactly match the reviewed repository JSON and be the only permitted
-// first-party docs file in the API artifact.
-const apiScienceDocs = path.join(releaseRoot, "api", "docs", "intelligence");
-const scienceReference = "openai-science-methods-20261118.json";
-assert.deepEqual(await fs.readdir(apiScienceDocs), [scienceReference],
-  "API release must carry only the approved static Science reference.");
+// Independently enumerate the exact required static API import closure.
+const apiRootForReferences = path.join(releaseRoot, "api");
+const expectedResearchReferences = [
+  "docs/intelligence/openai-science-methods-20261118.json",
+  "docs/intelligence/global-data-masterplan-20261202.json",
+  "docs/intelligence/global-api-masterplan-20261202.json",
+  "apps/portal/data/atlas-v3-catalog.json",
+];
+assert.deepEqual((await fs.readdir(path.join(apiRootForReferences, "docs"))).sort(), ["intelligence"]);
 assert.deepEqual(
-  await fs.readFile(path.join(apiScienceDocs, scienceReference)),
-  await fs.readFile(path.join(root, "docs", "intelligence", scienceReference)),
-  "Packaged Science catalogue must exactly match the source under review.",
+  (await fs.readdir(path.join(apiRootForReferences, "docs", "intelligence"))).sort(),
+  ["global-api-masterplan-20261202.json", "global-data-masterplan-20261202.json", "openai-science-methods-20261118.json"],
+  "API docs must contain exactly the enumerated static research references.",
 );
+assert.deepEqual(await fs.readdir(path.join(apiRootForReferences, "apps", "portal")), ["data"]);
+assert.deepEqual(await fs.readdir(path.join(apiRootForReferences, "apps", "portal", "data")), ["atlas-v3-catalog.json"]);
+for (const relative of expectedResearchReferences) {
+  assert.deepEqual(
+    await fs.readFile(path.join(apiRootForReferences, relative)),
+    await fs.readFile(path.join(root, relative)),
+    `Packaged static research reference differs from reviewed source: ${relative}`,
+  );
+}
 
 async function runNodeCheck(file) {
   await new Promise((resolve, reject) => {
