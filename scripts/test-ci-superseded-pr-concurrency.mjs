@@ -4,10 +4,20 @@ import { test } from "node:test";
 
 const root = new URL("../", import.meta.url);
 const paths = [
+  ".github/workflows/novapharm-unified-ci-gate.yml",
+  ".github/workflows/apple-debugging-dna.yml",
+  ".github/workflows/apple-hig-writing.yml",
   ".github/workflows/public-pages-browser-acceptance.yml",
   ".github/workflows/supply-chain.yml",
   ".github/workflows/intelligence-nova-egress-contract.yml",
   ".github/workflows/intelligence-subscription-boundary.yml",
+  ".github/workflows/intelligence-clip-research-contract.yml",
+  ".github/workflows/nova-ml-infrastructure-contract.yml",
+  ".github/workflows/esco-checkout-contract.yml",
+  ".github/workflows/apple-privacy-contract.yml",
+  ".github/workflows/customer-account-request.yml",
+  ".github/workflows/nutraxin-google-merchant.yml",
+  ".github/workflows/nutraxin-seo-pages-preflight.yml",
 ];
 
 test("PR-only cancellation preserves distinct manual and protected-main runs", () => {

@@ -8,21 +8,23 @@ import process from "node:process";
 const root = process.cwd();
 const releaseRoot = path.join(root, "artifacts", "azure-release");
 const manifest = JSON.parse(await fs.readFile(path.join(releaseRoot, "release-manifest.json"), "utf8"));
-const expected = ["corporate", "technology", "founder", "portal", "status", "api"];
-assert.deepEqual(manifest.applications.map((entry) => entry.application).sort(), expected.sort(), "The release manifest must contain all six applications.");
+const nextApplications = process.argv.includes("--api-only") ? [] : ["corporate", "technology", "founder", "portal", "status"];
+const expected = [...nextApplications, "api"];
+assert.deepEqual(manifest.applications.map((entry) => entry.application).sort(), expected.sort(), "The release manifest must contain exactly the selected applications.");
 
 for (const entry of manifest.applications) {
   assert.match(entry.digest, /^[a-f0-9]{64}$/, `${entry.application} needs a deterministic SHA-256 digest.`);
   assert.ok(entry.fileCount > 0 && entry.totalBytes > 0, `${entry.application} artifact is empty.`);
 }
 
-for (const application of ["corporate", "technology", "founder", "portal", "status"]) {
+for (const application of nextApplications) {
   await fs.access(path.join(releaseRoot, application, "apps", application, "server.js"));
   await fs.access(path.join(releaseRoot, application, "apps", application, ".next", "static"));
 }
 await fs.access(path.join(releaseRoot, "api", "apps", "api", "dist", "server.js"));
 await fs.access(path.join(releaseRoot, "api", "server.mjs"));
 await fs.access(path.join(releaseRoot, "api", "database", "azure", "005_portal_gateway_replay_protection.sql"));
+await fs.access(path.join(releaseRoot, "api", "node_modules", "@aws-sdk", "client-dynamodb", "package.json"));
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "identity", "package.json"));
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "abort-controller", "package.json"));
 
@@ -50,7 +52,7 @@ async function runNodeCheck(file) {
   });
 }
 
-for (const application of ["corporate", "technology", "founder", "portal", "status"]) {
+for (const application of nextApplications) {
   await runNodeCheck(path.join(releaseRoot, application, "apps", application, "server.js"));
 }
 await runNodeCheck(path.join(releaseRoot, "api", "apps", "api", "dist", "server.js"));
@@ -106,4 +108,4 @@ try {
   await fs.rm(runtimeRoot, { recursive: true, force: true });
 }
 
-console.log("Unified release artifacts validated: six entries, standalone assets, API migrations, runtime dependencies and packaged API startup passed.");
+console.log("Selected release artifacts validated: required assets, API migrations, runtime dependencies and packaged API startup passed.");

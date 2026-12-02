@@ -1,0 +1,39 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-11-29",
+  "physicalCurrentUKPackInspected": false,
+  "status": "MANUFACTURER_REVIEWED_WAITING_PUBLICATION_AND_PAYMENT_ADMISSION",
+  "scope": "Owner final Robbie GTIN and pack; official manufacturer online formula and matching exact-GTIN references; owner-authorised photographs. No physical inspection asserted.",
+  "products": [
+    {
+      "gtin": "5021265222407",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-original-tablets",
+      "independentGtinPackSourceUrl": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-jointace-original-30-tablets/",
+      "pack": "30 Tablets",
+      "imageBlob": "1f65aa0c5267caa8c26fdb5d439bfab1b9121c3e",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "physicalCurrentUKPackInspected": false,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5021265222476",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-collagen-tablets",
+      "independentGtinPackSourceUrl": "https://www.superdrug.com/health/vitamins-supplements/joint-support/vitabiotics-jointace-collagen-tablets-30s/p/334367",
+      "currentFormulaCrossReference": "https://perdose.co.uk/p/vitabiotics-jointace-collagen-30-tablets/",
+      "formulaNote": "Older Superdrug online coating declaration differs in glycerin/maltodextrin; official current formula is corroborated in PerDose's manufacturer-derived data, no material allergen discrepancy. Use official current formula, not older retailer list; supplied physical pack not inspected.",
+      "pack": "30 Tablets",
+      "imageBlob": "1194a64559ddf5eadca4408a6f1d272cc6ac12bd",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "physicalCurrentUKPackInspected": false,
+      "customerPaymentOfferAdmitted": false
+    }
+  ],
+  "vatAuthority": "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960",
+  "ukOperatorReference": "https://www.vitabiotics.com/pages/contact-us"
+}
