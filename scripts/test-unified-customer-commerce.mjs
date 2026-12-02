@@ -246,3 +246,56 @@ test("isolated SQLite transaction fixture commits once, rolls back partial stock
   for(const key of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(committed[key],false);
  } finally {fixture.close();}
 });
+
+test("persistent non-binding review and intent survive database reopen with original expiry and atomic audit", async () => {
+ const {DatabaseSync}=await import("node:sqlite");
+ const {mkdtempSync,rmSync,readFileSync}=await import("node:fs");
+ const {tmpdir}=await import("node:os");
+ const {join}=await import("node:path");
+ const {createUnifiedCommerceReviewLedger}=await import("../src/core/unified-commerce-review-ledger.mjs");
+ const directory=mkdtempSync(join(tmpdir(),"nova-review-ledger-"));
+ let db, now=1796200000000, failAudit=false;
+ const start=()=>{
+  db=new DatabaseSync(join(directory,"review.sqlite"));
+  db.exec("PRAGMA foreign_keys=ON");
+  db.exec(readFileSync(new URL("../database/candidates/unified-commerce-review-ledger.sqlite.sql",import.meta.url),"utf8"));
+  return createUnifiedCommerceReviewLedger({clock:()=>now,transaction:async work=>{
+   db.exec("BEGIN IMMEDIATE");
+   try {
+    const value=await work({one:async(sql,params)=>db.prepare(sql).get(...params),run:async(sql,params)=>{
+     if(failAudit&&sql.startsWith("INSERT INTO commerce_review_intent_audit_candidates"))throw Error("fixture failure");
+     return db.prepare(sql).run(...params);
+    }});
+    db.exec("COMMIT");return value;
+   } catch(e){db.exec("ROLLBACK");throw e;}
+  }});
+ };
+ const authority=input({offers:[{...offer("NUT-UK-VD3-T120"),revision:"nut-1",expiresAt:now+600000}],release:{...release,revision:"release-1"}});
+ try {
+  let ledger=start();
+  assert.equal((await ledger.recordIntent(authority)).state,"blocked");
+  const review=await ledger.saveReview(authority);
+  assert.equal(review.state,"review_persisted");
+  assert.equal(review.expiresAt,now+300000);
+  now+=500;
+  assert.equal((await ledger.saveReview(authority)).expiresAt,review.expiresAt);
+  failAudit=true;
+  assert.equal((await ledger.recordIntent(authority)).reason,"intent_persistence_unconfirmed");
+  assert.equal(db.prepare("SELECT intent_id FROM commerce_review_intent_candidates").get().intent_id,null);
+  failAudit=false;
+  const committed=await ledger.recordIntent(authority);
+  assert.equal(committed.state,"non_binding_intent_recorded");
+  assert.equal(committed.replayed,false);
+  db.close();db=null;
+  ledger=start();
+  assert.deepEqual(await ledger.recordIntent(authority),{...committed,replayed:true});
+  assert.equal(Number(db.prepare("SELECT count(*) AS n FROM commerce_review_intent_audit_candidates").get().n),1);
+  const changed={...authority,offers:[{...authority.offers[0],unitPriceMinor:2000}]};
+  assert.equal((await ledger.recordIntent(changed)).state,"blocked");
+  const other={...authority,customer:{...customer,customerId:"CUS_TEST-9999"},offers:authority.offers.map(o=>({...o,customerId:"CUS_TEST-9999"}))};
+  assert.equal((await ledger.recordIntent(other)).state,"blocked");
+  now=review.expiresAt;
+  assert.equal((await ledger.recordIntent(authority)).state,"blocked");
+  for(const key of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(committed[key],false);
+ } finally {db?.close();rmSync(directory,{recursive:true,force:true});}
+});
