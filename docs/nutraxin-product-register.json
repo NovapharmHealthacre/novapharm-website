@@ -233,7 +233,7 @@
       "name": "Nutraxin Vitamin MAX C + D + Zinc Effervescent",
       "packSize": "15 effervescent tablets",
       "dosageForm": "effervescent tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving corroborated as one effervescent tablet by publisher and exact-GTIN retailers",
       "formulation": [
         {
           "name": "L-ascorbic acid",
@@ -254,7 +254,7 @@
       "imageSha256": "0aa9202abb2cfd1ebc93a8774753b69df8998b6b8c70ca681a7db8d5fae50023",
       "altText": "Nutraxin Vitamin MAX C, D and Zinc 15-tablet effervescent pack",
       "notes": [
-        "Original catalogue contains spelling Oraneg; flavour wording is withheld until label confirmation. Pack mismatch: owner catalogue states 15 effervescent tablets, while the currently linked Nutraxin UK publisher page states 20 tablets. Verify the exact sellable 15-tablet SKU/pack before treating the external page as product-specific label authority."
+        "Pack mismatch: Exact-GTIN retailer evidence corroborates the catalogue 15-tablet pack and one-tablet serving. The UK publisher describes 20 tablets without confirming this GTIN; do not substitute that presentation or promotional GTIN 8680512634140. Original catalogue spelling Oraneg is retained here as evidence; flavour claims remain withheld pending pack confirmation. UK publisher and exact-GTIN retailer list sorbitol and sucralose, while the Turkish publisher lists different excipients and denies sweetener use. Verify the physical UK pack, complete ingredients, allergens, sweetener declarations and required warnings before release."
       ]
     },
     {
