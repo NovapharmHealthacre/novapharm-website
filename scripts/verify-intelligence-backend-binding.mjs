@@ -31,6 +31,15 @@ const protectedPaths = [
   "/api/v1/intelligence/evidence/us/clinical-trials?intervention=apixaban",
 ];
 
+// These routes are disabled by default on the server. Require explicit anonymous
+// denial (not 404) when qualifying an enabled metadata candidate.
+const metadataProtectedPaths = Object.freeze([
+  "/api/v1/intelligence/geography/countries?limit=1",
+  "/api/v1/intelligence/geography/GB/overview",
+  "/api/v1/intelligence/geography/GB/coverage",
+  "/api/v1/intelligence/atlas/layers",
+]);
+
 // Bounded health evidence. Do not buffer an arbitrary reverse-proxy response.
 async function readHealthJson(response) {
   const maxBytes = 16384;
@@ -65,7 +74,8 @@ function privateDenialCache(value) {
   return directives.includes("no-store") && !directives.some(v => /^(?:public|s-maxage)(?:\s*=|$)/.test(v));
 }
 
-export async function verifyIntelligenceBackend(value, { fetchImplementation = globalThis.fetch } = {}) {
+export async function verifyIntelligenceBackend(value, { fetchImplementation = globalThis.fetch, requireMetadataDenials = false } = {}) {
+  if (typeof requireMetadataDenials !== "boolean") throw new Error("Metadata denial acceptance must be explicitly boolean.");
   const origin = validateIntelligenceBackendOrigin(value);
   const checks = [];
   async function request(path, accept) {
@@ -88,19 +98,21 @@ export async function verifyIntelligenceBackend(value, { fetchImplementation = g
     }
     checks.push({ path, status: response.status });
   }
-  for (const path of protectedPaths) {
+  for (const path of [...protectedPaths, ...(requireMetadataDenials ? metadataProtectedPaths : [])]) {
     const response = await request(path, "application/json");
     if (![401, 403].includes(response.status)) throw new Error(path.split("?")[0] + " must explicitly deny anonymous access; HTTP " + response.status);
     await response.body?.cancel();
     if (!privateDenialCache(response.headers.get("cache-control"))) throw new Error("Protected API must deny with no-store and no shared-cache directives.");
     checks.push({ path: path.split("?")[0], status: response.status });
   }
-  return { origin, checks, anonymousBindingPreflight: "passed", productionAcceptance: "not-established", authenticatedBoardSession: "required", atlasInstitutionalAcceptance: "required", sourceRightsAndEvidenceAcceptance: "required", immutableReleaseAndDatabaseEvidence: "required" };
+  return { origin, checks, anonymousBindingPreflight: "passed", metadataAnonymousDenials: requireMetadataDenials ? "passed" : "not-tested", productionAcceptance: "not-established", authenticatedBoardSession: "required", atlasInstitutionalAcceptance: "required", sourceRightsAndEvidenceAcceptance: "required", immutableReleaseAndDatabaseEvidence: "required" };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    console.log(JSON.stringify(await verifyIntelligenceBackend(process.env.APPROVED_INTELLIGENCE_API_ORIGIN), null, 2));
+    const metadata = process.env.NPI_PREFLIGHT_REQUIRE_METADATA_DENIALS;
+    if (metadata !== undefined && metadata !== "true" && metadata !== "false") throw new Error("Invalid metadata preflight flag.");
+    console.log(JSON.stringify(await verifyIntelligenceBackend(process.env.APPROVED_INTELLIGENCE_API_ORIGIN, { requireMetadataDenials: metadata === "true" }), null, 2));
   } catch (error) {
     console.error("Intelligence backend preflight blocked:", error instanceof Error ? error.message : "Unknown error");
     process.exitCode = 1;

@@ -25,6 +25,7 @@ test("reject absent, non-isolated and insecure origins", () => {
 test("require a distinct live and ready API plus explicit anonymous denials", async () => {
   const result = await verifyIntelligenceBackend(origin, { fetchImplementation: fixture });
   assert.equal(result.checks.length, 9);
+  assert.equal(result.metadataAnonymousDenials, "not-tested");
   for (const path of ["/api/v1/intelligence/medicines/search", "/api/v1/intelligence/medicines/medicine-00000000000000000000000000000000", "/api/v1/intelligence/markets/observations", "/api/v1/intelligence/geographies/nearby"]) assert.ok(result.checks.some(c => c.path === path && c.status === 403));
   assert.equal(result.atlasInstitutionalAcceptance, "required");
   assert.equal(result.sourceRightsAndEvidenceAcceptance, "required");
@@ -54,5 +55,23 @@ test("deny unprotected geographical and governed medicine endpoints, ambiguous c
   }
   for (const body of [JSON.stringify({ service:"novapharm-api", status:"live", padding:"x".repeat(17000) }), "invalid-json", "[]"]) {
     await assert.rejects(verifyIntelligenceBackend(origin, { fetchImplementation: (url, init) => url.pathname === "/api/health/live" ? new Response(body, {headers:{"content-type":"application/json"}}) : fixture(url, init) }));
+  }
+});
+
+const metadataPaths = ["/api/v1/intelligence/geography/countries", "/api/v1/intelligence/geography/GB/overview", "/api/v1/intelligence/geography/GB/coverage", "/api/v1/intelligence/atlas/layers"];
+test("explicit metadata qualification adds four anonymous denials, preserves existing checks and never grants production acceptance", async () => {
+  const result = await verifyIntelligenceBackend(origin, { fetchImplementation: fixture, requireMetadataDenials: true });
+  assert.equal(result.checks.length, 13);
+  for (const path of metadataPaths) assert.ok(result.checks.some(c => c.path === path && c.status === 403));
+  assert.equal(result.metadataAnonymousDenials, "passed");
+  assert.equal(result.productionAcceptance, "not-established");
+  assert.equal(result.authenticatedBoardSession, "required");
+  for (const flag of ["true", 1, null]) await assert.rejects(verifyIntelligenceBackend(origin, { fetchImplementation: () => assert.fail("network must not be used"), requireMetadataDenials: flag }));
+});
+test("metadata qualification rejects disabled routes, redirects, anonymous data and shared caching", async () => {
+  for (const path of metadataPaths) {
+    for (const [status, cache] of [[404,"no-store"],[200,"no-store"],[302,"no-store"],[503,"no-store"],[403,"public, no-store"],[401,"no-store, s-maxage=30"],[403,"private"]]) {
+      await assert.rejects(verifyIntelligenceBackend(origin, { requireMetadataDenials: true, fetchImplementation: (url, init) => url.pathname === path ? response(status, {}, cache) : fixture(url, init) }));
+    }
   }
 });

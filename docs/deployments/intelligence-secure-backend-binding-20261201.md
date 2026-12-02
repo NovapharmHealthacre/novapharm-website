@@ -12,3 +12,7 @@ Current AWS observation (1 December 2026): private terminal candidate version 48
 No new cloud resources, credentials, origin bindings, production alias changes or production database migrations are made by this change.
 
 The expanded preflight validates anonymous denials for governed identity, market and geographical routes as well as regulatory/evidence routes. It rejects ambiguous shared-cache directives and oversized or malformed health evidence. These offline acceptance tests do not run a publisher probe or establish a rights grant, actual query result, authenticated session or production acceptance.
+
+### Protected global metadata acceptance (candidate #1467)
+
+Before accepting the four metadata route templates as enabled, run the existing independently approved-origin preflight with `NPI_PREFLIGHT_REQUIRE_METADATA_DENIALS=true`. This adds country list, GB overview, GB coverage and Atlas layers to the seven existing anonymous checks. A disabled 404, redirect, anonymous success, unavailable route or shared-cache denial fails qualification. Without this explicit flag, the result reports metadata anonymous denials as not-tested; it must not be used to approve metadata activation. The flag changes the verifier only, not the server. Independent positive board-session access, negative scope/tenant tests, real deployment, rollback and source-rights acceptance remain mandatory. No credentials, network calls or cloud configuration changes occur in the offline CI fixtures.
