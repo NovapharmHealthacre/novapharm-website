@@ -17,14 +17,17 @@ function fixture(url, init) {
   return response(403, { error: "Forbidden" });
 }
 test("reject absent, non-isolated and insecure origins", () => {
-  for (const value of [undefined, "", "http://private-api.example.com", "https://intelligence.novapharmhealthcare.com", "https://portal.novapharmhealthcare.com", "https://novapharmhealthcare.com", "https://staging-api.example.com", "https://nutraxin-api.example.com", "https://localhost", "https://127.0.0.1", "https://a:b@private-api.example.com", origin + "/api", origin + "?x=1"]) {
+  for (const value of [undefined, "", "http://private-api.example.com", "https://intelligence.novapharmhealthcare.com", "https://portal.novapharmhealthcare.com", "https://novapharmhealthcare.com", "https://staging-api.example.com", "https://nutraxin-api.example.com", "https://localhost", "https://127.0.0.1", "https://a:b@private-api.example.com", origin + "/api", origin + "?x=1", "https://intelligence.novapharmhealthcare.com.", "https://127.1", "https://[::ffff:127.0.0.1]"]) {
     assert.throws(() => validateIntelligenceBackendOrigin(value));
   }
   assert.equal(validateIntelligenceBackendOrigin(origin + "/"), origin);
 });
 test("require a distinct live and ready API plus explicit anonymous denials", async () => {
   const result = await verifyIntelligenceBackend(origin, { fetchImplementation: fixture });
-  assert.equal(result.checks.length, 5);
+  assert.equal(result.checks.length, 9);
+  for (const path of ["/api/v1/intelligence/medicines/search", "/api/v1/intelligence/medicines/medicine-00000000000000000000000000000000", "/api/v1/intelligence/markets/observations", "/api/v1/intelligence/geographies/nearby"]) assert.ok(result.checks.some(c => c.path === path && c.status === 403));
+  assert.equal(result.atlasInstitutionalAcceptance, "required");
+  assert.equal(result.sourceRightsAndEvidenceAcceptance, "required");
   assert.equal(result.anonymousBindingPreflight, "passed");
   assert.equal(result.productionAcceptance, "not-established");
   assert.equal(result.authenticatedBoardSession, "required");
@@ -40,5 +43,16 @@ test("reject wrong service, degraded database, validation environment and unsafe
     ["/api/v1/intelligence/readiness", response(403, {}, "public")],
   ]) {
     await assert.rejects(verifyIntelligenceBackend(origin, { fetchImplementation: (url, init) => url.pathname === path ? value : fixture(url, init) }));
+  }
+});
+
+test("deny unprotected geographical and governed medicine endpoints, ambiguous caching and oversized health responses", async () => {
+  for (const path of ["/api/v1/intelligence/medicines/search", "/api/v1/intelligence/medicines/medicine-00000000000000000000000000000000", "/api/v1/intelligence/markets/observations", "/api/v1/intelligence/geographies/nearby"]) {
+    for (const [status, cache] of [[200, "no-store"], [302, "no-store"], [403, "public, no-store"], [403, "no-store, s-maxage=30"], [403, "x-no-store"]]) {
+      await assert.rejects(verifyIntelligenceBackend(origin, { fetchImplementation: (url, init) => url.pathname === path ? response(status, {}, cache) : fixture(url, init) }));
+    }
+  }
+  for (const body of [JSON.stringify({ service:"novapharm-api", status:"live", padding:"x".repeat(17000) }), "invalid-json", "[]"]) {
+    await assert.rejects(verifyIntelligenceBackend(origin, { fetchImplementation: (url, init) => url.pathname === "/api/health/live" ? new Response(body, {headers:{"content-type":"application/json"}}) : fixture(url, init) }));
   }
 });
