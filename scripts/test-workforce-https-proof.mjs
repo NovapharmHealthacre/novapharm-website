@@ -16,10 +16,13 @@ test("default off, pinned origin, safe redirect and identity-only callback",asyn
   const cookie=start.cookies[0].split(";")[0],state=url.searchParams.get("state");
   const cb=event("/workforce/callback",{cookies:[cookie],rawQueryString:new URLSearchParams({code:"synthetic-code",state}).toString()});
   let calls=0;
-  const options={env,now:1000100,fetcher:async(u,o)=>{calls++;assert.equal(u,url.origin+"/oauth2/token");assert.equal(o.redirect,"error");assert.equal(new URLSearchParams(o.body).get("redirect_uri"),origin+"/workforce/callback");return {ok:true,text:async()=>JSON.stringify({id_token:"synthetic-token"})};},verify:async(_t,o)=>{assert.equal(o.nonce,url.searchParams.get("nonce"));return {email:"pilot@example.test"};}};
+  const diagnostics=[];
+  const options={env,now:1000100,diagnostic:code=>diagnostics.push(code),fetcher:async(u,o)=>{calls++;assert.equal(u,url.origin+"/oauth2/token");assert.equal(o.redirect,"error");assert.equal(new URLSearchParams(o.body).get("redirect_uri"),origin+"/workforce/callback");return {ok:true,text:async()=>JSON.stringify({id_token:"synthetic-token"})};},verify:async(_t,o)=>{assert.equal(o.nonce,url.searchParams.get("nonce"));return {email:"pilot@example.test"};}};
   const good=await handler(cb,options);assert.equal(good.statusCode,200);assert.match(good.body,/No portal session or role issued/);assert.match(good.cookies[0],/Max-Age=0/);assert.doesNotMatch(JSON.stringify(good),/synthetic-token|np_session|pilot@example/);
   for(const bad of [{...cb,cookies:[]},{...cb,cookies:[cookie,cookie]},{...cb,rawQueryString:"code=synthetic-code&state=invalid"},{...cb,rawQueryString:cb.rawQueryString+"&state="+state}])assert.equal((await handler(bad,options)).statusCode,401);
   assert.equal((await handler(cb,{...options,now:1300001})).statusCode,401);
   assert.equal(calls,1);
   assert.equal((await handler(cb,{...options,verify:async()=>({email:"wrong@example.test"})})).statusCode,401);
+  assert.equal((await handler(cb,{...options,verify:async()=>{throw new Error("sensitive synthetic token");}})).statusCode,401);
+  assert.deepEqual(diagnostics,["identity_verified","transaction","transaction","transaction","callback_parameters","transaction","pilot_mismatch","verification_unavailable"]);
 });
