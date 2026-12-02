@@ -51,3 +51,10 @@ for (const asset of [
 }
 
 console.log("Portal brand, founder photographs and approved catalogue assets synchronised.");
+
+/* Reuse the exact owner-approved V7 assets in the private portal build. */
+const intelligenceTarget = path.resolve("public/assets/media/intelligence-v7");
+await mkdir(intelligenceTarget, { recursive: true });
+for (const file of ["wordmark-white.svg", "earth.webp", "map-uk.webp", "map-world.webp"]) {
+  await cp(path.join(repositoryRoot, "assets/media/intelligence-v7", file), path.join(intelligenceTarget, file));
+}
