@@ -1,9 +1,10 @@
 "use client";
 import { useId, useState } from "react";
 import fixture from "../../../docs/intelligence/consulting-research-fixtures-v1.json";
+import { researchBenchmark, researchSpend } from "../../../src/core/intelligence-research-analytics.mjs";
 import { calculateResearchBatchCost } from "../../../src/core/intelligence-research-batch-cost.mjs";
-import { researchSpend, researchBenchmark } from "../../../src/core/intelligence-research-analytics.mjs";
 import styles from "./medicines-intelligence.module.css";
+
 const pounds=(minor:number)=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(minor/100);
 /** Synthetic-only demonstration in the existing protected workspace. No network, persistence, data entry or operational authority. */
 export function SupplyResearchPreview(){
