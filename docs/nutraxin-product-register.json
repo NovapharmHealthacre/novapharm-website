@@ -931,7 +931,7 @@
       "name": "Nutraxin Artoflex",
       "packSize": "90 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Both publishers declare per three tablets; actual UK label required",
       "formulation": [
         {
           "name": "Glucosamine",
@@ -960,7 +960,7 @@
       "imageSha256": "fa66610ef6a6990433e424593fde49cb64a7d75160accb5ea5271a7e6f8b4837",
       "altText": "Nutraxin Artoflex box and 90-tablet bottle",
       "notes": [
-        "Pack references clinical trials; no such statement is reproduced publicly without an evidence review. Original owner catalogue reverses the listed Devil's claw and bromelain amounts relative to the current Nutraxin UK Artroflex publisher page. Publisher reports Devil's claw 180 mg and bromelain 198 mg per 3-tablet serving. Corrected published comparison on 11 November 2026; marketed pack label remains unverified."
+        "Pack references clinical trials; no such statement is reproduced publicly without an evidence review. Original owner catalogue reverses the listed Devil's claw and bromelain amounts relative to the current Nutraxin UK Artroflex publisher page. Publisher reports Devil's claw 180 mg and bromelain 198 mg per 3-tablet serving. Corrected published comparison on 11 November 2026; marketed pack label remains unverified. Both official publishers corroborate these five quantities per three tablets. Turkish publisher additionally lists vitamin C 90 mg per three tablets, absent from the UK publisher table; retain as disputed evidence, not confirmed UK composition. Both official tables identify glucosamine HCl, but exact-GTIN retailer indexed descriptions include glucosamine sulphate. Confirm actual UK form and animal or fermentation source of glucosamine and chondroitin, crustacean and other allergens, cross-contact and complete ingredients. Neither official table declares collagen. Do not infer shellfish-free, vegetarian, halal or therapeutic suitability. Glucosamine and warfarin are not recommended together; seek prescriber advice. Avoid glucosamine if allergic to seafood pending professional suitability assessment. Review botanical, medication, under-18 and longer-term-use precautions against actual UK label. Mandatory pre-purchase information required; if unavailable pause ordering pending compliance review."
       ]
     },
     {
@@ -973,7 +973,7 @@
       "name": "Nutraxin L-Carnitine 700 mg",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Pack front states 700 mg; catalogue narrative states 1400 mg per serving",
+      "servingText": "UK publisher and exact-GTIN retailer declare 1400 mg per two tablets; actual UK pack required",
       "formulation": [
         {
           "name": "L-Carnitine",
@@ -986,7 +986,7 @@
       "imageSha256": "caad6b84ce9dec678ec2ade12a94f58455f85328758e971e0274fe45a37df22b",
       "altText": "Nutraxin L-Carnitine 700 mg box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading misspells Carnitine; serving quantity should be confirmed against approved labelling."
+        "The original catalogue heading misspells Carnitine. The UK publisher and exact-GTIN Markafarma listing corroborate 1400 mg per two tablets, equivalent to 700 mg per tablet. Turkish manufacturer confirms adult two-tablet daily directions and matching excipient names, but its numeric table was not accessible. Exact-GTIN retailers also use capsule terminology, including internally mixed capsule and tablet descriptions. Retain catalogue 60-tablet identity provisionally; verify the actual UK pack dosage form and barcode. Exact-GTIN retailer ingredient tables include titanium dioxide, absent from both official publisher tables. Verify actual complete ingredients, applicable market-specific additive requirements, allergen and cross-contact declarations, L-carnitine origin and ingredient-brand evidence, portion, warnings and lot. Do not infer free-from, vegan, halal, slimming or exercise-performance claims. Mandatory pre-purchase information must be available before ordering; pause ordering if not otherwise provided."
       ]
     },
     {
@@ -999,7 +999,7 @@
       "name": "Nutraxin Vitamin B12 Methylcobalamin",
       "packSize": "60 sublingual tablets",
       "dosageForm": "sublingual tablet",
-      "servingText": "Catalogue states per tablet",
+      "servingText": "Both publishers declare per one sublingual tablet; actual UK label required",
       "formulation": [
         {
           "name": "Vitamin B12 (methylcobalamin)",
@@ -1011,7 +1011,9 @@
       "imageBase": "vitamin-b12-60-sublingual-tablets",
       "imageSha256": "19c42e19c3bf2f2bd48c95cc3c0f315e16938a5484c964b8d3968618e17b72e2",
       "altText": "Nutraxin Vitamin B12 methylcobalamin box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "Both Nutraxin publishers and exact-GTIN Dermoeczanem corroborate 1000 µg methylcobalamin per sublingual tablet. The retailer size field incorrectly or inconsistently describes capsules while its title, composition and directions specify tablets; retain the 60-sublingual-tablet identity pending physical UK pack confirmation. Both publisher ingredient tables list mannitol and steviol glycosides alongside cherry flavour, microcrystalline cellulose, silica, beetroot powder, polyvinylpyrrolidone and magnesium salts of fatty acids. Confirm complete ingredients, allergen and cross-contact evidence, sweetener declaration, mannitol percentage and any applicable warning for more than 10% added polyols, actual UK pack, recommended portion and lot before sale. Do not infer vegan or free-from status or superior absorption, rapid dissolution or medicinal efficacy. Mandatory pre-purchase food information must be accessible; pause ordering if not otherwise provided."
+      ]
     }
   ]
 }
