@@ -148,14 +148,6 @@
         {
           "name": "L-ascorbic acid",
           "amount": "1000 mg"
-        },
-        {
-          "name": "Rosa canina extract",
-          "amount": "100 mg"
-        },
-        {
-          "name": "Citrus bioflavonoid complex",
-          "amount": "50 mg"
         }
       ],
       "cataloguePage": 4,
@@ -163,7 +155,9 @@
       "imageBase": "vitamin-c-1000mg-30-tablets",
       "imageSha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
       "altText": "Nutraxin Vitamin C 1000 mg box and 30-tablet bottle",
-      "notes": []
+      "notes": [
+        "The supplied catalogue and UK publisher list Rosa canina extract 100 mg and citrus bioflavonoid complex 50 mg per tablet, but the Turkish publisher and exact-GTIN retailer list vitamin C alone as the active ingredient. These two amounts are retained here as disputed catalogue evidence, not confirmed UK pack composition. Verify the physical UK label before release."
+      ]
     },
     {
       "id": "nutraxin-vitamin-c-500mg-chewable-30-tablets",
@@ -188,7 +182,7 @@
       "imageSha256": "c12ac2e8726897e56b1cb36971c0f70eadfb2200c999fab269d7b46e77eb61fe",
       "altText": "Nutraxin Vitamin C 500 mg chewable box and 30-tablet bottle",
       "notes": [
-        "The extracted catalogue text repeats the 1000 mg formula from another product; the visible pack front states 500 mg. Full actives require confirmation from approved labelling."
+        "The Turkish manufacturer reports vitamin C 1000 mg, rosehip extract 100 mg and citrus bioflavonoid complex 50 mg per two chewable tablets, consistent with 500 mg vitamin C per tablet on the catalogue pack front. An exact-GTIN retailer corroborates this serving basis. The manufacturer lists lactose and sweeteners including sorbitol and sucralose; retailer suitability and age directions conflict. UK pack ingredients, allergens, sweetener warnings and recommended portion remain unverified."
       ]
     },
     {
@@ -201,7 +195,7 @@
       "name": "Nutraxin Vitamin MAX C + D + Zinc",
       "packSize": "60 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving clarified as two tablets by both Nutraxin publishers",
       "formulation": [
         {
           "name": "L-ascorbic acid",
@@ -221,7 +215,9 @@
       "imageBase": "vitamin-max-60-tablets",
       "imageSha256": "71730009d9d232b66798ba4d2cfe0dcaa89cf5c21deb0e78dff74f85dbad0a10",
       "altText": "Nutraxin Vitamin MAX C, D and Zinc box and 60-tablet bottle",
-      "notes": []
+      "notes": [
+        "The Nutraxin UK and Turkish publishers declare the listed amounts per two tablets, not per individual tablet. The physical UK pack, complete ingredients, allergens, recommended portion and warnings remain unverified."
+      ]
     },
     {
       "id": "nutraxin-vitamin-max-15-effervescent-tablets",
@@ -233,7 +229,7 @@
       "name": "Nutraxin Vitamin MAX C + D + Zinc Effervescent",
       "packSize": "15 effervescent tablets",
       "dosageForm": "effervescent tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Catalogue serving corroborated as one effervescent tablet by publisher and exact-GTIN retailers",
       "formulation": [
         {
           "name": "L-ascorbic acid",
@@ -254,7 +250,7 @@
       "imageSha256": "0aa9202abb2cfd1ebc93a8774753b69df8998b6b8c70ca681a7db8d5fae50023",
       "altText": "Nutraxin Vitamin MAX C, D and Zinc 15-tablet effervescent pack",
       "notes": [
-        "Original catalogue contains spelling Oraneg; flavour wording is withheld until label confirmation. Pack mismatch: owner catalogue states 15 effervescent tablets, while the currently linked Nutraxin UK publisher page states 20 tablets. Verify the exact sellable 15-tablet SKU/pack before treating the external page as product-specific label authority."
+        "Pack mismatch: Exact-GTIN retailer evidence corroborates the catalogue 15-tablet pack and one-tablet serving. The UK publisher describes 20 tablets without confirming this GTIN; do not substitute that presentation or promotional GTIN 8680512634140. Original catalogue spelling Oraneg is retained here as evidence; flavour claims remain withheld pending pack confirmation. UK publisher and exact-GTIN retailer list sorbitol and sucralose, while the Turkish publisher lists different excipients and denies sweetener use. Verify the physical UK pack, complete ingredients, allergens, sweetener declarations and required warnings before release."
       ]
     },
     {
