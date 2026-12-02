@@ -623,15 +623,43 @@
       "name": "Nutraxin Men's Multivitamin Complex",
       "packSize": "60 tablets",
       "dosageForm": "time-release tablet",
-      "servingText": "Catalogue composition summary; approved label required",
+      "servingText": "Both publishers declare per two tablets; actual UK label required",
       "formulation": [
         {
           "name": "Vitamin A (beta-carotene)",
-          "amount": "66 µg"
+          "amount": "Under review"
         },
         {
-          "name": "Vitamin B complex",
-          "amount": "38 mg"
+          "name": "Vitamin B1",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B2",
+          "amount": "1.2 mg"
+        },
+        {
+          "name": "Vitamin B3",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Vitamin B5",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Vitamin B6",
+          "amount": "10 mg"
+        },
+        {
+          "name": "Biotin",
+          "amount": "100 µg"
+        },
+        {
+          "name": "Folic acid",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Vitamin B12",
+          "amount": "20 µg"
         },
         {
           "name": "Vitamin C",
@@ -639,23 +667,79 @@
         },
         {
           "name": "Vitamin D",
-          "amount": "400 IU"
+          "amount": "400 IU (10 µg)"
         },
         {
           "name": "Vitamin E",
+          "amount": "10 mg (publisher-declared mass)"
+        },
+        {
+          "name": "Choline",
+          "amount": "13.5 mg"
+        },
+        {
+          "name": "Inositol",
+          "amount": "33 mg"
+        },
+        {
+          "name": "Copper",
+          "amount": "400 µg"
+        },
+        {
+          "name": "Zinc",
+          "amount": "15 mg"
+        },
+        {
+          "name": "Calcium",
+          "amount": "280 mg"
+        },
+        {
+          "name": "Chromium",
+          "amount": "30 µg"
+        },
+        {
+          "name": "Manganese",
+          "amount": "600 µg"
+        },
+        {
+          "name": "Molybdenum",
+          "amount": "20 µg"
+        },
+        {
+          "name": "Selenium",
+          "amount": "70 µg"
+        },
+        {
+          "name": "Alpha-lipoic acid",
+          "amount": "5 mg"
+        },
+        {
+          "name": "Bilberry extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Green tea extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Tomato extract",
+          "amount": "2 mg"
+        },
+        {
+          "name": "Panax ginseng extract",
+          "amount": "20 mg"
+        },
+        {
+          "name": "Saw palmetto extract",
           "amount": "10 mg"
         },
         {
-          "name": "Mineral complex",
-          "amount": "269 mg"
+          "name": "Pumpkin seed extract",
+          "amount": "10 mg"
         },
         {
-          "name": "Choline and inositol",
-          "amount": "46.5 mg"
-        },
-        {
-          "name": "Botanical and antioxidant blend",
-          "amount": "91 mg"
+          "name": "Nettle root extract",
+          "amount": "40 mg"
         }
       ],
       "cataloguePage": 6,
@@ -664,7 +748,7 @@
       "imageSha256": "d1f1913c410e341f094ed377573e30d48aaf391a1b23cae8e80050e5fe43ab57",
       "altText": "Nutraxin Men's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Catalogue heading contains a spelling error; public name is normalised without altering the supplied pack artwork."
+        "Both publishers declare two tablets per serving. The catalogue vitamin A value of 66 µg conflicts with the UK publisher beta-carotene notation 1000 IU (0.66 mg) and Turkish publisher 1000 IU (0.68 mg); vitamin A equivalence remains unresolved. Calcium 280 mg agrees, but the UK nutrient table names calcium sulphate and Turkish table calcium carbonate. The UK publisher repeats bilberry 2 mg; Turkish publisher and exact-GTIN retailer list it once. Retain one provisional bilberry entry; verify actual UK pack before release. Vitamin E mass agrees, but IU equivalence requires review. Grouped catalogue figures are retained in the audit record. Full ingredients, allergens, botanical specifications, green tea caffeine and EGCG, medication interactions, time-release evidence and safety warnings require actual UK pack review. Public name remains normalised without altering artwork."
       ]
     },
     {
@@ -677,7 +761,7 @@
       "name": "Nutraxin Gold Quality Collagen",
       "packSize": "30 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Both publishers declare per tablet; actual UK label required",
       "formulation": [
         {
           "name": "Hydrolysed collagen",
@@ -714,7 +798,7 @@
       "imageSha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
       "altText": "Nutraxin Gold Quality Collagen box and 30-tablet bottle",
       "notes": [
-        "Original owner catalogue transcribed bromelain as 50 µg. Nutraxin UK's Gold Quality Collagen Tablets publisher page specifies 50 mg per tablet. Public publisher-observed unit corrected on 11 November 2026; exact marketed pack label remains unverified."
+        "Original owner catalogue transcribed bromelain as 50 µg. Nutraxin UK's Gold Quality Collagen Tablets publisher page specifies 50 mg per tablet. Public publisher-observed unit corrected on 11 November 2026; exact marketed pack label remains unverified. Both official Nutraxin publishers corroborate all seven active quantities per tablet but do not specify collagen species or types. Exact-GTIN retailer listings conflict: one identifies bovine collagen while another identifies fish-derived collagen and gives inconsistent active amounts. Do not infer bovine, marine, collagen types I/III, fish-free or halal status. Confirm animal-source and allergen specification, actual UK label and batch before sale. Do not rely on publisher free-from statements. Biotin may interfere with some laboratory tests; tell healthcare professionals about biotin use before testing. Review bromelain and resveratrol suitability with a pharmacist or doctor if taking medicines."
       ]
     },
     {
@@ -727,7 +811,7 @@
       "name": "Nutraxin Gold Quality Collagen Sachets",
       "packSize": "30 sachets",
       "dosageForm": "powder sachet",
-      "servingText": "Catalogue states per sachet",
+      "servingText": "Both publishers declare per 11 g sachet; actual UK label required",
       "formulation": [
         {
           "name": "Hydrolysed collagen",
@@ -772,7 +856,7 @@
       "imageSha256": "b7fbc349a585aaef706dbaab74b9cc6d1e2bc069b7ac88d475654d26e22af06b",
       "altText": "Nutraxin Gold Quality Collagen 30-sachet box and sachet",
       "notes": [
-        "Original owner-supplied catalogue transcribed vitamin B6 as 140 mg. The Nutraxin UK publisher's current Gold Quality Collagen Sachet page specifies 1,40 mg per sachet. Public composition corrected to publisher-observed 1.40 mg on 11 November 2026; verify the physical UK pack back label and lot before final sale acceptance."
+        "Original owner-supplied catalogue transcribed vitamin B6 as 140 mg. The Nutraxin UK publisher's current Gold Quality Collagen Sachet page specifies 1,40 mg per sachet. Public composition corrected to publisher-observed 1.40 mg on 11 November 2026; verify the physical UK pack back label and lot before final sale acceptance. Both official publishers and an exact-GTIN retailer corroborate all nine active amounts, including 10000 mg hydrolysed collagen per 11 g sachet. The 30-sachet pack corresponds to 330 g powder and 300 g collagen on this basis. Neither publisher identifies animal species or collagen types; actual UK pack and supplier source/allergen specification required. Both publisher ingredient tables list citric acid, flavour, beta-carotene and sucralose, contradicting the UK publisher's no-synthetic-sweeteners statement. Confirm UK ingredient declaration, applicable sweetener labelling, net weight, flavour, allergen status and lot before sale. Do not infer marine, bovine, type-specific, fish-free, sweetener-free or halal status. Biotin may interfere with some laboratory tests; disclose supplementation to healthcare professionals before testing."
       ]
     },
     {
@@ -785,7 +869,7 @@
       "name": "Nutraxin Collagen Complex",
       "packSize": "90 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Both publishers declare per three tablets; actual UK label required",
       "formulation": [
         {
           "name": "Fish collagen types I and III",
@@ -833,7 +917,9 @@
       "imageBase": "collagen-complex-90-tablets",
       "imageSha256": "4ba034e25ba553f03378a8761bae0ea4119fd48e965a2a3e263acba0eb7737aa",
       "altText": "Nutraxin Collagen Complex box and 90-tablet bottle",
-      "notes": []
+      "notes": [
+        "Both Nutraxin publishers and exact-GTIN retailer evidence corroborate the three-tablet serving. All ten listed quantities are per three tablets, not per tablet. Types I and III are fish-derived; the animal origin of the other collagen types is not specified by these publishers. Contains FISH according to both publishers. Do not take if allergic to fish. Verify the physical UK pack, complete ingredients, emphasised allergen declaration, other collagen species, cross-contact specification, recommended portion, warnings and batch before sale. Biotin may interfere with some laboratory tests; tell healthcare professionals about supplementation before testing. Mandatory pre-purchase food information must be accessible; if unavailable, pause ordering pending compliance review."
+      ]
     },
     {
       "id": "nutraxin-artoflex-90-tablets",
