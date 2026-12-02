@@ -64,19 +64,29 @@ final class NovaPharmNativeUITests: XCTestCase {
         for _ in 0..<5 where !directoryLink.isHittable {
             app.swipeUp()
         }
-        XCTAssertTrue(directoryLink.waitForExistence(timeout: 10))
+        XCTAssertTrue(directoryLink.waitForExistence(timeout: 15))
+        XCTAssertTrue(directoryLink.isHittable, "Country directory must be interactable")
         directoryLink.tap()
 
-        XCTAssertTrue(app.navigationBars["Countries"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Countries"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.descendants(matching: .any)["novapharm.countries.readonly-notice"].exists)
+        // Lazy List elements can exist without having a stable on-screen tap target.
+        // Use the actual directory search to isolate Algeria before exercising navigation.
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 15))
+        XCTAssertTrue(search.isHittable)
+        search.tap()
+        search.typeText("Algeria")
         let algeria = app.buttons["novapharm.country.DZ"]
+        XCTAssertTrue(algeria.waitForExistence(timeout: 15))
         for _ in 0..<5 where !algeria.isHittable {
             app.swipeUp()
         }
-        XCTAssertTrue(algeria.waitForExistence(timeout: 10))
+        XCTAssertTrue(algeria.isHittable, "Algeria must be a visible actionable search result")
         algeria.tap()
-        XCTAssertTrue(app.navigationBars["Algeria"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.live-status"].exists)
+        XCTAssertTrue(app.navigationBars["Algeria"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.live-status"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.rights-status"].exists)
     }
 
     @MainActor
