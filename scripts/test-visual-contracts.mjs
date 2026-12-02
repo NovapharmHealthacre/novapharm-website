@@ -92,7 +92,7 @@ const expectedHomeNavigation = [
   ["Capabilities", "/capabilities/"],
   ["Distribution", "/distribution/"],
   ["Oncology", "/oncology/"],
-  ["Products", "/products/"],
+  ["NovaBeauty", "/products/"],
   ["Intelligence", "/technology/"],
   ["Contact", "/contact/"],
   ["Secure Portal", "https://portal.novapharmhealthcare.com/"],
@@ -171,7 +171,7 @@ const collectionPositions = approvedCollections.map((marker) => products.slice(p
 assert.ok(collectionPositions.every((pos) => pos >= 0) &&
   collectionPositions.every((pos, i) => i === 0 || pos > collectionPositions[i - 1]),
   "approved Products experience must present Nutraxin, ESCO and pharmaceutical portfolio as one ordered story");
-assert.match(products, /<h1 id="np-products-title">Carefully selected\.<br>For the everyday\.<\/h1>/);
+assert.match(products, /<h1 id="np-products-title">Beautifully considered\.<br>Essentially yours\.<\/h1>/);
 assert.match(products, /data-photo-mode="original-packshot"/, "genuine product photography remains present");
 assert.match(products, /href="\/products\/nutraxin\/"/);
 assert.match(products, /href="\/products\/strategic-portfolio\/"/);

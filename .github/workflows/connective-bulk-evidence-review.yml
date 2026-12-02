@@ -1,0 +1,31 @@
+name: Connective 395 GTIN bulk evidence review
+# Full manufacturer re-crawl is a deliberate manual operation; routine work uses archived-delta.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bulk-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test scripts/research-connective-manufacturer-pages.test.mjs scripts/research-connective-bulk-evidence.test.mjs
+      - run: node --test scripts/reconcile-connective-payment-readiness.test.mjs
+      - run: node scripts/research-connective-bulk-evidence.mjs research/connective-bulk-evidence-review.json
+      - run: node scripts/reconcile-connective-payment-readiness.mjs research/connective-bulk-evidence-review.json research/connective-payment-readiness-matrix.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: connective-bulk-evidence-review
+          path: |
+            research/connective-bulk-evidence-review.json
+            research/connective-payment-readiness-matrix.json
+          if-no-files-found: error
+          retention-days: 14

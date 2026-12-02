@@ -254,6 +254,28 @@ export function restoreCheckoutAttempt(record, bag, mode) {
   return {id:record.id,basket:record.basket,mode:record.mode,quote:resumable?quote:null,resumable};
 }
 
+// Read the existing generated public collection, retaining reviewed product URLs,
+// labels and imagery. Only the authoritative retail manifest supplies price or buyability.
+export function collectionDiscoveryRecords(top,data) {
+  const offers=new Map(data.products.map(p=>[p.sku,p]));
+  const records=new Map();
+  for(const section of top.querySelectorAll("[data-npr-collection-section]")){
+    const category=section.id.startsWith("category-")?section.querySelector(".npr-collection-heading h2")?.textContent?.trim()||"Health & wellbeing":"Health & wellbeing";
+    for(const card of section.querySelectorAll(".npr-card")){
+      const url=card.querySelector("a.npr-card-link")?.getAttribute("href")||"";
+      const match=url.match(/^\/products\/health-and-wellbeing\/(\d{13})\/$/);
+      if(!match)continue;
+      const id="NP-CP-"+match[1],offer=offers.get(id);
+      const name=card.querySelector(".npr-card-copy h3")?.textContent?.trim(),brand=card.querySelector(".npr-card-copy .npr-kicker")?.textContent?.trim();
+      if(!name||!brand||records.has(id))continue;
+      const pack=card.querySelector(".npr-pack-size")?.textContent?.trim()||"";
+      const image=card.querySelector("img")?.getAttribute("src")||"";
+      records.set(id,{id,name,brand,pack,category,group:"Health & wellbeing",image,url,price:offer?publicPrice(offer,data):null,buy:!!offer&&merchantSaleReady(offer,data),offer});
+    }
+  }
+  return [...records.values()];
+}
+
 function runStore(data) {
   // Source-only pages remain visually unchanged until the private AWS ledger
   // returns this exact SKU with a price/fulfilment-approved retail offer.
@@ -264,6 +286,12 @@ function runStore(data) {
   }
   let bag = loadBag(data);
   let approvedRelease = false;
+  let serverRetailRevision = null;
+  let serverShippingMinor = null;
+  const retailRevision = data.retail_price_revision || null;
+  const hasNutraxin = () => bag.some(line => !CP_SKU.test(line.sku));
+  const deliveryMinor = () => hasNutraxin() ? data.provisional_uk_delivery_charge_pence : 0;
+  const retailTermsMatch = () => !hasNutraxin() || (serverRetailRevision === retailRevision && serverShippingMinor === deliveryMinor());
   let confirmedOrder = "";
   let awaitingOrder = "";
   let closedOrder = "";
@@ -293,7 +321,17 @@ function runStore(data) {
   };
   const top = document.querySelector("main");
   if (!top) return;
-  if (pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-slug]")) {
+  const collectionUI=collectionView?top.querySelector("[data-nps-collection-ui]"):null;
+  const collectionRecords=collectionUI?collectionDiscoveryRecords(top,data):[];
+  const sharedCollection=!!collectionUI&&collectionRecords.length>0;
+  if ((pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-slug]")) || sharedCollection) {
+    const initialBrand=sharedCollection?new URLSearchParams(window.location.search).get("brand")||"":"";
+    const brandKey=value=>String(value||"").trim().toLowerCase().replace(/[\s-]+/g,"-");
+    const collectionHeading=sharedCollection?top.querySelector("h1"):null;
+    if(sharedCollection){
+      top.classList.add("np-store","nps-health-store");
+      collectionUI.querySelector("[data-nps-collection-title]").append(collectionHeading);
+    }
     const quick = top.querySelector("[data-nps-quick]");
     const drawer = top.querySelector("[data-nps-bag]");
     const bagLink = top.querySelector("[data-nps-bag-link]");
@@ -361,21 +399,27 @@ function runStore(data) {
     const all=top.querySelector("#nps-all-products"),grid=all.querySelector("[data-nps-all-grid]"),status=all.querySelector("[data-nps-all-status]"),more=all.querySelector("[data-nps-more]");
     const fields=Object.fromEntries([...all.querySelectorAll("[data-nps-filter]")].map(el=>[el.dataset.npsFilter,el]));
     let category="All",limit=12,records=[],catalogueLoaded=false,catalogueLoading=null;
+    let unmatchedBrand=initialBrand;
     const textKey=v=>String(v||"").trim().toLowerCase();
     const format=p=>/spray/i.test(p.pack+" "+p.name)?"Spray":/sachet/i.test(p.pack)?"Sachets":/capsule/i.test(p.pack)?"Capsules":/tablet/i.test(p.pack)?"Tablets":/liquid|ml/i.test(p.pack)?"Liquid":/tea|bags/i.test(p.pack)?"Tea":p.group==="Equipment"?"Equipment":"Other";
     const retailRow=p=>({id:p.sku,name:p.name,brand:p.brand||"Nutraxin",pack:p.pack,category:p.range||"Other",group:p.sku.startsWith("NUT-UK-")?"Nutraxin":"Health & wellbeing",image:p.image,url:productUrl(p),price:publicPrice(p,data),buy:merchantSaleReady(p,data),offer:p});
     const validPath=url=>typeof url==="string"&&url.startsWith("/products/")&&!url.startsWith("//");
-    const validImage=url=>typeof url==="string"&&(/^\/assets\/media\//.test(url)||/^https:\/\/www\.connectivepharma\.com\/userfiles\/images\//.test(url));
+    const validImage=url=>typeof url==="string"&&(/^\/assets\/media\//.test(url)||/^https:\/\/www\.connectivepharma\.com\/userfiles\/images\//.test(url)||/^https:\/\/cdn\.shopify\.com\//.test(url));
     const populate=(key,values)=>{const field=fields[key],prior=field.value;field.replaceChildren(make("option",null,key==="brand"?"All brands":key==="category"?"All categories":"All formats"));field.firstChild.value="";for(const val of [...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b))){const option=make("option",null,val);option.value=val;field.append(option)}field.value=[...field.options].some(o=>o.value===prior)?prior:"";};
     function renderAll(){
       if(!catalogueLoaded)return;
       const words=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const selected=records.filter(p=>(category==="All"||p.group===category||textKey(p.category)===textKey(category))&&(!fields.brand.value||p.brand===fields.brand.value)&&(!fields.category.value||p.category===fields.category.value)&&(!fields.format.value||format(p)===fields.format.value)&&(!fields.availability.value||(fields.availability.value==="buy"?p.buy:!p.buy))&&(!fields.price.value||(p.price!==null&&(fields.price.value==="under"?p.price<2000:fields.price.value==="mid"?p.price>=2000&&p.price<=3500:p.price>3500)))&&words.every(w=>[p.name,p.brand,p.pack,p.category,p.group].join(" ").toLowerCase().includes(w)));
+      const selected=records.filter(p=>(!unmatchedBrand||brandKey(p.brand)===brandKey(unmatchedBrand))&&(category==="All"||p.group===category||textKey(p.category)===textKey(category))&&(!fields.brand.value||p.brand===fields.brand.value)&&(!fields.category.value||p.category===fields.category.value)&&(!fields.format.value||format(p)===fields.format.value)&&(!fields.availability.value||(fields.availability.value==="buy"?p.buy:!p.buy))&&(!fields.price.value||(p.price!==null&&(fields.price.value==="under"?p.price<2000:fields.price.value==="mid"?p.price>=2000&&p.price<=3500:p.price>3500)))&&words.every(w=>[p.name,p.brand,p.pack,p.category,p.group].join(" ").toLowerCase().includes(w)));
       if(fields.sort.value==="low")selected.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
       if(fields.sort.value==="high")selected.sort((a,b)=>(b.price??-1)-(a.price??-1));
       if(fields.sort.value==="name")selected.sort((a,b)=>a.name.localeCompare(b.name));
+      if(sharedCollection&&collectionHeading){
+        const label=fields.brand.value || (unmatchedBrand?"Brand":"");
+        collectionHeading.textContent=label?label+" products.":"Health and wellbeing.";
+      }
       status.textContent=selected.length+" products · Showing "+Math.min(limit,selected.length);
       grid.replaceChildren();
+      if(!selected.length)grid.append(make("p",null,"No products match your filters."));
       for(const p of selected.slice(0,limit)){
         const card=make("article","nps-catalogue-item"),visual=make("div","nps-catalogue-photo");
         if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>visual.replaceChildren(make("span",null,p.brand+" · Image unavailable"));visual.append(img)}else visual.append(make("span",null,p.brand+" · Product reference"));
@@ -387,6 +431,15 @@ function runStore(data) {
     }
     async function loadAll(){
       if(catalogueLoading)return catalogueLoading;
+      if(sharedCollection){
+        records=collectionRecords;
+        const labels=new Map();
+        for(const p of records){const key=brandKey(p.brand);if(!labels.has(key))labels.set(key,p.brand);p.brand=labels.get(key)}
+        populate("brand",records.map(p=>p.brand));populate("category",records.map(p=>p.category));populate("format",records.map(format));
+        const match=[...fields.brand.options].find(o=>o.value&&brandKey(o.value)===brandKey(initialBrand));
+        if(match){fields.brand.value=match.value;unmatchedBrand=""}
+        catalogueLoaded=true;renderAll();return;
+      }
       catalogueLoading=(async()=>{
         const fetchJson=async url=>{const r=await fetch(url,{credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Catalogue unavailable");return r.json()};
         const result=await Promise.allSettled([fetchJson("/assets/data/commerce-marketplace.json"),fetchJson("/assets/data/products-discovery-references.json")]);
@@ -399,17 +452,22 @@ function runStore(data) {
         if(result.some(r=>r.status==="rejected"))status.textContent+=" · Some catalogue collections could not load. Use the collection links above.";
       })();return catalogueLoading;
     }
-    const openAll=()=>{all.hidden=false;top.querySelector("#nps-essentials").hidden=true;void loadAll();renderAll()};
+    const openAll=()=>{all.hidden=false;const featured=top.querySelector("#nps-essentials");if(featured)featured.hidden=true;void loadAll();renderAll()};
     for(const link of top.querySelectorAll('a[href="#nps-essentials"]'))link.addEventListener("click",()=>{all.hidden=true;top.querySelector("#nps-essentials").hidden=false});
     search.hidden=false;
     query.addEventListener("input",()=>{limit=12;openAll()});
     search.querySelector("[data-nps-clear]").onclick=()=>{query.value="";limit=12;openAll();query.focus()};
     for(const tab of top.querySelectorAll("[data-nps-category]"))tab.onclick=()=>{category=tab.dataset.npsCategory;fields.category.value="";limit=12;for(const b of top.querySelectorAll("[data-nps-category]"))b.setAttribute("aria-pressed",String(b===tab));openAll()};
-    for(const field of Object.values(fields))field.onchange=()=>{limit=12;renderAll()};
-    all.querySelector("[data-nps-reset]").onclick=()=>{category="All";query.value="";limit=12;for(const field of Object.values(fields))field.value="";for(const b of top.querySelectorAll("[data-nps-category]"))b.setAttribute("aria-pressed",String(b.dataset.npsCategory==="All"));renderAll()};
+    for(const field of Object.values(fields))field.onchange=()=>{if(field===fields.brand)unmatchedBrand="";limit=12;renderAll()};
+    all.querySelector("[data-nps-reset]").onclick=()=>{category="All";unmatchedBrand="";query.value="";limit=12;for(const field of Object.values(fields))field.value="";for(const b of top.querySelectorAll("[data-nps-category]"))b.setAttribute("aria-pressed",String(b.dataset.npsCategory==="All"));renderAll()};
     more.onclick=()=>{limit+=12;renderAll()};
     for(const link of top.querySelectorAll("[data-nps-shop-all]"))link.addEventListener("click",()=>openAll());
-    if(location.hash==="#nps-all-products")openAll();
+    if(sharedCollection){
+      openAll();
+      for(const child of top.children)if(child!==collectionUI)child.hidden=true;
+      collectionUI.hidden=false;
+      if(location.hash==="#npr-collection-search")query.scrollIntoView({block:"center"});
+    }else if(location.hash==="#nps-all-products")openAll();
     window.addEventListener("storage",e=>{if(e.key===BAG_KEY)refresh();});refresh();
     return;
   }
@@ -606,7 +664,7 @@ function runStore(data) {
           const response = await fetch(CHECKOUT_API_ORIGIN + quotePath, {
             method:"POST", mode:"cors", credentials:"omit",
             headers:quoteHeaders,
-            body:JSON.stringify({lines:bag,promo_code:code}), cache:"no-store"
+            body:JSON.stringify({lines:bag,promo_code:code,retail_price_revision:retailRevision}), cache:"no-store"
           });
           const quote = response.ok ? await response.json() : null;
           if (generation !== promoGeneration) return;
@@ -748,14 +806,13 @@ function runStore(data) {
           (exact || sameProduct || fallback || container.querySelector(".nx-shop-link"))?.focus();
         }
         const subtotalMinor = basketSubtotal(bag, data);
-        const ready = !!(approvedRelease && bag.length > 0 && subtotalMinor !== null && bag.every((line) => merchantSaleReady(productMap.get(line.sku), data)) && !confirmedOrder && !awaitingOrder && !checkoutInFlight && !promoPending && !restoredAttemptBlocked);
+        const ready = !!(approvedRelease && retailTermsMatch() && bag.length > 0 && subtotalMinor !== null && bag.every((line) => merchantSaleReady(productMap.get(line.sku), data)) && !confirmedOrder && !awaitingOrder && !checkoutInFlight && !promoPending && !restoredAttemptBlocked);
         // A public catalogue flag or browser price NEVER authorises a charge; the
         // server independently verifies all release evidence and recalculates totals.
         const indicative = data.price_authority === "owner_authorized_provisional_public_display";
         subtotal.textContent = subtotalMinor === null ? "Pending" : (indicative ? "Guide " : "") + formatGBP(subtotalMinor);
-        const ukDeliveryIncluded = indicative && data.provisional_uk_delivery_charge_pence === 0 &&
-          data.provisional_uk_delivery_cost_seller_funded === true;
-        shipping.textContent = ready ? "Included · UK" : (ukDeliveryIncluded ? "£0.00 · UK only" : "Not confirmed");
+        const delivery = deliveryMinor();
+        shipping.textContent = Number.isSafeInteger(delivery) ? formatGBP(delivery) + " · UK" : "Not confirmed";
         tax.textContent = bag.some(line=>CP_SKU.test(line.sku))?"Applicable UK VAT included":"20% UK VAT included";
         promoSection.hidden = !promoSupported || !approvedRelease || !bag.length || !!confirmedOrder || !!awaitingOrder;
         privileges.hidden = promoSection.hidden || !privilegesSupported;
@@ -776,8 +833,8 @@ function runStore(data) {
         promoApply.textContent = promoPending ? "Checking…" : promoQuote ? "Remove" : "Apply";
         discountRow.hidden = !promoQuote;
         discountAmount.textContent = promoQuote ? "−" + formatGBP(promoQuote.discountGrossMinor) : "";
-        if (promoQuote) subtotal.textContent = formatGBP(promoQuote.originalGrossMinor);
-        grand.textContent = promoQuote ? formatGBP(promoQuote.totalGrossMinor) : subtotalMinor === null ? "Not available" : formatGBP(subtotalMinor);
+        if (promoQuote) subtotal.textContent = formatGBP(promoQuote.originalGrossMinor - (promoQuote.shippingGrossMinor || 0));
+        grand.textContent = promoQuote ? formatGBP(promoQuote.totalGrossMinor) : subtotalMinor === null ? "Not available" : formatGBP(subtotalMinor + delivery);
         const paymentNotice = klarnaCheckoutNotice(ready && !checkoutUncertain);
         klarnaNotice.textContent = paymentNotice;
         klarnaNotice.hidden = !paymentNotice;
@@ -830,7 +887,7 @@ function runStore(data) {
             const target=accountToken?"/account/checkout":"/checkout";
             const response = await fetch(CHECKOUT_API_ORIGIN + target, {
               method: "POST", mode: "cors", credentials: "omit", headers,
-              body: JSON.stringify({ request_id:requestId, lines:bag, accept_terms:true,
+              body: JSON.stringify({ request_id:requestId, lines:bag, accept_terms:true, retail_price_revision:retailRevision,
                 ...(promoQuote ? {promo_code:promoQuote.promotionCode,basket_version:promoQuote.basketVersion} : {}) }), cache: "no-store"
             });
             if (response.status === 401) {
@@ -923,6 +980,8 @@ function runStore(data) {
             {credentials:"omit",cache:"no-store",mode:"cors"});
           const v=r.ok?await r.json():null;
           approvedRelease = v?.checkout_ready === true && v?.payment_collection_active === true && v?.origin === "novapharmhealthcare.com";
+          serverRetailRevision = v?.retail_price_revision || null;
+          serverShippingMinor = v?.nutraxin_shipping_gross_minor ?? 0;
           promoSupported = v?.promotion_preview_supported === true;
           accountPromoSupported = v?.account_promotion_preview_supported === true;
           privilegesSupported = accountPromoSupported && v?.account_privileges_supported === true;
@@ -1001,7 +1060,7 @@ function runStore(data) {
       const footer = make("div", "nx-store-card-footer");
       const priceWrap = make("div");
       const price = make("span", "nx-store-price", productPriceLabel(p, data));
-      const tax = make("p", "nx-store-vat-note", "20% UK VAT included · UK delivery included");
+      const tax = make("p", "nx-store-vat-note", "20% UK VAT included · " + formatGBP(data.provisional_uk_delivery_charge_pence) + " standard UK delivery per order");
       priceWrap.append(price, tax);
       const add = make("button", "nx-store-add", "Add to Bag");
       add.type = "button";
@@ -1032,7 +1091,7 @@ function runStore(data) {
       panel.setAttribute("aria-label", "Nutraxin shopping options");
       panel.append(make("p", "nx-store-kicker", "Nutraxin / Retail"));
       panel.append(make("p", "nx-store-price", productPriceLabel(p, data)));
-      panel.append(make("p", "nx-store-note", "Includes 20% UK VAT. UK delivery is included. Buy securely with Stripe from your Bag."));
+      panel.append(make("p", "nx-store-note", "Includes 20% UK VAT. Standard UK delivery " + formatGBP(data.provisional_uk_delivery_charge_pence) + " per order. Buy securely with Stripe from your Bag."));
       const options = make("div", "nx-store-options");
       const label = make("label", "nx-store-qty-label", "Quantity");
       const quantity = make("select", "nx-store-qty");

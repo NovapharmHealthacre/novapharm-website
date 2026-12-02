@@ -123,7 +123,68 @@ def reconcile(event, stored):
     elif session.get("payment_status") != "unpaid":
         raise ValueError("Unpaid Checkout event contradicts payment status")
     return {"action": action, "sessionId": sid, "attemptId": attempt_id,
-            "orderId": order_id, "eventId": event["id"]}
+            "orderId": order_id, "eventId": event["id"], "amountMinor": amount}
+
+
+RETAIL_ORDER = re.compile(r"^NUT-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+RETAIL_SKU = re.compile(r"^(?:NUT-UK-[A-Z0-9-]{1,80}|NP-CP-(?:[0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14}))$")
+
+
+def fulfilment_manifest(summary, amount):
+    """Reconcile the immutable purchased lines; never assert physical stock."""
+    try:
+        if summary.get("currency") != {"S":"GBP"} or int(attr_value(summary,"totalGrossMinor","N")) != amount:
+            raise ValueError("currency_or_total")
+        shipping = int(attr_value(summary,"shippingGrossMinor","N"))
+        tax = int(attr_value(summary,"taxMinor","N"))
+        net = int(attr_value(summary,"productNetMinor","N"))
+        if min(shipping,tax,net)<0 or net+tax+shipping!=amount:
+            raise ValueError("tax_or_delivery")
+        lines = json.loads(attr_value(summary,"approvedLinesJson"))
+        if not isinstance(lines,list) or not 1<=len(lines)<=20:
+            raise ValueError("line_count")
+        products=[]; seen=set(); delivery=False
+        for line in lines:
+            sku,name,qty,gross=(line[k] for k in ("sku","name","quantity","grossMinor"))
+            if (not isinstance(name,str) or not 3<=len(name)<=120 or any(ord(c)<32 for c in name)
+                or type(qty) is not int or not 1<=qty<=10000 or type(gross) is not int or not 1<=gross<=amount):
+                raise ValueError("line_shape")
+            if sku=="DELIVERY-APPROVED":
+                if delivery or qty!=1 or shipping<=0 or gross!=shipping or name!="Approved delivery and handling":
+                    raise ValueError("delivery_line")
+                delivery=True
+                continue
+            if not isinstance(sku,str) or not RETAIL_SKU.fullmatch(sku) or sku in seen:
+                raise ValueError("sku")
+            if sku.startswith("NP-CP-") and summary.get("ownerCommercialPolicy")!={"S":"multibrand_uk_direct_v1"}:
+                raise ValueError("collection")
+            seen.add(sku)
+            products.append({"sku":sku,"name":name,"quantity":qty,"grossMinor":gross})
+        if not products or delivery!=(shipping>0) or sum(x["grossMinor"] for x in products)+shipping!=amount:
+            raise ValueError("reconciliation")
+        return {"lines":products,"currency":"GBP","totalGrossMinor":amount,
+                "shippingGrossMinor":shipping,"taxMinor":tax}
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return None
+
+
+def retail_fulfilment_write(payment):
+    if payment["action"]!="PAID" or not RETAIL_ORDER.fullmatch(payment["orderId"]):
+        return None
+    order_id=payment["orderId"]
+    summary=ddb.get_item(TableName=LEDGER,Key={"pk":{"S":"ORDER#"+order_id},"sk":{"S":"SUMMARY"}},
+                         ConsistentRead=True).get("Item") or {}
+    if summary.get("ownerCommercialPolicy") not in ({"S":"nutraxin_uk_direct_v1"},{"S":"multibrand_uk_direct_v1"}):
+        return None  # Other channels retain their existing workflows.
+    manifest=fulfilment_manifest(summary,payment["amountMinor"])
+    item={"pk":{"S":"FULFILMENT#RETAIL"},"sk":{"S":"ORDER#"+order_id},
+          "orderId":{"S":order_id},"sourceEventId":{"S":payment["eventId"]},
+          "createdAt":{"N":str(int(time.time()))},"paymentStatus":{"S":"PAID"},
+          "status":{"S":"AWAITING_WAREHOUSE_REVIEW" if manifest else "RECONCILIATION_REQUIRED"},
+          "stockAllocated":{"BOOL":False},"dispatchAuthorised":{"BOOL":False}}
+    if manifest:
+        item["manifestJson"]={"S":json.dumps(manifest,separators=(",",":"))}
+    return {"Put":{"TableName":LEDGER,"Item":item,"ConditionExpression":"attribute_not_exists(pk)"}}
 
 
 def record_once(event, payment):
@@ -163,6 +224,9 @@ def record_once(event, payment):
                   ":event": {"S": payment["eventId"]},
                   ":session": {"S": payment["sessionId"]}}}}
     ]
+    fulfilment=retail_fulfilment_write(payment)
+    if fulfilment is not None:
+        writes.append(fulfilment)
     try:
         ddb.transact_write_items(TransactItems=writes)
         return True
