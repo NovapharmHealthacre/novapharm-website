@@ -30,7 +30,10 @@ export function researchBenchmark(input){
  const seen=new Set(),values=[];
  for(const row of observations){
   if(!row||row.metricId!==metricId||row.unit!==unit||row.period!==period||row.cohortId!==cohortId)throw new TypeError("Incomparable observations");
-  const id=requireId(row.entityId);if(seen.has(id))throw new TypeError("Duplicate entity");seen.add(id);values.push(requireInteger(row.value));
+  const id=requireId(row.entityId);if(seen.has(id))throw new TypeError("Duplicate entity");seen.add(id);const value=requireInteger(row.value);
+  // Half-integer medians must be exactly representable on every client.
+  if(value>4503599627370495)throw new RangeError("Benchmark value exceeds exact median range");
+  values.push(value);
  }
  const common={metricId,unit,period,cohortId,researchOnly:true,productionAccepted:false,decisionAuthority:false};
  if(values.length<5)return Object.freeze({...common,status:"suppressed",sampleSize:null,minimumSample:5,median:null});
