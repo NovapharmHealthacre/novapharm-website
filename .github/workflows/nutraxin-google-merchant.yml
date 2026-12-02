@@ -4,17 +4,26 @@ on:
     paths:
       - "shopping/nutraxin-uk.tsv"
       - "scripts/generate-nutraxin-shopping.mjs"
+      - "scripts/build-nutraxin-openai-feed.mjs"
+      - "scripts/test-nutraxin-openai-feed.mjs"
       - "scripts/test-nutraxin-merchant.mjs"
       - "scripts/verify-nutraxin-merchant-live.mjs"
       - "scripts/audit-nutraxin-21.mjs"
       - "assets/data/nutraxin-gtin-uk.json"
       - ".github/workflows/publish-aws-contact-production.yml"
       - "scripts/build-site.mjs"
+      # Isolated Intelligence design paths are intentionally excluded; shared release changes still require commerce validation.
+      - "scripts/stage-pages-artifact.mjs"
+      - "assets/data/nutraxin-uk-search-intents.json"
       - "products/nutraxin/**"
       - "assets/data/nutraxin-retail-catalogue.json"
       - "docs/nutraxin-product-register.json"
       - ".github/workflows/nutraxin-google-merchant.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
@@ -32,6 +41,10 @@ jobs:
           node scripts/generate-nutraxin-shopping.mjs --check
           node --test scripts/test-nutraxin-merchant.mjs
           node scripts/verify-nutraxin-merchant-live.mjs --local
+      - name: Validate UK ChatGPT merchant candidate without publishing or Ads
+        run: |
+          node --test scripts/test-nutraxin-openai-feed.mjs
+          node scripts/build-nutraxin-openai-feed.mjs --check
       - name: Independent 21-check Nutraxin source audit
         env:
           NUTRAXIN_AUDIT_REPORT: /tmp/nutraxin-source-21.json

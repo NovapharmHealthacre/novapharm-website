@@ -76,6 +76,7 @@ function request(payload = valid, headers = {}) {
   };
 }
 test("reviewed handler equals inline AWS production template", () => {
+  assert.equal(template.Resources.Function.Properties.Runtime, "nodejs24.x");
   assert.equal(template.Resources.Function.Properties.Code.ZipFile, source);
   assert.equal(template.Resources.ContactInbox.Properties.TimeToLiveSpecification.Enabled, true);
   assert.equal(template.Parameters.ContactIntakeEnabled.Default, "false");

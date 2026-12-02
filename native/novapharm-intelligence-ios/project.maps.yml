@@ -1,0 +1,25 @@
+# Explicit Maps SDK compilation candidate. Default project.yml stays offline.
+include:
+  - project.yml
+packages:
+  GoogleMaps:
+    url: https://github.com/googlemaps/ios-maps-sdk
+    exactVersion: 10.0.0
+targets:
+  NovaPharmNative:
+    dependencies:
+      - package: GoogleMaps
+        product: GoogleMaps
+    info:
+      path: MapsConfig/Info.plist
+      properties:
+        CFBundleDisplayName: NovaPharm Intelligence
+        UILaunchScreen: {}
+        NovaAtlasGoogleMapsKey: "$(NOVA_ATLAS_IOS_MAPS_KEY)"
+        LSApplicationQueriesSchemes:
+          - comgooglemaps
+          - googlechromes
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "NO"
+        NOVA_ATLAS_IOS_MAPS_KEY: UNCONFIGURED

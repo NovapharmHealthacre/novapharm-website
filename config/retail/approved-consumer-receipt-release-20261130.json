@@ -1,0 +1,21 @@
+{
+  "schema": "novapharm.consumer-receipt-publication.v1",
+  "approval": "granted",
+  "approvedPr": 1374,
+  "approvedSourceSha": "b80ef793888cca487f86b4cbd0e9a4befebf291b",
+  "scope": "existing-consumer-account-itemised-payment-receipt",
+  "allowExistingRetailReceiptInterface": true,
+  "allowPortalCustomerAccess": false,
+  "allowMedicinesCheckout": false,
+  "allowExternalEmail": false,
+  "allowNewInfrastructure": false,
+  "allowHistoricalOrderReplay": false,
+  "allowRefunds": false,
+  "sourceBlobs": {
+    "assets/js/nutraxin-consumer-account.js": "432b2f1170ea4b7df694459147883a6a130c9a34",
+    "products/nutraxin/account/index.html": "d10f5197470c30ce4994b5825bd5046e7faae7bd",
+    "assets/data/nutraxin-consumer-auth.json": "8ba9254364cc0305d2d8c0f78fb46e6eb4c2dff6",
+    "apps/nutraxin-products-checkout/index.py": "3155e14a34be97856cb329c0fbed1ca2f56bcd90",
+    "apps/nutraxin-payment-notifications/dispatcher.py": "8678e34db1431db6672586f49db2024623d9c6b8"
+  }
+}

@@ -116,7 +116,22 @@ function showOrders(data){
   const guidance=document.createElement("p");guidance.className="nx-order-guidance";guidance.textContent=Object.hasOwn(orderGuidance,o.status)?orderGuidance[o.status]:"Refresh your order history or contact support for help.";
   const copy=document.createElement("button");copy.type="button";copy.className="nx-order-copy";copy.textContent="Copy order reference";
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(o.orderId);status("Order reference copied.");}catch{status("Copy is unavailable. Select the reference above to copy it manually.");}};
-  item.append(name,state,guidance,copy);container.append(item);
+  item.append(name,state,guidance,copy);
+  if(o.status==="PAID"){
+   const r=o.receipt;
+   const detail=document.createElement("details");
+   const heading=document.createElement("summary");heading.textContent="Itemised payment receipt";detail.append(heading);
+   const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(n/100);
+   const valid=r&&r.currency==="GBP"&&Array.isArray(r.lines)&&r.lines.length>0&&r.lines.every(x=>typeof x.name==="string"&&typeof x.sku==="string"&&Number.isSafeInteger(x.quantity)&&x.quantity>0&&Number.isSafeInteger(x.grossMinor)&&x.grossMinor>=0)&&[r.totalGrossMinor,r.shippingGrossMinor,r.taxMinor,r.discountGrossMinor].every(x=>Number.isSafeInteger(x)&&x>=0)&&r.lines.reduce((n,x)=>n+x.grossMinor,0)+r.shippingGrossMinor===r.totalGrossMinor;
+   if(valid){
+    const lines=document.createElement("ul");
+    for(const x of r.lines){const li=document.createElement("li");li.textContent=x.name+" · "+x.sku+" · Qty "+x.quantity+" · "+money(x.grossMinor);lines.append(li)}
+    detail.append(lines);
+    for(const label of ["Delivery: "+money(r.shippingGrossMinor),"VAT included: "+money(r.taxMinor),"Discount included: "+money(r.discountGrossMinor),"Total paid: "+money(r.totalGrossMinor)]){const p=document.createElement("p");p.textContent=label;detail.append(p)}
+   }else{const p=document.createElement("p");p.textContent="Itemised receipt unavailable. Contact customer support with your order reference.";detail.append(p)}
+   item.append(detail);
+  }
+  container.append(item);
  }
  if(!container.children.length){const li=document.createElement("li");li.textContent="No order records could be displayed. Refresh or contact customer support.";container.append(li);
  }
