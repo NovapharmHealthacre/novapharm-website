@@ -141,6 +141,80 @@ try {
   const runtimeOptions = loopback("np_acceptance_runtime", acceptanceEnv.NP_RDS_RUNTIME_PASSWORD);
   await runtimeStage("seed", runtimeOptions, manifest);
   await runtimeStage("readback", runtimeOptions, manifest);
+
+  // Containment feasibility only, on this disposable loopback SQL Express engine.
+  // No RDS connection, real credentials, existing v2 mutation or production acceptance.
+  const containedSource = "np_ci_contained_source";
+  const containedClone = "np_ci_contained_clone";
+  const containedUser = "np_ci_contained_reader";
+  const containedPassword = "Np7!" + randomBytes(24).toString("hex");
+  const backupFile = "/var/opt/mssql/data/np_ci_contained.bak";
+  const connectContained = (dbName, password = containedPassword) =>
+    new sql.ConnectionPool({ ...loopback(containedUser, password, dbName), connectionTimeout: 5000 });
+  async function checkContained(dbName) {
+    const pool = connectContained(dbName);
+    try {
+      await pool.connect();
+      const row = (await pool.request().query(`
+        SELECT DB_NAME() AS db, USER_NAME() AS principal,
+          (SELECT authentication_type_desc FROM sys.database_principals WHERE name = USER_NAME()) AS auth,
+          HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'ALTER ANY USER') AS alterUsers,
+          HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'ALTER ANY ROLE') AS alterRoles,
+          HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CONTROL') AS dbControl,
+          HAS_PERMS_BY_NAME(DB_NAME(), 'DATABASE', 'CREATE TABLE') AS createTable;
+      `)).recordset[0];
+      assert.deepEqual(row, { db: dbName, principal: containedUser, auth: "DATABASE",
+        alterUsers: 0, alterRoles: 0, dbControl: 0, createTable: 0 });
+      assert.equal((await pool.request().query("SELECT payload FROM dbo.np_recovery_fixture WHERE id = 1")).recordset[0].payload, "synthetic-contained-fixture");
+      await assert.rejects(pool.request().query("INSERT INTO dbo.np_recovery_fixture(id,payload) VALUES(2,N'forbidden')"), /permission|denied/i);
+      await assert.rejects(pool.request().query("CREATE TABLE dbo.np_forbidden_ddl(id int)"), /permission|denied/i);
+    } finally { await pool.close(); }
+  }
+  async function rejectedContained(dbName, password) {
+    const pool = connectContained(dbName, password);
+    try { await assert.rejects(pool.connect(), error => error?.code === "ELOGIN"); }
+    finally { await pool.close(); }
+  }
+  try {
+    await master.request().batch("EXEC sp_configure 'contained database authentication', 1; RECONFIGURE;");
+    await master.request().batch("CREATE DATABASE [" + containedSource + "] CONTAINMENT = PARTIAL;");
+    await master.request().batch(`
+      USE [${containedSource}];
+      CREATE USER [${containedUser}] WITH PASSWORD = '${containedPassword}';
+      CREATE TABLE dbo.np_recovery_fixture(id int PRIMARY KEY, payload nvarchar(80) NOT NULL);
+      INSERT INTO dbo.np_recovery_fixture VALUES(1,N'synthetic-contained-fixture');
+      GRANT SELECT ON dbo.np_recovery_fixture TO [${containedUser}];
+    `);
+    const noLogin = async () => {
+      const row = (await master.request().query("SELECT SUSER_ID(N'" + containedUser + "') AS loginId")).recordset[0];
+      assert.equal(row.loginId, null);
+    };
+    await noLogin();
+    await checkContained(containedSource);
+    await rejectedContained("master", containedPassword);
+    await rejectedContained(containedSource, "wrong-" + randomBytes(24).toString("hex"));
+    const files = (await master.request().query("SELECT name,type FROM sys.master_files WHERE database_id = DB_ID(N'" + containedSource + "') ORDER BY type")).recordset;
+    assert.equal(files.length, 2);
+    assert.deepEqual(files.map(f => f.type), [0,1]);
+    // Logical names originate only from this uniquely named CI database.
+    for (const f of files) assert.match(f.name, /^[A-Za-z0-9_]+$/);
+    await master.request().batch("BACKUP DATABASE [" + containedSource + "] TO DISK = N'" + backupFile + "' WITH COPY_ONLY, INIT, CHECKSUM;");
+    await master.request().batch("RESTORE DATABASE [" + containedClone + "] FROM DISK = N'" + backupFile
+      + "' WITH CHECKSUM, MOVE N'" + files[0].name + "' TO N'/var/opt/mssql/data/np_ci_contained_clone.mdf', MOVE N'"
+      + files[1].name + "' TO N'/var/opt/mssql/data/np_ci_contained_clone_log.ldf';");
+    // Admin is used only to provision this disposable CI database, never to read recovered records.
+    await noLogin();
+    await checkContained(containedClone);
+    await rejectedContained("master", containedPassword);
+    await rejectedContained(containedClone, "wrong-" + randomBytes(24).toString("hex"));
+    console.log(JSON.stringify({ status: "passed", containedBackupRestore: true,
+      databaseLocalAuthentication: true, serverLoginAbsent: true, runtimeWriteDenied: true,
+      wrongCatalogDenied: true, wrongPasswordDenied: true, sameDisposableEngine: true,
+      awsPitrVerified: false, productionConnected: false }));
+  } catch {
+    // Suppress driver exceptions that could contain generated credentials.
+    throw new Error("Contained database backup/restore feasibility failed on disposable CI engine");
+  }
   console.log(JSON.stringify({ status: "passed", engine: edition, migrations: expected.length, sessionPersistence: true,
     replayUniqueness: true, rollback: true, auditPersistence: true, runtimeDdlDenied: true, applicationHistoryImmutable: true,
     stagingSqlWorkflowOnLoopback: true, productionConnected: false }));
