@@ -34,7 +34,10 @@ export function normalizeStatisticalRead(plan,raw){
  if(Object.keys(expected).some(k=>expected[k]!==plan[k]))deny();
  let records;
  if(spec.provider==="world-bank"){
-  if(!Array.isArray(raw)||raw.length!==2||Number(raw[0]?.page)!==1||Number(raw[0]?.pages)!==1||!Array.isArray(raw[1])||Number(raw[0]?.total)!==raw[1].length)deny();
+  // Accept only explicit nonnegative integer JSON numbers or canonical decimal strings.
+  // Number(null), Number(true) and Number([]) must never certify paging evidence.
+  const pagingInteger=v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0?v:typeof v==="string"&&/^(?:0|[1-9][0-9]*)$/.test(v)&&Number.isSafeInteger(Number(v))?Number(v):null;
+  if(!Array.isArray(raw)||raw.length!==2||pagingInteger(raw[0]?.page)!==1||pagingInteger(raw[0]?.pages)!==1||!Array.isArray(raw[1])||pagingInteger(raw[0]?.total)!==raw[1].length)deny();
   records=raw[1].map(row=>{
    if(row?.countryiso3code!==plan.iso3||row.indicator?.id!==plan.indicator||typeof row.date!=="string"||!/^\d{4}$/.test(row.date))deny();
    return {year:Number(row.date),value:row.value,low:null,high:null,dimensions:{},status:row.value===null?"missing":"reported"};

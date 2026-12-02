@@ -30,3 +30,14 @@ test("independent rights before transport and recheck after; never publish",asyn
  let n=0;await assert.rejects(createStatisticalReader({authorize:s=>++n===1?grant(s):null,transport,now:()=>at}).read(input));
  await assert.rejects(createStatisticalReader({authorize:grant,transport:()=>new Response("x".repeat(262145),{headers:{"content-type":"application/json"}}),now:()=>at}).read(input));
 });
+
+test("World Bank paging evidence rejects coercible non-integers; valid canonical numbers and strings remain supported",()=>{
+ const rows=fixture[1];
+ assert.equal(normalizeStatisticalRead(plan,[{page:"1",pages:"1",total:"2"},rows]).records.length,2);
+ assert.equal(normalizeStatisticalRead(plan,[{page:1,pages:1,total:0},[]]).records.length,0);
+ for(const v of [true,[1]," 1","01","1.0",null,{},undefined]){
+  assert.throws(()=>normalizeStatisticalRead(plan,[{page:v,pages:1,total:2},rows]));
+  assert.throws(()=>normalizeStatisticalRead(plan,[{page:1,pages:v,total:2},rows]));
+ }
+ for(const v of [null,false,[],""," ","00","0.0",undefined]) assert.throws(()=>normalizeStatisticalRead(plan,[{page:1,pages:1,total:v},[]]));
+});
