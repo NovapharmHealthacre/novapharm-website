@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { calculateResearchBatchCost as cost } from '../src/core/intelligence-research-batch-cost.mjs';
+const reg=JSON.parse(readFileSync(new URL('../docs/intelligence/consulting-capability-register-20261202.json',import.meta.url),'utf8'));
+const audit=JSON.parse(readFileSync(new URL('../docs/intelligence/consulting-feature-audit-20261202.json',import.meta.url),'utf8'));
+test('all 28 sources and 15 dimensions reconcile without promotion',()=>{assert.equal(audit.items.length,28);assert.equal(audit.dimensions.length,15);assert.deepEqual(audit.items.map(x=>x.id),reg.items.map(x=>x.id));for(const [i,x] of audit.items.entries()){assert.equal(x.source,reg.items[i].source);assert.deepEqual(Object.keys(x.assessment),audit.dimensions);assert.equal(x.productionAccepted,false);for(const a of Object.values(x.assessment)){assert.ok(['proposed','public-description','not-disclosed','requires-review'].includes(a.status));assert.ok(a.finding.length>15);}}});
+const row=(id,amountMinor,currency='GBP')=>({id,amountMinor,currency});
+test('batch reconciliation and half-up rounding',()=>{let r=cost({currency:'GBP',components:[row('api',100),row('pack',5)],acceptedUnits:10});assert.equal(r.totalMinor,105);assert.equal(r.unitCostMinorRounded,11);assert.deepEqual(r.exactUnitCostRatio,{numeratorMinor:105,denominatorUnits:10});assert.equal(r.productionAccepted,false);assert.equal(r.decisionAuthority,false);});
+test('invalid, mixed currency and duplicate components fail closed',()=>{for(const components of [[row('a',-1)],[row('a',0.1)],[row('a',1,'USD')],[row('a',1),row('a',2)],[],[row('a',Number.MAX_SAFE_INTEGER),row('b',1)]])assert.throws(()=>cost({currency:'GBP',components,acceptedUnits:10}));for(const acceptedUnits of [0,-1,1.5,NaN])assert.throws(()=>cost({currency:'GBP',components:[row('a',1)],acceptedUnits}));});
+test('zero explicit costs and exact integer range handled',()=>{assert.equal(cost({currency:'GBP',components:[row('a',0)],acceptedUnits:2}).unitCostMinorRounded,0);assert.equal(cost({currency:'GBP',components:[row('a',Number.MAX_SAFE_INTEGER)],acceptedUnits:1}).totalMinor,Number.MAX_SAFE_INTEGER);});

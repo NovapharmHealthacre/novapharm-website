@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-02",
+  "scope": "28 public overview pages; 15 dimensions per page. Public descriptions are not proprietary model documentation. Each assessment is an independent NovaPharm requirement or an explicit evidence gap; no production acceptance.",
+  "dimensions": [
+    "productArchitecture",
+    "features",
+    "methodology",
+    "mathematicalModels",
+    "dataSources",
+    "aiMl",
+    "forecasting",
+    "benchmarking",
+    "visualisation",
+    "decisionWorkflow",
+    "automation",
+    "reporting",
+    "enterpriseIntegration",
+    "securityGovernance",
+    "outcomes"
+  ],
+  "items": [
+    {
+      "id": "tech-ai",
+      "source": "https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "NOVA / PANDORA within canonical workspace API: decision-workspace, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Strategy, technical delivery and organisational change; growth, AI and technology capability portfolio"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Architecture decision records and measurable initiative gates"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Architecture decision records and measurable initiative gates"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Service inventory, owner, cost, risk and baseline KPIs"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Architecture decision records and measurable initiative gates"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Architecture dependency map and outcome scorecard"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Architecture ADR, measurable outcome and secure deployment evidence"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Outcome attainment and release acceptance"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Architecture ADR, measurable outcome and secure deployment evidence; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Outcome attainment and release acceptance; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "solutions",
+      "source": "https://www.mckinsey.com/solutions",
+      "workspaceSlugs": [
+        "portfolio",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Medicines Terminal within canonical workspace API: portfolio, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Software, analytical data products and capability-building tools"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Reusable evidence and service contracts with an entitlement-aware directory"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Reusable evidence and service contracts with an entitlement-aware directory"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Module ID, API contract, entitlement, owner and evidence receipt"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Reusable evidence and service contracts with an entitlement-aware directory"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Capability matrix and drill-down"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Canonical entitlement-aware capability directory and module ownership"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reused services and independently accepted modules"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Canonical entitlement-aware capability directory and module ownership; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reused services and independently accepted modules; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "horizon",
+      "source": "https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-launches-its-new-product-suite-to-help-clients-scale-ai",
+      "workspaceSlugs": [
+        "evidence",
+        "forecasts",
+        "signals",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "NOVA / PANDORA within canonical workspace API: evidence, forecasts, signals, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Reusable AI components, data quality, model promotion and monitoring"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Versioned model registry and promotion gates; drift and regression tests"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Versioned model registry and promotion gates; drift and regression tests"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Dataset hash, model version, training cutoff, evaluation results and monitoring metrics"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Versioned model registry and promotion gates; drift and regression tests"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Model lineage graph and drift chart"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Versioned data and model lineage, evaluation, drift monitoring and rollback"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reproducible model promotion and rollback"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Versioned data and model lineage, evaluation, drift monitoring and rollback; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reproducible model promotion and rollback; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "quantumblack",
+      "source": "https://www.mckinsey.com/capabilities/quantumblack/how-we-help-clients",
+      "workspaceSlugs": [
+        "evidence",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "NOVA within canonical workspace API: evidence, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Hybrid human-machine intelligence, applied AI and experimentation"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Cited retrieval, expert review and abstention; offline adversarial evaluation"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Cited retrieval, expert review and abstention; offline adversarial evaluation"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Approved documents, citation spans, model/prompt versions and reviewer decisions"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Cited retrieval, expert review and abstention; offline adversarial evaluation"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Evidence panel, citation drill-down and evaluation dashboard"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Cited retrieval, abstention, adversarial evaluation, human sign-off"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Citation correctness and abstention calibration"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Cited retrieval, abstention, adversarial evaluation, human sign-off; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Citation correctness and abstention calibration; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "periscope",
+      "source": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/solutions/periscope/overview",
+      "workspaceSlugs": [
+        "pricing-reimbursement",
+        "market-structure",
+        "portfolio"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Commercial intelligence within canonical workspace API: pricing-reimbursement, market-structure, portfolio"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Tenant-specific pricing, lawful market signals and client-controlled decisions"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Pack-normalised price comparisons and constrained margin scenarios; no cross-tenant training"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Pack-normalised price comparisons and constrained margin scenarios; no cross-tenant training"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Licensed price observations, pack sizes, costs, discounts, channel and date"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Pack-normalised price comparisons and constrained margin scenarios; no cross-tenant training"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Price waterfall, margin sensitivity and peer distribution"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Licensed price, volume and channel observations; margin and price constraints"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Contribution margin and valid price coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Licensed price, volume and channel observations; margin and price constraints; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Contribution margin and valid price coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "spendscape",
+      "source": "https://www.mckinsey.com/solutions/spend-analytics-software/overview",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "tender-intelligence",
+        "private-commercial"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence within canonical workspace API: supply-intelligence, tender-intelligence, private-commercial"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Spend consolidation, standardisation, supplier performance, risk and AI-assisted exploration"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Reconciled spend cube, supplier concentration and category variance"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Reconciled spend cube, supplier concentration and category variance"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Tenant-authorised invoice lines, PO IDs, supplier IDs, taxonomy and currency"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Reconciled spend cube, supplier concentration and category variance"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Spend waterfall, Pareto chart and supplier heatmap"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Tenant-approved invoice and purchase-order data, taxonomy and reconciliation"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciliation accuracy and evidenced savings"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Tenant-approved invoice and purchase-order data, taxonomy and reconciliation; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciliation accuracy and evidenced savings; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "acre",
+      "source": "https://www.mckinsey.com/industries/agriculture/how-we-help-clients/acre",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "geography",
+        "forecasts"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence / Atlas within canonical workspace API: supply-intelligence, geography, forecasts"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Value-chain analytics, predictive models and geospatial expansion"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "API/excipient origin exposure and scenario-based procurement risk"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: API/excipient origin exposure and scenario-based procurement risk"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Input origin, manufacturer, lot or period, supply capacity and terms"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: API/excipient origin exposure and scenario-based procurement risk"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Value-chain graph and origin concentration map"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Verified API/excipient origins, scenario assumptions, no inferred inventories"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Origin traceability and exposure coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Verified API/excipient origins, scenario assumptions, no inferred inventories; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Origin traceability and exposure coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "future-mobility",
+      "source": "https://www.mckinsey.com/features/mckinsey-center-for-future-mobility/overview",
+      "workspaceSlugs": [
+        "geography",
+        "forecasts",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Atlas within canonical workspace API: geography, forecasts, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Integrated scenarios on transport technology, costs and sustainability"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Cold-chain route and modality scenario comparisons; no route operational changes"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Cold-chain route and modality scenario comparisons; no route operational changes"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Distance, lead time, temperature requirements, carrier cost and emissions factors"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Cold-chain route and modality scenario comparisons; no route operational changes"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Scenario comparison and route-risk map"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Source-linked transport assumptions, scenario uncertainty and time horizon"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Cost and service risk under stated scenarios"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Source-linked transport assumptions, scenario uncertainty and time horizon; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Cost and service risk under stated scenarios; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "finalta",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/finalta/overview",
+      "workspaceSlugs": [
+        "market-structure",
+        "geography",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Benchmarking within canonical workspace API: market-structure, geography, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Verified like-for-like peer data, best-practice comparisons and performance targets"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Cohort-normalised benchmark distributions, minimum sample and suppression"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Cohort-normalised benchmark distributions, minimum sample and suppression"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Consented peer observations, definitions, time periods and cohort criteria"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Cohort-normalised benchmark distributions, minimum sample and suppression"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Percentile bands and benchmark gap plot"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Consented comparable cohorts, denominators, suppression and period rules"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Comparable KPI gaps with sample sizes"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Consented comparable cohorts, denominators, suppression and period rules; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Comparable KPI gaps with sample sizes; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "finlab",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/finlab",
+      "workspaceSlugs": [
+        "capital-intelligence",
+        "signals",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "NOVA / Nova ML within canonical workspace API: capital-intelligence, signals, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Custom statistical and ML models, operational analytics and visualisation"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Offline anomaly detection using temporal split and calibrated thresholds"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Offline anomaly detection using temporal split and calibrated thresholds"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Versioned market/operations observations, labels, cutoff and review outcomes"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Offline anomaly detection using temporal split and calibrated thresholds"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Anomaly timeline and precision-recall plot"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Reviewed models, backtests, false positive measures and versioned inputs"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; False-positive rate and validated detection coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Reviewed models, backtests, false positive measures and versioned inputs; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "False-positive rate and validated detection coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "gci",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/gci-analytics/overview",
+      "workspaceSlugs": [
+        "private-commercial",
+        "portfolio",
+        "signals"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Commercial intelligence within canonical workspace API: private-commercial, portfolio, signals"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Portfolio benchmarking, customer lifecycle, cross-sell and retention analytics"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Tenant-owned B2B lifecycle cohort analysis and independent human review"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Tenant-owned B2B lifecycle cohort analysis and independent human review"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Account IDs, contract dates, orders, consent and renewal outcomes"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Tenant-owned B2B lifecycle cohort analysis and independent human review"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Lifecycle cohort and opportunity matrix"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Tenant-scoped lawful account data; no patient profiling"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Retention and validated B2B opportunity coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Tenant-scoped lawful account data; no patient profiling; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Retention and validated B2B opportunity coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "payments-map",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/gci-analytics/our-offerings/global-payments-map",
+      "workspaceSlugs": [
+        "geography",
+        "pricing-reimbursement",
+        "observed-market"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Atlas within canonical workspace API: geography, pricing-reimbursement, observed-market"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Granular products, value and volume metrics, historical series and forecast views"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Country-channel medicine market value and volume cube with compatible denominators and explicit FX"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Country-channel medicine market value and volume cube with compatible denominators and explicit FX"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Jurisdiction, product, channel, period, value, volume, currency, source rights"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Country-channel medicine market value and volume cube with compatible denominators and explicit FX"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Choropleth, trend chart and geography drill-down"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Comparable geographic measures, FX, volume and channel metadata; missing-data legend"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Comparable observation coverage and revision traceability"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Comparable geographic measures, FX, volume and channel metadata; missing-data legend; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Comparable observation coverage and revision traceability; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "panorama",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/panorama/overview",
+      "workspaceSlugs": [
+        "market-structure",
+        "forecasts",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Market intelligence within canonical workspace API: market-structure, forecasts, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Market sizing, segment/geography projections, strategy validation and partnerships"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Transparent TAM/SAM/SOM scenarios with no invented market denominators"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Transparent TAM/SAM/SOM scenarios with no invented market denominators"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Rights-approved sales universe, segment, geography, access and assumptions"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Transparent TAM/SAM/SOM scenarios with no invented market denominators"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Opportunity matrix and scenario fan"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Rights-approved denominator and scenario assumptions; TAM/SAM/SOM methodology"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciled market estimates and sensitivity"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Rights-approved denominator and scenario assumptions; TAM/SAM/SOM methodology; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciled market estimates and sensitivity; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "performance-lens",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/performance-lens/overview",
+      "workspaceSlugs": [
+        "portfolio",
+        "capital-intelligence",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Benchmarking within canonical workspace API: portfolio, capital-intelligence, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Customer experience surveys, economic benchmarks and granular growth data"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Peer comparison and portfolio growth cube; survey cohort disclosure"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Peer comparison and portfolio growth cube; survey cohort disclosure"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Consented peer KPIs, product segments, dated revenue and survey metadata"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Peer comparison and portfolio growth cube; survey cohort disclosure"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Growth-profitability matrix and quartile bands"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Peer-normalized KPI definitions, as-of timestamps and comparable samples"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Validated benchmark and growth coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Peer-normalized KPI definitions, as-of timestamps and comparable samples; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Validated benchmark and growth coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "healthcare-analytics",
+      "source": "https://www.mckinsey.com/industries/healthcare/how-we-help-clients/healthcare-analytics/overview",
+      "workspaceSlugs": [
+        "geography",
+        "observed-market",
+        "market-structure",
+        "evidence"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Atlas / Medicines Terminal within canonical workspace API: geography, observed-market, market-structure, evidence"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Care value, provider efficiency and healthcare workflow analytics"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Aggregate institution profiles, access and risk-adjusted comparisons only when supported"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Aggregate institution profiles, access and risk-adjusted comparisons only when supported"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Lawful aggregate provider activity, population, case mix, geography and period"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Aggregate institution profiles, access and risk-adjusted comparisons only when supported"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Institution profile and access-gap map"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Lawful aggregate source data, comparable measures, no patient-level claims or clinical advice"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Data coverage and valid comparable access measures"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Lawful aggregate source data, comparable measures, no patient-level claims or clinical advice; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Data coverage and valid comparable access measures; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "minelens",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/minelens/overview",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence within canonical workspace API: supply-intelligence, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Site labour, cost and equipment productivity with peer comparisons"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Pharmaceutical site throughput, yield and labour productivity benchmark"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Pharmaceutical site throughput, yield and labour productivity benchmark"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Consented site records, accepted batch output, hours, downtime and costs"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Pharmaceutical site throughput, yield and labour productivity benchmark"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Throughput-cost scatter and gap waterfall"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Verified site data, normalized unit costs and throughput"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Accepted output per hour and comparable cost per unit"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Verified site data, normalized unit costs and throughput; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Accepted output per hour and comparable cost per unit; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "minespans",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/minespans/overview",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "forecasts",
+        "geography"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence / Atlas within canonical workspace API: supply-intelligence, forecasts, geography"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Asset-level supply/demand forecasts, cost and emissions curves"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Approved product/site capacity model, scenario balance and cost curve"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Approved product/site capacity model, scenario balance and cost curve"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Verified site capacity, product grade, yield, demand, cost and emissions boundary"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Approved product/site capacity model, scenario balance and cost curve"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Merit-order cost curve and balance scenarios"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Verified site/product capacity and transparent cost curve methodology"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Capacity coverage and forecast error"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Verified site/product capacity and transparent cost curve methodology; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Capacity coverage and forecast error; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "optimusai",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/optimusai",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "signals",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "NOVA / PANDORA within canonical workspace API: supply-intelligence, signals, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Complex processing optimisation across variables, using scientific and operational expertise"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Offline constrained process analysis; QA approval before any GMP action"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Offline constrained process analysis; QA approval before any GMP action"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Permitted historical process variables, quality specifications and deviations"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Offline constrained process analysis; QA approval before any GMP action"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Process tradeoff plot and validation residuals"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Validated permitted process data, offline model evaluation, no automated GMP changes"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Validated quality-constrained process improvement"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Validated permitted process data, offline model evaluation, no automated GMP changes; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Validated quality-constrained process improvement; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "steellens",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/steel-lens",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "portfolio",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Benchmarking within canonical workspace API: supply-intelligence, portfolio, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Operational benchmarks linked to financial outcomes and opportunity prioritisation"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Yield, throughput and unit-cost bridge to contribution margin"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Yield, throughput and unit-cost bridge to contribution margin"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Comparable site metrics, accepted output, product mix and cost categories"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Yield, throughput and unit-cost bridge to contribution margin"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Cost bridge and peer distribution"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Comparable plant metrics, cost bases and explicit exclusions"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciled productivity and margin impact"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Comparable plant metrics, cost bases and explicit exclusions; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciled productivity and margin impact; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "energy",
+      "source": "https://www.mckinsey.com/industries/oil-and-gas/how-we-help-clients/energy-solutions/overview",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "forecasts",
+        "signals"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Risk intelligence within canonical workspace API: supply-intelligence, forecasts, signals"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Market intelligence and operating efficiency through energy analytics"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Input, power and freight exposure scenarios with stress tests"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Input, power and freight exposure scenarios with stress tests"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Source-dated energy, freight and FX series; exposure amounts"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Input, power and freight exposure scenarios with stress tests"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Exposure waterfall and stress scenario chart"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Source-dated commodity/freight data and stress-test assumptions"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Sensitivity and timestamp coverage"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Source-dated commodity/freight data and stress-test assumptions; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Sensitivity and timestamp coverage; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "beacon",
+      "source": "https://www.mckinsey.com/capabilities/business-building/solutions/beacon",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "portfolio",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "PANDORA within canonical workspace API: decision-workspace, portfolio, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Structured venture ideation, market sizing, evidence validation and business cases"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Evidence-linked hypotheses and approval gates; synthetic personas labelled hypothetical"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Evidence-linked hypotheses and approval gates; synthetic personas labelled hypothetical"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Market evidence, assumption ledger, alternatives, reviewer and initiative outcome"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Evidence-linked hypotheses and approval gates; synthetic personas labelled hypothetical"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Opportunity funnel and stage-gate register"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Evidence-linked hypothesis, alternatives, stage approval and outcome measure"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Validated hypotheses and measured outcomes"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Evidence-linked hypothesis, alternatives, stage approval and outcome measure; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Validated hypotheses and measured outcomes; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "customerone",
+      "source": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/solutions/customerone/overview",
+      "workspaceSlugs": [
+        "private-commercial",
+        "portfolio",
+        "pricing-reimbursement"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Commercial intelligence within canonical workspace API: private-commercial, portfolio, pricing-reimbursement"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Customer lifetime value, sales growth, pricing and hybrid decision-making"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Lawful B2B cohort retention and account-level value scenarios"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Lawful B2B cohort retention and account-level value scenarios"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Tenant-approved account/transaction data, purpose and consent where needed"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Lawful B2B cohort retention and account-level value scenarios"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Retention cohort and value waterfall"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Lawful tenant-owned B2B account records, access and consent controls"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Measured retention and account contribution"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Lawful tenant-owned B2B account records, access and consent controls; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Measured retention and account contribution; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "cleansheet",
+      "source": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/cleansheet",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "pricing-reimbursement",
+        "decision-workspace"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence within canonical workspace API: supply-intelligence, pricing-reimbursement, decision-workspace"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Component-level design, cost and carbon estimates; manufacturing/pharma calculation engines"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Integer minor-unit batch cost and accepted-unit allocation; extend later to parametric BOM"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Integer minor-unit batch cost and accepted-unit allocation; extend later to parametric BOM"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Explicit currency, component batch costs, accepted units, source and timestamp"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Integer minor-unit batch cost and accepted-unit allocation; extend later to parametric BOM"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Component cost breakdown and yield sensitivity"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Costed BOM, currency, batch size, yields, transport and uncertainty"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciled batch total and unit-cost rounding"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Costed BOM, currency, batch size, yields, transport and uncertainty; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciled batch total and unit-cost rounding; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "rd-benchmarking",
+      "source": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/product-development-procurement/r-and-d-advanced-hardware-benchmarking",
+      "workspaceSlugs": [
+        "biotech-intelligence",
+        "capital-intelligence",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Biotech intelligence within canonical workspace API: biotech-intelligence, capital-intelligence, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Parametric and ML-based complexity-driven development expenditure targets"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Comparable development-stage cost and duration benchmark with temporal validation"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Comparable development-stage cost and duration benchmark with temporal validation"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Stage, complexity drivers, spend, milestone dates and cohort rights"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Comparable development-stage cost and duration benchmark with temporal validation"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Cost versus complexity scatter and milestone ranges"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Comparable stages, cohorts, attrition and rights-approved research"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Out-of-sample error and stage comparability"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Comparable stages, cohorts, attrition and rights-approved research; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Out-of-sample error and stage comparability; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "orgsolutions",
+      "source": "https://www.mckinsey.com/solutions/orgsolutions/overview",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "PANDORA / Enterprise bridge within canonical workspace API: decision-workspace, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Organisation health, organisational design and people analytics"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Aggregate programme/team metrics; no individual employment decision engine"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Aggregate programme/team metrics; no individual employment decision engine"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Tenant-approved team aggregates, period, role and survey consent"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Aggregate programme/team metrics; no individual employment decision engine"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Organisational KPI scorecard and initiative map"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Role-scoped aggregate measures; no employment decisions from models"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Aggregate improvement and privacy suppression"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Role-scoped aggregate measures; no employment decisions from models; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Aggregate improvement and privacy suppression; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "c-insights",
+      "source": "https://www.mckinsey.com/capabilities/risk-and-resilience/how-we-help-clients/c-insights",
+      "workspaceSlugs": [
+        "capital-intelligence",
+        "private-commercial",
+        "signals"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Risk intelligence within canonical workspace API: capital-intelligence, private-commercial, signals"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Integrated financial/operational indicators, loss mitigation experiments and analytical models"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "B2B receivables aging and monitored exposure; no automated adverse decision"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: B2B receivables aging and monitored exposure; no automated adverse decision"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Approved invoice dates, balances, receipts, payment terms and reviewer"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: B2B receivables aging and monitored exposure; no automated adverse decision"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Aging buckets and exposure trend"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Approved credit and payment inputs, human review, no automated adverse decisions"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciled overdue balance and reviewed risk cases"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Approved credit and payment inputs, human review, no automated adverse decisions; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciled overdue balance and reviewed risk cases; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "catalyst-zero",
+      "source": "https://www.mckinsey.com/capabilities/sustainability/how-we-help-clients/catalyst-zero",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "geography",
+        "reports"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "Supply intelligence / Atlas within canonical workspace API: supply-intelligence, geography, reports"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Carbon targets, value-chain simulation and emissions abatement planning"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Scope-specific inventory and scenario cost per tonne, avoiding double counting"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Scope-specific inventory and scenario cost per tonne, avoiding double counting"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Activity amounts, approved factors, scope, boundary, period and factor version"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Scope-specific inventory and scenario cost per tonne, avoiding double counting"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Emissions waterfall and abatement cost curve"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Scope 1/2/3 boundary, factors, baseline and no fabricated emissions"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Reconciled emissions and verified reduction"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Scope 1/2/3 boundary, factors, baseline and no fabricated emissions; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Reconciled emissions and verified reduction; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    },
+    {
+      "id": "wave",
+      "source": "https://www.mckinsey.com/capabilities/transformation/how-we-help-clients/wave/overview",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports",
+        "alerts"
+      ],
+      "assessment": {
+        "productArchitecture": {
+          "status": "proposed",
+          "finding": "PANDORA / Control Centre within canonical workspace API: decision-workspace, reports, alerts"
+        },
+        "features": {
+          "status": "public-description",
+          "finding": "Initiatives, milestones, KPIs, value prioritisation and progress workflows"
+        },
+        "methodology": {
+          "status": "proposed",
+          "finding": "Evidence-backed initiative state transitions; baseline versus actual value"
+        },
+        "mathematicalModels": {
+          "status": "not-disclosed",
+          "finding": "Exact proprietary equations and calibration not established from overview; independently specify and test: Evidence-backed initiative state transitions; baseline versus actual value"
+        },
+        "dataSources": {
+          "status": "proposed",
+          "finding": "Initiative ID, owner, due date, evidence receipt, baseline and measured outcome"
+        },
+        "aiMl": {
+          "status": "requires-review",
+          "finding": "Where applicable, assess whether a model is needed; require approved inputs, model version, baseline, error and abstention before inference: Evidence-backed initiative state transitions; baseline versus actual value"
+        },
+        "forecasting": {
+          "status": "requires-review",
+          "finding": "Only for time-dependent outputs; require as-of cutoff, temporal holdout and uncertainty; otherwise record not applicable."
+        },
+        "benchmarking": {
+          "status": "requires-review",
+          "finding": "Only for peer comparisons; define cohort, units, denominator, sample and suppression; otherwise record not applicable."
+        },
+        "visualisation": {
+          "status": "proposed",
+          "finding": "Milestone dashboard and value bridge"
+        },
+        "decisionWorkflow": {
+          "status": "proposed",
+          "finding": "Evidence-linked recommendation with alternatives and authorised human approval; Immutable milestone evidence, baseline vs actual, accountable human owners"
+        },
+        "automation": {
+          "status": "proposed",
+          "finding": "Idempotent read-only refresh with stale/missing-data states; no automatic regulated, pricing or production decision."
+        },
+        "reporting": {
+          "status": "proposed",
+          "finding": "Export versioned observations and assumptions with source rights, timestamp, units and evidence manifest; Verified completion and realised versus planned value"
+        },
+        "enterpriseIntegration": {
+          "status": "proposed",
+          "finding": "Shared tenant API and canonical route mapping; protected web/iOS/Android clients use the same contract; public website discovery only."
+        },
+        "securityGovernance": {
+          "status": "proposed",
+          "finding": "Immutable milestone evidence, baseline vs actual, accountable human owners; tenant isolation and rights/revocation checks required."
+        },
+        "outcomes": {
+          "status": "proposed",
+          "finding": "Verified completion and realised versus planned value; establish baseline and actual evidence; no imported vendor performance claims."
+        }
+      },
+      "productionAccepted": false
+    }
+  ]
+}
