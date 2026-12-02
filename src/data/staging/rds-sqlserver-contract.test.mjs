@@ -124,8 +124,8 @@ test("independent guard is time-bounded to named acceptance and restore resource
   const { Resources } = cleanupTemplate(cleanupStart, now);
   for (const id of ["WorkloadDeletion", "RestoreDeletion", "PilotDeletion", "EndpointDeletion"]) {
     const p = Resources[id].Properties;
-    assert.equal(p.StartDate, cleanupStart);
-    assert.equal(p.EndDate, "2026-12-01T20:23:15Z");
+    assert.equal(p.StartDate, new Date(cleanupStart).toISOString());
+    assert.equal(p.EndDate, "2026-12-01T20:23:15.000Z");
     assert.equal(p.State, "ENABLED");
   }
   assert.deepEqual(JSON.parse(Resources.WorkloadDeletion.Properties.Target.Input), { StackName: acceptanceStackName });
