@@ -515,7 +515,7 @@
       "name": "Nutraxin Gold Quality Collagen",
       "packSize": "30 tablets",
       "dosageForm": "tablet",
-      "servingText": "Catalogue states per serving",
+      "servingText": "Both publishers declare per tablet; actual UK label required",
       "formulation": [
         {
           "name": "Hydrolysed collagen",
@@ -552,7 +552,7 @@
       "imageSha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
       "altText": "Nutraxin Gold Quality Collagen box and 30-tablet bottle",
       "notes": [
-        "Original owner catalogue transcribed bromelain as 50 µg. Nutraxin UK's Gold Quality Collagen Tablets publisher page specifies 50 mg per tablet. Public publisher-observed unit corrected on 11 November 2026; exact marketed pack label remains unverified."
+        "Original owner catalogue transcribed bromelain as 50 µg. Nutraxin UK's Gold Quality Collagen Tablets publisher page specifies 50 mg per tablet. Public publisher-observed unit corrected on 11 November 2026; exact marketed pack label remains unverified. Both official Nutraxin publishers corroborate all seven active quantities per tablet but do not specify collagen species or types. Exact-GTIN retailer listings conflict: one identifies bovine collagen while another identifies fish-derived collagen and gives inconsistent active amounts. Do not infer bovine, marine, collagen types I/III, fish-free or halal status. Confirm animal-source and allergen specification, actual UK label and batch before sale. Do not rely on publisher free-from statements. Biotin may interfere with some laboratory tests; tell healthcare professionals about biotin use before testing. Review bromelain and resveratrol suitability with a pharmacist or doctor if taking medicines."
       ]
     },
     {
