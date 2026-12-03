@@ -22,7 +22,10 @@ for (const route of ["/products/nutraxin/","/products/health-and-wellbeing/","/p
   if (!main.includes('href="'+route+'"') || !existsSync(path.join(root,route.slice(1),"index.html"))) throw new Error("Missing Products destination: "+route);
 }
 if (!main.includes("data-nps-quick") || !main.includes("data-nps-bag-items") || !main.includes('href="/products/nutraxin/bag/"') || !html.includes("nutraxin-retail-store.js")) throw new Error("Shared shopping journey missing.");
-const merchandiseMarkup=main.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,"");
+const approvedDelivery=JSON.parse(readFileSync(path.join(root,"config/retail/approved-nutraxin-reprice-release-20261127.json"),"utf8"));
+if(approvedDelivery.approval!=="granted" || !Number.isSafeInteger(approvedDelivery.deliveryGrossPence) || approvedDelivery.deliveryGrossPence<0) throw Error("Approved delivery schedule missing");
+const deliveryDisclosure='<a href="/legal/returns/" data-nutraxin-delivery-disclosure>Standard UK delivery for Nutraxin is £'+(approvedDelivery.deliveryGrossPence/100).toFixed(2)+' per eligible order.</a>';
+const merchandiseMarkup=main.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,"").replace(deliveryDisclosure,"");
 if (/[£€$]\s*\d|add to cart|buy now/i.test(merchandiseMarkup)) throw new Error("Products page exposes ungoverned static ecommerce or price content.");
 
 const register = JSON.parse(readFileSync(path.join(root, "docs/nutraxin-product-register.json"), "utf8"));

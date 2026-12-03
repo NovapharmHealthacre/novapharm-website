@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { merchantSaleReady } from "../assets/js/nutraxin-retail-store.js";
+import { nutraxinDeliveryDisclosure } from "./nutraxin-delivery-disclosure.mjs";
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const catalogue = JSON.parse(read("assets/data/nutraxin-retail-catalogue.json"));
 const registered = JSON.parse(read("docs/nutraxin-product-register.json"));
@@ -17,6 +18,30 @@ const gtinBySku = new Map(ukGtins.products.map(row => [row.sku, row]));
 const lines = read("shopping/nutraxin-uk.tsv").replace(/\n$/, "").split("\n");
 const heads = lines[0].split("\t");
 const parsed = lines.slice(1).map(line => Object.fromEntries(line.split("\t").map((value, i) => [heads[i], value])));
+
+test("Products, general terms, specific returns policy and Nutraxin collection agree before checkout", () => {
+  const fee = "£" + (catalogue.provisional_uk_delivery_charge_pence / 100).toFixed(2);
+  for (const path of ["products/index.html", "legal/terms/index.html", "legal/returns/index.html", "products/nutraxin/index.html"]) {
+    const html = read(path);
+    assert.ok(html.includes(fee), path + " must disclose the approved per-order delivery fee");
+    assert.doesNotMatch(html, /standard UK delivery (?:is )?included|__NUTRAXIN_DELIVERY_DISCLOSURE__/i, path);
+  }
+  const terms = read("legal/terms/index.html");
+  assert.match(terms, /For new orders: [\s\S]*?href="\/legal\/returns\/"[\s\S]*?does not change the terms of orders already placed/);
+  const collection = read("products/nutraxin/index.html");
+  const nav = collection.match(/<section[^>]*data-nutraxin-category-navigation="true"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(nav);
+  assert.ok(collection.indexOf(nav) < collection.indexOf('id="nx-range-overview"'));
+  const {categories} = JSON.parse(read("assets/data/nutraxin-uk-category-intents.json"));
+  for (const {slug} of categories) {
+    assert.ok(nav.includes('href="/products/nutraxin/' + slug + '/"'));
+    const html = read("products/nutraxin/" + slug + "/index.html");
+    const disclosure = html.match(/<p data-nutraxin-delivery-disclosure>[\s\S]*?<\/p>/)?.[0];
+    assert.ok(disclosure?.includes(nutraxinDeliveryDisclosure));
+    assert.ok(disclosure.includes('href="/legal/returns/"'));
+    assert.ok(html.indexOf(disclosure) < html.indexOf('class="nx-category-grid"'));
+  }
+});
 test("19 product URLs, approved prices and availability match Merchant feed and Product offers", () => {
   assert.equal(parsed.length, 19);
   assert.equal(new Set(parsed.map(x => x.id)).size, 19);
@@ -59,6 +84,9 @@ test("19 product URLs, approved prices and availability match Merchant feed and 
     assert(!(schema.additionalProperty || []).some(v => v.name === "Public status"),
       "The Product Offer must not contradict an old unavailability note");
     assert.equal(schema.description, item.description, "Feed/Product structured description drift");
+    const total = ((product.retail_price_pence + catalogue.provisional_uk_delivery_charge_pence) / 100).toFixed(2);
+    assert.ok(html.includes('data-nutraxin-delivered-total>£' + total +
+      ' <small>total for one pack with standard UK delivery</small>'));
     assert.equal(schema.image, item.image_link, "Feed image must equal Product JSON-LD image");
     const pageImagePath = new URL(item.image_link).pathname;
     assert(html.includes('src="' + pageImagePath + '"'),
