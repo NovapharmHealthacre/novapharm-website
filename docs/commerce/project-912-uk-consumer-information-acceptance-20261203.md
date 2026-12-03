@@ -1,0 +1,36 @@
+# Project 912 — mandatory UK consumer-information acceptance register
+
+Review date: 2026-12-03. Exact evidence candidate #1475: b9111f380ec7c23b9449d876180b15cab555d034. This register is an evidence-gap assessment, not legal or clinical approval. No new product information or claims are published by this document. All nineteen individual audits were reviewed; none establishes complete final UK consumer information for the exact sellable pack. Owner stock declaration is separate from product safety.
+
+| GTIN | Product | Evidence audit | Specific unresolved evidence | Decision |
+|---|---|---|---|---|
+| 8680512613152 | Vitamin D3 tablets | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-d3-audit-20261202.md) | Lactose discrepancy / full ingredients and allergen confirmation | HOLD |
+| 8680512633167 | Vitamin D3 spray | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-d3-spray-audit-20261202.md) | Labelled portion, excipients and age suitability | HOLD |
+| 8680512635345 | D3 + K2 tablets | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-d3-k2-tablets-audit-20261202.md) | Lactose discrepancy, K2 and medicine suitability | HOLD |
+| 8680512631590 | D3 + K2 spray | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-d3-k2-spray-audit-20261202.md) | One-spray basis, K2 and medicine suitability | HOLD |
+| 8680512629566 | Vitamin C 1000 | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-c1000-audit-20261202.md) | Rosehip/bioflavonoid and full ingredient discrepancy | HOLD |
+| 8680512600084 | Vitamin C chewable | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-c500-chewable-audit-20261202.md) | Lactose, sweeteners and two-tablet portion | HOLD |
+| 8680512629849 | Vitamin MAX tablets | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-max-tablets-audit-20261202.md) | Portion, D3 origin and mandatory information | HOLD |
+| 8680512630708 | Vitamin MAX effervescent | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-max-effervescent-audit-20261202.md) | 15 vs 20 pack and excipient/sweetener discrepancy | HOLD |
+| 8680512632108 | Magnesium Complex | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-magnesium-complex-policy-audit-20261202.md) | Elemental amount, B6 serving and Merchant disapproval | HOLD |
+| 8680512636113 | Magnesium Daily | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-magnesium-daily-policy-audit-20261202.md) | Serving discrepancy, B6/K2 and Merchant disapproval | HOLD |
+| 8680512633181 | Multivitamin Energy | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-multivitamin-energy-audit-20261202.md) | Vitamin A, botanical specifications and duplicated ginger | HOLD |
+| 8680512628385 | Women's Multivitamin | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-womens-multivitamin-audit-20261202.md) | Unresolved A/D units, botanicals and suitability | HOLD |
+| 8680512628392 | Men's Multivitamin | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-mens-multivitamin-audit-20261202.md) | Unresolved A units, botanicals and B6 | HOLD |
+| 8680512630357 | Gold Collagen tablets | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-gold-collagen-tablets-audit-20261202.md) | Conflicting animal source, allergens and biotin | HOLD |
+| 8680512630814 | Gold Collagen sachets | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-gold-collagen-sachets-audit-20261202.md) | Unknown collagen species, sweetener and biotin | HOLD |
+| 8680512634706 | Collagen Complex | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-collagen-complex-audit-20261202.md) | Fish allergen, other collagen sources and biotin | HOLD |
+| 8680512607649 | Artoflex | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-artoflex-audit-20261202.md) | Glucosamine/chondroitin origin, allergens and interactions | HOLD |
+| 8697432095616 | L-Carnitine | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-l-carnitine-audit-20261202.md) | Tablet/capsule, excipients and claims/branding | HOLD |
+| 8680512627364 | Vitamin B12 | [source](https://github.com/NovapharmHealthacre/novapharm-website/blob/b9111f380ec7c23b9449d876180b15cab555d034/docs/commerce/project-912-vitamin-b12-audit-20261202.md) | Tablet presentation, mannitol percentage and warning | HOLD |
+
+## Common acceptance checklist (each exact GTIN)
+
+- Actual UK retail packaging or current manufacturer-approved exact-variant specification; pack identity and English mandatory particulars.
+- Complete ingredients, additive designations, allergens emphasised, applicable cross-contact declarations, net quantity, recommended daily portion, declared nutrient quantities and applicable NRVs.
+- Required supplement warnings, storage and instructions, responsible food business operator/importer details and review of permitted claims/ingredients for the intended UK market.
+- Mandatory information available before purchase and on delivery; duration date exception for pre-purchase information does not waive delivery labelling. A generic 'check the label' statement is not a substitute.
+- Evidence-backed reviewer decision for each SKU; record reference and review date. Retain hold if information is absent or conflicts remain. Do not enable ordering or publish a release that weakens product safety gates.
+- Review #1475 corrected source and #1478 buying guides against the accepted exact pack before public release. Merchant policy review is independent; no reclassification to evade policy.
+
+Reference: UK Food Standards Agency food labelling and distance-selling requirements; GOV.UK food supplements business guidance. No emails sent. No changes to live products, prices, checkout, inventory or the existing production publisher.
