@@ -8,6 +8,7 @@ struct NovaCountryDirectoryView: View {
         case research = "Research"
     }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var searchText = ""
     @State private var filter: CoverageFilter = .all
     @FocusState private var searchFocused: Bool
@@ -218,9 +219,9 @@ struct NovaCountryDirectoryView: View {
                 VStack(alignment: .leading, spacing: 7) {
                     Text("COUNTRY RESEARCH DIRECTORY")
                         .font(.caption.weight(.semibold))
-                    Text("250 worldwide jurisdictions. 101 existing research scopes; 149 additional scopes require authority and dataset discovery.")
+                    Text("\(NovaCountryCatalog.all.count + Self.worldwideExtension.count) worldwide jurisdictions. \(NovaCountryCatalog.all.count) existing research scopes; \(Self.worldwideExtension.count) additional scopes require authority and dataset discovery.")
                         .font(.subheadline)
-                    Text("0 independently approved national sources. 0 customer-live countries. No medicine facts or private information are loaded.")
+                    Text("\(NovaCountryCatalog.licensedSources) independently approved national sources. \(NovaCountryCatalog.liveNationalCountries) customer-live countries. No medicine facts or private information are loaded.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -229,18 +230,42 @@ struct NovaCountryDirectoryView: View {
                 .accessibilityIdentifier("novapharm.countries.readonly-notice")
             }
             Section {
-                TextField("Country, ISO code or region", text: $searchText)
-                    .focused($searchFocused)
-                    .submitLabel(.search)
-                    .onSubmit { searchFocused = false }
-                    .accessibilityIdentifier("novapharm.countries.search")
-                Picker("Reference coverage", selection: $filter) {
-                    ForEach(CoverageFilter.allCases, id: \.self) { value in
-                        Text(value.rawValue).tag(value)
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Search national scopes")
+                            .font(.headline)
+                        TextField("Search", text: $searchText)
+                            .font(.body)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .focused($searchFocused)
+                            .submitLabel(.search)
+                            .onSubmit { searchFocused = false }
+                            .accessibilityLabel("Search national scopes")
+                            .accessibilityIdentifier("novapharm.countries.inline-search")
                     }
+                    .padding(.vertical, 4)
+                    Picker("Reference coverage", selection: $filter) {
+                        ForEach(CoverageFilter.allCases, id: \.self) { value in
+                            Text(value.rawValue).tag(value)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("novapharm.countries.coverage-filter")
+                } else {
+                    TextField("Country, ISO code or region", text: $searchText)
+                        .focused($searchFocused)
+                        .submitLabel(.search)
+                        .onSubmit { searchFocused = false }
+                        .accessibilityIdentifier("novapharm.countries.search")
+                    Picker("Reference coverage", selection: $filter) {
+                        ForEach(CoverageFilter.allCases, id: \.self) { value in
+                            Text(value.rawValue).tag(value)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("novapharm.countries.coverage-filter")
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("novapharm.countries.coverage-filter")
                 LabeledContent("Matching countries", value: "\(visibleCountries.count + additionalWorldwide.count)")
                     .accessibilityIdentifier("novapharm.countries.count")
             }

@@ -150,3 +150,22 @@ test("native UI acceptance uses an actual XCTest UI target and stable accessible
   assert.match(workflow, /CODE_SIGNING_ALLOWED=NO/);
   assert.doesNotMatch(appTest, /URLSession|http[s]?:\/\/|WKWebView|Cognito|client_secret|access_token/);
 });
+
+
+test("country directory reconciles accessibility-size search and worldwide coverage without granting rights", () => {
+  const countryView = read("native/novapharm-intelligence-ios/App/NovaCountryDirectoryView.swift");
+  const countryCatalog = read("native/novapharm-intelligence-ios/App/CountryCatalog.swift");
+  assert.match(countryView, /@Environment\(\\\.dynamicTypeSize\) private var dynamicTypeSize/);
+  assert.match(countryView, /if dynamicTypeSize\.isAccessibilitySize\s*\{/);
+  assert.match(countryView, /TextField\("Search", text: \$searchText\)[\s\S]*?\.focused\(\$searchFocused\)[\s\S]*?\.onSubmit\s*\{\s*searchFocused = false\s*\}[\s\S]*?\.accessibilityIdentifier\("novapharm\.countries\.inline-search"\)/);
+  assert.match(countryView, /\.pickerStyle\(\.menu\)[\s\S]*?else\s*\{[\s\S]*?\.pickerStyle\(\.segmented\)/);
+  const extra = [...countryView.matchAll(/\("([A-Z]{2})", "/g)].map(m => m[1]);
+  const original = [...countryCatalog.matchAll(/\.init\(iso2: "([A-Z]{2})"/g)].map(m => m[1]);
+  assert.equal(extra.length, 149);
+  assert.equal(original.length, 101);
+  assert.equal(new Set([...extra, ...original]).size, 250);
+  assert.match(countryView, /NovaCountryCatalog\.all\.count \+ Self\.worldwideExtension\.count/);
+  assert.match(countryCatalog, /static let licensedSources = 0/);
+  assert.match(countryCatalog, /static let liveNationalCountries = 0/);
+  assert.match(countryView, /Backend adapter source candidate exists; not a live feed/);
+});
