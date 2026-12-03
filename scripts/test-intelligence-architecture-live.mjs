@@ -40,7 +40,7 @@ test('empty or stale workflow list does not imply successful CI',async()=>{
 });
 
 test('engineering-only releases are monitored alongside all milestone links', () => {
-  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1273,1492,1273]}]), [1509,1506,1492,1273]);
+  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1273,1492,1273]}]), [1511,1509,1506,1492,1273]);
   assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1506]}], [1506,1509,1510]), [1510,1509,1506,1492]);
 });
 test('malformed release links fail closed rather than silently disappearing', () => {
