@@ -103,6 +103,18 @@ test("when approved, the Bag subtotal is correctly calculated in integer pence",
  assert.equal(basketSubtotal([{sku:products[2].sku,quantity:1}],approved),null);
  assert.equal(basketSubtotal([{sku:"NOT_REAL",quantity:1}],approved),null);
 });
+test("all 19 revised B2C catalogue prices remain chargeable in the Bag, including fractional VAT splits",()=>{
+ for(const product of catalogue.products) {
+   assert.equal(basketSubtotal([{sku:product.sku,quantity:1}],catalogue),product.retail_price_pence,product.sku);
+ }
+ const collagen="NUT-UK-CCX-T90", carnitine="NUT-UK-LCAR-T60", artoflex="NUT-UK-ART-T90";
+ assert.equal(basketSubtotal([{sku:collagen,quantity:2}],catalogue),3498);
+ assert.equal(basketSubtotal([{sku:collagen,quantity:1},{sku:carnitine,quantity:1},{sku:artoflex,quantity:1}],catalogue),4147);
+ const wrongNet={...catalogue,products:catalogue.products.map(p=>p.sku===collagen ? {...p,retail_net_pence:p.retail_net_pence-1} : p)};
+ assert.equal(basketSubtotal([{sku:collagen,quantity:1}],wrongNet),null);
+ const legacy={...catalogue,retail_price_revision:null};
+ assert.equal(basketSubtotal([{sku:collagen,quantity:1}],legacy),null);
+});
 test("the review page uses the Products-only API and never the customer portal",()=>{
  const html=readFileSync("products/nutraxin/bag/index.html","utf8");
  assert.match(html,/data-nx-public-bag/);
