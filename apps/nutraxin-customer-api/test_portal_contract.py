@@ -1209,6 +1209,23 @@ class PortalSecurityTests(unittest.TestCase):
         finally:
             PORTAL.session = previous
 
+    def test_customer_products_checkout_carries_server_revision_and_shipping(self):
+        js=PORTAL.CUSTOMER_PRODUCTS_JS
+        self.assertIn("retailRevision=data.retail_price_revision",js)
+        self.assertIn("retail_price_revision:retailRevision",js)
+        self.assertIn("retailDeliveryPence=data.uk_delivery_charge_pence",js)
+        self.assertIn("money(gross+retailDeliveryPence)",js)
+        self.assertIn('response.status===422&&data.error==="retail_price_changed"',js)
+        recovery=js.split('response.status===422&&data.error==="retail_price_changed"',1)[1].split("if(!response.ok)",1)[0]
+        self.assertIn("retailTerms.checked=false",recovery)
+        self.assertIn("await loadRetailReadiness()",recovery)
+        self.assertIn('pendingRetailId=""',recovery)
+        self.assertIn("return;",recovery)
+        self.assertNotIn("startRetailCheckout()",recovery)
+        self.assertIn(r"\u00a3",js)
+        self.assertIn(r"\u00b7",js)
+        self.assertIn("retailReady=false;retailRevision=null;retailDeliveryPence=0;retailPrices.clear()",js)
+
     def test_customer_modules_share_apple_inspired_header_and_support_form(self):
         old_session=PORTAL.session
         PORTAL.session=lambda event: {"username":"verified","sub":"sub-A","email":"verified@example.invalid"}
