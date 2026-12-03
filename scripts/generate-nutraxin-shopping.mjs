@@ -267,7 +267,10 @@ for (const product of registered.products) {
     (_, before, after) => before + htmlAttribute(metaDescription) + after);
   html = html.replace(/(<meta name="twitter:description" content=")[^"]*(">)/,
     (_, before, after) => before + htmlAttribute(metaDescription) + after);
-  const offer = '<div class="nx-merchant-offer" data-merchant-sku="' + p.sku + '">' +
+  const delivered = inStock ? '<p class="nx-merchant-price" data-nutraxin-delivered-total>£' +
+    money(p.retail_price_pence + retail.provisional_uk_delivery_charge_pence) +
+    ' <small>total for one pack with standard UK delivery</small></p>' : "";
+  const offer = '<div class="nx-merchant-offer" data-merchant-sku="' + p.sku + '">' + delivered +
     '<p class="nx-merchant-price">£' + money(p.retail_price_pence) +
     ' <small>including UK VAT</small></p><p>Standard UK delivery £' + (retail.provisional_uk_delivery_charge_pence / 100).toFixed(2) + ' per order.</p><p class="nx-merchant-availability">' +
     (inStock ? "Available to order online in the UK." :
