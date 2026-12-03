@@ -222,3 +222,57 @@ test("corporate founder and author graph reuses Vishal's canonical personal Pers
   assert.equal(organisation?.member?.[0]?.url, "https://vishal.novapharmhealthcare.com/about/");
   assert.equal(organisation?.member?.[1]?.url, origin + "/leadership/prabhakar-lahare/");
 });
+
+
+// Project 912: keep crawl discovery, merchant identifiers and pack image assets
+// consistent for each SKU. This is SOURCE acceptance, never proof of Google
+// indexing, manufacturer label approval, warehouse stock or live publication.
+test("Project 912: all 19 Nutraxin discovery records agree with product pages and source assets", async t => {
+  const [header, ...lines] = read("shopping/nutraxin-uk.tsv").trimEnd().split(/\r?\n/);
+  const fields = header.split("\t");
+  const feed = lines.map(line => Object.fromEntries(fields.map((key, i) => [key, line.split("\t")[i]])));
+  const sitemap = read("sitemap.xml");
+  assert.equal(feed.length, 19);
+  assert.equal(new Set(feed.map(row => row.id)).size, 19);
+  assert.equal(new Set(feed.map(row => row.gtin)).size, 19);
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const row of feed) {
+    await t.test(row.id, () => {
+      const item = catalogue.products.find(p => p.sku === row.id);
+      assert(item, "Catalogue SKU missing");
+      const url = origin + "/products/nutraxin/" + item.slug + "/";
+      assert.equal(row.link, url);
+      assert(sitemap.includes("<loc>" + url + "</loc>"), "Product missing from source sitemap");
+      const html = read("products/nutraxin/" + item.slug + "/index.html");
+      const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
+      assert.equal(canonical.length, 1);
+      assert.equal(canonical[0][1], url);
+      assert(!/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html), "Product marked noindex");
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      const desc = html.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1];
+      assert(title && desc, "Missing title or description");
+      assert(!titles.has(title), "Duplicate product title");
+      assert(!descriptions.has(desc), "Duplicate product description");
+      titles.add(title); descriptions.add(desc);
+      const product = scripts(html).find(s => s["@type"] === "Product");
+      assert(product, "Missing product structured data");
+      assert.equal(product.gtin13, row.gtin, "Feed and Product GTIN differ");
+      assert.match(row.gtin, /^\d{13}$/);
+      const digits = [...row.gtin].map(Number);
+      assert.equal(digits.reduce((sum, d, i) => sum + d * (i % 2 ? 3 : 1), 0) % 10, 0, "Invalid EAN-13 checksum");
+      assert.equal(product.offers.price, row.price.replace(/ GBP$/, ""));
+      const images = Array.isArray(product.image) ? product.image : [product.image];
+      assert(images.includes(row.image_link), "Feed image not in Product schema");
+      assert(row.image_link.startsWith(origin + "/assets/media/products/nutraxin/"), "Unexpected pack image origin");
+      const image = new URL(row.image_link);
+      assert(!image.search && !image.hash && !image.pathname.includes(".."), "Unexpected pack image URL");
+      const bytes = readFileSync(join(root, image.pathname.slice(1)));
+      assert(bytes.length >= 24, "Truncated image");
+      assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Pack image is not PNG");
+      assert.equal(bytes.subarray(12, 16).toString("ascii"), "IHDR", "Invalid PNG header");
+      assert(bytes.readUInt32BE(16) >= 100 && bytes.readUInt32BE(20) >= 100, "Image below minimum product image dimensions");
+      assert.equal(row["shipping(country:price)"], "GB:" + (catalogue.provisional_uk_delivery_charge_pence / 100).toFixed(2) + " GBP");
+    });
+  }
+});
