@@ -14,7 +14,7 @@ const FINAL="d85086e0e03402029fb7821d68c343d29fade8c6";
 const PARENT="ff84c08470d04a9b4b0c0e6c18412cd381dd7743";
 const MERGE="fdaaad30032bdb978ef531a31f1bcb1c02edbca2";
 // Reconciled #1272: six inherited Intelligence-only paths, not candidate changes.
-const VALIDATION_BASE="437a4fd4676add7a83e10324f125e52067b6232a";
+const VALIDATION_BASE="d5704588b222db3cf5afc24d6c873bacd5b0b254";
 const SCOPE="existing-nutraxin-storefront-delivery-disclosure-only";
 const PRECHECK_PATHS=[".github/workflows/nutraxin-storefront-publication-preflight.yml","config/retail/approved-nutraxin-storefront-preflight-20261203.json","scripts/test-nutraxin-storefront-publication-preflight.mjs","scripts/verify-nutraxin-storefront-publication-preflight.mjs"];
 const PINNED_REVIEWED={
