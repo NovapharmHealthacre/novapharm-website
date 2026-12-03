@@ -7,6 +7,20 @@ final class NovaPharmNativeUITests: XCTestCase {
     }
 
     @MainActor
+    func testUnifiedResearchRegisterLoadsAllOfflineRequirements() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let link = app.buttons["novapharm.intelligence.ai-research"]
+        for _ in 0..<5 where !link.isHittable { app.swipeUp() }
+        XCTAssertTrue(link.waitForExistence(timeout: 15))
+        link.tap()
+        XCTAssertTrue(app.navigationBars["AI & Science Research"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["novapharm.research-register.count"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["novapharm.research-register.count"].label.contains("40 of 40"))
+        XCTAssertFalse(app.staticTexts["novapharm.research-register.unavailable"].exists)
+    }
+
+    @MainActor
     func testNativeTabsAndGatedWorkspaceNavigation() throws {
         let app = XCUIApplication()
         app.launch()

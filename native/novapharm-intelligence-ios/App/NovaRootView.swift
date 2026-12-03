@@ -72,6 +72,10 @@ private struct IntelligenceHomeView: View {
                 }
             }
             Section("Intelligence") {
+                NavigationLink("AI & Science Research — offline register") {
+                    UnifiedResearchView()
+                }
+                .accessibilityIdentifier("novapharm.intelligence.ai-research")
                 NavigationLink("US FDA regulatory sources (offline preview)") {
                     NovaFDASourcePreviewView()
                 }
