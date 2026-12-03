@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
+import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
 
 const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
 const canonical=JSON.parse(readFileSync("apps/corporate/data/nutraxin-product-register.json","utf8"));
+
+test("delivered price includes VAT and one approved delivery charge for the quantity selected", () => {
+ const magnesium=catalogue.products.find(p=>p.sku==="NUT-UK-MGCX-T60");
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,catalogue),1548);
+ assert.equal(nutraxinDeliveredTotal(magnesium,2,catalogue),2647);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1.5,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal({...magnesium,available_to_sell:false},1,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,{...catalogue,delivery_verified:false}),null);
+});
 
 test("public Nutraxin retail catalogue matches all governed 19 SKUs and canonical slug/pack",()=>{
  assert.equal(catalogue.products.length,19);
@@ -19,7 +28,7 @@ test("public Nutraxin retail catalogue matches all governed 19 SKUs and canonica
   assert.ok(Number.isSafeInteger(publicEntry.retail_price_pence) && publicEntry.retail_price_pence > 0);
   assert.equal(publicEntry.available_to_sell,true);
   assert.equal(publicEntry.ordering_enabled,true);
-  assert.equal(Math.round(publicEntry.retail_net_pence*1.2),publicEntry.retail_price_pence);
+  assert.equal(publicEntry.retail_net_pence,Math.round(publicEntry.retail_price_pence/1.2));
  }
  assert.equal(catalogue.checkout_enabled,true);
  assert.equal(catalogue.payment_collection_enabled,true);
@@ -27,31 +36,32 @@ test("public Nutraxin retail catalogue matches all governed 19 SKUs and canonica
  assert.equal(catalogue.price_includes_estimated_uk_vat,true);
  assert.equal(catalogue.vat_estimate_rate_percent,20);
  assert.equal(catalogue.delivery_verified,true);
- assert.equal(catalogue.provisional_uk_delivery_charge_pence,0);
- assert.equal(catalogue.provisional_uk_delivery_cost_seller_funded,true);
- assert.match(catalogue.source_record,/_v6$/);
+ assert.equal(catalogue.provisional_uk_delivery_charge_pence,449);
+ assert.equal(catalogue.provisional_uk_delivery_cost_seller_funded,false);
+ assert.equal(catalogue.source_record,"owner_approved_nutraxin_19_sku_reprice_2026-11-27");
+ assert.equal(catalogue.retail_price_revision,"nutraxin-retail-2026-11-27");
 });
-test("public guide prices match all 19 owner-approved 48-tier references plus rounded 20% estimated UK VAT",()=>{
+test("public guide prices match all 19 approved revised VAT-inclusive retail prices",()=>{
  const expected={
- "NUT-UK-VD3-T120": 1547,
- "NUT-UK-VD3-S30": 1547,
- "NUT-UK-VD3K2-T120": 1838,
- "NUT-UK-VD3K2-S30": 1838,
- "NUT-UK-VC1000-T30": 1547,
- "NUT-UK-VC500-C30": 1838,
- "NUT-UK-VMAX-T60": 1838,
- "NUT-UK-VMAX-E15": 1936,
- "NUT-UK-MGCX-T60": 1838,
- "NUT-UK-MGDL-T60": 1838,
- "NUT-UK-MVE-T60": 2032,
- "NUT-UK-MVW-T60": 2226,
- "NUT-UK-MVM-T60": 2226,
- "NUT-UK-CG-T30": 1936,
- "NUT-UK-CG-S30": 3542,
- "NUT-UK-CCX-T90": 2808,
- "NUT-UK-ART-T90": 2323,
- "NUT-UK-LCAR-T60": 1644,
- "NUT-UK-B12-SL60": 1547
+ "NUT-UK-VD3-T120": 949,
+ "NUT-UK-VD3-S30": 949,
+ "NUT-UK-VD3K2-T120": 1099,
+ "NUT-UK-VD3K2-S30": 1099,
+ "NUT-UK-VC1000-T30": 949,
+ "NUT-UK-VC500-C30": 1099,
+ "NUT-UK-VMAX-T60": 1099,
+ "NUT-UK-VMAX-E15": 1199,
+ "NUT-UK-MGCX-T60": 1099,
+ "NUT-UK-MGDL-T60": 1099,
+ "NUT-UK-MVE-T60": 1249,
+ "NUT-UK-MVW-T60": 1349,
+ "NUT-UK-MVM-T60": 1349,
+ "NUT-UK-CG-T30": 1199,
+ "NUT-UK-CG-S30": 2149,
+ "NUT-UK-CCX-T90": 1749,
+ "NUT-UK-ART-T90": 1399,
+ "NUT-UK-LCAR-T60": 999,
+ "NUT-UK-B12-SL60": 949
 };
  assert.equal(Object.keys(expected).length,19);
  for(const item of catalogue.products){
@@ -72,7 +82,7 @@ test("tampered, repeated and out-of-range Bag entries are ignored",()=>{
 });
 test("owner-authorized chargeable price displays only under approved retail policy",()=>{
  const item=catalogue.products[0];
- assert.equal(publicPrice(item,catalogue),1547);
+ assert.equal(publicPrice(item,catalogue),949);
  assert.equal(publicPrice({...item,retail_price_pence:999},catalogue),999);
  assert.equal(publicPrice(item,{...catalogue,price_authority:"not_yet_verified_for_consumer_sale"}),null);
  assert.equal(publicPrice(item,{...catalogue,payment_collection_enabled:false}),null);
@@ -81,7 +91,7 @@ test("owner-authorized chargeable price displays only under approved retail poli
  assert.equal(publicPrice({...item,retail_price_pence:999},approved),999);
  assert.equal(publicPrice({...item,retail_price_pence:-2},approved),null);
  assert.equal(publicPrice({...item,retail_price_pence:2.5},approved),null);
- assert.equal(basketSubtotal([{sku:item.sku,quantity:1}],catalogue),1547);
+ assert.equal(basketSubtotal([{sku:item.sku,quantity:1}],catalogue),949);
  const storefront=readFileSync("assets/js/nutraxin-retail-store.js","utf8");
  assert.match(storefront,/data.price_authority === "approved_consumer_retail"/);
  assert.match(storefront,/data.payment_collection_enabled === true/);
@@ -397,6 +407,31 @@ test("verified multi-brand offers share the bag and stale offers remain removabl
  const mixed=mergeRetailOffers(catalogue,{schema:"novapharm-retail-offers-v1",currency:"GBP",products:[p]});
  assert.ok(catalogueIsSafe(mixed));assert.ok(merchantSaleReady(mixed.products.at(-1),mixed));
  const lines=[{sku:catalogue.products[0].sku,quantity:1},{sku,quantity:2}];
- assert.deepEqual(safeBasket(lines,mixed.products),lines);assert.equal(basketSubtotal(lines,mixed),3947);
+ assert.deepEqual(safeBasket(lines,mixed.products),lines);assert.equal(basketSubtotal(lines,mixed),3349);
  const unavailable=mergeRetailOffers(catalogue,null,lines);assert.deepEqual(safeBasket(lines,unavailable.products),lines);assert.equal(basketSubtotal(lines,unavailable),null);assert.equal(merchantSaleReady(unavailable.products.at(-1),unavailable),false);
+});
+
+test("retail offer retry is bounded and fails closed",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0;
+ const pause=async()=>{};
+ const result=await fetchRetailOffers({pause,request:async()=>{calls++;if(calls===1)throw Error("transport");return {ok:true,json:async()=>({schema:"novapharm-retail-offers-v1",products:[]})};}});
+ assert.equal(calls,2);assert.equal(result.schema,"novapharm-retail-offers-v1");
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:403};}}),null);assert.equal(calls,1);
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:503};}}),null);assert.equal(calls,2);
+});
+
+test("rate-limited offer retrieval honours bounded backoff, never loops or reuses stale offers",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0, waits=[];
+ const pause=async ms=>waits.push(ms);
+ const response=(value)=>({ok:false,status:429,headers:{get:()=>value}});
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("3");}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[3000]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("60");}}),null);
+ assert.equal(calls,1);assert.deepEqual(waits,[]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response(null);}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[1500]);
 });

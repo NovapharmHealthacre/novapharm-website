@@ -52,6 +52,7 @@ import {
   transitionProductLifecycle
 } from "./src/core/enterprise-domain-service.mjs";
 import { medicineIdentityDetail, nearbyHealthcareOrganisations, queryMedicineAnalytics, searchMedicines } from "./src/core/medicines-intelligence-service.mjs";
+import { listCommerceProducts, saveCommerceDraft } from "./src/core/wms-commerce-editor.mjs";
 import { listWmsPilotFeedback, submitWmsPilotFeedback, summariseWmsPilotFeedback } from "./src/core/wms-pilot-feedback.mjs";
 import { inspectNhsbsaEpdPrivateApi } from "./src/core/intelligence-nhsbsa-epd-private-api.mjs";
 import { probeOfficialPublicPharmaSource, OFFICIAL_LIVE_PROBE_PLANS } from "./src/core/intelligence-official-live-pharma-probes.mjs";
@@ -1143,6 +1144,21 @@ export async function handleRequest(request, response) {
       return;
     }
 
+    if (pathname === "/api/enterprise/wms/commerce-products" && request.method === "GET") {
+      if (!await rateLimit(request, "wms-commerce-products-read", 120, 60 * 1000)) return json(response, 429, { error: "Too many catalogue requests." });
+      const session = await scopedAuthentication(request, response, ["employee"]);
+      if (!session) return;
+      json(response, 200, await listCommerceProducts(enterpriseContext(session), url.searchParams));
+      return;
+    }
+    if (pathname === "/api/enterprise/wms/commerce-products" && request.method === "POST") {
+      if (!requireCsrf(request)) return json(response, 403, { error: "Security token expired. Refresh and try again." });
+      if (!await rateLimit(request, "wms-commerce-products-write", 40, 60 * 1000)) return json(response, 429, { error: "Too many draft updates." });
+      const session = await scopedAuthentication(request, response, ["employee"]);
+      if (!session) return;
+      json(response, 200, await saveCommerceDraft(enterpriseContext(session), await readBody(request)));
+      return;
+    }
     if (pathname === "/api/enterprise/wms/pilot-feedback-summary" && request.method === "GET") {
       const session = await scopedAuthentication(request, response, ["admin"]);
       if (!session) return;
@@ -1363,11 +1379,16 @@ export async function handleRequest(request, response) {
 
     const type = mime[extname(filePath).toLowerCase()] || "application/octet-stream";
     const privateContent = isWithinDirectory(secureContentRoot, filePath);
+    // Crawl-control files change with the approved public catalogue. Do not
+    // retain them under the long-lived asset cache policy after a release.
+    const crawlerControl = ["/robots.txt", "/sitemap.xml", "/sitemap-insights.xml", "/sitemap-images.xml"].includes(pathname);
     const cacheControl = privateContent
       ? "no-store"
-      : type.startsWith("text/html")
-        ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"
-        : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";
+      : crawlerControl
+        ? "public, max-age=0, s-maxage=300, must-revalidate"
+        : type.startsWith("text/html")
+          ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"
+          : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";
     const staticHeaders = securityHeaders({ "Content-Type": type, "Cache-Control": cacheControl }, { allowPrivateInline: privateContent });
     if (privateContent || pathname === "/portal" || pathname.startsWith("/portal/") || pathname.startsWith("/employee/") || pathname.startsWith("/admin/") || pathname.startsWith("/board/") || pathname.startsWith("/docs/")) {
       staticHeaders["X-Robots-Tag"] = "noindex, nofollow, noarchive";

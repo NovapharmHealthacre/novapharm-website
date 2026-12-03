@@ -1,0 +1,37 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-12-01",
+  "status": "MANUFACTURER_REVIEWED_PENDING_PUBLICATION_AND_PAYMENT",
+  "physicalCurrentUKPackInspected": false,
+  "scope": "Robbie final GTIN and pack; current official UK manufacturer declarations corroborated by UK Boots and independent exact-GTIN listings. Older retailer excipient versions differ; current manufacturer and Boots match. Owner-authorised front images reviewed; Perfectil count not visible on front, independently corroborated via exact GTIN. No physical pack inspection asserted.",
+  "products": [
+    {
+      "gtin": "5021265222513",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-rosehip-msm-tablets",
+      "independentGtinPackSourceUrl": "https://kennedyspharmacy.com/collections/muscle-pain-relief-gels/products/vitabiotics-jointace-rose-hip-30-tablets",
+      "compositionCrossReference": "https://www.boots.com/jointace-rose-hip-and-msm-30-tablets-10077562",
+      "pack": "30 Tablets",
+      "imageBlob": "68b8882f4de1734de6b9e4de0de07c8decb3227c",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5021265223350",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/perfectil-platinum-radiance-tablets",
+      "independentGtinPackSourceUrl": "https://sianwholesale.com/vitabiotics-perfectil-platinum-60-tabs.html",
+      "compositionCrossReference": "https://www.boots.com/perfectil/perfectil-platinum-skin-radiance-60-tablets-10062380",
+      "pack": "60 Tablets",
+      "imageBlob": "f072cb7b1c4d1ca9ece7db9f2972b97a7fde12c2",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    }
+  ],
+  "vatAuthority": "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960",
+  "manufacturerBusinessSource": "https://www.vitabiotics.com/pages/contact-us"
+}

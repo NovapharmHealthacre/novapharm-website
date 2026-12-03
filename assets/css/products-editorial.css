@@ -504,3 +504,137 @@ body[data-route="/products/"] .np-store{font-family:var(--np-type-ui,-apple-syst
 .np-store .nps-filter-row select:focus-visible{outline:2px solid #9D1B32;outline-offset:3px}
 @media(max-width:1000px){.np-store .nps-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.np-store .nps-filter-row,.np-store .nps-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.np-store .nps-services{grid-template-columns:repeat(2,minmax(0,1fr))}.np-store .nps-services a:last-child{grid-column:1/-1}.np-store .nps-shop-nav{gap:4px 14px}.np-store .nps-category-tabs{gap:4px}.np-store .nps-category-tabs button{font-size:13px;padding:8px}.np-store .nps-catalogue-item h3{font-size:15px}}
+
+/* Products editorial finishing pass — optically dominant, unframed photography.
+   Preserve the established product assets and all commerce controls. */
+.np-store .nps-hero-art.nps-editorial-stage{aspect-ratio:1.48;min-height:0;background:#F8F7F3}
+.np-store .nps-editorial-stage::after{height:19%}
+.np-store .nps-editorial-stage::before{bottom:19%}
+.np-store .nps-hero-art.nps-editorial-stage>.nps-shelf-hero{inset:4% 3% 10%;grid-template-columns:minmax(0,1.03fr) minmax(0,1.13fr) minmax(0,.94fr);gap:0;align-items:end}
+.np-store .nps-art.nps-editorial-stage>.nps-shelf-nutraxin{inset:2% 5% 10%;gap:1%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.np-store .nps-editorial-stage>.nps-shelf>picture{height:100%;width:100%;min-height:0;max-width:none;overflow:visible}
+.np-store .nps-editorial-stage>.nps-shelf>picture>img:not(:only-child){position:absolute;inset:auto 0 0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:none;mix-blend-mode:multiply;filter:none}
+.np-store .nps-hero-art.nps-editorial-stage>.nps-shelf-hero>picture>img:not(:only-child){width:116%;left:-8%;height:100%;transform:translateY(0);transform-origin:center bottom}
+.np-store .nps-hero-art.nps-editorial-stage>.nps-shelf-hero>picture:nth-child(3)>img{width:112%;left:-6%}
+.np-store .nps-art.nps-editorial-stage>.nps-shelf-nutraxin>picture>img:not(:only-child){width:100%;left:0;height:100%}
+.np-store .nps-art.nps-white-gallery:not(.nps-equipment-gallery){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:0 2% 4%;gap:0;background:#FFFFFF}
+.np-store .nps-art.nps-white-gallery:not(.nps-equipment-gallery)>img:not(:only-child){width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1.27);transform-origin:center;mix-blend-mode:multiply}
+.np-store .nps-art.nps-white-gallery:not(.nps-equipment-gallery)>img:first-child{transform:scale(1.42)}
+.np-store .nps-art.nps-equipment-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:3%;padding:3% 2%;background:#FFFFFF;border:0;box-shadow:none}
+.np-store .nps-art.nps-equipment-gallery>img:not(:only-child){width:100%;height:auto;aspect-ratio:1;max-height:none;object-fit:fill;transform:none;clip-path:none;border:0;outline:0;box-shadow:none;mix-blend-mode:multiply}
+.np-store .nps-art.nps-equipment-gallery>img:first-child:not(:only-child){clip-path:inset(3% .4% 3% .4%)}
+.np-store .nps-art.nps-professional-art.nps-pharma-photo{display:block;position:relative;isolation:isolate;padding:0;border:0;background:#F8F7F3}
+.np-store .nps-art.nps-professional-art.nps-pharma-photo>img:not(:only-child){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:52% 50%;mix-blend-mode:normal}
+.np-store .nps-art.nps-pharma-photo>.nps-photo-caption{z-index:1;left:0;right:0;bottom:0;padding:14px 18px;background:#F8F7F3;font-size:clamp(14px,1.3vw,18px);font-weight:550;letter-spacing:0}
+.np-store .nps-brand-grid{border:0;background:transparent;gap:18px 24px;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0}
+.np-store .nps-brand-grid>a{border:0;box-shadow:none;background:transparent;min-height:94px;font-size:clamp(17px,1.8vw,24px);padding:16px 8px}
+.np-store .nps-brand-grid>a:hover{background:transparent;text-decoration:underline;text-underline-offset:6px}
+.np-store .nps-brand-grid>a:focus-visible{outline:2px solid #9D1B32;outline-offset:4px}
+.np-store .nps-filter-row{gap:14px;margin-block:24px 18px}
+.np-store .nps-filter-row>label{font-size:15px;font-weight:500;gap:9px}
+.np-store .nps-filter-row>label>select{min-height:54px;font-size:16px;font-weight:400;padding:12px 14px;border-radius:8px}
+.np-store .nps-category-tabs>button{font-size:15px;min-height:48px;padding-inline:16px}
+@media(max-width:1000px){.np-store .nps-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.np-store .nps-hero-art.nps-editorial-stage{aspect-ratio:1.4}.np-store .nps-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.np-store .nps-brand-grid>a{min-height:76px}.np-store .nps-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.np-store .nps-filter-row>label>select{padding-inline:9px}.np-store .nps-category-tabs>button{font-size:14px;padding-inline:12px}}
+
+/* Mobile discovery: stable rows, generous touch targets, and unobscured anchor destinations. */
+.np-store .nps-category-tabs>button{scroll-margin-block:112px 24px;min-width:0}
+@media(max-width:640px){
+ .np-store .nps-category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;align-items:stretch;margin-block:24px 24px;overflow:visible}
+ .np-store .nps-category-tabs>button{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 8px;line-height:1.35;text-align:center;white-space:normal}
+ .np-store #nps-essentials,.np-store #nps-professional,.np-store #nps-all-products{scroll-margin-top:112px}
+}
+
+/* Official manufacturer/referenced wordmark grid: optical sizing, no tile borders.
+   Marks are displayed unchanged, with muted textual names for graceful fallback. */
+.np-store .nps-brand-grid[data-nps-brand-logo-directory]{gap:clamp(16px,2.8vw,38px) clamp(18px,3vw,46px);padding-block:24px 18px}
+.np-store .nps-brand-grid .nps-brand-mark{display:flex;flex-direction:column;gap:9px;min-height:118px;align-items:center;justify-content:center;padding:12px 8px;overflow:visible;text-decoration:none;background:transparent;border:0;transition:opacity .2s ease}
+.np-store .nps-brand-grid .nps-brand-mark>img{display:block;width:auto;max-width:min(100%,195px);max-height:52px;height:auto;object-fit:contain;object-position:center}
+.np-store .nps-brand-grid .nps-brand-mark--vicks>img{max-height:65px}
+.np-store .nps-brand-grid .nps-brand-mark--salus>img{max-height:54px}
+.np-store .nps-brand-grid .nps-brand-mark--seven-seas>img{max-height:61px}
+.np-store .nps-brand-grid .nps-brand-mark--bioglan>img{max-height:54px}
+.np-store .nps-brand-grid .nps-brand-name{display:block;color:#555459;font-size:12px;font-weight:450;line-height:1.4;letter-spacing:.015em;text-transform:none}
+.np-store .nps-brand-grid .nps-brand-mark:is(:hover,:focus-visible){opacity:.73;text-decoration:none}
+.np-store .nps-brand-grid .nps-brand-mark:focus-visible{outline:2px solid #9D1B32;outline-offset:4px;border-radius:3px}
+@media(max-width:640px){.np-store .nps-brand-grid[data-nps-brand-logo-directory]{gap:12px 14px;padding-block:12px}.np-store .nps-brand-grid .nps-brand-mark{min-height:102px;padding:10px 4px}.np-store .nps-brand-grid .nps-brand-mark>img{max-width:calc(100% - 8px);max-height:44px}.np-store .nps-brand-grid .nps-brand-mark--vicks>img{max-height:54px}}
+@media(prefers-reduced-motion:reduce){.np-store .nps-brand-grid .nps-brand-mark{transition:none}}
+
+.np-store .nps-logo-attribution{font-size:11px;line-height:1.5;color:#555459;margin:16px 0 0;text-align:center}.np-store .nps-logo-attribution a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Vitabiotics original square profile asset includes white space around the mark. */
+.np-store .nps-brand-grid .nps-brand-mark--vitabiotics>img{max-height:88px;max-width:100%;object-fit:contain}
+
+/* Owner-approved compact original brand discovery. */
+.np-store .nps-brand-intro{font-size:16px;color:#555459;line-height:1.55;margin:10px 0 0;max-width:48ch}
+.np-store .nps-brand-grid[data-nps-brand-logo-directory]{gap:12px clamp(12px,2.2vw,30px);padding:18px 0 10px;background:#FFFFFF}
+.np-store .nps-brand-grid .nps-brand-mark{min-height:106px;gap:0;padding:12px 10px;background:#FFFFFF;opacity:1;transition:background-color .22s ease}
+.np-store .nps-brand-grid .nps-brand-mark>img{max-width:min(100%,190px);max-height:50px;transition:transform .22s ease}
+.np-store .nps-brand-grid .nps-brand-mark--salus>img,.np-store .nps-brand-grid .nps-brand-mark--seven-seas>img,.np-store .nps-brand-grid .nps-brand-mark--vicks>img{max-height:70px}
+.np-store .nps-brand-grid .nps-brand-mark--vitabiotics>img{max-height:88px}
+.np-store .nps-brand-grid .nps-brand-mark:hover{background:#F8F7F3;opacity:1}
+.np-store .nps-brand-grid .nps-brand-mark:hover>img{transform:scale(1.025)}
+.np-store .nps-brand-grid .nps-brand-mark:focus-visible{opacity:1}
+.np-store .nps-brand-collection{border-top:1px solid #DEDCD5;padding:14px 0 0}
+.np-store .nps-brand-collection a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#9D1B32;font-size:15px;font-weight:500;text-decoration:none}
+.np-store .nps-brand-collection a:hover{text-decoration:underline;text-underline-offset:4px}
+.np-store .nps-logo-attribution{text-align:left;margin:4px 0 0;font-size:11px}
+@media(max-width:640px){.np-store .nps-brand-grid[data-nps-brand-logo-directory]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 0}.np-store .nps-brand-grid .nps-brand-mark{min-height:94px;padding:8px}.np-store .nps-brand-grid .nps-brand-mark>img{max-width:100%;max-height:44px}.np-store .nps-brand-grid .nps-brand-mark--salus>img,.np-store .nps-brand-grid .nps-brand-mark--seven-seas>img,.np-store .nps-brand-grid .nps-brand-mark--vicks>img{max-height:60px}.np-store .nps-brand-grid .nps-brand-mark--vitabiotics>img{max-height:76px}}
+@media(prefers-reduced-motion:reduce){.np-store .nps-brand-grid .nps-brand-mark,.np-store .nps-brand-grid .nps-brand-mark>img{transition:none}.np-store .nps-brand-grid .nps-brand-mark:hover>img{transform:none}}
+
+/* Health and wellbeing uses the Products storefront components, not a second design system. */
+.nps-health-store{background:#fff;color:#0B0B0E;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.nps-health-store .nps-discovery h1{font-size:clamp(30px,3.5vw,44px);line-height:1.12;letter-spacing:-.04em;font-weight:600;margin:0 0 16px}
+.nps-health-store .nps-collection-intro{color:#525156;margin:0 0 24px}
+.nps-health-store .nps-discovery{padding-bottom:48px}
+.nps-health-store [data-nps-collection-ui] .nps-shop-nav{scroll-margin-top:100px}
+
+/* NovaBeauty signature retail: owner-approved vector, restrained editorial
+   composition. Scoped to the consumer landing; commerce data remains untouched. */
+.np-store[data-novabeauty-signature]{--nb-ivory:#F8F7F3;--nb-ink:#0B0B0E;--nb-line:#DEDCD5;--nb-crimson:#9D1B32}
+.np-store[data-novabeauty-signature] .nb-masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:29px 21px}
+.np-store[data-novabeauty-signature] .nb-wordmark{display:block;width:min(440px,62%);flex-shrink:0;line-height:0}
+.np-store[data-novabeauty-signature] .nb-wordmark svg{display:block;width:100%;height:auto}
+.np-store[data-novabeauty-signature] .nb-masthead-actions{display:flex;align-items:center;gap:clamp(12px,2.1vw,32px)}
+.np-store[data-novabeauty-signature] .nb-masthead-actions a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:14px;color:var(--nb-ink);text-decoration:none;white-space:nowrap}
+.np-store[data-novabeauty-signature] .nb-masthead-actions a:hover,.np-store[data-novabeauty-signature] .nb-retail-nav a:hover{color:var(--nb-crimson);text-decoration:underline;text-underline-offset:5px}
+.np-store[data-novabeauty-signature] .nb-retail-nav{display:flex;justify-content:space-between;gap:8px 22px;border-bottom:0;flex-wrap:wrap;padding-block:0 12px}
+.np-store[data-novabeauty-signature] .nb-retail-nav a{font-size:14px;margin:0;white-space:nowrap;min-height:44px}
+.np-store[data-novabeauty-signature] .nb-intro-band{background:var(--nb-ivory);text-align:center;padding:13px 20px;border-block:1px solid #EFEEE9;font-size:13px;color:#525156}
+.np-store[data-novabeauty-signature] .nps-hero{display:flex;flex-direction:column;gap:0;width:100%;padding:clamp(42px,6vw,90px) 0 0;margin:0;background:var(--nb-ivory);text-align:center}
+.np-store[data-novabeauty-signature] .nps-hero-copy{width:min(960px,calc(100% - 36px));margin:0 auto;padding:0}
+.np-store[data-novabeauty-signature] .nps-kicker{letter-spacing:.17em;font-size:11px;font-weight:500}
+.np-store[data-novabeauty-signature] .nps-hero h1{font-size:clamp(44px,6.5vw,96px);letter-spacing:-.058em;line-height:1.04;font-weight:500;margin:20px auto}
+.np-store[data-novabeauty-signature] .nps-hero-copy>p:not(.nps-kicker){font-size:clamp(16px,1.65vw,21px);margin:0 auto 18px;max-width:46ch;line-height:1.6}
+.np-store[data-novabeauty-signature] .nb-editorial-link{background:transparent;color:var(--nb-ink);border:0;border-bottom:1px solid #77716b;padding:7px 0;gap:10px;min-height:44px;font-weight:500}
+.np-store[data-novabeauty-signature] .nb-editorial-link:hover{background:transparent;color:var(--nb-crimson);border-color:var(--nb-crimson)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage{width:min(1100px,100%);height:clamp(250px,35vw,480px);aspect-ratio:auto;margin:18px auto 0;min-height:0}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage::before{inset:0;background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage::after{height:12%;background:#EAE7DF}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero{inset:0 6% 7%;gap:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr)}
+.np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero>picture>img:not(:only-child){width:100%;left:0;height:100%;object-fit:contain;object-position:center bottom;transform:none}
+.np-store[data-novabeauty-signature] h2{font-size:clamp(30px,3.6vw,52px);font-weight:500;letter-spacing:-.045em}
+.np-store[data-novabeauty-signature] #np-products-collections{background:#fff;padding-block:clamp(48px,6vw,90px)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-grid{gap:clamp(18px,3vw,44px)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-art{background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] #np-products-collections .nps-white-gallery{background:var(--nb-ivory)}
+.np-store[data-novabeauty-signature] .nps-discovery{padding-block:38px 28px;border-top:1px solid var(--nb-line)}
+.np-store[data-novabeauty-signature] .nps-featured,.np-store[data-novabeauty-signature] .nps-brands{padding-block:clamp(44px,5vw,80px)}
+.np-store[data-novabeauty-signature] .nps-filter-row>label>select{border-radius:0;border-color:var(--nb-line)}
+.np-store[data-novabeauty-signature] .nps-category-tabs>button[aria-pressed="true"]{background:var(--nb-ink);color:#fff}
+.np-store[data-novabeauty-signature] .nps-product h3,.np-store[data-novabeauty-signature] .nps-catalogue-item h3{font-weight:500}
+.np-store[data-novabeauty-signature] .nps-product-actions .nps-outline,.np-store[data-novabeauty-signature] .nps-catalogue-item .nps-outline{border-color:#BDBAB3}
+.np-store[data-novabeauty-signature] .nps-outline:hover{background:var(--nb-ink);color:#fff;border-color:var(--nb-ink)}
+.np-store[data-novabeauty-signature] .nps-packshot,.np-store[data-novabeauty-signature] .nps-catalogue-item .nps-catalogue-photo{background:#fff}
+.np-store[data-novabeauty-signature] .nps-approach h2{font-weight:450;max-width:820px;margin-inline:auto;text-wrap:balance}
+.np-store[data-novabeauty-signature] #nps-discovery,.np-store[data-novabeauty-signature] #nb-brands{scroll-margin-top:112px}
+@media(max-width:640px){
+ .np-store[data-novabeauty-signature] .nb-masthead{align-items:flex-start;flex-direction:column;gap:5px;padding-block:19px 8px}
+ .np-store[data-novabeauty-signature] .nb-wordmark{width:min(100%,320px)}
+ .np-store[data-novabeauty-signature] .nb-masthead-actions{justify-content:space-between;width:100%}
+ .np-store[data-novabeauty-signature] .nb-retail-nav{justify-content:flex-start;gap:0 16px;padding-bottom:5px}
+ .np-store[data-novabeauty-signature] .nb-retail-nav a{font-size:13px}
+ .np-store[data-novabeauty-signature] .nps-hero h1{font-size:clamp(36px,9vw,56px)}
+ .np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage{height:clamp(160px,58vw,285px)}
+ .np-store[data-novabeauty-signature] .nps-hero-art.nps-editorial-stage>.nps-shelf-hero{inset:2% 3% 8%}
+}

@@ -7,6 +7,7 @@ import React, { useMemo, useState } from "react";
 import { Linking, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { mobileDarkPalette, mobileLightPalette } from "./appearance";
 import { buildAndroidMapUrl } from "./android-map-url";
+import { AtlasScopeScreen } from "./AtlasScopeScreen";
 type MobilePalette = Readonly<Record<keyof typeof mobileLightPalette, string>>;
 
 function decimal(value: string, minimum: number, maximum: number): number | null {
@@ -47,6 +48,7 @@ export function MapsResearchScreen({ darkMode = false }: { darkMode?: boolean })
   }
 
   return <View style={styles.wrapper}>
+    <AtlasScopeScreen darkMode={darkMode} />
     <Text style={styles.heading} accessibilityRole="header">Maps and location</Text>
     <Text style={styles.description}>Research preview. Enter a non-sensitive, source-reviewed coordinate. Opening an external map shares the coordinates with that provider; your optional reference label stays local and is not included in the link. This is not a live, authenticated geography dataset.</Text>
     <View style={styles.form}>

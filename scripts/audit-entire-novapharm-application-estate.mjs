@@ -28,7 +28,7 @@ const sources = Object.freeze({
 const EXPECTED_APPS = Object.freeze([
   "api", "commerce-stock-api", "corporate", "esco-checkout", "founder",
   "nutraxin-customer-api", "nutraxin-payment-notifications", "nutraxin-payments",
-  "nutraxin-products-checkout", "portal", "status", "technology"
+  "nutraxin-products-checkout", "portal", "status", "technology", "workforce-identity-proof"
 ]);
 const EXPECTED_NATIVE = Object.freeze([
   "novapharm-intelligence-android", "novapharm-intelligence-apple",
@@ -70,10 +70,12 @@ export function buildEstateAudit() {
   assert.deepEqual(native, [...EXPECTED_NATIVE].sort(), "Unexpected native project added/removed");
   for (const app of apps) {
     const isService = ["api", "commerce-stock-api","esco-checkout","nutraxin-customer-api",
-      "nutraxin-payment-notifications","nutraxin-payments","nutraxin-products-checkout"].includes(app);
+      "nutraxin-payment-notifications","nutraxin-payments","nutraxin-products-checkout","workforce-identity-proof"].includes(app);
+    const isWorkforceProof = app === "workforce-identity-proof";
     add("app-project", app, "apps/" + app, isService ? "server-side-service" :
       app === "portal" ? "protected" : "public-candidate", null,
-      { appKind: isService ? "API/service" : "Next.js application", appDeploymentVerified: false });
+      { appKind: isService ? "API/service" : "Next.js application", appDeploymentVerified: false,
+        ...(isWorkforceProof ? { stagingIdentityProofOnly: true, productionSessionIssued: false } : {}) });
   }
 
   const pageSrc = read(sources.pages);

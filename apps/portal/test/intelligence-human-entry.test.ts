@@ -1,28 +1,29 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
 const source = (name: string) => readFileSync(path.join(process.cwd(), name), "utf8");
 
-test("approved human secure entry uses the exact Intelligence brand and owner copy", () => {
+test("approved V7 secure entry uses the exact monochrome mark and cinematic artwork", () => {
   const view = source("components/intelligence-sign-in.tsx");
   const styles = source("components/intelligence-sign-in.module.css");
-  assert.match(view, /novapharm-intelligence-logo\.svg/);
-  assert.match(view, /A more human/);
-  assert.match(view, /intelligence for/);
-  assert.match(view, /medicine\./);
-  assert.match(view, /SECURE PORTAL/);
-  assert.match(styles, /npi-human-portrait-approved\.webp/);
+  assert.match(view, /wordmark-white\.svg/);
+  assert.match(view, /Intelligence\.<br \/>Within reach\./);
+  assert.match(view, /Welcome back\./);
+  assert.match(styles, /earth\.webp/);
   assert.match(styles, /prefers-reduced-motion/);
   assert.match(styles, /max-width:760px/);
-  assert.ok(existsSync("../../assets/media/portal/npi-human-portrait-approved.webp"));
-  const image = readFileSync("../../assets/media/portal/npi-human-portrait-approved.webp");
-  assert.equal(image.length, 86844, "exact approved full-size photographic crop must ship");
-  assert.equal(createHash("sha256").update(image).digest("hex"), "7f895e0b7c4ef21314b2555d972e4147cf675b98cc5b6272c708b6726e0b0950");
-  assert.match(styles, /background-size:100% 100%/);
-  assert.doesNotMatch(styles, /background-size:cover/);
+  const image = readFileSync("../../assets/media/intelligence-v7/earth.webp");
+  assert.equal(image.length, 117180);
+  assert.equal(createHash("sha256").update(image).digest("hex"), "8b12e01ffa636820faebfba04443aa2d34afe191dc8d1eee7203d98b4c479f65");
+  assert.match(view, /phase === "email" \|\| phase === "choice"/);
+  assert.match(view, /Not yet enabled/);
+  assert.match(view, /Continue with Google/);
+  assert.match(view, /Sign in with a passkey/);
+  assert.match(view, /phase !== "password" && phase !== "mfa"/);
+  assert.match(view, /IntelligencePublicPreview/);
 });
 
 test("visual redesign preserves Cognito and customer security boundaries", () => {
@@ -39,7 +40,7 @@ test("visual redesign preserves Cognito and customer security boundaries", () =>
   assert.match(view, /beginCognitoCardSignIn/);
   assert.doesNotMatch(view, /localStorage|sessionStorage/);
   assert.doesNotMatch(view, /fetch\("\/auth\/customer\/login"|bypass|mock-user/);
-  assert.match(sync, /assets\/media\/portal\/npi-human-portrait-approved\.webp/);
+  assert.match(sync, /assets\/media\/intelligence-v7/);
 });
 
 test("customer registration binds enumerated GBP plan and cycle to the signed identity transaction only", () => {
@@ -52,4 +53,11 @@ test("customer registration binds enumerated GBP plan and cycle to the signed id
   assert.match(core, /requestedBillingSelection/);
   assert.match(core, /requestedPlanBoundToSignedCookie/);
   assert.doesNotMatch(route, /checkout\.stripe\.com|createIntelligenceSubscriptionCheckout|billingGrant|grantAccess/);
+});
+
+test("workspace preview uses native accessible button grouping", () => {
+  const preview = source("components/intelligence-public-preview.tsx");
+  assert.match(preview, /<fieldset className=\{styles\["previewTabs"\]\}>/);
+  assert.match(preview, /<legend className=\{styles\["srOnly"\]\}>Workspace preview<\/legend>/);
+  assert.match(preview, /aria-pressed=\{view === "terminal"\}/);
 });
