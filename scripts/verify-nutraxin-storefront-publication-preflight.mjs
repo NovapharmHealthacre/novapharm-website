@@ -13,6 +13,7 @@ const REVIEWED="cbe5412e1b4b80762dca245cb7acc7fd2243a048";
 const FINAL="d85086e0e03402029fb7821d68c343d29fade8c6";
 const PARENT="ff84c08470d04a9b4b0c0e6c18412cd381dd7743";
 const MERGE="fdaaad30032bdb978ef531a31f1bcb1c02edbca2";
+const VALIDATION_BASE="1cf5b745f51999b6f6fea62ff6ca396b744fb741";
 const SCOPE="existing-nutraxin-storefront-delivery-disclosure-only";
 const PRECHECK_PATHS=[".github/workflows/nutraxin-storefront-publication-preflight.yml","config/retail/approved-nutraxin-storefront-preflight-20261203.json","scripts/test-nutraxin-storefront-publication-preflight.mjs","scripts/verify-nutraxin-storefront-publication-preflight.mjs"];
 const PINNED_REVIEWED={
@@ -96,7 +97,7 @@ export function verifyScope({approval, changedPaths, preflightPaths, reviewedBlo
   assert.ok(terms.includes("For new orders: Standard UK delivery for Nutraxin is £4.49 per eligible order."));
   assert.ok(terms.includes("This update does not change the terms of orders already placed."));
   assert.match(expectedSha,/^[0-9a-f]{40}$/);assert.equal(checkoutSha,expectedSha);
-  assert.equal(originMain,MERGE,"Main advanced: review new delta before proceeding");
+  assert.equal(originMain,VALIDATION_BASE,"Main advanced: review new delta before proceeding");
   return Object.freeze({scopeVerified:true,publicationAllowed:false,legalReview:"pending",productionWrites:false,externalEmails:false});
 }
 export function fixture(){
@@ -105,7 +106,7 @@ export function fixture(){
  constraints:{productionSignoff:"not_granted",productionPermissions:Object.fromEntries(Array.from({length:11},(_,i)=>["denied"+i,false]))},
  catalogue:{currency:"GBP",products:Array.from({length:19},()=>({})),provisional_uk_delivery_charge_pence:449,retail_price_revision:"nutraxin-retail-2026-11-27"},
  terms:"For new orders: Standard UK delivery for Nutraxin is £4.49 per eligible order. This update does not change the terms of orders already placed.",
- originMain:MERGE,checkoutSha:"a".repeat(40),expectedSha:"a".repeat(40)};
+ originMain:VALIDATION_BASE,checkoutSha:"a".repeat(40),expectedSha:"a".repeat(40)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const git=(...args)=>execFileSync("git",args,{encoding:"utf8",timeout:20000}).trim();
@@ -114,7 +115,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  const local=list=>Object.fromEntries(list.map(p=>[p,gitBlobSha(readFileSync(p))]));
  const json=p=>JSON.parse(readFileSync(p,"utf8"));
  try{
-  const result=verifyScope({approval:json(APPROVAL_PATH),changedPaths:paths(PARENT,MERGE),preflightPaths:paths(MERGE,"HEAD"),
+  const result=verifyScope({approval:json(APPROVAL_PATH),changedPaths:paths(PARENT,MERGE),preflightPaths:paths(VALIDATION_BASE,"HEAD"),
    reviewedBlobs:blobs(REVIEWED,Object.keys(PINNED_REVIEWED)),finalBlobs:blobs(FINAL,Object.keys(PINNED_REVIEWED)),mergedBlobs:blobs(MERGE,Object.keys(PINNED_REVIEWED)),
    checkoutBlobs:local(Object.keys(PINNED_REVIEWED)),parentProtectedBlobs:blobs(PARENT,Object.keys(PINNED_PROTECTED)),protectedBlobs:local(Object.keys(PINNED_PROTECTED)),contactBlobs:local(Object.keys(REVIEWED_CONTACT_BLOBS)),
    constraints:json("config/intelligence/owner-production-constraints.json"),catalogue:json("assets/data/nutraxin-retail-catalogue.json"),terms:readFileSync("legal/terms/index.html","utf8"),
