@@ -35,5 +35,7 @@ try{
  assert.equal(await a.revokeFamilyByHandle(h("c")),true);assert.equal(await reopened.read(winner),null);
  assert.equal(await reopened.consumeAndInsert(h("b"),h("f"),{...row,family:h("1")},500),false);
  await assert.rejects(pool.request().query("CREATE TABLE dbo.denied_ddl(id int)"));
+ const {verifyComposedRuntime}=await import("./workforce-runtime-composition-fixture.mjs");
+ await verifyComposedRuntime(provider(pool),provider(pool2));
  console.log("Disposable SQL candidate replay, cross-connection rotation, reopening, revocation and DDL denial passed");
 }finally{for(const p of [pool,pool2,admin])if(p)await p.close().catch(()=>{});try{docker(["rm","-f",name]);}catch{}}
