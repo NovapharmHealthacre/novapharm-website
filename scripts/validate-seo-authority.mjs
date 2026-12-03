@@ -170,6 +170,10 @@ for (const sitemap of ["sitemap.xml", "sitemap-insights.xml", "sitemap-images.xm
 }
 
 const aiGuide = source("llms.txt");
+const expectedNutraxinGuideRoutes = [SITE_URL + "/products/nutraxin/", ...[...nutraxinProducts,...nutraxinCategories].map(p=>SITE_URL+"/products/nutraxin/"+p.slug+"/")];
+const actualNutraxinGuideRoutes = [...aiGuide.matchAll(/\]\((https:\/\/novapharmhealthcare\.com\/products\/nutraxin\/(?:[a-z0-9-]+\/)?)\)/g)].map(m=>m[1]);
+if (expectedNutraxinGuideRoutes.length !== 25 || actualNutraxinGuideRoutes.length !== 25 || !unique(actualNutraxinGuideRoutes) || expectedNutraxinGuideRoutes.some(url=>!actualNutraxinGuideRoutes.includes(url))) fail("llms.txt must enumerate all 19 Nutraxin products, five categories and collection exactly once");
+
 for (const url of [SITE_URL + "/", SITE_URL + "/products/nutraxin/",
   SITE_URL + "/sitemap.xml", SITE_URL + "/legal/"]) {
   if (!aiGuide.includes(url)) fail("llms.txt missing canonical public source " + url);
