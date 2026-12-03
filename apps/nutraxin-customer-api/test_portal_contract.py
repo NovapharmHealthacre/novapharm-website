@@ -92,6 +92,13 @@ PORTAL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(PORTAL)
 
 class PortalSecurityTests(unittest.TestCase):
+    def test_shopping_bag_quantity_and_quote_separation_candidate(self):
+        js = PORTAL.CUSTOMER_PRODUCTS_JS
+        for signal in ('shop-card-quantity', 'shop-quantity-step', 'requested=Number(cardQty.value)', 'shop-basket-thumb', 'shop-unit-price', 'shop-line-price', 'quoteOnly.hidden=canRetail', 'retail_price_revision:retailRevision'):
+            self.assertIn(signal, js)
+        self.assertIn('retailTerms.checked=false', js)
+        self.assertIn('retailOnly()', js)
+
     def setUp(self):
         DDB.items.clear()
         COGNITO.groups = []
