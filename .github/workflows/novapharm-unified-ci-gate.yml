@@ -68,6 +68,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           node scripts/test-commerce-control-centre-evidence.mjs
+          node scripts/test-commerce-control-centre-board.mjs
       - name: Verify inventory preflight synthetic acceptance (offline)
         shell: bash
         env:
