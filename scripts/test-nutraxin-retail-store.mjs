@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
+import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
 
 const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
 const canonical=JSON.parse(readFileSync("apps/corporate/data/nutraxin-product-register.json","utf8"));
+
+test("delivered price includes VAT and one approved delivery charge for the quantity selected", () => {
+ const magnesium=catalogue.products.find(p=>p.sku==="NUT-UK-MGCX-T60");
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,catalogue),1548);
+ assert.equal(nutraxinDeliveredTotal(magnesium,2,catalogue),2647);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1.5,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal({...magnesium,available_to_sell:false},1,catalogue),null);
+ assert.equal(nutraxinDeliveredTotal(magnesium,1,{...catalogue,delivery_verified:false}),null);
+});
 
 test("public Nutraxin retail catalogue matches all governed 19 SKUs and canonical slug/pack",()=>{
  assert.equal(catalogue.products.length,19);
@@ -400,4 +409,29 @@ test("verified multi-brand offers share the bag and stale offers remain removabl
  const lines=[{sku:catalogue.products[0].sku,quantity:1},{sku,quantity:2}];
  assert.deepEqual(safeBasket(lines,mixed.products),lines);assert.equal(basketSubtotal(lines,mixed),3349);
  const unavailable=mergeRetailOffers(catalogue,null,lines);assert.deepEqual(safeBasket(lines,unavailable.products),lines);assert.equal(basketSubtotal(lines,unavailable),null);assert.equal(merchantSaleReady(unavailable.products.at(-1),unavailable),false);
+});
+
+test("retail offer retry is bounded and fails closed",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0;
+ const pause=async()=>{};
+ const result=await fetchRetailOffers({pause,request:async()=>{calls++;if(calls===1)throw Error("transport");return {ok:true,json:async()=>({schema:"novapharm-retail-offers-v1",products:[]})};}});
+ assert.equal(calls,2);assert.equal(result.schema,"novapharm-retail-offers-v1");
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:403};}}),null);assert.equal(calls,1);
+ calls=0;assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return {ok:false,status:503};}}),null);assert.equal(calls,2);
+});
+
+test("rate-limited offer retrieval honours bounded backoff, never loops or reuses stale offers",async()=>{
+ const {fetchRetailOffers}=await import("../assets/js/nutraxin-retail-store.js");
+ let calls=0, waits=[];
+ const pause=async ms=>waits.push(ms);
+ const response=(value)=>({ok:false,status:429,headers:{get:()=>value}});
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("3");}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[3000]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response("60");}}),null);
+ assert.equal(calls,1);assert.deepEqual(waits,[]);
+ calls=0;waits=[];
+ assert.equal(await fetchRetailOffers({pause,request:async()=>{calls++;return response(null);}}),null);
+ assert.equal(calls,2);assert.deepEqual(waits,[1500]);
 });
