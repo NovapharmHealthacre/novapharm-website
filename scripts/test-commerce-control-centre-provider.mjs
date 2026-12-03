@@ -8,7 +8,7 @@ const id="NUT-00000000-0000-4000-8000-000000000001";
 const base=()=>({
   readCatalogue:async()=>({observedAt:now,complete:true,totals:{nutraxin:19,connective:395,esco:373}}),
   readOffers:async()=>({observedAt:now,complete:true,configured:{nutraxin:19,connective:86,esco:2},connectiveEarliestExpiry:"2026-12-06T10:45:56Z"}),
-  readPaymentSnapshot:async()=>({observedAt:now,intentsComplete:true,sessionsComplete:true,ordersComplete:true,intents:[{id:"pi_fixture",status:"succeeded",currency:"gbp",amountReceivedMinor:1848}],sessions:[{id:"cs_fixture",intentId:"pi_fixture",paymentStatus:"paid",currency:"gbp",totalMinor:1848,shippingMinor:449,orderId:id,metadataOrderId:id}],orders:[{orderId:id,status:"PAID",currency:"GBP",totalMinor:1848,shippingMinor:449}]}),
+  readPaymentSnapshot:async()=>({observedAt:now,intentsComplete:true,sessionsComplete:true,ordersComplete:true,intents:[{id:"pi_fixture",status:"succeeded",currency:"gbp",amountReceivedMinor:1848}],sessions:[{id:"cs_fixture",intentId:"pi_fixture",paymentStatus:"paid",currency:"gbp",totalMinor:1848,shippingMinor:449,orderId:id,metadataOrderId:id}],orders:[{orderId:id,sessionId:"cs_fixture",status:"PAID",currency:"GBP",totalMinor:1848,shippingMinor:449}]}),
   readFulfilment:async()=>({observedAt:now,complete:true,paidCount:1,reservedCount:0,shipmentMatchedCount:0,notificationSentCount:1})
 });
 const run=(readers,context=board)=>readBoardCommerceEvidence("executive.command-centre",context,createCommerceEvidenceReader(readers),now);
@@ -45,4 +45,9 @@ test("invalid paid order link does not reconcile",async()=>{
 test("untrusted arbitrary fields never appear in board projection",async()=>{
   const b=base();const p=await b.readCatalogue();p.privateField="redact-me";
   const r=await run({...b,readCatalogue:async()=>p});assert.equal(r.sources.catalogue.status,"invalid_or_missing");assert.ok(!JSON.stringify(r).includes("redact-me"));
+});
+
+test("mismatched persisted session is not reconciled in Board projection",async()=>{
+  const b=base();const p=await b.readPaymentSnapshot();p.orders[0].sessionId="cs_wrong";
+  const r=await run({...b,readPaymentSnapshot:async()=>p});assert.notEqual(r.financialReconciled,true);
 });

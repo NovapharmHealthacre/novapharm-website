@@ -1,4 +1,5 @@
 // Server-only normalized evidence adapter. Providers must authenticate, paginate and verify provenance before calling.
+// Normalize the independently persisted ledger Stripe Checkout Session ID to order.sessionId; never infer it from the incoming Checkout Session.
 export function reconcilePaymentEvidence(snapshot) {
   const invalid=()=>null;
   const safe=n=>Number.isSafeInteger(n)&&n>=0;
@@ -37,7 +38,7 @@ export function reconcilePaymentEvidence(snapshot) {
     if(links.length!==1)continue;
     const s=links[0],o=ledger.get(s.orderId);
     if(!validRef(s.orderId)||s.metadataOrderId!==s.orderId||claims.get(s.orderId)!==1||
-       !o||o.status!=="PAID"||o.currency.toLowerCase()!=="gbp"||
+       !o||o.status!=="PAID"||!validSession(o.sessionId)||o.sessionId!==s.id||o.currency.toLowerCase()!=="gbp"||
        s.currency.toLowerCase()!=="gbp"||s.totalMinor!==p.amountReceivedMinor||
        o.totalMinor!==p.amountReceivedMinor||!safe(s.shippingMinor)||
        o.shippingMinor!==s.shippingMinor||matchedOrders.has(s.orderId))continue;
