@@ -31,7 +31,7 @@ export async function verifyEntraWorkforceIdToken(token,{policy,nonce,now,fetchI
   if((key.asymmetricKeyDetails?.modulusLength??0)<2048||!verify("RSA-SHA256",Buffer.from(parts[0]+"."+parts[1]),key,Buffer.from(parts[2],"base64url")))reject();
   if(p?.iss!==policy.entraIssuer||p.tid!==policy.tenantId||p.aud!==policy.entraAudience||p.ver!=="2.0"||p.nonce!==nonce||!UUID.test(p.oid??"")||!SUBJECT.test(p.sub??"")||!Array.isArray(p.roles)||p.roles.length!==1||!ROLES.has(p.roles[0]))reject();
   if(![p.iat,p.nbf,p.exp,p.auth_time].every(safeTime)||p.iat>now||p.nbf>now||p.exp<=now||p.exp<=p.iat||p.auth_time>now||now-p.auth_time>300||p.auth_time>p.iat||now-p.iat>300)reject();
-  return Object.freeze({tenantId:p.tid,objectId:p.oid,issuer:p.iss,audience:p.aud,providerSubject:p.sub,roles:Object.freeze([...p.roles]),authTime:p.auth_time,expiresAt:p.exp});
+  return Object.freeze({tenantId:p.tid,objectId:p.oid,issuer:p.iss,audience:p.aud,providerSubject:p.sub,tokenIdentifier:typeof p.uti==="string"&&/^[A-Za-z0-9_+/-]{8,256}={0,2}$/.test(p.uti)?p.uti:null,roles:Object.freeze([...p.roles]),authTime:p.auth_time,expiresAt:p.exp});
 }
 // Never expose this factory as a request parser. loadExchange is a trusted server adapter
 // for a completed, state/nonce/PKCE-bound code exchange; no caller-supplied tokens or flags.
@@ -48,8 +48,8 @@ export function createTrustedWorkforceExchangeVerifier({policy,loadExchange,read
       const [entra,broker]=await Promise.all([verifyEntraWorkforceIdToken(e.entraToken,{policy:pinned,nonce:e.entraNonce,now,fetchImplementation}),verifyCognitoWorkforceIdToken(e.brokerToken,{nonce:e.brokerNonce,now,fetchImplementation})]);
       if(broker.issuer!==pinned.brokerIssuer||broker.provider!=="entra-workforce-cognito"||broker.providerSubject!==entra.providerSubject)return null;
       const exchangeId=createHash("sha256").update(e.entraToken).update("\0").update(e.brokerToken).digest("base64url");
-      const evidence=await readMfaEvidence(Object.freeze({exchangeId,tenantId:entra.tenantId,objectId:entra.objectId,providerSubject:entra.providerSubject}));
-      if(evidence?.verified!==true||evidence.exchangeId!==exchangeId||evidence.tenantId!==entra.tenantId||evidence.objectId!==entra.objectId||evidence.providerSubject!==entra.providerSubject||!safeTime(evidence.mfaTime)||evidence.mfaTime>now||now-evidence.mfaTime>300)return null;
+      const evidence=await readMfaEvidence(Object.freeze({exchangeId,tenantId:entra.tenantId,objectId:entra.objectId,providerSubject:entra.providerSubject,tokenIdentifier:entra.tokenIdentifier}));
+      if(evidence?.verified!==true||evidence.exchangeId!==exchangeId||evidence.tenantId!==entra.tenantId||evidence.objectId!==entra.objectId||evidence.providerSubject!==entra.providerSubject||(entra.tokenIdentifier!==null&&evidence.tokenIdentifier!==entra.tokenIdentifier)||!safeTime(evidence.mfaTime)||evidence.mfaTime>now||now-evidence.mfaTime>300)return null;
       // Cognito payload is read only after successful verification of this exact string.
       const bp=decode(e.brokerToken).payload;
       return Object.freeze({...entra,brokerIssuer:broker.issuer,brokerSubject:broker.subject,provider:"EntraP1",exchangeId,mfaVerified:true,mfaTime:evidence.mfaTime,expiresAt:Math.min(entra.expiresAt,bp.exp)});

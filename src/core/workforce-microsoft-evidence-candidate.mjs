@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const HANDLE=/^[A-Za-z0-9_-]{43}$/;
 const ID=/^[A-Za-z0-9_-]{8,256}$/;
+const UTI=/^[A-Za-z0-9_+/-]{8,256}={0,2}$/;
 const ROLES=["NovaPharm.Admin","NovaPharm.Board","NovaPharm.Employee"];
 const equal=(a,b)=>typeof a==="string"&&a.toLowerCase()===b;
 const unix=s=>typeof s==="string"?Math.floor(Date.parse(s)/1000):NaN;
@@ -39,13 +40,13 @@ export function createMicrosoftWorkforceEvidenceCandidate({tenantId,appId,resour
   try{
    // Step-level auth details are documented on Graph beta. Explicitly off
    // by default. Live use requires separate review and actual provider evidence.
-   if(allowBetaMfaEvidence!==true||!query||query.tenantId!==tenantId||!UUID.test(query.objectId??"")||!HANDLE.test(query.exchangeId??"")||typeof query.providerSubject!=="string")return null;
+   if(allowBetaMfaEvidence!==true||!query||query.tenantId!==tenantId||!UUID.test(query.objectId??"")||!HANDLE.test(query.exchangeId??"")||typeof query.providerSubject!=="string"||!UTI.test(query.tokenIdentifier??""))return null;
    const c=await readExchangeCorrelation(Object.freeze({...query}));
    const now=clock();
-   if(!c||c.exchangeId!==query.exchangeId||c.tenantId!==tenantId||c.objectId!==query.objectId||c.providerSubject!==query.providerSubject||!UUID.test(c.correlationId??"")||!ID.test(c.signInId??"")||!fresh(c.boundAt,now,300))return null;
+   if(!c||c.exchangeId!==query.exchangeId||c.tenantId!==tenantId||c.objectId!==query.objectId||c.providerSubject!==query.providerSubject||c.tokenIdentifier!==query.tokenIdentifier||!UUID.test(c.correlationId??"")||!ID.test(c.signInId??"")||!fresh(c.boundAt,now,300))return null;
    const event=await read("/beta/auditLogs/signIns/"+c.signInId);
    const observed=clock(),created=unix(event?.createdDateTime);
-   if(!event||event.id!==c.signInId||!equal(event.correlationId,c.correlationId)||!equal(event.userId,query.objectId)||!equal(event.appId,appId)||!equal(event.homeTenantId,tenantId)||event.isInteractive!==true||event.status?.errorCode!==0||event.authenticationRequirement!=="multiFactorAuthentication"||!fresh(created,observed,300)||!Array.isArray(event.authenticationDetails))return null;
+   if(!event||event.id!==c.signInId||event.uniqueTokenIdentifier!==query.tokenIdentifier||!equal(event.correlationId,c.correlationId)||!equal(event.userId,query.objectId)||!equal(event.appId,appId)||!equal(event.homeTenantId,tenantId)||event.isInteractive!==true||event.status?.errorCode!==0||event.authenticationRequirement!=="multiFactorAuthentication"||!fresh(created,observed,300)||!Array.isArray(event.authenticationDetails))return null;
    // Accept only a successful freshly performed step. Reused claims,
    // missing details and unknown provider result strings deny by design.
    const steps=event.authenticationDetails.filter(s=>s?.succeeded===true&&s.authenticationStepRequirement==="Multi-factor authentication"&&s.authenticationStepResultDetail==="MFA successfully completed"&&fresh(unix(s.authenticationStepDateTime),observed,300)&&unix(s.authenticationStepDateTime)>=created);
