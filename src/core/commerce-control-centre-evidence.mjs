@@ -3,7 +3,11 @@
 export function buildCommerceControlCentre(input, now, maxAgeMs=3600000) {
   const exact=(v,keys)=>v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
   const count=v=>Number.isSafeInteger(v)&&v>=0;
-  const instant=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(v)&&Number.isFinite(Date.parse(v));
+  const instant=v=>{
+    if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(v)||!Number.isFinite(Date.parse(v)))return false;
+    const canonical=v.length===20?v.slice(0,-1)+".000Z":v;
+    return new Date(v).toISOString()===canonical;
+  };
   if(!instant(now)||!count(maxAgeMs)||maxAgeMs===0||maxAgeMs>86400000)throw new Error("invalid evidence clock");
   const clock=Date.parse(now);
   const brands=["nutraxin","connective","esco"];
@@ -33,8 +37,9 @@ export function buildCommerceControlCentre(input, now, maxAgeMs=3600000) {
       if(Number.isSafeInteger(total)&&Number.isSafeInteger(configured))coverage={total,configured,remaining:total-configured};
       else issues.push("catalogue:unsafe_sum");
     }
-    if(off.connectiveEarliestExpiry!==null&&Date.parse(off.connectiveEarliestExpiry)<=clock)issues.push("offers:connective_expired");
   }
+  // Offer expiry is independently observable even when the catalogue is missing.
+  if(off&&off.connectiveEarliestExpiry!==null&&Date.parse(off.connectiveEarliestExpiry)<=clock)issues.push("offers:connective_expired");
   if(pay){
     financialReconciled=pay.successfulCount===pay.matchedCount&&pay.successfulMinor===pay.matchedMinor;
     if(!financialReconciled)issues.push("payments:unmatched");
