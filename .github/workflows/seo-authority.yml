@@ -5,6 +5,13 @@ on:
     paths:
       - "src/content/**"
       - "src/seo/**"
+      - "apps/corporate/components/page-renderer.tsx"
+      - "apps/corporate/data/site.ts"
+      - "products/nutraxin/**"
+      - "scripts/apply-corporate-product-discipline.mjs"
+      - "scripts/generate-nutraxin-shopping.mjs"
+      - "scripts/test-nutraxin-merchant.mjs"
+      - "scripts/test-nutraxin-showcase.mjs"
       - "scripts/build-site.mjs"
       - "scripts/enhance-seo-authority.mjs"
       - "scripts/generate-commerce-marketplace.mjs"
