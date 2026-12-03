@@ -51,3 +51,5 @@ test('malformed release links fail closed rather than silently disappearing', ()
 
 // Include milestone-level negative acceptance checks in the existing architecture workflow.
 import './test-intelligence-milestone-evidence.mjs';
+
+import './test-intelligence-architecture-milestone-report.mjs';
