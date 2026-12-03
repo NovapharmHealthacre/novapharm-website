@@ -115,7 +115,14 @@ export function basketSubtotal(bag, data) {
     if (gross === null || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > MAX_PER_SKU) return null;
     if (data.price_authority === "approved_consumer_retail") {
       if (!Number.isSafeInteger(product.retail_net_pence) || product.retail_net_pence <= 0) return null;
-      if (gross !== product.retail_net_pence + Math.round(product.retail_net_pence * (CP_SKU.test(product.sku)?product.vatBasisPoints:2000) / 10000)) return null;
+      if (!CP_SKU.test(product.sku) && data.retail_price_revision === "nutraxin-retail-2026-11-27") {
+        // This price list starts with the approved VAT-inclusive consumer price.
+        // Match Products checkout's integer split (gross * 5 + 3) // 6.
+        // Reconstructing gross from rounded net can differ by one penny.
+        if (product.retail_net_pence !== Math.floor((gross * 5 + 3) / 6)) return null;
+      } else if (gross !== product.retail_net_pence + Math.round(product.retail_net_pence * (CP_SKU.test(product.sku)?product.vatBasisPoints:2000) / 10000)) {
+        return null;
+      }
       if (CP_SKU.test(product.sku) && quantity>product.availableQuantity) return null;
     }
     // Same published per-unit gross in the public store, portal and worker.
