@@ -4,7 +4,7 @@ const intelligencePortal = "https://intelligence.novapharmhealthcare.com";
 type OriginOptions = Readonly<{
   production: boolean;
   validationMode: boolean;
-  environment: NodeJS.ProcessEnv;
+  environment: Readonly<Record<string, string | undefined>>;
 }>;
 
 function parseOrigin(value: string | undefined): URL | null {
@@ -25,7 +25,8 @@ export function trustedPortalApiOrigin(value: string | undefined, { production, 
   if (!target) return null;
   const flag = environment["NPI_PRIVATE_API_PILOT"];
   if (flag !== undefined && flag !== "true" && flag !== "false") return null;
-  const dedicated = flag === "true" || (production && !validationMode && environment["PORTAL_ORIGIN"] === intelligencePortal);
+  const configuredPortal = parseOrigin(environment["PORTAL_ORIGIN"]);
+  const dedicated = flag === "true" || (production && !validationMode && configuredPortal?.origin === intelligencePortal);
   if (dedicated) {
     if (!production || validationMode || environment["PORTAL_ORIGIN"] !== intelligencePortal) return null;
     const approved = parseOrigin(environment["APPROVED_INTELLIGENCE_API_ORIGIN"]);

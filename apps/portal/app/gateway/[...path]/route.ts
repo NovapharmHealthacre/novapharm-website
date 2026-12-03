@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
-import { trustedPortalApiOrigin } from "../../../lib/api-origin";
 import { createPortalGatewaySignature, validPortalGatewaySecret } from "../../../../../src/core/portal-gateway-signature.mjs";
+import { trustedPortalApiOrigin } from "../../../lib/api-origin";
 
 export const dynamic = "force-dynamic";
 

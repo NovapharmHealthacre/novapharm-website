@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { resolvePortalView } from "../data/routes";
+import { trustedPortalApiOrigin } from "../lib/api-origin";
 import type { PortalUser } from "../lib/gateway";
 import { sessionDecision, verifiedPortalSession } from "../lib/server-session";
-import { trustedPortalApiOrigin } from "../lib/api-origin";
 
 const cookieValue = "session-identifier-12345." + "a".repeat(64);
 const user: PortalUser = {
@@ -203,6 +203,12 @@ test("dedicated Intelligence BFF and session lookup require explicit identical i
   assert.equal(calls, 1);
   assert.equal(trustedPortalApiOrigin(approved, { ...options, environment: { ...env, NPI_PRIVATE_API_PILOT: undefined, INTERNAL_API_ORIGIN: undefined } }), null);
   assert.equal(trustedPortalApiOrigin(approved, { ...options, validationMode: true }), null);
+  for (const portal of [env.PORTAL_ORIGIN + "/", "https://INTELLIGENCE.novapharmhealthcare.com", env.PORTAL_ORIGIN + ":443"]) {
+    const environment = { ...env, PORTAL_ORIGIN: portal, NPI_PRIVATE_API_PILOT: undefined, INTERNAL_API_ORIGIN: undefined };
+    assert.equal(trustedPortalApiOrigin(approved, { ...options, environment }), null);
+    assert.equal(await verifiedPortalSession({ cookieValue, apiOrigin: approved, production: true, validationMode: false, environment, fetchImpl }), null);
+  }
+  assert.equal(calls, 1);
   assert.equal(trustedPortalApiOrigin("https://user:pass@example.invalid", { production: true, validationMode: false, environment: {} }), null);
   assert.equal(trustedPortalApiOrigin("http://example.invalid", { production: false, validationMode: false, environment: {} }), null);
 });

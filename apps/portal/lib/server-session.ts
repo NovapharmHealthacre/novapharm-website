@@ -1,7 +1,7 @@
 import type { PortalView } from "../data/routes";
 import { areaScopes } from "../data/routes";
-import type { PortalUser } from "./gateway";
 import { trustedPortalApiOrigin } from "./api-origin";
+import type { PortalUser } from "./gateway";
 
 export type PortalSessionDecision = "allow" | "deny" | "change-password";
 
@@ -23,7 +23,7 @@ type SessionLookupOptions = Readonly<{
   production?: boolean;
   validationMode?: boolean;
   fetchImpl?: typeof fetch;
-  environment?: NodeJS.ProcessEnv;
+  environment?: Readonly<Record<string, string | undefined>>;
 }>;
 
 /**
