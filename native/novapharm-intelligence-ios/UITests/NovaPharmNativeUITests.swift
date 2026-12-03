@@ -64,19 +64,49 @@ final class NovaPharmNativeUITests: XCTestCase {
         for _ in 0..<5 where !directoryLink.isHittable {
             app.swipeUp()
         }
-        XCTAssertTrue(directoryLink.waitForExistence(timeout: 10))
+        XCTAssertTrue(directoryLink.waitForExistence(timeout: 15))
+        XCTAssertTrue(directoryLink.isHittable, "Country directory must be interactable")
         directoryLink.tap()
 
-        XCTAssertTrue(app.navigationBars["Countries"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Countries"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.descendants(matching: .any)["novapharm.countries.readonly-notice"].exists)
+        // Lazy List elements can exist without having a stable on-screen tap target.
+        // Use the actual directory search to isolate Algeria before exercising navigation.
+        let search = app.textFields["novapharm.countries.search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 15))
+        for _ in 0..<5 where !search.isHittable { app.swipeUp() }
+        XCTAssertTrue(search.isHittable, "Country search must be interactable")
+        search.tap()
+        search.typeText("Algeria")
+        let count = app.descendants(matching: .any)["novapharm.countries.count"]
+        XCTAssertTrue(count.waitForExistence(timeout: 15))
+        // LabeledContent may expose its count as a value or in the combined label.
+        // Wait for an exact numeric token, never a substring of 101 or 10.
+        let oneResult = NSPredicate { _, _ in
+            guard count.exists else { return false }
+            if let value = count.value as? String, !value.isEmpty {
+                let numbers = value.split(whereSeparator: { !$0.isNumber }).map(String.init)
+                if !numbers.isEmpty { return numbers == ["1"] }
+            }
+            let numbers = count.label.split(whereSeparator: { !$0.isNumber }).map(String.init)
+            return numbers == ["1"]
+        }
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: oneResult, object: nil)], timeout: 15),
+            .completed,
+            "Algeria search must return exactly one scope"
+        )
+        search.typeText("\n")
         let algeria = app.buttons["novapharm.country.DZ"]
+        XCTAssertTrue(algeria.waitForExistence(timeout: 15))
         for _ in 0..<5 where !algeria.isHittable {
             app.swipeUp()
         }
-        XCTAssertTrue(algeria.waitForExistence(timeout: 10))
+        XCTAssertTrue(algeria.isHittable, "Algeria must be a visible actionable search result")
         algeria.tap()
-        XCTAssertTrue(app.navigationBars["Algeria"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.live-status"].exists)
+        XCTAssertTrue(app.navigationBars["Algeria"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.live-status"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.descendants(matching: .any)["novapharm.country.rights-status"].exists)
     }
 
     @MainActor
@@ -141,8 +171,10 @@ final class NovaPharmNativeUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["Intelligence"].waitForExistence(timeout: 15))
         app.tabBars.buttons["Portal"].tap()
+        XCTAssertTrue(app.navigationBars["Customer Portal"].waitForExistence(timeout: 10))
         let dashboard = app.buttons["novapharm.workspace.customer-portal:dashboard"]
         XCTAssertTrue(dashboard.waitForExistence(timeout: 10))
+        XCTAssertTrue(dashboard.wait(for: \.isHittable, toEqual: true, timeout: 10))
         dashboard.tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 10))
 
@@ -164,6 +196,8 @@ final class NovaPharmNativeUITests: XCTestCase {
         app.launch()
         app.tabBars.buttons["Saved"].tap()
         XCTAssertTrue(savedLink.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.navigationBars["Saved"].waitForExistence(timeout: 10))
+        XCTAssertTrue(savedLink.wait(for: \.isHittable, toEqual: true, timeout: 10))
         savedLink.tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 10))
         let remove = app.buttons["novapharm.bookmark.toggle"]
@@ -171,7 +205,12 @@ final class NovaPharmNativeUITests: XCTestCase {
         XCTAssertEqual(remove.label, "Remove saved shortcut")
         remove.tap()
         XCTAssertEqual(remove.label, "Save module shortcut")
-        app.tabBars.buttons["Saved"].tap()
+        // Return to the actual Saved list, not an already selected tab whose
+        // re-selection behaviour varies across iOS versions.
+        let back = app.navigationBars["Dashboard"].buttons["Saved"]
+        XCTAssertTrue(back.waitForExistence(timeout: 10))
+        back.tap()
+        XCTAssertTrue(app.navigationBars["Saved"].waitForExistence(timeout: 10))
         XCTAssertFalse(savedLink.exists)
     }
 }

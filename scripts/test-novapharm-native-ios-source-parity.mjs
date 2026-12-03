@@ -106,7 +106,17 @@ test("all 101 native Swift country references precisely match the canonical sour
   assert.equal(source.summary.customerLiveNationalCountries, 0);
   assert.equal(source.liveMedicineRowsIncluded, false);
   assert.deepEqual(swiftCountries, expected);
-  assert.match(view, /searchable\(text: \$searchText/);
+  // The persistent search field replaces the navigation-bar searchable modifier.
+  // Require the actual binding, keyboard submission, accessibility and filter path.
+  assert.match(view, /TextField\("Country, ISO code or region", text: \$searchText\)\s*\.focused\(\$searchFocused\)\s*\.submitLabel\(\.search\)\s*\.onSubmit\s*\{\s*searchFocused = false\s*\}\s*\.accessibilityIdentifier\("novapharm\.countries\.search"\)/);
+  assert.match(view, /let query = searchText\.trimmingCharacters\(in: \.whitespacesAndNewlines\)/);
+  for (const key of ["country", "iso2", "region"]) {
+    assert.ok(view.includes("country." + key + ".localizedCaseInsensitiveContains(query)"));
+  }
+  assert.match(view, /return matchesCoverage && matchesQuery/);
+  assert.match(view, /ForEach\(visibleCountries\.filter/);
+  assert.match(view, /LabeledContent\("Matching countries", value: "\\\(visibleCountries\.count \+ additionalWorldwide\.count\)"\)\s*\.accessibilityIdentifier\("novapharm\.countries\.count"\)/);
+  assert.match(view, /guard filter != \.candidates else \{ return \[\] \}/);
   assert.match(view, /No medicine facts or private information are loaded/);
   assert.doesNotMatch(view, /\bURLSession\b|\bfetch\s*\(|\bWKWebView\b|\bASWebAuthenticationSession\b/);
 });
@@ -126,6 +136,13 @@ test("native UI acceptance uses an actual XCTest UI target and stable accessible
   assert.match(countryView, /novapharm\.countries\.readonly-notice/);
   assert.match(appTest, /testNativeTabsAndGatedWorkspaceNavigation/);
   assert.match(appTest, /testCountryDirectoryAndOfflineRights/);
+  assert.match(appTest, /app\.textFields\["novapharm\.countries\.search"\]/);
+  assert.match(appTest, /search\.typeText\("Algeria"\)/);
+  assert.match(appTest, /numbers == \["1"\]/);
+  assert.match(appTest, /XCTNSPredicateExpectation\(predicate: oneResult, object: nil\)/);
+  assert.match(appTest, /app\.buttons\["novapharm\.country\.DZ"\]/);
+  assert.match(appTest, /app\.navigationBars\["Algeria"\]/);
+  assert.match(appTest, /novapharm\.country\.rights-status/);
   assert.match(appTest, /testSavedShortcutPersistsAcrossAppRelaunchAndCanBeDeleted/);
   assert.match(workflow, /xcodebuild test/);
   assert.match(workflow, /-only-testing:NovaPharmNativeUITests/);
