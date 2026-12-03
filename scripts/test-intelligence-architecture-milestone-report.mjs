@@ -17,3 +17,21 @@ test('full report retains all 225 exact identities, adds two explicit policy lin
 test('wrong identities and duplicate records fail closed',()=>{
  const duplicate=[...historic];duplicate[1]=duplicate[0];assert.throws(()=>buildMilestoneReport(canonical,duplicate));assert.throws(()=>buildMilestoneReport(canonical,historic.slice(1)));assert.throws(()=>parseHistoricalRegister('bad\n'));
 });
+
+import {parseMilestoneGaps,attachMilestoneGaps} from './intelligence-milestone-gap-register.mjs';
+const gaps=parseMilestoneGaps(readFileSync(new URL('../docs/intelligence/milestone-evidence-gaps-v1.tsv',import.meta.url),'utf8'));
+test('all 33 historical gaps have reviewed dispositions, six have partial source links',()=>{
+ assert.equal(gaps.length,33);assert.equal(gaps.filter(g=>g.kind==='partial-source').length,6);
+ const r=buildMilestoneReport(canonical,attachMilestoneGaps(historic,gaps));
+ assert.equal(r.total,225);assert.equal(r.linked,198);assert.equal(r.unmapped,27);assert.equal(r.gapDispositions,33);
+ assert.ok(r.rows.every(m=>!m.milestoneAccepted&&!m.productionAccepted));
+ assert.equal(r.rows.find(m=>m.id==='AI-33').gap.kind,'not-demonstrated');
+ assert.equal(r.rows.find(m=>m.id==='CORE-51').gap.kind,'infrastructure');
+ assert.equal(r.rows.find(m=>m.id==='CORE-21').sourceState,'Blocked');
+});
+test('missing, duplicate or unrelated gap identities fail closed',()=>{
+ assert.throws(()=>attachMilestoneGaps(historic,gaps.slice(1)));
+ assert.throws(()=>attachMilestoneGaps(historic,[...gaps.slice(1),gaps[1]]));
+ assert.throws(()=>attachMilestoneGaps(historic,[{...gaps[0],id:'CORE-01'},...gaps.slice(1)]));
+ assert.throws(()=>parseMilestoneGaps('invalid\n'));
+});
