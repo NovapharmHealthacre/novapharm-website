@@ -13,8 +13,9 @@ const REVIEWED="cbe5412e1b4b80762dca245cb7acc7fd2243a048";
 const FINAL="d85086e0e03402029fb7821d68c343d29fade8c6";
 const PARENT="ff84c08470d04a9b4b0c0e6c18412cd381dd7743";
 const MERGE="fdaaad30032bdb978ef531a31f1bcb1c02edbca2";
-// Reconciled #1272: six inherited Intelligence-only paths, not candidate changes.
-const VALIDATION_BASE="d5704588b222db3cf5afc24d6c873bacd5b0b254";
+// Reconcile only against the explicitly inspected protected main revision.
+// Inherited main changes are not candidate paths; protected historical blob pins still apply.
+const VALIDATION_BASE="edc7b536d2d655a53aa18a83592e2c9a679a1091";
 const SCOPE="existing-nutraxin-storefront-delivery-disclosure-only";
 const PRECHECK_PATHS=[".github/workflows/nutraxin-storefront-publication-preflight.yml","config/retail/approved-nutraxin-storefront-preflight-20261203.json","scripts/test-nutraxin-storefront-publication-preflight.mjs","scripts/verify-nutraxin-storefront-publication-preflight.mjs"];
 const PINNED_REVIEWED={
@@ -87,7 +88,11 @@ export function verifyScope({approval, changedPaths, preflightPaths, reviewedBlo
   assert.deepEqual([...changedPaths].sort(),Object.keys(PINNED_REVIEWED).sort());
   assert.deepEqual([...preflightPaths].sort(),PRECHECK_PATHS);
   for(const blobs of [reviewedBlobs,finalBlobs,mergedBlobs,checkoutBlobs])assert.deepEqual(blobs,PINNED_REVIEWED);
-  for(const blobs of [parentProtectedBlobs,protectedBlobs])assert.deepEqual(blobs,PINNED_PROTECTED);
+  assert.deepEqual(parentProtectedBlobs,PINNED_PROTECTED,"Historical protected source pins changed");
+  for(const [path,sha] of Object.entries(PINNED_PROTECTED)){
+    assert.equal(protectedBlobs[path],sha,`Protected checkout blob changed: ${path}; separate independent review required`);
+  }
+  assert.deepEqual(protectedBlobs,PINNED_PROTECTED);
   assert.deepEqual(contactBlobs,REVIEWED_CONTACT_BLOBS);
   assert.equal(constraints.productionSignoff,"not_granted");
   assert.ok(constraints.productionPermissions && Object.keys(constraints.productionPermissions).length===11);

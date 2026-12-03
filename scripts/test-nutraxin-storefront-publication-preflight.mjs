@@ -11,6 +11,8 @@ for(const [name,mutate] of Object.entries({
  "unreviewed preflight change":x=>x.preflightPaths.push("assets/js/contact-production.js"),
  "altered reviewed blob":x=>x.checkoutBlobs[Object.keys(x.checkoutBlobs)[0]]="b".repeat(40),
  "changed protected price/checkout blob":x=>x.protectedBlobs["assets/data/nutraxin-retail-catalogue.json"]="b".repeat(40),
+ "inherited publisher drift":x=>x.protectedBlobs[".github/workflows/publish-aws-contact-production.yml"]="851f64c70f46ce3f3719a9b3a8ca3bec841a9c76",
+ "historical publisher pin changed":x=>x.parentProtectedBlobs[".github/workflows/publish-aws-contact-production.yml"]="851f64c70f46ce3f3719a9b3a8ca3bec841a9c76",
  "Contact downgrade":x=>x.contactBlobs["assets/js/contact-production.js"]="b".repeat(40),
  "global customer production grant":x=>x.constraints.productionSignoff="granted",
  "external email enabled":x=>x.constraints.productionPermissions.denied0=true,
