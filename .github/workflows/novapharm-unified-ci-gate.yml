@@ -61,5 +61,12 @@ jobs:
         run: npm ci --ignore-scripts --prefer-offline
       - name: Generate full and public-only local build fixtures without publishing
         run: npm run build && npm run build:public-only
+      - name: Verify inventory preflight synthetic acceptance (offline)
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/test-project-912-inventory-preflight.py -v
       - name: Run all registered cross-estate regression contracts
         run: node scripts/ci/verify-unified-ci-contract.mjs --run
