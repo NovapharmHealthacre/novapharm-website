@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const releaseRoot = path.join(root, "artifacts", "azure-release");
@@ -28,18 +29,53 @@ await fs.access(path.join(releaseRoot, "api", "node_modules", "@aws-sdk", "clien
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "identity", "package.json"));
 await fs.access(path.join(releaseRoot, "api", "node_modules", "@azure", "abort-controller", "package.json"));
 
-// The packaged API imports this static research reference at server startup.
-// It must exactly match the reviewed repository JSON and be the only permitted
-// first-party docs file in the API artifact.
-const apiScienceDocs = path.join(releaseRoot, "api", "docs", "intelligence");
-const scienceReference = "openai-science-methods-20261118.json";
-assert.deepEqual(await fs.readdir(apiScienceDocs), [scienceReference],
-  "API release must carry only the approved static Science reference.");
+// Independently enumerate the exact required static API import closure.
+const apiRootForReferences = path.join(releaseRoot, "api");
+const expectedResearchReferences = [
+  "docs/intelligence/openai-science-methods-20261118.json",
+  "docs/intelligence/global-data-masterplan-20261202.json",
+  "docs/intelligence/global-api-masterplan-20261202.json",
+  "apps/portal/data/atlas-v3-catalog.json",
+];
+assert.deepEqual((await fs.readdir(path.join(apiRootForReferences, "docs"))).sort(), ["intelligence"]);
 assert.deepEqual(
-  await fs.readFile(path.join(apiScienceDocs, scienceReference)),
-  await fs.readFile(path.join(root, "docs", "intelligence", scienceReference)),
-  "Packaged Science catalogue must exactly match the source under review.",
+  (await fs.readdir(path.join(apiRootForReferences, "docs", "intelligence"))).sort(),
+  ["global-api-masterplan-20261202.json", "global-data-masterplan-20261202.json", "openai-science-methods-20261118.json"],
+  "API docs must contain exactly the enumerated static research references.",
 );
+assert.deepEqual(await fs.readdir(path.join(apiRootForReferences, "apps", "portal")), ["data"]);
+assert.deepEqual(await fs.readdir(path.join(apiRootForReferences, "apps", "portal", "data")), ["atlas-v3-catalog.json"]);
+for (const relative of expectedResearchReferences) {
+  assert.deepEqual(
+    await fs.readFile(path.join(apiRootForReferences, relative)),
+    await fs.readFile(path.join(root, relative)),
+    `Packaged static research reference differs from reviewed source: ${relative}`,
+  );
+}
+
+// Exercise the packaged module itself, rather than only the repository source.
+// The injected board-authorizer is a synthetic contract fixture, not a live session.
+const packagedMetadata = await import(pathToFileURL(path.join(apiRootForReferences, "src", "core", "intelligence-global-data-api.mjs")).href);
+const anonymous = packagedMetadata.createGlobalResearchMetadataGateway({ authorizeBoardRequest: async () => false });
+const syntheticBoard = packagedMetadata.createGlobalResearchMetadataGateway({ authorizeBoardRequest: async () => true });
+const metadataRequests = [
+  "/api/v1/intelligence/geography/countries?limit=1",
+  "/api/v1/intelligence/geography/GB/overview",
+  "/api/v1/intelligence/geography/GB/coverage",
+  "/api/v1/intelligence/atlas/layers",
+];
+for (const url of metadataRequests) {
+  const request = { method: "GET", url };
+  const denied = await anonymous(request);
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers["Cache-Control"], "no-store");
+  const candidate = await syntheticBoard(request);
+  assert.equal(candidate.status, 200);
+  assert.equal(candidate.headers["Cache-Control"], "no-store");
+  assert.equal(candidate.body.productionAccepted, false);
+  assert.equal(candidate.body.liveObservationsAvailable, false);
+}
+assert.equal((await syntheticBoard({ method: "GET", url: metadataRequests[0] })).body.total, 250);
 
 async function runNodeCheck(file) {
   await new Promise((resolve, reject) => {
