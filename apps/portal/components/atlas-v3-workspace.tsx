@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import globalRegister from "../../../docs/intelligence/global-data-masterplan-20261202.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
+import { atlasReferenceCamera, resolveAtlasLocalScope } from "../lib/atlas-local-scope";
 import { AtlasInstitution, AtlasPhotorealisticMap, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 import { AtlasGoogleMap } from "./atlas-google-map";
 import { GlobalDataCoverage } from "./global-data-coverage";
@@ -169,8 +170,9 @@ export function AtlasV3Workspace() {
   const [mode, setMode] = useState("Explore");
   const [basemap, setBasemap] = useState("reference");
   const [geoLevel, setGeoLevel] = useState<GeoLevel>("global");
-  const [cityID, setCityID] = useState("GBR-london");
-  const [facilityID, setFacilityID] = useState("uch");
+  const [regionID, setRegionID] = useState("");
+  const [cityID, setCityID] = useState("");
+  const [facilityID, setFacilityID] = useState("");
   const [facilityType, setFacilityType] = useState("All");
   const [threeDApproved, setThreeDApproved] = useState(false);
   const [objective, setObjective] = useState("Evaluate market opportunity");
@@ -185,23 +187,37 @@ export function AtlasV3Workspace() {
   const matches = useMemo(() => countries.filter((item) =>
     [item.name, item.id, item.iso2, item.aliases].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [query]);
   const therapies = catalog.therapies.filter((item) => item.toLocaleLowerCase().includes(therapyQuery.trim().toLocaleLowerCase()));
-  const cities = atlasCities.filter((item) => item.country === selected);
-  const city = cities.find((item) => item.id === cityID) ?? cities[0];
-  const facilities = atlasFacilities.filter((item) => item.city === city?.id && (facilityType === "All" || item.type === facilityType));
-  const facility = facilities.find((item) => item.id === facilityID) ?? facilities[0];
-  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective, geoLevel, geoLevel !== "global" ? city?.id ?? null : null, geoLevel === "facility" ? facility?.id ?? null : null]);
+  const local = resolveAtlasLocalScope(atlasCities, atlasFacilities, { country: selected, region: regionID, city: cityID, facility: facilityID, facilityType });
+  const { regions, region, cities, city, facilities, facility } = local;
+  function chooseCountry(id: string) {
+    setSelected(id); setRegionID(""); setCityID(""); setFacilityID(""); setFacilityType("All");
+  }
+  function chooseRegion(value: string) {
+    setRegionID(value); setCityID(""); setFacilityID("");
+  }
+  function chooseCity(id: string) {
+    setCityID(id); setFacilityID("");
+  }
+  const scopeKey = JSON.stringify([selected, therapy, layerIndex, mode, mode === "Compare" ? comparison : null, objective, geoLevel, geoLevel !== "global" ? region || null : null, geoLevel !== "global" ? city?.id ?? null : null, geoLevel === "facility" ? facility?.id ?? null : null]);
   const notes = workingNotes[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] };
   function updateNotes(patch: Partial<typeof notes>) {
     setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
   }
   if (!country || !layer) return null;
-  const focus = geoLevel === "facility" ? facility ?? city ?? country : geoLevel === "national" ? city ?? country : country;
+  // Capture the validated country for the deferred export callback.
+  const exportCountry = country;
+  const camera = atlasReferenceCamera(geoLevel, country, city, facility);
+  const focus = camera.point;
   const geoPoints = geoLevel === "global" ? [country] : geoLevel === "national" ? cities : facilities;
-  function chooseGeoPoint(id: string) { if (geoLevel === "national") { setCityID(id); } else if (geoLevel === "facility") { setFacilityID(id); } else { setSelected(id); } }
+  function chooseGeoPoint(id: string) {
+    if (geoLevel === "national" && cities.some(item => item.id === id)) chooseCity(id);
+    else if (geoLevel === "facility" && facilities.some(item => item.id === id)) setFacilityID(id);
+    else if (geoLevel === "global" && byId.has(id)) chooseCountry(id);
+  }
   function exportBrief() {
     const brief = { product: "NovaPharm Atlas", status: "Research scope only; no verified market metric or recommendation",
-      market: country?.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
-      objective, evidenceRequired: layer?.drivers, geography: { level: geoLevel, city: geoLevel !== "global" ? city?.name : null, facility: geoLevel === "facility" ? facility?.name : null }, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
+      market: exportCountry.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
+      objective, evidenceRequired: layer?.drivers, geography: { level: geoLevel, effectiveMapLevel: camera.effectiveLevel, marketId: exportCountry.id, region: geoLevel !== "global" ? region || null : null, cityId: geoLevel !== "global" ? city?.id ?? null : null, city: geoLevel !== "global" ? city?.name ?? null : null, facilityId: geoLevel === "facility" ? facility?.id ?? null : null, facility: geoLevel === "facility" ? facility?.name ?? null : null, analyticalCoverage: "unverified" }, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
     const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -221,7 +237,7 @@ export function AtlasV3Workspace() {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: 12 }}>
       <label style={{ display: "grid", gap: 6 }}>Search country or territory ({countries.length})
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Country, ISO code or alias" />
-        <select aria-label="Select market" value={selected} onChange={(event) => setSelected(event.target.value)}>
+        <select aria-label="Select market" value={selected} onChange={(event) => chooseCountry(event.target.value)}>
           {!matches.some((item) => item.id === selected) && <option value={selected}>{country.name} (selected)</option>}
           {matches.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.iso2}</option>)}
         </select>
@@ -255,20 +271,48 @@ export function AtlasV3Workspace() {
       </div>
     </fieldset>
     <div className="atlas-v4-mapbody">
-      <p style={caption}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
+      <p style={caption}>World / {country.name}{geoLevel !== "global" && region ? ` / ${region}` : ""}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
       <p style={caption}>{layer.name} · {therapy}</p>
-      {geoLevel !== "global" && <label style={{ display: "grid", gap: 6 }}>Regional directory ({cities.length} reference cities)<select value={city?.id ?? ""} onChange={(event) => setCityID(event.target.value)}>{!cities.length && <option value="">No regional directory records</option>}{cities.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}</select></label>}
-      {geoLevel === "facility" && <><label style={{ display: "grid", gap: 6 }}>Institution type<select value={facilityType} onChange={(event) => setFacilityType(event.target.value)}>{["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map((item) => <option key={item}>{item}</option>)}</select></label><label style={{ display: "grid", gap: 6 }}>Institution<select value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>{!facilities.length && <option value="">No source-linked records</option>}{facilities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></>}
+      {geoLevel !== "global" && <>
+        <label style={{ display: "grid", gap: 6 }}>Region ({regions.length} represented in reference directory)
+          <select value={region} onChange={(event) => chooseRegion(event.target.value)}>
+            <option value="">All represented regions</option>
+            {regions.map(item => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </label>
+        <label style={{ display: "grid", gap: 6 }}>City ({cities.length} reference records)
+          <select value={city?.id ?? ""} onChange={(event) => chooseCity(event.target.value)}>
+            <option value="">Select a reference city</option>
+            {cities.map(item => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}
+          </select>
+        </label>
+        <p role="status" style={caption}>{cities.length ? "Reference cities only; not a complete administrative geography." : "No reference cities in this scope; coverage unknown."}</p>
+      </>}
+      {geoLevel === "facility" && <>
+        <label style={{ display: "grid", gap: 6 }}>Institution type
+          <select value={facilityType} onChange={(event) => { setFacilityType(event.target.value); setFacilityID(""); }}>
+            {["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map(item => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+        <label style={{ display: "grid", gap: 6 }}>Institution ({facilities.length} source-linked reference records)
+          <select disabled={!city} value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>
+            <option value="">Select an institution</option>
+            {facilities.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+        </label>
+        <p role="status" style={caption}>{!city ? "Select a city to inspect its reference institutions." : !facilities.length ? "No matching directory records; institution coverage unknown." : !facility ? "Select a record before focusing on the institution." : "Source-linked identity only; analytical observations not admitted."}</p>
+      </>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}><button type="button" aria-pressed={basemap === "reference"} onClick={() => setBasemap("reference")}>Reference map</button><button type="button" aria-pressed={basemap === "google"} onClick={() => setBasemap("google")}>Google Maps 2D</button><button type="button" aria-pressed={basemap === "3d"} onClick={() => setBasemap("3d")}>Photorealistic 3D</button></div>
-      {basemap === "3d" && <>{!threeDApproved ? <div style={panel}><h3>Explore the world in 3D</h3><p>3D map loads may incur Google Maps charges. Building imagery varies by location. Open only when needed.</p><button type="button" onClick={() => setThreeDApproved(true)}>Load 3D map</button></div> : <AtlasPhotorealisticMap focus={focus} points={geoPoints} level={geoLevel} onPoint={chooseGeoPoint} enabled={true} />}</>}
-      <div hidden={basemap !== "google"}><AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} /></div>
-      <div hidden={basemap !== "reference"}><AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} /></div>
+      {basemap === "3d" && <>{!threeDApproved ? <div style={panel}><h3>Explore the world in 3D</h3><p>3D map loads may incur Google Maps charges. Building imagery varies by location. Open only when needed.</p><button type="button" onClick={() => setThreeDApproved(true)}>Load 3D map</button></div> : <AtlasPhotorealisticMap focus={focus} points={geoPoints} level={camera.effectiveLevel} onPoint={chooseGeoPoint} enabled={true} />}</>}
+      <div hidden={basemap !== "google"}><AtlasGoogleMap market={focus} color={layer.color} kind={layer.kind} scope={camera.effectiveLevel} zoom={camera.zoom} /></div>
+      <div hidden={basemap !== "reference"}><AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={chooseCountry} /></div>
       <p style={caption}>250 markets · 51 therapeutic filters · 8 layers · No location permission requested</p>
     </div>
       <article className="atlas-v4-summary">
         <p style={caption}>{layer.name.toUpperCase()} / {country.region}</p>
         <h2>{geoLevel === "facility" ? facility?.name ?? city?.name ?? country.name : geoLevel === "national" ? city?.name ?? country.name : country.name}</h2>
         {geoLevel === "facility" && <AtlasInstitution facility={facility} />}
+        {geoLevel !== "global" && <p style={caption}>Reference directory · {local.countryCities.length} cities in this market · {regions.length} represented regions · {city ? local.cityFacilities.length + " institution records in selected city" : "No city selected"}. Counts describe the directory, not real-world coverage.</p>}
         {geoLevel !== "global" && <p>Regional and institution-specific analytical data is not admitted. Directory records are source-linked examples, not comprehensive coverage.</p>}
         <p>{therapy}</p>
         <p>{layer.heading}</p>
@@ -311,7 +355,7 @@ export function AtlasV3Workspace() {
         <button type="button" onClick={exportBrief}>Export research brief</button>
       </article>
     </div>
-    <article style={{ ...panel, background: "#fff" }}><p style={caption}>MARKET UNIVERSE / COMPARATIVE INTELLIGENCE</p><h2>Market in context.</h2><p>Selected and comparison markets · click a market to investigate it. Comparable pharmaceutical observations are not yet available.</p><div style={{ overflowX: "auto" }}><table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}><thead><tr>{["Market", "Region", "Publisher candidates", "Analytical evidence"].map((item) => <th key={item} scope="col" style={{ padding: 8, borderBottom: "1px solid #dedcd5" }}>{item}</th>)}</tr></thead><tbody>{(mode === "Compare" && other && other.id !== country.id ? [country, other] : [country]).map((item) => <tr key={item.id}><td><button type="button" onClick={() => setSelected(item.id)}>{item.name}</button></td><td>{item.region}</td><td>{sourceByCode.get(item.iso2)?.candidateSourceCount ?? "Discovery required"}</td><td>Not available</td></tr>)}</tbody></table></div></article>
+    <article style={{ ...panel, background: "#fff" }}><p style={caption}>MARKET UNIVERSE / COMPARATIVE INTELLIGENCE</p><h2>Market in context.</h2><p>Selected and comparison markets · click a market to investigate it. Comparable pharmaceutical observations are not yet available.</p><div style={{ overflowX: "auto" }}><table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}><thead><tr>{["Market", "Region", "Publisher candidates", "Analytical evidence"].map((item) => <th key={item} scope="col" style={{ padding: 8, borderBottom: "1px solid #dedcd5" }}>{item}</th>)}</tr></thead><tbody>{(mode === "Compare" && other && other.id !== country.id ? [country, other] : [country]).map((item) => <tr key={item.id}><td><button type="button" onClick={() => chooseCountry(item.id)}>{item.name}</button></td><td>{item.region}</td><td>{sourceByCode.get(item.iso2)?.candidateSourceCount ?? "Discovery required"}</td><td>Not available</td></tr>)}</tbody></table></div></article>
     <GlobalDataCoverage iso2={country.iso2} />
   </section>;
 }
