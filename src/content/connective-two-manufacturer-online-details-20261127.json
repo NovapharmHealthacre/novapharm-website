@@ -1,0 +1,98 @@
+{
+  "schema": "novapharm-connective-manufacturer-online-reference-v1",
+  "notLicenceEvidence": true,
+  "requiresPackReview": true,
+  "products": [
+    {
+      "ean": "5021265221707",
+      "name": "Jointace Gel",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-gel",
+      "ingredients": "Manufacturer online formula describes a water-based gel containing glucosamine sulfate, chondroitin sulfate, menthol and lecithin, with orange, lavender, eucalyptus, ginger, fennel and clove essential oils. The online INCI declaration also includes fragrance allergens and preservatives; this is a summary, not the full declaration.",
+      "allergens": "Glucosamine is derived from natural chitin; do not use if allergic to fish or shellfish. Formula includes fragrance components such as limonene and linalool; check the complete INCI list.",
+      "directions": "Apply a thin layer externally to joints or muscles and massage in, generally two or three times per day. Avoid eyes, broken or irritated skin.",
+      "precautions": "Not suitable during pregnancy or for children. Consult a healthcare professional if diabetic, taking blood thinners or using prescribed topical treatments. Discontinue if redness or irritation occurs. Store below 30°C, do not freeze, and keep away from children.",
+      "sourceCheckedOn": "2026-11-29",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265222407",
+      "name": "Jointace Original",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-original-tablets",
+      "ingredients": "Manufacturer online formula includes glucosamine sulphate, chondroitin sulphate, turmeric and ginger extracts, vitamins C, D3, E and B12, folic acid, zinc, copper, manganese and selenium. The list is an ingredient summary; use the official source and current UK packaging for the full declaration.",
+      "allergens": "Glucosamine is crustacean-derived, chondroitin is fish-derived and the vitamin E ingredient is from soya. The manufacturer reports a production site that may handle nuts.",
+      "directions": "Adults take two tablets daily with the main meal, swallowed with water or a cold drink. Do not chew or exceed the recommended intake.",
+      "precautions": "Food supplement, not a substitute for a balanced diet. Not for children. Seek professional advice if pregnant, breastfeeding, diabetic, taking anticoagulants, under medical supervision or affected by allergies. Store dry below 25°C and away from children.",
+      "sourceCheckedOn": "2026-11-29",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265222476",
+      "name": "Jointace Collagen",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/jointace-collagen-tablets",
+      "ingredients": "Manufacturer online formula contains type II collagen, glucosamine sulphate, chondroitin sulphate, ginger extract, vitamins C, D3, E and B12, folate, zinc, copper, manganese and selenium. This is an online ingredient summary rather than the full exact-pack declaration.",
+      "allergens": "Manufacturer identifies crustacean-derived glucosamine, fish-derived chondroitin and soya-derived vitamin E; the production site may handle nuts. Verify the complete UK pack allergen text.",
+      "directions": "Take two tablets per day with or just after the main meal, swallowed whole with water or a cold drink. Do not chew or exceed the stated intake.",
+      "precautions": "Food supplement; not for children. Seek medical advice if diabetic, taking blood thinners, pregnant, breastfeeding or under medical supervision. Store dry below 25°C and keep away from children. Do not combine with other Jointace formulations without checking the manufacturer directions.",
+      "sourceCheckedOn": "2026-11-29",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265227471",
+      "name": "Osteocare Glucosamine and Chondroitin",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/osteocare-glucosamine-and-chondroitin-tablets",
+      "ingredients": "Manufacturer online ingredients include calcium carbonate, glucosamine sulphate from crustaceans, magnesium hydroxide, chondroitin sulphate from fish, vitamin C, zinc, vitamin D3, ginger root extract, copper, manganese and selenium. This is a selection, not the full ingredient declaration.",
+      "allergens": "Contains crustacean-derived glucosamine and fish-derived chondroitin. Do not use with fish or shellfish allergy. The manufacturer also notes possible nut handling at the manufacturing site.",
+      "directions": "For adults, two or three tablets daily with the main meal, swallowed whole with water or a cold drink. Do not exceed the recommended intake; this replaces other Osteocare and Jointace supplements.",
+      "precautions": "Food supplement, not a replacement for a balanced diet. Consult a doctor or pharmacist before use if diabetic, taking anticoagulants, under medical supervision, pregnant, breastfeeding or affected by food allergies. Not suitable for children. Store dry below 25°C away from children.",
+      "sourceCheckedOn": "2026-11-27",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265243518",
+      "name": "Wellman Prostace",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellman-prostace-tablets",
+      "ingredients": "Manufacturer online ingredients include magnesium oxide, inositol, vitamin C, tomato extract, soya extract, L-carnitine, zinc, vitamin B12, saw palmetto, pumpkin seed extract, coenzyme Q10, iron, vitamins A, D3 and E, green tea extract, iodine and selenium. This is a selection, not the full ingredient declaration.",
+      "allergens": "Contains soya-derived ingredients. The manufacturer also notes that the manufacturing site may handle nuts; consult the full pack allergen declaration.",
+      "directions": "For adults, two tablets daily with the main meal, swallowed whole with water or a cold drink. Do not exceed the stated intake and do not take on an empty stomach.",
+      "precautions": "Food supplement, not a medicine or substitute for a varied diet. Not suitable for children or those under 18. Consult a doctor or pharmacist before use if under medical supervision, taking medicines or affected by thyroid disease, epilepsy, haemochromatosis or food allergies. Contains green tea extract and iron; avoid taking with other green tea extract products or when fasting. Seek medical advice for urinary symptoms. Store dry below 25°C away from children.",
+      "sourceCheckedOn": "2026-11-27",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265244843",
+      "name": "Pregnacare Max",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/pregnacare-max-tablets-and-capsules",
+      "ingredients": "Manufacturer's online combined pack contains multivitamin/mineral tablets including calcium, magnesium, iron, folate in two forms and vitamin D3; separate omega-3 fish oil capsules provide DHA and EPA. Tablet and capsule ingredients are different. Refer to the official lists for the complete declarations.",
+      "allergens": "Omega-3 capsules contain fish oil and bovine-derived gelatin. The vitamin E ingredient in the tablets is from soya. The manufacturer notes possible nut handling at the production site.",
+      "directions": "Take two Pregnacare Max tablets together with one omega-3 capsule each day with a main meal and a cold drink. Swallow whole, on a full stomach, and do not exceed the stated intake.",
+      "precautions": "Food supplement for use during pregnancy, replacing other Pregnacare multivitamins. Contains vitamin K and omega-3; if taking anticoagulants, use only with medical advice. Contains iron, harmful in excess to small children. Seek professional advice for thyroid conditions, haemochromatosis, epilepsy, allergies or medical supervision. Store dry below 25°C and away from children.",
+      "sourceCheckedOn": "2026-11-29",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    },
+    {
+      "ean": "5021265246342",
+      "name": "Wellbaby Vitamin D Drops",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellbaby-vitamin-d-drops",
+      "ingredients": "Manufacturer online formula contains olive oil and vitamin D3 (cholecalciferol); 0.5 ml provides 10 micrograms of vitamin D (400 IU). This describes the manufacturer website formula and is not certification of a supplied physical bottle label.",
+      "allergens": "The manufacturer states the product is made on a site that may handle nuts and peanuts and is not suitable for someone with a nut or peanut allergy.",
+      "directions": "For children from birth to four years, give 0.5 ml once daily using the supplied dropper. For birth to six months, give drops on the nipple or bottle teat; from six months to four years, mix into usual milk or water. Do not exceed the recommended amount.",
+      "precautions": "Food supplement. Check with a healthcare professional if a child is under medical supervision, has epilepsy or has allergies. Do not use a bottle with a broken seal. Keep the dropper clean, close tightly, store below 25°C and use within three months of opening; keep out of children's reach.",
+      "sourceCheckedOn": "2026-11-29",
+      "status": "manufacturer_online_reference_pack_label_match_pending",
+      "verifiedCurrentPackLabel": false,
+      "retailOfferApproved": false
+    }
+  ]
+}

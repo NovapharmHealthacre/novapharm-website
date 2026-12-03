@@ -76,6 +76,10 @@ private struct IntelligenceHomeView: View {
                     NovaFDASourcePreviewView()
                 }
                 .accessibilityIdentifier("novapharm.intelligence.fda")
+                NavigationLink("Atlas — global healthcare intelligence") {
+                    AtlasV3View()
+                }
+                .accessibilityIdentifier("novapharm.intelligence.atlas")
                 NavigationLink("Explore 101 country research scopes") {
                     NovaCountryDirectoryView()
                 }

@@ -19,9 +19,10 @@ const routes = [
   { path: "/oncology/", name: "oncology", required: "Oncology" },
   { path: "/cro/", name: "cro", required: "Clinical" },
   { path: "/technology/", name: "technology", required: "Medicine is complex." },
-  { path: "/products/", name: "products-overview", required: "Carefully selected. For the everyday." },
+  { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
+  { path: "/products/health-and-wellbeing/5021265223305/", name: "novabeauty-perfectil-detail", required: "Perfectil Original" },
   { path: "/products/nutraxin/bag/", name: "nutraxin-bag", required: "Your Bag." },
   { path: "/products/esco/", name: "esco-collection", required: "ESCO" },
   { path: "/products/marketplace/", name: "marketplace", required: "Everything, together." },
@@ -88,6 +89,15 @@ async function mockLocalReadiness(page, pathname) {
         contentType: "application/json",
         body: JSON.stringify({schema:"novapharm-commerce-stock-public-v1",notPaymentAuthority:true,items:[]})
       });
+    });
+  }
+  if (pathname === "/products/" || pathname.startsWith("/products/health-and-wellbeing/")) {
+    // Local acceptance must not depend on production CORS or live offers.
+    // Empty offer list grants no new purchase authority; catalogue discovery
+    // remains covered using the staged public references.
+    await page.route("https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com/retail/offers", async request => {
+      await request.fulfill({status:200,contentType:"application/json",
+        body:JSON.stringify({schema:"novapharm-retail-offers-v1",currency:"GBP",products:[]})});
     });
   }
   const checkoutApi = pathname.startsWith("/products/nutraxin/")
@@ -539,6 +549,9 @@ for (const [engineName, browserType] of engines) {
             if (route.name === "products-overview") {
               const label = engineName + " " + viewport.name + " Products";
               assert.equal(await page.locator(".nps-hero h1").count(),1,label+": approved luxury hero missing");
+              assert.equal(await page.locator(".nb-wordmark svg[aria-label='Nova Beauty and Healthcare']").count(),1,label+": approved NovaBeauty logo missing");
+              assert.ok(await page.locator(".nb-wordmark").isVisible(),label+": NovaBeauty logo must be visible");
+              assert.equal(await page.locator('[data-mega-trigger="products"]').innerText(),"NovaBeauty",label+": global NovaBeauty navigation missing");
               for (const routeHref of ["/products/nutraxin/","/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
                 assert.ok(await page.locator(`main a[href="${routeHref}"]`).count() >= 1,label+": destination missing: "+routeHref);
               }
@@ -553,14 +566,56 @@ for (const [engineName, browserType] of engines) {
               assert.ok(geometry,label+": product media exceeds viewport");
               assert.equal(await page.locator("[data-nps-bag-link]").count(),1,label+": shared Bag link missing");
               assert.equal(await page.locator(".nps-brand-grid a").count(),8,label+": brand directory incomplete");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] img").count(),8,label+": original brand marks missing");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] .nps-brand-name").count(),0,label+": duplicate brand captions should not be shown");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] a[aria-label]").count(),8,label+": brand accessible names missing");
+              const brandColumns=await page.locator("[data-nps-brand-logo-directory]").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+              assert.equal(brandColumns,viewport.width<=640?2:4,label+": incorrect brand-grid columns");
+              for(const logo of await page.locator("[data-nps-brand-logo-directory] img").all()){
+                await logo.scrollIntoViewIfNeeded();
+                await logo.evaluate(async image=>{await image.decode();});
+                assert.ok(await logo.evaluate(image=>image.complete&&image.naturalWidth>20&&image.naturalHeight>20),label+": local brand logo missing or failed to decode");
+              }
+              assert.ok(await page.locator("[data-nps-brand-logo-directory] img").evaluateAll(images=>images.every(image=>image.getAttribute("src")?.startsWith("/assets/media/brands/")&&image.hasAttribute("alt"))),label+": brand marks must use sourced images and accessible labels");
+              // Check composition geometry, not merely decoded pixels. A
+              // previous half-width selector passed the original smoke test.
+              const editorial = await page.locator(".nps-shelf-nutraxin picture>img").evaluateAll(imgs=>imgs.map(img=>({image:img.getBoundingClientRect().width,cell:img.parentElement.getBoundingClientRect().width})));
+              assert.ok(editorial.length===2&&editorial.every(x=>x.image>=x.cell*.95),label+": Nutraxin editorial image shrunk by legacy selector");
+              const pharma = await page.locator(".nps-pharma-photo>img").evaluate(img=>({image:img.getBoundingClientRect().width,panel:img.parentElement.getBoundingClientRect().width,fit:getComputedStyle(img).objectFit}));
+              assert.ok(pharma.image>=pharma.panel*.99&&pharma.fit==="cover",label+": pharmaceutical image does not fill panel");
+              assert.ok(await page.locator(".nps-brand-grid").evaluate(el=>parseFloat(getComputedStyle(el).borderTopWidth)===0),label+": unwanted brand table border");
+
               assert.equal(await page.locator(".nps-services a").count(),5,label+": utility links incomplete");
               if(viewport.name==="desktop-1440")assert.equal(await page.locator(".nps-services a").evaluateAll(els=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().top))).size),1,label+": desktop utilities wrap");
               assert.equal(await page.locator("[data-nps-category=All]").count(),1,label+": Shop all tab missing");
               assert.equal(await page.locator("[data-nps-filter]").count(),6,label+": filter controls missing");
+              if (viewport.name === "mobile-390") {
+                // Verify the actual clickable hit areas with the category strip
+                // fully on screen. Scrolling later to Essentials can leave only
+                // a 20px sliver of this strip at the viewport edge, which axe
+                // correctly flags when audited mid-scroll.
+                await page.locator(".nps-category-tabs").scrollIntoViewIfNeeded();
+                const targets = await page.locator(".nps-category-tabs button").evaluateAll(buttons => buttons.map(button => {
+                  const rect = button.getBoundingClientRect();
+                  const x = rect.left + rect.width / 2;
+                  const y = rect.top + rect.height / 2;
+                  return {
+                    width: rect.width, height: rect.height,
+                    centerVisible: x >= 0 && x < innerWidth && y >= 0 && y < innerHeight,
+                    centerClickable: document.elementFromPoint(x, y) === button || button.contains(document.elementFromPoint(x, y))
+                  };
+                }));
+                assert.ok(targets.every(target => target.width >= 44 && target.height >= 48), label + ": mobile category touch targets too small");
+                assert.ok(targets.every(target => target.centerVisible && target.centerClickable), label + ": mobile category targets are covered or unreachable");
+              }
               await page.locator("[data-nps-category=All]").click();
               await page.waitForFunction(()=>document.querySelector("[data-nps-all-status]")?.textContent.includes("787 products"),{},{timeout:20000});
               assert.ok(await page.locator("[data-nps-all-grid] .nps-catalogue-item").count()>0,label+": unified catalogue empty");
               await page.locator('a[href="#nps-essentials"]').first().click();
+              // Shop-all inserts lazy product images after the initial page-wide
+              // media pass. Materialise the new DOM before asserting every image.
+              // Broken/undecodable images still fail the existing layout checks.
+              await materialiseLazyMedia(page);
             }
 
             if (route.name === "our-story") {
@@ -570,6 +625,16 @@ for (const [engineName, browserType] of engines) {
               assert.ok(await page.locator("footer a[href='/our-story/']").count());
             }
             await assertLayout(page, `${engineName} ${viewport.name} ${route.path}`);
+            if (route.name === "novabeauty-perfectil-detail") {
+              const detailLabel = engineName+" "+viewport.name+" Perfectil";
+              assert.equal(await page.locator('main[data-novabeauty-product-detail="approved"] .nbp-masthead').count(),1,detailLabel+": single NovaBeauty masthead");
+              assert.equal(await page.locator('.nx-store-topbar:visible,.npr-sticky:visible').count(),0,detailLabel+": duplicated navigation or purchase panel");
+              assert.equal(await page.locator('.npr-detail-hero [data-npr-retail-sku="NP-CP-5021265223305"]').count(),1,detailLabel+": original primary commerce host");
+              assert.ok(await page.locator('.nbp-information-grid .nbp-safety-copy').isVisible(),detailLabel+": product warnings must remain visible");
+              assert.ok(await page.locator('.nbp-multibrand-related .npr-card').count()>0,detailLabel+": related product fallback missing");
+              const columns=await page.locator('.npr-detail-hero').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+              assert.equal(columns,viewport.width<=900?1:2,detailLabel+": responsive hero columns");
+            }
             await assertFooterHeadings(page, `${engineName} ${viewport.name} ${route.path}`);
             if (route.name === "home" && viewport.name !== "tablet-768") {
               await page.emulateMedia({ contrast: "more" });
@@ -830,6 +895,10 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await page.locator(".npd-roadmap > li").count(), 7, `${engineName} ${viewport.name}: regulatory roadmap must contain seven governed gates`);
             }
 
+            // Audit from a deterministic viewport origin, not an intermediate
+            // anchor-scroll position left by the interaction checks above.
+            // Dedicated product target-size and hit-test assertions run above.
+            await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
             const axe = await new AxeBuilder({ page })
               .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
               .analyze();

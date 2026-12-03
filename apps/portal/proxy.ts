@@ -29,10 +29,14 @@ export function proxy(request: NextRequest): NextResponse {
   const pathname = request.nextUrl.pathname.endsWith("/") ? request.nextUrl.pathname : `${request.nextUrl.pathname}/`;
   const mapKitJs = Boolean(process.env.NEXT_PUBLIC_APPLE_MAPS_TOKEN) &&
     pathname === "/portal/executive-platform/medicines-intelligence/geography/";
+  const googleMapsJs = intelligenceHost && Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) &&
+    pathname === "/portal/executive-platform/medicines-intelligence/geography/" &&
+    request.cookies.has("np_session");
   const policy = buildPublicSecurityPolicy({
     nonce, secureTransport: secureRequest, indexable: false,
     connectSources: intelligenceHost ? ["https://cognito-idp.eu-north-1.amazonaws.com"] : [],
     mapKitJs,
+    googleMapsJs,
   });
 
   if (!pathname.startsWith("/gateway/") && !anonymousPaths.has(pathname) && !founderVerifiedPaths.has(pathname) && !request.cookies.has("np_session")) {

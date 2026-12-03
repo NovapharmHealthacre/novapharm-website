@@ -1,0 +1,7 @@
+# Intelligence portal — Simple Login V2 release candidate
+
+Owner-approved design: exact V7 monochrome SVG and Earth artwork, email-first login, progressive password/TOTP, account registration and recovery, public illustrative workspace views. Existing authentication and all separate session/entitlement checks remain unchanged.
+
+Google federation and passkeys are explicitly unavailable in this build: the current production Cognito pool has only PASSWORD first factor, mandatory MFA and no configured external IdP. Do not enable controls by editing the UI alone. Before activation, configure Google OAuth in the approved identity provider (secret in managed secret storage, not Git), verify issuer/audience/nonce/PKCE and verified provider subject, and prove that account linking cannot take over an existing founder or organisation account. For passkeys, use a Cognito-supported WebAuthn relying-party domain and user verification; preserve founder pwd+TOTP until separately reviewed, and accept customer passkey proof only via a reviewed server-side assurance contract. Verify negative tests, recovery and revocation. No owner production permission flag is changed.
+
+The public previews contain only explicitly labelled examples and synthetic charts, not private data. No external photo request or new paid service. Deploy exact reviewed portal container through the existing private release process, preserve rollback image and run real managed password/TOTP plus recovery smoke before promotion. Google/passkey activation is a separate release gate.

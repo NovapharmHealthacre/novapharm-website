@@ -6,7 +6,8 @@ import process from "node:process";
 
 const root = process.cwd();
 const outputRoot = path.join(root, "artifacts", "azure-release");
-const nextApplications = ["corporate", "technology", "founder", "portal", "status"];
+const apiOnly = process.argv.includes("--api-only");
+const nextApplications = apiOnly ? [] : ["corporate", "technology", "founder", "portal", "status"];
 const releaseVersion = String(process.env.GITHUB_SHA || process.env.RELEASE_VERSION || "local-uncommitted").trim();
 
 async function exists(target) {
@@ -224,4 +225,4 @@ await fs.writeFile(path.join(outputRoot, "release-manifest.json"), `${JSON.strin
 for (const manifest of manifests) {
   console.log(`${manifest.application}: ${manifest.fileCount} files, ${manifest.totalBytes} bytes, ${manifest.digest.slice(0, 16)}`);
 }
-console.log(`Packaged six isolated Azure release artifacts at ${path.relative(root, outputRoot)}.`);
+console.log(`Packaged ${manifests.length} isolated release artifacts at ${path.relative(root, outputRoot)}.`);

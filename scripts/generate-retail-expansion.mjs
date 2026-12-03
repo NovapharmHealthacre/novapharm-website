@@ -1,3 +1,4 @@
+import { addSharedHealthStorefront } from './shared-health-storefront.mjs';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -66,6 +67,7 @@ function page(route,title,description,main,seo=null){
  html=head+html.slice(headEnd);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.equal((html.match(/<main\b/g)||[]).length,1);
+ if(route==='/products/health-and-wellbeing/') html=addSharedHealthStorefront(html);
  write(route.slice(1)+'index.html',html);
 }
 const products=JSON.parse(read('assets/data/nutraxin-retail-catalogue.json')).products;
@@ -88,8 +90,9 @@ function mediaGallery(p){
  views.map((view,index)=>'<figure class="npr-gallery-view"><a class="npr-image-link" href="'+escape(view.image)+'" aria-label="View larger image: '+escape(view.alt)+'"><img src="'+escape(view.image)+'" alt="'+escape(view.alt)+'" width="800" height="800" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></a><figcaption>'+escape(index===0?'View original pack photograph':view.alt)+'</figcaption></figure>').join('')+
  '</div>';
 }
+const noCurrentOffer = '<p class="npr-reference">Not available to order online</p>';
 function collectionCard(p,route){
- return '<article class="npr-card"><a class="npr-card-link" href="'+route+'">'+packImage(p)+'<div class="npr-card-copy"><p class="npr-kicker">'+escape(p.brand)+'</p><h3>'+escape(p.name)+'</h3>'+(p.pack?'<p class="npr-pack-size">'+escape(p.pack)+'</p>':'')+'</div></a><div class="npr-card-purchase" data-npr-retail-sku="NP-CP-'+escape(p.ean)+'"><a class="npr-card-action" href="'+route+'">View product <span aria-hidden="true">→</span></a></div></article>';
+ return '<article class="npr-card"><a class="npr-card-link" href="'+route+'">'+packImage(p)+'<div class="npr-card-copy"><p class="npr-kicker">'+escape(p.brand)+'</p><h3>'+escape(p.name)+'</h3>'+(p.pack?'<p class="npr-pack-size">'+escape(p.pack)+'</p>':'')+'</div></a><div class="npr-card-purchase" data-npr-retail-sku="NP-CP-'+escape(p.ean)+'">'+noCurrentOffer+'<a class="npr-card-action" href="'+route+'">View product <span aria-hidden="true">→</span></a></div></article>';
 }
 const input='src/content/approved-consumer-catalogue.json';
 const approvedCatalogue=existsSync(file(input))?JSON.parse(read(input)):[];
@@ -126,9 +129,12 @@ if(approvedCatalogue.length>0){
  const routeFor=p=>'/products/health-and-wellbeing/'+p.ean+'/';
  for(const p of items){
   const route=routeFor(p);
-  const related=items.filter(q=>q.ean!==p.ean&&q.category===p.category).slice(0,3);
+  const brandKey=x=>x.trim().toLowerCase();
+  const sameCategory=items.filter(q=>q.ean!==p.ean&&q.category===p.category);
+  const sameBrand=items.filter(q=>q.ean!==p.ean&&brandKey(q.brand)===brandKey(p.brand));
+  const related=[...new Map([...sameCategory,...sameBrand].map(q=>[q.ean,q])).values()].slice(0,3);
   const enquiry='/contact/?enquiry='+encodeURIComponent('Product enquiry '+p.ean);
-  const detail='<main id="main" class="npr-main"><nav class="npr-wrap npr-categories" aria-label="Breadcrumb"><a href="/products/">Products</a><a href="/products/health-and-wellbeing/">Health and wellbeing</a><span aria-current="page">'+escape(p.name)+'</span></nav><section class="npr-hero npr-wrap npr-detail-hero">'+mediaGallery(p)+'<div class="npr-detail-copy"><p class="npr-kicker">'+escape(p.brand)+' / '+escape(p.category)+'</p><h1>'+escape(p.name)+'</h1>'+(p.pack?'<p class="npr-detail-pack">'+escape(p.pack)+'</p>':'')+'<p class="npr-reference">Product reference '+escape(p.ean)+'</p><div data-npr-retail-sku="NP-CP-'+escape(p.ean)+'"><p>Online ordering will be available when the price, stock and delivery arrangements have been verified.</p><a class="npr-action" href="'+enquiry+'">Enquire about this product</a></div><p><a href="/products/nutraxin/bag/">View your shopping bag</a></p></div></section><section class="npr-wrap npr-section"><h2>Product information</h2><p>'+escape(p.description)+'</p><h3>Ingredients</h3><p>'+escape(p.ingredients)+'</p><h3>Directions</h3><p>'+escape(p.directions)+'</p><h3>Warnings</h3><p>'+escape(p.warnings)+'</p></section>'+ (related.length?'<section class="npr-wrap npr-section"><h2>Explore the collection.</h2><div class="npr-grid">'+related.map(q=>collectionCard(q,routeFor(q))).join('')+'</div></section>':'')+'<aside class="npr-sticky"><div class="npr-wrap"><strong>'+escape(p.name)+'</strong><div data-npr-retail-sku="NP-CP-'+escape(p.ean)+'"><a class="npr-action" href="'+enquiry+'">Enquire</a></div></div></aside></main>';
+  const detail='<main id="main" class="npr-main"><nav class="npr-wrap npr-categories" aria-label="Breadcrumb"><a href="/products/">Products</a><a href="/products/health-and-wellbeing/">Health and wellbeing</a><span aria-current="page">'+escape(p.name)+'</span></nav><section class="npr-hero npr-wrap npr-detail-hero">'+mediaGallery(p)+'<div class="npr-detail-copy"><p class="npr-kicker">'+escape(p.brand)+' / '+escape(p.category)+'</p><h1>'+escape(p.name)+'</h1>'+(p.pack?'<p class="npr-detail-pack">'+escape(p.pack)+'</p>':'')+'<p class="npr-reference">Product reference '+escape(p.ean)+'</p><div data-npr-retail-sku="NP-CP-'+escape(p.ean)+'">'+noCurrentOffer+'<a class="npr-action" href="'+enquiry+'">Enquire about this product</a></div><p><a href="/products/nutraxin/bag/">View your shopping bag</a></p></div></section><section class="npr-wrap npr-section nbp-overview"><div><p class="nbp-kicker">The details</p><h2>About this product.</h2><p>'+escape(p.description)+'</p></div><div><p class="nbp-kicker">Product specifications</p><h2>At a glance.</h2><dl class="nbp-facts"><div><dt>Brand</dt><dd>'+escape(p.brand)+'</dd></div><div><dt>Category</dt><dd>'+escape(p.category)+'</dd></div><div><dt>Pack size</dt><dd>'+escape(p.pack)+'</dd></div><div><dt>Product reference</dt><dd>'+escape(p.ean)+'</dd></div></dl></div></section><section class="nbp-information-band" aria-label="Ingredients, directions and safety information"><div class="npr-wrap npr-section nbp-information-grid"><div><p class="nbp-kicker">Ingredients &amp; composition</p><h2>What\'s inside.</h2><h3>Ingredients</h3><p>'+escape(p.ingredients)+'</p></div><div><p class="nbp-kicker">Before you use</p><h2>Good to know.</h2><h3>Directions</h3><p>'+escape(p.directions)+'</p><h3>Warnings</h3><p class="nbp-safety-copy">'+escape(p.warnings)+'</p></div></div></section>'+ (related.length?'<section class="npr-wrap npr-section nbp-multibrand-related"><p class="nbp-kicker">Discover more</p><h2>Explore the collection.</h2><div class="npr-grid">'+related.map(q=>collectionCard(q,routeFor(q))).join('')+'</div></section>':'')+'<section class="nbp-continue"><div class="npr-wrap"><p class="nbp-kicker">The NovaBeauty collection</p><h2>Continue exploring.</h2><a class="npr-card-action" href="/products/health-and-wellbeing/">Shop all health and wellbeing products</a></div></section></main>';
   const description=p.description.replace(/\s+/g,' ').trim().slice(0,160);
   page(route,p.name+' | NovaPharm Healthcare',description,detail,{h1:p.name,image:p.image,schema:{'@context':'https://schema.org','@type':'Product','@id':base+route+'#product',url:base+route,name:p.name,description:p.description,brand:{'@type':'Brand',name:p.brand},['gtin'+p.ean.length]:p.ean,image:[base+p.image,...(p.gallery||[]).map(v=>base+v.image)],category:p.category,sku:'NP-CP-'+p.ean}});
   // No static Offer, price or availability: the authoritative checkout controls sales.
@@ -207,7 +213,10 @@ if(catalogueSeo.length){
  assert(sitemap.includes('</urlset>'),'Missing sitemap root');
  sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/novapharmhealthcare\.com\/products\/health-and-wellbeing\/[^<]*<\/loc>[\s\S]*?<\/url>/g,'');
  sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/novapharmhealthcare\.com\/pharmacy-partners\/<\/loc>[\s\S]*?<\/url>/g,'');
- sitemap=sitemap.replace('</urlset>',catalogueSeo.map(p=>'<url><loc>'+escape(p.canonical)+'</loc></url>').join('')+'</urlset>');
+ const releaseManifest=JSON.parse(read('config/retail/approved-connective-checkout-release-20261126.json'));
+ const modifiedOn=releaseManifest.catalogueLastModifiedOn||releaseManifest.approvedOn;
+ assert(typeof modifiedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(modifiedOn)&&!Number.isNaN(Date.parse(modifiedOn)),'Missing reviewed catalogue modification date');
+ sitemap=sitemap.replace('</urlset>',catalogueSeo.map(p=>'<url><loc>'+escape(p.canonical)+'</loc><lastmod>'+modifiedOn+'</lastmod></url>').join('')+'</urlset>');
  write('sitemap.xml',sitemap);
 }
 const giftLink='<a href="/corporate-gifts/">Corporate gifts</a>';
