@@ -210,3 +210,52 @@ test("server-only review evidence binds exact tenant, offer revisions and releas
   assert.equal(revalidateUnifiedCommerceReview(reviewed,authority,now+1000)[key],false);
  }
 });
+
+test("canonical 787-reference master drives tenant-scoped three-collection review without authorising payment", async () => {
+ const {readFileSync}=await import("node:fs");
+ const {reconcileCanonicalCommerceMaster,projectCustomerCommerceCatalogue,reviewCanonicalCustomerBasket}=await import("../src/core/canonical-customer-commerce-candidate.mjs");
+ const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
+ const sources={nutraxin:read("assets/data/nutraxin-retail-catalogue.json"),esco:read("assets/data/esco-catalogue.json"),connective:read("src/content/connective-consumer-research.json"),approvedConnective:read("src/content/approved-consumer-catalogue.json")};
+ const report=reconcileCanonicalCommerceMaster(sources);
+ assert.equal(report.total,787);
+ assert.deepEqual(report.suppliers,{connective:395,esco:373,nutraxin:19});
+ assert.equal(report.approvedConnectiveContent,sources.approvedConnective.length);
+ const now=1796200000000;
+ const rows=[{sku:"NUT-UK-VD3-T120",quantity:2},{sku:"NP-CP-5021265243518",quantity:1},{sku:"NP-ESCO-0003",quantity:1}];
+ const offers=[
+  {...offer(rows[0].sku),revision:"nut-1",expiresAt:now+600000},
+  {...offer(rows[1].sku,"connective",{unitPriceMinor:1099}),revision:"cp-1",expiresAt:now+120000},
+  {...offer(rows[2].sku,"esco",{productClass:"medical-device",unitPriceMinor:71000}),catalogueListingApproved:true,revision:"esco-1",expiresAt:now+300000}
+ ];
+ const args={sources,customer,offers,now,basket:{idempotencyKey:request,lines:rows},release:{...release,revision:"rel-1"}};
+ const view=projectCustomerCommerceCatalogue(args);
+ assert.equal(view.state,"catalogue_projected");
+ assert.equal(view.visibleCount,3);
+ assert.equal(view.checkoutAuthority,false);
+ assert(view.products.every(x=>x.checkoutAuthority===false&&!Object.hasOwn(x,"customerId")&&!Object.hasOwn(x,"stockQuantity")));
+ const result=reviewCanonicalCustomerBasket(args);
+ assert.equal(result.state,"canonical_review_bound");
+ assert.equal(result.plan.state,"split_review_required");
+ assert.equal(result.review.expiresAt,now+120000);
+ assert.deepEqual(result.plan.groups.map(x=>x.indicativeSubtotalMinor),[2500,1099,71000]);
+ for(const k of ["paymentStarted","bindingOrderCreated","stockReserved","invoiceCreated"])assert.equal(result[k],false);
+ const forged={...args,basket:{...args.basket,lines:rows.map(x=>({...x,unitPriceMinor:1,entitled:true}))}};
+ assert.equal(reviewCanonicalCustomerBasket(forged).review.fingerprint,result.review.fingerprint);
+ for(const invalid of [{customerId:"CUS_OTHER-9999"},{saleStatus:"held"},{expiresAt:now},{collection:"esco"},{rightsVerified:false},{productClass:"medicine"}]){
+  const changed={...args,offers:[offers[0],{...offers[1],...invalid},offers[2]]};
+  assert.equal(projectCustomerCommerceCatalogue(changed).visibleCount,2);
+  assert.equal(reviewCanonicalCustomerBasket(changed).state,"blocked");
+ }
+ const unlisted=sources.connective.products.find(x=>!sources.approvedConnective.some(a=>a.ean===x.ean));
+ assert(unlisted);
+ const hidden={...args,offers:[...offers,{...offer(unlisted.sku,"connective"),revision:"unlisted",expiresAt:now+600000}],basket:{...args.basket,lines:[{sku:unlisted.sku,quantity:1}]}};
+ assert.equal(projectCustomerCommerceCatalogue(hidden).visibleCount,3);
+ assert.equal(reviewCanonicalCustomerBasket(hidden).state,"blocked");
+ assert.equal(projectCustomerCommerceCatalogue({...args,offers:[...offers,offers[0]]}).state,"blocked");
+ assert.equal(projectCustomerCommerceCatalogue({...args,customer:{...customer,emailVerified:false}}).state,"blocked");
+ const personal={...args,customer:{...customer,channel:"personal",businessApproved:false}};
+ assert.equal(projectCustomerCommerceCatalogue(personal).visibleCount,2);
+ assert.equal(reviewCanonicalCustomerBasket(personal).state,"blocked");
+ const noStock={...args,offers:[offers[0],{...offers[1],availableToPromiseVerified:false},offers[2]]};
+ assert.equal(reviewCanonicalCustomerBasket(noStock).state,"request_quote");
+});
