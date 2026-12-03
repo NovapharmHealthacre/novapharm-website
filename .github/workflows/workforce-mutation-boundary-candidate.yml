@@ -1,0 +1,19 @@
+name: Workforce mutation boundary candidate
+on:
+  pull_request:
+    paths:
+      - 'src/core/workforce-mutation-boundary-candidate.mjs'
+      - 'scripts/test-workforce-mutation-boundary-candidate.mjs'
+      - '.github/workflows/workforce-mutation-boundary-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node --test scripts/test-workforce-mutation-boundary-candidate.mjs
