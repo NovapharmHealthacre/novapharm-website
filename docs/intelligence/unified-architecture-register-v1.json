@@ -233,7 +233,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-002",
@@ -247,7 +249,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-003",
@@ -261,7 +265,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-004",
@@ -275,7 +281,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-005",
@@ -289,7 +297,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-006",
@@ -303,7 +313,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-007",
@@ -317,7 +329,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-008",
@@ -330,7 +344,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-009",
@@ -344,7 +360,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-010",
@@ -358,7 +376,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1493,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-011",
@@ -369,7 +389,9 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-012",
@@ -380,7 +402,9 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-013",
@@ -391,16 +415,22 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-014",
       "workstream": "Rust and systems engineering",
       "title": "Evidence core",
-      "state": "unreconciled",
-      "relatedPrs": [],
+      "state": "source-candidate",
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-015",
@@ -411,7 +441,9 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-016",
@@ -422,7 +454,9 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-017",
@@ -431,16 +465,22 @@
       "state": "unreconciled",
       "relatedPrs": [],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-018",
       "workstream": "Rust and systems engineering",
       "title": "Event processing core",
-      "state": "unreconciled",
-      "relatedPrs": [],
+      "state": "source-candidate",
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-019",
@@ -449,7 +489,9 @@
       "state": "unreconciled",
       "relatedPrs": [],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-020",
@@ -460,7 +502,9 @@
         1492
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1494,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-021",
@@ -473,7 +517,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-022",
@@ -486,7 +532,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-023",
@@ -499,7 +547,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-024",
@@ -512,7 +562,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-025",
@@ -525,7 +577,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-026",
@@ -538,7 +592,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-027",
@@ -551,7 +607,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-028",
@@ -565,7 +623,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-029",
@@ -578,7 +638,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-030",
@@ -591,7 +653,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1495,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-031",
@@ -605,7 +669,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-032",
@@ -619,7 +685,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-033",
@@ -633,7 +701,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-034",
@@ -647,7 +717,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-035",
@@ -661,7 +733,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-036",
@@ -675,7 +749,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-037",
@@ -689,7 +765,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-038",
@@ -703,7 +781,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-039",
@@ -717,7 +797,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-040",
@@ -731,7 +813,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1496,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-041",
@@ -743,7 +827,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-042",
@@ -755,7 +841,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-043",
@@ -767,7 +855,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-044",
@@ -779,7 +869,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-045",
@@ -791,7 +883,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-046",
@@ -803,7 +897,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-047",
@@ -815,7 +911,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-048",
@@ -827,7 +925,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-049",
@@ -839,7 +939,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-050",
@@ -851,7 +953,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1497,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-051",
@@ -863,7 +967,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-052",
@@ -875,7 +981,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-053",
@@ -887,7 +995,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-054",
@@ -899,7 +1009,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-055",
@@ -911,7 +1023,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-056",
@@ -923,7 +1037,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-057",
@@ -935,7 +1051,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-058",
@@ -947,7 +1065,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-059",
@@ -959,7 +1079,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-060",
@@ -971,7 +1093,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1498,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-061",
@@ -982,7 +1106,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-062",
@@ -993,7 +1119,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-063",
@@ -1004,7 +1132,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-064",
@@ -1015,7 +1145,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-065",
@@ -1026,7 +1158,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-066",
@@ -1037,7 +1171,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-067",
@@ -1048,7 +1184,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-068",
@@ -1059,7 +1197,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-069",
@@ -1070,7 +1210,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-070",
@@ -1081,7 +1223,9 @@
         1489
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1499,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-071",
@@ -1100,7 +1244,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-072",
@@ -1119,7 +1265,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-073",
@@ -1138,7 +1286,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-074",
@@ -1157,7 +1307,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-075",
@@ -1176,7 +1328,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-076",
@@ -1195,7 +1349,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-077",
@@ -1214,7 +1370,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-078",
@@ -1233,7 +1391,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-079",
@@ -1252,7 +1412,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-080",
@@ -1271,7 +1433,9 @@
         1479
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1500,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-081",
@@ -1286,7 +1450,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-082",
@@ -1301,7 +1467,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-083",
@@ -1316,7 +1484,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-084",
@@ -1331,7 +1501,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-085",
@@ -1346,7 +1518,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-086",
@@ -1361,7 +1535,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-087",
@@ -1376,7 +1552,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-088",
@@ -1391,7 +1569,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-089",
@@ -1406,7 +1586,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-090",
@@ -1421,7 +1603,9 @@
         1483
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1501,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-091",
@@ -1436,7 +1620,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-092",
@@ -1451,7 +1637,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-093",
@@ -1466,7 +1654,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-094",
@@ -1481,7 +1671,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-095",
@@ -1496,7 +1688,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-096",
@@ -1511,7 +1705,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-097",
@@ -1526,7 +1722,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-098",
@@ -1541,7 +1739,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-099",
@@ -1556,7 +1756,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-100",
@@ -1571,7 +1773,9 @@
         1292
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1502,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-101",
@@ -1587,7 +1791,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-102",
@@ -1603,7 +1809,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-103",
@@ -1619,7 +1827,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-104",
@@ -1635,7 +1845,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-105",
@@ -1651,7 +1863,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-106",
@@ -1667,7 +1881,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-107",
@@ -1683,7 +1899,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-108",
@@ -1699,7 +1917,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-109",
@@ -1715,7 +1935,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-110",
@@ -1731,7 +1953,9 @@
         1484
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1503,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-111",
@@ -1744,7 +1968,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-112",
@@ -1757,7 +1983,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-113",
@@ -1770,7 +1998,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-114",
@@ -1783,7 +2013,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-115",
@@ -1796,7 +2028,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-116",
@@ -1809,7 +2043,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-117",
@@ -1822,7 +2058,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-118",
@@ -1835,7 +2073,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-119",
@@ -1848,7 +2088,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     },
     {
       "id": "NPI-120",
@@ -1861,7 +2103,9 @@
         1467
       ],
       "productionAccepted": false,
-      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
+      "workPackage": 1504,
+      "executionState": "work-package-open"
     }
   ],
   "evidencePolicy": {
@@ -1870,5 +2114,131 @@
     "unreconciled": "No milestone-level acceptance reconciliation",
     "blockedRelease": 1467,
     "blockedReason": "Independent shared server exact-blob publication-isolation review required; no hash override"
-  }
+  },
+  "workPackages": [
+    {
+      "id": "NPI-W01",
+      "issue": 1493,
+      "workstream": "Architecture and governance",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-architecture-register.mjs",
+        "scripts/test-intelligence-owner-production-constraints.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W02",
+      "issue": 1494,
+      "workstream": "Rust and systems engineering",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-architecture-spend.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W03",
+      "issue": 1495,
+      "workstream": "Cross-language interoperability",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-architecture-spend.mjs",
+        "scripts/test-intelligence-quantum-cross-platform.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W04",
+      "issue": 1496,
+      "workstream": "NOVA and ASTRA",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-nova-investigation-planner.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W05",
+      "issue": 1497,
+      "workstream": "Nova ML and AGI research",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-nova-l0-governance.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W06",
+      "issue": 1498,
+      "workstream": "Science and quantum computing",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-quantum-research.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W07",
+      "issue": 1499,
+      "workstream": "Accelerated and formal computation",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-nova-compute-admission.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W08",
+      "issue": 1500,
+      "workstream": "Atlas and global data",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-global-source-registry.mjs",
+        "scripts/test-atlas-v3-parity.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W09",
+      "issue": 1501,
+      "workstream": "Medicines Terminal and market intelligence",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-22-workspace-readiness.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W10",
+      "issue": 1502,
+      "workstream": "Strategic and decision intelligence",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-medicine-decision-review.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W11",
+      "issue": 1503,
+      "workstream": "Web and native product experience",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-novapharm-native-ios-source-parity.mjs"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-W12",
+      "issue": 1504,
+      "workstream": "Production and operational acceptance",
+      "execution": "parallel-source-validation",
+      "checks": [
+        "scripts/test-intelligence-architecture-live.mjs",
+        "scripts/test-intelligence-two-tenant-isolation.mjs"
+      ],
+      "productionAccepted": false
+    }
+  ]
 }

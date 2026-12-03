@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 //! Offline reference calculations; never a data-rights or release authority.
+pub mod evidence;
 #[derive(Debug, PartialEq, Eq)]
 pub enum CalcError {
     InvalidInput,

@@ -10,3 +10,9 @@ test('exact architecture coverage and no implied acceptance',()=>{
  const atlas=JSON.parse(read('apps/portal/data/atlas-v3-catalog.json'));assert.equal(atlas.countries.length,r.atlas.geographies);assert.equal(atlas.therapies.length,r.atlas.therapies);assert.deepEqual(atlas.layers.map(l=>l.name),r.atlas.layers);
  const science=JSON.parse(read('docs/intelligence/science-research-capabilities-20261118.json'));assert.deepEqual(science.workflows.map(w=>w.id),r.science);assert.equal(new Set(r.consulting).size,28);assert.deepEqual(r.platforms,['web','ios','android']);
 });
+
+test('every milestone is assigned once to one of twelve parallel work packages',()=>{
+ assert.equal(r.workPackages.length,12);assert.equal(new Set(r.workPackages.map(w=>w.issue)).size,12);
+ for(const w of r.workPackages){assert.equal(w.productionAccepted,false);assert.equal(r.milestones.filter(m=>m.workPackage===w.issue&&m.workstream===w.workstream).length,10);assert.ok(w.checks.length>0);for(const check of w.checks){assert.match(check,/^scripts\/test-[a-z0-9-]+\.mjs$/);assert.ok(read(check).length>0);}}
+ assert.ok(r.milestones.every(m=>r.workPackages.some(w=>w.issue===m.workPackage&&w.workstream===m.workstream)&&m.executionState==='work-package-open'));
+});
