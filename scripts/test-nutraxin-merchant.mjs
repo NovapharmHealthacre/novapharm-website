@@ -278,7 +278,22 @@ test("UK generic discovery is visible and aligned with all 19 Shopping offers", 
     assert.equal((html.match(/data-nutraxin-discovery="true"/g) || []).length, 1);
     assert(parsed.find(p => p.id === item.sku).description.startsWith(item.discoveryCopy + " "));
   }
-  assert(read("products/nutraxin/index.html").includes("Nutraxin Vitamins &amp; Supplements UK | NovaPharm"));
+  const collectionTitle = "Nutraxin UK | Vitamins & Supplements | NovaPharm Healthcare";
+  const escapedTitle = collectionTitle.replaceAll("&", "&amp;");
+  const collection = read("products/nutraxin/index.html");
+  assert.equal(collection.match(/<title>([^<]+)<\/title>/)?.[1], escapedTitle);
+  assert.equal(collection.match(/<meta property="og:title" content="([^"]+)"/)?.[1], escapedTitle);
+  assert.equal(collection.match(/<meta name="twitter:title" content="([^"]+)"/)?.[1], escapedTitle);
+  const webPage = [...collection.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(node => node["@type"] === "WebPage");
+  assert.equal(webPage?.name, collectionTitle);
+  const canonical = "https://novapharmhealthcare.com/products/nutraxin/";
+  assert.equal(webPage?.url, canonical);
+  assert.equal(collection.match(/<link rel="canonical" href="([^"]+)"/)?.[1], canonical);
+  for (const source of ["src/content/site-content.mjs", "apps/corporate/data/site.ts"]) {
+    const title = read(source).match(/"products\/nutraxin"\s*:\s*\{\s*title:\s*"([^"]+)"/)?.[1];
+    assert.equal(title, collectionTitle, source + " collection title drift");
+  }
 });
 
 
