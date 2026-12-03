@@ -1233,6 +1233,15 @@ class PortalSecurityTests(unittest.TestCase):
         self.assertIn(r"\u00b7",js)
         self.assertIn("retailReady=false;retailRevision=null;retailDeliveryPence=0;retailPrices.clear()",js)
 
+    def test_customer_products_rechecks_already_paid_retries_without_redirect(self):
+        js=PORTAL.CUSTOMER_PRODUCTS_JS
+        already_paid=js.split("if(data.already_paid===true){",1)[1].split("const dest=new URL(data.checkoutUrl);",1)[0]
+        self.assertIn('data.status!=="PAID"||data.orderId!=="NUT-"+requestId',already_paid)
+        self.assertIn("await checkRetailOrder(data.orderId)",already_paid)
+        self.assertIn("return;",already_paid)
+        self.assertNotIn("window.location.assign",already_paid)
+        self.assertNotIn("basket.clear()",already_paid)
+
     def test_customer_modules_share_apple_inspired_header_and_support_form(self):
         old_session=PORTAL.session
         PORTAL.session=lambda event: {"username":"verified","sub":"sub-A","email":"verified@example.invalid"}
