@@ -95,15 +95,17 @@ jobs:
           npm ci --ignore-scripts
           PUBLIC_ANALYTICS_PRIVACY_APPROVED=true PUBLIC_GA4_MEASUREMENT_ID=G-897L1VS8BX npm run build:public-only
           npm run validate
-          node scripts/stage-pages-artifact.mjs "$RUNNER_TEMP/project912-candidate"
+          node scripts/stage-pages-artifact.mjs _site
       - name: Preserve existing managed Contact in isolated candidate only
         env:
           NOVAPHARM_CONTACT_RELEASE_ACCEPTED: "yes"
-          NOVAPHARM_CONTACT_ARTIFACT_ROOT: "${{ runner.temp }}/project912-candidate"
+          NOVAPHARM_CONTACT_ARTIFACT_ROOT: "_site"
           NOVAPHARM_CONTACT_API_ORIGIN: "https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com"
         run: |
           node scripts/activate-contact-intake.mjs
-          node scripts/verify-sitewide-published-design.mjs --artifact "$RUNNER_TEMP/project912-candidate" "$(git rev-parse HEAD)"
+          node scripts/verify-sitewide-published-design.mjs --artifact _site "$(git rev-parse HEAD)"
+          test ! -e "$RUNNER_TEMP/project912-candidate"
+          mv _site "$RUNNER_TEMP/project912-candidate"
       - name: Retrieve verified historical deployment archive
         env:
           GH_TOKEN: ${{ github.token }}
