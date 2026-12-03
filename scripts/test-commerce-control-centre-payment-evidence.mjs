@@ -1,11 +1,13 @@
 import { reconcilePaymentEvidence } from "../src/core/commerce-control-centre-payment-evidence.mjs";
 const id="NUT-00000000-0000-4000-8000-000000000001",id2="NUT-00000000-0000-4000-8000-000000000002";
-const fixture=()=>({observedAt:"2026-12-03T08:00:00Z",intentsComplete:true,sessionsComplete:true,ordersComplete:true,intents:[{id:"pi_fixture1",status:"succeeded",currency:"gbp",amountReceivedMinor:1000}],sessions:[{id:"cs_fixture1",intentId:"pi_fixture1",paymentStatus:"paid",currency:"gbp",totalMinor:1000,shippingMinor:100,orderId:id,metadataOrderId:id}],orders:[{orderId:id,status:"PAID",currency:"GBP",totalMinor:1000,shippingMinor:100}]});
+const fixture=()=>({observedAt:"2026-12-03T08:00:00Z",intentsComplete:true,sessionsComplete:true,ordersComplete:true,intents:[{id:"pi_fixture1",status:"succeeded",currency:"gbp",amountReceivedMinor:1000}],sessions:[{id:"cs_fixture1",intentId:"pi_fixture1",paymentStatus:"paid",currency:"gbp",totalMinor:1000,shippingMinor:100,orderId:id,metadataOrderId:id}],orders:[{orderId:id,sessionId:"cs_fixture1",status:"PAID",currency:"GBP",totalMinor:1000,shippingMinor:100}]});
 const tests=[
 ["exact match",()=>{const r=reconcilePaymentEvidence(fixture());if(!r.complete||r.matchedCount!==1||r.matchedMinor!==1000)throw Error("bad match")}],
 ["partial pages",()=>{const s=fixture();s.sessionsComplete=false;if(reconcilePaymentEvidence(s).complete)throw Error("partial accepted")}],
 ["amount mismatch",()=>{const s=fixture();s.orders[0].totalMinor=1100;if(reconcilePaymentEvidence(s).complete)throw Error("mismatch accepted")}],
 ["metadata mismatch",()=>{const s=fixture();s.sessions[0].metadataOrderId=id2;if(reconcilePaymentEvidence(s).complete)throw Error("metadata accepted")}],
+["persisted session mismatch",()=>{const s=fixture();s.orders[0].sessionId="cs_wrong";if(reconcilePaymentEvidence(s).complete)throw Error("wrong ledger session accepted")}],
+["missing persisted session",()=>{const s=fixture();delete s.orders[0].sessionId;if(reconcilePaymentEvidence(s).complete)throw Error("missing ledger session accepted")}],
 ["shipping mismatch",()=>{const s=fixture();s.sessions[0].shippingMinor=99;if(reconcilePaymentEvidence(s).complete)throw Error("shipping accepted")}],
 ["duplicate intent",()=>{const s=fixture();s.intents.push({...s.intents[0]});if(reconcilePaymentEvidence(s)!==null)throw Error("duplicate accepted")}],
 ["duplicate session link",()=>{const s=fixture();s.sessions.push({...s.sessions[0],id:"cs_fixture2"});if(reconcilePaymentEvidence(s).complete)throw Error("duplicate link accepted")}],
