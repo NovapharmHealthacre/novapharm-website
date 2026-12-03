@@ -1,0 +1,36 @@
+// Read-only, public GitHub metadata. No cloud, deployment, secrets or write access.
+const origin = 'https://api.github.com/repos/NovapharmHealthacre/novapharm-website';
+export function classifyRuns(runs, head) {
+  const newest = new Map();
+  for (const r of runs) {
+    if (r.head_sha !== head || !Number.isSafeInteger(r.workflow_id) || !Number.isSafeInteger(r.id)) continue;
+    const prev = newest.get(r.workflow_id);
+    if (!prev || r.id > prev.id || (r.id === prev.id && (r.run_attempt ?? 0) > (prev.run_attempt ?? 0))) newest.set(r.workflow_id, r);
+  }
+  const items = [...newest.values()];
+  return {total:items.length,passed:items.filter(r=>r.status==='completed'&&r.conclusion==='success').length,failed:items.filter(r=>r.status==='completed'&&['failure','timed_out','action_required','startup_failure'].includes(r.conclusion)).length,running:items.filter(r=>r.status!=='completed').length,other:items.filter(r=>r.status==='completed'&&!['success','failure','timed_out','action_required','startup_failure'].includes(r.conclusion)).length};
+}
+export async function readReleaseSnapshot(numbers, fetcher=fetch) {
+  const get = async path => {
+    const response = await fetcher(origin+path,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000),redirect:'error'});
+    if (!response.ok) throw new Error('GitHub HTTP '+response.status);
+    return response.json();
+  };
+  const rows=[];
+  // Limit requests: one open-PR listing and at most one workflow query per selected head.
+  let open;
+  try {open=await get('/pulls?state=open&per_page=100');if(!Array.isArray(open))throw new Error('Invalid PR list');}
+  catch(e){return {observedAt:new Date().toISOString(),error:String(e.message),rows:[]};}
+  for (const number of [...new Set(numbers)].sort((a,b)=>b-a)) {
+    if(!Number.isSafeInteger(number)||number<1)continue;
+    const pr=open.find(x=>x.number===number);
+    if(!pr||!(/^[a-f0-9]{40}$/.test(pr.head?.sha??''))){rows.push({number,state:'unknown-not-in-open-list'});continue;}
+    const head=pr.head.sha;
+    try {
+      const result=await get('/actions/runs?event=pull_request&head_sha='+head+'&per_page=100');
+      if(!Array.isArray(result.workflow_runs))throw new Error('Invalid workflow list');
+      rows.push({number,head,draft:pr.draft===true,state:'observed',partial:result.total_count>result.workflow_runs.length,...classifyRuns(result.workflow_runs,head)});
+    } catch(e){rows.push({number,head,state:'unknown',error:String(e.message)});}
+  }
+  return {observedAt:new Date().toISOString(),rows};
+}

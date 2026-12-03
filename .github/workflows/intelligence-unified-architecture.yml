@@ -25,7 +25,7 @@ jobs:
       - name: Verify exact head and catalogue
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          node --test scripts/test-intelligence-architecture-register.mjs
+          node --test scripts/test-intelligence-architecture-register.mjs scripts/test-intelligence-architecture-live.mjs
           node scripts/intelligence-architecture-dashboard.mjs > "$RUNNER_TEMP/npi-architecture.html"
       - name: Compile and test dependency-free Rust reference
         run: |

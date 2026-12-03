@@ -61,3 +61,5 @@ No new paid infrastructure, emails, deployment or production mutations. Conditio
 
 ## Control centre
 Run `node scripts/intelligence-architecture-dashboard.mjs > /tmp/npi-architecture.html` and open locally. Static repository snapshot; no network, tokens or runtime authority. The issue is the remediation entry point; never bypass protection. No source candidate is production accepted.
+
+On-demand read-only CI snapshot: `node scripts/intelligence-architecture-dashboard.mjs --live > /tmp/npi-architecture.html`. Public GitHub API rate limits apply. Unknown or stale evidence is not acceptance. No credentials or write calls are used.
