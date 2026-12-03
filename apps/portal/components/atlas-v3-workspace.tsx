@@ -204,6 +204,8 @@ export function AtlasV3Workspace() {
     setWorkingNotes((previous) => ({ ...previous, [scopeKey]: { ...(previous[scopeKey] ?? { hypothesis: "", action: "", reviewed: [] }), ...patch } }));
   }
   if (!country || !layer) return null;
+  // Capture the validated country for the deferred export callback.
+  const exportCountry = country;
   const camera = atlasReferenceCamera(geoLevel, country, city, facility);
   const focus = camera.point;
   const geoPoints = geoLevel === "global" ? [country] : geoLevel === "national" ? cities : facilities;
@@ -214,8 +216,8 @@ export function AtlasV3Workspace() {
   }
   function exportBrief() {
     const brief = { product: "NovaPharm Atlas", status: "Research scope only; no verified market metric or recommendation",
-      market: country?.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
-      objective, evidenceRequired: layer?.drivers, geography: { level: geoLevel, effectiveMapLevel: camera.effectiveLevel, marketId: country.id, region: geoLevel !== "global" ? region || null : null, cityId: geoLevel !== "global" ? city?.id ?? null : null, city: geoLevel !== "global" ? city?.name ?? null : null, facilityId: geoLevel === "facility" ? facility?.id ?? null : null, facility: geoLevel === "facility" ? facility?.name ?? null : null, analyticalCoverage: "unverified" }, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
+      market: exportCountry.name, comparison: mode === "Compare" ? other?.name : null, therapy, layer: layer?.name,
+      objective, evidenceRequired: layer?.drivers, geography: { level: geoLevel, effectiveMapLevel: camera.effectiveLevel, marketId: exportCountry.id, region: geoLevel !== "global" ? region || null : null, cityId: geoLevel !== "global" ? city?.id ?? null : null, city: geoLevel !== "global" ? city?.name ?? null : null, facilityId: geoLevel === "facility" ? facility?.id ?? null : null, facility: geoLevel === "facility" ? facility?.name ?? null : null, analyticalCoverage: "unverified" }, selfReviewedDrivers: notes.reviewed, hypothesis: notes.hypothesis, nextAction: notes.action };
     const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
