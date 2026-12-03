@@ -57,3 +57,15 @@ export async function readReleaseSnapshot(numbers, fetcher=fetch) {
   }
   return {observedAt:new Date().toISOString(),rows};
 }
+
+// Monitoring includes engineering evidence releases that do not own a product milestone.
+// Keep this explicit list independent of milestone status or production acceptance.
+export function monitoredReleaseNumbers(milestones, extra = [1506, 1509]) {
+  if (!Array.isArray(milestones) || !Array.isArray(extra)) throw new TypeError('Invalid release register');
+  const numbers = [1492, ...extra, ...milestones.flatMap(m => {
+    if (!Array.isArray(m.relatedPrs)) throw new TypeError('Invalid milestone release links');
+    return m.relatedPrs;
+  })];
+  if (numbers.some(n => !Number.isSafeInteger(n) || n < 1)) throw new TypeError('Invalid release number');
+  return [...new Set(numbers)].sort((a, b) => b - a);
+}
