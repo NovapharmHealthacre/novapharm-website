@@ -296,7 +296,7 @@
       "imageSha256": "0d29786d88112d286f9d56731d5ce315695e794056a3e0b5a89b884bd7bbb113",
       "altText": "Nutraxin Magnesium Complex and Vitamin B6 box and 60-tablet bottle",
       "notes": [
-        "The original catalogue asterisks remain undefined. Both Nutraxin publishers corroborate 125 mg elemental magnesium and 10 mg vitamin B6 per tablet; the four listed magnesium compound weights describe sources of elemental magnesium, not additional elemental magnesium. Exact-GTIN retailer evidence corroborates this distinction. UK physical label, full ingredients, recommended portion, allergens and safety warnings remain unverified."
+        "The original catalogue asterisks are not explained by that source. Both Nutraxin publishers corroborate 125 mg elemental magnesium and 10 mg vitamin B6 per tablet; the four listed magnesium compound weights describe sources of elemental magnesium, not additional elemental magnesium. Exact-GTIN retailer evidence corroborates this distinction. UK physical label, full ingredients, recommended portion, allergens and safety warnings remain unverified."
       ]
     },
     {
@@ -529,7 +529,7 @@
         },
         {
           "name": "Vitamin E",
-          "amount": "10 mg (publisher-declared mass)"
+          "amount": "10 mg"
         },
         {
           "name": "Choline",
@@ -610,7 +610,11 @@
       "imageSha256": "6fcdbc23007d57cffb4fa3c9050d0f184467dc168c7f3027841c583a642d2e45",
       "altText": "Nutraxin Women's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Both publishers declare two tablets per serving. Catalogue vitamin A 68 µg conflicts with publisher beta-carotene notation 1000 IU (0.68 mg); vitamin A equivalence is unresolved. Vitamin D is reported as 400 IU (11.2 µg) by the UK publisher and 440 IU (11.2 µg) by the Turkish publisher; these conversions are inconsistent. Both quantities are withheld from the provisional numeric table pending UK label confirmation, not omitted from the ingredient identity. Selenium 136 µg agrees, but the UK publisher lists L-selenomethionine and the Turkish publisher sodium selenite. UK and Turkish botanical names and masses generally agree; actual extract specifications, caffeine/EGCG, pregnancy and breastfeeding suitability, medicine interactions, complete ingredients and warnings require review. The original grouped catalogue quantities are preserved in the audit. Public name remains normalised without altering artwork."
+        "Both publishers declare two tablets per serving. Catalogue vitamin A 68 µg conflicts with publisher beta-carotene notation 1000 IU (0.68 mg); vitamin A equivalence is unresolved. Vitamin D is reported as 400 IU (11.2 µg) by the UK publisher and 440 IU (11.2 µg) by the Turkish publisher; these conversions are inconsistent. Both quantities are withheld from the provisional numeric table pending UK label confirmation, not omitted from the ingredient identity. Selenium 136 µg agrees, but the UK publisher lists L-selenomethionine and the Turkish publisher sodium selenite. UK and Turkish botanical names and masses generally agree; actual extract specifications, caffeine/EGCG, pregnancy and breastfeeding suitability, medicine interactions, complete ingredients and warnings require review. The original grouped catalogue quantities are preserved in the audit. Public name remains normalised without altering artwork. The Vitamin E figure of 10 mg is publisher-declared mass, not a verified UK pack quantity."
+      ],
+      "unquantifiedIngredients": [
+        "Vitamin A",
+        "Vitamin D"
       ]
     },
     {
@@ -671,7 +675,7 @@
         },
         {
           "name": "Vitamin E",
-          "amount": "10 mg (publisher-declared mass)"
+          "amount": "10 mg"
         },
         {
           "name": "Choline",
@@ -748,7 +752,7 @@
       "imageSha256": "d1f1913c410e341f094ed377573e30d48aaf391a1b23cae8e80050e5fe43ab57",
       "altText": "Nutraxin Men's Multivitamin Complex box and 60-tablet bottle",
       "notes": [
-        "Both publishers declare two tablets per serving. The catalogue vitamin A value of 66 µg conflicts with the UK publisher beta-carotene notation 1000 IU (0.66 mg) and Turkish publisher 1000 IU (0.68 mg); vitamin A equivalence remains unresolved. Calcium 280 mg agrees, but the UK nutrient table names calcium sulphate and Turkish table calcium carbonate. The UK publisher repeats bilberry 2 mg; Turkish publisher and exact-GTIN retailer list it once. Retain one provisional bilberry entry; verify actual UK pack before release. Vitamin E mass agrees, but IU equivalence requires review. Grouped catalogue figures are retained in the audit record. Full ingredients, allergens, botanical specifications, green tea caffeine and EGCG, medication interactions, time-release evidence and safety warnings require actual UK pack review. Public name remains normalised without altering artwork."
+        "Both publishers declare two tablets per serving. The catalogue vitamin A value of 66 µg conflicts with the UK publisher beta-carotene notation 1000 IU (0.66 mg) and Turkish publisher 1000 IU (0.68 mg); vitamin A equivalence remains unresolved. Calcium 280 mg agrees, but the UK nutrient table names calcium sulphate and Turkish table calcium carbonate. The UK publisher repeats bilberry 2 mg; Turkish publisher and exact-GTIN retailer list it once. Retain one provisional bilberry entry; verify actual UK pack before release. Vitamin E mass agrees, but IU equivalence requires review. Grouped catalogue figures are retained in the audit record. Full ingredients, allergens, botanical specifications, green tea caffeine and EGCG, medication interactions, time-release evidence and safety warnings require actual UK pack review. Public name remains normalised without altering artwork. The Vitamin E figure of 10 mg is publisher-declared mass, not a verified UK pack quantity."
       ]
     },
     {
