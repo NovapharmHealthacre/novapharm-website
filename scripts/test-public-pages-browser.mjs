@@ -612,6 +612,10 @@ for (const [engineName, browserType] of engines) {
               await page.waitForFunction(()=>document.querySelector("[data-nps-all-status]")?.textContent.includes("787 products"),{},{timeout:20000});
               assert.ok(await page.locator("[data-nps-all-grid] .nps-catalogue-item").count()>0,label+": unified catalogue empty");
               await page.locator('a[href="#nps-essentials"]').first().click();
+              // Shop-all inserts lazy product images after the initial page-wide
+              // media pass. Materialise the new DOM before asserting every image.
+              // Broken/undecodable images still fail the existing layout checks.
+              await materialiseLazyMedia(page);
             }
 
             if (route.name === "our-story") {
