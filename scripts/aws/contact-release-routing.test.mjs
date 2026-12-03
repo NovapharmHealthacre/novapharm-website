@@ -1486,3 +1486,33 @@ test("approved public image audit #1010 remains source-only, never a Contact rel
   assert.deepEqual([...classifierSets[0]].sort(), [...classifierSets[1]].sort(),
     "AWS dispatcher and publisher must have matching exact source scopes");
 });
+
+test("financial intelligence source-only changes do not dispatch AWS Contact or public Pages", () => {
+  const financeSets = [[".github/workflows/finance-market-intelligence.yml","docs/finance/market-intelligence-foundation-2026-11-27.md","scripts/ingest-finance-treasury.mjs","scripts/test-finance-market-intelligence.mjs","src/core/finance-market-intelligence.mjs"],[".github/workflows/finance-sec-corporate-intelligence.yml","docs/finance/sec-corporate-intelligence.md","scripts/test-finance-sec-corporate-intelligence.mjs","src/core/finance-sec-corporate-intelligence.mjs"]];
+  const neutral = [".github/workflows/publish-aws-contact-production.yml",".github/workflows/dispatch-approved-aws-contact-release.yml","scripts/aws/contact-release-routing.test.mjs"];
+  const mixed = ["assets/js/contact-production.js", "products/index.html", "server.mjs", "package.json", "scripts/ingest-finance-unreviewed.mjs"];
+  const classifiers = [];
+  for (const name of ["publish-aws-contact-production.yml", "dispatch-approved-aws-contact-release.yml"]) {
+    const workflow = get(name);
+    const start = workflow.indexOf('case "$changed" in');
+    assert.ok(start >= 0);
+    const raw = workflow.slice(start).split("\n")[1].trim();
+    assert.ok(raw.endsWith(")"));
+    const patterns = raw.slice(0,-1).split("|");
+    for (const path of financeSets.flat()) assert.ok(patterns.includes(path), name+" missing "+path);
+    const sourceOnly = path => patterns.some(p=>p===path || (p.endsWith("/*") && path.startsWith(p.slice(0,-1))));
+    const skip = changed => changed.length>0 && changed.some(sourceOnly) && changed.every(p=>sourceOnly(p)||neutral.includes(p));
+    for (const files of [...financeSets, financeSets.flat()]) {
+      assert.equal(skip(files),true);
+      assert.equal(skip([...files,...neutral]),true);
+      for (const path of mixed) {
+        assert.equal(sourceOnly(path),false);
+        assert.equal(skip([...files,path]),false);
+      }
+    }
+    assert.equal(skip(neutral),false);
+    assert.equal(skip([]),false);
+    classifiers.push(patterns);
+  }
+  assert.deepEqual(classifiers[0].sort(), classifiers[1].sort());
+});
