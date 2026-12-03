@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-03",
-  "scope": "GB, existing 19 SKUs only",
+  "scope": "UK requested, GB and NI independently accepted; existing 19 SKUs only",
   "targetPacks": 912,
   "daysRemaining": 29,
   "paidAds": false,
@@ -20,7 +20,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VD3-S30",
@@ -35,7 +41,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VD3K2-T120",
@@ -50,7 +62,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VD3K2-S30",
@@ -65,7 +83,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VC1000-T30",
@@ -80,7 +104,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VC500-C30",
@@ -95,7 +125,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VMAX-T60",
@@ -110,7 +146,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-VMAX-E15",
@@ -125,7 +167,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-MGCX-T60",
@@ -140,7 +188,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": "healthcare_unapproved_supplements_policy_violation",
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-MGDL-T60",
@@ -155,7 +209,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": "healthcare_unapproved_supplements_policy_violation",
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-MVE-T60",
@@ -170,7 +230,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-MVW-T60",
@@ -185,7 +251,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-MVM-T60",
@@ -200,7 +272,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-CG-T30",
@@ -215,7 +293,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-CG-S30",
@@ -230,7 +314,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-CCX-T90",
@@ -245,7 +335,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-ART-T90",
@@ -260,7 +356,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-LCAR-T60",
@@ -275,7 +377,13 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     },
     {
       "sku": "NUT-UK-B12-SL60",
@@ -290,7 +398,64 @@
       "exactPackEvidence": null,
       "reviewerAcceptance": null,
       "merchantIssue": null,
-      "commercialPromotionAccepted": false
+      "commercialPromotionAccepted": false,
+      "ownerEvidenceResponse": "website_or_catalogue_only",
+      "ownerReviewAttested": true,
+      "marketAcceptance": {
+        "GB": false,
+        "NI": false
+      }
     }
-  ]
+  ],
+  "ownerOperatingReference": {
+    "confirmedOn": "2026-12-03",
+    "tracker": "https://github.com/NovapharmHealthacre/novapharm-website/issues/1449#issuecomment-7369238705",
+    "targetPacks": 912,
+    "ownerDeclaredUnitsPerSku": 1000,
+    "ownerDeclaredTotalUnits": 19000,
+    "inventoryBasis": "owner_declaration_not_independent_count",
+    "warehouseCity": "Birmingham",
+    "fulfilment": "NovaPharm direct",
+    "carriers": [
+      "Polar Speed",
+      "Royal Mail"
+    ],
+    "dispatchWorkingDays": {
+      "min": 1,
+      "max": 2
+    },
+    "standardDeliveryPence": 449,
+    "discounts": "existing_approved_only",
+    "bundles": false,
+    "paidAds": false,
+    "emailsAuthorized": false,
+    "organicChannels": [
+      "Google Search",
+      "Google Shopping free listings",
+      "Bing",
+      "Organic AI search discovery"
+    ],
+    "socialPublication": "compliant_posts_on_specified_connected_company_accounts_only",
+    "declaredFoodBusinessOperator": "B'iota Laboratories UK",
+    "printedOperatorAddress": null,
+    "designatedReviewer": null,
+    "ownerFormalReviewAttestation": "all_19_formally_reviewed_evidence_available",
+    "reviewDocumentsReceived": false,
+    "productEvidenceBasis": "website_or_catalogue_only",
+    "marketAcceptance": {
+      "GB": false,
+      "NI": false
+    },
+    "authority": [
+      "complete_52_milestones",
+      "fix_actionable_ci",
+      "protected_merges",
+      "independently_accepted_storefront_publication",
+      "verified_product_and_feed_corrections",
+      "seo_organic_growth",
+      "internal_regulatory_sales_dashboard",
+      "eligible_merchant_reviews",
+      "privacy_compliant_attribution"
+    ]
+  }
 }
