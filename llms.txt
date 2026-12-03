@@ -12,8 +12,30 @@
 ## Nutraxin UK food supplements
 - [Nutraxin product collection](https://novapharmhealthcare.com/products/nutraxin/): Browse the 19 listed food supplement products and product detail pages
 - [Products overview](https://novapharmhealthcare.com/products/): Consumer supplement and separate pharmaceutical portfolio navigation
-- [Vitamin D3 + K2, 120 tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-k2-120-tablets/): Example individual product with pack details and current published UK price
-- [Magnesium Complex + Vitamin B6, 60 tablets](https://novapharmhealthcare.com/products/nutraxin/magnesium-complex-60-tablets/): Example individual product with supplier-transcribed composition
+- [Magnesium supplements](https://novapharmhealthcare.com/products/nutraxin/magnesium/): Category reference
+- [Vitamin C tablets and supplements](https://novapharmhealthcare.com/products/nutraxin/vitamin-c/): Category reference
+- [Vitamin D and D3 + K2 supplements](https://novapharmhealthcare.com/products/nutraxin/vitamin-d/): Category reference
+- [Multivitamins and minerals](https://novapharmhealthcare.com/products/nutraxin/multivitamins/): Category reference
+- [Collagen supplements](https://novapharmhealthcare.com/products/nutraxin/collagen/): Category reference
+- [Nutraxin Vitamin D3 — 120 tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-120-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin D3 Spray — 30 ml](https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-spray-30ml/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin D3 + K2 — 120 tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-k2-120-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin D3 + K2 Spray — 30 ml](https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-k2-spray-30ml/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin C 1000 mg — 30 tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-c-1000mg-30-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin C 500 mg Chewable — 30 chewable tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-c-500mg-chewable-30-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin MAX C + D + Zinc — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-max-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin MAX C + D + Zinc Effervescent — 15 effervescent tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-max-15-effervescent-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Magnesium Complex + Vitamin B6 — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/magnesium-complex-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Magnesium Daily — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/magnesium-daily-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Multivitamin Mineral Energy — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/multivitamin-mineral-energy-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Women's Multivitamin Complex — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/womens-multivitamin-complex-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Men's Multivitamin Complex — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/mens-multivitamin-complex-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Gold Quality Collagen — 30 tablets](https://novapharmhealthcare.com/products/nutraxin/collagen-gold-30-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Gold Quality Collagen Sachets — 30 sachets](https://novapharmhealthcare.com/products/nutraxin/collagen-gold-30-sachets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Collagen Complex — 90 tablets](https://novapharmhealthcare.com/products/nutraxin/collagen-complex-90-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Artoflex — 90 tablets](https://novapharmhealthcare.com/products/nutraxin/artoflex-90-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin L-Carnitine 700 mg — 60 tablets](https://novapharmhealthcare.com/products/nutraxin/l-carnitine-60-tablets/): Product reference; verify exact UK pack information before purchase
+- [Nutraxin Vitamin B12 Methylcobalamin — 60 sublingual tablets](https://novapharmhealthcare.com/products/nutraxin/vitamin-b12-60-sublingual-tablets/): Product reference; verify exact UK pack information before purchase
 
 ## Pharmaceutical and technology work
 - [Regulatory services](https://novapharmhealthcare.com/regulatory-services/): UK and international regulatory services
