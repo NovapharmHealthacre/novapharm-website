@@ -318,7 +318,17 @@ async function inspectModule(
     assert.equal(response?.status(), 200, `${engine} ${module.route}: navigation failed`);
     assert.match(response?.headers()["content-security-policy"] ?? "", /frame-ancestors 'none'/);
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
-    await page.locator(".data-context").waitFor({ state: "visible", timeout: 20_000 });
+    // Retain the original strict visibility gate; report the failing scope without
+    // logging rendered protected content, session details, query strings or screenshots.
+    try {
+      await page.locator(".data-context").waitFor({ state: "visible", timeout: 20_000 });
+    } catch (error) {
+      const actualPath = new URL(page.url()).pathname;
+      throw new Error(
+        `${engine} ${viewport.name} ${module.code} ${module.route}: data-context visibility failed (actual path: ${actualPath})`,
+        { cause: error },
+      );
+    }
     if (module.code === "executive.nhs-data") {
       await page.getByRole("button", { name: "Filters", exact: true }).waitFor({ state: "visible", timeout: 20_000 });
     } else {
