@@ -47,7 +47,7 @@ export function reviewInboundReceipt({
     if(expectedMap.has(key))issue.push(flag("duplicate_asn_line",key));
     expectedMap.set(key,line.quantity);
   }
-  const seen=new Set();let units=0;let variances=0;
+  const seen=new Set();const seenProviderLines=new Set();let units=0;let variances=0;
   for(const line of received.lines){
     if(!obj(line)||![line.sku,line.batchNumber,line.ownerId,line.providerLineId].every(goodId)||
        !count(line.quantityReceived)||!count(line.quantityDamaged)||
@@ -56,8 +56,13 @@ export function reviewInboundReceipt({
       issue.push(flag("invalid_or_unreviewed_receipt_line","receipt"));continue;
     }
     const key=[line.ownerId,line.sku,line.batchNumber].join("|");
-    if(seen.has(key))issue.push(flag("duplicate_receipt_line",key));
-    seen.add(key);
+    if(seen.has(key)){
+      issue.push(flag("duplicate_receipt_line",key));continue;
+    }
+    if(seenProviderLines.has(line.providerLineId)){
+      issue.push(flag("duplicate_provider_receipt_line",key));continue;
+    }
+    seen.add(key);seenProviderLines.add(line.providerLineId);
     if(!expectedMap.has(key))issue.push(flag("unexpected_sku_batch_or_owner",key));
     else if(line.quantityReceived!==expectedMap.get(key)){
       issue.push(flag("received_quantity_variance",key));
@@ -69,7 +74,10 @@ export function reviewInboundReceipt({
       return fail(["receipt_quantity_overflow"]);
   }
   for(const [key,value] of expectedMap){
-    if(!seen.has(key)){issue.push(flag("expected_line_not_received",key));variances+=value;}
+    if(!seen.has(key)){
+      issue.push(flag("expected_line_not_received",key));variances+=value;
+      if(!Number.isSafeInteger(variances))return fail(["receipt_quantity_overflow"]);
+    }
   }
   return protect({
     status:issue.length?"exceptions_require_quality_review":"receipt_candidate_for_quality_review",
