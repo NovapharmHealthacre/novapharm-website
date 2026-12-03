@@ -5,10 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import globalRegister from "../../../docs/intelligence/global-data-masterplan-20261202.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
+import { atlasReferenceCamera, resolveAtlasLocalScope } from "../lib/atlas-local-scope";
 import { AtlasInstitution, AtlasPhotorealisticMap, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 import { AtlasGoogleMap } from "./atlas-google-map";
 import { GlobalDataCoverage } from "./global-data-coverage";
-import { atlasReferenceCamera, resolveAtlasLocalScope } from "../lib/atlas-local-scope";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];

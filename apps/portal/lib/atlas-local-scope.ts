@@ -12,7 +12,8 @@ export function resolveAtlasLocalScope<C extends AtlasReferenceCity, F extends A
   const countryCities = cities.filter(city => city.country === selection.country);
   const regions = [...new Set(countryCities.map(city => city.region))].sort((a, b) => a.localeCompare(b));
   const region = regions.includes(selection.region) ? selection.region : "";
-  const regionCities = region ? countryCities.filter(city => city.region === region) : countryCities;
+  // An invalid nonempty region must not silently broaden the requested scope.
+  const regionCities = selection.region && !region ? [] : region ? countryCities.filter(city => city.region === region) : countryCities;
   const city = regionCities.find(item => item.id === selection.city);
   const cityFacilities = city ? facilities.filter(item => item.city === city.id) : [];
   const matchingFacilities = cityFacilities.filter(item => selection.facilityType === "All" || item.type === selection.facilityType);

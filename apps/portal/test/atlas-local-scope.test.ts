@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { atlasReferenceCamera, resolveAtlasLocalScope } from "../lib/atlas-local-scope";
 import directory from "../data/atlas-geographic-directory.json";
+import { atlasReferenceCamera, resolveAtlasLocalScope } from "../lib/atlas-local-scope";
 
 const select = (patch: Partial<{ country: string; region: string; city: string; facility: string; facilityType: string }> = {}) =>
   resolveAtlasLocalScope(directory.cities, directory.facilities, { country: "GBR", region: "", city: "", facility: "", facilityType: "All", ...patch });
@@ -15,6 +15,10 @@ test("reference region grouping is scoped by country and does not invent adminis
   assert.equal(select({ region: "England" }).cities.length, 3);
   assert.equal(select({ country: "IND", region: "England", city: "GBR-london", facility: "uch" }).facility, undefined);
   assert.deepEqual(select({ country: "FRA" }).regions, []);
+  const staleRegion = select({ region: "Not a represented region", city: "GBR-london", facility: "uch" });
+  assert.deepEqual(staleRegion.cities, []);
+  assert.equal(staleRegion.city, undefined);
+  assert.equal(staleRegion.facility, undefined);
 });
 
 test("institution selection never falls back to an unrelated record", () => {
