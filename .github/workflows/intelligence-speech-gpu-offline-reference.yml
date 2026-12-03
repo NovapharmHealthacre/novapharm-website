@@ -1,0 +1,25 @@
+name: Speech and GPU offline reference acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/research/speech-gpu-offline-reference.mjs'
+      - 'scripts/research/test-speech-gpu-offline-reference.mjs'
+      - 'docs/intelligence/SPEECH_GPU_OFFLINE_QUALIFICATION_20261203.md'
+      - '.github/workflows/intelligence-speech-gpu-offline-reference.yml'
+      - '.github/workflows/publish-aws-contact-production.yml'
+      - '.github/workflows/dispatch-approved-aws-contact-release.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node --test scripts/research/test-speech-gpu-offline-reference.mjs scripts/test-intelligence-openai-signals.mjs scripts/aws/contact-release-routing.test.mjs
