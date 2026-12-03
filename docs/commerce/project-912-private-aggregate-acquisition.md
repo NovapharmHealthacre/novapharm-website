@@ -1,0 +1,7 @@
+# Project 912 milestone 43 — privacy-safe aggregate acquisition reconciliation
+
+Preparation only; not production acceptance. The existing consent-analytics route and event restrictions remain unchanged. Do not send purchase IDs, SKU choices, health-related data, cookies, customer details or order details to GA4. Do not use a transaction identifier to join payment and visitor data.
+
+Run locally against a private aggregate-only JSON file using `node scripts/project-912-aggregate-acquisition.mjs PRIVATE_AGGREGATE_JSON`. The report schema and validation tests define the accepted fields. Use the same UK period for each source and record data availability separately. Search Console is search discovery; GA4 is consented traffic; Stripe totals must be derived from reconciled paid/refunded order cohorts in the private financial system. Empty rows and unavailable reports remain null. If complete payment/refund/unit reconciliation is absent, mark Stripe unavailable instead of fabricating zero or partial net totals.
+
+No conversion rate or deterministic purchase attribution is computed: independent aggregates are not matched customers. No network, browser tracking, customer data storage, external transmission or production writes. Do not place private aggregate input/output in Git or public artifacts. Synthetic CI only. Independent acceptance of the private operational workflow and a reviewed reporting period remain required before milestone 43 can be closed.
