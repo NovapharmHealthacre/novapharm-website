@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { company, leadership } from "../src/content/site-content.mjs";
 import { validateNutraxinRegister } from "../src/core/nutraxin-catalogue.mjs";
 import { getPlatformCapabilities, resolvePlatformMode } from "../src/core/platform-mode.mjs";
+import { nutraxinDeliveryDisclosure } from "./nutraxin-delivery-disclosure.mjs";
 
 const accountCtaLabel = getPlatformCapabilities(resolvePlatformMode()).accountApplication
   ? "Apply for a business account" : "Discuss account eligibility";
@@ -446,7 +447,17 @@ function nutraxinMain() {
   if (seen.size !== products.length || [...seen].some((slug) => !expectedNutraxinSlugs.has(slug))) {
     throw new Error(`Expected all ${products.length} Nutraxin catalogue cards; found ${seen.size}`);
   }
-  return rendered.replace("</main>", "<section class=\"npd-section\" data-nutraxin-category-navigation=\"true\"><div class=\"container\"><h2>Shop by supplement type</h2><ul><li><a href=\"/products/nutraxin/magnesium/\">Magnesium supplements</a></li><li><a href=\"/products/nutraxin/vitamin-c/\">Vitamin C tablets and supplements</a></li><li><a href=\"/products/nutraxin/vitamin-d/\">Vitamin D and D3 + K2 supplements</a></li><li><a href=\"/products/nutraxin/multivitamins/\">Multivitamins and minerals</a></li><li><a href=\"/products/nutraxin/collagen/\">Collagen supplements</a></li><li><a href=\"/products/nutraxin/artoflex-90-tablets/\">Glucosamine, chondroitin and MSM</a></li><li><a href=\"/products/nutraxin/l-carnitine-60-tablets/\">L-carnitine</a></li><li><a href=\"/products/nutraxin/vitamin-b12-60-sublingual-tablets/\">Vitamin B12</a></li></ul></div></section>" + "</main>");
+  const rangeIntro = '<section id="nx-range-overview"';
+  if (!rendered.includes(rangeIntro)) throw new Error("Missing Nutraxin range overview.");
+  const categoryLinks = categoryIntents.categories.map(({slug, heading}) =>
+    '<li><a href="/products/nutraxin/' + esc(slug) + '/">' + esc(heading) + '</a></li>').join("");
+  return rendered.replace(rangeIntro, () =>
+    '<section class="npd-section" data-nutraxin-category-navigation="true"><div class="container">' +
+    '<h2>Shop by supplement type</h2><ul>' + categoryLinks +
+    '<li><a href="/products/nutraxin/artoflex-90-tablets/">Glucosamine, chondroitin and MSM</a></li>' +
+    '<li><a href="/products/nutraxin/l-carnitine-60-tablets/">L-carnitine</a></li>' +
+    '<li><a href="/products/nutraxin/vitamin-b12-60-sublingual-tablets/">Vitamin B12</a></li>' +
+    '</ul></div></section>' + rangeIntro);
 }
 
 function nutraxinBagMain() {
@@ -528,7 +539,9 @@ function nutraxinCategoryMain(category) {
   const items = category.products.map(slug => products.find(product => product.slug === slug));
   if (items.some(item => !item) || items.length < 2) throw new Error("Invalid category " + category.slug);
   const cards = items.map(item => '<article class="nx-category-card"><div class="nx-category-visual">' + productPicture(item, false, "(max-width: 640px) 84vw, 340px") + '</div><div class="nx-category-copy"><h2><a href="/products/nutraxin/' + esc(item.slug) + '/">' + esc(item.name) + '</a></h2><p class="nx-category-pack">' + esc(item.packSize) + '</p><p>' + esc(searchBySku.get(item.sku).discoveryCopy) + '</p><a class="nx-category-link" href="/products/nutraxin/' + esc(item.slug) + '/">View product, price and availability</a></div></article>').join("");
-  return '<main id="main" class="npd-main nx-category-page"><nav class="npd-breadcrumb" aria-label="Breadcrumb"><div class="container"><a href="/products/">Products</a><a href="/products/nutraxin/">Nutraxin</a><span aria-current="page">' + esc(category.heading) + '</span></div></nav><section class="npd-section nx-category-collection"><div class="container"><p class="npd-eyebrow">NUTRAXIN / SUPPLEMENT COLLECTION</p><h1>' + esc(category.heading) + '</h1><p>' + esc(category.intro) + '</p><div class="nx-category-grid">' + cards + '</div></div></section><section class="npd-section npd-section-soft nx-category-guide"><div class="container"><h2>Comparing the products</h2><p>' + esc(category.guide) + '</p><p>Food supplements are not substitutes for a varied, balanced diet and healthy lifestyle. Follow the final UK pack label. Product pages show current retail price and ordering status.</p><a href="/products/nutraxin/">Explore all Nutraxin supplements</a></div></section></main>';
+  const delivery = '<p data-nutraxin-delivery-disclosure>' + esc(nutraxinDeliveryDisclosure) +
+    ' <a href="/legal/returns/">Delivery, returns and refunds</a></p>';
+  return '<main id="main" class="npd-main nx-category-page"><nav class="npd-breadcrumb" aria-label="Breadcrumb"><div class="container"><a href="/products/">Products</a><a href="/products/nutraxin/">Nutraxin</a><span aria-current="page">' + esc(category.heading) + '</span></div></nav><section class="npd-section nx-category-collection"><div class="container"><p class="npd-eyebrow">NUTRAXIN / SUPPLEMENT COLLECTION</p><h1>' + esc(category.heading) + '</h1><p>' + esc(category.intro) + '</p>' + delivery + '<div class="nx-category-grid">' + cards + '</div></div></section><section class="npd-section npd-section-soft nx-category-guide"><div class="container"><h2>Comparing the products</h2><p>' + esc(category.guide) + '</p><p>Food supplements are not substitutes for a varied, balanced diet and healthy lifestyle. Follow the final UK pack label. Product pages show current retail price and ordering status.</p><a href="/products/nutraxin/">Explore all Nutraxin supplements</a></div></section></main>';
 }
 
 function strategicPortfolioMain() {
