@@ -1,0 +1,35 @@
+name: Project 912 scoped storefront publication preflight (read only)
+
+on:
+  pull_request:
+    paths:
+      - 'config/retail/project-912-storefront-publication-preflight-20261203.json'
+      - 'scripts/project-912-storefront-publication-preflight.mjs'
+      - 'scripts/test-project-912-storefront-publication-preflight.mjs'
+      - '.github/workflows/project-912-storefront-publication-preflight.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Verify exact reviewed source and deny-by-default preflight tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test scripts/test-project-912-storefront-publication-preflight.mjs
+          node scripts/project-912-storefront-publication-preflight.mjs
+      - name: Confirm production publisher is untouched
+        run: |
+          node scripts/test-static-public-source-safety.mjs
