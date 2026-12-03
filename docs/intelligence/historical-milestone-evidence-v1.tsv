@@ -15,7 +15,7 @@ CORE-13	City navigation	Candidate	176		1477,1479
 CORE-14	Institution selection	Candidate	176		1477,1479
 CORE-15	Regional expansion	Pending	176		1477,1479
 CORE-16	Institutional expansion	Pending	176		1477,1479
-CORE-17	Photorealistic 3D	Revalidate	176		
+CORE-17	Photorealistic 3D	Revalidate	176		1416
 CORE-18	Authenticated overlays	Blocked	176		1467,1444
 CORE-19	National publishers	Candidate	176		1445,1273
 CORE-20	Global source register	Partial acceptance	176		1445
@@ -56,8 +56,8 @@ CORE-54	Application database connectivity	Blocked	176
 CORE-55	Backup and recovery	Pending	176		1274
 CORE-56	Observability and cost	Review	176		
 CORE-57	Simple Login V2 merge	Verified	176		1378
-CORE-58	Workforce identity	Revalidate	176		
-CORE-59	Customer identity and MFA	Revalidate	176		
+CORE-58	Workforce identity	Revalidate	176		1505,1507,1519,1520,1522
+CORE-59	Customer identity and MFA	Revalidate	176		504
 CORE-60	Tenant isolation	Blocked	176		
 CORE-61	Privacy and release security	Pending	176		884
 CORE-62	iOS navigation merge	Verified	176		1430

@@ -20,9 +20,10 @@ export function attachMilestoneGaps(historical,gaps) {
   if(!Array.isArray(historical)||!Array.isArray(gaps)) throw new TypeError('Invalid gap coverage');
   const missing=historical.filter(m=>Array.isArray(m.relatedPrs)&&m.relatedPrs.length===0);
   const index=new Map(gaps.map(g=>[g.id,g]));
-  if(missing.length!==gaps.length||index.size!==gaps.length||missing.some(m=>!index.has(m.id))) throw new TypeError('Incomplete or unexpected gap coverage');
+  const ids=new Set(historical.map(m=>m.id));
+  if(index.size!==gaps.length||gaps.some(g=>!ids.has(g.id))||missing.some(m=>!index.has(m.id))) throw new TypeError('Incomplete or unexpected gap coverage');
   return historical.map(m=>{
     const gap=index.get(m.id);
-    return gap?{...m,relatedPrs:[...gap.partialSourcePrs],gap:{...gap,accepted:false}}:{...m};
+    return gap?{...m,relatedPrs:[...new Set([...m.relatedPrs,...gap.partialSourcePrs])],gap:{...gap,accepted:false}}:{...m};
   });
 }
