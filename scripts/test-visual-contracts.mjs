@@ -175,7 +175,12 @@ assert.match(products, /<h1 id="np-products-title">Beautifully considered\.<br>E
 assert.match(products, /data-photo-mode="original-packshot"/, "genuine product photography remains present");
 assert.match(products, /href="\/products\/nutraxin\/"/);
 assert.match(products, /href="\/products\/strategic-portfolio\/"/);
-assert.doesNotMatch(products.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,""), /£|\bGBP\b|Add to basket|Buy now|In stock/);
+const deliveryApproval = JSON.parse(text("config/retail/approved-nutraxin-reprice-release-20261127.json"));
+assert.equal(deliveryApproval.approval,"granted");
+assert.ok(Number.isSafeInteger(deliveryApproval.deliveryGrossPence) && deliveryApproval.deliveryGrossPence > 0);
+const deliveryLink = '<a href="/legal/returns/" data-nutraxin-delivery-disclosure>Standard UK delivery for Nutraxin is £' + (deliveryApproval.deliveryGrossPence/100).toFixed(2) + ' per eligible order.</a>';
+assert.equal(products.split(deliveryLink).length,2,"Exactly one approved delivery disclosure");
+assert.doesNotMatch(products.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,"").replace(deliveryLink,""), /£|\bGBP\b|Add to basket|Buy now|In stock/);
 
 const register = JSON.parse(text("apps/corporate/data/nutraxin-product-register.json"));
 const retail = JSON.parse(text("assets/data/nutraxin-retail-catalogue.json"));
