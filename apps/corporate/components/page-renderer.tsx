@@ -173,10 +173,10 @@ function NutraxinPage() {
       <section id="nx-top" className="nx-hero" aria-labelledby="nx-title">
         <div className="nx-wrap nx-hero-inner">
           <p className="nx-eyebrow">NUTRAXIN / PRODUCT COLLECTION</p>
-          <h1 id="nx-title">Meet Nutraxin.</h1>
+          <h1 id="nx-title">Nutraxin in the UK.</h1>
           <p className="nx-hero-subtitle">A closer look at the collection.</p>
           <p className="nx-hero-description">
-            Explore 19 product references across six ranges, each presented with its original pack imagery and detailed catalogue information.
+            Explore 19 Nutraxin food supplement references from NovaPharm Healthcare in the UK, across six ranges, with original pack imagery and detailed catalogue information.
           </p>
           <div className="nx-hero-actions">
             <a className="nx-button nx-button-primary" href="#nx-range-overview">Explore the range</a>
