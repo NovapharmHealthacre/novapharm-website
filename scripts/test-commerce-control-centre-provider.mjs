@@ -51,3 +51,38 @@ test("mismatched persisted session is not reconciled in Board projection",async(
   const b=base();const p=await b.readPaymentSnapshot();p.orders[0].sessionId="cs_wrong";
   const r=await run({...b,readPaymentSnapshot:async()=>p});assert.notEqual(r.financialReconciled,true);
 });
+
+test("overdue authority aborts without hiding independent evidence", async () => {
+  let signal;
+  const readers = {
+    ...base(),
+    readOffers: (options) => {
+      signal = options?.signal;
+      return new Promise(() => {});
+    }
+  };
+  let watchdog;
+  try {
+    const outcome = readBoardCommerceEvidence(
+      "executive.command-centre", board,
+      createCommerceEvidenceReader(readers, { readerTimeoutMs: 20 }), now
+    );
+    const result = await Promise.race([outcome, new Promise((_, reject) => {
+      watchdog = setTimeout(() => reject(new Error("Board evidence hung")), 1000);
+    })]);
+    assert.equal(signal?.aborted, true);
+    assert.equal(result.sources.offers.status, "invalid_or_missing");
+    assert.equal(result.sources.catalogue.status, "fresh");
+    assert.equal(result.financialReconciled, true);
+    assert.equal(result.coverage, null);
+    assert.equal(result.completeEvidence, false);
+    assert.equal(result.productionAuthorized, false);
+  } finally {
+    clearTimeout(watchdog);
+  }
+});
+test("reader deadline accepts only bounded server configuration", () => {
+  for (const readerTimeoutMs of [0, -1, 1.2, 30001, NaN, Infinity, "20"]) {
+    assert.throws(() => createCommerceEvidenceReader({}, { readerTimeoutMs }), RangeError);
+  }
+});
