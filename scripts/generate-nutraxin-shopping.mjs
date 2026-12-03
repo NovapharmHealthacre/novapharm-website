@@ -320,8 +320,8 @@ for (const product of registered.products) {
 // Consumer discovery metadata for the collection.
 const collectionPath = join(root, "products/nutraxin/index.html");
 const collectionOriginal = readFileSync(collectionPath, "utf8");
-const collectionTitle = "Nutraxin Vitamins & Supplements UK | NovaPharm";
-const collectionDescription = "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm.";
+const collectionTitle = "Nutraxin UK | Vitamins & Supplements | NovaPharm Healthcare";
+const collectionDescription = "Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK, including vitamins, magnesium and collagen. Review product details and ordering information.";
 let collectionHtml = collectionOriginal.replace(/<title>[^<]*<\/title>/, "<title>" + htmlAttribute(collectionTitle) + "</title>");
 for (const [attribute, value] of [["name=\"description\"", collectionDescription], ["property=\"og:description\"", collectionDescription], ["name=\"twitter:description\"", collectionDescription], ["property=\"og:title\"", collectionTitle], ["name=\"twitter:title\"", collectionTitle]]) {
   collectionHtml = collectionHtml.replace(new RegExp('(<meta ' + attribute + ' content=")[^"]*(">)'), (_, a, b) => a + htmlAttribute(value) + b);
