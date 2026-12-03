@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { nutraxinDeliveryDisclosure } from "./nutraxin-delivery-disclosure.mjs";
 
 // Restore the owner-approved Products experience after the catalogue, SEO,
 // supplier/storefront and shared-shell generators have finished.
@@ -7,6 +8,8 @@ const pagePath = resolve("products/index.html");
 const templatePath = resolve("src/content/products-editorial.html");
 const sheet = "/assets/css/products-editorial.css";
 const template=readFileSync(templatePath,"utf8").trim();
+const deliverySlot="__NUTRAXIN_DELIVERY_DISCLOSURE__";
+if(template.split(deliverySlot).length!==2) throw new Error("Expected one Products delivery disclosure.");
 const assets=[...new Set([...template.matchAll(/\/assets\/media\/[^"\s,]+?\.(?:avif|webp|png|jpg)/g)].map(m=>m[0].slice(1)))];
 for (const file of [pagePath,templatePath,resolve("assets/css/products-editorial.css"),...assets.map((file) => resolve(file))]) {
   if (!existsSync(file)) throw new Error("Approved Products asset missing: "+file);
@@ -15,7 +18,7 @@ let html=readFileSync(pagePath,"utf8");
 if (!/^<main id="main"[\s\S]*<\/main>$/.test(template)) throw new Error("Products template must be exactly one main element.");
 const mains=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/g)||[];
 if (mains.length!==1) throw new Error("Expected exactly one generated Products main.");
-html=html.replace(mains[0],template);
+html=html.replace(mains[0],()=>template.replace(deliverySlot,nutraxinDeliveryDisclosure));
 if(!html.includes('href="'+sheet+'"')) html=html.replace("</head>",'  <link rel="stylesheet" href="'+sheet+'">\n</head>');
 if(!html.includes('src="/assets/js/nutraxin-retail-store.js"')) html=html.replace("</body>",'<script type="module" src="/assets/js/nutraxin-retail-store.js"></script>\n</body>');
 const escoLink='<a href="/products/esco/">ESCO Anand</a>';
