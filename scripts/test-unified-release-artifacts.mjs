@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const releaseRoot = path.join(root, "artifacts", "azure-release");
@@ -51,6 +52,30 @@ for (const relative of expectedResearchReferences) {
     `Packaged static research reference differs from reviewed source: ${relative}`,
   );
 }
+
+// Exercise the packaged module itself, rather than only the repository source.
+// The injected board-authorizer is a synthetic contract fixture, not a live session.
+const packagedMetadata = await import(pathToFileURL(path.join(apiRootForReferences, "src", "core", "intelligence-global-data-api.mjs")).href);
+const anonymous = packagedMetadata.createGlobalResearchMetadataGateway({ authorizeBoardRequest: async () => false });
+const syntheticBoard = packagedMetadata.createGlobalResearchMetadataGateway({ authorizeBoardRequest: async () => true });
+const metadataRequests = [
+  "/api/v1/intelligence/geography/countries?limit=1",
+  "/api/v1/intelligence/geography/GB/overview",
+  "/api/v1/intelligence/geography/GB/coverage",
+  "/api/v1/intelligence/atlas/layers",
+];
+for (const url of metadataRequests) {
+  const request = { method: "GET", url };
+  const denied = await anonymous(request);
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers["Cache-Control"], "no-store");
+  const candidate = await syntheticBoard(request);
+  assert.equal(candidate.status, 200);
+  assert.equal(candidate.headers["Cache-Control"], "no-store");
+  assert.equal(candidate.body.productionAccepted, false);
+  assert.equal(candidate.body.liveObservationsAvailable, false);
+}
+assert.equal((await syntheticBoard({ method: "GET", url: metadataRequests[0] })).body.total, 250);
 
 async function runNodeCheck(file) {
   await new Promise((resolve, reject) => {
