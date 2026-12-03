@@ -32,5 +32,18 @@ export async function readReleaseSnapshot(numbers, fetcher=fetch) {
       rows.push({number,head,draft:pr.draft===true,state:'observed',partial:result.total_count>result.workflow_runs.length,...classifyRuns(result.workflow_runs,head)});
     } catch(e){rows.push({number,head,state:'unknown',error:String(e.message)});}
   }
+  // Recheck all observed heads after the scan; changed/vanished heads cannot be displayed as current.
+  try {
+    const after=await get('/pulls?state=open&per_page=100');
+    if(!Array.isArray(after))throw new Error('Invalid recheck list');
+    for(let i=0;i<rows.length;i++){
+      const row=rows[i];
+      if(row.state==='observed' && !after.some(p=>p.number===row.number && p.head?.sha===row.head)){
+        rows[i]={number:row.number,head:row.head,state:'unknown-head-changed'};
+      }
+    }
+  } catch(e) {
+    for(let i=0;i<rows.length;i++)if(rows[i].state==='observed')rows[i]={number:rows[i].number,head:rows[i].head,state:'unknown-recheck-failed',error:String(e.message)};
+  }
   return {observedAt:new Date().toISOString(),rows};
 }

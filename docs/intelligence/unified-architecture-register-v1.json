@@ -227,6 +227,7 @@
       "title": "Consolidated architecture decision record",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -240,6 +241,7 @@
       "title": "Canonical 22-module mapping",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -253,6 +255,7 @@
       "title": "Five Nova ML workspace mapping",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -266,6 +269,7 @@
       "title": "28 analytical capability mapping",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -279,6 +283,7 @@
       "title": "Research programme dependency mapping",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -292,6 +297,7 @@
       "title": "Technology adoption and licence policy",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -305,6 +311,7 @@
       "title": "Repository and service boundary design",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -331,6 +338,7 @@
       "title": "Owner financial constraint validation",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -344,6 +352,7 @@
       "title": "Protected implementation register",
       "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1433,
         1445,
         1483
@@ -356,7 +365,9 @@
       "workstream": "Rust and systems engineering",
       "title": "Cargo workspace",
       "state": "source-candidate",
-      "relatedPrs": [],
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -364,8 +375,10 @@
       "id": "NPI-012",
       "workstream": "Rust and systems engineering",
       "title": "Pinned stable toolchain",
-      "state": "unreconciled",
-      "relatedPrs": [],
+      "state": "source-candidate",
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -374,7 +387,9 @@
       "workstream": "Rust and systems engineering",
       "title": "Domain types",
       "state": "source-candidate",
-      "relatedPrs": [],
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -392,7 +407,9 @@
       "workstream": "Rust and systems engineering",
       "title": "Analytics core",
       "state": "source-candidate",
-      "relatedPrs": [],
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -400,8 +417,10 @@
       "id": "NPI-016",
       "workstream": "Rust and systems engineering",
       "title": "Geospatial core",
-      "state": "unreconciled",
-      "relatedPrs": [],
+      "state": "source-candidate",
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -437,7 +456,9 @@
       "workstream": "Rust and systems engineering",
       "title": "Rust tests and dependency assurance",
       "state": "source-candidate",
-      "relatedPrs": [],
+      "relatedPrs": [
+        1492
+      ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     },
@@ -536,8 +557,9 @@
       "id": "NPI-028",
       "workstream": "Cross-language interoperability",
       "title": "Cross-language mathematical fixtures",
-      "state": "unreconciled",
+      "state": "source-candidate",
       "relatedPrs": [
+        1492,
         1436,
         1439,
         1484
@@ -1841,5 +1863,12 @@
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
     }
-  ]
+  ],
+  "evidencePolicy": {
+    "sourceCandidate": "Partial source evidence only",
+    "workflowEvidence": "Exact-head observation; never production acceptance",
+    "unreconciled": "No milestone-level acceptance reconciliation",
+    "blockedRelease": 1467,
+    "blockedReason": "Independent shared server exact-blob publication-isolation review required; no hash override"
+  }
 }

@@ -11,3 +11,10 @@ test('live read reports unavailable PRs and HTTP failure as unknown',async()=>{
  const r=await readReleaseSnapshot([1492,1491],mock);
  assert.equal(r.rows[0].state,'unknown');assert.equal(r.rows[1].state,'unknown-not-in-open-list');
 });
+
+test('a head changed during collection invalidates prior success',async()=>{
+ let reads=0;
+ const mock=async url=>url.includes('/pulls?')?{ok:true,json:async()=>[{number:1492,head:{sha:++reads===1?head:'b'.repeat(40)},draft:true}]}:{ok:true,json:async()=>({total_count:1,workflow_runs:[{head_sha:head,workflow_id:1,id:10,status:'completed',conclusion:'success'}]})};
+ const r=await readReleaseSnapshot([1492],mock);
+ assert.equal(r.rows[0].state,'unknown-head-changed');assert.equal(r.rows[0].passed,undefined);
+});

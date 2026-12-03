@@ -31,9 +31,58 @@ pub fn great_circle_km(a: (f64, f64), b: (f64, f64)) -> Result<f64, CalcError> {
     Ok(2.0 * 6371.0088 * h.sqrt().asin())
 }
 
+/// A currency-tagged amount. An ISO-shaped code is not proof of currency admission.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SpendLine {
+    pub quantity: u64,
+    pub unit_minor: u64,
+    pub currency: [u8; 3],
+}
+
+/// Bounded offline aggregation; rejects mixed or malformed currency codes.
+/// Callers still validate the official currency registry and source permissions.
+pub fn currency_spend(lines: &[SpendLine], currency: [u8; 3]) -> Result<u64, CalcError> {
+    if lines.len() > 100_000 || !currency.iter().all(u8::is_ascii_uppercase) {
+        return Err(CalcError::InvalidInput);
+    }
+    lines.iter().try_fold(0_u64, |total, line| {
+        if line.currency != currency {
+            return Err(CalcError::InvalidInput);
+        }
+        let amount = line.quantity.checked_mul(line.unit_minor).ok_or(CalcError::Overflow)?;
+        total.checked_add(amount).ok_or(CalcError::Overflow)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn shared_spend_fixtures() {
+        for row in include_str!("../../../fixtures/spend-v1.tsv").lines().skip(1) {
+            let cols: Vec<_> = row.split('\t').collect();
+            let currency: [u8; 3] = cols[3].as_bytes().try_into().unwrap();
+            let line = SpendLine {
+                quantity: cols[1].parse().unwrap(),
+                unit_minor: cols[2].parse().unwrap(),
+                currency,
+            };
+            let expected = match cols[4] {
+                "OVERFLOW" => Err(CalcError::Overflow),
+                "INVALID" => Err(CalcError::InvalidInput),
+                n => Ok(n.parse().unwrap()),
+            };
+            assert_eq!(currency_spend(&[line], currency), expected, "{}", cols[0]);
+        }
+    }
+
+    #[test]
+    fn mixed_currency_and_bound_rejected() {
+        let line = SpendLine { quantity: 1, unit_minor: 1, currency: *b"EUR" };
+        assert_eq!(currency_spend(&[line], *b"GBP"), Err(CalcError::InvalidInput));
+        assert_eq!(currency_spend(&vec![line; 100_001], *b"EUR"), Err(CalcError::InvalidInput));
+    }
+
     #[test]
     fn exact_spend() {
         assert_eq!(spend_total(&[(2, 150), (3, 20)]), Ok(360));
