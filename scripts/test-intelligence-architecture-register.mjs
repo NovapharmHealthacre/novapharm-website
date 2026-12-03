@@ -16,3 +16,12 @@ test('every milestone is assigned once to one of twelve parallel work packages',
  for(const w of r.workPackages){assert.equal(w.productionAccepted,false);assert.equal(r.milestones.filter(m=>m.workPackage===w.issue&&m.workstream===w.workstream).length,10);assert.ok(w.checks.length>0);for(const check of w.checks){assert.match(check,/^scripts\/test-[a-z0-9-]+\.mjs$/);assert.ok(read(check).length>0);}}
  assert.ok(r.milestones.every(m=>r.workPackages.some(w=>w.issue===m.workPackage&&w.workstream===m.workstream)&&m.executionState==='work-package-open'));
 });
+
+test('the twelve matrix lanes correspond to registered source checks',()=>{
+ const workflow=read('.github/workflows/intelligence-unified-architecture.yml');
+ const actual=[...workflow.matchAll(/- id: (W\d{2})\s+tests: "([^"]+)"/g)].map(m=>[m[1],m[2].split(' ')]);
+ assert.deepEqual(actual,r.workPackages.map(w=>[w.id.slice(4),w.checks]));
+ assert.ok(workflow.includes('fail-fast: false'));
+ assert.ok(workflow.includes('max-parallel: 12'));
+ const dashboard=read('scripts/intelligence-architecture-dashboard.mjs');assert.ok(dashboard.includes('Number(pack.issue)'));
+});
