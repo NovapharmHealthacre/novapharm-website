@@ -1,0 +1,1845 @@
+{
+  "schema": "npi.unified-architecture.v1",
+  "parentIssue": 176,
+  "tracker": 1491,
+  "baseline": "437a4fd4676add7a83e10324f125e52067b6232a",
+  "productionAccepted": false,
+  "sections": [
+    "Architectural DNA",
+    "Unified master architecture",
+    "Programming-language architecture",
+    "Nova Intelligence Core",
+    "Major Intelligence programmes",
+    "22 canonical Intelligence modules",
+    "Five Nova ML workspaces",
+    "28 consulting capabilities",
+    "Atlas geography",
+    "Science and quantum AI",
+    "AI and AGI research",
+    "Global pharmaceutical data",
+    "Web/iOS/Android",
+    "API and service architecture",
+    "Repository architecture",
+    "Security and production engineering",
+    "Performance requirements",
+    "120-milestone masterplan",
+    "Final architectural decisions"
+  ],
+  "modules": [
+    "medicine-search",
+    "medicine-overview",
+    "identity",
+    "evidence",
+    "observed-market",
+    "geography",
+    "market-structure",
+    "forecasts",
+    "signals",
+    "medicine-tape",
+    "supply-intelligence",
+    "regulatory-intelligence",
+    "pricing-reimbursement",
+    "tender-intelligence",
+    "portfolio",
+    "biotech-intelligence",
+    "capital-intelligence",
+    "decision-workspace",
+    "watchlists",
+    "alerts",
+    "reports",
+    "private-commercial"
+  ],
+  "ml": [
+    "nova-ml-studio",
+    "nova-core-runtime",
+    "nova-device-intelligence",
+    "nova-generative-assist",
+    "nova-model-microscope"
+  ],
+  "consulting": [
+    "tech-ai",
+    "solutions",
+    "horizon",
+    "quantumblack",
+    "periscope",
+    "spendscape",
+    "acre",
+    "future-mobility",
+    "finalta",
+    "finlab",
+    "gci",
+    "payments-map",
+    "panorama",
+    "performance-lens",
+    "healthcare-analytics",
+    "minelens",
+    "minespans",
+    "optimusai",
+    "steellens",
+    "energy",
+    "beacon",
+    "customerone",
+    "cleansheet",
+    "rd-benchmarking",
+    "orgsolutions",
+    "c-insights",
+    "catalyst-zero",
+    "wave"
+  ],
+  "science": [
+    "literature-evidence",
+    "data-code",
+    "scientific-modelling",
+    "research-connectors",
+    "hypotheses-experiments",
+    "research-operations"
+  ],
+  "atlas": {
+    "geographies": 250,
+    "therapies": 51,
+    "layers": [
+      "Market opportunity",
+      "Medicine demand",
+      "Medical devices",
+      "Pricing & access",
+      "Supply network",
+      "Regulatory landscape",
+      "Clinical research",
+      "Risk exposure"
+    ]
+  },
+  "platforms": [
+    "web",
+    "ios",
+    "android"
+  ],
+  "programmes": [
+    "NOVA",
+    "ASTRA",
+    "AGI research",
+    "Nova ML",
+    "Quantum AI",
+    "Nova Science",
+    "Nova Atlas",
+    "PANDORA",
+    "Medicines Terminal",
+    "Nova Signals",
+    "Nova Whisper",
+    "Nova Triton",
+    "Financial Intelligence",
+    "Institutional Intelligence",
+    "Global Data Engine"
+  ],
+  "technology": {
+    "foundation": [
+      "Python",
+      "Rust",
+      "TypeScript",
+      "JavaScript",
+      "Swift",
+      "Kotlin",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Shell"
+    ],
+    "conditional": [
+      "C++",
+      "CUDA",
+      "Triton",
+      "Lean",
+      "OpenQASM",
+      "Go",
+      "LLVM",
+      "MLIR",
+      "XLA",
+      "Pallas",
+      "Gluon",
+      "Julia",
+      "R",
+      "C",
+      "Metal",
+      "WebAssembly",
+      "WAT",
+      "WGSL",
+      "WebGPU",
+      "OpenCL",
+      "Vulkan",
+      "Q#",
+      "Objective-C++",
+      "Cython",
+      "Starlark",
+      "Bazel",
+      "Nix",
+      "Zig",
+      "Mojo",
+      "Java",
+      "C#",
+      "Ruby",
+      "PHP",
+      "Kubernetes",
+      "Ray",
+      "PostgreSQL"
+    ],
+    "frameworks": [
+      "PyTorch",
+      "JAX",
+      "Transformers",
+      "Candle",
+      "ONNX Runtime",
+      "vLLM",
+      "llama.cpp",
+      "NumPy",
+      "SciPy",
+      "scikit-learn",
+      "XGBoost",
+      "Biopython",
+      "MLX",
+      "Cirq",
+      "Qiskit",
+      "qsim",
+      "OpenFermion",
+      "Qualtran",
+      "PennyLane",
+      "Arrow",
+      "Parquet",
+      "DataFusion",
+      "Polars",
+      "Tokio",
+      "Axum",
+      "Serde",
+      "H3",
+      "GeoRust",
+      "Tantivy",
+      "UniFFI",
+      "PyO3",
+      "maturin",
+      "wasm-bindgen",
+      "Core ML",
+      "LiteRT",
+      "MCP"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "NPI-001",
+      "workstream": "Architecture and governance",
+      "title": "Consolidated architecture decision record",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-002",
+      "workstream": "Architecture and governance",
+      "title": "Canonical 22-module mapping",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-003",
+      "workstream": "Architecture and governance",
+      "title": "Five Nova ML workspace mapping",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-004",
+      "workstream": "Architecture and governance",
+      "title": "28 analytical capability mapping",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-005",
+      "workstream": "Architecture and governance",
+      "title": "Research programme dependency mapping",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-006",
+      "workstream": "Architecture and governance",
+      "title": "Technology adoption and licence policy",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-007",
+      "workstream": "Architecture and governance",
+      "title": "Repository and service boundary design",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-008",
+      "workstream": "Architecture and governance",
+      "title": "Data authority reconciliation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-009",
+      "workstream": "Architecture and governance",
+      "title": "Owner financial constraint validation",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-010",
+      "workstream": "Architecture and governance",
+      "title": "Protected implementation register",
+      "state": "source-candidate",
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-011",
+      "workstream": "Rust and systems engineering",
+      "title": "Cargo workspace",
+      "state": "source-candidate",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-012",
+      "workstream": "Rust and systems engineering",
+      "title": "Pinned stable toolchain",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-013",
+      "workstream": "Rust and systems engineering",
+      "title": "Domain types",
+      "state": "source-candidate",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-014",
+      "workstream": "Rust and systems engineering",
+      "title": "Evidence core",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-015",
+      "workstream": "Rust and systems engineering",
+      "title": "Analytics core",
+      "state": "source-candidate",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-016",
+      "workstream": "Rust and systems engineering",
+      "title": "Geospatial core",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-017",
+      "workstream": "Rust and systems engineering",
+      "title": "Agent execution boundary",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-018",
+      "workstream": "Rust and systems engineering",
+      "title": "Event processing core",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-019",
+      "workstream": "Rust and systems engineering",
+      "title": "Policy validation core",
+      "state": "unreconciled",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-020",
+      "workstream": "Rust and systems engineering",
+      "title": "Rust tests and dependency assurance",
+      "state": "source-candidate",
+      "relatedPrs": [],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-021",
+      "workstream": "Cross-language interoperability",
+      "title": "Swift bindings",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-022",
+      "workstream": "Cross-language interoperability",
+      "title": "Kotlin bindings",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-023",
+      "workstream": "Cross-language interoperability",
+      "title": "Python bindings",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-024",
+      "workstream": "Cross-language interoperability",
+      "title": "TypeScript API integration",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-025",
+      "workstream": "Cross-language interoperability",
+      "title": "WebAssembly feasibility benchmark",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-026",
+      "workstream": "Cross-language interoperability",
+      "title": "C++ ABI boundary",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-027",
+      "workstream": "Cross-language interoperability",
+      "title": "Shared schema generation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-028",
+      "workstream": "Cross-language interoperability",
+      "title": "Cross-language mathematical fixtures",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-029",
+      "workstream": "Cross-language interoperability",
+      "title": "FFI fuzz testing",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-030",
+      "workstream": "Cross-language interoperability",
+      "title": "Binary packaging and provenance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-031",
+      "workstream": "NOVA and ASTRA",
+      "title": "Governed retrieval",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-032",
+      "workstream": "NOVA and ASTRA",
+      "title": "Model provider abstraction",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-033",
+      "workstream": "NOVA and ASTRA",
+      "title": "Evidence-grounded reasoning",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-034",
+      "workstream": "NOVA and ASTRA",
+      "title": "Investigation planning",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-035",
+      "workstream": "NOVA and ASTRA",
+      "title": "Agent permission checks",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-036",
+      "workstream": "NOVA and ASTRA",
+      "title": "Bounded tool execution",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-037",
+      "workstream": "NOVA and ASTRA",
+      "title": "Prompt-injection defence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-038",
+      "workstream": "NOVA and ASTRA",
+      "title": "Cancellation and resource limits",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-039",
+      "workstream": "NOVA and ASTRA",
+      "title": "Citation and abstention evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-040",
+      "workstream": "NOVA and ASTRA",
+      "title": "Human approval workflow",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-041",
+      "workstream": "Nova ML and AGI research",
+      "title": "PyTorch research baseline",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-042",
+      "workstream": "Nova ML and AGI research",
+      "title": "JAX research baseline",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-043",
+      "workstream": "Nova ML and AGI research",
+      "title": "Model registry",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-044",
+      "workstream": "Nova ML and AGI research",
+      "title": "Dataset rights and evaluation splits",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-045",
+      "workstream": "Nova ML and AGI research",
+      "title": "Nova ML Studio",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-046",
+      "workstream": "Nova ML and AGI research",
+      "title": "Nova Core Runtime",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-047",
+      "workstream": "Nova ML and AGI research",
+      "title": "Nova Device Intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-048",
+      "workstream": "Nova ML and AGI research",
+      "title": "Nova Generative Assist",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-049",
+      "workstream": "Nova ML and AGI research",
+      "title": "Nova Model Microscope",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-050",
+      "workstream": "Nova ML and AGI research",
+      "title": "Independent AGI-oriented evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-051",
+      "workstream": "Science and quantum computing",
+      "title": "Scientific research workflows",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-052",
+      "workstream": "Science and quantum computing",
+      "title": "Scientific numerical baseline",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-053",
+      "workstream": "Science and quantum computing",
+      "title": "Cirq integration",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-054",
+      "workstream": "Science and quantum computing",
+      "title": "Qiskit interoperability",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-055",
+      "workstream": "Science and quantum computing",
+      "title": "OpenQASM representation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-056",
+      "workstream": "Science and quantum computing",
+      "title": "qsim benchmark",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-057",
+      "workstream": "Science and quantum computing",
+      "title": "OpenFermion chemistry research",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-058",
+      "workstream": "Science and quantum computing",
+      "title": "Qualtran resource estimation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-059",
+      "workstream": "Science and quantum computing",
+      "title": "PennyLane evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-060",
+      "workstream": "Science and quantum computing",
+      "title": "Scientific reproducibility acceptance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-061",
+      "workstream": "Accelerated and formal computation",
+      "title": "C++ benchmark workload",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-062",
+      "workstream": "Accelerated and formal computation",
+      "title": "CPU reference kernels",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-063",
+      "workstream": "Accelerated and formal computation",
+      "title": "CUDA feasibility",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-064",
+      "workstream": "Accelerated and formal computation",
+      "title": "Triton kernel evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-065",
+      "workstream": "Accelerated and formal computation",
+      "title": "Gluon kernel evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-066",
+      "workstream": "Accelerated and formal computation",
+      "title": "JAX Pallas evaluation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-067",
+      "workstream": "Accelerated and formal computation",
+      "title": "LLVM/MLIR/XLA compatibility",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-068",
+      "workstream": "Accelerated and formal computation",
+      "title": "Metal and device acceleration",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-069",
+      "workstream": "Accelerated and formal computation",
+      "title": "Lean proof candidate",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-070",
+      "workstream": "Accelerated and formal computation",
+      "title": "Performance and numerical equivalence acceptance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1489
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-071",
+      "workstream": "Atlas and global data",
+      "title": "250-scope geography reconciliation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-072",
+      "workstream": "Atlas and global data",
+      "title": "51 therapeutic scope reconciliation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-073",
+      "workstream": "Atlas and global data",
+      "title": "Eight intelligence layer coverage",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-074",
+      "workstream": "Atlas and global data",
+      "title": "Global source register",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-075",
+      "workstream": "Atlas and global data",
+      "title": "Regional and institutional entity resolution",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-076",
+      "workstream": "Atlas and global data",
+      "title": "Source rights qualification",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-077",
+      "workstream": "Atlas and global data",
+      "title": "Rust ingestion adapters",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-078",
+      "workstream": "Atlas and global data",
+      "title": "Arrow and Parquet interchange",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-079",
+      "workstream": "Atlas and global data",
+      "title": "DataFusion feasibility",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-080",
+      "workstream": "Atlas and global data",
+      "title": "Cross-platform geographical acceptance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-081",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Medicine search and identity",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-082",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Evidence and medicine overview",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-083",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Observed market and geography",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-084",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Market structure",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-085",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Forecasting",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-086",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Signals and medicine tape",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-087",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Supply intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-088",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Regulatory intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-089",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Pricing and reimbursement",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-090",
+      "workstream": "Medicines Terminal and market intelligence",
+      "title": "Tender intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-091",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Portfolio intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-092",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Biotech intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-093",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Capital intelligence",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-094",
+      "workstream": "Strategic and decision intelligence",
+      "title": "PANDORA decision workspace",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-095",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Watchlists",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-096",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Alerts",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-097",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Reports",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-098",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Private commercial",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-099",
+      "workstream": "Strategic and decision intelligence",
+      "title": "28 analytical capability functional mapping",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-100",
+      "workstream": "Strategic and decision intelligence",
+      "title": "Independent analytical validation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-101",
+      "workstream": "Web and native product experience",
+      "title": "Web module parity",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-102",
+      "workstream": "Web and native product experience",
+      "title": "iOS module parity",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-103",
+      "workstream": "Web and native product experience",
+      "title": "Android module parity",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-104",
+      "workstream": "Web and native product experience",
+      "title": "Native map integration",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-105",
+      "workstream": "Web and native product experience",
+      "title": "Native analytical charts",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-106",
+      "workstream": "Web and native product experience",
+      "title": "Authenticated native sessions",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-107",
+      "workstream": "Web and native product experience",
+      "title": "On-device inference eligibility",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-108",
+      "workstream": "Web and native product experience",
+      "title": "Accessibility acceptance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-109",
+      "workstream": "Web and native product experience",
+      "title": "Physical-device performance and privacy",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-110",
+      "workstream": "Web and native product experience",
+      "title": "Signed distribution readiness",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-111",
+      "workstream": "Production and operational acceptance",
+      "title": "Authoritative backend binding",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-112",
+      "workstream": "Production and operational acceptance",
+      "title": "Two-tenant runtime isolation",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-113",
+      "workstream": "Production and operational acceptance",
+      "title": "Source revocation and retention",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-114",
+      "workstream": "Production and operational acceptance",
+      "title": "Dependency and security audit",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-115",
+      "workstream": "Production and operational acceptance",
+      "title": "Observability and incident response",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-116",
+      "workstream": "Production and operational acceptance",
+      "title": "Backup and recovery",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-117",
+      "workstream": "Production and operational acceptance",
+      "title": "Infrastructure and cost verification",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-118",
+      "workstream": "Production and operational acceptance",
+      "title": "Exact-head CI and protected merges",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-119",
+      "workstream": "Production and operational acceptance",
+      "title": "Immutable production runtime verification",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    },
+    {
+      "id": "NPI-120",
+      "workstream": "Production and operational acceptance",
+      "title": "Independent owner release acceptance",
+      "state": "unreconciled",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "productionAccepted": false,
+      "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit."
+    }
+  ]
+}

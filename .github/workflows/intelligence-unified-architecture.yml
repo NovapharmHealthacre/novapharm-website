@@ -1,0 +1,35 @@
+name: Intelligence unified architecture and Rust reference
+on:
+  pull_request:
+    paths:
+      - 'nova-core/**'
+      - 'docs/intelligence/unified-architecture-register-v1.json'
+      - 'docs/architecture/novapharm-intelligence-unified-v1.md'
+      - 'scripts/*intelligence-architecture*'
+      - 'apps/portal/data/intelligence-workspaces.ts'
+      - 'apps/portal/data/nova-ml-modules.ts'
+      - 'apps/portal/data/atlas-v3-catalog.json'
+      - 'docs/intelligence/science-research-capabilities-20261118.json'
+      - '.github/workflows/intelligence-unified-architecture.yml'
+permissions:
+  contents: read
+jobs:
+  architecture-rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact head and catalogue
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --test scripts/test-intelligence-architecture-register.mjs
+          node scripts/intelligence-architecture-dashboard.mjs > "$RUNNER_TEMP/npi-architecture.html"
+      - name: Compile and test dependency-free Rust reference
+        run: |
+          rustc --version
+          cargo --version
+          cargo test --locked --manifest-path nova-core/Cargo.toml
+          cargo clippy --locked --manifest-path nova-core/Cargo.toml --all-targets -- -D warnings
