@@ -1,0 +1,31 @@
+name: Nutraxin restricted storefront publication preflight (non-publishing)
+on:
+  pull_request:
+    paths:
+      - 'config/retail/approved-nutraxin-storefront-preflight-20261203.json'
+      - 'scripts/verify-nutraxin-storefront-publication-preflight.mjs'
+      - 'scripts/test-nutraxin-storefront-publication-preflight.mjs'
+      - '.github/workflows/nutraxin-storefront-publication-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Verify candidate identity, pinned release scope and denial tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test scripts/test-nutraxin-storefront-publication-preflight.mjs
+          node scripts/verify-nutraxin-storefront-publication-preflight.mjs
