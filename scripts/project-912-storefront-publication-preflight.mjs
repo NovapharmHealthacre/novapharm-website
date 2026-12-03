@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, lstatSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, readdirSync, lstatSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve, dirname, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const MANIFEST = "config/retail/project-912-storefront-publication-preflight-20261203.json";
@@ -109,6 +109,41 @@ export function inventory(root) {
   }
   walk(root);
   return result;
+}
+
+/**
+ * Prepare a non-deployable review preview from the verified deployment bytes
+ * and the reviewed generated paths only. This is not the production artifact:
+ * the unmodified full-build comparison and approval gates still apply.
+ */
+export function prepareScopedPreview(baseline,candidate,preview,allowed) {
+  const roots=[baseline,candidate,preview].map(p=>realpathSync(p));
+  assert.equal(new Set(roots).size,3,"Artifact preview roots must be distinct");
+  for(const a of roots) for(const b of roots) {
+    if(a!==b) assert(!b.startsWith(a+sep),"Artifact preview roots must not overlap");
+  }
+  assert(lstatSync(preview).isDirectory()&&!lstatSync(preview).isSymbolicLink(),"Preview root must be a real directory");
+  assert.equal(readdirSync(preview).length,0,"Preview root must be empty");
+  assert(Array.isArray(allowed)&&allowed.length>0,"Missing approved artifact scope");
+  const scope=new Set(allowed);
+  assert.equal(scope.size,allowed.length,"Duplicate approved artifact path");
+  const before=inventory(baseline),generated=inventory(candidate);
+  for(const path of scope) {
+    assert(!IMMUTABLE_PUBLIC.includes(path),"Protected artifact path requested: "+path);
+    assert(before.has(path)&&generated.has(path),"Approved artifact path missing: "+path);
+  }
+  for(const [path,digest] of before) {
+    const source=scope.has(path)?candidate:baseline;
+    const bytes=readFileSync(join(source,path));
+    assert.equal(sha(bytes),scope.has(path)?generated.get(path):digest,"Artifact changed while composing preview: "+path);
+    const target=join(preview,path);
+    mkdirSync(dirname(target),{recursive:true});
+    writeFileSync(target,bytes,{flag:"wx"});
+  }
+  const after=inventory(preview);
+  const changedArtifactPaths=artifactDelta(before,after,allowed);
+  const inventorySha256=sha(JSON.stringify([...after].sort(([a],[b])=>a<b?-1:a>b?1:0)));
+  return {fileCount:after.size,changedArtifactPaths,inventorySha256,publicationAuthorized:false,publicationReady:false};
 }
 export function preflight(root,baseline,candidate) {
   const {manifest,pages}=verifySource(root);

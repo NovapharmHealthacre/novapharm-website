@@ -139,6 +139,26 @@ jobs:
                               shutil.copyfileobj(src,dst)
                   assert len(seen)==1878
           PY
+      - name: Prove scoped preview preserves deployed bytes (no upload or publication)
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+          import { join } from "node:path";
+          import { prepareScopedPreview, verifyDeliveredPages } from "./scripts/project-912-storefront-publication-preflight.mjs";
+          const manifest=JSON.parse(readFileSync("config/retail/project-912-storefront-publication-preflight-20261203.json"));
+          const cat=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json"));
+          const pages=cat.products.map(p=>({path:"products/nutraxin/"+p.slug+"/index.html",total:"£"+((p.retail_price_pence+449)/100).toFixed(2)}));
+          const tmp=process.env.RUNNER_TEMP;
+          const preview=mkdtempSync(join(tmp,"project912-review-preview-"));
+          try {
+            const report=prepareScopedPreview(join(tmp,"project912-baseline"),join(tmp,"project912-candidate"),preview,manifest.allowedArtifactChanges);
+            verifyDeliveredPages(pages,p=>readFileSync(join(preview,p),"utf8"));
+            console.log(JSON.stringify({...report,productTotalsVerified:pages.length,reviewPreviewOnly:true},null,2));
+          } finally {
+            rmSync(preview,{recursive:true,force:true});
+          }
+          JS
       - name: Report full byte delta and fail closed on unrelated changes
         run: |
           set -euo pipefail

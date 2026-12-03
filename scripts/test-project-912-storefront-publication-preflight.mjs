@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync, mkdtempSync, writeFileSync, symlinkSync, linkSync, rmSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, symlinkSync, linkSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { MANIFEST, verifyScope, verifyDeliveredPages, artifactDelta, inventory, preflight } from "./project-912-storefront-publication-preflight.mjs";
+import { join, dirname } from "node:path";
+import { MANIFEST, verifyScope, verifyDeliveredPages, artifactDelta, inventory, preflight, prepareScopedPreview } from "./project-912-storefront-publication-preflight.mjs";
 const load=p=>JSON.parse(readFileSync(p,"utf8"));
 const m=load(MANIFEST);
 const c=load("config/intelligence/owner-production-constraints.json");
@@ -63,4 +63,36 @@ test("exact reviewed source preflight remains preparation-only",()=>{
   assert.equal(r.sourcePinsVerified,51);assert.equal(r.productTotalsVerified,19);
   assert.equal(r.publicationAuthorized,false);assert.equal(r.publicationReady,false);assert.equal(r.artifactDeltaVerified,false);
   assert(r.remainingGates.includes("authoritative_previous_deployed_artifact_and_provenance"));
+});
+
+test("scoped preview keeps unrelated deployment bytes and does not make full build publishable",()=>{
+  const root=mkdtempSync(join(tmpdir(),"project912-preview-"));
+  try {
+    const dirs=["baseline","candidate","preview","denied","missing"].map(p=>join(root,p));
+    for (const dir of dirs) mkdirSync(dir);
+    const [baseline,candidate,preview,denied,missing]=dirs;
+    const changed=m.allowedArtifactChanges[0];
+    const immutable=["assets/data/nutraxin-retail-catalogue.json","shopping/nutraxin-uk.tsv","products/nutraxin/bag/index.html","legal/returns/index.html"];
+    const files=[...m.allowedArtifactChanges,...immutable,"contact/index.html","index.html"];
+    const put=(dir,p,v)=>{const target=join(dir,p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,v);};
+    for(const p of files) {
+      put(baseline,p,"old "+p);
+      put(candidate,p,(p===changed||p==="contact/index.html"?"new ":"old ")+p);
+      if(p!==changed) put(missing,p,"old "+p);
+    }
+    put(candidate,"new.html","unsanctioned generated path");
+    const report=prepareScopedPreview(baseline,candidate,preview,m.allowedArtifactChanges);
+    assert.deepEqual(report.changedArtifactPaths,[changed]);
+    assert.equal(report.fileCount,files.length);
+    assert.match(report.inventorySha256,/^[0-9a-f]{64}$/);
+    assert.equal(report.publicationAuthorized,false);
+    assert.equal(report.publicationReady,false);
+    assert.equal(readFileSync(join(preview,"contact/index.html"),"utf8"),"old contact/index.html");
+    assert.equal(inventory(preview).has("new.html"),false);
+    assert.throws(()=>artifactDelta(inventory(baseline),inventory(candidate),m.allowedArtifactChanges),/Out-of-scope/);
+    assert.throws(()=>prepareScopedPreview(baseline,candidate,preview,m.allowedArtifactChanges),/must be empty/);
+    assert.throws(()=>prepareScopedPreview(baseline,candidate,denied,[...m.allowedArtifactChanges,immutable[0]]),/Protected/);
+    assert.throws(()=>prepareScopedPreview(baseline,missing,denied,m.allowedArtifactChanges),/path missing/);
+    assert.throws(()=>prepareScopedPreview(baseline,candidate,baseline,m.allowedArtifactChanges),/distinct/);
+  } finally {rmSync(root,{recursive:true,force:true});}
 });
