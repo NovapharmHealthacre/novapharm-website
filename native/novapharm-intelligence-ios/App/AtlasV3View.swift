@@ -72,9 +72,51 @@ private struct AtlasShape {
     }
 }
 
+private struct AtlasLocalCity: Decodable, Identifiable {
+    let id: String
+    let country: String
+    let region: String
+    let name: String
+    let lat: Double
+    let lon: Double
+}
+
+private struct AtlasLocalFacility: Decodable, Identifiable {
+    let id: String
+    let city: String
+    let name: String
+    let type: String
+    let lat: Double
+    let lon: Double
+    let address: String
+    let owner: String
+    let source: String
+}
+
+private struct AtlasLocalDirectory: Decodable {
+    let cities: [AtlasLocalCity]
+    let facilities: [AtlasLocalFacility]
+    static func load() -> Self? {
+        guard let url = Bundle.main.url(forResource: "AtlasGeographicDirectory", withExtension: "json"),
+              let data = try? Data(contentsOf: url), data.count <= 1_000_000,
+              let value = try? JSONDecoder().decode(Self.self, from: data),
+              Set(value.cities.map(\.id)).count == value.cities.count,
+              Set(value.facilities.map(\.id)).count == value.facilities.count,
+              value.cities.allSatisfy({ $0.lat.isFinite && $0.lon.isFinite && abs($0.lat) <= 90 && abs($0.lon) <= 180 }),
+              value.facilities.allSatisfy({ facility in value.cities.contains(where: { $0.id == facility.city }) && facility.lat.isFinite && facility.lon.isFinite && abs(facility.lat) <= 90 && abs(facility.lon) <= 180 }) else { return nil }
+        return value
+    }
+}
+
 struct AtlasV3View: View {
     private let catalog = AtlasCatalog.load()
     private let shapes = AtlasShape.load()
+    private let localDirectory = AtlasLocalDirectory.load()
+    @State private var localLevel = "global"
+    @State private var regionID = ""
+    @State private var cityID = ""
+    @State private var institutionType = "All"
+    @State private var facilityID = ""
     @State private var countryID = "GBR"
     @State private var countryQuery = ""
     @State private var therapyQuery = ""
@@ -99,6 +141,15 @@ struct AtlasV3View: View {
             if let catalog, let country = catalog.countries.first(where: { $0.id == countryID }),
                catalog.layers.indices.contains(layerIndex) {
                 let layer = catalog.layers[layerIndex]
+                let marketCities = localDirectory?.cities.filter { $0.country == country.id } ?? []
+                let regions = Array(Set(marketCities.map(\.region))).sorted()
+                let scopedCities = marketCities.filter { regionID.isEmpty || $0.region == regionID }
+                let city = localLevel == "global" ? nil : scopedCities.first(where: { $0.id == cityID })
+                let institutions = localDirectory?.facilities.filter { $0.city == city?.id && (institutionType == "All" || $0.type == institutionType) } ?? []
+                let institution = localLevel == "facility" ? institutions.first(where: { $0.id == facilityID }) : nil
+                let focusName = institution?.name ?? city?.name ?? country.name
+                let focusLat = institution?.lat ?? city?.lat ?? country.lat
+                let focusLon = institution?.lon ?? city?.lon ?? country.lon
                 VStack(alignment: .leading, spacing: 18) {
                     Text("ATLAS / GLOBAL HEALTHCARE INTELLIGENCE").font(.caption.weight(.semibold)).foregroundStyle(accent)
                     Text("The world, in perspective.").font(.largeTitle.weight(.semibold))
@@ -122,6 +173,41 @@ struct AtlasV3View: View {
                     }.pickerStyle(.menu)
                     NovaGlobalDataCoverageView(iso2: country.iso2)
                         .accessibilityIdentifier("novapharm.atlas.source-coverage")
+                    Picker("Geographic scale", selection: $localLevel) {
+                        Text("Global").tag("global")
+                        Text("Regional").tag("national")
+                        Text("Institution").tag("facility")
+                    }.pickerStyle(.menu)
+                    if localLevel != "global" {
+                        Picker("Region", selection: $regionID) {
+                            Text("All represented regions").tag("")
+                            ForEach(regions, id: \.self) { Text($0).tag($0) }
+                        }.pickerStyle(.menu)
+                        Picker("Reference city", selection: $cityID) {
+                            Text("Select a city").tag("")
+                            ForEach(scopedCities) { Text($0.name).tag($0.id) }
+                        }.pickerStyle(.menu)
+                        Text(scopedCities.isEmpty ? "No reference cities in this scope; coverage unknown." : "\(scopedCities.count) reference cities · not complete administrative coverage.").font(.caption)
+                    }
+                    if localLevel == "facility" {
+                        Picker("Institution type", selection: $institutionType) {
+                            ForEach(["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"], id: \.self) { Text($0).tag($0) }
+                        }.pickerStyle(.menu)
+                        Picker("Institution", selection: $facilityID) {
+                            Text("Select an institution").tag("")
+                            ForEach(institutions) { Text($0.name).tag($0.id) }
+                        }.pickerStyle(.menu).disabled(city == nil)
+                        if let institution {
+                            Text(institution.name).font(.headline)
+                            Text(institution.type + " · " + institution.address)
+                            Text(institution.owner)
+                            if let url = URL(string: institution.source), url.scheme == "https" { Link("Official institution source", destination: url) }
+                            Text("Source-linked identity only; institution analytics not admitted.").font(.caption)
+                        } else {
+                            Text(city == nil ? "Select a city first." : "No institution selected; absence of a record is not evidence of absence.").font(.caption)
+                        }
+                    }
+                    Text("Selected reference: " + focusName).font(.headline)
                     map(country: country, layer: layer)
                     HStack {
                         Button("Zoom out") { zoom = max(1, zoom / 1.5) }
@@ -135,16 +221,16 @@ struct AtlasV3View: View {
                     Button("Market detail") { zoom = 4 }.buttonStyle(.bordered)
                     Button("Explore in Google Maps") {
                         var target = URLComponents(string: "https://www.google.com/maps/search/")
-                        target?.queryItems = [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "query", value: "\(country.lat),\(country.lon)")]
+                        target?.queryItems = [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "query", value: "\(focusLat),\(focusLon)")]
                         if let url = target?.url { openURL(url) }
                     }.buttonStyle(.bordered)
                     #if canImport(GoogleMaps)
                     Button("Open embedded Google Maps") { embeddedMaps = true }.buttonStyle(.bordered)
                     .sheet(isPresented: $embeddedMaps) {
-                        AtlasGoogleMapsSheet(name: country.name, latitude: country.lat, longitude: country.lon)
+                        AtlasGoogleMapsSheet(name: focusName, latitude: focusLat, longitude: focusLon)
                     }
                     #endif
-                    Text("External Maps opens the public country reference coordinate only. No device location requested.").font(.caption).foregroundStyle(.secondary)
+                    Text("External Maps opens the selected public reference coordinate only. The offline map retains country boundaries. No device location requested.").font(.caption).foregroundStyle(.secondary)
                     Text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.").font(.caption).foregroundStyle(.secondary)
                     Divider()
                     Label(layer.name.uppercased(), systemImage: layer.symbol).font(.caption.weight(.semibold)).symbolRenderingMode(.monochrome).foregroundStyle(accent)
@@ -174,7 +260,12 @@ struct AtlasV3View: View {
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)
                 }.padding()
-                .onChange(of: countryID) { _, _ in resetDecision() }
+                .onChange(of: countryID) { _, _ in regionID = ""; cityID = ""; facilityID = ""; institutionType = "All"; resetDecision() }
+                .onChange(of: localLevel) { _, _ in resetDecision() }
+                .onChange(of: regionID) { _, _ in cityID = ""; facilityID = ""; resetDecision() }
+                .onChange(of: cityID) { _, _ in facilityID = ""; resetDecision() }
+                .onChange(of: institutionType) { _, _ in facilityID = ""; resetDecision() }
+                .onChange(of: facilityID) { _, _ in resetDecision() }
                 .onChange(of: therapy) { _, _ in resetDecision() }
                 .onChange(of: layerIndex) { _, _ in resetDecision() }
                 .sheet(isPresented: $showCountries) {

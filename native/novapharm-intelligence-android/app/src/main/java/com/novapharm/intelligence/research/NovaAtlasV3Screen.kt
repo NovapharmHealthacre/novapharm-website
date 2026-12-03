@@ -100,6 +100,69 @@ object NovaAtlasV3Screen {
         column.addView(therapySpinner)
         text("Intelligence layer", 14f)
         val layerButtons = mutableListOf<Button>()
+        val localDirectory = try {
+            JSONObject(read(context, "atlas-geographic-directory.json"))
+        } catch (_: Exception) { null }
+        val localCities = try { localDirectory?.let { objects(it.getJSONArray("cities")) } ?: emptyList() } catch (_: Exception) { emptyList() }
+        val localFacilities = try { localDirectory?.let { objects(it.getJSONArray("facilities")) } ?: emptyList() } catch (_: Exception) { emptyList() }
+        var localLevel = "global"
+        var regionID = ""
+        var cityID = ""
+        var institutionType = "All"
+        var facilityID = ""
+        fun marketCities() = localCities.filter { it.optString("country") == selectedCountry.getString("id") }
+        fun scopedCities() = marketCities().filter { regionID.isEmpty() || it.optString("region") == regionID }
+        fun selectedCity() = if (localLevel == "global") null else scopedCities().firstOrNull { it.optString("id") == cityID }
+        fun institutions() = selectedCity()?.let { city ->
+            localFacilities.filter { it.optString("city") == city.optString("id") && (institutionType == "All" || it.optString("type") == institutionType) }
+        } ?: emptyList()
+        fun selectedInstitution() = if (localLevel == "facility") institutions().firstOrNull { it.optString("id") == facilityID } else null
+        fun focus(): JSONObject = selectedInstitution() ?: selectedCity() ?: selectedCountry
+        var onLocalChanged: () -> Unit = {}
+        val localControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        column.addView(localControls)
+        fun drawLocal() {
+            localControls.removeAllViews()
+            fun label(value: String) { localControls.addView(TextView(context).apply { text = value; textSize = 14f }) }
+            fun choose(label: String, values: List<Pair<String, String>>, action: (String) -> Unit) {
+                localControls.addView(Button(context).apply {
+                    text = label
+                    setOnClickListener {
+                        android.app.AlertDialog.Builder(context).setTitle(label)
+                            .setItems(values.map { it.second }.toTypedArray()) { _, which ->
+                                action(values[which].first); drawLocal(); onLocalChanged()
+                            }.setNegativeButton("Cancel", null).show()
+                    }
+                })
+            }
+            choose("Geographic scale: " + localLevel, listOf("global" to "Global", "national" to "Regional", "facility" to "Institution")) { localLevel = it }
+            if (localLevel != "global") {
+                val regions = marketCities().map { it.optString("region") }.distinct().sorted()
+                choose("Region: " + (regionID.ifEmpty { "All represented regions" }), listOf("" to "All represented regions") + regions.map { it to it }) {
+                    regionID = it; cityID = ""; facilityID = ""
+                }
+                choose("City: " + (selectedCity()?.optString("name") ?: "Select a city"), listOf("" to "No selection") + scopedCities().map { it.optString("id") to it.optString("name") }) {
+                    cityID = it; facilityID = ""
+                }
+                label("${scopedCities().size} reference cities · directory only; coverage unknown.")
+            }
+            if (localLevel == "facility") {
+                choose("Institution type: " + institutionType, listOf("All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics").map { it to it }) {
+                    institutionType = it; facilityID = ""
+                }
+                if (selectedCity() != null) {
+                    choose("Institution: " + (selectedInstitution()?.optString("name") ?: "Select an institution"), listOf("" to "No selection") + institutions().map { it.optString("id") to it.optString("name") }) { facilityID = it }
+                }
+                val institution = selectedInstitution()
+                if (institution != null) {
+                    label(institution.optString("name") + " · " + institution.optString("type"))
+                    label(institution.optString("address") + "\n" + institution.optString("owner"))
+                    label("Official source: " + institution.optString("source"))
+                    label("Source-linked identity only; institution analytics not admitted.")
+                } else label("Select a city and an institution; missing records do not establish absence.")
+            }
+            label("Selected reference: " + focus().optString("name"))
+        }
         val map = AtlasMapView(context, geo)
         column.addView(map, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (280 * context.resources.displayMetrics.density).toInt()))
         button("Zoom in") { map.zoom = (map.zoom * 1.5).coerceAtMost(12.0); map.invalidate() }
@@ -109,7 +172,8 @@ object NovaAtlasV3Screen {
         button("Toggle night geography") { map.night = !map.night; map.invalidate() }
         button("Toggle intelligence overlay") { map.overlay = !map.overlay; map.invalidate() }
         button("Explore in Google Maps") {
-            val coordinates = selectedCountry.getDouble("lat").toString() + "," + selectedCountry.getDouble("lon")
+            val reference = focus()
+            val coordinates = reference.getDouble("lat").toString() + "," + reference.getDouble("lon")
             val uri = Uri.parse("https://www.google.com/maps/search/").buildUpon().appendQueryParameter("api", "1").appendQueryParameter("query", coordinates).build()
             try { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             catch (_: android.content.ActivityNotFoundException) { android.widget.Toast.makeText(context, "No external Maps application available.", android.widget.Toast.LENGTH_SHORT).show() }
@@ -120,13 +184,13 @@ object NovaAtlasV3Screen {
         if (embeddedAvailable) {
             button("Open embedded Google Maps") {
                 val target = Intent().setComponent(embeddedMaps).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    .putExtra("atlas_lat", selectedCountry.getDouble("lat"))
-                    .putExtra("atlas_lon", selectedCountry.getDouble("lon"))
-                    .putExtra("atlas_name", selectedCountry.getString("name"))
+                    .putExtra("atlas_lat", focus().getDouble("lat"))
+                    .putExtra("atlas_lon", focus().getDouble("lon"))
+                    .putExtra("atlas_name", focus().getString("name"))
                 context.startActivity(target)
             }
         }
-        text("External Maps opens only the public country reference coordinate. No device location requested.", 13f)
+        text("External Maps opens only the selected public reference coordinate. Offline map retains country boundaries. No device location requested.", 13f)
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val countryCoverage = try {
             val data = JSONObject(read(context, "atlas-source-coverage.json"))
@@ -153,7 +217,7 @@ object NovaAtlasV3Screen {
         var previousScope = ""
         text("In-memory research notes only. No saved dossier or recommendation.", 13f)
         fun refresh() {
-            val scope = JSONArray(listOf(selectedCountry.getString("id"), selectedTherapy, selectedLayer.getString("kind"))).toString()
+            val scope = JSONArray(listOf(selectedCountry.getString("id"), selectedTherapy, selectedLayer.getString("kind"), localLevel, regionID, selectedCity()?.optString("id"), selectedInstitution()?.optString("id"), institutionType)).toString()
             if (scope != previousScope) {
                 previousScope = scope
                 hypothesis.text.clear(); nextAction.text.clear()
@@ -206,7 +270,9 @@ object NovaAtlasV3Screen {
         fun filterCountries(query: String) {
             val matches = countries.filter { c -> listOf("name", "id", "iso2", "aliases").any { c.getString(it).contains(query, ignoreCase = true) } }
             bind(countrySpinner, matches.map { it.getString("name") + " · " + it.getString("iso2") }, matches.indexOf(selectedCountry)) {
-                selectedCountry = matches[it]; refresh()
+                val next = matches[it]
+                if (next.getString("id") != selectedCountry.getString("id")) { regionID = ""; cityID = ""; facilityID = ""; institutionType = "All" }
+                selectedCountry = next; drawLocal(); refresh()
             }
         }
         fun filterTherapies(query: String) {
@@ -222,6 +288,8 @@ object NovaAtlasV3Screen {
                 override fun afterTextChanged(s: Editable?) {}
             })
         }
+        onLocalChanged = { refresh() }
+        drawLocal()
         filterCountries("")
         filterTherapies("")
         val layerControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
