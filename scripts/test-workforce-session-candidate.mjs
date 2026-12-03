@@ -6,12 +6,12 @@ const policy={tenantId,entraIssuer:"https://login.microsoftonline.com/"+tenantId
 function fixture(role="NovaPharm.Admin"){
   let now=100000, proof={tenantId,objectId,issuer:policy.entraIssuer,audience:policy.entraAudience,brokerIssuer:policy.brokerIssuer,brokerSubject:"synthetic-broker",providerSubject:"synthetic-entra",provider:"EntraP1",roles:[role],mfaVerified:true,authTime:now-10,mfaTime:now-10,expiresAt:now+300,exchangeId:"a".repeat(43)};
   let approval={binding:[tenantId,objectId,policy.brokerIssuer,proof.brokerSubject,proof.providerSubject],role,status:"active",expiresAt:now+40000,version:"v1"};
-  const records=new Map(),used=new Set();
+  const records=new Map(),used=new Set(),families=new Map(),revoked=new Set();
   const store={
-    async consumeAndInsert(e,k,r){if(used.has(e)||records.has(k))return false;used.add(e);records.set(k,structuredClone(r));return true;},
-    async read(k){return structuredClone(records.get(k));},
-    async rotate(k,old,next,r,at){const current=records.get(k);if(!current||JSON.stringify(current)!==JSON.stringify(old)||current.revoked||at>=current.idleUntil||at>=current.absoluteUntil||records.has(next))return false;records.delete(k);records.set(next,structuredClone(r));return true;},
-    async revoke(k){return records.delete(k);}
+    async consumeAndInsert(e,k,r){if(used.has(e)||records.has(k))return false;used.add(e);families.set(k,r.family);records.set(k,structuredClone(r));return true;},
+    async read(k){const r=records.get(k);return r&&!revoked.has(r.family)?structuredClone(r):undefined;},
+    async rotate(k,old,next,r,at){const current=records.get(k);if(!current||JSON.stringify(current)!==JSON.stringify(old)||current.revoked||revoked.has(current.family)||at>=current.idleUntil||at>=current.absoluteUntil||records.has(next))return false;records.delete(k);families.set(next,r.family);records.set(next,structuredClone(r));return true;},
+    async revokeFamilyByHandle(k){const family=families.get(k);if(!family)return false;revoked.add(family);for(const [key,r] of records)if(r.family===family)records.delete(key);return true;}
   };
   const service=createWorkforceSessionCandidate({policy,verifyExchange:async()=>proof,readApproval:async()=>approval,store,clock:()=>now});
   return {service,store,records,proof,approval,advance:n=>{now+=n}};
@@ -66,4 +66,12 @@ test("store/verification failures deny and cookies have secure attributes",async
   const cookie=workforceSessionCookie("a".repeat(43),900);
   for(const part of ["__Host-","Path=/","Secure","HttpOnly","SameSite=Strict","Max-Age=900"])assert.ok(cookie.includes(part));
   assert.ok(clearWorkforceSessionCookie.includes("Max-Age=0"));
+});
+
+test("logout revokes rotated family and cannot race into an authenticated successor",async()=>{
+  let f=fixture(),s=await f.service.issue("exchange"),next=await f.service.renew(s.token);
+  assert.ok(next);assert.equal(await f.service.logout(s.token),true);assert.equal(await f.service.resolve(next.token,"admin"),null);
+  f=fixture();s=await f.service.issue("exchange");const [renewed,loggedOut]=await Promise.all([f.service.renew(s.token),f.service.logout(s.token)]);
+  assert.equal(loggedOut,true);if(renewed)assert.equal(await f.service.resolve(renewed.token,"admin"),null);
+  assert.equal(await f.service.resolve(s.token,"admin"),null);
 });

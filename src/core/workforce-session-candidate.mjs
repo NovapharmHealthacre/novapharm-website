@@ -34,7 +34,7 @@ function activeApproval(a, id, role, now) {
 }
 function validRecord(r, now) {
   return r && !r.revoked && Array.isArray(r.binding) && r.binding.length === 5 &&
-    own(ROLE_SCOPES,r.role) && typeof r.approvalVersion === "string" &&
+    own(ROLE_SCOPES,r.role) && typeof r.family === "string" && /^[a-f0-9]{64}$/.test(r.family) && typeof r.approvalVersion === "string" &&
     validTime(r.issuedAt) && validTime(r.idleUntil) && validTime(r.absoluteUntil) &&
     r.issuedAt <= now && now < r.idleUntil && now < r.absoluteUntil &&
     r.idleUntil <= r.absoluteUntil && r.absoluteUntil - r.issuedAt <= ABSOLUTE;
@@ -48,7 +48,7 @@ export function createWorkforceSessionCandidate({ policy, verifyExchange, readAp
       !UUID.test(policy.entraAudience ?? "") ||
       typeof policy.brokerIssuer !== "string" || !/^https:\/\/cognito-idp\.eu-north-1\.amazonaws\.com\/eu-north-1_[A-Za-z0-9]+$/.test(policy.brokerIssuer) ||
       typeof verifyExchange !== "function" || typeof readApproval !== "function" ||
-      !store || ["consumeAndInsert","read","rotate","revoke"].some(k=>typeof store[k] !== "function"))
+      !store || ["consumeAndInsert","read","rotate","revokeFamilyByHandle"].some(k=>typeof store[k] !== "function"))
     throw new TypeError("Explicit trusted verification, policy and atomic storage required.");
   const pinned = Object.freeze({...policy});
   const view = r => Object.freeze({role:r.role,scopes:ROLE_SCOPES[r.role],absoluteUntil:r.absoluteUntil,idleUntil:r.idleUntil});
@@ -65,11 +65,12 @@ export function createWorkforceSessionCandidate({ policy, verifyExchange, readAp
       if (!activeApproval(a,id,role,now)) return null;
       const absoluteUntil = Math.min(now+ABSOLUTE, a.expiresAt);
       const token = newToken();
-      const record = {binding:id,role,approvalVersion:a.version,issuedAt:now,
+      const record = {binding:id,role,family:hash(newToken()),approvalVersion:a.version,issuedAt:now,
         absoluteUntil,idleUntil:Math.min(now+IDLE,absoluteUntil),revoked:false};
       // consumeAndInsert must atomically prevent exchange replay across processes,
       // retain the consumed marker at least until the exchange is no longer valid,
-      // and never overwrite an existing session hash.
+      // and never overwrite an existing session hash or family. Store handle-to-family
+      // associations, including rotated handles, through absolute expiry.
       if (await store.consumeAndInsert(hash(p.exchangeId),hash(token),record,Math.max(p.expiresAt,p.authTime+MAX_AUTH_AGE+1)) !== true) return null;
       return {token,session:view(record)};
     } catch {return null;}
@@ -78,6 +79,8 @@ export function createWorkforceSessionCandidate({ policy, verifyExchange, readAp
     if (typeof token !== "string" || !TOKEN.test(token)) return null;
     const now = clock(), key = hash(token), r = await store.read(key);
     if (!validTime(now) || !validRecord(r,now)) return null;
+    // The trusted approval adapter must fail closed if current upstream role/assignment
+    // or independent approval cannot be confirmed. Version changes revoke sessions.
     const a = await readApproval(r.binding);
     if (!activeApproval(a,r.binding,r.role,now) || a.version !== r.approvalVersion) return null;
     return {now,key,r,a};
@@ -96,14 +99,18 @@ export function createWorkforceSessionCandidate({ policy, verifyExchange, readAp
       const absoluteUntil = Math.min(r.absoluteUntil,a.expiresAt);
       const replacement = {...r,absoluteUntil,idleUntil:Math.min(now+IDLE,absoluteUntil)};
       // Store atomically compares the entire old record and rotates the key, rejecting
-      // expired/revoked or concurrent predecessors. Never resurrect a revoked record.
+      // expired/revoked or concurrent predecessors. Retain handle-to-family mapping;
+      // never resurrect a revoked family.
       if (await store.rotate(key,r,hash(next),replacement,now) !== true) return null;
       return {token:next,session:view(replacement)};
     } catch {return null;}
   }
   async function logout(token) {
     if (typeof token !== "string" || !TOKEN.test(token)) return false;
-    try { return await store.revoke(hash(token)) === true; } catch {return false;}
+    try { // A rotated predecessor is invalid for access, but must still identify its
+    // family for revocation until absolute expiry. Rotation and family revocation
+    // must serialize so concurrent logout cannot leave a valid successor.
+    return await store.revokeFamilyByHandle(hash(token)) === true; } catch {return false;}
   }
   return Object.freeze({issue,resolve,renew,logout});
 }
