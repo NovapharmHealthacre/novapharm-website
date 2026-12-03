@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync, mkdtempSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, symlinkSync, linkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MANIFEST, verifyScope, verifyDeliveredPages, artifactDelta, inventory, preflight } from "./project-912-storefront-publication-preflight.mjs";
@@ -48,6 +48,15 @@ test("each disclosure must have the correct single-pack total and exactly one ma
 test("artifact walker rejects symlinks rather than following hidden content",()=>{
   const dir=mkdtempSync(join(tmpdir(),"project912-artifact-"));
   try{writeFileSync(join(dir,"index.html"),"public");assert.equal(inventory(dir).size,1);symlinkSync(join(dir,"index.html"),join(dir,"link"));assert.throws(()=>inventory(dir));}finally{rmSync(dir,{recursive:true,force:true});}
+});
+test("artifact walker rejects hard links including links outside the artifact root",()=>{
+  const dir=mkdtempSync(join(tmpdir(),"project912-hardlink-"));
+  const outside=mkdtempSync(join(tmpdir(),"project912-external-"));
+  try {
+    writeFileSync(join(outside,"source.html"),"public");
+    linkSync(join(outside,"source.html"),join(dir,"linked.html"));
+    assert.throws(()=>inventory(dir),/hard link/);
+  } finally {rmSync(dir,{recursive:true,force:true});rmSync(outside,{recursive:true,force:true});}
 });
 test("exact reviewed source preflight remains preparation-only",()=>{
   const r=preflight(process.cwd());

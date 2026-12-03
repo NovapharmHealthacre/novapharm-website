@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'config/retail/project-912-storefront-publication-preflight-20261203.json'
+      - 'docs/commerce/project-912-uk-consumer-information-acceptance-20261203.md'
       - 'scripts/project-912-storefront-publication-preflight.mjs'
       - 'scripts/test-project-912-storefront-publication-preflight.mjs'
       - '.github/workflows/project-912-storefront-publication-preflight.yml'

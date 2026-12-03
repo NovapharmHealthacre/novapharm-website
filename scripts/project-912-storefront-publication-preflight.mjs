@@ -99,7 +99,12 @@ export function inventory(root) {
       const p=prefix+e.name, f=join(dir,e.name);
       assert(!e.isSymbolicLink(),"Artifact symlink rejected: "+p);
       if(e.isDirectory())walk(f,p+"/");
-      else {assert(e.isFile(),"Unsupported artifact entry "+p);result.set(p,sha(readFileSync(f)));}
+      else {
+        assert(e.isFile(),"Unsupported artifact entry "+p);
+        const st=lstatSync(f);
+        assert(st.isFile() && !st.isSymbolicLink() && st.nlink===1,"Artifact hard link or non-regular file rejected: "+p);
+        result.set(p,sha(readFileSync(f)));
+      }
     }
   }
   walk(root);
