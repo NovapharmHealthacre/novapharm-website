@@ -10,6 +10,13 @@ const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const write=(file,bytes)=>{mkdirSync(dirname(file),{recursive:true});writeFileSync(file,bytes);};
 const esc=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;");
 const decode=s=>s.replaceAll("&amp;","&");
+const register=JSON.parse(readFileSync(resolve(root,"src/content/approved-v10-v13-media-register.json"),"utf8"));
+const official=new Map(register.placements.filter(p=>p.status.startsWith("official-vector-byte-verified")).map(p=>[p.alt,p.localPath]));
+for(const item of register.local){
+ const bytes=readFileSync(resolve(root,item.path));
+ assert.equal(bytes.length,item.expectedBytes,item.path);
+ assert.equal(digest(bytes),item.expectedSha256,item.path);
+}
 const reports=[];
 for(const ref of manifest.references){
   const source=readFileSync(resolve(root,ref.source));
@@ -47,6 +54,20 @@ for(const ref of manifest.references){
   css+="\n"+[...inline].map(([v,k])=>'[data-review-style="'+k+'"]{'+v+'}').join("\n");
   css+="\n.np-review-grid{display:grid;gap:8px}[data-review-margin='12']{margin-top:12px}[data-review-margin='16']{margin-top:16px}[data-review-margin='10']{margin-top:10px}[data-review-cursor='pointer']{cursor:pointer}.np-review-legend{font-size:11px}.np-review-notice{padding:10px 20px;background:#f8f7f3;color:#0b0b0e;font-size:13px;text-align:center;border-bottom:1px solid #dedcd5}.np-review-missing{display:block;min-height:1px;background:#dedcd5;color:#0b0b0e}";
   const media=new Map();
+  // Use governed owner-authorised brand vectors, not obsolete prototype logos.
+  html=html.replace(/<img\b[^>]*>/gi,tag=>{
+    const alt=tag.match(/\balt="([^"]+)"/)?.[1];
+    const path=official.get(alt);
+    if(!path)return tag;
+    const registered=register.local.find(a=>a.path===path);
+    assert.ok(registered&&path.endsWith(".svg"));
+    const bytes=readFileSync(resolve(root,path));
+    const hash=digest(bytes),name="media/"+hash+".svg";
+    assert.equal(hash,registered.expectedSha256);
+    write(resolve(dir,name),bytes);
+    media.set("official:"+path,{source:path,local:name,sha256:hash,reviewStatus:"official-vector-byte-verified; candidate-only"});
+    return tag.replace(/\bsrc="[^"]*"/,'src="./'+name+'"');
+  });
   // Embedded reference bytes remain isolated inside the review directory. Do not
   // infer production rights from the owner's visual approval.
   html=html.replace(/(<(?:img|image)\b[^>]*?\s(?:src|href)=")(data:image\/(png|jpeg|svg\+xml);base64,([A-Za-z0-9+/=]+))(")/gi,(_,prefix,uri,type,b64,suffix)=>{
