@@ -5,6 +5,8 @@ on:
       - 'src/content/homepage-v10/**'
       - 'src/content/intelligence-v13/**'
       - 'src/content/approved-v10-v13.json'
+      - 'src/content/approved-v10-v13-media-audit.json'
+      - 'config/brand-identities.json'
       - 'scripts/*approved-v10-v13*.mjs'
       - '.github/workflows/approved-v10-v13-candidate.yml'
 permissions:
@@ -21,6 +23,7 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/verify-approved-v10-v13-parity.mjs
+      - run: node scripts/verify-approved-v10-v13-media.mjs
       - run: node scripts/render-approved-v10-v13-candidate.mjs
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
