@@ -17,6 +17,32 @@ for(const item of register.local){
  assert.equal(bytes.length,item.expectedBytes,item.path);
  assert.equal(digest(bytes),item.expectedSha256,item.path);
 }
+// Owner direction on 4 December 2026 approves V10/V13 design and the eight
+// listed imagery categories for integration and guarded release. This is not
+// an independent licence, subject-release, security or deployment approval.
+const ownerApprovedPhotoSources=new Set(register.placements.filter(p=>/^https:\/\/(images\.unsplash\.com|upload\.wikimedia\.org|assets\.science\.nasa\.gov)\//.test(p.source)).map(p=>p.source));
+const origin="https://novapharmhealthcare.com";
+const canonicalPages={
+ home:readFileSync(resolve(root,"index.html"),"utf8"),
+ technology:readFileSync(resolve(root,"technology/index.html"),"utf8"),
+ products:readFileSync(resolve(root,"products/index.html"),"utf8")
+};
+const canonicalHandoffs=[
+ ["products","Products","/products/", "home"],
+ ["bag","Bag and checkout","/products/nutraxin/bag/","products"],
+ ["account","My account","/products/nutraxin/account/","products"],
+ ["contact","Contact","/contact/","home"],
+ ["privacy","Privacy","/legal/privacy/","home"],
+ ["cookies","Cookies","/legal/cookies/","home"],
+ ["portal","Secure Portal","https://portal.novapharmhealthcare.com/","home"],
+ ["intelligence","Medicines Terminal sign-in","https://intelligence.novapharmhealthcare.com/","technology"]
+];
+for(const [id,label,href,source] of canonicalHandoffs)assert.ok(canonicalPages[source].includes('href="'+href+'"'),"Canonical route no longer registered: "+id);
+function serviceLink(href){return href.startsWith("/")?origin+href:href;}
+const serviceNav='<nav class="np-review-services" aria-label="Existing NovaPharm services">'+canonicalHandoffs.map(([id,label,href])=>'<a data-review-service="'+id+'" href="'+esc(serviceLink(href))+'">'+label+'</a>').join("")+'</nav>';
+// Retain the approved local prototype interactions, but canonical services
+// are handoffs to existing routes. No live payments, sessions or consent
+// state are initialized in this isolated review artifact.
 const reports=[];
 for(const ref of manifest.references){
   const source=readFileSync(resolve(root,ref.source));
@@ -52,7 +78,7 @@ for(const ref of manifest.references){
     return ' data-review-style="'+inline.get(v)+'"';
   });
   css+="\n"+[...inline].map(([v,k])=>'[data-review-style="'+k+'"]{'+v+'}').join("\n");
-  css+="\n.np-review-grid{display:grid;gap:8px}[data-review-margin='12']{margin-top:12px}[data-review-margin='16']{margin-top:16px}[data-review-margin='10']{margin-top:10px}[data-review-cursor='pointer']{cursor:pointer}.np-review-legend{font-size:11px}.np-review-notice{padding:10px 20px;background:#f8f7f3;color:#0b0b0e;font-size:13px;text-align:center;border-bottom:1px solid #dedcd5}.np-review-missing{display:block;min-height:1px;background:#dedcd5;color:#0b0b0e}";
+  css+="\n.np-review-services{display:flex;flex-wrap:wrap;gap:12px 22px;padding:12px var(--pad);border-bottom:1px solid #dedcd5;font-size:12px;background:#fff;color:#0b0b0e}.np-review-services a{text-decoration:underline;text-underline-offset:3px}.np-review-grid{display:grid;gap:8px}[data-review-margin='12']{margin-top:12px}[data-review-margin='16']{margin-top:16px}[data-review-margin='10']{margin-top:10px}[data-review-cursor='pointer']{cursor:pointer}.np-review-legend{font-size:11px}.np-review-notice{padding:10px 20px;background:#f8f7f3;color:#0b0b0e;font-size:13px;text-align:center;border-bottom:1px solid #dedcd5}.np-review-missing{display:block;min-height:1px;background:#dedcd5;color:#0b0b0e}";
   const media=new Map();
   // Use governed owner-authorised brand vectors, not obsolete prototype logos.
   html=html.replace(/<img\b[^>]*>/gi,tag=>{
@@ -89,7 +115,7 @@ for(const ref of manifest.references){
         media.set(url,{source:url,local:name,sha256:hash,reviewStatus:"existing-product-reference; route acceptance pending"});
         return 'src="./'+name+'"';
       }
-      media.set(url,{source:url,local:null,sha256:null,reviewStatus:"pending-exact-local-asset-and-independent-rights"});
+      media.set(url,{source:url,local:null,sha256:null,reviewStatus:ownerApprovedPhotoSources.has(url)?"owner-approved-integration; exact-local-bytes-and-independent-rights-pending":"pending-exact-local-asset-and-independent-rights"});
       return 'data-review-image-source="'+esc(url)+'"';
     });
   });
@@ -97,13 +123,13 @@ for(const ref of manifest.references){
   // initiated by this preview. Existing production routes are untouched.
   const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
   html=html.replace(/<head>/i,'<head><meta http-equiv="Content-Security-Policy" content="'+csp+'">');
-  html=html.replace(/<body>/i,'<body><aside class="np-review-notice" role="note">Owner-approved design integration candidate — illustrative research only; not a production service. Photography awaiting independent clearance may be unavailable. <a href="https://novapharmhealthcare.com/">Current website</a> · <a href="https://novapharmhealthcare.com/contact/">Contact</a></aside>');
-  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>'<img'+attrs+' class="np-review-missing">');
+  html=html.replace(/<body>/i,'<body><aside class="np-review-notice" role="note">Owner-approved design integration candidate — illustrative research only; not a production service. Owner-approved photography remains subject to exact local bytes and applicable independent rights checks. <a href="https://novapharmhealthcare.com/">Current website</a> · <a href="https://novapharmhealthcare.com/contact/">Contact</a></aside>');
+  html=html.replace("</aside>","</aside>"+serviceNav);\n  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>'<img'+attrs+' class="np-review-missing">');
   assert.doesNotMatch(html,/<script(?! src=)|<style\b|\son[a-z]+=["']|\sstyle=["']|<(?:img|image)\b[^>]*\s(?:src|href)="https?:\/\//i);
   assert.match(html,/noindex,nofollow/);
   write(resolve(dir,"design.css"),css);
   write(resolve(dir,"index.html"),html);
-  const report={id:ref.id,referenceSha256:ref.sha256,sections:(html.match(/<section\b/g)||[]).length,scripts:scripts.length,media:[...media.values()],productionEligible:false};
+  const report={id:ref.id,referenceSha256:ref.sha256,sections:(html.match(/<section\b/g)||[]).length,scripts:scripts.length,canonicalHandoffs:canonicalHandoffs.map(([id,label,href])=>({id,label,href:serviceLink(href),runtimeAccepted:false})),ownerDesignApproval:true,ownerPhotographyApproval:true,media:[...media.values()],productionEligible:false};
   reports.push(report);
 }
 write(resolve(output,"media-and-release-report.json"),JSON.stringify({schema:"approved-design-candidate-v1",productionEligible:false,reports},null,2)+"\n");
