@@ -75,7 +75,12 @@ if(!canonicalTagMatches('<link rel="canonical" href="https://novapharmhealthcare
 
 await Promise.all([
   check("/", "text/html", html=>{
-    assert(html.includes("Medicine. Where it needs to be.")&&html.includes("Better access begins with better decisions."),"Approved Earth homepage rolled back");
+    assert(html.includes('<h1 id="home-title">Medicine. Beyond borders.</h1>') &&
+      html.includes('class="npx-hero npd-apple-hero nph-earth-hero"') &&
+      html.includes('src="/assets/media/home/earth-reference-1400.jpg"') &&
+      html.includes('<h2 id="purpose-title">Better access begins with better decisions.</h2>') &&
+      (html.match(/<h1\b/g)||[]).length===1,
+      "Approved V10 Earth homepage or retained purpose contract missing");
   }),
   check("/products/","text/html",html=>{
     assert(html.includes('data-products-editorial="approved-2026-11"')&&html.includes('data-novabeauty-signature="2026-11-29"')&&html.includes("Beautifully considered.<br>Essentially yours.")&&html.includes("data-nps-quick")&&html.includes("data-nps-bag-items"),"Approved Products overview rolled back");
