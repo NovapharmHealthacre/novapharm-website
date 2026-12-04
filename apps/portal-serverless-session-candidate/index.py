@@ -20,10 +20,10 @@ def identifier(value):
     return isinstance(value, str) and ID.fullmatch(value) is not None
 
 
-def token_key(token):
+def token_key(token, epoch):
     if not isinstance(token, str) or not TOKEN.fullmatch(token):
         raise ValueError("invalid token")
-    return hashlib.sha256(token.encode("ascii")).hexdigest()
+    return hashlib.sha256((epoch + ":" + token).encode("ascii")).hexdigest()
 
 
 def response(status, payload):
@@ -98,13 +98,15 @@ def issue_fields(body, now):
             "identityEvidenceId": evidence, "customerAccountId": account}
 
 
-def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=None):
+def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=None, epoch=None):
     """Disabled unless a reviewed activation explicitly enables it.
     IAM assertions are service-to-service only; not an end-user login implementation.
     """
     def handle(event, _context=None):
         if not enabled:
             return response(503, {"error": "candidate_disabled"})
+        if not isinstance(epoch, str) or not re.fullmatch(r"[a-f0-9]{64}", epoch):
+            return response(503, {"error": "candidate_recovery_epoch_missing"})
         try:
             if (set(roles) != {"issuer", "reader", "revoker"}
                 or any(not isinstance(v, str) or not ROLE_ARN.fullmatch(v) for v in roles.values())
@@ -139,13 +141,13 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
             if route.endswith("/issue"):
                 fields = issue_fields(body, now)
                 token = (random_token or (lambda: secrets.token_urlsafe(32)))()
-                store.create({"sessionKey": token_key(token), **fields, "state": "active",
+                store.create({"sessionKey": token_key(token, epoch), **fields, "state": "active",
                               "issuedAt": now, "expiresAt": now + MAX_TTL})
                 return response(201, {"sessionToken": token, "expiresAt": now + MAX_TTL})
             required = {"sessionToken", "tenant", "subject", "role"} if route.endswith("/resolve") else {"sessionToken", "tenant", "subject"}
             if set(body) != required or not all(identifier(body[k]) for k in ("tenant", "subject")):
                 return response(400, {"error": "invalid_request"})
-            key = token_key(body["sessionToken"])
+            key = token_key(body["sessionToken"], epoch)
             if route.endswith("/revoke"):
                 store.revoke(key, body["tenant"], body["subject"], now)
                 # Same response for nonexistent, expired, cross-tenant or already revoked token.
@@ -179,6 +181,6 @@ def lambda_handler(event, context):
         import boto3
         store = DynamoSessionStore(boto3.resource("dynamodb").Table(table_name))
         roles = {k: os.environ.get(k.upper() + "_ROLE_ARN", "") for k in ("issuer", "reader", "revoker")}
-        return make_handler(store, roles, enabled=True)(event, context)
+        return make_handler(store, roles, enabled=True, epoch=os.environ.get("SESSION_RECOVERY_EPOCH"))(event, context)
     except Exception:
         return response(503, {"error": "session_service_unavailable"})

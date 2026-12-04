@@ -7,6 +7,7 @@ from index import make_handler, DynamoSessionStore, lambda_handler
 
 NOW = 1800000000
 TOKEN = "a" * 43
+EPOCH = "b" * 64
 ACCOUNT = "123456789012"
 ROLES = {k: "arn:aws:iam::" + ACCOUNT + ":role/candidate-" + k for k in ("issuer", "reader", "revoker")}
 
@@ -38,7 +39,7 @@ class CandidateTest(unittest.TestCase):
     def setUp(self):
         self.store = Memory()
         self.now = NOW
-        self.handler = make_handler(self.store, ROLES, enabled=True, clock=lambda: self.now, random_token=lambda: TOKEN)
+        self.handler = make_handler(self.store, ROLES, enabled=True, clock=lambda: self.now, random_token=lambda: TOKEN, epoch=EPOCH)
         self.assertion = {"tenant": "tenant-a", "subject": "subject-a", "role": "employee", "mfaAt": NOW,
                           "identityEvidenceId": "receipt-1", "customerAccountId": None}
         self.lookup = {"tenant": "tenant-a", "subject": "subject-a", "role": "employee", "sessionToken": TOKEN}
@@ -52,7 +53,7 @@ class CandidateTest(unittest.TestCase):
     def test_no_plaintext_token_and_success(self):
         self.issue()
         self.assertNotIn(TOKEN, repr(self.store.rows))
-        row = self.store.rows[hashlib.sha256(TOKEN.encode()).hexdigest()]
+        row = self.store.rows[hashlib.sha256((EPOCH + ":" + TOKEN).encode()).hexdigest()]
         row["expiresAt"] = Decimal(row["expiresAt"])
         r = self.call("resolve", self.lookup)
         self.assertEqual(r["statusCode"], 200)
@@ -125,6 +126,16 @@ class CandidateTest(unittest.TestCase):
         self.assertIn("attribute_not_exists", t.put["ConditionExpression"])
         self.assertIs(t.read["ConsistentRead"], True)
         self.assertIn("tenant = :tenant AND subject = :subject", t.update["ConditionExpression"])
+    def test_restored_rows_cannot_resurrect_old_sessions_after_epoch_rotation(self):
+        self.issue()
+        restored = Memory()
+        restored.rows = {k: dict(v) for k, v in self.store.rows.items()}
+        rotated = make_handler(restored, ROLES, enabled=True, clock=lambda: self.now, epoch="c"*64)
+        self.assertEqual(rotated(event("resolve", self.lookup))["statusCode"], 403)
+        missing = make_handler(restored, ROLES, enabled=True, clock=lambda: self.now)
+        self.assertEqual(missing(event("resolve", self.lookup))["statusCode"], 503)
+        self.assertEqual(self.handler(event("resolve", self.lookup))["statusCode"], 200)
+
     def test_template_is_source_only(self):
         root = Path(__file__).resolve().parents[2]
         t = json.loads((root / "infra/aws/portal-serverless-session-candidate.json").read_text())
