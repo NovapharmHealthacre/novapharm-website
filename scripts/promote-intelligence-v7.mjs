@@ -118,11 +118,16 @@ export function promoteIntelligenceV7(root, sourceSha) {
   const candidate = read(candidatePath);
   const cssDigest = sha256(read(cssPath));
   must(legacy, '<meta name="novapharm-source-sha" content="' + sourceSha + '">');
-  const html = composeV7Canonical({ legacy, candidate, sourceSha, cssDigest });
-  const retained = legacy.replace(/<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex, follow">');
+  // Resolve generated directory links after the canonical/legacy route swap, without touching other navigation.
+  const promotedLinks = value => value.replace(/<!-- npx-approved-integration-start -->[\s\S]*?<!-- npx-approved-integration-end -->/g, block => block.replaceAll('href="/technology/v7/#', 'href="/technology/#').replaceAll('href="/technology/#workspace-', 'href="/technology/legacy/#workspace-'));
+  const html = promotedLinks(composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }));
+  const retained = promotedLinks(legacy).replace(/<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex, follow">');
   must(retained, 'id="npi-exp-shell"');
   mkdirSync(resolve(root, "technology/legacy"), { recursive: true });
   writeFileSync(resolve(root, legacyPath), retained, "utf8");
   writeFileSync(resolve(root, livePath), html, "utf8");
+  writeFileSync(resolve(root, candidatePath), promotedLinks(candidate), "utf8");
+  const home = read("index.html");
+  writeFileSync(resolve(root, "index.html"), promotedLinks(home), "utf8");
   console.log("Promoted approved V7 into staged canonical route; retained full legacy workspace on separate noindex route.");
 }
