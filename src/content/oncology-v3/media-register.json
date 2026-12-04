@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "design": "owner-approved-oncology-v3",
+  "base": "e76181778d53cce6d562b2d68826239b894ad415",
+  "releaseStatus": "blocked-pending-media-and-independent-acceptance",
+  "assets": [
+    {
+      "source": "https://agenciapara.com.br/midias/2025/grandes/20250120153427-GC00063954-F00220343E.webp",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://cdn.prod.website-files.com/641371e21643b94fed11b7ca/647e8ddec5092e1c43e3d088_Healthcare%20Visitation%20Services%2C%20volunteer%20holding%20hands%20with%20cancer%20patient.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://d10p6pkj5na3og.cloudfront.net/oufoundation/Assets/Images/Oncology-doctors007-2-jpg/Oncology-doctors007-2x1500.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://fpajob.jp/recruit/images/scroll1.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://i.natgeofe.com/n/5691a965-84a4-4b90-9072-9ca5e9747558/M1320895-T_lymphocytes_and_cancer_cell_SEM.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://i.natgeofe.com/n/efcf601f-304f-4396-b873-766c324a903c/further-cancer-treatment-t-cell.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://ilrorwxhkoprlo5p-static.micyjz.com/cloud/ljBpkKrklrSRolirooknjo/1-600-400.png",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://image.made-in-china.com/365f3j00IEThmjvfJyGa/Pharma-Syrup-Bottle-Filler-Packaging-Automatic-Liquid-Syrup-Filling-and-Capping-Machine.webp",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://img2.rtve.es/n/1744757?w=1600",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://mma.prnasia.com/media2/1250213/merck_adc_expansion.jpg?p=medium600",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://novapharmhealthcare.com/assets/media/about/novapharm-warehouse-original.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://sonexopharmaceuticals.com/assets/biz-packaging-CtnCspmt.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/bdc7f903b32d4434b33ec7ea4f9591d2?v=8993042a",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.axplora.com/content/uploads/2026/01/Axplora_ADC-manufacturing_%40DavidPiole-4-1-scaled.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.cancer.org/content/dam/cancer-org/images/photographs/news/woman-hugs-lady-wearing-hospital-gown.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/images/blog/2023/01/winshipspecialtypharmacy2000x1333.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.icr.ac.uk/images/default-source/appius-qa-test-images/breast-cancer-cells-%28stained-with-anti-cytokeratin---green%29-invading-through-a-layer-of-fibroblasts-%28stained-for-actin---red%29-nuclei-were-counterstained-with-dapi---blue.jpg?sfvrsn=1a303c1_1",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.jeffersonhealth.org/content/dam/health2021/images/photos/stock/people/clinical/ethnic-elderly-cancer-patient-with-nurse.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.nidcr.nih.gov/sites/default/files/styles/large_featured_item/public/colorized-scanning-electron%20micrograph_1.jpg?h=fb2d81bf&itok=zS2-dfay",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.pfizer.com/sites/default/files/investors/financial_reports/annual_reports/2015/assets/images/innovation/oncology/page-intro.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.rcsi.com/online/-/media/feature/course-online/course-online-details/pgdip-cancer-nursing.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "source": "https://www.vol.at/2026/01/newsimage416514-1536x1024.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending"
+    }
+  ]
+}
