@@ -47,7 +47,7 @@ export function reviewInboundReceipt({
     if(expectedMap.has(key))issue.push(flag("duplicate_asn_line",key));
     expectedMap.set(key,line.quantity);
   }
-  const seen=new Set();let units=0;let variances=0;
+  const seen=new Set();const seenProviderLines=new Set();let units=0;let variances=0;
   for(const line of received.lines){
     if(!obj(line)||![line.sku,line.batchNumber,line.ownerId,line.providerLineId].every(goodId)||
        !count(line.quantityReceived)||!count(line.quantityDamaged)||
@@ -56,7 +56,14 @@ export function reviewInboundReceipt({
       issue.push(flag("invalid_or_unreviewed_receipt_line","receipt"));continue;
     }
     const key=[line.ownerId,line.sku,line.batchNumber].join("|");
-    if(seen.has(key))issue.push(flag("duplicate_receipt_line",key));
+    const duplicateKey=seen.has(key);
+    const duplicateProviderLine=seenProviderLines.has(line.providerLineId);
+    // Remember even a rejected duplicate-key row's provider identity so it
+    // cannot be replayed later against a different SKU/batch.
+    seenProviderLines.add(line.providerLineId);
+    if(duplicateKey)issue.push(flag("duplicate_receipt_line",key));
+    if(duplicateProviderLine)issue.push(flag("duplicate_provider_receipt_line",key));
+    if(duplicateKey||duplicateProviderLine)continue;
     seen.add(key);
     if(!expectedMap.has(key))issue.push(flag("unexpected_sku_batch_or_owner",key));
     else if(line.quantityReceived!==expectedMap.get(key)){
@@ -69,7 +76,10 @@ export function reviewInboundReceipt({
       return fail(["receipt_quantity_overflow"]);
   }
   for(const [key,value] of expectedMap){
-    if(!seen.has(key)){issue.push(flag("expected_line_not_received",key));variances+=value;}
+    if(!seen.has(key)){
+      issue.push(flag("expected_line_not_received",key));variances+=value;
+      if(!Number.isSafeInteger(variances))return fail(["receipt_quantity_overflow"]);
+    }
   }
   return protect({
     status:issue.length?"exceptions_require_quality_review":"receipt_candidate_for_quality_review",
