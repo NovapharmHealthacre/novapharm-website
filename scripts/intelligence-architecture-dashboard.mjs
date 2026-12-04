@@ -5,7 +5,7 @@ if (process.argv.includes('--milestone-json')) {
  const {canonical,historical}=readMilestoneRegisters();
  const offline=buildMilestoneReport(canonical,historical);
  const snapshot=process.argv.includes('--live')
-   ? await readReleaseSnapshot(monitoredReleaseNumbers(offline.rows.map(row=>({relatedPrs:row.releases.map(x=>x.number)})),[1506,1509,1511,1523,1524,1525]))
+   ? await readReleaseSnapshot(monitoredReleaseNumbers(offline.rows.map(row=>({relatedPrs:row.releases.map(x=>x.number)}))))
    : {rows:[]};
  console.log(JSON.stringify(buildMilestoneReport(canonical,historical,snapshot),null,2));
 } else {
