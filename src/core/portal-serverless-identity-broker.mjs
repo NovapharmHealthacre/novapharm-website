@@ -53,7 +53,8 @@ export async function verifyCandidateIdentity(token, {tenant, audience, authenti
   if(requestedRole==="customer" && !validId(account)) deny();
   if(await consumeNonce({tenant,subject:p.oid,nonce})!==true) deny();
   return Object.freeze({tenant,subject:p.oid,role:requestedRole,mfaAt:p.auth_time,
-    identityEvidenceId:grant.evidenceId,customerAccountId:account});
+    identityEvidenceId:grant.evidenceId,customerAccountId:account,
+    authorityExpiresAt:Math.min(p.exp,grant.expiresAt)});
 }
 
 /** SSR shadow adapter: returns ONLY an existing independently verified canonical

@@ -41,7 +41,7 @@ class CandidateTest(unittest.TestCase):
         self.now = NOW
         self.handler = make_handler(self.store, ROLES, enabled=True, clock=lambda: self.now, random_token=lambda: TOKEN, epoch=EPOCH)
         self.assertion = {"tenant": "tenant-a", "subject": "subject-a", "role": "employee", "mfaAt": NOW,
-                          "identityEvidenceId": "receipt-1", "customerAccountId": None}
+                          "identityEvidenceId": "receipt-1", "customerAccountId": None, "authorityExpiresAt": NOW+1800}
         self.lookup = {"tenant": "tenant-a", "subject": "subject-a", "role": "employee", "sessionToken": TOKEN}
     def call(self, action, body, caller=None):
         return self.handler(event(action, body, caller))
@@ -80,6 +80,29 @@ class CandidateTest(unittest.TestCase):
         self.issue()
         self.now += 900
         self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+    def test_session_never_outlives_authority(self):
+        result = self.call("issue", {**self.assertion, "authorityExpiresAt": NOW+15})
+        self.assertEqual(result["statusCode"], 201)
+        self.assertEqual(json.loads(result["body"])["expiresAt"], NOW+15)
+        self.now = NOW+14
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 200)
+        self.now = NOW+15
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+
+    def test_missing_invalid_or_corrupt_authority_denies(self):
+        for expiry in (NOW, NOW-1, True, "1800000015", None, NOW+0.5):
+            self.assertEqual(self.call("issue", {**self.assertion, "authorityExpiresAt": expiry})["statusCode"], 400)
+        missing = {k: v for k, v in self.assertion.items() if k != "authorityExpiresAt"}
+        self.assertEqual(self.call("issue", missing)["statusCode"], 400)
+        self.issue()
+        row = next(iter(self.store.rows.values()))
+        row["authorityExpiresAt"] = Decimal(NOW+10)
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+        row["authorityExpiresAt"] = Decimal("NaN")
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+        del row["authorityExpiresAt"]
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+
     def test_revoke_and_wrong_tenant(self):
         self.issue()
         payload = {k: v for k, v in self.lookup.items() if k != "role"}

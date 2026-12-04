@@ -1,4 +1,5 @@
 """Isolated session candidate. Not a replacement for the existing SQL/SSR portal."""
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -83,7 +84,7 @@ class DynamoSessionStore:
 def issue_fields(body, now):
     # The issuer is a separately approved identity broker, not a browser.
     # The broker must validate Entra identity, role grants and MFA independently.
-    keys = {"tenant", "subject", "role", "mfaAt", "identityEvidenceId", "customerAccountId"}
+    keys = {"tenant", "subject", "role", "mfaAt", "identityEvidenceId", "customerAccountId", "authorityExpiresAt"}
     if set(body) != keys:
         raise ValueError("invalid assertion")
     tenant, subject, role = body["tenant"], body["subject"], body["role"]
@@ -92,10 +93,20 @@ def issue_fields(body, now):
         raise ValueError("invalid assertion")
     if type(mfa) is not int or not now - MAX_MFA_AGE <= mfa <= now:
         raise ValueError("stale MFA")
+    authority_expiry = body["authorityExpiresAt"]
+    if type(authority_expiry) is not int or not now < authority_expiry <= 253402300799:
+        raise ValueError("invalid authority expiry")
     if (role == "customer" and not identifier(account)) or (role != "customer" and account is not None):
         raise ValueError("invalid customer linkage")
     return {"tenant": tenant, "subject": subject, "role": role, "mfaAt": mfa,
-            "identityEvidenceId": evidence, "customerAccountId": account}
+            "identityEvidenceId": evidence, "customerAccountId": account, "authorityExpiresAt": authority_expiry}
+
+
+def stored_timestamp(value):
+    # DynamoDB returns Decimal for numbers; reject booleans, fractions and non-finite values.
+    if type(value) is int:
+        return 0 < value <= 253402300799
+    return isinstance(value, Decimal) and value.is_finite() and 0 < value <= 253402300799 and value == value.to_integral_value()
 
 
 def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=None, epoch=None):
@@ -141,9 +152,10 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
             if route.endswith("/issue"):
                 fields = issue_fields(body, now)
                 token = (random_token or (lambda: secrets.token_urlsafe(32)))()
+                expires = min(now + MAX_TTL, fields["authorityExpiresAt"])
                 store.create({"sessionKey": token_key(token, epoch), **fields, "state": "active",
-                              "issuedAt": now, "expiresAt": now + MAX_TTL})
-                return response(201, {"sessionToken": token, "expiresAt": now + MAX_TTL})
+                              "issuedAt": now, "expiresAt": expires})
+                return response(201, {"sessionToken": token, "expiresAt": expires})
             required = {"sessionToken", "tenant", "subject", "role"} if route.endswith("/resolve") else {"sessionToken", "tenant", "subject"}
             if set(body) != required or not all(identifier(body[k]) for k in ("tenant", "subject")):
                 return response(400, {"error": "invalid_request"})
@@ -158,7 +170,10 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
             row = store.get(key)
             if (not isinstance(row, dict) or row.get("state") != "active"
                 or row.get("tenant") != body["tenant"] or row.get("subject") != body["subject"]
-                or row.get("role") != role or row.get("expiresAt", 0) <= now):
+                or row.get("role") != role
+                or not stored_timestamp(row.get("expiresAt"))
+                or not stored_timestamp(row.get("authorityExpiresAt"))
+                or not now < row["expiresAt"] <= row["authorityExpiresAt"]):
                 return response(403, {"error": "forbidden"})
             return response(200, {"tenant": row["tenant"], "subject": row["subject"],
                                   "role": row["role"], "expiresAt": int(row["expiresAt"]),

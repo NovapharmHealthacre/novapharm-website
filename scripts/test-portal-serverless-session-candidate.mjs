@@ -16,7 +16,8 @@ const claims={iss:"https://login.microsoftonline.com/"+tenant+"/v2.0",tid:tenant
 function jwt(changes={},header={}) {const a=Buffer.from(JSON.stringify({alg:"RS256",kid:"test-key",...header})).toString("base64url"),b=Buffer.from(JSON.stringify({...claims,...changes})).toString("base64url");return a+"."+b+"."+sign("RSA-SHA256",Buffer.from(a+"."+b),privateKey).toString("base64url");}
 function opts(changes={}) {return {tenant,audience,authenticationContext:"c1",nonce,requestedRole:"employee",now,fetchImpl:async(url)=>{assert.equal(url,"https://login.microsoftonline.com/"+tenant+"/discovery/v2.0/keys");return {ok:true,text:async()=>JSON.stringify({keys:[key]})};},lookupGrant:async()=>({active:true,tenant,subject,roles:["employee"],evidenceId:"grant-1",expiresAt:now+30}),consumeNonce:async()=>true,...changes};}
 test("signed Entra candidate requires scoped authoritative grant and one-use nonce",async()=>{
- const r=await verifyCandidateIdentity(jwt(),opts());assert.equal(r.role,"employee");assert.equal(r.subject,subject);assert.equal(r.mfaAt,now-10);
+ const r=await verifyCandidateIdentity(jwt(),opts());assert.equal(r.role,"employee");assert.equal(r.subject,subject);assert.equal(r.mfaAt,now-10);assert.equal(r.authorityExpiresAt,now+30);
+ const earlier=await verifyCandidateIdentity(jwt({exp:now+10}),opts());assert.equal(earlier.authorityExpiresAt,now+10);
  for(const changes of [{aud:"wrong"},{tid:"wrong"},{nonce:"bad"},{acrs:[]},{auth_time:now-301},{exp:now},{nbf:now+1},{oid:"email@example.com"}]) await assert.rejects(()=>verifyCandidateIdentity(jwt(changes),opts()));
  await assert.rejects(()=>verifyCandidateIdentity(jwt({}, {jku:"https://example.invalid"}),opts()));
  await assert.rejects(()=>verifyCandidateIdentity(jwt().slice(0,-10)+"aaaaaaaaaa",opts()));
