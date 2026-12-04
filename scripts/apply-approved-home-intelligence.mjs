@@ -4,7 +4,7 @@ function scopeRecords(source){const rows=[...source.matchAll(/\{\s*slug:\s*"([a-
  // Keep existing cart, checkout, identity and consent implementations authoritative.
 export function integrateApprovedServiceNavigation(html){
  const start="<!-- npx-canonical-services-start -->",end="<!-- npx-canonical-services-end -->";
- html=html.replace(/<!-- npx-canonical-services-start -->[\s\S]*?<!-- npx-canonical-services-end -->/g,"");
+ html=html.replace(/<!-- npx-canonical-services-start -->[\s\S]*?<!-- npx-canonical-services-end -->\r?\n?/g,"");
  const main=/<main\b[^>]*\bid="main"[^>]*>/;
  if(!main.test(html))throw Error("Canonical main shell missing");
  const nav=start+'<nav class="npx-canonical-services" aria-label="Shop and secure services"><div class="container npx-canonical-services-inner"><a href="/products/">Shop</a><a href="/products/nutraxin/bag/">Bag &amp; checkout</a><a href="/products/nutraxin/account/">My account</a><a href="/products/track/">Track an order</a><a href="https://intelligence.novapharmhealthcare.com/">Medicines Terminal sign-in</a><a href="https://portal.novapharmhealthcare.com/">Secure Portal</a></div></nav>'+end;
