@@ -24,6 +24,7 @@ function compute({snapshot,intake,catalogue,root,scope},now){
    must(e?.confirmed===true&&Number.isFinite(t)&&t<=now&&now-t<=48*3600&&rec.expiresAt<=t+31*86400,"Fresh supplier and seller fulfilment evidence required");
   }
  }
+ const evidenceDeadline=Math.min(...intake.records.flatMap(rec=>["fulfilment","ordering","sellerDelivery"].map(k=>stamp(rec.evidence[k].observedAt)+48*3600)));
  const prepared=prepareOffers(intake.records,catalogue,root,now*1000);
  const plan=planExpiryRenewal(snapshot,prepared,now);
  const current=new Map(snapshot.rows.map(x=>[x.sk.S,x.offerJson.S]));
@@ -32,16 +33,18 @@ function compute({snapshot,intake,catalogue,root,scope},now){
   return {sku:x.sk.S,before,after,beforeHash:hash(before),afterHash:hash(after)};
  }).sort((a,b)=>a.sku.localeCompare(b.sku));
  const binding={schema:"novapharm.connective-expiry-renewal.v1",account:scope.account,region:REGION,table:TABLE,sourceHead:scope.sourceHead,requestId:scope.requestId,snapshotObservedAt:snapshot.observedAt,evidenceHash:hash(json(intake)),changes:changes.map(({sku,beforeHash,afterHash})=>({sku,beforeHash,afterHash}))};
- return {binding,changes,plan};
+ const evidenceValidUntil=Math.min(snapshot.observedAt+300,evidenceDeadline,...plan.expiryOnlyCandidates.map(x=>x.currentExpiry));
+ must(seconds(evidenceValidUntil)&&evidenceValidUntil>now,"Renewal evidence or existing offer expires before execution");
+ return {binding,changes,plan,evidenceValidUntil};
 }
 export function prepareRenewalReview(input,now=Math.floor(Date.now()/1000)){
- const {binding,plan}=compute(input,now);
- return {binding,bindingHash:hash(json(binding)),expiryOnlyCandidates:plan.expiryOnlyCandidates,writeAuthorized:false};
+ const {binding,plan,evidenceValidUntil}=compute(input,now);
+ return {binding,bindingHash:hash(json(binding)),expiryOnlyCandidates:plan.expiryOnlyCandidates,evidenceValidUntil,writeAuthorized:false};
 }
 // Trusted keys must be provisioned by an independent deployment authority outside this module.
 // This compiler is not an authentication boundary if the caller controls the trust store.
 export function compileRenewalTransaction(input,trust,approval,now=Math.floor(Date.now()/1000)){
- const {binding,changes}=compute(input,now);
+ const {binding,changes,evidenceValidUntil}=compute(input,now);
  const bindingHash=hash(json(binding));
  must(trust?.account===binding.account&&trust.sourceHead===binding.sourceHead&&trust.region===REGION&&trust.table===TABLE,"Trusted scope mismatch");
  must(approval?.bindingHash===bindingHash&&seconds(approval.issuedAt)&&seconds(approval.expiresAt)&&approval.issuedAt<=now&&now-approval.issuedAt<=1800&&approval.expiresAt>now&&approval.expiresAt<=approval.issuedAt+1800,"Stale or mismatched approval");
@@ -56,10 +59,12 @@ export function compileRenewalTransaction(input,trust,approval,now=Math.floor(Da
   must(typeof sig==="string"&&/^[A-Za-z0-9+/]{86}==$/.test(sig)&&verify(null,Buffer.from(message(role)),key,Buffer.from(sig,"base64")),"Independent signature denied");
  }
  must(fingerprints.size===2,"Distinct trusted signers required");
- const audit={schema:binding.schema,requestId:binding.requestId,bindingHash,evidenceHash:binding.evidenceHash,sourceHead:binding.sourceHead,changes:binding.changes,approvedUntil:approval.expiresAt,signerFingerprints:[...fingerprints].sort()};
+ const validUntil=Math.min(approval.expiresAt,evidenceValidUntil);
+ must(validUntil>now,"Renewal execution window expired");
+ const audit={executionValidUntil:validUntil,schema:binding.schema,requestId:binding.requestId,bindingHash,evidenceHash:binding.evidenceHash,sourceHead:binding.sourceHead,changes:binding.changes,approvedUntil:approval.expiresAt,signerFingerprints:[...fingerprints].sort()};
  const TransactItems=changes.map(x=>({Update:{TableName:TABLE,Key:{pk:{S:"RETAIL#APPROVED"},sk:{S:x.sku}},UpdateExpression:"SET offerJson = :after",ConditionExpression:"attribute_exists(pk) AND attribute_exists(sk) AND offerJson = :before",ExpressionAttributeValues:{":before":{S:x.before},":after":{S:x.after}}}}));
  TransactItems.push({Put:{TableName:TABLE,Item:{pk:{S:"WMS#OFFER-RENEWAL-AUDIT"},sk:{S:binding.requestId},revisionJson:{S:json(audit)}},ConditionExpression:"attribute_not_exists(pk) AND attribute_not_exists(sk)"}});
- return {mode:"private_transaction_candidate_only",region:REGION,account:binding.account,validUntil:approval.expiresAt,ClientRequestToken:binding.requestId,TransactItems,bindingHash,executed:false,productionAuthorized:false};
+ return {mode:"private_transaction_candidate_only",region:REGION,account:binding.account,validUntil,ClientRequestToken:binding.requestId,TransactItems,bindingHash,executed:false,productionAuthorized:false};
 }
 function selfTest(){
  const root=mkdtempSync(join(tmpdir(),"np-renewal-test-"));
@@ -79,6 +84,12 @@ function selfTest(){
   const approval={bindingHash,issuedAt:now-10,expiresAt:now+600};
   for(const [role,k] of [["supplierFulfilment",a],["independentRelease",b]])approval[role+"Signature"]=sign(null,Buffer.from(json({schema:"novapharm.renewal-approval.v1",role,bindingHash,issuedAt:approval.issuedAt,expiresAt:approval.expiresAt})),k.privateKey).toString("base64");
   const tx=compileRenewalTransaction(input,trust,approval,now);
+  assert.equal(tx.validUntil,now+270);
+  assert.equal(prepareRenewalReview(input,now).evidenceValidUntil,now+270);
+  assert.equal(JSON.parse(tx.TransactItems[1].Put.Item.revisionJson.S).executionValidUntil,tx.validUntil);
+  assert.throws(()=>compileRenewalTransaction(input,trust,approval,now+270));
+  const nearExpiry={...input,snapshot:{...input.snapshot,rows:prepareOffers([{...rec,expiresAt:now+45}],[p],root,now*1000).offers}};
+  assert.equal(prepareRenewalReview(nearExpiry,now).evidenceValidUntil,now+45);
   assert.equal(tx.TransactItems.length,2);assert.equal(tx.executed,false);assert.equal(tx.productionAuthorized,false);
   assert.equal(tx.TransactItems[0].Update.ExpressionAttributeValues[":before"].S,old[0].offerJson.S);
   assert.equal(JSON.parse(tx.TransactItems[0].Update.ExpressionAttributeValues[":after"].S).expiresAt,rec.expiresAt);
@@ -93,7 +104,7 @@ function selfTest(){
    ()=>compileRenewalTransaction({...input,intake:{records:[{...rec,availableQuantity:5}]}},trust,approval,now),
    ()=>compileRenewalTransaction({...input,intake:{records:[{...rec,evidence:{...evidence,fulfilment:{...evidence.fulfilment,observedAt:"2026-01-01T00:00:00Z"}}}]}},trust,approval,now)
   ])assert.throws(f);
-  console.log("Guarded renewal compiler: positive transaction shape and 8 denial cases passed");
+  console.log("Guarded renewal compiler: transaction shape, bounded validity and denial cases passed");
  }finally{rmSync(root,{recursive:true,force:true});}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
