@@ -92,6 +92,13 @@ PORTAL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(PORTAL)
 
 class PortalSecurityTests(unittest.TestCase):
+    def test_repeat_basket_cannot_mutate_inflight_checkout_or_quote(self):
+        js = PORTAL.CUSTOMER_PRODUCTS_JS
+        handler = js.split('control.addEventListener("click",()=>{', 1)[1].split('wrap.append(control)', 1)[0]
+        self.assertIn('if(busy){state(', handler)
+        self.assertLess(handler.index('if(busy)'), handler.index('basket.clear()'))
+        self.assertLess(handler.index('if(busy)'), handler.index('basketChanged()'))
+
     def test_shopping_bag_quantity_and_quote_separation_candidate(self):
         js = PORTAL.CUSTOMER_PRODUCTS_JS
         for signal in ('shop-card-quantity', 'shop-quantity-step', 'requested=Number(cardQty.value)', 'shop-basket-thumb', 'shop-unit-price', 'shop-line-price', 'quoteOnly.hidden=canRetail', 'retail_price_revision:retailRevision'):
