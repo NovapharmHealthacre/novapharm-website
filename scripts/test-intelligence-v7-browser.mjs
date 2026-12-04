@@ -48,8 +48,34 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
         const reject = page.locator('.cookie-banner [data-consent-action="reject"]');
         if (await reject.isVisible()) await reject.click();
 
+        const scope = page.locator("[data-npx-scope]");
+        assert.equal(await scope.count(), 1);
+        assert.equal(await scope.locator(".npx-ecosystem-title").innerText(), "Four perspectives. One connected intelligence.");
+        assert.equal(await scope.locator(".npx-products a").count(), 4);
+        assert.match(await scope.locator("[data-npx-assurance]").innerText(), /Every conclusion should be accountable/);
+        assert.equal(await scope.locator("[data-npx-assurance] a").getAttribute("href"), "/trust-centre/");
+        assert.equal(await scope.locator("[data-npx-record]").count(), 22);
+        await scope.locator("[data-npx-filter]").fill("pricing");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 1);
+        assert.match(await scope.locator("[data-npx-result]").innerText(), /1 of 22/);
+        await scope.locator("[data-npx-filter]").fill("");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 22);
+        await scope.locator("[data-npx-availability]").selectOption("existing-read-only");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 5);
+        await scope.locator("[data-npx-group-filter]").selectOption("Medicine research");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 5);
+        await scope.locator("[data-npx-availability]").selectOption("gated");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 1);
+        await scope.locator("[data-npx-filter]").fill("no-such-workspace");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 0);
+        assert.ok(await scope.locator("[data-npx-empty]").isVisible());
+        await scope.locator("[data-npx-reset]").click();
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 22);
+        assert.ok(!(await scope.locator("[data-npx-empty]").isVisible()));
+        assert.equal(await scope.locator("[data-npx-filter]").evaluate(el => el === document.activeElement), true);
+        await page.evaluate(() => window.scrollTo(0, 0));
         // Scroll to each chapter using the actual scroll-driven presentation.
-        for (const [index, title] of [[1, "One connected"], [2, "The governed"], [0, "We are building"]]) {
+        for (const [index, title] of [[1, "One connected"], [2, "The governed"], [0, "Understand what"]]) {
           await page.locator('[data-scene="' + index + '"]').click();
           await page.waitForFunction(i => document.querySelector('[data-scene="' + i + '"]').getAttribute("aria-pressed") === "true", index);
           assert.match(await page.locator("#hero-title").innerText(), new RegExp(title));

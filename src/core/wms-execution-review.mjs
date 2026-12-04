@@ -80,13 +80,26 @@ export function reviewWarehouseFulfilmentLineage({
     const problems=[];
     let last=-1;
     let lastTime=-Infinity;
+    // This contract represents one ordered, single-line fulfilment lineage.
+    // Changed lot or consignment identities require an independently reconciled
+    // split/repack/handoff record; this review must not silently join them.
+    let pickedIdentity=null;
+    let dispatchedConsignment=null;
     for(const e of items){
       const step=expected[e.kind];
       const time=stamp(e.occurredAt);
       if(step!==last+1)problems.push("missing_or_out_of_sequence_warehouse_stage");
       if(time<lastTime)problems.push("non_monotonic_event_time");
       if(step>=2 && (!id(e.sku)||!id(e.batchNumber)))problems.push("missing_batch_traceability");
+      if(step===2 && id(e.sku) && id(e.batchNumber))pickedIdentity=[e.sku,e.batchNumber];
+      if(step>2 && pickedIdentity && id(e.sku) && id(e.batchNumber) &&
+        (e.sku!==pickedIdentity[0] || e.batchNumber!==pickedIdentity[1]))
+        problems.push("inconsistent_pick_to_delivery_batch_identity");
       if(step>=4 && !id(e.carrierReference))problems.push("missing_carrier_reference");
+      if(step===4 && id(e.carrierReference))dispatchedConsignment=e.carrierReference;
+      if(step===5 && dispatchedConsignment && id(e.carrierReference) &&
+        e.carrierReference!==dispatchedConsignment)
+        problems.push("inconsistent_dispatch_to_delivery_consignment");
       if(step===5 && !id(e.proofOfDeliveryReference))problems.push("missing_delivery_proof");
       last=step;lastTime=time;
     }
