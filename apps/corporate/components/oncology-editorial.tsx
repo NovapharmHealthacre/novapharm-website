@@ -17,6 +17,7 @@ export function OncologyEditorialPage() {
     return (
       <>
         <link rel="stylesheet" href="/assets/css/oncology-v3.css" />
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Build-generated, repository-owned approved HTML; no user or remote inputs. */}
         <div className="npoc-v3" dangerouslySetInnerHTML={{ __html: oncologyV3.body }} />
         <Script src="/assets/js/oncology-v3.js" strategy="afterInteractive" />
       </>

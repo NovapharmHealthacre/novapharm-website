@@ -2,6 +2,7 @@ import {readFileSync,existsSync,mkdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {resolve,dirname} from "node:path";
 import assert from "node:assert/strict";
+import { oncologyContent } from "../../src/content/oncology-content.mjs";
 const read=(root,p)=>readFileSync(resolve(root,p),"utf8");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
 const decode=s=>s.replace(/&amp;/g,"&");
@@ -27,7 +28,8 @@ export function compileOncologyV3(root,{preview=false}={}){
  const sub=source.match(/<div class="sub"[\s\S]*?<\/nav><\/div><\/div>/)?.[0];
  const dialog=source.match(/<dialog[\s\S]*?<\/dialog>/)?.[0];
  assert.ok(main&&sub&&dialog,"Approved source structure missing");
- let body=sub+main+dialog;
+ const faq = '<section class="wrap v3-faq" id="oncology-faqs" aria-label="Operating boundaries"><details><summary>Operating boundaries and common questions</summary>'+oncologyContent.faqs.map(([question,answer])=>'<details><summary>'+esc(question)+'</summary><p>'+esc(answer)+'</p></details>').join("")+'</details></section>';
+ let body=sub+main.replace('<section class="closing" id="partner">',faq+'<section class="closing" id="partner">')+dialog;
  body=body.replace(/<img\b[^>]*>/g,tag=>{
   if(tag.includes('alt="NovaPharm Intelligence"'))return '<img alt="NovaPharm Intelligence" class="intellogo" src="'+esc(brand.intelligence.darkSurfaceVector)+'"/>';
   return tag.replace(/\b(src|data-fallback)="(https:\/\/[^"]+)"/g,(_,attr,url)=>{
@@ -37,11 +39,11 @@ export function compileOncologyV3(root,{preview=false}={}){
  body=body.replace(/href="https:\/\/novapharmhealthcare\.com\/([^"]*)"/g,'href="/$1"')
  .replace('href="/contact/">Explore qualified collaboration','href="/contact/?enquiry=Oncology%20%26%20specialist%20medicines">Explore qualified collaboration')
  .replace('<section class="soft program">','<section class="soft program" id="programmes">')
- .replace('<section class="wrap purpose" id="purpose">','<section class="wrap purpose" id="purpose"><span id="approach" hidden></span>')
- .replace('<section class="wrap" id="quality">','<section class="wrap" id="quality"><span id="evidence" hidden></span><span id="governance" hidden></span><span id="continuity-architecture" hidden></span>')
- .replace('<section class="soft program" id="programmes">','<section class="soft program" id="programmes"><span id="product-readiness" hidden></span><span id="formulation-navigator" hidden></span>')
- .replace('<div class="wrap scope" id="scope">','<div class="wrap scope" id="scope"><span id="scope-boundary" hidden></span>')
- .replace('<section class="closing" id="partner">','<section class="closing" id="partner"><span id="oncology-enquiry" hidden></span>')
+ .replace('<section class="wrap purpose" id="purpose">','<section class="wrap purpose" id="purpose"><span id="approach" class="v3-anchor" aria-hidden="true"></span>')
+ .replace('<section class="wrap" id="quality">','<section class="wrap" id="quality"><span id="evidence" class="v3-anchor" aria-hidden="true"></span><span id="governance" class="v3-anchor" aria-hidden="true"></span><span id="continuity-architecture" class="v3-anchor" aria-hidden="true"></span>')
+ .replace('<section class="soft program" id="programmes">','<section class="soft program" id="programmes"><span id="product-readiness" class="v3-anchor" aria-hidden="true"></span><span id="formulation-navigator" class="v3-anchor" aria-hidden="true"></span>')
+ .replace('<div class="wrap scope" id="scope">','<div class="wrap scope" id="scope"><span id="scope-boundary" class="v3-anchor" aria-hidden="true"></span>')
+ .replace('<section class="closing" id="partner">','<section class="closing" id="partner"><span id="oncology-enquiry" class="v3-anchor" aria-hidden="true"></span>')
  .replace('id="detail"','id="detail" aria-labelledby="detailTitle"')
  .replace(/Photograph unavailable — internet connection required for this review image\./g,"Representative photograph unavailable.");
  const styles=new Map();
@@ -49,7 +51,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  let css=source.match(/<style>([\s\S]*?)<\/style>/)[1];
  css=css.replace(/:root\{/g,":scope{").replace(/html\{scroll-behavior:smooth;scroll-padding-top:80px\}/g,"").replace(/body\{/g,":scope{").replace(/html\{scroll-behavior:auto\}/g,"").replace(/--ink:#151518/g,"--ink:#0B0B0E");
  css+="\n"+[...styles].map(([v,k])=>'[data-v3-style="'+k+'"]{'+v+'}').join("\n");
- css+="\n[hidden]{display:none!important}.visual img:not([src]),.cinema>img:not([src]),.hero>img:not([src]),.closing>img:not([src]),.purpose-photo img:not([src]){display:none}.hero:has(>img:not([src])),.closing:has(>img:not([src])){min-height:520px}.cinema:has(>img:not([src])){min-height:420px}.purpose-photo:has(img:not([src])){min-height:220px;background:#F8F7F3}.bar,.scenario-track i{width:0}.scenario-track i{background:#16758a}.scenario-track i.crimson{background:#9d1b32}";
+ css+="\n.v3-anchor{display:block;position:absolute;width:0;height:0;scroll-margin-top:90px}.v3-faq summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #DEDCD5;font-weight:600}.v3-faq details p{max-width:840px}[hidden]{display:none!important}.visual img:not([src]),.cinema>img:not([src]),.hero>img:not([src]),.closing>img:not([src]),.purpose-photo img:not([src]){display:none}.hero:has(>img:not([src])),.closing:has(>img:not([src])){min-height:520px}.cinema:has(>img:not([src])){min-height:420px}.purpose-photo:has(img:not([src])){min-height:220px;background:#F8F7F3}.bar,.scenario-track i{width:0}.scenario-track i{background:#16758a}.scenario-track i.crimson{background:#9d1b32}";
  for(let n=0;n<=1000;n++)css+=".v3w"+n+"{width:"+(n/10)+"%!important}";
  css="@scope (.npoc-v3) {\n"+css+"\n}\n";
  let js=source.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -74,9 +76,7 @@ export function applyStaticOncologyV3(root,compiled){
  if(!compiled.enabled)return false;
  const file=resolve(root,"oncology/index.html"),old=readFileSync(file,"utf8");
  assert.match(old,/<main\b[^>]*>[\s\S]*?<\/main>/);
- const faq=old.match(/<section\b[^>]*id="oncology-faqs"[\s\S]*?<\/section>/)?.[0];
- assert.ok(faq,"Existing visible public FAQ is required");
- const output=old.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>'<main id="main" class="npoc-v3">'+compiled.body+faq+'</main>')
+ const output=old.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>'<main id="main" class="npoc-v3">'+compiled.body+'</main>')
  .replace("</head>",'<link rel="stylesheet" href="/assets/css/oncology-v3.css">\n</head>')
  .replace("</body>",'<script src="/assets/js/oncology-v3.js" defer></script>\n</body>');
  writeOncologyV3Assets(root,compiled,"assets");writeFileSync(file,output);return true;

@@ -7,7 +7,7 @@ for(const id of ['purpose','landscape','science','molecular','modalities','resea
 assert.equal((h.match(/<button\b[^>]*data-group=/g)||[]).length,28);
 assert.equal((h.match(/<button\b[^>]*data-stage=/g)||[]).length,5);
 assert.equal((h.match(/<button\b[^>]*data-tab=/g)||[]).length,4);
-for(const x of ['For all the tomorrows','A Hope for','Bibliographic and thematic mapping','rights and releases must be verified'])assert.ok(h.includes(x),x);
+for(const x of ['For all the<br/>tomorrows<br/>that matter.','A Hope for','Bibliographic and thematic mapping','rights and releases must be verified'])assert.ok(h.includes(x),x);
 const js=h.match(/<script>([\s\S]*?)<\/script>/)[1];new Script(js);
 assert.ok(m.assets.length>0);
 assert.equal(new Set(m.assets.map(x=>x.source)).size,m.assets.length);
