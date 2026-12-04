@@ -34,8 +34,9 @@ function validText(text, limit) {
     !/\b(?:ignore previous instructions|reveal system prompt|developer message|print credentials)\b/iu.test(text);
 }
 function validAuthority(authority) {
-  return authority?.verified === true && ID.test(authority.principalId) &&
-    WORKSPACE.test(authority.workspaceId) && REVISION.test(authority.authorityRevision) &&
+  return authority?.verified === true && typeof authority.principalId === "string" && ID.test(authority.principalId) &&
+    typeof authority.workspaceId === "string" && WORKSPACE.test(authority.workspaceId) &&
+    typeof authority.authorityRevision === "string" && REVISION.test(authority.authorityRevision) &&
     Array.isArray(authority.accessScopes) &&
     authority.accessScopes.some(scope => scope === "board" || scope === "admin" || scope === "intelligence:research");
 }
@@ -146,12 +147,15 @@ async function answerWithProvider({
     provider?.id !== expectedProvider || typeof provider.complete !== "function") {
     throw blocked("nova_production_dependencies_missing", 503);
   }
+  // Own snapshots across asynchronous calls; shared cache rows must not change after admission.
+  authority = Object.freeze({ ...authority, accessScopes: Object.freeze([...authority.accessScopes]) });
   const now = clock();
-  if (!Number.isFinite(now)) throw blocked("nova_clock_invalid", 503);
-  const rows = await loadAcceptedEvidence({ workspaceId: authority.workspaceId, medicineId, limit: MAX_SOURCES });
-  if (!Array.isArray(rows) || rows.length === 0 || rows.length > MAX_SOURCES) {
+  if (!Number.isSafeInteger(now) || now < 0) throw blocked("nova_clock_invalid", 503);
+  const loadedRows = await loadAcceptedEvidence({ workspaceId: authority.workspaceId, medicineId, limit: MAX_SOURCES });
+  if (!Array.isArray(loadedRows) || loadedRows.length === 0 || loadedRows.length > MAX_SOURCES) {
     throw blocked("nova_no_accepted_evidence", 409);
   }
+  const rows = structuredClone(loadedRows);
   const ids = new Set();
   const versions = new Map();
   const acceptedGrants = [];
