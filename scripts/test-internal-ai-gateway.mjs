@@ -42,3 +42,6 @@ for (const result of [claims, gaps, comparison, safety, brief, outline]) {
   assert.equal(result.localDraft, null);
 }
 console.log("Protected AI gateway passed six bounded use cases, provider-none default, role gates, source-class gates, safety routing and no-write controls.");
+
+// Offline candidate contract; never invokes AWS.
+await import("./test-nova-bedrock-candidate.mjs");
