@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyRuns,readReleaseSnapshot} from './intelligence-architecture-live.mjs';
+import {classifyRuns,readReleaseSnapshot,monitoredReleaseNumbers} from './intelligence-architecture-live.mjs';
 const head='a'.repeat(40);
 test('stale head and older attempt excluded; skipped never success',()=>{
  const base={head_sha:head,status:'completed',workflow_id:1,id:10};
@@ -37,4 +37,14 @@ test('stable parent snapshot never implies tested merge base or production accep
 test('empty or stale workflow list does not imply successful CI',async()=>{
  const mock=async url=>url.includes('/pulls?')?reply([pr()]):reply({total_count:1,workflow_runs:[{...run,head_sha:'d'.repeat(40)}]});
  const {rows}=await readReleaseSnapshot([1492],mock);assert.equal(rows[0].state,'unknown-no-exact-head-runs');assert.equal(rows[0].passed,0);
+});
+
+test('engineering-only releases are monitored alongside all milestone links', () => {
+  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1273,1492,1273]}]), [1511,1509,1506,1492,1273]);
+  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1506]}], [1506,1509,1510]), [1510,1509,1506,1492]);
+});
+test('malformed release links fail closed rather than silently disappearing', () => {
+  for (const bad of [null, [{relatedPrs:null}], [{relatedPrs:[0]}], [{relatedPrs:['1273']}], [{relatedPrs:[1.5]}]]) {
+    assert.throws(() => monitoredReleaseNumbers(bad), TypeError);
+  }
 });
