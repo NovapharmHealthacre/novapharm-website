@@ -50,6 +50,10 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
 
         const scope = page.locator("[data-npx-scope]");
         assert.equal(await scope.count(), 1);
+        assert.equal(await scope.locator(".npx-ecosystem-title").innerText(), "Four perspectives. One connected intelligence.");
+        assert.equal(await scope.locator(".npx-products a").count(), 4);
+        assert.match(await scope.locator("[data-npx-assurance]").innerText(), /Every conclusion should be accountable/);
+        assert.equal(await scope.locator("[data-npx-assurance] a").getAttribute("href"), "/trust-centre/");
         assert.equal(await scope.locator("[data-npx-record]").count(), 22);
         await scope.locator("[data-npx-filter]").fill("pricing");
         assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 1);

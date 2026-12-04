@@ -443,6 +443,11 @@ for (const [engineName, browserType] of engines) {
               const heading = hero.getByRole("heading", { level: 1, name: "Medicine. Beyond borders.", exact: true });
               assert.equal(await heading.count(), 1, `${label}: exact approved heading required`);
               assert.ok(await heading.isVisible(), `${label}: approved heading must render`);
+              const purpose = page.locator("[data-npx-purpose]");
+              assert.equal(await purpose.count(), 1, `${label}: approved purpose must appear once`);
+              assert.equal(await purpose.locator(".npx-divisions a").count(), 4, `${label}: all four divisions required`);
+              assert.match(await purpose.innerText(), /Healthcare is a human need/);
+              assert.equal(await page.locator("[data-npx-assurance]").count(), 1);
               const state = await hero.evaluate((el) => {
                 const r = el.getBoundingClientRect();
                 const css = getComputedStyle(el);
