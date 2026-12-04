@@ -249,6 +249,22 @@ async function verifyPage(page: Page, engine: string, viewport: (typeof viewport
   if (keyViewport) {
     await scrollThroughPage(page);
     await waitForImages(page, engine, route);
+    // Image loading can scroll the document under the sticky header. Verify the
+    // actual mobile breadcrumb target, then restore the initial route viewport.
+    if (route === "/news-insights/" && viewport.name === "mobile-390") {
+      const home = page.locator('.breadcrumbs a[href="/"]').first();
+      assert.equal(await home.count(), 1, `${engine}: News breadcrumb home missing`);
+      await home.evaluate((link) => link.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
+      const target = await home.evaluate((link) => {
+        const r = link.getBoundingClientRect();
+        const points = [[r.left+r.width/2,r.top+3],[r.left+r.width/2,r.top+r.height/2],[r.left+r.width/2,r.bottom-3]];
+        return {width:r.width,height:r.height,unobscured:points.every(([x,y])=>link.contains(document.elementFromPoint(x,y)))};
+      });
+      assert.ok(target.width >= 44 && target.height >= 44 && target.unobscured,
+        `${engine}: mobile News breadcrumb is undersized or obscured: ${JSON.stringify(target)}`);
+    }
+    await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:"instant"}));
+    await page.waitForFunction(() => window.scrollY === 0);
   }
   if (route === "/capabilities/") {
     const title = page.locator(".ncap-hero h1");
