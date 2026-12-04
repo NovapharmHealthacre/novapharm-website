@@ -62,7 +62,9 @@ export function createAtlasRetrievalAuthority({
           const current = await resolveSignedReceipt(structuredClone(scope), {session});
           if (!fenceValid(current?.fence) || current.fence.tenantId !== scope.tenantId ||
               !id(current.proof?.receiptId) || current.proof.tenantId !== scope.tenantId) return null;
-          proofs.set(current.proof.receiptId,structuredClone({scope,...current}));
+          const previous = proofs.get(current.proof.receiptId);
+          if (previous && (!same(previous.fence,current.fence) || !same(previous.proof,current.proof))) return null;
+          proofs.set(current.proof.receiptId,structuredClone({scope,fence:current.fence,proof:current.proof}));
           return structuredClone(current.proof);
         },
         async recordBoundAccess({eventId,bindingSha256,scope,checked}) {
@@ -120,37 +122,69 @@ export function createAtlasRetrievalAuthority({
 
   async function confirmRelease({eventId,bindingSha256,auditId,sessionHandle} = {}) {
     if (!UUID.test(eventId ?? "") || !UUID.test(auditId ?? "") || !SHA.test(bindingSha256 ?? "") ||
-        typeof sessionHandle !== "string") return null;
+        typeof sessionHandle !== "string" || sessionHandle.length < 16 || sessionHandle.length > 512) return null;
+    let session, started = false;
     try {
-      const current = await resolveVerifiedSession(sessionHandle,majority);
-      if (!fenceValid(current?.fence) || current.context?.active !== true || current.context.mfaVerified !== true ||
-          current.context.tenantId !== current.fence.tenantId) return null;
-      const row = await audits.findOne({workspace_id:current.context.tenantId,event_id:eventId,
-        audit_id:auditId,binding_sha256:bindingSha256,action:ACTION},majority);
-      if (!row || row.customer_publish_approved !== false || !same(row.session_fence,current.fence) ||
+      const initial = await resolveVerifiedSession(sessionHandle,majority);
+      if (!fenceValid(initial?.fence) || initial.context?.active !== true || initial.context.mfaVerified !== true ||
+          initial.context.tenantId !== initial.fence.tenantId) return null;
+      const selector = {workspace_id:initial.context.tenantId,event_id:eventId,
+        audit_id:auditId,binding_sha256:bindingSha256,action:ACTION};
+      // Independently verify the previous majority-committed receipt before opening
+      // a second transaction for the final joint authority decision.
+      const durable = await audits.findOne(selector,majority);
+      if (!durable) return null;
+      session = client.startSession();
+      session.startTransaction({readConcern:{level:"snapshot"},writeConcern:{w:"majority",j:true},readPreference:"primary"});
+      started = true;
+      const current = await resolveVerifiedSession(sessionHandle,{session});
+      if (!same(initial,current)) deny();
+      const row = await audits.findOne(selector,{session});
+      if (!row || !same(durable,row) || row.customer_publish_approved !== false ||
+          !same(row.session_fence,current.fence) ||
           row.scope?.subjectId !== current.context.subjectId || row.scope?.tenantId !== current.context.tenantId ||
           row.scope?.purpose !== "internal-research" || current.context.purpose !== "internal-research" ||
-          !current.context.modules?.includes(row.scope.module) ||
-          !Array.isArray(row.checked) || !Array.isArray(row.receipt_checks) ||
+          !Array.isArray(current.context.modules) || !current.context.modules.includes(row.scope.module) ||
+          !Array.isArray(row.checked) || !Array.isArray(row.receipt_checks) || !Array.isArray(row.scope.evidence) ||
           row.checked.length < 1 || row.checked.length > 10 || row.receipt_checks.length !== row.checked.length ||
-          binding(eventId,row.scope,row.checked) !== bindingSha256 ||
-          !await fences.findOne(filter(current.fence),majority)) return null;
+          row.scope.evidence.length !== row.checked.length || binding(eventId,row.scope,row.checked) !== bindingSha256) deny();
+      const locks = new Map([[current.fence.key,current.fence]]);
+      const expiry = [];
       for (const [i,item] of row.receipt_checks.entries()) {
-        const proof = await resolveSignedReceipt({...item.scope,asOf:new Date(clock()).toISOString()},majority);
-        if (!fenceValid(item.fence) || item.scope?.tenantId !== current.context.tenantId ||
-            item.fence.tenantId !== current.context.tenantId || !same(proof?.fence,item.fence) ||
-            !proof?.proof || proof.proof.revoked !== false || proof.proof.rightsApproved !== true ||
-            Date.parse(proof.proof.expiresAt) <= clock() || digest(proof.proof) !== item.proofSha256 ||
-            item.proofSha256 !== row.checked[i].proofSha256 ||
-            proof.proof.receiptId !== row.checked[i].receiptId ||
-            !await fences.findOne(filter(item.fence),majority)) return null;
+        const check = row.checked[i], evidence = row.scope.evidence[i];
+        if (!fenceValid(item?.fence) || !item.scope || item.scope.tenantId !== current.context.tenantId ||
+            item.fence.tenantId !== current.context.tenantId || item.scope.medicineId !== row.scope.medicineId ||
+            item.scope.module !== row.scope.module || item.scope.purpose !== row.scope.purpose ||
+            item.scope.evidenceId !== evidence.evidenceId || item.scope.sha256 !== evidence.sha256 ||
+            check.receiptId !== evidence.receiptId || item.proofSha256 !== check.proofSha256) deny();
+        const proof = await resolveSignedReceipt({...item.scope,asOf:new Date(clock()).toISOString()},{session});
+        const expires = Date.parse(proof?.proof?.expiresAt);
+        if (!same(proof?.fence,item.fence) || !proof?.proof || proof.proof.revoked !== false ||
+            proof.proof.rightsApproved !== true || proof.proof.tenantId !== current.context.tenantId ||
+            proof.proof.receiptId !== check.receiptId || !Number.isFinite(expires) || expires <= clock() ||
+            digest(proof.proof) !== item.proofSha256) deny();
+        const old = locks.get(item.fence.key);
+        if (old && !same(old,item.fence)) deny();
+        locks.set(item.fence.key,item.fence);
+        expiry.push(expires);
       }
-      // Last session recheck; the caller also enforces its own deadline.
-      const end = await resolveVerifiedSession(sessionHandle,majority);
-      if (!same(end,current) || !await fences.findOne(filter(current.fence),majority)) return null;
+      // A single transaction fences every current session/rights revision, not
+      // a series of independently timed majority reads. Revocation writers must
+      // use these same fence documents. No upserts or authority grants.
+      for (const f of locks.values()) {
+        const result = await fences.updateOne(filter(f),{$inc:{retrieval_serial:1}},{session,upsert:false});
+        if (result?.acknowledged !== true || result.matchedCount !== 1 || result.modifiedCount !== 1) deny();
+      }
+      if (expiry.some(t=>t<=clock()) || !same(await resolveVerifiedSession(sessionHandle,{session}),current)) deny();
+      await session.commitTransaction();
+      started = false;
+      if (expiry.some(t=>t<=clock())) return null;
       return {committed:true,eventId,bindingSha256,auditId,authorityCurrent:true,rightsCurrent:true};
     } catch {
+      if (started) await session.abortTransaction().catch(()=>{});
       return null;
+    } finally {
+      if (session) await session.endSession();
     }
   }
   return Object.freeze({runAtomic,confirmRelease});
