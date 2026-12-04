@@ -26,3 +26,9 @@ test("cross-tenant, stale, forged, sample, revoked, duplicate and missing audit 
   const f=fixture();change(f);const r=await retrieveGovernedEvidence({...input,authority:f.authority});assert.equal(r.state,"abstain");assert.deepEqual(r.citations,[]);
  }
 });
+
+test("receipt must postdate the observed evidence; session revocation during audit denies result",async()=>{
+ const stale=fixture();stale.proof.verifiedAt="2026-12-02T00:00:00.000Z";assert.equal((await retrieveGovernedEvidence({...input,authority:stale.authority})).state,"abstain");
+ const revoked=fixture();let audited=false;revoked.authority.recordAccess=async()=>{audited=true;return {committed:true,auditId:"audit-1"};};revoked.authority.resolveSession=async()=>audited?{...context,active:false}:context;
+ const result=await retrieveGovernedEvidence({...input,authority:revoked.authority});assert.equal(result.reason,"session_revoked_after_audit");assert.deepEqual(result.citations,[]);
+});

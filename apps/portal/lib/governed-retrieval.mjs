@@ -12,7 +12,7 @@ function permitted(c,scope){
  return c&&safeId(c.subjectId)&&safeId(c.tenantId)&&c.active===true&&c.mfaVerified===true&&Array.isArray(c.modules)&&c.modules.includes(scope)&&c.purpose==="internal-research";
 }
 export async function retrieveGovernedEvidence({request,sessionHandle,authority,asOf}={}){
- if(!request||!allowed.has(request.module)||!med.test(request.medicineId??"")||!Number.isSafeInteger(request.limit)||request.limit<1||request.limit>10||!canonicalTime(asOf)||typeof sessionHandle!=="string"||sessionHandle.length<16||sessionHandle.length>512)return abstain("invalid_request");
+ if(!request||!allowed.has(request.module)||typeof request.medicineId!=="string"||!med.test(request.medicineId)||!Number.isSafeInteger(request.limit)||request.limit<1||request.limit>10||!canonicalTime(asOf)||typeof sessionHandle!=="string"||sessionHandle.length<16||sessionHandle.length>512)return abstain("invalid_request");
  // The four callbacks must be supplied by an independently approved server adapter, never a client.
  if(!authority||!["resolveSession","readCandidates","verifyReceipt","recordAccess"].every(k=>typeof authority[k]==="function"))return abstain("authority_unbound");
  try{
@@ -26,7 +26,7 @@ export async function retrieveGovernedEvidence({request,sessionHandle,authority,
   for(const row of rows){
    if(!row||!safeId(row.evidenceId)||seen.has(row.evidenceId)||!safeId(row.sourceId)||row.tenantId!==scope.tenantId||row.medicineId!==scope.medicineId||row.module!==scope.module||row.sample!==false||row.accepted!==true||!canonicalTime(row.observedAt)||Date.parse(row.observedAt)>Date.parse(asOf)||typeof row.text!=="string"||!row.text.trim()||row.text.length>2000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(row.text)||!sha.test(row.sha256??"")||digest(row)!==row.sha256)return abstain("unverified_candidate");
    const proof=await authority.verifyReceipt({...scope,evidenceId:row.evidenceId,sourceId:row.sourceId,sha256:row.sha256,asOf});
-   if(!proof||!safeId(proof.receiptId)||receipts.has(proof.receiptId)||!safeId(proof.verifierId)||!safeId(proof.approverId)||proof.verifierId===proof.approverId||proof.sourceId!==row.sourceId||proof.evidenceId!==row.evidenceId||proof.sha256!==row.sha256||proof.tenantId!==scope.tenantId||proof.medicineId!==scope.medicineId||proof.module!==scope.module||proof.purpose!==scope.purpose||proof.rightsApproved!==true||proof.revoked!==false||proof.testFixture!==false||!canonicalTime(proof.verifiedAt)||!canonicalTime(proof.expiresAt)||Date.parse(proof.verifiedAt)>Date.parse(asOf)||Date.parse(proof.expiresAt)<=Date.parse(asOf))return abstain("rights_or_provenance_unverified");
+   if(!proof||!safeId(proof.receiptId)||receipts.has(proof.receiptId)||!safeId(proof.verifierId)||!safeId(proof.approverId)||proof.verifierId===proof.approverId||proof.sourceId!==row.sourceId||proof.evidenceId!==row.evidenceId||proof.sha256!==row.sha256||proof.tenantId!==scope.tenantId||proof.medicineId!==scope.medicineId||proof.module!==scope.module||proof.purpose!==scope.purpose||proof.rightsApproved!==true||proof.revoked!==false||proof.testFixture!==false||!canonicalTime(proof.verifiedAt)||!canonicalTime(proof.expiresAt)||Date.parse(proof.verifiedAt)<Date.parse(row.observedAt)||Date.parse(proof.verifiedAt)>Date.parse(asOf)||Date.parse(proof.expiresAt)<=Date.parse(asOf))return abstain("rights_or_provenance_unverified");
    seen.add(row.evidenceId);receipts.add(proof.receiptId);citations.push({evidenceId:row.evidenceId,sourceId:row.sourceId,observedAt:row.observedAt,sha256:row.sha256,receiptId:proof.receiptId,excerpt:row.text});
   }
   const current=await authority.resolveSession(sessionHandle);
@@ -35,6 +35,8 @@ export async function retrieveGovernedEvidence({request,sessionHandle,authority,
   // must bind this audit and current revocation/rights checks to an authoritative snapshot.
   const audit=await authority.recordAccess({subjectId:context.subjectId,...scope,asOf,evidence:citations.map(({evidenceId,sha256,receiptId})=>({evidenceId,sha256,receiptId}))});
   if(!audit||audit.committed!==true||!safeId(audit.auditId))return abstain("audit_unverified");
+  const afterAudit=await authority.resolveSession(sessionHandle);
+  if(!permitted(afterAudit,scope.module)||afterAudit.subjectId!==context.subjectId||afterAudit.tenantId!==context.tenantId)return abstain("session_revoked_after_audit");
   return {contract:"npi.governed-retrieval.v1",state:"candidate_retrieval",citations,auditId:audit.auditId,decisionAuthority:false,productionAccepted:false,modelInvoked:false};
  }catch{return abstain("authority_unavailable");}
 }
