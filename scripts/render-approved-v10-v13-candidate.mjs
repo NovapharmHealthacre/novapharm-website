@@ -20,7 +20,22 @@ for(const item of register.local){
 // Owner direction on 4 December 2026 approves V10/V13 design and the eight
 // listed imagery categories for integration and guarded release. This is not
 // an independent licence, subject-release, security or deployment approval.
-const ownerApprovedPhotoSources=new Set(register.placements.filter(p=>/^https:\/\/(images\.unsplash\.com|upload\.wikimedia\.org|assets\.science\.nasa\.gov)\//.test(p.source)).map(p=>p.source));
+// Explicit reviewed renditions: no file-controlled URL may reach fetch.
+// The register must match the fixed allowlist; redirects remain prohibited.
+const ownerApprovedPhotoSources=new Set([
+  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+  "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+  "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+  "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
+  "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+  "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+  "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+  "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040"
+]);
+const registeredPhotoSources=new Set(register.placements.filter(p=>/^https:\/\/(images\.unsplash\.com|upload\.wikimedia\.org|assets\.science\.nasa\.gov)\//.test(p.source)).map(p=>p.source));
+assert.deepEqual([...registeredPhotoSources].sort(),[...ownerApprovedPhotoSources].sort(),"External photo register differs from reviewed fixed allowlist");
 const origin="https://novapharmhealthcare.com";
 const canonicalPages={
  home:readFileSync(resolve(root,"index.html"),"utf8"),

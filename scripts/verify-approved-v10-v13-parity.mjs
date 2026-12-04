@@ -7,7 +7,9 @@ const args=process.argv.slice(2);
 const root=args.find(x=>!x.startsWith('--'));
 const live=args.includes('--live');
 assert(!(root&&live),'Choose a staged directory or --live, not both');
-const normalized=s=>s.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+// Decode only the explicitly supported entities in a single pass.
+const entities=Object.freeze({'&amp;':'&','&#39;':"'",'&apos;':"'",'&nbsp;':' '});
+const normalized=s=>s.replace(/<[^>]+>/g,' ').replace(/&(?:amp|#39|apos|nbsp);/g,entity=>entities[entity]).replace(/\s+/g,' ').trim();
 const headings=(html,tag)=>Array.from(html.matchAll(new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'>','gi')),m=>normalized(m[1]));
 // Integrated pages may add headings, but the approved headings must appear
 // exactly once and in the original order.
@@ -34,7 +36,9 @@ if(args.includes('--self-test')){
  assert.equal(test(main,['A','C']).headingParity,false);
  assert.equal(test(['Wrong'],['A','B','C']).headingParity,false);
  assert.equal(test(['Main','Main'],['A','B','C']).headingParity,false);
- console.log('Nine approved heading-parity assertions passed.');
+ assert.equal(normalized('A &amp; B &apos;C&#39;'),'A & B \'C\'');
+ assert.equal(normalized('&amp;apos; &amp;#39; &amp;nbsp;'),'&apos; &#39; &nbsp;');
+ console.log('Eleven approved heading-parity and normalization assertions passed.');
  process.exit(0);
 }
 const results=[];
@@ -47,7 +51,15 @@ for(const ref of manifest.references){
  assert.deepEqual(headings(source,'h2'),ref.headings);
  let candidate;
  if(live){
-  const url=new URL(ref.route,'https://novapharmhealthcare.com');url.searchParams.set('design-parity',Date.now().toString());
+  // Only hard-coded public destinations are permitted; manifest routes are
+  // selectors, never outbound network destinations.
+  let url;
+  switch(ref.route){
+   case '/': url=new URL('https://novapharmhealthcare.com/');break;
+   case '/technology/': url=new URL('https://novapharmhealthcare.com/technology/');break;
+   default: throw Error('Unexpected public parity route');
+  }
+  url.searchParams.set('design-parity',Date.now().toString());
   const res=await fetch(url,{headers:{'cache-control':'no-cache'},redirect:'error',signal:AbortSignal.timeout(20000)});
   assert.equal(res.status,200,ref.route+' live status');candidate=await res.text();
  }else if(root){
