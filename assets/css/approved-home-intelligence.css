@@ -11,3 +11,6 @@ body:has(#hero-sequence) .mission .eyebrow{color:#2546d8}
 body:has(#hero-sequence) .terminal-stage{background:#f5f7fb!important;color:#0b0b0e;border:1px solid #dedcd5}
 body:has(#hero-sequence) .terminal-stage :is(.screen-caption,.terminal-story-caption){color:#515861}
 body:has(#hero-sequence) .terminal-stage .window{box-shadow:0 12px 50px #12204416}
+
+/* Public directory controls: native labels and keyboard-operable filtering. */
+.npx-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:12px;margin:16px 0}.npx-filters label{display:grid;gap:8px;min-width:0;font-size:.85rem}.npx-filters select,.npx-filters button{font:inherit;color:#0b0b0e;background:#fff;border:1px solid #b8bbc3;border-radius:8px;padding:10px;min-height:44px;min-width:0;max-width:100%}.npx-filters button{cursor:pointer}.npx-filters :is(select,button):focus-visible{outline:2px solid #2546d8;outline-offset:3px}.npx-estate [data-npx-empty][hidden]{display:none!important}@media(max-width:760px){.npx-filters{grid-template-columns:minmax(0,1fr)}}

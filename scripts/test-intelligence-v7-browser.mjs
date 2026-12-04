@@ -56,6 +56,19 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
         assert.match(await scope.locator("[data-npx-result]").innerText(), /1 of 22/);
         await scope.locator("[data-npx-filter]").fill("");
         assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 22);
+        await scope.locator("[data-npx-availability]").selectOption("existing-read-only");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 5);
+        await scope.locator("[data-npx-group-filter]").selectOption("Medicine research");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 5);
+        await scope.locator("[data-npx-availability]").selectOption("gated");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 1);
+        await scope.locator("[data-npx-filter]").fill("no-such-workspace");
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 0);
+        assert.ok(await scope.locator("[data-npx-empty]").isVisible());
+        await scope.locator("[data-npx-reset]").click();
+        assert.equal(await scope.locator("[data-npx-record]:not([hidden])").count(), 22);
+        assert.ok(!(await scope.locator("[data-npx-empty]").isVisible()));
+        assert.equal(await scope.locator("[data-npx-filter]").evaluate(el => el === document.activeElement), true);
         await page.evaluate(() => window.scrollTo(0, 0));
         // Scroll to each chapter using the actual scroll-driven presentation.
         for (const [index, title] of [[1, "One connected"], [2, "The governed"], [0, "Understand what"]]) {
