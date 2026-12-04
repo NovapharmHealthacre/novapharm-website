@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import assert from 'node:assert/strict';
-const source = readFileSync('src/content/oncology-v3/approved-review.html','utf8');
+const source = readFileSync('src/content/oncology-v3/approved-review.html.txt','utf8');
 const register = JSON.parse(readFileSync('src/content/oncology-v3/media-register.json','utf8'));
 const decode=s=>s.replace(/&amp;/g,'&');
 const candidates=[...new Set([...source.matchAll(/<img\b[^>]*>/g)].flatMap(m=>[...m[0].matchAll(/\b(?:src|data-fallback)="(https:\/\/[^"]+)"/g)].map(x=>decode(x[1]))))].sort();

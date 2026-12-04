@@ -7,7 +7,7 @@ const read=(root,p)=>readFileSync(resolve(root,p),"utf8");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
 const decode=s=>s.replace(/&amp;/g,"&");
 export function compileOncologyV3(root,{preview=false}={}){
- const source=read(root,"src/content/oncology-v3/approved-review.html");
+ const source=read(root,"src/content/oncology-v3/approved-review.html.txt");
  const register=JSON.parse(read(root,"src/content/oncology-v3/media-register.json"));
  const release=JSON.parse(read(root,"src/content/oncology-v3/release.json"));
  const brand=JSON.parse(read(root,"config/brand-identities.json")).brands;

@@ -100,8 +100,15 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "existing-company-asset-provenance-review-required",
-      "policySource": null
+      "rightsAssessment": "Existing owner-supplied corporate photograph; inventory establishes corporate-use permission and About/Distribution/Our Story usage, but independent Oncology-specific route and crop acceptance remain required.",
+      "policySource": null,
+      "candidateEvidence": {
+        "assetInventory": "audit/generated/image-inventory.json",
+        "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+        "width": 1600,
+        "height": 580,
+        "status": "source metadata confirmed; independent review and physical-byte verification outstanding"
+      }
     },
     {
       "source": "https://sonexopharmaceuticals.com/assets/biz-packaging-CtnCspmt.jpg",

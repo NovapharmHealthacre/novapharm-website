@@ -3395,8 +3395,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 9,
-      "referenceCount": 24,
+      "usageCount": 11,
+      "referenceCount": 29,
       "usageFiles": [
         ".github/workflows/publish-aws-contact-production.yml",
         "about/index.html",
@@ -3406,6 +3406,8 @@
         "scripts/apply-global-distribution-foundation.mjs",
         "scripts/test-global-distribution-foundation.mjs",
         "scripts/validate-module-media-sanity.mjs",
+        "src/content/oncology-v3/approved-review.html.txt",
+        "src/content/oncology-v3/media-register.json",
         "src/content/our-story.mjs"
       ],
       "exactDuplicateGroup": null,

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
-const h=readFileSync('src/content/oncology-v3/approved-review.html','utf8');
+import {createHash} from 'node:crypto';
+const h=readFileSync('src/content/oncology-v3/approved-review.html.txt','utf8');
+const bytes=Buffer.from(h,'utf8');
+assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),'6a32c0009b9d3bb716edb7894d580136b784cd92','Owner-approved archive bytes must remain unchanged');
 const m=JSON.parse(readFileSync('src/content/oncology-v3/media-register.json','utf8'));
 for(const id of ['purpose','landscape','science','molecular','modalities','research','intelligence','quality','access','partner','detail'])assert.ok(h.includes('id="'+id+'"'),id);
 assert.equal((h.match(/<button\b[^>]*data-group=/g)||[]).length,28);
