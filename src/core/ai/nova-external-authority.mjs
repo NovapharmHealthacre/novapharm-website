@@ -63,15 +63,17 @@ export function createNovaExternalAuthority({enabled=false,approvalPublicKeyPem,
   async function checkCurrent(scope) {
     try {
       if(!exact(scope,[...scopeKeys,"decisionId"])||!validScope(scope)||typeof scope.decisionId!=="string"||!ID.test(scope.decisionId))return false;
+      // Capture the exact scope once; caller changes during the network await cannot retarget a signed decision.
+      const requestedScope=Object.freeze({...scope});
       const nonce=randomUUID(),before=clock();
       if(!Number.isSafeInteger(before)||before<0)return false;
-      const response=await transport("revocation",Object.freeze({...scope,nonce}));
+      const response=await transport("revocation",Object.freeze({...requestedScope,nonce}));
       if(!exact(response,["payload","signature"])||!exact(response.payload,revocationKeys))return false;
       const p=response.payload,after=clock();
       if(!Number.isSafeInteger(after)||after<before||after-before>4000||
          !Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||
          p.issuedAt<before||p.issuedAt>after||p.expiresAt<=after||p.expiresAt-p.issuedAt>10000||
-         p.current!==true||p.nonce!==nonce||![...scopeKeys,"decisionId"].every(k=>p[k]===scope[k])||
+         p.current!==true||p.nonce!==nonce||![...scopeKeys,"decisionId"].every(k=>p[k]===requestedScope[k])||
          typeof response.signature!=="string"||!/^[A-Za-z0-9_-]{86}$/u.test(response.signature))return false;
       return verify(null,novaRevocationSigningBytes(p),revocationKey,Buffer.from(response.signature,"base64url"));
     }catch{return false;}
