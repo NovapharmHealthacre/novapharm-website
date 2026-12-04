@@ -82,8 +82,14 @@ export function createWorkforceSessionCandidate({ policy, verifyExchange, readAp
     // The trusted approval adapter must fail closed if current upstream role/assignment
     // or independent approval cannot be confirmed. Version changes revoke sessions.
     const a = await readApproval(r.binding);
-    if (!activeApproval(a,r.binding,r.role,now) || a.version !== r.approvalVersion) return null;
-    return {now,key,r,a};
+    const checkedAt = clock();
+    if (!validTime(checkedAt) || checkedAt < now || !validRecord(r,checkedAt) ||
+        !activeApproval(a,r.binding,r.role,checkedAt) || a.version !== r.approvalVersion) return null;
+    // A concurrent logout or rotation may have completed during the authority read.
+    const current = await store.read(key), completedAt = clock();
+    if (!validTime(completedAt) || completedAt < checkedAt || !validRecord(current,completedAt) ||
+        !same(current,r) || !activeApproval(a,current.binding,current.role,completedAt)) return null;
+    return {now:completedAt,key,r:current,a};
   }
   async function resolve(token,scope) {
     try {

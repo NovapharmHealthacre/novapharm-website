@@ -75,3 +75,13 @@ test("logout revokes rotated family and cannot race into an authenticated succes
   assert.equal(loggedOut,true);if(renewed)assert.equal(await f.service.resolve(renewed.token,"admin"),null);
   assert.equal(await f.service.resolve(s.token,"admin"),null);
 });
+
+test("slow authority lookup cannot return expired or concurrently revoked sessions",async()=>{
+  let f=fixture(),s=await f.service.issue("exchange");
+  let now=100000;
+  let other=createWorkforceSessionCandidate({policy,verifyExchange:async()=>f.proof,readApproval:async()=>{now+=900;return f.approval;},store:f.store,clock:()=>now});
+  assert.equal(await other.resolve(s.token,"admin"),null);
+  f=fixture();s=await f.service.issue("exchange");
+  other=createWorkforceSessionCandidate({policy,verifyExchange:async()=>f.proof,readApproval:async()=>{await f.service.logout(s.token);return f.approval;},store:f.store,clock:()=>100000});
+  assert.equal(await other.resolve(s.token,"admin"),null);
+});
