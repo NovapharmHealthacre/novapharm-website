@@ -14,6 +14,7 @@ const SOURCES = Object.freeze([
   "Shipment and carrier observations",
   "Integration delivery exceptions",
   "Commercial fulfilment queue",
+  "Paid retail picking queue",
 ]);
 const isObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const identifier = (value) =>
@@ -126,9 +127,23 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
       "Commercial fulfilment queue", i);
   });
 
+  // This source is a separate private payment-ledger projection, not physical stock.
+  const paidSource = byTitle.get("Paid retail picking queue");
+  if (paidSource?.observationState !== "observed" || !Array.isArray(paidSource.rows)) {
+    missing.push("Paid retail picking queue");
+  } else {
+    const seenOrders = new Set();
+    collect("Paid retail picking queue", (row, i) => {
+      if (row.status !== "RECONCILIATION_REQUIRED" || seenOrders.has(row.order_number)) return;
+      seenOrders.add(row.order_number);
+      add("Retail payment", "Paid order requires reconciliation", "high", row.order_number,
+        "Finance / Warehouse reconciliation", "Paid retail picking queue", i);
+    });
+  }
+
   rows.sort((a, b) => priorities[a.priority] - priorities[b.priority] ||
     a.domain.localeCompare(b.domain) || a.observationKey.localeCompare(b.observationKey));
-  const limited = rows.length > 120 || [...byTitle.values()].some((s) => isObject(s) && Array.isArray(s.rows) && s.rows.length > 120);
+  const limited = paidSource?.sampleTruncated === true || rows.length > 120 || [...byTitle.values()].some((s) => isObject(s) && Array.isArray(s.rows) && s.rows.length > 120);
   return Object.freeze({
     status: "bounded_application_observations",
     reasons: Object.freeze([

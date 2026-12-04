@@ -426,7 +426,7 @@ export function rollingWarehouseView(snapshot) {
       `Expiry posture is evaluated against the current UTC date with a rolling 90-day horizon ending ${horizonKey}; no fixed calendar cutoff is used.`,
       "WMS control tower: legacy ledger rows have not been reconciled to a trusted Polar Speed/UPS warehouse snapshot. Zero displayed exceptions does not verify stock.",
       "FEFO, temperature, recall, quarantine and batch checks are review controls only. Reservation, order release and warehouse dispatch remain disabled.",
-      "NovaPharm Distribution worklist: limited recent records across seven application sections; missing feeds and zero flags are unknown, never verified healthy or available-to-promise."
+      "NovaPharm Distribution worklist: limited recent records across application sections and the optional private paid-order queue; missing feeds and zero flags are unknown, never verified healthy or available-to-promise."
     ]
   };
 }

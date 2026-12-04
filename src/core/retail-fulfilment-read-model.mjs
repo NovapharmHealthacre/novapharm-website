@@ -60,6 +60,7 @@ export async function appendRetailFulfilmentSnapshot(snapshot,context,dependenci
       "Production queue connection is not verified or configured. No conclusion about the number of orders.",
     source:result.state==="observed"?"Private AWS payment-ledger projection":"Unavailable",
     columns:[["order_number","Order"],["sku","SKU"],["product","Product"],["quantity","Quantity","number"],["total_minor","Line total","money"],["status","Review state","status"]],
+    observationState:result.state,sampleTruncated:result.truncated,
     rows:result.rows,rowCount:result.rows.length,emptyState:result.state==="observed"?
       "No records returned in this bounded query.":"Retail fulfilment data unavailable."
   }],notices:[...snapshot.notices,result.truncated?"Retail queue sample is truncated; more orders may exist.":"Retail queue is separate from confirmed physical warehouse inventory."]};

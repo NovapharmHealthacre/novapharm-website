@@ -8,7 +8,7 @@ const sample=(sections,extra={})=>({
   module:{code:"employee.warehouse"},readOnly:true,actions:[],sections,...extra
 });
 
-test("seven observed sources become a traceable but non-executing review worklist",()=>{
+test("eight observed sources become a traceable but non-executing review worklist",()=>{
   const out=reviewWmsOperationalExceptionWorklist(sample([
     section("Warehouse exception review",[
       {reason:"EXPIRED_BATCH",batchNumber:"BATCH-001"},
@@ -32,6 +32,7 @@ test("seven observed sources become a traceable but non-executing review worklis
     section("Commercial fulfilment queue",[
       {order_number:"ORDER-001",status:"on_hold"},
     ]),
+    {...section("Paid retail picking queue",[]),observationState:"observed"},
   ]));
   assert.equal(out.status,"bounded_application_observations");
   assert.equal(out.observedSignals,9);
@@ -57,7 +58,7 @@ test("unavailable feeds and no recorded flags are unknown, not cleared",()=>{
   ]));
   assert.equal(out.status,"bounded_application_observations");
   assert.equal(out.rows.length,0);
-  assert.equal(out.missingSources.length,6);
+  assert.equal(out.missingSources.length,7);
   assert.equal(out.networkCoverageVerified,false);
   assert.ok(out.reasons.some(x=>x.includes("zero_recorded_signals")));
 });
@@ -111,4 +112,30 @@ test("WMS overlay displays the worklist after five-layer and batch review",()=>{
   assert.match(overlay,/employee-authorised application evidence only/);
   assert.match(overlay,/zero flags are unknown/);
   assert.doesNotMatch(overlay,/warehouseCommandIssued\s*=\s*true/);
+});
+
+
+test("private payment projection joins triage before review; no allocation or dispatch is authorised",async()=>{
+  const {appendRetailFulfilmentSnapshot}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const id="NUT-aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const record={pk:{S:"FULFILMENT#RETAIL"},sk:{S:"ORDER#"+id},orderId:{S:id},paymentStatus:{S:"PAID"},status:{S:"RECONCILIATION_REQUIRED"},stockAllocated:{BOOL:false},dispatchAuthorised:{BOOL:false},email:{S:"private@example.invalid"}};
+  const initial=sample([], {notices:[]});
+  const ctx={userId:"fixture-employee",accessScopes:["employee"]};
+  const dependencies={enabled:true,queryItemPage:async()=>({Items:[record],LastEvaluatedKey:{pk:{S:"FULFILMENT#RETAIL"}}})};
+  const enriched=await appendRetailFulfilmentSnapshot(initial,ctx,dependencies);
+  const result=reviewWmsOperationalExceptionWorklist(enriched);
+  assert.equal(result.rows.length,1);
+  assert.equal(result.rows[0].reference,id);
+  assert.equal(result.rows[0].domain,"Retail payment");
+  assert.equal(result.rows[0].priority,"high");
+  assert.equal(result.worklistTruncated,true);
+  assert.equal(result.shipmentAuthorised,false);
+  assert.equal(result.warehouseCommandIssued,false);
+  assert.doesNotMatch(JSON.stringify(result),/private@example/);
+  const unavailable=reviewWmsOperationalExceptionWorklist(await appendRetailFulfilmentSnapshot(initial,ctx,{enabled:false}));
+  assert.ok(unavailable.missingSources.includes("Paid retail picking queue"));
+  assert.equal(unavailable.rows.length,0);
+  assert.equal(unavailable.networkCoverageVerified,false);
+  await assert.rejects(appendRetailFulfilmentSnapshot(initial,{userId:"fixture-customer",accessScopes:["customer"]},dependencies),/scope/);
+  assert.match(readFileSync("src/core/enterprise-domain-service.mjs","utf8"),/rollingWarehouseView\(await appendRetailFulfilmentSnapshot\(view, context, retailFulfilment\)\)/);
 });
