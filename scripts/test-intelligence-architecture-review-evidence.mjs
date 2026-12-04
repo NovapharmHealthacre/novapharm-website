@@ -15,3 +15,19 @@ test('duplicates, special holds and asserted authority fail closed',()=>{
  const p=structuredClone(packet);mutate(p);assert.throws(()=>prepareIndependentReview(p),TypeError);
  }
 });
+
+test('commit evidence must contain literal string SHAs, not a coercible value',()=>{
+ for(const field of ['head','base']){
+  const p=structuredClone(packet);
+  p.rows[0][field]=[p.rows[0][field]];
+  assert.throws(()=>prepareIndependentReview(p),TypeError);
+ }
+});
+test('cyclic review dependencies are not an actionable review packet',()=>{
+ const p=structuredClone(packet);
+ const [a,b,c]=p.rows;
+ a.parentPr=b.number;
+ b.parentPr=c.number;
+ c.parentPr=a.number;
+ assert.throws(()=>prepareIndependentReview(p),/Cyclic review dependency/);
+});
