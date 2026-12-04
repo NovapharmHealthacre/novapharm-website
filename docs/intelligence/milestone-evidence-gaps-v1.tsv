@@ -1,0 +1,34 @@
+id	tracker	gate	kind	partialSourcePrs	requirement
+CORE-02	780	Protected production acceptance	partial-source	782	Verify exact deployed artifact and authorized board access plus cross-role denial; anonymous ingress checks alone are insufficient.
+CORE-05	176	G0	engineering		Verify shared platform contract, version compatibility and actual service integration.
+CORE-17	176	G6	runtime		Verify authorized authenticated 3D session and real platform map behavior; no new paid map activation.
+CORE-21	451	R1	partial-source	834	Admit a rights-approved canonical identity graph and independently labelled mapping evaluation; source-local normalizers are not identity resolution.
+CORE-23	497	G2	partial-source	837,843	Complete independently rights-approved non-sample medicine ingestion, manifests, lineage and quality reconciliation; offline authorization tests do not admit data.
+CORE-36	451	R5	engineering		Verify accepted history, rolling-origin backtests, calibrated intervals and independent forecast review.
+CORE-39	176	G5	approval		Verify cited retrieval against accepted rights-cleared evidence and approved model gateway with abstention.
+CORE-40	176	G5	approval		Verify approved gateway, provider entitlement, residency, retention and financial authorization.
+CORE-41	451	R4	partial-source	449	Complete independent expert benchmark and calibration; offline research evaluation metrics are not model certification.
+CORE-44	780	Apple-native release	approval		Verify signed app, authorized model artifact and supported-hardware tests before on-device execution.
+CORE-50	176	G6	engineering		Recover exact historical ASTRA branch repair and its regression receipt; do not infer repair from planner source.
+CORE-51	176	G0	infrastructure		Attach current AWS cluster configuration and authenticated service evidence separately; cluster existence is not operational acceptance.
+CORE-53	176	G0	infrastructure		Attach current Atlas management connectivity and distinguish application connectivity from database reachability.
+CORE-54	497	G0	runtime		Verify approved application database connection and exact runtime artifact with read-only authorized session.
+CORE-56	176	G7	infrastructure		Verify cost consumption, SLOs, monitoring, restore and rollback; budget authority alone is not cost evidence.
+CORE-58	176	G2	approval		Verify authorized Entra workforce principal, MFA and entitlement using independent identity evidence.
+CORE-59	176	G2	approval		Verify authorized Cognito customer OIDC, MFA, token audience and server authorization; no customer activation.
+CORE-60	497	G3	runtime		Demonstrate two actual authorized isolated tenants, revocation and no cross-tenant disclosure.
+CORE-63	176	G6	runtime		Complete authenticated responsive, browser and accessibility acceptance for all registered web workspaces.
+AI-03	818	Model eligibility	approval		Obtain independent internal-research and API authorization; restricted model must remain unavailable to customer-facing products.
+AI-04	818	Source governance	approval		Verify actual database-specific source, content and AI-processing rights.
+AI-05	818	Scientific validation	scientific		Obtain primary-source provenance, retraction review and qualified independent scientific verification.
+AI-08	886	Q1	scientific		Reproduce rights-cleared molecular Hamiltonian and compare independent classical energy calculations.
+AI-09	886	Q1	scientific		Produce independently reviewed logical versus physical resource estimates with explicit assumptions.
+AI-10	886	Q1	scientific		Qualify qsim and benchmark identical circuits against a bounded reference with reproducible limits.
+AI-11	886	Q2	approval		Require separate owner hardware and financial approval plus independent scientific and security acceptance.
+AI-12	176	G5	proposed		Qualify proposed TensorFlow Quantum dependency, licence, runtime and independent numerical evidence before adoption.
+AI-29	780	Protected production acceptance	runtime		Verify immutable deployed artifact, authorized board login, tenant and cross-role denials; no model execution implied.
+AI-30	451	R4	partial-source	449	Verify independently labelled research benchmark and evidence-grounded reasoning; synthetic metrics are not scientific validation.
+AI-31	451	R3	partial-source	449,1271	Verify independently authorized planning-to-execution boundary, audit and negative tests; non-executing planners grant no authority.
+AI-32	176	G5	approval		Verify actual model identity, licence, entitlement, evaluation and approved cost before activation.
+AI-33	451	Research programme	not-demonstrated		No independent AGI demonstration exists in the reviewed evidence; do not infer it from research foundation.
+AI-39	176	G7	runtime		Verify all eight production gates and independently accepted authenticated deployment across platforms.
