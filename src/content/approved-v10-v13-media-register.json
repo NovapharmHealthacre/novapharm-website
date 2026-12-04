@@ -64,6 +64,15 @@
       "expectedBytes": 535898,
       "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
       "match": true
+    },
+    {
+      "path": "assets/brand/novapharm-intelligence-logo-reverse.svg",
+      "bytes": 4120,
+      "sha256": "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f",
+      "licence": "Owner-authorised NovaPharm identity use; owner archive and source rights remain governed",
+      "expectedBytes": 4120,
+      "expectedSha256": "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f",
+      "match": true
     }
   ],
   "placements": [
@@ -156,7 +165,7 @@
         "assets/media/intelligence-v7/wordmark-white.svg"
       ],
       "status": "official-vector-byte-verified; route and contrast review pending",
-      "localPath": "assets/brand/novapharm-intelligence-logo.svg",
+      "localPath": "assets/brand/novapharm-intelligence-logo-reverse.svg",
       "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
