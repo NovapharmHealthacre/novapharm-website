@@ -378,17 +378,16 @@ for (const approvedMarker of [
   "/assets/media/home/earth-reference-1400.jpg",
   '<h1 id="home-title">Medicine. Beyond borders.</h1>',
   'class="npx-hero npd-apple-hero nph-earth-hero"',
-  "/assets/css/approved-home-intelligence.css",
-  "Better access begins with better decisions.",
-  "Specialist medicines.",
-  "Thoughtfully selected.",
-  "Understand the medicine.",
-  "Built for trust."
+  "/assets/css/approved-home-intelligence.css"
 ]) {
   if (!restoredHomeHtml.includes(approvedMarker)) {
     throw new Error("Refusing pre-restoration corporate homepage publishing: " + approvedMarker);
   }
 }
+// Check exact, ordered candidate headings for both staged routes against
+// the byte-pinned owner-approved design; stale copy fragments cannot certify them.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
 const reviewedGtinRegister = JSON.parse(readFileSync(join(root, "assets/data/nutraxin-gtin-uk.json"), "utf8"));
 if (!Array.isArray(reviewedGtinRegister.products) || reviewedGtinRegister.products.length !== 19) {
   throw new Error("Reviewed Nutraxin GTIN register must contain exactly 19 products");
