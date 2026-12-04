@@ -318,7 +318,9 @@
       "reviewStatus": "pending",
       "rightsSource": "https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg",
       "license": "CC BY 2.0",
-      "credit": "UCL Mathematical & Physical Sciences / Pavlos Apostolidis; link licence and disclose modifications"
+      "credit": "Pavlos Apostolidis, London Centre for Nanotechnology; UCL Mathematical & Physical Sciences",
+      "publishedLicence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
       "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
@@ -331,7 +333,10 @@
       "localPath": null,
       "sha256": null,
       "reviewStatus": "exact file licence and credit not verified",
-      "rightsSource": "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg"
+      "rightsSource": "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg",
+      "publishedLicence": "US federal-government public domain; PDM 1.0",
+      "credit": "National Institutes of Health (NIH)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     {
       "source": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
@@ -345,7 +350,9 @@
       "sha256": null,
       "reviewStatus": "official credit established; exact rendition bytes and third-party usage review pending",
       "rightsSource": "https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/",
-      "credit": "NASA, ESA, CSA, STScI; Joseph DePasquale, Anton Koekemoer, Alyssa Pagan (STScI)"
+      "credit": "NASA, ESA, CSA, STScI; image processing: Joseph DePasquale, Anton Koekemoer, Alyssa Pagan (STScI)",
+      "policySource": "https://www.stsci.edu/copyright",
+      "publishedLicence": "STScI usage policy subject to exact image and credit verification"
     }
   ],
   "independentApprovalRequired": true
