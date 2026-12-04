@@ -69,21 +69,18 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           python3 scripts/test-project-912-inventory-preflight.py -v
           node scripts/commerce-fulfilment-preflight.mjs --self-test
-      - name: Resolve isolated NOVA SDK candidate without publishing or invoking AWS
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'nova/bedrock-governed-foundation-v1' }}
+      - name: Verify locked isolated NOVA SDK candidate without publishing or invoking AWS
         working-directory: integrations/nova-bedrock-runtime
         run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          fi
-          npm ci --ignore-scripts --no-audit --no-fund
+          test -f package-lock.json
+          sha256sum -c package-lock.json.sha256
+          npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
+          sha256sum -c package-lock.json.sha256
           node --input-type=module -e 'import {BedrockRuntimeClient,ConverseCommand} from "./sdk.mjs"; if(typeof BedrockRuntimeClient!=="function"||typeof ConverseCommand!=="function")process.exit(1)'
-          sha256sum package-lock.json > package-lock.json.sha256
       - name: Retain isolated candidate lock evidence for independent review
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'nova/bedrock-governed-foundation-v1' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: nova-bedrock-candidate-lock-${{ github.event.pull_request.head.sha }}
+          name: nova-bedrock-candidate-lock-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             integrations/nova-bedrock-runtime/package-lock.json
             integrations/nova-bedrock-runtime/package-lock.json.sha256

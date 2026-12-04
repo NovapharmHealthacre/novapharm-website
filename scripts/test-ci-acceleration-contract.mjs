@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import "./test-portal-ci-build-reuse.mjs";
 import "./test-parallel-app-checks.mjs";
@@ -61,4 +62,22 @@ test("timing diagnostics do not trigger another wave on every PR", () => {
   assert.match(body, /actions: read/);
   assert.doesNotMatch(body, /^\s+(?:id-token|pages|deployments|contents): write\s*$/m);
   assert.match(body, /node --test scripts\/test-ci-latency-audit\.mjs/);
+});
+
+
+test("NOVA SDK checks use the committed lock on every candidate and main validation", () => {
+  const path = "integrations/nova-bedrock-runtime/";
+  const manifest = JSON.parse(file(path + "package.json"));
+  const raw = file(path + "package-lock.json");
+  const lock = JSON.parse(raw);
+  assert.equal(lock.lockfileVersion, 3);
+  assert.deepEqual(lock.packages[""].dependencies, manifest.dependencies);
+  assert.equal(lock.packages["node_modules/@aws-sdk/client-bedrock-runtime"].version, manifest.dependencies["@aws-sdk/client-bedrock-runtime"]);
+  const digest = createHash("sha256").update(raw).digest("hex");
+  assert.equal(file(path + "package-lock.json.sha256"), digest + "  package-lock.json\\n".replace("\\n","\n"));
+  const gate = file(".github/workflows/novapharm-unified-ci-gate.yml");
+  const step = gate.split("      - name: Verify locked isolated NOVA SDK candidate")[1].split("      - name:")[0];
+  assert.doesNotMatch(step, /^\\s+if:/m);
+  assert.match(step, /npm ci --ignore-scripts --no-audit --no-fund --prefer-offline/);
+  assert.equal((step.match(/sha256sum -c package-lock\\.json\\.sha256/g) || []).length, 2);
 });
