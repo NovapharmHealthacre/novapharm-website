@@ -108,3 +108,142 @@ mod tests {
         }
     }
 }
+
+/// Offline reference for bounded synthetic agent plans. Never authenticates a caller,
+/// grants source rights, authorises a tool call, or executes any external effect.
+pub mod policy {
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum Operation {
+        SyntheticRead,
+        SyntheticCompute,
+        ExternalRead,
+        ExternalWrite,
+        Spend,
+        PermissionChange,
+        Unknown,
+    }
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub struct Step {
+        pub operation: Operation,
+        pub units: u64,
+    }
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum PolicyError {
+        Cancelled,
+        InvalidBudget,
+        StepLimit,
+        DeniedOperation,
+        InvalidUnits,
+        BudgetExceeded,
+    }
+
+    /// Validate a synthetic-only plan against caller-supplied bounds, with hard
+    /// ceilings independent of those bounds. Success is structural validation,
+    /// not a permission decision, runtime receipt, or production acceptance.
+    pub fn validate_synthetic_plan(
+        steps: &[Step],
+        max_steps: usize,
+        max_units: u64,
+        cancelled: bool,
+    ) -> Result<u64, PolicyError> {
+        if cancelled {
+            return Err(PolicyError::Cancelled);
+        }
+        if max_steps == 0 || max_steps > 1_024 || max_units == 0 || max_units > 1_000_000 {
+            return Err(PolicyError::InvalidBudget);
+        }
+        if steps.len() > max_steps {
+            return Err(PolicyError::StepLimit);
+        }
+        steps.iter().try_fold(0_u64, |total, step| {
+            if !matches!(
+                step.operation,
+                Operation::SyntheticRead | Operation::SyntheticCompute
+            ) {
+                return Err(PolicyError::DeniedOperation);
+            }
+            if step.units == 0 {
+                return Err(PolicyError::InvalidUnits);
+            }
+            total
+                .checked_add(step.units)
+                .filter(|&sum| sum <= max_units)
+                .ok_or(PolicyError::BudgetExceeded)
+        })
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        fn step(operation: Operation, units: u64) -> Step {
+            Step { operation, units }
+        }
+
+        #[test]
+        fn exact_budget_and_empty_plan() {
+            let plan = [
+                step(Operation::SyntheticRead, 2),
+                step(Operation::SyntheticCompute, 3),
+            ];
+            assert_eq!(validate_synthetic_plan(&plan, 2, 5, false), Ok(5));
+            assert_eq!(validate_synthetic_plan(&[], 1, 1, false), Ok(0));
+        }
+
+        #[test]
+        fn external_and_unknown_effects_denied() {
+            for operation in [
+                Operation::ExternalRead,
+                Operation::ExternalWrite,
+                Operation::Spend,
+                Operation::PermissionChange,
+                Operation::Unknown,
+            ] {
+                assert_eq!(
+                    validate_synthetic_plan(&[step(operation, 1)], 1, 1, false),
+                    Err(PolicyError::DeniedOperation)
+                );
+            }
+        }
+
+        #[test]
+        fn cancellation_and_hard_bounds() {
+            assert_eq!(
+                validate_synthetic_plan(&[], 1, 1, true),
+                Err(PolicyError::Cancelled)
+            );
+            for (count, units) in [(0, 1), (1_025, 1), (1, 0), (1, 1_000_001)] {
+                assert_eq!(
+                    validate_synthetic_plan(&[], count, units, false),
+                    Err(PolicyError::InvalidBudget)
+                );
+            }
+            let plan = [step(Operation::SyntheticRead, 1); 2];
+            assert_eq!(
+                validate_synthetic_plan(&plan, 1, 2, false),
+                Err(PolicyError::StepLimit)
+            );
+        }
+
+        #[test]
+        fn zero_units_overflow_and_excess_denied() {
+            let plan = [step(Operation::SyntheticRead, 0)];
+            assert_eq!(
+                validate_synthetic_plan(&plan, 1, 1, false),
+                Err(PolicyError::InvalidUnits)
+            );
+            let plan = [step(Operation::SyntheticRead, 1), step(Operation::SyntheticCompute, u64::MAX)];
+            assert_eq!(
+                validate_synthetic_plan(&plan, 2, 1_000_000, false),
+                Err(PolicyError::BudgetExceeded)
+            );
+            let plan = [step(Operation::SyntheticRead, 3), step(Operation::SyntheticCompute, 3)];
+            assert_eq!(
+                validate_synthetic_plan(&plan, 2, 5, false),
+                Err(PolicyError::BudgetExceeded)
+            );
+        }
+    }
+}
