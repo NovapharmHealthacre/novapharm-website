@@ -40,12 +40,12 @@ test('empty or stale workflow list does not imply successful CI',async()=>{
 });
 
 test('engineering-only releases are monitored alongside all milestone links', () => {
-  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1273,1492,1273]}]), [1538,1537,1535,1534,1533,1532,1531,1528,1527,1526,1525,1524,1523,1511,1509,1506,1492,1273]);
+  assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1273,1492,1273]}]), [1548,1545,1541,1538,1537,1535,1534,1533,1532,1531,1528,1527,1526,1525,1524,1523,1511,1509,1506,1492,1273,495]);
   assert.deepEqual(monitoredReleaseNumbers([{relatedPrs:[1506]}], [1506,1509,1510]), [1510,1509,1506,1492]);
 });
 test('both dashboard modes share the complete reporting chain monitor defaults', () => {
   const base = monitoredReleaseNumbers([]);
-  for (const n of [1523, 1524, 1525, 1526, 1527, 1528, 1531, 1532, 1533, 1534, 1535, 1537, 1538]) assert.ok(base.includes(n));
+  for (const n of [495, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1532, 1533, 1534, 1535, 1537, 1538, 1541, 1545, 1548]) assert.ok(base.includes(n));
   assert.equal(new Set(base).size, base.length);
 });
 test('malformed release links fail closed rather than silently disappearing', () => {
