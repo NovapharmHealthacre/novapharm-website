@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { GetItemCommand, TransactWriteItemsCommand } from "@aws-sdk/client-dynamodb";
+import { createNovaDynamoBudgetLedger } from "../src/core/ai/nova-dynamo-budget-ledger.mjs";
+const S = S => ({ S });
+const N = n => ({ N: String(n) });
+const model = "openai.gpt-oss-120b-1:0";
+const request = { id: "request-1", modelId: model, maxOutputTokens: 380 };
+const event = { id: request.id, reservationId: request.id, modelId: model, inputTokens: 100, outputTokens: 50 };
+function harness(overrides = {}) {
+  const calls = [];
+  const policy = { revision: S("r1"), approved: { BOOL: true }, modelId: S(model),
+    expiresAt: N(2000), remainingMicros: N(100000), maxInputTokens: N(1000),
+    maxOutputTokens: N(380), inputMicrosPerToken: N(2), outputMicrosPerToken: N(4), ...overrides };
+  let row;
+  const client = { async send(cmd) {
+    calls.push(cmd);
+    if (cmd instanceof GetItemCommand) return { Item: cmd.input.Key.pk.S.startsWith("budget:") ? policy : row };
+    assert.ok(cmd instanceof TransactWriteItemsCommand);
+    const [budget, reservation] = cmd.input.TransactItems;
+    const values = budget.Update.ExpressionAttributeValues;
+    assert.equal(values[":rev"].S, policy.revision.S);
+    if (reservation.Put) {
+      if (row || Number(policy.remainingMicros.N) < Number(values[":amount"].N)) throw Error("conditional denial");
+      row = reservation.Put.Item;
+      policy.remainingMicros = N(Number(policy.remainingMicros.N) - Number(values[":amount"].N));
+    } else {
+      if (row.state.S !== "held") throw Error("conditional denial");
+      const v = reservation.Update.ExpressionAttributeValues;
+      row = { ...row, state: S("settled"), actual: v[":actual"], inputTokens: v[":input"], outputTokens: v[":output"] };
+      policy.remainingMicros = N(Number(policy.remainingMicros.N) + Number(values[":refund"].N));
+    }
+    return {};
+  } };
+  const ledger = createNovaDynamoBudgetLedger({ enabled: true, client, tableName: "test-ledger", budgetKey: "approved-scope", now: () => 1000 });
+  return { ledger, calls, policy };
+}
+test("ledger default-off", () => assert.throws(() => createNovaDynamoBudgetLedger(), /disabled/));
+test("atomic hold and settlement use integer micros and duplicate settlement cannot refund twice", async () => {
+  const { ledger, calls, policy } = harness();
+  assert.deepEqual(await ledger.reserve(request), { committed: true, requestId: request.id, reservationId: request.id });
+  assert.equal(policy.remainingMicros.N, "96480");
+  const tx = calls[1].input.TransactItems;
+  assert.match(tx[0].Update.ConditionExpression, /#remaining >= :amount/);
+  assert.equal(tx[1].Put.ConditionExpression, "attribute_not_exists(pk)");
+  await assert.rejects(ledger.reserve(request), /conditional denial/);
+  assert.equal(policy.remainingMicros.N, "96480");
+  await ledger.settle(event);
+  assert.equal(policy.remainingMicros.N, "99600");
+  await ledger.settle(event);
+  assert.equal(policy.remainingMicros.N, "99600");
+  await assert.rejects(ledger.settle({ ...event, outputTokens: 51 }), /settlement_conflict/);
+});
+test("unknown, stale, insufficient or wrong-model policy denies before writes", async () => {
+  for (const [overrides, pattern] of [
+    [{ approved: { BOOL: false } }, /policy_denied/],
+    [{ expiresAt: N(1000) }, /policy_denied/],
+    [{ remainingMicros: N(1) }, /budget_denied/],
+    [{ modelId: S("different") }, /policy_denied/],
+    [{ inputMicrosPerToken: N(0) }, /unverified_cost/]
+  ]) {
+    const { ledger, calls } = harness(overrides);
+    await assert.rejects(ledger.reserve(request), pattern);
+    assert.equal(calls.length, 1);
+  }
+});
+test("usage outside reserved envelope retains hold", async () => {
+  const { ledger, policy } = harness();
+  await ledger.reserve(request);
+  await assert.rejects(ledger.settle({ ...event, inputTokens: 1001 }), /usage_exceeds_hold/);
+  assert.equal(policy.remainingMicros.N, "96480");
+});
