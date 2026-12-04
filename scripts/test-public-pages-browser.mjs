@@ -7,7 +7,7 @@ import { chromium, webkit } from "playwright";
 const baseUrl = process.env.PUBLIC_PAGES_BASE_URL ?? "http://127.0.0.1:4310";
 const artifactRoot = path.resolve(process.env.PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT ?? "artifacts/public-pages-browser");
 const routes = [
-  { path: "/", name: "home", required: "Medicine. Where it needs to be" },
+  { path: "/", name: "home", required: "Medicine. Beyond borders." },
   { path: "/capabilities/", name: "capabilities", required: "From evidence to access." },
   { path: "/contact/", name: "contact", required: "How can we help?" },
   { path: "/our-story/", name: "our-story", required: "Different perspectives. A shared purpose." },
@@ -435,6 +435,22 @@ for (const [engineName, browserType] of engines) {
             }
             const bodyText = (await page.locator("body").innerText()).replace(/\s+/g, " ");
             assert.ok(bodyText.includes(route.required), `${engineName} ${viewport.name} ${route.path}: required page marker missing`);
+
+            if (route.name === "home") {
+              const hero = page.locator(".npx-hero.npd-apple-hero.nph-earth-hero");
+              const label = `${engineName} ${viewport.name}: V10 hero`;
+              assert.equal(await hero.count(), 1, `${label}: one canonical hero required`);
+              const heading = hero.getByRole("heading", { level: 1, name: "Medicine. Beyond borders.", exact: true });
+              assert.equal(await heading.count(), 1, `${label}: exact approved heading required`);
+              assert.ok(await heading.isVisible(), `${label}: approved heading must render`);
+              const state = await hero.evaluate((el) => {
+                const r = el.getBoundingClientRect();
+                const css = getComputedStyle(el);
+                return { width: r.width, viewport: document.documentElement.clientWidth, height: r.height, background: css.backgroundImage, size: css.backgroundSize };
+              });
+              assert.ok(state.width >= state.viewport - 2 && state.width <= state.viewport + 2 && state.height >= 300, `${label}: full-width hero must render without horizontal overflow`);
+              assert.ok(state.background !== "none" && state.size.includes("cover"), `${label}: continuous photographic background required`);
+            }
 
             if (route.name === "privacy") {
               const label = `${engineName} ${viewport.name}: privacy consent`;
