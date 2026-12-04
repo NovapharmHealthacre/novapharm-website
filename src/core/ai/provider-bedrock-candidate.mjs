@@ -69,7 +69,12 @@ export function createNovaBedrockCandidate({
       const u = response?.usage;
       if (!Number.isSafeInteger(u?.inputTokens) || u.inputTokens < 0 ||
           !Number.isSafeInteger(u?.outputTokens) || u.outputTokens < 0 ||
-          u.outputTokens > MAX_OUTPUT) throw fail("nova_bedrock_usage_unverified");
+          u.outputTokens > MAX_OUTPUT ||
+          !Number.isSafeInteger(u.inputTokens + u.outputTokens) ||
+          (u.totalTokens !== undefined && u.totalTokens !== u.inputTokens + u.outputTokens) ||
+          // Cached token charges are not covered by this candidate settlement contract.
+          [u.cacheReadInputTokens, u.cacheWriteInputTokens].some(n => n !== undefined && n !== 0))
+        throw fail("nova_bedrock_usage_unverified");
       if ((await settle({ ...event, inputTokens: u.inputTokens, outputTokens: u.outputTokens }))?.committed !== true)
         throw fail("nova_bedrock_settlement_denied");
       if ((await recordAudit({ ...event, stage: "completed" }))?.committed !== true)
@@ -77,7 +82,7 @@ export function createNovaBedrockCandidate({
       await check();
       const parts = response?.output?.message?.content;
       if (response?.stopReason !== "end_turn" || !Array.isArray(parts) ||
-          parts.some(p => typeof p?.text !== "string"))
+          parts.some(p => typeof p?.text !== "string" || Object.keys(p).length !== 1))
         throw fail("nova_bedrock_incomplete_response");
       const text = parts.map(p => p.text).join("\n").trim();
       if (!text || text.length > 6000 || redactSecrets(text) !== text) throw fail("nova_bedrock_output_rejected");
