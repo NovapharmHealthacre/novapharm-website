@@ -48,3 +48,6 @@ test('malformed release links fail closed rather than silently disappearing', ()
     assert.throws(() => monitoredReleaseNumbers(bad), TypeError);
   }
 });
+
+// Include milestone-level negative acceptance checks in the existing architecture workflow.
+import './test-intelligence-milestone-evidence.mjs';
