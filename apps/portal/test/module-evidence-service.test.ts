@@ -11,7 +11,7 @@ test("all 22 module identities read the fixed authenticated registry and abstain
  for(const slug of intelligenceWorkspaceSlugs){
   let sessions=0,calls=0;
   const result=await loadModuleEvidenceStatus({slug,cookieValue,apiOrigin:"https://api.example.test",enabled:true,verifySession:async()=>{sessions++;return user;},fetchImpl:async(url,init)=>{calls++;assert.equal(String(url),"https://api.example.test/api/v1/intelligence/readiness");assert.equal(init?.redirect,"manual");assert.equal(init?.cache,"no-store");assert.deepEqual(init?.headers,{Cookie:"np_session="+cookieValue,Accept:"application/json"});return Response.json(fixture());}});
-  assert.equal(result.status,200);assert.equal(result.body.module,slug);assert.equal(result.body.sourceRightsCertified,false);assert.equal(result.body.tenantEvidenceReturned,false);assert.equal(result.body.evidenceStatus,"abstain_pending_independent_source_rights");assert.equal(sessions,2);assert.equal(calls,1);
+  assert.equal(result.status,200);assert.equal(result.body["module"],slug);assert.equal(result.body["sourceRightsCertified"],false);assert.equal(result.body["tenantEvidenceReturned"],false);assert.equal(result.body["evidenceStatus"],"abstain_pending_independent_source_rights");assert.equal(sessions,2);assert.equal(calls,1);
  }
 });
 test("disabled, forged, non-board, password-change and untrusted origins deny before registry fetch",async()=>{

@@ -16,14 +16,15 @@ function fixture(){
 const input={request:{module:"evidence",medicineId,limit:2},sessionHandle:"test-session-handle-123",asOf};
 test("trusted adapter contract retrieves exact evidence and cites hash and independent receipt after audit",async()=>{
  const f=fixture(),r=await retrieveGovernedEvidence({...input,authority:f.authority});
- assert.equal(r.state,"candidate_retrieval");assert.equal(r.citations.length,1);assert.equal(r.citations[0].sha256,f.row.sha256);assert.equal(r.productionAccepted,false);assert.equal(r.modelInvoked,false);
+ assert.equal(r.state,"candidate_retrieval");assert.equal(r.citations.length,1);const [citation]=r.citations;assert.ok(citation);assert.equal(citation.sha256,f.row.sha256);assert.equal(r.productionAccepted,false);assert.equal(r.modelInvoked,false);
 });
 test("unbound authority and unauthorized session abstain before reading",async()=>{
  assert.equal((await retrieveGovernedEvidence(input)).state,"abstain");
  const f=fixture();let reads=0;f.authority.resolveSession=async()=>({...context,mfaVerified:false});f.authority.readCandidates=async()=>{reads++;return [f.row];};assert.equal((await retrieveGovernedEvidence({...input,authority:f.authority})).state,"abstain");assert.equal(reads,0);
 });
 test("cross-tenant, stale, forged, sample, revoked, duplicate and missing audit cases abstain without excerpts",async()=>{
- for(const change of [(f:ReturnType<typeof fixture>)=>{f.row.tenantId="tenant-b";},f=>{f.row.text+=" altered";},f=>{f.row.sample=true;},f=>{f.proof.revoked=true;},f=>{f.proof.expiresAt=asOf;},f=>{f.proof.approverId=f.proof.verifierId;},f=>{f.proof.testFixture=true;},f=>{f.authority.readCandidates=async()=>[f.row,f.row];},f=>{f.authority.recordAccess=async()=>({committed:false,auditId:"audit-1"});},f=>{let calls=0;f.authority.resolveSession=async()=>++calls===1?context:{...context,active:false};}]){
+ const changes: Array<(f:ReturnType<typeof fixture>)=>void> = [f=>{f.row.tenantId="tenant-b";},f=>{f.row.text+=" altered";},f=>{f.row.sample=true;},f=>{f.proof.revoked=true;},f=>{f.proof.expiresAt=asOf;},f=>{f.proof.approverId=f.proof.verifierId;},f=>{f.proof.testFixture=true;},f=>{f.authority.readCandidates=async()=>[f.row,f.row];},f=>{f.authority.recordAccess=async()=>({committed:false,auditId:"audit-1"});},f=>{let calls=0;f.authority.resolveSession=async()=>++calls===1?context:{...context,active:false};}];
+ for(const change of changes){
   const f=fixture();change(f);const r=await retrieveGovernedEvidence({...input,authority:f.authority});assert.equal(r.state,"abstain");assert.deepEqual(r.citations,[]);
  }
 });
