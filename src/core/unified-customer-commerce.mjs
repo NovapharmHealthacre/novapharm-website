@@ -154,7 +154,7 @@ export function planUnifiedCustomerCommerce({ customer, basket, offers, release 
       release?.paymentsVerified !== true || release?.inventoryReservationVerified !== true) {
     return result("browse_only", "commercial_or_fulfilment_gate_not_accepted", { groups: safeGroups });
   }
-  if (!uuidV4.test(basket.idempotencyKey || "")) {
+  if (typeof basket.idempotencyKey !== "string" || !uuidV4.test(basket.idempotencyKey)) {
     return result("blocked", "idempotency_key_required", { groups: safeGroups });
   }
   if (groups.length > 1) {
