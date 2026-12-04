@@ -1,0 +1,51 @@
+name: Approved homepage V10 and Intelligence V13 candidate
+on:
+  pull_request:
+    paths:
+      - 'src/content/homepage-v10/**'
+      - 'src/content/intelligence-v13/**'
+      - 'src/content/approved-v10-v13.json'
+      - 'src/content/approved-v10-v13-media-register.json'
+      - 'assets/brand/**'
+      - 'apps/technology/public/assets/NIT-logo.svg'
+      - 'assets/media/products/nutraxin/**'
+      - 'src/content/approved-v10-v13-media-audit.json'
+      - 'config/brand-identities.json'
+      - 'scripts/*approved-v10-v13*.mjs'
+      - '.github/workflows/approved-v10-v13-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node scripts/verify-approved-v10-v13-parity.mjs
+      - run: node scripts/verify-approved-v10-v13-media.mjs
+      - name: Acquire approved reference imagery and build isolated candidate
+        run: node scripts/render-approved-v10-v13-candidate.mjs --fetch-owner-approved-media
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Execute candidate browser acceptance without external requests
+        run: |
+          python3 -m http.server 4318 --bind 127.0.0.1 >/tmp/approved-design.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          node scripts/test-approved-v10-v13-browser.mjs
+      - name: Ensure production pages were not mutated
+        run: git diff --exit-code -- index.html technology/index.html contact/index.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: approved-v10-v13-candidate-${{ github.event.pull_request.head.sha }}
+          path: |
+            artifacts/approved-v10-v13/**/*.png
+            artifacts/approved-v10-v13/media-and-release-report.json
+            artifacts/approved-v10-v13/**/media/**
+          if-no-files-found: warn
+          retention-days: 14
