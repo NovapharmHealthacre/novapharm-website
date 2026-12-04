@@ -1,0 +1,1 @@
+export function loadModuleEvidenceStatus(options:{slug:string;cookieValue:string;apiOrigin?:string;production?:boolean;validationMode?:boolean;enabled?:boolean;verifySession:(cookieValue:string)=>Promise<unknown>;fetchImpl?:typeof fetch}):Promise<{status:number;body:Record<string,unknown>}>;

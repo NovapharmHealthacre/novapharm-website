@@ -6,6 +6,19 @@ export function ModuleFunctionalReference({slug}:{slug:string}) {
  const sample = samples.find(s=>s.slug===slug);
  const [result,setResult] = useState<number | null>(null);
  const [ran,setRan] = useState(false);
+ const [evidenceStatus,setEvidenceStatus] = useState("Not checked");
+ const [checking,setChecking] = useState(false);
+ async function checkEvidence(){
+  setChecking(true);
+  try{
+   const response=await fetch("/intelligence-module-evidence/?module="+encodeURIComponent(slug),{credentials:"same-origin",cache:"no-store",redirect:"error"});
+   const data=await response.json();
+   if(response.ok&&data.contract==="npi.module-evidence-status.v1"&&data.module===slug&&data.sourceRightsCertified===false&&data.tenantEvidenceReturned===false&&Number.isSafeInteger(data.inventory?.listed)&&Number.isSafeInteger(data.inventory?.total)){
+    setEvidenceStatus("Registry metadata: "+data.inventory.listed+" of "+data.inventory.total+" source entries. Independent rights and accepted evidence outstanding.");
+   }else setEvidenceStatus("Governed evidence status unavailable or not authorized.");
+  }catch{setEvidenceStatus("Governed evidence status unavailable or not authorized.");}finally{setChecking(false);}
+ }
+
  if (!sample) return null;
- return <details><summary>Synthetic functional reference — offline only</summary><p>Illustrative calculation. No accepted medicine facts, private records, access or decision authority.</p><dl>{sample.inputs.map((field,i)=><div key={field}><dt>{field}</dt><dd>{sample.values[i]}</dd></div>)}</dl><button type="button" onClick={()=>{setResult(evaluateWorkspaceReference(slug,[...sample.values],"synthetic-offline"));setRan(true);}}>Run synthetic example</button><p role="status" aria-live="polite">{ran?(result===null?"Reference rejected":"Synthetic result: "+result):"No calculation run"}</p></details>;
+ return <details><summary>Synthetic functional reference — offline only</summary><p>Illustrative calculation. No accepted medicine facts, private records, access or decision authority.</p><dl>{sample.inputs.map((field,i)=><div key={field}><dt>{field}</dt><dd>{sample.values[i]}</dd></div>)}</dl><button type="button" onClick={()=>{setResult(evaluateWorkspaceReference(slug,[...sample.values],"synthetic-offline"));setRan(true);}}>Run synthetic example</button><p role="status" aria-live="polite">{ran?(result===null?"Reference rejected":"Synthetic result: "+result):"No calculation run"}</p><button type="button" disabled={checking} onClick={()=>void checkEvidence()}>Check governed source status</button><p role="status" aria-live="polite">{evidenceStatus}</p></details>;
 }
