@@ -119,3 +119,48 @@ test("empty network source, cross-tenant record and duplicate shipment block rec
     assert.equal(r.recallNoticesSent,false);
   }
 });
+
+test("repeated provider receipt identities cannot inflate received units",()=>{
+  const extra={...expected.lines[0],sku:"ESCO-MODEL-002"};
+  const e={...expected,lines:[expected.lines[0],extra]};
+  const repeated={...received.lines[0],sku:extra.sku};
+  const v=inbound(e,{...received,lines:[received.lines[0],repeated]});
+  assert.equal(v.status,"exceptions_require_quality_review");
+  assert.equal(v.receivedUnits,15);
+  assert.equal(v.varianceUnits,15);
+  assert.ok(v.issues.some(x=>x.code==="duplicate_provider_receipt_line"));
+  assert.ok(v.issues.some(x=>x.code==="expected_line_not_received"));
+  assert.equal(v.stockAdded,false);
+  assert.equal(v.qualityReleased,false);
+  const duplicate=inbound(expected,{...received,lines:[received.lines[0],received.lines[0]]});
+  assert.equal(duplicate.receivedUnits,15);
+  assert.ok(duplicate.issues.some(x=>x.code==="duplicate_receipt_line"));
+});
+
+test("aggregate variance from unreceived ASN lines must remain a safe integer",()=>{
+  const e={...expected,lines:[expected.lines[0],
+    {...expected.lines[0],sku:"ESCO-MODEL-002",quantity:Number.MAX_SAFE_INTEGER},
+    {...expected.lines[0],sku:"ESCO-MODEL-003",quantity:1}]};
+  const v=inbound(e);
+  assert.equal(v.status,"blocked");
+  assert.equal(v.receivedUnits,null);
+  assert.equal(v.varianceUnits,null);
+  assert.ok(v.issues.some(x=>x.code==="receipt_quantity_overflow"));
+  assert.equal(v.stockAdded,false);
+  assert.equal(v.warehouseCommandIssued,false);
+});
+
+
+test("provider identity on a rejected duplicate stock key cannot be replayed against another line",()=>{
+ const extra={...expected.lines[0],sku:"ESCO-MODEL-002"};
+ const duplicate={...received.lines[0],providerLineId:"3PL-LINE-002"};
+ const replay={...duplicate,sku:extra.sku};
+ const v=inbound({...expected,lines:[expected.lines[0],extra]},{...received,lines:[received.lines[0],duplicate,replay]});
+ assert.equal(v.status,"exceptions_require_quality_review");
+ assert.equal(v.receivedUnits,15);
+ assert.equal(v.varianceUnits,15);
+ assert.ok(v.issues.some(x=>x.code==="duplicate_receipt_line"));
+ assert.ok(v.issues.some(x=>x.code==="duplicate_provider_receipt_line"));
+ assert.equal(v.stockAdded,false);
+ assert.equal(v.qualityReleased,false);
+});
