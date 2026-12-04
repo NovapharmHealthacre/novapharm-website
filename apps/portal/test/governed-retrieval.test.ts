@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 // The JS contract is intentionally server-only and has no production adapter.
 import { retrieveGovernedEvidence } from "../lib/governed-retrieval.mjs";
+
 const medicineId="medicine-"+"a".repeat(32),asOf="2026-12-04T00:00:00.000Z";
 const context={subjectId:"board-user",tenantId:"tenant-a",active:true,mfaVerified:true,purpose:"internal-research",modules:["evidence"]};
 function fixture(){

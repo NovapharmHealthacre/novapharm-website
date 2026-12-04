@@ -1,10 +1,19 @@
 // Unbound server retrieval candidate. Never use request claims as authenticated context or proof.
 import { createHash } from "node:crypto";
+
 const allowed=new Set(["medicine-search","medicine-overview","identity","evidence","observed-market","geography","market-structure","forecasts","signals","medicine-tape","supply-intelligence","regulatory-intelligence","pricing-reimbursement","tender-intelligence","portfolio","biotech-intelligence","capital-intelligence","decision-workspace","watchlists","alerts","reports","private-commercial"]);
 const id=/^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$/;
 const med=/^medicine-[a-f0-9]{32}$/;
 const sha=/^[a-f0-9]{64}$/;
 const safeId=v=>typeof v==="string"&&id.test(v);
+function hasDisallowedControlCharacter(value){
+ // Allow tabs, line feeds and carriage returns; reject the remaining C0 controls and DEL.
+ for(const character of value){
+  const code=character.charCodeAt(0);
+  if((code<32&&code!==9&&code!==10&&code!==13)||code===127)return true;
+ }
+ return false;
+}
 const canonicalTime=v=>typeof v==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(Date.parse(v)).toISOString()===v;
 const digest=row=>createHash("sha256").update(JSON.stringify([row.evidenceId,row.sourceId,row.tenantId,row.medicineId,row.module,row.observedAt,row.text])).digest("hex");
 const abstain=reason=>({contract:"npi.governed-retrieval.v1",state:"abstain",reason,citations:[],decisionAuthority:false,productionAccepted:false,modelInvoked:false});
@@ -24,7 +33,7 @@ export async function retrieveGovernedEvidence({request,sessionHandle,authority,
   if(!rows.length)return abstain("no_accepted_evidence");
   const citations=[],seen=new Set(),receipts=new Set();
   for(const row of rows){
-   if(!row||!safeId(row.evidenceId)||seen.has(row.evidenceId)||!safeId(row.sourceId)||row.tenantId!==scope.tenantId||row.medicineId!==scope.medicineId||row.module!==scope.module||row.sample!==false||row.accepted!==true||!canonicalTime(row.observedAt)||Date.parse(row.observedAt)>Date.parse(asOf)||typeof row.text!=="string"||!row.text.trim()||row.text.length>2000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(row.text)||!sha.test(row.sha256??"")||digest(row)!==row.sha256)return abstain("unverified_candidate");
+   if(!row||!safeId(row.evidenceId)||seen.has(row.evidenceId)||!safeId(row.sourceId)||row.tenantId!==scope.tenantId||row.medicineId!==scope.medicineId||row.module!==scope.module||row.sample!==false||row.accepted!==true||!canonicalTime(row.observedAt)||Date.parse(row.observedAt)>Date.parse(asOf)||typeof row.text!=="string"||!row.text.trim()||row.text.length>2000||hasDisallowedControlCharacter(row.text)||!sha.test(row.sha256??"")||digest(row)!==row.sha256)return abstain("unverified_candidate");
    const proof=await authority.verifyReceipt({...scope,evidenceId:row.evidenceId,sourceId:row.sourceId,sha256:row.sha256,asOf});
    if(!proof||!safeId(proof.receiptId)||receipts.has(proof.receiptId)||!safeId(proof.verifierId)||!safeId(proof.approverId)||proof.verifierId===proof.approverId||proof.sourceId!==row.sourceId||proof.evidenceId!==row.evidenceId||proof.sha256!==row.sha256||proof.tenantId!==scope.tenantId||proof.medicineId!==scope.medicineId||proof.module!==scope.module||proof.purpose!==scope.purpose||proof.rightsApproved!==true||proof.revoked!==false||proof.testFixture!==false||!canonicalTime(proof.verifiedAt)||!canonicalTime(proof.expiresAt)||Date.parse(proof.verifiedAt)<Date.parse(row.observedAt)||Date.parse(proof.verifiedAt)>Date.parse(asOf)||Date.parse(proof.expiresAt)<=Date.parse(asOf))return abstain("rights_or_provenance_unverified");
    seen.add(row.evidenceId);receipts.add(proof.receiptId);citations.push({evidenceId:row.evidenceId,sourceId:row.sourceId,observedAt:row.observedAt,sha256:row.sha256,receiptId:proof.receiptId,excerpt:row.text});

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadModuleEvidenceStatus } from "../lib/module-evidence-service.mjs";
 import { intelligenceWorkspaceSlugs } from "../data/intelligence-workspaces";
+import { loadModuleEvidenceStatus } from "../lib/module-evidence-service.mjs";
+
 const user={username:"board-review",accessType:"board",accessScopes:["board"],mustChangePassword:false};
 const cookieValue="session-identifier-12345."+"a".repeat(64);
 const source={sourceId:"nhsbsa.epd",licenceRecorded:true,nonSampleAcceptedRuns:2,nonSampleAcceptedRows:100,productionRightsCertified:false};
