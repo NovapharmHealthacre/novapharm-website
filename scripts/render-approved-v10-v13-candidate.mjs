@@ -11,7 +11,7 @@ const write=(file,bytes)=>{mkdirSync(dirname(file),{recursive:true});writeFileSy
 const esc=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;");
 const decode=s=>s.replaceAll("&amp;","&");
 const register=JSON.parse(readFileSync(resolve(root,"src/content/approved-v10-v13-media-register.json"),"utf8"));
-const official=new Map(register.placements.filter(p=>p.status.startsWith("official-vector-byte-verified")).map(p=>[p.alt,p.localPath]));
+const official=new Map(register.placements.filter(p=>p.status.startsWith("official-vector-byte-verified")).map(p=>[p.design+":"+p.source,p.localPath]));
 for(const item of register.local){
  const bytes=readFileSync(resolve(root,item.path));
  assert.equal(bytes.length,item.expectedBytes,item.path);
@@ -56,8 +56,8 @@ for(const ref of manifest.references){
   const media=new Map();
   // Use governed owner-authorised brand vectors, not obsolete prototype logos.
   html=html.replace(/<img\b[^>]*>/gi,tag=>{
-    const alt=tag.match(/\balt="([^"]+)"/)?.[1];
-    const path=official.get(alt);
+    const embedded=tag.match(/data:image\/[^;,]+;base64,([A-Za-z0-9+/=]+)/);
+    const path=embedded?official.get(ref.id+":embedded:"+digest(Buffer.from(embedded[1],"base64"))):null;
     if(!path)return tag;
     const registered=register.local.find(a=>a.path===path);
     assert.ok(registered&&path.endsWith(".svg"));
