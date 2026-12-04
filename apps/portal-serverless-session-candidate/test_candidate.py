@@ -103,6 +103,49 @@ class CandidateTest(unittest.TestCase):
         del row["authorityExpiresAt"]
         self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
 
+    def test_slow_storage_never_returns_expired_authority(self):
+        original = self.store.create
+        def slow_create(row):
+            original(row)
+            self.now = NOW + 15
+        self.store.create = slow_create
+        result = self.call("issue", {**self.assertion, "authorityExpiresAt": NOW+15})
+        self.assertEqual(result["statusCode"], 503)
+        self.assertNotIn(TOKEN, result["body"])
+        self.store.rows.clear()
+        self.store.create = original
+        self.now = NOW
+        self.issue()
+        original_get = self.store.get
+        def slow_get(key):
+            row = original_get(key)
+            self.now = NOW + 900
+            return row
+        self.store.get = slow_get
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+
+    def test_corrupt_persisted_scope_or_session_lifetime_denied(self):
+        self.issue()
+        row = next(iter(self.store.rows.values()))
+        original = dict(row)
+        for patch in ({"sessionKey": "wrong"}, {"issuedAt": NOW+1},
+                      {"issuedAt": NOW-1}, {"identityEvidenceId": None},
+                      {"customerAccountId": "wrong-account"}):
+            row.clear()
+            row.update(original)
+            row.update(patch)
+            self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+        row.clear()
+        row.update(original)
+        del row["customerAccountId"]
+        self.assertEqual(self.call("resolve", self.lookup)["statusCode"], 403)
+        self.store.rows.clear()
+        self.assertEqual(self.call("issue", {**self.assertion, "role": "customer",
+                         "customerAccountId": "account-a"})["statusCode"], 201)
+        row = next(iter(self.store.rows.values()))
+        row["customerAccountId"] = None
+        self.assertEqual(self.call("resolve", {**self.lookup, "role": "customer"})["statusCode"], 403)
+
     def test_revoke_and_wrong_tenant(self):
         self.issue()
         payload = {k: v for k, v in self.lookup.items() if k != "role"}

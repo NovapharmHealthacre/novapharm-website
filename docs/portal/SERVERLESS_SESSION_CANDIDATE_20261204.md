@@ -27,3 +27,6 @@ The broker now forwards the earlier of verified Entra token expiry and authorita
 
 ## Isolated OAuth nonce issuance primitive
 A separate server-only SDK adapter now generates a random 256-bit nonce, conditionally writes only its epoch-namespaced hash and browser/tenant/role scope, and rejects persistence errors and expired writes. Nonce lifetime is five minutes. This is a source candidate only: its PutItem permissions must be independently scoped to nonce keys and must not permit writes to grants. The existing grant-reader/consumer adapter is unchanged. OAuth start/callback transport, PKCE/state, secure browser binding, IAM and live production evidence remain outstanding. No resource activation, SQL change or expenditure is authorized.
+
+## Storage completion and persisted scope checks
+The isolated candidate rechecks the clock after session persistence and consistent reads, denying authority that expires during storage latency or a backwards clock change. Resolution validates the stored key, issuance timestamp, maximum lifetime, evidence identifier and role-specific customer linkage before returning identity. Regression tests exercise delayed writes/reads and malformed stored records. These are source-only safeguards; no live ingress, IAM grants, deployment or expenditure is authorized.

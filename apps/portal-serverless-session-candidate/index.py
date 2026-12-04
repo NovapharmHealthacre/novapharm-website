@@ -164,6 +164,9 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
                 expires = min(now + MAX_TTL, fields["authorityExpiresAt"])
                 _call_store(store.create, {"sessionKey": token_key(token, epoch), **fields, "state": "active",
                               "issuedAt": now, "expiresAt": expires})
+                completed_at = int(clock())
+                if not now <= completed_at < expires:
+                    return response(503, {"error": "session_service_unavailable"})
                 return response(201, {"sessionToken": token, "expiresAt": expires})
             required = {"sessionToken", "tenant", "subject", "role"} if route.endswith("/resolve") else {"sessionToken", "tenant", "subject"}
             if set(body) != required or not all(identifier(body[k]) for k in ("tenant", "subject")):
@@ -177,12 +180,20 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
             if not isinstance(role, str) or role not in ROLES:
                 return response(400, {"error": "invalid_request"})
             row = _call_store(store.get, key)
-            if (not isinstance(row, dict) or row.get("state") != "active"
+            resolved_at = int(clock())
+            if (resolved_at < now or not isinstance(row, dict) or row.get("state") != "active"
                 or row.get("tenant") != body["tenant"] or row.get("subject") != body["subject"]
                 or row.get("role") != role
                 or not stored_timestamp(row.get("expiresAt"))
                 or not stored_timestamp(row.get("authorityExpiresAt"))
-                or not now < row["expiresAt"] <= row["authorityExpiresAt"]):
+                or row.get("sessionKey") != key
+                or not stored_timestamp(row.get("issuedAt"))
+                or not row["issuedAt"] <= now
+                or not resolved_at < row["expiresAt"] <= min(row["authorityExpiresAt"], row["issuedAt"] + MAX_TTL)
+                or not identifier(row.get("identityEvidenceId"))
+                or "customerAccountId" not in row
+                or (role == "customer" and not identifier(row["customerAccountId"]))
+                or (role != "customer" and row["customerAccountId"] is not None)):
                 return response(403, {"error": "forbidden"})
             return response(200, {"tenant": row["tenant"], "subject": row["subject"],
                                   "role": row["role"], "expiresAt": int(row["expiresAt"]),
