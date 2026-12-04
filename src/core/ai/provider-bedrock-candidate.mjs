@@ -21,7 +21,9 @@ export function createNovaBedrockCandidate({
 
   return Object.freeze({
     id: "bedrock-candidate",
-    async complete({ system, prompt, sourceManifest, tier = "operational" } = {}) {
+    async complete({ system, prompt, sourceManifest, tier = "operational", verifyEgressAuthority } = {}) {
+      if (verifyEgressAuthority !== undefined && typeof verifyEgressAuthority !== "function")
+        throw fail("nova_bedrock_authority_rejected");
       const modelId = Object.hasOwn(NOVA_BEDROCK_MODELS, tier) ? NOVA_BEDROCK_MODELS[tier] : null;
       if (!modelId) throw fail("nova_bedrock_model_rejected");
       const ids = sourceManifest?.sourceIds;
@@ -47,6 +49,10 @@ export function createNovaBedrockCandidate({
             grant?.modelId !== modelId || grant?.providerRightsApproved !== true ||
             grant?.productionWriteAllowed !== false ||
             (tier === "advanced" && grant?.globalProcessingApproved !== true))
+          throw fail("nova_bedrock_authority_rejected");
+        // Revalidate the exact medicine/source-rights snapshot after provider
+        // authorization, including after ledger reservation and durable audit.
+        if (verifyEgressAuthority && await verifyEgressAuthority() !== true)
           throw fail("nova_bedrock_authority_rejected");
       };
       await check();
