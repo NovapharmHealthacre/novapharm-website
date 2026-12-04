@@ -1,5 +1,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
 function scopeRecords(source){const rows=[...source.matchAll(/\{\s*slug:\s*"([a-z-]+)",\s*title:\s*"([^"]+)",\s*group:\s*"([^"]+)",\s*state:\s*"(existing-read-only|gated)"/g)].map(m=>({slug:m[1],title:m[2],group:m[3],state:m[4]}));if(rows.length!==22||new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error("Canonical 22-workspace catalogue requires review");return rows}
+// Shared retail and secure-service links are ordinary same-origin handoffs.
+ // Keep existing cart, checkout, identity and consent implementations authoritative.
+export function integrateApprovedServiceNavigation(html){
+ const start="<!-- npx-canonical-services-start -->",end="<!-- npx-canonical-services-end -->";
+ html=html.replace(/<!-- npx-canonical-services-start -->[\s\S]*?<!-- npx-canonical-services-end -->/g,"");
+ const main=/<main\b[^>]*\bid="main"[^>]*>/;
+ if(!main.test(html))throw Error("Canonical main shell missing");
+ const nav=start+'<nav class="npx-canonical-services" aria-label="Shop and secure services"><div class="container npx-canonical-services-inner"><a href="/products/">Shop</a><a href="/products/nutraxin/bag/">Bag &amp; checkout</a><a href="/products/nutraxin/account/">My account</a><a href="/products/track/">Track an order</a><a href="https://intelligence.novapharmhealthcare.com/">Medicines Terminal sign-in</a><a href="https://portal.novapharmhealthcare.com/">Secure Portal</a></div></nav>'+end;
+ return html.replace(main,tag=>nav+"\n"+tag);
+}
 function transformApproved(html,rows,kind){const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const start="<!-- npx-approved-integration-start -->",end="<!-- npx-approved-integration-end -->";
 const css='<link rel="stylesheet" href="/assets/css/approved-home-intelligence.css">',js='<script src="/assets/js/approved-intelligence-scope.js" defer></script>';
@@ -14,7 +24,7 @@ const scope=`${start}<div class="npx-estate" data-npx-scope><div class="npx-inne
 if(isHome){const h1=/<h1\b([^>]*)>Medicine\. Where it needs to be\.?<\/h1>/i;if(h1.test(html))html=html.replace(h1,'<h1$1>Medicine. Beyond borders.</h1>');if(!html.includes("Medicine. Beyond borders."))throw Error("Homepage hero marker missing");html=html.replace(/(<section\b[^>]*class="[^"]*(?:npd-apple-hero|npd-hero-media|pharma-hero)[^"]*"[^>]*>)/,tag=>tag.includes("npx-hero")?tag:tag.replace('class="','class="npx-hero '));
 const at=html.indexOf("</section>",html.indexOf("<main"));if(at<0)throw Error("Missing homepage hero");html=html.slice(0,at+10)+scope+html.slice(at+10);
 }else if(kind==="legacy"){const marker=/<section\b[^>]*\bid="intelligence-workspaces"[^>]*>/;if(!marker.test(html))throw Error("Missing legacy workspace section");html=html.replace(marker,tag=>scope+tag);}else{const marker='<div class="directory">';if(!html.includes(marker))throw Error("Missing V7 directory");html=html.replace(marker,scope+marker);}
-return html}
+return kind==="home"||kind==="legacy"?integrateApprovedServiceNavigation(html):html}
 const rows=scopeRecords(readFileSync("apps/portal/data/intelligence-workspaces.ts","utf8"));
 for(const [path,kind] of [["index.html","home"],["technology/v7/index.html","intelligence"],["technology/index.html","legacy"]]){
  const original=readFileSync(path,"utf8");
