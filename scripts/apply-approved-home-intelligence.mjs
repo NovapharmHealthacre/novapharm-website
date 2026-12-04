@@ -20,7 +20,12 @@ function portApprovedEditorial(html,kind){
  if(kind==="home"){
   replaceExact("Qualified sourcing, regulatory readiness and controlled B2B supply-chain development for the UK pharmaceutical market.","Connecting the science of medicine with the world that needs it.");
   replaceExact("Continuity begins before a product moves.","Behind every medicine, a life.");
-  replaceExact("Three routes. One evidence standard.","The world. Within reach.");
+  const sourcingHeading=/<h2\b[^>]*\bid="sourcing-title"[^>]*>[\s\S]*?<\/h2>/;
+  if(sourcingHeading.test(html)){
+   html=html.replace(sourcingHeading,tag=>tag
+    .replace(/aria-label="[^"]*"/,'aria-label="The world. Within reach."')
+    .replace(/>[\s\S]*<\/h2>/,">The world.<br>Within reach.</h2>"));
+  }else replaceExact("Three routes. One evidence standard.","The world. Within reach.");
   replaceExact("Nineteen catalogue references. Presented as products, governed as evidence.","Health, in everyday life.");
   replaceExact("Bring the opportunity. We will start with the evidence.","Science. Access. Human possibility.");
   chapters=[
