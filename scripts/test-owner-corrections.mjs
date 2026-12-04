@@ -221,7 +221,7 @@ if (!approvedProductsCss.includes(".np-products-page .np-products-stage::after {
 if (!home.includes('<a href="https://portal.novapharmhealthcare.com/">Secure Portal</a>')) fail("Homepage Secure Portal navigation does not target the hosted customer portal");
 if (home.includes('<a href="/portal/">Secure Portal</a>')) fail("Homepage still routes Secure Portal navigation to the static holding page");
 if (!home.includes("/account-application/")) fail("Homepage no longer links to Open an account");
-if (!home.includes("Medicine. Where it needs to be")) fail("Homepage is missing the owner-approved hero title.");
+if ((home.match(/<h1\b[^>]*>Medicine\. Beyond borders\.<\/h1>/g) ?? []).length !== 1) fail("Homepage must contain exactly one owner-approved V10 hero heading.");
 if (!home.includes("A better way to understand, access and move medicine.")) fail("Homepage is missing the owner-approved Earth hero subtitle.");
 
 const contact = text("contact/index.html");
