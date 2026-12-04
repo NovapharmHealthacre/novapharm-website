@@ -25,10 +25,19 @@ test("protected studio integrates the register and historical Signals catalogue"
  const sources=read("apps/portal/data/nova-signals-research.ts");
  assert.equal((sources.match(/\bid: "/g)||[]).length,15);
 });
+function privateResearchPaths(source) {
+ const arms = [...source.matchAll(/^\s*([^\n]+)\)\s*\n\s*found_ml=true\s*\n\s*;;/gm)];
+ return new Set(arms.flatMap(arm=>arm[1].trim().split("|")));
+}
+test("private routing recognizes terminal alternatives without accepting prefix matches or public arms",()=>{
+ const paths=privateResearchPaths("  exact-one|exact-two)\n    found_ml=true\n    ;;\n  public-path)\n    found_public=true\n    ;;");
+ assert.ok(paths.has("exact-one")); assert.ok(paths.has("exact-two"));
+ assert.equal(paths.has("exact"),false); assert.equal(paths.has("public-path"),false);
+});
 test("new research paths are classified as private in both public publishers",()=>{
  for(const publisher of [".github/workflows/publish-aws-contact-production.yml",".github/workflows/dispatch-approved-aws-contact-release.yml"]){
  const source=read(publisher);
- for(const path of ["src/ai/intelligence-openai-signals.mjs","src/ai/intelligence-openai-signals-csv.mjs","src/ai/openai-signals-v3-table-registry.mjs","scripts/test-intelligence-openai-signals.mjs","scripts/test-intelligence-openai-signals-csv.mjs","scripts/data/review-openai-signals-csv.mjs","docs/intelligence/openai-signals-whisper-triton-integration-20261118.md","native/novapharm-intelligence-mobile/SignalsResearchScreen.tsx","scripts/test-unified-ai-research-register.mjs",".github/workflows/intelligence-unified-research-register.yml"]) assert.ok(source.includes(path+"|"),publisher+" missing "+path);
+ for(const path of ["src/ai/intelligence-openai-signals.mjs","src/ai/intelligence-openai-signals-csv.mjs","src/ai/openai-signals-v3-table-registry.mjs","scripts/test-intelligence-openai-signals.mjs","scripts/test-intelligence-openai-signals-csv.mjs","scripts/data/review-openai-signals-csv.mjs","docs/intelligence/openai-signals-whisper-triton-integration-20261118.md","native/novapharm-intelligence-mobile/SignalsResearchScreen.tsx","scripts/test-unified-ai-research-register.mjs",".github/workflows/intelligence-unified-research-register.yml"]) assert.ok(privateResearchPaths(source).has(path),publisher+" missing private case alternative "+path);
  assert.ok(source.includes("private_only=true"));
  }
 });
