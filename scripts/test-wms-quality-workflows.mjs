@@ -149,3 +149,18 @@ test("aggregate variance from unreceived ASN lines must remain a safe integer",(
   assert.equal(v.stockAdded,false);
   assert.equal(v.warehouseCommandIssued,false);
 });
+
+
+test("provider identity on a rejected duplicate stock key cannot be replayed against another line",()=>{
+ const extra={...expected.lines[0],sku:"ESCO-MODEL-002"};
+ const duplicate={...received.lines[0],providerLineId:"3PL-LINE-002"};
+ const replay={...duplicate,sku:extra.sku};
+ const v=inbound({...expected,lines:[expected.lines[0],extra]},{...received,lines:[received.lines[0],duplicate,replay]});
+ assert.equal(v.status,"exceptions_require_quality_review");
+ assert.equal(v.receivedUnits,15);
+ assert.equal(v.varianceUnits,15);
+ assert.ok(v.issues.some(x=>x.code==="duplicate_receipt_line"));
+ assert.ok(v.issues.some(x=>x.code==="duplicate_provider_receipt_line"));
+ assert.equal(v.stockAdded,false);
+ assert.equal(v.qualityReleased,false);
+});

@@ -56,13 +56,15 @@ export function reviewInboundReceipt({
       issue.push(flag("invalid_or_unreviewed_receipt_line","receipt"));continue;
     }
     const key=[line.ownerId,line.sku,line.batchNumber].join("|");
-    if(seen.has(key)){
-      issue.push(flag("duplicate_receipt_line",key));continue;
-    }
-    if(seenProviderLines.has(line.providerLineId)){
-      issue.push(flag("duplicate_provider_receipt_line",key));continue;
-    }
-    seen.add(key);seenProviderLines.add(line.providerLineId);
+    const duplicateKey=seen.has(key);
+    const duplicateProviderLine=seenProviderLines.has(line.providerLineId);
+    // Remember even a rejected duplicate-key row's provider identity so it
+    // cannot be replayed later against a different SKU/batch.
+    seenProviderLines.add(line.providerLineId);
+    if(duplicateKey)issue.push(flag("duplicate_receipt_line",key));
+    if(duplicateProviderLine)issue.push(flag("duplicate_provider_receipt_line",key));
+    if(duplicateKey||duplicateProviderLine)continue;
+    seen.add(key);
     if(!expectedMap.has(key))issue.push(flag("unexpected_sku_batch_or_owner",key));
     else if(line.quantityReceived!==expectedMap.get(key)){
       issue.push(flag("received_quantity_variance",key));
