@@ -139,3 +139,37 @@ test("private payment projection joins triage before review; no allocation or di
   await assert.rejects(appendRetailFulfilmentSnapshot(initial,{userId:"fixture-customer",accessScopes:["customer"]},dependencies),/scope/);
   assert.match(readFileSync("src/core/enterprise-domain-service.mjs","utf8"),/rollingWarehouseView\(await appendRetailFulfilmentSnapshot\(view, context, retailFulfilment\)\)/);
 });
+
+test("paid reconciliation is visible after the first 120 projected product lines",async()=>{
+  const {appendRetailFulfilmentSnapshot}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const items=Array.from({length:7},(_,i)=>{
+    const id="NUT-aaaaaaaa-bbbb-4ccc-8ddd-"+String(i).padStart(12,"0");
+    const needsReview=i===6;
+    const manifest={currency:"GBP",totalGrossMinor:2000,shippingGrossMinor:0,taxMinor:0,
+      lines:Array.from({length:20},(_,j)=>({sku:"NUT-UK-FIXTURE-"+j,name:"Test retail item",quantity:1,grossMinor:100}))};
+    return {pk:{S:"FULFILMENT#RETAIL"},sk:{S:"ORDER#"+id},orderId:{S:id},paymentStatus:{S:"PAID"},
+      status:{S:needsReview?"RECONCILIATION_REQUIRED":"AWAITING_WAREHOUSE_REVIEW"},
+      stockAllocated:{BOOL:false},dispatchAuthorised:{BOOL:false},manifestJson:{S:JSON.stringify(manifest)}};
+  });
+  const projected=await appendRetailFulfilmentSnapshot(sample([],{notices:[]}),
+    {userId:"fixture-employee",accessScopes:["employee"]},
+    {enabled:true,queryItemPage:async()=>({Items:items})});
+  assert.equal(projected.sections[0].rows.length,121);
+  const result=reviewWmsOperationalExceptionWorklist(projected);
+  assert.deepEqual(result.rows.map(row=>row.reference),[items[6].orderId.S]);
+  assert.equal(result.worklistTruncated,false);
+  assert.equal(result.shipmentAuthorised,false);
+  assert.equal(result.warehouseCommandIssued,false);
+});
+
+test("unexpectedly oversized paid projection remains bounded and reports truncation",async()=>{
+  const {MAX_RETAIL_FULFILMENT_ROWS}=await import("../src/core/retail-fulfilment-read-model.mjs");
+  const lines=Array.from({length:MAX_RETAIL_FULFILMENT_ROWS},()=>({status:"AWAITING_WAREHOUSE_REVIEW"}));
+  lines.push({status:"RECONCILIATION_REQUIRED",order_number:"OUTSIDE-SAMPLE"});
+  const result=reviewWmsOperationalExceptionWorklist(sample([
+    {...section("Paid retail picking queue",lines),observationState:"observed"},
+  ]));
+  assert.equal(result.rows.length,0);
+  assert.equal(result.worklistTruncated,true);
+  assert.equal(result.networkCoverageVerified,false);
+});

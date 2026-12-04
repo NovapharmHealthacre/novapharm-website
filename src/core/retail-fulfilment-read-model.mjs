@@ -1,6 +1,9 @@
 // Private, read-only retail payment projection. No allocation or dispatch authority.
 const TABLE="novapharm-production-nutraxin-payment-ledger";
 const PARTITION="FULFILMENT#RETAIL";
+const MAX_ORDERS_PER_QUERY=30;
+const MAX_LINES_PER_ORDER=20;
+export const MAX_RETAIL_FULFILMENT_ROWS=MAX_ORDERS_PER_QUERY*MAX_LINES_PER_ORDER;
 const ORDER=/^NUT-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const SKU=/^(?:NUT-UK-[A-Z0-9-]{1,80}|NP-CP-(?:[0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14}))$/;
 const money=n=>Number.isSafeInteger(n)&&n>=0;
@@ -18,7 +21,7 @@ function project(item){
     return [{order_number:id,sku:"",product:"",quantity:null,total_minor:null,status}];
   const m=JSON.parse(item.manifestJson?.S||"");
   if(m.currency!=="GBP"||!money(m.totalGrossMinor)||!money(m.shippingGrossMinor)||!money(m.taxMinor)||
-     m.taxMinor>m.totalGrossMinor||!Array.isArray(m.lines)||m.lines.length<1||m.lines.length>20)
+     m.taxMinor>m.totalGrossMinor||!Array.isArray(m.lines)||m.lines.length<1||m.lines.length>MAX_LINES_PER_ORDER)
     throw Error("Invalid manifest");
   const seen=new Set();let sum=0;
   const rows=m.lines.map(l=>{
@@ -41,8 +44,8 @@ export async function readRetailFulfilmentQueue(context,{queryItemPage,enabled=f
       KeyConditionExpression:"pk = :partition",
       ExpressionAttributeValues:{":partition":{S:PARTITION}},
       ProjectionExpression:"pk,sk,orderId,paymentStatus,#s,stockAllocated,dispatchAuthorised,manifestJson",
-      ExpressionAttributeNames:{"#s":"status"},ConsistentRead:true,Limit:30});
-    if(!Array.isArray(page?.Items)||page.Items.length>30)throw Error("Invalid response");
+      ExpressionAttributeNames:{"#s":"status"},ConsistentRead:true,Limit:MAX_ORDERS_PER_QUERY});
+    if(!Array.isArray(page?.Items)||page.Items.length>MAX_ORDERS_PER_QUERY)throw Error("Invalid response");
     const seen=new Set(),rows=[];
     for(const item of page.Items){
       if(seen.has(item.sk?.S))throw Error("Duplicate order");

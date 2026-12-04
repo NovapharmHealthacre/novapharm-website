@@ -6,6 +6,11 @@
  * It only helps an employee review bounded records already visible under
  * employee.warehouse RBAC. Absence of recorded signals is NOT clearance.
  */
+import { MAX_RETAIL_FULFILMENT_ROWS } from "./retail-fulfilment-read-model.mjs";
+
+const WORKLIST_LIMIT = 120;
+const PAID_RETAIL_SOURCE = "Paid retail picking queue";
+const scanLimit = (name) => name === PAID_RETAIL_SOURCE ? MAX_RETAIL_FULFILMENT_ROWS : WORKLIST_LIMIT;
 const SOURCES = Object.freeze([
   "Warehouse exception review",
   "Receiving and purchasing evidence",
@@ -52,7 +57,7 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
     const src = byTitle.get(name);
     if (!src || !Array.isArray(src.rows)) { missing.push(name); return; }
     // Never allow an unexpectedly unbounded external record feed into this view.
-    for (const [index, item] of src.rows.slice(0, 120).entries()) {
+    for (const [index, item] of src.rows.slice(0, scanLimit(name)).entries()) {
       if (isObject(item)) review(item, index);
     }
   }
@@ -143,14 +148,15 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
 
   rows.sort((a, b) => priorities[a.priority] - priorities[b.priority] ||
     a.domain.localeCompare(b.domain) || a.observationKey.localeCompare(b.observationKey));
-  const limited = paidSource?.sampleTruncated === true || rows.length > 120 || [...byTitle.values()].some((s) => isObject(s) && Array.isArray(s.rows) && s.rows.length > 120);
+  const limited = paidSource?.sampleTruncated === true || rows.length > WORKLIST_LIMIT ||
+    [...byTitle].some(([name, source]) => Array.isArray(source.rows) && source.rows.length > scanLimit(name));
   return Object.freeze({
     status: "bounded_application_observations",
     reasons: Object.freeze([
       "all_signals_require_independent_source_and_operational_validation",
       "zero_recorded_signals_does_not_prove_network_healthy",
     ]),
-    rows: Object.freeze(rows.slice(0, 120)),
+    rows: Object.freeze(rows.slice(0, WORKLIST_LIMIT)),
     missingSources: Object.freeze(missing),
     observedSignals: rows.length,
     sampleLimited: true,
