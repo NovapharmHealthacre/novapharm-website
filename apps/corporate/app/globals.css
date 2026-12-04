@@ -217,7 +217,7 @@ small { font-size: 0.78rem; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 35px; color: var(--muted); font-size: .76rem; }
 /* Every breadcrumb link is a real mobile touch target, including the Home link. */
 .breadcrumbs span { display: flex; align-items: center; gap: 9px; }
-.breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px; color: var(--navy); }
+.breadcrumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-inline-size: 44px; padding-inline: 6px; scroll-margin-block-start: calc(var(--header) + 12px); color: var(--navy); }
 .breadcrumbs i { font-style: normal; }
 
 .narrative-grid { display: grid; grid-template-columns: minmax(250px, .72fr) 1.28fr; gap: 100px; }
