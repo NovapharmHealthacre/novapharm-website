@@ -1,0 +1,342 @@
+{
+  "schema": "novapharm-v10-v13-media-audit-v1",
+  "auditedRef": "96fd98ac206f9c9fd0f82ef2ce842a64dfbf6f80",
+  "date": "2026-12-04",
+  "productionEligible": false,
+  "local": [
+    {
+      "path": "assets/brand/novapharm-healthcare-logo.svg",
+      "bytes": 11195,
+      "sha256": "74c0fb2eb213242eb88a71dfd8cc1af068c8632696e08ec98aaf90f2cda63f82",
+      "inventorySha256": "74c0fb2eb213242eb88a71dfd8cc1af068c8632696e08ec98aaf90f2cda63f82",
+      "byteParity": true,
+      "licence": "owner-authorised NovaPharm Healthcare identity use",
+      "reviewStatus": "approved",
+      "productionRouteApproval": "registered-owner-authorized-brand"
+    },
+    {
+      "path": "assets/brand/novapharm-distribution-logo.svg",
+      "bytes": 11121,
+      "sha256": "28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3",
+      "inventorySha256": "28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3",
+      "byteParity": true,
+      "licence": "Owner-authorised NovaPharm Distribution brand identity use; source rights controlled by NovaPharm Healthcare Ltd",
+      "reviewStatus": "Owner-directed official Distribution tab integration, 14 November 2026",
+      "productionRouteApproval": "registered-owner-authorized-brand"
+    },
+    {
+      "path": "assets/brand/novapharm-intelligence-logo.svg",
+      "bytes": 4127,
+      "sha256": "8fa70018b05d1bc51b1c114a917ae94f68b77ee2ed65350da341aa23040d860e",
+      "inventorySha256": "8fa70018b05d1bc51b1c114a917ae94f68b77ee2ed65350da341aa23040d860e",
+      "byteParity": true,
+      "licence": "Owner-authorised NovaPharm identity use; owner archive and source rights remain governed",
+      "reviewStatus": "owner-approved-byte-exact-vector-source",
+      "productionRouteApproval": "registered-owner-authorized-brand"
+    },
+    {
+      "path": "assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
+      "bytes": 347111,
+      "sha256": "33bed6415c20d5216f2817bdefae2045a8b4f67948367b77fed8b290890762ff",
+      "inventorySha256": "33bed6415c20d5216f2817bdefae2045a8b4f67948367b77fed8b290890762ff",
+      "byteParity": true,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "productionRouteApproval": "existing-product-candidate-rights-confirmation-required"
+    },
+    {
+      "path": "assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
+      "bytes": 354100,
+      "sha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
+      "inventorySha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
+      "byteParity": true,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "productionRouteApproval": "existing-product-candidate-rights-confirmation-required"
+    },
+    {
+      "path": "assets/media/products/nutraxin/collagen-gold-30-tablets.png",
+      "bytes": 535898,
+      "sha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
+      "inventorySha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
+      "byteParity": true,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "productionRouteApproval": "existing-product-candidate-rights-confirmation-required"
+    }
+  ],
+  "embedded": [
+    {
+      "sha256": "53c2192f32c9a12263c81a3ea5ee7911971a4baf6b3839396d97f2e0b4fd2f55",
+      "bytes": 155645,
+      "format": "png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Healthcare"
+        },
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Healthcare"
+        }
+      ],
+      "reviewStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT"
+    },
+    {
+      "sha256": "03caab236c67d07d1d8fa63450c1fb2d816e25d45582a96ae546a003b3235267",
+      "bytes": 164028,
+      "format": "png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Distribution"
+        }
+      ],
+      "reviewStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT"
+    },
+    {
+      "sha256": "8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
+      "bytes": 3101,
+      "format": "svg+xml",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Intelligence"
+        },
+        {
+          "design": "intelligence-v13",
+          "alt": "NovaPharm Intelligence"
+        }
+      ],
+      "reviewStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT"
+    },
+    {
+      "sha256": "52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
+      "bytes": 259453,
+      "format": "png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Innovation Technology"
+        },
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Innovation Technology"
+        }
+      ],
+      "reviewStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT"
+    },
+    {
+      "sha256": "aa155ceae9299ea1777c5d1b25ee45620833eb7680cc560306d12ea17f636f8d",
+      "bytes": 3101,
+      "format": "svg+xml",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "NovaPharm Intelligence"
+        }
+      ],
+      "reviewStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT"
+    },
+    {
+      "sha256": "7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
+      "bytes": 273477,
+      "format": "jpeg",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Atlas satellite image"
+        },
+        {
+          "design": "intelligence-v13",
+          "alt": "NASA Blue Marble Earth observation imagery"
+        },
+        {
+          "design": "intelligence-v13",
+          "alt": "Atlas satellite image"
+        }
+      ],
+      "reviewStatus": "NASA-labelled-reference-exact-source-credit-and-approval-pending",
+      "rightsSource": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    }
+  ],
+  "remote": [
+    {
+      "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Healthcare professional in a clinical setting"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Healthcare professionals in a care setting"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "International shipping port viewed from above"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Scientist working with a microscope"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Representative research photograph"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Representative research photograph"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Representative research photograph"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
+      "rightsSource": "https://unsplash.com/license",
+      "releasePolicy": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+    },
+    {
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Nutraxin Vitamin D3"
+        }
+      ],
+      "localPath": "assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
+      "sha256": "33bed6415c20d5216f2817bdefae2045a8b4f67948367b77fed8b290890762ff",
+      "reviewStatus": "exact repository bytes; route rights confirmation pending"
+    },
+    {
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Nutraxin Vitamin C"
+        }
+      ],
+      "localPath": "assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
+      "sha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
+      "reviewStatus": "exact repository bytes; route rights confirmation pending"
+    },
+    {
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
+      "uses": [
+        {
+          "design": "homepage-v10",
+          "alt": "Nutraxin Collagen Gold"
+        }
+      ],
+      "localPath": "assets/media/products/nutraxin/collagen-gold-30-tablets.png",
+      "sha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
+      "reviewStatus": "exact repository bytes; route rights confirmation pending"
+    },
+    {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+      "uses": [
+        {
+          "design": "intelligence-v13",
+          "alt": "Dilution refrigerator at the London Centre for Nanotechnology"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "pending",
+      "rightsSource": "https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg",
+      "license": "CC BY 2.0",
+      "credit": "UCL Mathematical & Physical Sciences / Pavlos Apostolidis; link licence and disclose modifications"
+    },
+    {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+      "uses": [
+        {
+          "design": "intelligence-v13",
+          "alt": "Multiphoton fluorescence microscopy of HeLa cells"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "exact file licence and credit not verified",
+      "rightsSource": "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg"
+    },
+    {
+      "source": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
+      "uses": [
+        {
+          "design": "intelligence-v13",
+          "alt": "James Webb Space Telescope Pillars of Creation infrared composite"
+        }
+      ],
+      "localPath": null,
+      "sha256": null,
+      "reviewStatus": "official credit established; exact rendition bytes and third-party usage review pending",
+      "rightsSource": "https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/",
+      "credit": "NASA, ESA, CSA, STScI; Joseph DePasquale, Anton Koekemoer, Alyssa Pagan (STScI)"
+    }
+  ],
+  "independentApprovalRequired": true
+}
