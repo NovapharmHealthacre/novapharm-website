@@ -48,3 +48,4 @@ await import("./test-nova-bedrock-candidate.mjs");
 await import("./test-nova-dynamo-budget-ledger.mjs");
 await import("./test-nova-runtime-atlas.mjs");
 await import("./test-nova-private-bindings.mjs");
+await import("./test-nova-external-authority.mjs");

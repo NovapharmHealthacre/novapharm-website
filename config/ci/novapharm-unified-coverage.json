@@ -201,13 +201,15 @@
         "src/core/ai/provider-bedrock-candidate.mjs",
         "src/data/nova-atlas-retrieval.mjs",
         "integrations/nova-bedrock-runtime/sdk.mjs",
-        "src/core/ai/nova-governed-medicine-answer.mjs"
+        "src/core/ai/nova-governed-medicine-answer.mjs",
+        "src/core/ai/nova-external-authority.mjs"
       ],
       "tests": [
         "scripts/test-nova-bedrock-candidate.mjs",
         "scripts/test-nova-dynamo-budget-ledger.mjs",
         "scripts/test-nova-private-bindings.mjs",
-        "scripts/test-nova-runtime-atlas.mjs"
+        "scripts/test-nova-runtime-atlas.mjs",
+        "scripts/test-nova-external-authority.mjs"
       ]
     },
     "agi-alignment-ml-and-quantum-research": {
