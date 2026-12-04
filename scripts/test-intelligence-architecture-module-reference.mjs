@@ -32,3 +32,20 @@ test('preview surfaces contain all reviewed example identities and invoke the bo
  assert.ok(read('native/novapharm-intelligence-ios/App/NovaRootView.swift').includes('if module.area == .intelligence { WorkspaceFunctionalReferenceView(slug:module.slug) }'));
  assert.ok(read('native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaResearchActivity.kt').includes('WorkspaceFunctionalReferenceScreen.create'));
 });
+
+
+test('web workspace results remain bound to the module that produced them',()=>{
+ const web=read('apps/portal/components/module-functional-reference.tsx');
+ assert.ok(web.includes('const ran = run?.slug === slug;'));
+ assert.ok(web.includes('const result = run?.slug === slug ? run.result : null;'));
+ assert.ok(web.includes('setRun({slug,result:evaluateWorkspaceReference('));
+});
+test('all 22 reference modules can execute together without leaking state',async()=>{
+ const samples=fixture.modules.map(m=>fixture.cases.find(c=>c.slug===m.slug&&c.expected!==null));
+ assert.equal(samples.length,22);
+ const results=await Promise.all(samples.map(async c=>evaluateWorkspaceReference(c.slug,[...c.values],fixture.mode)));
+ assert.deepEqual(results,samples.map(c=>c.expected));
+ for(const c of [...samples].reverse()) assert.equal(evaluateWorkspaceReference(c.slug,c.values,'live'),null);
+ const repeated=await Promise.all([...samples].reverse().map(async c=>evaluateWorkspaceReference(c.slug,[...c.values],fixture.mode)));
+ assert.deepEqual(repeated,[...results].reverse());
+});
