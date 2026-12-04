@@ -21,3 +21,14 @@ test('native test cases remain exact copies of reviewed golden values',()=>{
 });
 
 test('sparse arrays and invalid numeric input are denied',()=>{for(const slug of fixture.modules.map(x=>x.slug)){assert.equal(evaluateWorkspaceReference(slug,Array(3),'synthetic-offline'),null);assert.equal(evaluateWorkspaceReference(slug,[1,undefined,3],'synthetic-offline'),null);assert.equal(evaluateWorkspaceReference(slug,[1,Infinity,3],'synthetic-offline'),null);}});
+
+test('preview surfaces contain all reviewed example identities and invoke the bounded reference',()=>{
+ const web=read('apps/portal/components/module-functional-reference.tsx'), ios=read('native/novapharm-intelligence-ios/App/WorkspaceFunctionalReferenceView.swift'),android=read('native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/WorkspaceFunctionalReferenceScreen.kt');
+ const samples=fixture.modules.map(m=>({slug:m.slug,inputs:m.inputs,values:fixture.cases.find(c=>c.slug===m.slug&&c.expected!==null).values}));
+ assert.ok(web.includes(JSON.stringify(samples)));
+ for(const sample of samples){assert.ok(ios.includes(JSON.stringify(sample.slug)+': .init(fields:['+sample.inputs.map(JSON.stringify).join(',')+'],values:['+sample.values.join(',')+'])'));assert.ok(android.includes('Example('+JSON.stringify(sample.slug)+',listOf('+sample.inputs.map(JSON.stringify).join(',')+'),listOf('+sample.values.map(v=>v+'L').join(',')+'))'));}
+ assert.ok(web.includes('evaluateWorkspaceReference(slug,[...sample.values],"synthetic-offline")'));assert.ok(ios.includes('WorkspaceFunctionalReference.evaluate(slug,sample.values,mode:"synthetic-offline")'));assert.ok(android.includes('WorkspaceFunctionalReference.evaluate(sample.slug,sample.values,"synthetic-offline")'));
+ assert.ok(read('apps/portal/components/medicines-intelligence.tsx').includes('intelligenceWorkspaceBySlug.has(current) ? <ModuleFunctionalReference'));
+ assert.ok(read('native/novapharm-intelligence-ios/App/NovaRootView.swift').includes('if module.area == .intelligence { WorkspaceFunctionalReferenceView(slug:module.slug) }'));
+ assert.ok(read('native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaResearchActivity.kt').includes('WorkspaceFunctionalReferenceScreen.create'));
+});
