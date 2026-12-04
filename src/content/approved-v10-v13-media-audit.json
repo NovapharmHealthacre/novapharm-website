@@ -63,6 +63,16 @@
       "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
       "reviewStatus": "approved_for_pr_candidate_owner_review",
       "productionRouteApproval": "existing-product-candidate-rights-confirmation-required"
+    },
+    {
+      "path": "assets/brand/novapharm-intelligence-logo-reverse.svg",
+      "bytes": 4120,
+      "sha256": "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f",
+      "licence": "Owner-authorised NovaPharm identity use; owner archive and source rights remain governed",
+      "inventorySha256": "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f",
+      "byteParity": true,
+      "reviewStatus": "owner-approved-byte-exact-vector-source",
+      "productionRouteApproval": "registered-owner-authorized-brand; contrast acceptance pending"
     }
   ],
   "embedded": [
