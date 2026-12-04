@@ -41,3 +41,19 @@ test("default off, same signing key and missing or unsafe HTTPS configuration de
   assert.throws(()=>createNovaAuthorityHttpsTransport({enabled:true,ca:"mock",cert:"mock",key:"mock",
     receiptUrl:"http://example.com/sign",revocationUrl:"https://example.com/revoke"}),/denied/);
 });
+
+
+test("external revocation stays bound to the original scope across asynchronous transport",async()=>{
+  const mutableScope={...scope};
+  const service=createNovaExternalAuthority({...config,transport:async(kind,q)=>{
+    mutableScope.workspaceId="other-workspace";
+    return signed(q,{workspaceId:mutableScope.workspaceId});
+  }});
+  assert.equal(await service.checkCurrent(mutableScope),false);
+  const originalScope={...scope};
+  const good=createNovaExternalAuthority({...config,transport:async(kind,q)=>{
+    originalScope.workspaceId="other-workspace";
+    return signed(q);
+  }});
+  assert.equal(await good.checkCurrent(originalScope),true);
+});
