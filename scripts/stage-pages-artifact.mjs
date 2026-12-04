@@ -371,12 +371,14 @@ try {
 }
 
 // Fail closed if an older Next.js or root-static build would overwrite the
-// owner-approved Earth homepage and the 19 restored, sellable-by-policy-only
+// owner-approved V10 homepage candidate and the 19 restored, sellable-by-policy-only
 // Nutraxin public pages. A git merge alone is not proof of an approved Pages build.
 const restoredHomeHtml = readFileSync(join(output, "index.html"), "utf8");
 for (const approvedMarker of [
   "/assets/media/home/earth-reference-1400.jpg",
-  "Medicine. Where it needs to be.",
+  '<h1 id="home-title">Medicine. Beyond borders.</h1>',
+  'class="npx-hero npd-apple-hero nph-earth-hero"',
+  "/assets/css/approved-home-intelligence.css",
   "Better access begins with better decisions.",
   "Specialist medicines.",
   "Thoughtfully selected.",

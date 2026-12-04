@@ -67,8 +67,9 @@ assert.match(bundleCss, /Source: homepage-editorial.css/, "homepage styles must 
 
 const home = text("index.html");
 assert.match(home, /<main id="main" class="npd-main npd-home npd-apple-home" lang="en-GB" data-np-untranslated>/, "Published homepage must retain the approved main landmark with an explicit English-language boundary");
-assert.match(home, /<h1(?:\s+[^>]*)?>Medicine\. Where it needs to be\.<\/h1>/, "homepage preserves the approved semantic hero headline");
-assert.match(home, /class="npd-apple-hero nph-earth-hero"/, "approved Earth-horizon hero layout");
+assert.match(home, /<h1 id="home-title">Medicine\. Beyond borders\.<\/h1>/, "homepage preserves the exact approved V10 semantic hero headline");
+assert.equal((home.match(/<h1\b/g) ?? []).length, 1, "homepage must expose exactly one semantic H1");
+assert.match(home, /class="npx-hero npd-apple-hero nph-earth-hero"/, "approved V10 continuous photographic hero retains the existing layout contract");
 assert.match(home, /class="nph-earth-hero-landscape"/, "approved morning-Earth image placement");
 assert.match(home, /earth-reference-1400\.jpg/, "approved high-resolution morning Earth image remains present");
 assert.match(home, /Three routes\.<br>One evidence standard\./);
