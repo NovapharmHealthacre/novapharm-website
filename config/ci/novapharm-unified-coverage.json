@@ -197,7 +197,9 @@
         "src/core/ai/nova-private-bindings.mjs",
         "src/core/ai/nova-signed-authority.mjs",
         "src/core/ai/provider-bedrock-candidate.mjs",
-        "src/data/nova-atlas-retrieval.mjs"
+        "src/data/nova-atlas-retrieval.mjs",
+        "integrations/nova-bedrock-runtime/sdk.mjs",
+        "src/core/ai/nova-governed-medicine-answer.mjs"
       ],
       "tests": [
         "scripts/test-nova-bedrock-candidate.mjs",

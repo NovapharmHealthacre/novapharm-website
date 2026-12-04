@@ -46,6 +46,6 @@ export function createNovaBedrockRuntime({
 // dynamic import is only reached after explicit activation by the trusted root.
 export async function loadNovaBedrockRuntime(options = {}) {
   if (options.enabled !== true) throw deny("nova_runtime_disabled");
-  const sdk = await import("@aws-sdk/client-bedrock-runtime");
+  const sdk = await import("../../../integrations/nova-bedrock-runtime/sdk.mjs");
   return createNovaBedrockRuntime({ ...options, sdk });
 }

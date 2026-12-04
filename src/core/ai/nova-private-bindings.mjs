@@ -1,3 +1,4 @@
+import { answerGovernedBedrockMedicineQuestion } from "./nova-governed-medicine-answer.mjs";
 import { createNovaAuthorityVerifier, novaAuthoritySubject } from "./nova-signed-authority.mjs";
 import { createNovaDurableAudit } from "./nova-durable-audit.mjs";
 import { createNovaBedrockRuntime } from "./nova-bedrock-runtime.mjs";
@@ -6,10 +7,10 @@ const deny=()=>Object.assign(new Error("NOVA private binding denied"),{code:"nov
 // Trusted server composition, not an HTTP handler. No credentials are read
 // from a request. External authority service signs each scoped subject.
 export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,checkCurrent,fetchReceipt,
-  sdk,dynamoClient,ledgerTable,budgetKey,auditTable,evidenceCollection,rightsCollection,verifyInputTokenBound,clock=Date.now}={}) {
+  sdk,dynamoClient,ledgerTable,budgetKey,auditTable,evidenceCollection,rightsCollection,verifyInputTokenBound,recordAnswerAudit,recordAnswerMetric,clock=Date.now}={}) {
   if(enabled!==true||identity?.verified!==true||identity?.mfaVerified!==true||
       !Array.isArray(identity.accessScopes)||!identity.accessScopes.some(s=>["board","admin","intelligence:research"].includes(s))||
-      typeof fetchReceipt!=="function"||ledgerTable===auditTable)throw deny();
+      [fetchReceipt,recordAnswerAudit,recordAnswerMetric].some(f=>typeof f!=="function")||ledgerTable===auditTable)throw deny();
   const {principalId,workspaceId,sessionRevision}=identity;
   const verifyReceipt=createNovaAuthorityVerifier({enabled:true,publicKeyPem,principalId,workspaceId,sessionRevision,checkCurrent,clock});
   async function approved(purpose,value) {
@@ -34,6 +35,15 @@ export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,c
       return {approved:true,dataClass:"public-nonpersonal",modelId:request.modelId,
         providerRightsApproved:true,productionWriteAllowed:false,globalProcessingApproved:false};
     }});
-  // Deliberately no customer route or change to the existing OpenAI gateway.
-  return Object.freeze({atlas,bedrock,close:bedrock.close,productionCertified:false});
+  // Only expose bounded question execution. Never expose raw provider or
+  // collection handles to an untrusted caller, even on the private estate.
+  const authority=Object.freeze({verified:true,mfaVerified:true,principalId,workspaceId,
+    authorityRevision:sessionRevision,accessScopes:Object.freeze([...identity.accessScopes])});
+  const answerMedicineQuestion=({medicineId,question}={})=>answerGovernedBedrockMedicineQuestion({
+    authority,medicineId,question,loadAcceptedEvidence:atlas.loadAcceptedEvidence,
+    resolveSourceRight:atlas.resolveSourceRight,
+    verifyCurrentAuthority:snapshot=>approved("nova-medicine-authority",snapshot),
+    recordAudit:recordAnswerAudit,recordMetric:recordAnswerMetric,provider:bedrock,clock
+  });
+  return Object.freeze({answerMedicineQuestion,close:bedrock.close,productionCertified:false});
 }
