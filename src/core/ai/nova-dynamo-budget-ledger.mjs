@@ -58,10 +58,10 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
       const reservationId = request.id;
       await client.send(new TransactWriteItemsCommand({ TransactItems: [
         { Update: { TableName: tableName, Key: { pk: S(budgetPk) },
-          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires > :now AND #remaining >= :amount",
+          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires = :expiry AND #expires > :now AND #remaining >= :amount AND #model = :model AND #maxIn = :maxIn AND #maxOut = :maxOut AND #inRate = :inRate AND #outRate = :outRate",
           UpdateExpression: "SET #remaining = #remaining - :amount",
-          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros" },
-          ExpressionAttributeValues: { ":rev": S(revision), ":yes": { BOOL: true }, ":now": N(t), ":amount": N(amount) } } },
+          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros", "#model": "modelId", "#maxIn": "maxInputTokens", "#maxOut": "maxOutputTokens", "#inRate": "inputMicrosPerToken", "#outRate": "outputMicrosPerToken" },
+          ExpressionAttributeValues: { ":rev": S(revision), ":yes": { BOOL: true }, ":now": N(t), ":amount": N(amount), ":expiry": N(expires), ":model": S(request.modelId), ":maxIn": N(maxInput), ":maxOut": N(maxOutput), ":inRate": N(inputRate), ":outRate": N(outputRate) } } },
         { Put: { TableName: tableName, ConditionExpression: "attribute_not_exists(pk)",
           Item: { pk: S("reservation:" + reservationId), budgetPk: S(budgetPk), revision: S(revision),
             modelId: S(request.modelId), state: S("held"), amount: N(amount), maxInput: N(maxInput),
@@ -99,11 +99,13 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
           ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros" },
           ExpressionAttributeValues: { ":rev": row.revision, ":yes": { BOOL: true }, ":now": N(t), ":refund": N(held - actual) } } },
         { Update: { TableName: tableName, Key: { pk: S(pk) },
-          ConditionExpression: "#state = :held AND #amount = :amount AND #rev = :rev",
+          ConditionExpression: "#state = :held AND #amount = :amount AND #rev = :rev AND #budgetPk = :budgetPk AND #model = :model AND #maxIn = :maxIn AND #maxOut = :maxOut AND #inRate = :inRate AND #outRate = :outRate",
           UpdateExpression: "SET #state = :settled, actual = :actual, inputTokens = :input, outputTokens = :output, settledAt = :now",
-          ExpressionAttributeNames: { "#state": "state", "#amount": "amount", "#rev": "revision" },
+          ExpressionAttributeNames: { "#state": "state", "#amount": "amount", "#rev": "revision", "#budgetPk": "budgetPk", "#model": "modelId", "#maxIn": "maxInput", "#maxOut": "maxOutput", "#inRate": "inputRate", "#outRate": "outputRate" },
           ExpressionAttributeValues: { ":held": S("held"), ":settled": S("settled"), ":amount": N(held), ":rev": row.revision,
-            ":actual": N(actual), ":input": N(event.inputTokens), ":output": N(event.outputTokens), ":now": N(t) } } }
+            ":actual": N(actual), ":input": N(event.inputTokens), ":output": N(event.outputTokens), ":now": N(t),
+            ":budgetPk": S(budgetPk), ":model": S(event.modelId), ":maxIn": N(maxInput), ":maxOut": N(maxOutput),
+            ":inRate": row.inputRate, ":outRate": row.outputRate } } }
       ] }));
       return { committed: true };
     }
