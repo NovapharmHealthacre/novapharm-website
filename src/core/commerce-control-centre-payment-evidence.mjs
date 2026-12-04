@@ -6,6 +6,9 @@ export function reconcilePaymentEvidence(snapshot) {
   const validRef=s=>typeof s==="string"&&/^NUT-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
   const validIntent=s=>typeof s==="string"&&/^pi_[A-Za-z0-9_]+$/.test(s);
   const validSession=s=>typeof s==="string"&&/^cs_[A-Za-z0-9_]+$/.test(s);
+  // Reject provider schema drift rather than treating unknown states as unpaid.
+  const intentStatuses=new Set(["requires_payment_method","requires_confirmation","requires_action","processing","requires_capture","canceled","succeeded"]);
+  const sessionStatuses=new Set(["paid","unpaid","no_payment_required"]);
   if(!snapshot||typeof snapshot.observedAt!=="string"||
      !Array.isArray(snapshot.intents)||!Array.isArray(snapshot.sessions)||!Array.isArray(snapshot.orders))return invalid();
   const complete=snapshot.intentsComplete===true&&snapshot.sessionsComplete===true&&snapshot.ordersComplete===true;
@@ -13,14 +16,17 @@ export function reconcilePaymentEvidence(snapshot) {
   if(!complete)return empty;
   const intents=snapshot.intents,sessions=snapshot.sessions,orders=snapshot.orders;
   const unique=(rows,key)=>new Set(rows.map(r=>r[key])).size===rows.length;
-  if(intents.some(r=>!r||!validIntent(r.id)||typeof r.status!=="string"||typeof r.currency!=="string"||!safe(r.amountReceivedMinor))||
-     sessions.some(r=>!r||!validSession(r.id)||typeof r.paymentStatus!=="string"||
+  if(intents.some(r=>!r||!validIntent(r.id)||!intentStatuses.has(r.status)||typeof r.currency!=="string"||!safe(r.amountReceivedMinor))||
+     sessions.some(r=>!r||!validSession(r.id)||!sessionStatuses.has(r.paymentStatus)||
        (r.paymentStatus==="paid"&&(!validIntent(r.intentId)||!safe(r.totalMinor)||typeof r.currency!=="string")))||
      orders.some(r=>!r||!validRef(r.orderId)||typeof r.status!=="string"||
        typeof r.currency!=="string"||!safe(r.totalMinor)||!safe(r.shippingMinor)||r.shippingMinor>r.totalMinor)||
      !unique(intents,"id")||!unique(sessions,"id")||!unique(orders,"orderId"))return invalid();
   // The initial adapter covers GBP Nutraxin-ledger settlement only. Other paid
   // currencies or commerce namespaces must remain unresolved, not omitted.
+  // Received funds outside a succeeded intent need separate settlement evidence.
+  // This adapter cannot reconcile partial capture or other non-final receipts.
+  if(intents.some(r=>r.status!=="succeeded"&&r.amountReceivedMinor>0))return invalid();
   const paid=intents.filter(r=>r.status==="succeeded");
   if(paid.some(r=>r.currency.toLowerCase()!=="gbp"||r.amountReceivedMinor===0))return invalid();
   const paidSessions=sessions.filter(r=>r.paymentStatus==="paid");

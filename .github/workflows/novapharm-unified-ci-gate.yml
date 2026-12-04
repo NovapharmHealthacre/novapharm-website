@@ -70,6 +70,7 @@ jobs:
           node scripts/test-commerce-control-centre-evidence.mjs
           node scripts/test-commerce-control-centre-board.mjs
           node scripts/test-commerce-control-centre-payment-evidence.mjs
+          node --test scripts/test-commerce-control-centre-provider.mjs
       - name: Verify inventory preflight synthetic acceptance (offline)
         shell: bash
         env:
