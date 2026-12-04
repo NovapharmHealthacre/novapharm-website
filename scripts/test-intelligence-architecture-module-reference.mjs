@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {evaluateWorkspaceReference} from '../src/core/intelligence-module-functional-reference.mjs';
+import {evaluateWorkspaceReference,evaluateWorkspaceBatch} from '../src/core/intelligence-module-functional-reference.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixture=JSON.parse(read('docs/intelligence/module-functional-reference-v1.json'));
 test('all 22 canonical module operations agree with golden fixtures',()=>{
@@ -48,4 +48,28 @@ test('all 22 reference modules can execute together without leaking state',async
  for(const c of [...samples].reverse()) assert.equal(evaluateWorkspaceReference(c.slug,c.values,'live'),null);
  const repeated=await Promise.all([...samples].reverse().map(async c=>evaluateWorkspaceReference(c.slug,[...c.values],fixture.mode)));
  assert.deepEqual(repeated,[...results].reverse());
+});
+
+test("complete batch evaluates all 22 from one synthetic snapshot in canonical order",()=>{
+ const entries=fixture.modules.map(m=>({slug:m.slug,values:[...fixture.cases.find(c=>c.slug===m.slug&&c.expected!==null).values]}));
+ const result=evaluateWorkspaceBatch([...entries].reverse(),fixture.mode);
+ assert.equal(result.evaluated,22);assert.equal(result.rejected,0);
+ assert.equal(result.productionAccepted,false);assert.equal(result.decisionAuthority,false);
+ assert.deepEqual(result.modules.map(m=>m.slug),fixture.modules.map(m=>m.slug));
+ for(const m of result.modules)assert.equal(m.value,evaluateWorkspaceReference(m.slug,entries.find(e=>e.slug===m.slug).values,fixture.mode));
+ assert.ok(Object.isFrozen(result));assert.ok(Object.isFrozen(result.modules));assert.ok(result.modules.every(Object.isFrozen));
+ entries[0].values[0]=-1;
+ const invalid=evaluateWorkspaceBatch(entries,fixture.mode);
+ assert.equal(invalid.evaluated,21);assert.equal(invalid.rejected,1);assert.equal(invalid.modules[0].value,null);
+ assert.equal(result.modules[0].status,"evaluated");
+ assert.equal(evaluateWorkspaceBatch(entries,"live"),null);
+ assert.equal(evaluateWorkspaceBatch(entries.slice(1),fixture.mode),null);
+ assert.equal(evaluateWorkspaceBatch([...entries.slice(1),entries[1]],fixture.mode),null);
+ assert.equal(evaluateWorkspaceBatch([{slug:"unknown",values:[1,2,3]},...entries.slice(1)],fixture.mode),null);
+ assert.equal(evaluateWorkspaceBatch(Array(22),fixture.mode),null);
+});
+test("web exposes one complete synthetic batch without live activation",()=>{
+ const web=read('apps/portal/components/module-functional-reference.tsx');
+ assert.ok(web.includes('evaluateWorkspaceBatch(samples,"synthetic-offline")'));
+ assert.ok(web.includes('No production acceptance.'));
 });
