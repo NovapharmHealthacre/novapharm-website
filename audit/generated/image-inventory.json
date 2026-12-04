@@ -3395,8 +3395,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 9,
-      "referenceCount": 24,
+      "usageCount": 11,
+      "referenceCount": 29,
       "usageFiles": [
         ".github/workflows/publish-aws-contact-production.yml",
         "about/index.html",
@@ -3406,6 +3406,8 @@
         "scripts/apply-global-distribution-foundation.mjs",
         "scripts/test-global-distribution-foundation.mjs",
         "scripts/validate-module-media-sanity.mjs",
+        "src/content/oncology-v3/approved-review.html.txt",
+        "src/content/oncology-v3/media-register.json",
         "src/content/our-story.mjs"
       ],
       "exactDuplicateGroup": null,
@@ -7316,8 +7318,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 10,
-      "referenceCount": 24,
+      "usageCount": 11,
+      "referenceCount": 25,
       "usageFiles": [
         ".github/workflows/pages-live-publish.yml",
         ".github/workflows/pages-public-release-recovery.yml",
@@ -7328,7 +7330,8 @@
         "scripts/apply-corporate-product-discipline.mjs",
         "scripts/audit-restored-public-routes.mjs",
         "scripts/programme/validate-post-pr53-candidate.mjs",
-        "scripts/stage-pages-artifact.mjs"
+        "scripts/stage-pages-artifact.mjs",
+        "scripts/verify-restored-commerce-392-live.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,

@@ -21,6 +21,17 @@ const approval=x=>x?.independentlyVerified===true && x?.approved===true &&
   typeof x?.decisionId==="string" && /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/u.test(x.decisionId);
 const passed=x=>x===true;
 
+function validCallbackUrl(value){
+  if(typeof value!=="string" || !value.startsWith("https://") || /[\s#\\]/u.test(value)) return false;
+  try {
+    const url=new URL(value);
+    return url.protocol==="https:" && !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+
 /**
  * A positive result means the packet is complete enough for a human to
  * consider a cutover. It is NEVER a deployment authorization or an assertion
@@ -82,7 +93,7 @@ export function assessUnifiedPortalCutover(packet,{now=Date.now()}={}){
     identity?.csrfDenied===true &&
     Array.isArray(identity?.approvedCallbackUrls) &&
     identity.approvedCallbackUrls.includes(`https://${UNIFIED_PORTAL_HOST}/auth/callback`) &&
-    !identity.approvedCallbackUrls.some(url=>typeof url!=="string" || !url.startsWith("https://")),
+    Array.from(identity.approvedCallbackUrls).every(validCallbackUrl),
   "portal_domain_identity_not_accepted");
 
   const workspaces=packet.workspaceTests;

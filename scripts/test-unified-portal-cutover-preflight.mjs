@@ -154,3 +154,14 @@ test("legacy API identities must be present and distinct before dedicated ingres
   blocked(p=>{delete p.intelligenceApiId;},"missing_independent_authenticated_ingress");
   blocked(p=>{p.intelligenceApiId=p.stagingNutraxinApiId;},"missing_independent_authenticated_ingress");
 });
+
+test("incomplete or non-callback entries cannot pass identity evidence review",()=>{
+  for(const value of ["https://","https:///","https://portal.novapharmhealthcare.com/callback#section",
+    "https://operator@example.com/auth/callback","https://example.com/auth/callback "]) {
+    blocked(p=>{p.identity.approvedCallbackUrls.push(value);},"portal_domain_identity_not_accepted");
+  }
+  const validPacket=cloned();
+  validPacket.identity.approvedCallbackUrls.push("https://intelligence.novapharmhealthcare.com/auth/callback");
+  assert.equal(assess(validPacket).evidenceComplete,true);
+  assert.equal(assess(validPacket).deploymentAuthorised,false);
+});
