@@ -74,10 +74,10 @@ test("NOVA SDK checks use the committed lock on every candidate and main validat
   assert.deepEqual(lock.packages[""].dependencies, manifest.dependencies);
   assert.equal(lock.packages["node_modules/@aws-sdk/client-bedrock-runtime"].version, manifest.dependencies["@aws-sdk/client-bedrock-runtime"]);
   const digest = createHash("sha256").update(raw).digest("hex");
-  assert.equal(file(path + "package-lock.json.sha256"), digest + "  package-lock.json\\n".replace("\\n","\n"));
+  assert.equal(file(path + "package-lock.json.sha256"), digest + "  package-lock.json\n");
   const gate = file(".github/workflows/novapharm-unified-ci-gate.yml");
   const step = gate.split("      - name: Verify locked isolated NOVA SDK candidate")[1].split("      - name:")[0];
-  assert.doesNotMatch(step, /^\\s+if:/m);
+  assert.doesNotMatch(step, /^\s+if:/m);
   assert.match(step, /npm ci --ignore-scripts --no-audit --no-fund --prefer-offline/);
-  assert.equal((step.match(/sha256sum -c package-lock\\.json\\.sha256/g) || []).length, 2);
+  assert.equal((step.match(/sha256sum -c package-lock\.json\.sha256/g) || []).length, 2);
 });
