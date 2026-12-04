@@ -6,6 +6,17 @@ import { oncologyContent } from "../../src/content/oncology-content.mjs";
 const read=(root,p)=>readFileSync(resolve(root,p),"utf8");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
 const decode=s=>s.replace(/&amp;/g,"&");
+
+// This extracts the single attribute-free script from the immutable review
+// archive; it is not an HTML sanitizer. Reject ambiguous script markup.
+export function extractApprovedReviewScript(html) {
+ const tags=[...html.matchAll(/<script\b[^>]*>/gi)];
+ const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script\s*>/gi)];
+ assert.equal(tags.length,1,"Expected one review script tag");
+ assert.equal(blocks.length,1,"Expected one complete attribute-free review script");
+ return blocks[0][1];
+}
+
 export function compileOncologyV3(root,{preview=false}={}){
  const source=read(root,"src/content/oncology-v3/approved-review.html.txt");
  const register=JSON.parse(read(root,"src/content/oncology-v3/media-register.json"));
@@ -54,7 +65,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  css+="\n.v3-anchor{display:block;position:absolute;width:0;height:0;scroll-margin-top:90px}.v3-faq summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #DEDCD5;font-weight:600}.v3-faq details p{max-width:840px}[hidden]{display:none!important}.visual img:not([src]),.cinema>img:not([src]),.hero>img:not([src]),.closing>img:not([src]),.purpose-photo img:not([src]){display:none}.hero:has(>img:not([src])),.closing:has(>img:not([src])){min-height:520px}.cinema:has(>img:not([src])){min-height:420px}.purpose-photo:has(img:not([src])){min-height:220px;background:#F8F7F3}.bar,.scenario-track i{width:0}.scenario-track i{background:#16758a}.scenario-track i.crimson{background:#9d1b32}";
  for(let n=0;n<=1000;n++)css+=".v3w"+n+"{width:"+(n/10)+"%!important}";
  css="@scope (.npoc-v3) {\n"+css+"\n}\n";
- let js=source.match(/<script>([\s\S]*?)<\/script>/)[1];
+ let js=extractApprovedReviewScript(source);
  js=js.replace("const $=s=>document.querySelector(s);","const $=s=>root.querySelector(s);").replaceAll("document.querySelectorAll(","root.querySelectorAll(").replace("root.querySelectorAll('main img')","root.querySelectorAll('img')");
  js=js.replace("im.src=b.querySelector('img').src;","const url=b.querySelector('img').getAttribute('src');if(url){im.src=url;}else{im.removeAttribute('src');im.hidden=true;}");
  // Convert the three controlled analytical bar widths to predeclared CSS classes.
