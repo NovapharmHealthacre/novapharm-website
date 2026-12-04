@@ -78,3 +78,32 @@ test("missing or excessive verified input bounds deny before reservation", async
     assert.equal(calls.length, 1);
   }
 });
+
+
+test("reservation binds the exact priced policy snapshot, even if revision is reused", async () => {
+  const { ledger, calls } = harness();
+  await ledger.reserve(request);
+  const update = calls[1].input.TransactItems[0].Update;
+  for (const [key, val, expected] of [
+    ["#expires", ":expiry", N(2000)], ["#model", ":model", S(model)],
+    ["#maxIn", ":maxIn", N(1000)], ["#maxOut", ":maxOut", N(380)],
+    ["#inRate", ":inRate", N(2)], ["#outRate", ":outRate", N(4)]
+  ]) {
+    assert.ok(update.ConditionExpression.includes(key + " = " + val));
+    assert.deepEqual(update.ExpressionAttributeValues[val], expected);
+  }
+});
+test("settlement binds original reservation ownership and token-price envelope", async () => {
+  const { ledger, calls } = harness();
+  await ledger.reserve(request);
+  await ledger.settle(event);
+  const update = calls[3].input.TransactItems[1].Update;
+  for (const [key, val, expected] of [
+    ["#budgetPk", ":budgetPk", S("budget:approved-scope")], ["#model", ":model", S(model)],
+    ["#maxIn", ":maxIn", N(1000)], ["#maxOut", ":maxOut", N(380)],
+    ["#inRate", ":inRate", N(2)], ["#outRate", ":outRate", N(4)]
+  ]) {
+    assert.ok(update.ConditionExpression.includes(key + " = " + val));
+    assert.deepEqual(update.ExpressionAttributeValues[val], expected);
+  }
+});
