@@ -46,8 +46,11 @@ function portApprovedEditorial(html,kind){
    chapter("v13-research","07 / NOVA SCIENTIFIC RESEARCH","Knowledge is a beginning. Discovery is the work.","Twelve disciplines, connected by mathematics, experimentation and independent verification. From the molecular scale to the universe.","/technology/v7/#research","Explore scientific research")
   ];
  }else return html;
- const marker=kind==="home"?/<section\b[^>]*class="[^"]*\bnpd-product-feature\b[^"]*"[^>]*>/:/<section\b[^>]*\bid="intelligence-trust"[^>]*>/;
- if(!marker.test(html))throw Error("Missing canonical editorial insertion point: "+kind);
+ // The checked-in homepage and generated Apple homepage use different
+ // product section markup. Both are canonical; neither permits an arbitrary fallback.
+ const marker=kind==="home"?/<section\b[^>]*(?:\baria-labelledby="products-title"|\bclass="[^"]*\bnpd-product-feature\b[^"]*")[^>]*>/g:/<section\b[^>]*\bid="intelligence-trust"[^>]*>/g;
+ const count=[...html.matchAll(marker)].length;
+ if(count!==1)throw Error("Expected one canonical editorial insertion point: "+kind+"; found "+count);
  return html.replace(marker,tag=>opening+chapters.join("")+closing+"\n"+tag);
 }
 function transformApproved(html,rows,kind){const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
