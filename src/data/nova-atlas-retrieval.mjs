@@ -21,7 +21,22 @@ async function read(collection, filter, fields, max) {
   if (typeof bounded?.toArray !== "function") throw deny();
   const rows = await bounded.toArray();
   if (!Array.isArray(rows) || rows.length > max || rows.some(row => !safeRow(row, fields))) throw deny();
-  return rows;
+  // Snapshot before asking the external admission/rights service to sign a row.
+  // The cursor or shared cache must not be able to mutate signed content while
+  // a receipt or the final session revalidation is awaited.
+  return rows.map(row => {
+    const copy = structuredClone(row);
+    for (const key of Object.keys(copy)) {
+      const value = copy[key];
+      if (Array.isArray(value)) {
+        if (!value.every(item => typeof item === "string")) throw deny();
+        Object.freeze(value);
+      } else if (value != null && !["string", "boolean", "number"].includes(typeof value)) {
+        throw deny();
+      }
+    }
+    return Object.freeze(copy);
+  });
 }
 export function createNovaAtlasRetrieval({
   enabled = false, workspaceId, evidenceCollection, rightsCollection,

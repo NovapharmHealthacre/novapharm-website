@@ -95,3 +95,29 @@ test("verified SDK runtime composes atomic hold, one inference and settlement", 
   assert.deepEqual(stages,["hold","preflight","inference","settle","completed"]);
   assert.equal(result.productionCertified,false);
 });
+
+
+test("Atlas admission and source-right verification use immutable detached snapshots", async()=>{
+  const cachedRow={...row,title:"admitted title"};
+  const cachedGrant={...grant,allowedPurposes:[...grant.allowedPurposes],approvedPublisherHosts:["approved.example"]};
+  const {adapter}=atlas([cachedRow],[cachedGrant],{
+    verifyEvidenceAdmission:async admitted=>{
+      assert.ok(Object.isFrozen(admitted));
+      cachedRow.title="unadmitted replacement";
+      assert.equal(admitted.title,"admitted title");
+      return true;
+    },
+    verifySignedRight:async admitted=>{
+      assert.ok(Object.isFrozen(admitted));
+      assert.ok(Object.isFrozen(admitted.approvedPublisherHosts));
+      cachedGrant.approvedPublisherHosts[0]="unapproved.example";
+      cachedGrant.allowedPurposes.length=0;
+      return true;
+    }
+  });
+  const [accepted]=await adapter.loadAcceptedEvidence({workspaceId,medicineId,limit:1});
+  assert.equal(accepted.title,"admitted title");
+  const right=await adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"});
+  assert.deepEqual(right.approvedPublisherHosts,["approved.example"]);
+  assert.deepEqual(right.allowedPurposes,["external_ai_medicine_answer"]);
+});
