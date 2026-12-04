@@ -168,19 +168,24 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null,
+      "rightsAssessment": "Terms V.2–3 retain supplier/platform intellectual property and restrict reuse absent written consent or applicable legal exception. No asset-specific commercial license or rights-holder authorization established.",
+      "policySource": "https://www.made-in-china.com/help/terms/",
       "candidateEvidence": {
         "triage": {
           "reviewDate": "2026-12-04",
           "category": "equipment",
-          "disposition": "exact-asset-rights-unverified",
+          "disposition": "publisher-restriction-permission-or-replacement",
           "requiredEvidence": [
             "exact asset identity and local SHA-256",
             "commercial publication and crop permission",
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-04",
+          "section": "V. Intellectual Property, paragraphs 2–3",
+          "scope": "General platform terms, not an asset-specific license."
         }
       }
     },
@@ -241,7 +246,7 @@
         "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
         "width": 1600,
         "height": 580,
-        "status": "source metadata confirmed; independent review and physical-byte verification outstanding",
+        "status": "Existing repository photograph physical bytes verified; Oncology-specific independent rights and route acceptance outstanding.",
         "triage": {
           "reviewDate": "2026-12-04",
           "category": "owner-warehouse",
@@ -252,6 +257,16 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "byteVerification": {
+          "verifiedDate": "2026-12-04",
+          "sourceCommit": "9f52a2e4efc3a1b420f9edd78234490cefe684fe",
+          "repositoryPath": "assets/media/about/novapharm-warehouse-original.jpg",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "bytes": 152189,
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "method": "Decoded exact GitHub repository file base64 and independently recomputed SHA-256; matched recorded inventory; JPEG SOI and EOI present.",
+          "scope": "Existing About image bytes only; does not establish Oncology-local copy, crop or independent publication acceptance."
         }
       }
     },
