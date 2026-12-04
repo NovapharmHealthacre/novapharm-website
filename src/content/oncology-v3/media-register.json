@@ -137,6 +137,15 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+          "originalSource": "https://www.flickr.com/photos/nihgov/20673870162/in/album-72157656657569008/",
+          "creator": "NIH as listed by Commons; underlying creator to verify",
+          "description": "Superresolution microscopy of cytotoxic T cells surrounding a cancer cell",
+          "reportedRights": "Commons identifies US federal public-domain status; UK commercial reuse and original contributor attribution still require verification.",
+          "evidenceLimit": "601 x 401 pixels, may be insufficient for approved crop; original source, physical bytes, attribution, no-endorsement and independent visual/scientific acceptance outstanding.",
+          "status": "candidate-only-not-approved"
         }
       }
     },
@@ -446,6 +455,15 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+          "originalSource": "https://visualsonline.cancer.gov/details.cfm?imageid=2289",
+          "creator": "Dr. Cecil Fox",
+          "description": "Histologic slide of breast cancer cells invading surrounding tissue",
+          "reportedRights": "Author public-domain dedication worldwide with fallback grant for any purpose; Commons record reproduces NCI unrestricted reuse statement.",
+          "evidenceLimit": "Primary NCI image record not accessible in this review. Exact downloaded bytes, scientific caption, crop, visual equivalence, UK commercial rights and independent owner/media acceptance remain pending.",
+          "status": "candidate-only-not-approved"
         }
       }
     },
@@ -469,6 +487,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "subjectConsentPolicy": {
+          "source": "https://www.jeffersonhealth.org/your-health/patients-guests/patient-rights-responsibilities/patient-rights-statement",
+          "finding": "Patient rights statement requires permission for photography outside identification, care, diagnosis or therapy.",
+          "scope": "General patient consent policy; does not establish whether selected stock photograph depicts actual patients, nor grant consent or copyright rights for reuse."
         }
       }
     },
@@ -564,6 +587,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "copyrightReviewRoute": {
+          "source": "https://www.rcsi.com/dublin/library/researchers",
+          "finding": "Library provides copyright advice and support.",
+          "scope": "Possible rights research route only; no licence for selected course image and no contact initiated."
         }
       }
     },
