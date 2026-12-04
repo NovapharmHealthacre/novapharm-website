@@ -28,7 +28,8 @@ jobs:
           node-version: 24
       - run: node scripts/verify-approved-v10-v13-parity.mjs
       - run: node scripts/verify-approved-v10-v13-media.mjs
-      - run: node scripts/render-approved-v10-v13-candidate.mjs
+      - name: Acquire approved reference imagery and build isolated candidate
+        run: node scripts/render-approved-v10-v13-candidate.mjs --fetch-owner-approved-media
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
       - name: Execute candidate browser acceptance without external requests
@@ -45,5 +46,6 @@ jobs:
           path: |
             artifacts/approved-v10-v13/**/*.png
             artifacts/approved-v10-v13/media-and-release-report.json
+            artifacts/approved-v10-v13/**/media/**
           if-no-files-found: warn
           retention-days: 14
