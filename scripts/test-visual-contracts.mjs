@@ -72,7 +72,8 @@ assert.equal((home.match(/<h1\b/g) ?? []).length, 1, "homepage must expose exact
 assert.match(home, /class="npx-hero npd-apple-hero nph-earth-hero"/, "approved V10 continuous photographic hero retains the existing layout contract");
 assert.match(home, /class="nph-earth-hero-landscape"/, "approved morning-Earth image placement");
 assert.match(home, /earth-reference-1400\.jpg/, "approved high-resolution morning Earth image remains present");
-assert.match(home, /Three routes\.<br>One evidence standard\./);
+assert.match(home, /<h2 id="sourcing-title" aria-label="The world\. Within reach\.">The world\.<br>Within reach\.<\/h2>/,
+  "homepage sourcing must preserve the approved V10 visible and accessible heading");
 assert.equal((home.match(/<div class="npd-apple-sourcing-grid">[\s\S]*?<\/div>/)?.[0].match(/<article>/g) ?? []).length, 3, "homepage must present three evidence-gated sourcing routes");
 assert.equal((home.match(/<div class="npd-apple-product-grid">[\s\S]*?<\/div>/)?.[0].match(/class="npd-apple-product"/g) ?? []).length, 3, "homepage must stage three authentic catalogue product references");
 assert.match(home, /Specialist medicines\.<br>Uncompromising standards\./, "oncology must have its own editorial chapter");

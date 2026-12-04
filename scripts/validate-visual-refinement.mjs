@@ -59,7 +59,7 @@ for (const [name, html] of Object.entries(pages)) {
 
 [
   [pages.home, "Medicine. Beyond borders.", "Homepage V10 single proposition"],
-  [pages.home, "Three routes. One evidence standard.", "Homepage sourcing hierarchy"],
+  [pages.home, '<h2 id="sourcing-title" aria-label="The world. Within reach.">The world.<br>Within reach.</h2>', "Homepage approved sourcing heading and accessible name"],
   [pages.home, 'class="npx-hero npd-apple-hero nph-earth-hero"', "Homepage premium editorial hero"],
   [pages.home, 'class="npd-apple-oncology"', "Homepage specialist-medicine visual chapter"],
   [pages.home, 'class="npd-apple-product-grid"', "Homepage evidence-governed real-product gallery"],
