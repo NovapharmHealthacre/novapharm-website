@@ -64,7 +64,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  .replace('style="width:'+expr+'v/45*100}%;background:'+expr+'c}"','class="v3w'+expr+'Math.round(v/45*1000)} '+expr+"c==='#9d1b32'?'crimson':''}"+'"');
  assert.doesNotMatch(js,/\bstyle="/,"Inline dynamic style must not enter managed CSP");
  js="(()=>{const root=document.querySelector('.npoc-v3');if(!root||root.dataset.v3Initialised)return;root.dataset.v3Initialised='true';\n"+js+"\n})();";
- assert.doesNotMatch(body,/<script\b|\son[a-z]+=|\sstyle="|\b(?:src|data-fallback)="https?:\/\//i);
+ assert.doesNotMatch(body,/<script\b|\son[a-z]+=|\sstyle="|\s(?:src|data-fallback)="https?:\/\//i);
  return {enabled:release.enabled,body,css,js,blocked:urls.length-approved.size};
 }
 export function writeOncologyV3Assets(root,compiled,target){

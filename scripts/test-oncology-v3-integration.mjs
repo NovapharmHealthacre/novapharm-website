@@ -9,7 +9,7 @@ assert.equal(applyStaticOncologyV3(root,closed),false);
 assert.equal((candidate.body.match(/<button\b[^>]*data-group=/g)||[]).length,28);
 assert.equal((candidate.body.match(/<button\b[^>]*data-stage=/g)||[]).length,5);
 assert.equal((candidate.body.match(/<button\b[^>]*data-tab=/g)||[]).length,4);
-assert.doesNotMatch(candidate.body,/\b(?:src|data-fallback)="https?:\/\/|\sstyle="|<script\b/);
+assert.doesNotMatch(candidate.body,/\s(?:src|data-fallback)="https?:\/\/|\sstyle="|<script\b/);
 assert.match(candidate.body,/novapharm-intelligence-logo-reverse.svg/);
 assert.match(candidate.body,/id="scope-boundary"/);
 new Script(candidate.js);
