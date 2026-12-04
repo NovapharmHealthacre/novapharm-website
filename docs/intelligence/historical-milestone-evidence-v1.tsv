@@ -1,0 +1,106 @@
+id	title	state	tracker	registerPr	relatedPrs
+CORE-01	Infrastructure architecture	Review	176		1492
+CORE-02	Public/private separation	Source	176		
+CORE-03	22 canonical workspaces	Verified	176		1492,1447
+CORE-04	18 API contracts	Partial acceptance	176		1447
+CORE-05	Shared platform contracts	Candidate	176		
+CORE-06	28 consulting capabilities	Candidate	176		1433
+CORE-07	250-market catalogue	Candidate	176		1445,1446
+CORE-08	30 data domains	Candidate	176		1445
+CORE-09	51 therapeutic filters	Candidate	176		1492
+CORE-10	Eight intelligence layers	Candidate	176		1492
+CORE-11	Web regional navigation	Candidate	176		1477
+CORE-12	Native regional navigation	Candidate	176		1479
+CORE-13	City navigation	Candidate	176		1477,1479
+CORE-14	Institution selection	Candidate	176		1477,1479
+CORE-15	Regional expansion	Pending	176		1477,1479
+CORE-16	Institutional expansion	Pending	176		1477,1479
+CORE-17	Photorealistic 3D	Revalidate	176		1416
+CORE-18	Authenticated overlays	Blocked	176		1467,1444
+CORE-19	National publishers	Candidate	176		1445,1273
+CORE-20	Global source register	Partial acceptance	176		1445
+CORE-21	Medicine identity	Blocked	176		
+CORE-22	Source rights	Blocked	176		1274,1447
+CORE-23	Governed ingestion	Blocked	176		
+CORE-24	World Bank	Candidate	176		1448
+CORE-25	WHO	Candidate	176		1448
+CORE-26	United Nations	Candidate	176		1461
+CORE-27	Poland NFZ	Partial acceptance	176		1273
+CORE-28	NHSBSA admission	Blocked	176		1274
+CORE-29	FDA and clinical evidence	Blocked	176		1444
+CORE-30	Evidence manifests	Blocked	176		1274
+CORE-31	Batch-cost engine	Candidate	176		1435,1436
+CORE-32	Supplier spend	Candidate	176		1435,1436
+CORE-33	Benchmark comparison	Candidate	176		1435,1436
+CORE-34	Swift analytical engine	Candidate	176		1436,1439
+CORE-35	Kotlin analytical engine	Candidate	176		1436,1439
+CORE-36	Forecasting	Pending	176		
+CORE-37	Financial intelligence adapters	Candidate	176		1292,1294
+CORE-38	Evaluation laboratory	Partial acceptance	176		1440,1442
+CORE-39	Cited retrieval	Blocked	176		
+CORE-40	Approved model gateway	Blocked	176		
+CORE-41	Model quality and safety	Pending	176		
+CORE-42	Five workspaces	Verified	176		1483
+CORE-43	Training evaluation	Candidate	176		770
+CORE-44	Signed on-device runtime	Pending	176		
+CORE-45	Multimodal and interpretability research	Candidate	176		819,821
+CORE-46	Initiative value	Candidate	176		1440,1442
+CORE-47	Transactional ledger	Partial acceptance	176		495
+CORE-48	Human authority and audit	Blocked	176		495
+CORE-49	ASTRA planner	Partial acceptance	176		1271
+CORE-50	ASTRA branch repair	Verified	176		
+CORE-51	AWS cluster existence	Verified	176		
+CORE-52	Authenticated API runtime	Blocked	176		1444,1467
+CORE-53	MongoDB access	Verified	176		
+CORE-54	Application database connectivity	Blocked	176		
+CORE-55	Backup and recovery	Pending	176		1274
+CORE-56	Observability and cost	Review	176		
+CORE-57	Simple Login V2 merge	Verified	176		1378
+CORE-58	Workforce identity	Revalidate	176		1505,1507,1519,1520,1522
+CORE-59	Customer identity and MFA	Revalidate	176		504
+CORE-60	Tenant isolation	Blocked	176		
+CORE-61	Privacy and release security	Pending	176		884
+CORE-62	iOS navigation merge	Verified	176		1430
+CORE-63	Web certification	Pending	176		
+CORE-64	iOS certification	Pending	176		1439,1479,1484
+CORE-65	Android certification	Pending	176		1439,1479,1484
+AI-01	Six scientific workflows	Merged	831	1483	831
+AI-02	Nine scientific references	Merged	831	1483	831
+AI-03	GPT-Rosalind qualification	Restricted	818	1483	
+AI-04	Scientific database rights	Pending	818	1483	
+AI-05	Independent scientific validation	Pending	818	1483	
+AI-06	Seven-module architecture	Merged	885	1483	885
+AI-07	Cirq offline prototype	Prototype	886	1483	885
+AI-08	OpenFermion molecular experiments	Pending	886	1483	
+AI-09	Qualtran resource estimation	Pending	886	1483	
+AI-10	qsim benchmark	Pending	886	1483	
+AI-11	Physical hardware	Blocked	886	1483	
+AI-12	TensorFlow Quantum	Proposed	176	1483	
+AI-13	Sparse circuits	Merged	816	1483	816
+AI-14	Model Microscope	Merged	819	1483	819
+AI-15	Deep learning infrastructure	Merged	820	1483	820
+AI-16	Multimodal safeguards	Merged	821	1483	821
+AI-17	CLIP	Merged	822	1483	822
+AI-18	L0 regularization	Merged	823	1483	823
+AI-19	Reward optimization	Merged	826	1483	826
+AI-20	AI critique	Merged	826	1483	826
+AI-21	Instruction following	Merged	826	1483	826
+AI-22	Multi-agent RL	Merged	826	1483	826
+AI-23	15-source catalogue restoration	Partial acceptance	829	1483	1483
+AI-24	Offline dataset validation	Partial acceptance	829	1483	1483
+AI-25	Whisper runtime	Reference tested	829	1483	1489
+AI-26	Triton runtime	Reference tested	829	1483	1489
+AI-27	Four original workspace foundations	Merged	770	1483	770
+AI-28	Apple AI privacy	Merged	884	1483	884
+AI-29	Authenticated ML runtime	Pending	780	1483	
+AI-30	Evidence-based reasoning	Foundation	451	1483	
+AI-31	Agentic evaluation	Foundation	451	1483	
+AI-32	Advanced model qualification	Pending	176	1483	
+AI-33	Independent AGI demonstration	Not demonstrated	451	1483	
+AI-34	Transactional ledger	Partial acceptance	495	1483	495
+AI-35	Native decision evaluation	Candidate	1442	1483	1442
+AI-36	250-market integration	Candidate	808	1483	1445,1446
+AI-37	Swift functional parity	Partial acceptance	176	1483	1436,1439
+AI-38	Kotlin functional parity	Partial acceptance	176	1483	1436,1439
+AI-39	Authenticated production acceptance	Pending	176	1483	
+AI-40	Unified research traceability	Partial acceptance	176	1483	1483,1484

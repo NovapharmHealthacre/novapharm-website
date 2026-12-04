@@ -1,5 +1,14 @@
 import { readFileSync } from 'node:fs';
 import {readReleaseSnapshot,monitoredReleaseNumbers} from './intelligence-architecture-live.mjs';
+import {readMilestoneRegisters,buildMilestoneReport} from './intelligence-architecture-milestone-report.mjs';
+if (process.argv.includes('--milestone-json')) {
+ const {canonical,historical}=readMilestoneRegisters();
+ const offline=buildMilestoneReport(canonical,historical);
+ const snapshot=process.argv.includes('--live')
+   ? await readReleaseSnapshot(monitoredReleaseNumbers(offline.rows.map(row=>({relatedPrs:row.releases.map(x=>x.number)})),[1506,1509,1511,1523,1524,1525]))
+   : {rows:[]};
+ console.log(JSON.stringify(buildMilestoneReport(canonical,historical,snapshot),null,2));
+} else {
 const r = JSON.parse(readFileSync(new URL('../docs/intelligence/unified-architecture-register-v1.json', import.meta.url), 'utf8'));
 const esc = (v) => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count = s => r.milestones.filter(m => m.state === s).length;
@@ -14,3 +23,4 @@ if (process.argv.includes('--live')) {
  console.log('<table><thead><tr><th>PR</th><th>Head</th><th>Observed base</th><th>Evidence</th><th>Passed</th><th>Failed</th><th>Active</th><th>Other</th></tr></thead><tbody>'+snapshot.rows.map(x=>'<tr><td><a href="https://github.com/NovapharmHealthacre/novapharm-website/pull/'+x.number+'">#'+x.number+'</a></td><td>'+esc(x.head?.slice(0,8)??'—')+'</td><td>'+esc(x.base?.slice(0,8)??'—')+'</td><td>'+esc(x.state+(x.partial?' (partial)':''))+'</td><td>'+esc(x.passed??'—')+'</td><td>'+esc(x.failed??'—')+'</td><td>'+esc(x.running??'—')+'</td><td>'+esc(x.other??'—')+'</td></tr>').join('')+'</tbody></table>');
 }
 console.log('<h2>Canonical modules</h2><p>'+r.modules.map(esc).join(' · ')+'</p><h2>Technology decisions</h2><p>Foundation: '+r.technology.foundation.map(esc).join(' · ')+'</p><p>Conditional: '+r.technology.conditional.map(esc).join(' · ')+'</p><small>Baseline '+esc(r.baseline)+'; regenerate after reviewed source updates. Optional --live reads public GitHub metadata on demand. No automatic polling, permissions or automatic changes.</small></html>');
+}
