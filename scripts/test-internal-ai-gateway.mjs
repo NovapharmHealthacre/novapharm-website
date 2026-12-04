@@ -47,3 +47,4 @@ console.log("Protected AI gateway passed six bounded use cases, provider-none de
 await import("./test-nova-bedrock-candidate.mjs");
 await import("./test-nova-dynamo-budget-ledger.mjs");
 await import("./test-nova-runtime-atlas.mjs");
+await import("./test-nova-private-bindings.mjs");
