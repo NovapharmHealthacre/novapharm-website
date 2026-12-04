@@ -125,7 +125,9 @@ const tracked = trackedFiles().filter((file) => existsSync(path.join(root, file)
 // algorithmic derivatives as supplier-owned photographic assets.
 const generatedEscoConcept = (file) => /^assets\/media\/esco\/previews\/esco-cat-[0-9]{4}\.svg$/.test(file);
 const mediaFiles = tracked.filter((file) => mediaPattern.test(file) && !generatedEscoConcept(file));
-const textFiles = tracked.filter((file) => textPattern.test(file) && file !== "audit/generated/image-inventory.json");
+// The exact owner-approved V3 review archive is inert text, not a public route. Retain all its media references in the strict inventory.
+const oncologyReviewArchive = "src/content/oncology-v3/approved-review.html.txt";
+const textFiles = tracked.filter((file) => (textPattern.test(file) || file === oncologyReviewArchive) && file !== "audit/generated/image-inventory.json");
 const textCorpus = [];
 for (const file of textFiles) {
   const info = await stat(path.join(root, file));
@@ -589,7 +591,7 @@ for (const relativePath of mediaFiles) {
     if (!occurrences) continue;
     usageFiles.push(source.file);
     referenceCount += occurrences;
-    if (/\.(?:html|tsx|jsx)$/iu.test(source.file)) {
+    if (/\.(?:html|tsx|jsx)$/iu.test(source.file) || source.file === oncologyReviewArchive) {
       const facts = markupFacts(source.content, canonicalPath);
       facts.altText.forEach((value) => observedAltText.add(value));
       facts.captions.forEach((value) => observedCaptions.add(value));
