@@ -41,7 +41,7 @@ jobs:
             key="intelligence-${GITHUB_SHA}-${GITHUB_RUN_ID}-${attempt}-$(date +%s)"
             curl --fail --silent --show-error --location --max-time 15 \
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
-              "$origin/technology/?$key" -o /tmp/novapharm-technology-live.html || true
+              "$origin/technology/legacy/?$key" -o /tmp/novapharm-technology-live.html || true
             curl --fail --silent --show-error --location --max-time 15 \
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
               "$origin/assets/js/intelligence-research-launcher.js?$key" -o /tmp/novapharm-intelligence-live.js || true
@@ -99,7 +99,13 @@ jobs:
               && grep -Fq '.npi-research-form' /tmp/novapharm-intelligence-live.css \
               && grep -Fq 'data-live-b2b-enquiry-form' /tmp/novapharm-contact-live.html \
               && ! grep -Fq 'data-email-enquiry-form' /tmp/novapharm-contact-live.html; then
-              echo "Live Technology four-plan pricing, research, workspace and AWS-backed Contact passed."
+              # The canonical V7/V13 route is separate from the retained legacy workspace.
+              # Require exact live source provenance, canonical metadata, CSP and asset byte parity.
+              if ! node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"; then
+                sleep 10
+                continue
+              fi
+              echo "Live canonical Technology and retained legacy four-plan pricing, research, workspace and AWS-backed Contact passed."
               exit 0
             fi
             sleep 10

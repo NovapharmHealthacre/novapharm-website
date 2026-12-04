@@ -80,9 +80,15 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
       const held = readN(row, "amount");
       const maxInput = readN(row, "maxInput");
       const maxOutput = readN(row, "maxOutput");
-      const actual = price(event.inputTokens, event.outputTokens, readN(row, "inputRate"), readN(row, "outputRate"));
-      if (![held, maxInput, maxOutput].every(integer) || event.inputTokens > maxInput ||
-          event.outputTokens > maxOutput || actual > held) throw fail("nova_ledger_usage_exceeds_hold");
+      const inputRate = readN(row, "inputRate");
+      const outputRate = readN(row, "outputRate");
+      // A recorded reservation must match the amount computed at placement.
+      // Do not refund or attest a settlement against an inconsistent hold.
+      if (!integer(held) || held !== price(maxInput, maxOutput, inputRate, outputRate))
+        throw fail("nova_ledger_hold_amount_mismatch");
+      const actual = price(event.inputTokens, event.outputTokens, inputRate, outputRate);
+      if (event.inputTokens > maxInput || event.outputTokens > maxOutput || actual > held)
+        throw fail("nova_ledger_usage_exceeds_hold");
       if (row.state?.S === "settled") {
         if (readN(row, "inputTokens") !== event.inputTokens || readN(row, "outputTokens") !== event.outputTokens ||
             readN(row, "actual") !== actual) throw fail("nova_ledger_settlement_conflict");

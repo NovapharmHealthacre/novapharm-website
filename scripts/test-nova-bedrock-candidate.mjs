@@ -118,3 +118,42 @@ test("coherent source-rights revocation after settlement suppresses draft",async
   assert.deepEqual(calls,["reserve","preflight","send","settle","completed"]);
   assert.equal(checks,3);
 });
+
+function converseFixture(content, stopReason = "end_turn") {
+  return { usage: { inputTokens: 30, outputTokens: 55 }, stopReason,
+    output: { message: { role: "assistant", content } } };
+}
+test("documented reasoning blocks never enter the draft, audit, or reservation settlement", async () => {
+  const reasoningText = { reasoningText: { text: "INTERNAL_SENTINEL", signature: "SIGNATURE_SENTINEL" } };
+  const redacted = { redactedContent: new Uint8Array([65, 66, 67]) };
+  const recorded = [];
+  const { provider } = harness({
+    client: { send: async () => converseFixture([
+      { reasoningContent: reasoningText }, { text: "Product-name fixture." },
+      { reasoningContent: redacted }, { text: "Human review required." },
+    ]) },
+    recordAudit: async event => { recorded.push(event); return { committed: true }; },
+    settle: async event => { assert.equal(event.outputTokens, 55); recorded.push(event); return { committed: true }; },
+  });
+  const result = await provider.complete(input);
+  assert.equal(result.text, "Product-name fixture.\nHuman review required.");
+  assert.equal(result.productionCertified, false);
+  assert.equal(result.productionWriteAllowed, false);
+  assert.doesNotMatch(JSON.stringify({ result, recorded }), /SENTINEL|reasoning|redactedContent/);
+});
+
+test("reasoning-only, malformed reasoning, tools and incomplete turns never return a draft", async () => {
+  const valid = { reasoningContent: { reasoningText: { text: "Synthetic rationale" } } };
+  for (const [content, stop] of [
+    [[valid], "end_turn"],
+    [[valid, { text: "Answer." }], "max_tokens"],
+    [[{ reasoningContent: { reasoningText: { signature: "not-a-text-block" } } }, { text: "Answer." }], "end_turn"],
+    [[{ reasoningContent: { reasoningText: { text: "one" }, redactedContent: new Uint8Array([1]) } }, { text: "Answer." }], "end_turn"],
+    [[{ reasoningContent: { redactedContent: "not-sdk-binary" } }, { text: "Answer." }], "end_turn"],
+    [[valid, { text: "Answer." }, { toolUse: { name: "not-allowed" } }], "end_turn"]
+  ]) {
+    const { calls, provider } = harness({ client: { send: async () => converseFixture(content, stop) } });
+    await assert.rejects(provider.complete(input), /(?:incomplete_response|output_rejected)/);
+    assert.ok(calls.includes("settle"));
+  }
+});

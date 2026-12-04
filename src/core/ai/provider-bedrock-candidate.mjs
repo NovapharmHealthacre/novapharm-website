@@ -10,6 +10,22 @@ const fail = code => Object.assign(new Error(code), { code });
 const validId = s => typeof s === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/u.test(s);
 const MAX_OUTPUT = 380;
 
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const hasOnly = (value, key) => isRecord(value) &&
+  Object.hasOwn(value, key) && Object.keys(value).length === 1;
+
+// Single-turn Converse session: accept known reasoning blocks but never
+// retain, expose, audit, or send the provider's private reasoning back.
+function isDiscardableReasoning(value) {
+  if (hasOnly(value, "redactedContent"))
+    return value.redactedContent instanceof Uint8Array;
+  if (!hasOnly(value, "reasoningText") || !isRecord(value.reasoningText)) return false;
+  const block = value.reasoningText;
+  return Object.hasOwn(block, "text") && typeof block.text === "string" &&
+    Object.keys(block).every(key => key === "text" || key === "signature") &&
+    (!Object.hasOwn(block, "signature") || typeof block.signature === "string");
+}
+
 export function createNovaBedrockCandidate({
   enabled = false, region = "eu-north-1", client, makeConverseCommand,
   authorize, reserve, settle, recordAudit
@@ -87,10 +103,15 @@ export function createNovaBedrockCandidate({
         throw fail("nova_bedrock_audit_denied");
       await check();
       const parts = response?.output?.message?.content;
-      if (response?.stopReason !== "end_turn" || !Array.isArray(parts) ||
-          parts.some(p => typeof p?.text !== "string" || Object.keys(p).length !== 1))
+      if (response?.stopReason !== "end_turn" || !Array.isArray(parts))
         throw fail("nova_bedrock_incomplete_response");
-      const text = parts.map(p => p.text).join("\n").trim();
+      const answer = [];
+      for (const part of parts) {
+        if (hasOnly(part, "text") && typeof part.text === "string") answer.push(part.text);
+        else if (!hasOnly(part, "reasoningContent") || !isDiscardableReasoning(part.reasoningContent))
+          throw fail("nova_bedrock_incomplete_response");
+      }
+      const text = answer.join("\n").trim();
       if (!text || text.length > 6000 || redactSecrets(text) !== text) throw fail("nova_bedrock_output_rejected");
       return Object.freeze({ status: "draft_requires_human_review", text, modelId,
         productionCertified: false, productionWriteAllowed: false });

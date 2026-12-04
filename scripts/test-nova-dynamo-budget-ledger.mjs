@@ -37,7 +37,7 @@ function harness(overrides = {}) {
     return {};
   } };
   const ledger = createNovaDynamoBudgetLedger({ enabled: true, client, tableName: "test-ledger", budgetKey: "approved-scope", now: () => 1000 });
-  return { ledger, calls, policy };
+  return { ledger, calls, policy, changeHeldAmount(amount) { row = { ...row, amount }; } };
 }
 test("ledger default-off", () => assert.throws(() => createNovaDynamoBudgetLedger(), /disabled/));
 test("atomic hold and settlement use integer micros and duplicate settlement cannot refund twice", async () => {
@@ -130,4 +130,15 @@ test("settlement uses the original policy output ceiling, not the request's smal
   await ledger.reserve(request);
   assert.deepEqual(await ledger.settle(event), { committed: true });
   assert.equal(policy.remainingMicros.N, "99600");
+});
+
+test("inconsistent recorded hold requires reconciliation before any refund", async () => {
+  for (const amount of [N(3521), N(3519), N(0), { N: "9007199254740992" }]) {
+    const { ledger, calls, policy, changeHeldAmount } = harness();
+    await ledger.reserve(request);
+    changeHeldAmount(amount);
+    await assert.rejects(ledger.settle(event), /nova_ledger_hold_amount_mismatch/);
+    assert.equal(policy.remainingMicros.N, "96480");
+    assert.equal(calls.filter(cmd => cmd instanceof TransactWriteItemsCommand).length, 1);
+  }
 });
