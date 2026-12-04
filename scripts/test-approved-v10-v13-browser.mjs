@@ -1,11 +1,23 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 const base="http://127.0.0.1:4318/artifacts/approved-v10-v13/";
 const report=JSON.parse(readFileSync("artifacts/approved-v10-v13/media-and-release-report.json","utf8"));
 assert.equal(report.productionEligible,false);
 const manifest=JSON.parse(readFileSync("src/content/approved-v10-v13.json","utf8"));
+// Offline original-to-candidate comparisons are evidence, not approval.
+// Remote photographs are deliberately blocked in both renders.
+const comparisons=[];
+const geometry=page=>page.evaluate(()=>({
+ viewport:{width:innerWidth,height:innerHeight},
+ document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
+ sections:[...document.querySelectorAll("main h1, main h2")].map(e=>{
+  const r=e.getBoundingClientRect();
+  return {heading:e.innerText.replace(/\s+/g," ").trim(),x:Math.round(r.x),y:Math.round(r.y+scrollY),width:Math.round(r.width),height:Math.round(r.height)};
+ }),
+ unloadedImages:[...document.images].filter(e=>!e.naturalWidth).map(e=>e.alt)
+}));
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  try{
@@ -21,6 +33,30 @@ for(const engine of [chromium,webkit]){
    assert.equal(h.replace(/\s+/g," ").trim(),ref.h1);
    const headings=(await page.locator("main h2").allInnerTexts()).map(x=>x.replace(/\s+/g," ").trim());
    assert.deepEqual(headings,ref.headings);
+   const reference=await browser.newPage({viewport});
+   try{
+    const referenceErrors=[];
+    reference.on("pageerror",e=>referenceErrors.push(e.message));
+    await reference.route("**/*",route=>route.request().url().startsWith("data:")?route.continue():route.abort());
+    await reference.setContent(readFileSync(ref.source,"utf8"),{waitUntil:"load"});
+    await reference.waitForFunction(()=>document.querySelectorAll(".ws-module").length>0);
+    assert.equal((await reference.locator("h1").innerText()).replace(/\s+/g," ").trim(),ref.h1);
+    assert.deepEqual((await reference.locator("main h2").allInnerTexts()).map(x=>x.replace(/\s+/g," ").trim()),ref.headings);
+    assert.deepEqual(referenceErrors,[]);
+    const baseline=await geometry(reference),candidate=await geometry(page);
+    const stem=ref.id+"-"+engine.name()+"-"+viewport.width;
+    const originalFile=stem+"-original.png",candidateFile=stem+"-candidate-initial.png";
+    await reference.screenshot({path:resolve("artifacts/approved-v10-v13",originalFile),fullPage:true,animations:"disabled"});
+    await page.screenshot({path:resolve("artifacts/approved-v10-v13",candidateFile),fullPage:true,animations:"disabled"});
+    const headingDeltas=baseline.sections.map((a,i)=>{
+     const b=candidate.sections[i];
+     assert.equal(a.heading,b?.heading);
+     return {heading:a.heading,deltaX:b.x-a.x,deltaY:b.y-a.y,deltaWidth:b.width-a.width,deltaHeight:b.height-a.height};
+    });
+    comparisons.push({id:ref.id,engine:engine.name(),viewport,originalFile,candidateFile,baseline,candidate,headingDeltas,externalPhotographyExcluded:true,visualParityApproved:false});
+    report.visualComparisons=comparisons;
+    writeFileSync("artifacts/approved-v10-v13/media-and-release-report.json",JSON.stringify(report,null,2)+"\n");
+   }finally{await reference.close();}
    const before=await page.locator("#wsrecord").innerText();
    await page.locator("#next").evaluate(e=>e.click());
    assert.notEqual(await page.locator("#wsrecord").innerText(),before);
