@@ -155,7 +155,13 @@ for(const ref of manifest.references){
   html=html.replace(/<head>/i,'<head><meta http-equiv="Content-Security-Policy" content="'+csp+'">');
   html=html.replace(/<body>/i,'<body><aside class="np-review-notice" role="note">Owner-approved design integration candidate — illustrative research only; not a production service. Owner-approved photography remains subject to exact local bytes and applicable independent rights checks. <a href="https://novapharmhealthcare.com/">Current website</a> · <a href="https://novapharmhealthcare.com/contact/">Contact</a></aside>');
   html=html.replace("</aside>","</aside>"+serviceNav);
-  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>'<img'+attrs+' class="np-review-missing">');
+  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>{
+    const classAttr=/(^|\s)class="([^"]*)"/i;
+    const marked=classAttr.test(attrs)
+      ?attrs.replace(classAttr,(_,prefix,classes)=>prefix+'class="'+classes+(classes?' ':'')+'np-review-missing"')
+      :attrs+' class="np-review-missing"';
+    return '<img'+marked+'>';
+  });
   assert.doesNotMatch(html,/<script(?! src=)|<style\b|\son[a-z]+=["']|\sstyle=["']|<(?:img|image)\b[^>]*\s(?:src|href)="https?:\/\//i);
   assert.match(html,/noindex,nofollow/);
   write(resolve(dir,"design.css"),css);

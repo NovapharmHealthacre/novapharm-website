@@ -73,6 +73,10 @@ for(const engine of [chromium,webkit]){
    assert.equal(h.replace(/\s+/g," ").trim(),ref.h1);
    const headings=(await page.locator("main h2").allInnerTexts()).map(x=>x.replace(/\s+/g," ").trim());
    assert.deepEqual(headings,ref.headings);
+   assert.deepEqual(await page.locator("img[data-review-image-source]").evaluateAll(
+    images=>images.filter(image=>!image.classList.contains("np-review-missing")).map(image=>image.alt)
+   ),[]);
+
    const candidateRecord=report.reports.find(r=>r.id===ref.id);
    assert.ok(candidateRecord);
    assert.equal(candidateRecord.canonicalHandoffs.length,8);
