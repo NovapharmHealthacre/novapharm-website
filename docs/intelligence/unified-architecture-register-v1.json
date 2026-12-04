@@ -2205,7 +2205,8 @@
       "workstream": "Medicines Terminal and market intelligence",
       "execution": "parallel-source-validation",
       "checks": [
-        "scripts/test-intelligence-22-workspace-readiness.mjs"
+        "scripts/test-intelligence-22-workspace-readiness.mjs",
+        "scripts/test-intelligence-architecture-forecast-reference.mjs"
       ],
       "productionAccepted": false
     },
