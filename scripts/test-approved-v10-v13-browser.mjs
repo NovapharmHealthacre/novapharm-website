@@ -19,10 +19,49 @@ const geometry=page=>page.evaluate(()=>({
  }),
  unloadedImages:[...document.images].filter(e=>!e.naturalWidth).map(e=>e.alt)
 }));
+// Exercise the real checked-in public shell, not a replacement checkout or login.
+const shellChecks=[];
+const shellOrigin="http://127.0.0.1:4318";
+async function verifyPublicShell(browser,engine,ref,viewport){
+ const page=await browser.newPage({viewport});
+ const external=[];
+ try{
+  await page.route("**/*",route=>{
+   const url=new URL(route.request().url());
+   if(url.origin===shellOrigin){
+    if(route.request().method()!=="GET"&&route.request().method()!=="HEAD")return route.abort();
+    return route.continue();
+   }
+   external.push(url.hostname);
+   return route.abort();
+  });
+  await page.goto(shellOrigin+ref.route,{waitUntil:"domcontentloaded"});
+  const nav=page.getByRole("navigation",{name:"Shop and secure services"});
+  const expected=["/products/","/products/nutraxin/bag/","/products/nutraxin/account/","/products/track/","https://intelligence.novapharmhealthcare.com/","https://portal.novapharmhealthcare.com/"];
+  assert.deepEqual(await nav.locator("a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),expected);
+  assert.equal(await page.locator("[data-site-header]").count(),1);
+  assert.ok(await page.locator("footer a[href='/legal/privacy/']").count()>0);
+  const reject=page.locator(".cookie-banner [data-consent-action='reject']");
+  await reject.waitFor({state:"visible"});
+  await reject.click();
+  const consent=await page.evaluate(()=>JSON.parse(localStorage.getItem("np_cookie_consent")));
+  assert.equal(consent.categories.necessary,true);
+  assert.equal(consent.categories.analytics,false);
+  assert.equal(consent.categories.marketing,false);
+  await page.locator("footer [data-cookie-settings]").click();
+  await page.locator(".cookie-dialog[open]").waitFor({state:"visible"});
+  await page.locator(".cookie-dialog [data-consent-action='close']").click();
+  await page.screenshot({path:resolve("artifacts/approved-v10-v13",ref.id+"-"+engine.name()+"-"+viewport.width+"-canonical-shell.png"),fullPage:true,animations:"disabled"});
+  shellChecks.push({id:ref.id,engine:engine.name(),viewport,canonicalNavigation:true,consentRejection:true,consentSettings:true,externalHostsBlocked:[...new Set(external)],checkoutExecuted:false,authenticatedRuntimeAccepted:false});
+  report.canonicalShellChecks=shellChecks;
+  writeFileSync("artifacts/approved-v10-v13/media-and-release-report.json",JSON.stringify(report,null,2)+"\n");
+ }finally{await page.close();}
+}
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  try{
   for(const ref of manifest.references)for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+   await verifyPublicShell(browser,engine,ref,viewport);
    const page=await browser.newPage({viewport});
    const errors=[],external=[];
    page.on("pageerror",error=>errors.push(error.message));
