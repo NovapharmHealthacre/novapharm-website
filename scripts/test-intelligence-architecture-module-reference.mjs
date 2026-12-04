@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {evaluateWorkspaceReference} from '../src/core/intelligence-module-functional-reference.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const fixture=JSON.parse(read('docs/intelligence/module-functional-reference-v1.json'));
+test('all 22 canonical module operations agree with golden fixtures',()=>{
+ const slugs=[...read('apps/portal/data/intelligence-workspaces.ts').matchAll(/\{ slug: "([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(fixture.modules.map(m=>m.slug),slugs);assert.equal(slugs.length,22);
+ assert.equal(fixture.productionAccepted,false);assert.equal(fixture.decisionAuthority,false);
+ for(const row of fixture.cases)assert.equal(evaluateWorkspaceReference(row.slug,row.values,fixture.mode),row.expected,row.slug);
+ for(const slug of slugs){assert.equal(evaluateWorkspaceReference(slug,[1,2,3],'live'),null);assert.equal(evaluateWorkspaceReference(slug,[-1,2,3],fixture.mode),null);}
+ assert.equal(evaluateWorkspaceReference('unknown',[1,2,3],fixture.mode),null);
+});
+test('native test cases remain exact copies of reviewed golden values',()=>{
+ const swift=read('native/novapharm-intelligence-ios/CoreTests/WorkspaceFunctionalReferenceTests.swift'), kotlin=read('native/novapharm-intelligence-android/app/src/test/java/com/novapharm/intelligence/research/WorkspaceFunctionalReferenceTest.kt');
+ for(const row of fixture.cases){
+  assert.ok(swift.includes('XCTAssertEqual(WorkspaceFunctionalReference.evaluate("'+row.slug+'",['+row.values.join(',')+'],mode:"synthetic-offline"),'+(row.expected===null?'nil':row.expected)+')'));
+  assert.ok(kotlin.includes('assertEquals('+(row.expected===null?'null':row.expected+'L')+',WorkspaceFunctionalReference.evaluate("'+row.slug+'",listOf('+row.values.map(v=>v+'L').join(',')+'),"synthetic-offline"))'));
+ }
+});

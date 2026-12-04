@@ -2228,7 +2228,8 @@
       "workstream": "Web and native product experience",
       "execution": "parallel-source-validation",
       "checks": [
-        "scripts/test-novapharm-native-ios-source-parity.mjs"
+        "scripts/test-novapharm-native-ios-source-parity.mjs",
+        "scripts/test-intelligence-architecture-module-reference.mjs"
       ],
       "productionAccepted": false
     },

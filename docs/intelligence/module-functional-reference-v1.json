@@ -1,0 +1,718 @@
+{
+  "schema": "npi.module.synthetic-functional-reference.v1",
+  "mode": "synthetic-offline",
+  "productionAccepted": false,
+  "decisionAuthority": false,
+  "sourceRightsApproved": false,
+  "modules": [
+    {
+      "slug": "medicine-search",
+      "inputs": [
+        "queryCode",
+        "candidateCode1",
+        "candidateCode2"
+      ]
+    },
+    {
+      "slug": "medicine-overview",
+      "inputs": [
+        "identityRecords",
+        "marketRecords",
+        "evidenceRecords"
+      ]
+    },
+    {
+      "slug": "identity",
+      "inputs": [
+        "canonicalCode",
+        "aliasTargetCode",
+        "conflictingMappings"
+      ]
+    },
+    {
+      "slug": "evidence",
+      "inputs": [
+        "candidateCount",
+        "excludedCount",
+        "duplicateCount"
+      ]
+    },
+    {
+      "slug": "observed-market",
+      "inputs": [
+        "periodUnits1",
+        "periodUnits2",
+        "periodUnits3"
+      ]
+    },
+    {
+      "slug": "geography",
+      "inputs": [
+        "regionCode",
+        "recordRegion1",
+        "recordRegion2"
+      ]
+    },
+    {
+      "slug": "market-structure",
+      "inputs": [
+        "segmentUnits",
+        "totalUnits",
+        "comparableUniverseFlag"
+      ]
+    },
+    {
+      "slug": "forecasts",
+      "inputs": [
+        "previousUnits",
+        "latestUnits",
+        "syntheticSeasonalUnits"
+      ]
+    },
+    {
+      "slug": "signals",
+      "inputs": [
+        "observedUnits",
+        "baselineUnits",
+        "deviationThreshold"
+      ]
+    },
+    {
+      "slug": "medicine-tape",
+      "inputs": [
+        "eventTime1",
+        "eventTime2",
+        "eventTime3"
+      ]
+    },
+    {
+      "slug": "supply-intelligence",
+      "inputs": [
+        "onHand",
+        "quarantined",
+        "expiredDisjoint"
+      ]
+    },
+    {
+      "slug": "regulatory-intelligence",
+      "inputs": [
+        "effectiveDay",
+        "expiryDayExclusive",
+        "asOfDay"
+      ]
+    },
+    {
+      "slug": "pricing-reimbursement",
+      "inputs": [
+        "packMinorUnits",
+        "packQuantity",
+        "comparableCurrencyFlag"
+      ]
+    },
+    {
+      "slug": "tender-intelligence",
+      "inputs": [
+        "requiredUnits",
+        "availableUnits",
+        "syntheticEligibilityFlag"
+      ]
+    },
+    {
+      "slug": "portfolio",
+      "inputs": [
+        "totalProducts",
+        "inactiveProducts",
+        "unresolvedDisjoint"
+      ]
+    },
+    {
+      "slug": "biotech-intelligence",
+      "inputs": [
+        "preclinicalCandidates",
+        "clinicalCandidates",
+        "otherCandidates"
+      ]
+    },
+    {
+      "slug": "capital-intelligence",
+      "inputs": [
+        "grossProceedsMinor",
+        "feesMinor",
+        "otherCostsMinor"
+      ]
+    },
+    {
+      "slug": "decision-workspace",
+      "inputs": [
+        "scenarioScoreA",
+        "scenarioScoreB",
+        "reviewRequiredFlag"
+      ]
+    },
+    {
+      "slug": "watchlists",
+      "inputs": [
+        "selectedCode",
+        "savedCode1",
+        "savedCode2"
+      ]
+    },
+    {
+      "slug": "alerts",
+      "inputs": [
+        "syntheticObserved",
+        "threshold",
+        "previewConsentFlag"
+      ]
+    },
+    {
+      "slug": "reports",
+      "inputs": [
+        "requiredSections",
+        "completedSections",
+        "manifestPresentFlag"
+      ]
+    },
+    {
+      "slug": "private-commercial",
+      "inputs": [
+        "syntheticTenant",
+        "recordTenant",
+        "previewRoleFlag"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "medicine-search",
+      "values": [
+        42,
+        42,
+        43
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "medicine-search",
+      "values": [
+        9,
+        1,
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "medicine-overview",
+      "values": [
+        1,
+        0,
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "slug": "medicine-overview",
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "identity",
+      "values": [
+        7,
+        7,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "identity",
+      "values": [
+        7,
+        7,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "evidence",
+      "values": [
+        12,
+        3,
+        2
+      ],
+      "expected": 7
+    },
+    {
+      "slug": "evidence",
+      "values": [
+        2,
+        2,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "evidence",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "expected": null
+    },
+    {
+      "slug": "observed-market",
+      "values": [
+        10,
+        20,
+        30
+      ],
+      "expected": 60
+    },
+    {
+      "slug": "observed-market",
+      "values": [
+        0,
+        1,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "geography",
+      "values": [
+        2,
+        2,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "slug": "geography",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "market-structure",
+      "values": [
+        25,
+        100,
+        1
+      ],
+      "expected": 2500
+    },
+    {
+      "slug": "market-structure",
+      "values": [
+        1,
+        3,
+        1
+      ],
+      "expected": 3333
+    },
+    {
+      "slug": "market-structure",
+      "values": [
+        2,
+        1,
+        1
+      ],
+      "expected": null
+    },
+    {
+      "slug": "market-structure",
+      "values": [
+        1,
+        2,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "slug": "forecasts",
+      "values": [
+        4,
+        7,
+        3
+      ],
+      "expected": 7
+    },
+    {
+      "slug": "forecasts",
+      "values": [
+        8,
+        0,
+        9
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "signals",
+      "values": [
+        20,
+        10,
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "signals",
+      "values": [
+        12,
+        10,
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "signals",
+      "values": [
+        1,
+        1,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "slug": "medicine-tape",
+      "values": [
+        10,
+        20,
+        30
+      ],
+      "expected": 20
+    },
+    {
+      "slug": "medicine-tape",
+      "values": [
+        10,
+        10,
+        20
+      ],
+      "expected": null
+    },
+    {
+      "slug": "medicine-tape",
+      "values": [
+        30,
+        20,
+        10
+      ],
+      "expected": null
+    },
+    {
+      "slug": "supply-intelligence",
+      "values": [
+        100,
+        20,
+        10
+      ],
+      "expected": 70
+    },
+    {
+      "slug": "supply-intelligence",
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "supply-intelligence",
+      "values": [
+        10,
+        8,
+        5
+      ],
+      "expected": null
+    },
+    {
+      "slug": "regulatory-intelligence",
+      "values": [
+        10,
+        20,
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "regulatory-intelligence",
+      "values": [
+        10,
+        20,
+        20
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "regulatory-intelligence",
+      "values": [
+        20,
+        10,
+        15
+      ],
+      "expected": null
+    },
+    {
+      "slug": "pricing-reimbursement",
+      "values": [
+        999,
+        30,
+        1
+      ],
+      "expected": 33
+    },
+    {
+      "slug": "pricing-reimbursement",
+      "values": [
+        100,
+        4,
+        1
+      ],
+      "expected": 25
+    },
+    {
+      "slug": "pricing-reimbursement",
+      "values": [
+        100,
+        0,
+        1
+      ],
+      "expected": null
+    },
+    {
+      "slug": "pricing-reimbursement",
+      "values": [
+        100,
+        4,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "slug": "tender-intelligence",
+      "values": [
+        50,
+        60,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "tender-intelligence",
+      "values": [
+        50,
+        60,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "tender-intelligence",
+      "values": [
+        50,
+        49,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "portfolio",
+      "values": [
+        20,
+        3,
+        2
+      ],
+      "expected": 15
+    },
+    {
+      "slug": "portfolio",
+      "values": [
+        2,
+        2,
+        1
+      ],
+      "expected": null
+    },
+    {
+      "slug": "biotech-intelligence",
+      "values": [
+        3,
+        4,
+        2
+      ],
+      "expected": 9
+    },
+    {
+      "slug": "biotech-intelligence",
+      "values": [
+        0,
+        0,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "capital-intelligence",
+      "values": [
+        1000,
+        100,
+        50
+      ],
+      "expected": 850
+    },
+    {
+      "slug": "capital-intelligence",
+      "values": [
+        1,
+        2,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "slug": "decision-workspace",
+      "values": [
+        8,
+        5,
+        1
+      ],
+      "expected": 3
+    },
+    {
+      "slug": "decision-workspace",
+      "values": [
+        2,
+        5,
+        1
+      ],
+      "expected": -3
+    },
+    {
+      "slug": "decision-workspace",
+      "values": [
+        8,
+        5,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "slug": "watchlists",
+      "values": [
+        4,
+        2,
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "watchlists",
+      "values": [
+        9,
+        2,
+        4
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "alerts",
+      "values": [
+        10,
+        10,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "alerts",
+      "values": [
+        12,
+        10,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "alerts",
+      "values": [
+        1,
+        10,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "reports",
+      "values": [
+        5,
+        5,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "reports",
+      "values": [
+        5,
+        4,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "reports",
+      "values": [
+        5,
+        5,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "reports",
+      "values": [
+        5,
+        6,
+        1
+      ],
+      "expected": null
+    },
+    {
+      "slug": "private-commercial",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "slug": "private-commercial",
+      "values": [
+        1,
+        2,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "slug": "private-commercial",
+      "values": [
+        1,
+        1,
+        0
+      ],
+      "expected": 0
+    }
+  ]
+}
