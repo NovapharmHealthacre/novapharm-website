@@ -14,10 +14,11 @@ function originFor(value,production,validationMode){
  return null;
 }
 function board(user){
- return user&&["board","admin"].includes(user.accessType)&&user.mustChangePassword===false&&Array.isArray(user.accessScopes)&&user.accessScopes.some(s=>s==="board"||s==="admin");
+ return user&&typeof user.username==="string"&&user.username.trim().length>0&&["board","admin"].includes(user.accessType)&&user.mustChangePassword===false&&Array.isArray(user.accessScopes)&&user.accessScopes.some(s=>s==="board"||s==="admin");
 }
 async function boundedJson(response,max=524288){
- if(!response.body||!response.headers.get("content-type")?.toLowerCase().startsWith("application/json"))throw Error("Unexpected response");
+ const mediaType=response.headers.get("content-type")?.split(";",1)[0]?.trim().toLowerCase();
+ if(!response.body||mediaType!=="application/json")throw Error("Unexpected response");
  const reader=response.body.getReader(), decoder=new TextDecoder("utf-8",{fatal:true});let length=0,body="";
  try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>max){await reader.cancel();throw Error("Oversize");}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();return JSON.parse(body);}finally{reader.releaseLock();}
 }
