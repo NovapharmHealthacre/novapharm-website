@@ -73,13 +73,19 @@
       "source": "embedded:53c2192f32c9a12263c81a3ea5ee7911971a4baf6b3839396d97f2e0b4fd2f55",
       "bytes": 155645,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-healthcare-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
       "alt": "Healthcare professional in a clinical setting",
       "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
@@ -87,7 +93,9 @@
       "source": "embedded:53c2192f32c9a12263c81a3ea5ee7911971a4baf6b3839396d97f2e0b4fd2f55",
       "bytes": 155645,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-healthcare-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
@@ -95,7 +103,9 @@
       "source": "embedded:03caab236c67d07d1d8fa63450c1fb2d816e25d45582a96ae546a003b3235267",
       "bytes": 164028,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-distribution-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
@@ -103,7 +113,9 @@
       "source": "embedded:8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
       "bytes": 3101,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-intelligence-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
@@ -111,19 +123,29 @@
       "source": "embedded:52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
       "bytes": 259453,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "apps/technology/public/assets/NIT-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
       "alt": "Healthcare professionals in a care setting",
       "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
       "alt": "International shipping port viewed from above",
       "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
@@ -133,7 +155,9 @@
       "exactInventoryMatches": [
         "assets/media/intelligence-v7/wordmark-white.svg"
       ],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-intelligence-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
@@ -141,13 +165,20 @@
       "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
       "bytes": 273477,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "NASA media policy verified; exact source attribution and independent use review pending",
+      "rightsPolicy": [
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ]
     },
     {
       "design": "homepage-v10",
       "alt": "Scientist working with a microscope",
       "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
@@ -155,43 +186,60 @@
       "source": "embedded:52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
       "bytes": 259453,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "apps/technology/public/assets/NIT-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "homepage-v10",
       "alt": "Representative research photograph",
       "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
       "alt": "Representative research photograph",
       "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
       "alt": "Representative research photograph",
       "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
-      "status": "pending"
+      "status": "asset-specific licence, depicted subject rights and exact local bytes pending",
+      "rightsPolicy": [
+        "https://unsplash.com/license",
+        "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+      ]
     },
     {
       "design": "homepage-v10",
       "alt": "Nutraxin Vitamin D3",
       "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
-      "status": "pending"
+      "status": "local-byte-verified; underlying artwork rights confirmation pending",
+      "localPath": "assets/media/products/nutraxin/vitamin-d3-120-tablets.png"
     },
     {
       "design": "homepage-v10",
       "alt": "Nutraxin Vitamin C",
       "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
-      "status": "pending"
+      "status": "local-byte-verified; underlying artwork rights confirmation pending",
+      "localPath": "assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png"
     },
     {
       "design": "homepage-v10",
       "alt": "Nutraxin Collagen Gold",
       "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
-      "status": "pending"
+      "status": "local-byte-verified; underlying artwork rights confirmation pending",
+      "localPath": "assets/media/products/nutraxin/collagen-gold-30-tablets.png"
     },
     {
       "design": "intelligence-v13",
@@ -199,7 +247,9 @@
       "source": "embedded:8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
       "bytes": 3101,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "official-vector-byte-verified; route and contrast review pending",
+      "localPath": "assets/brand/novapharm-intelligence-logo.svg",
+      "rightsEvidence": "Owner-authorised identity, existing governed inventory; approved current master replaces earlier embedded mark."
     },
     {
       "design": "intelligence-v13",
@@ -207,7 +257,10 @@
       "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
       "bytes": 273477,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "NASA media policy verified; exact source attribution and independent use review pending",
+      "rightsPolicy": [
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ]
     },
     {
       "design": "intelligence-v13",
@@ -215,25 +268,40 @@
       "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
       "bytes": 273477,
       "exactInventoryMatches": [],
-      "status": "reference-only"
+      "status": "NASA media policy verified; exact source attribution and independent use review pending",
+      "rightsPolicy": [
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ]
     },
     {
       "design": "intelligence-v13",
       "alt": "Dilution refrigerator at the London Centre for Nanotechnology",
       "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
-      "status": "pending"
+      "status": "published licence verified; exact local bytes and independent use review pending",
+      "rightsEvidence": "CC BY 2.0; UCL Mathematical & Physical Sciences, image attributed to Pavlos Apostolidis; credit, licence link and modification notice required",
+      "rightsPolicy": [
+        "https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
     },
     {
       "design": "intelligence-v13",
       "alt": "Multiphoton fluorescence microscopy of HeLa cells",
       "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
-      "status": "pending"
+      "status": "published provenance verified; exact local bytes and independent use review pending",
+      "rightsEvidence": "NIH, US federal government work identified as US public domain on file page; confirm UK use and credit",
+      "rightsPolicy": [
+        "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg"
+      ]
     },
     {
       "design": "intelligence-v13",
       "alt": "James Webb Space Telescope Pillars of Creation infrared composite",
       "source": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
-      "status": "pending"
+      "status": "NASA media policy verified; exact source attribution and independent use review pending",
+      "rightsPolicy": [
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ]
     }
   ],
   "productionEligible": false,
