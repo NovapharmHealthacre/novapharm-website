@@ -10,7 +10,8 @@ assert(!(root&&live),'Choose a staged directory or --live, not both');
 // Decode only the explicitly supported entities in a single pass.
 const entities=Object.freeze({'&amp;':'&','&#39;':"'",'&apos;':"'",'&nbsp;':' '});
 const normalized=s=>s.replace(/<[^>]+>/g,' ').replace(/&(?:amp|#39|apos|nbsp);/g,entity=>entities[entity]).replace(/\s+/g,' ').trim();
-const headings=(html,tag)=>Array.from(html.matchAll(new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'>','gi')),m=>normalized(m[1]));
+// Ignore ordinary HTML comments in the static source check. Browser acceptance remains separate.
+const headings=(html,tag)=>Array.from(html.replace(/<!--[\s\S]*?(?:-->|$)/g,'').matchAll(new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'>','gi')),m=>normalized(m[1]));
 // Integrated pages may add headings, but the approved headings must appear
 // exactly once and in the original order.
 const assessHeadingParity=(ref,h1,h2)=>{
@@ -38,7 +39,14 @@ if(args.includes('--self-test')){
  assert.equal(test(['Main','Main'],['A','B','C']).headingParity,false);
  assert.equal(normalized('A &amp; B &apos;C&#39;'),'A & B \'C\'');
  assert.equal(normalized('&amp;apos; &amp;#39; &amp;nbsp;'),'&apos; &#39; &nbsp;');
- console.log('Eleven approved heading-parity and normalization assertions passed.');
+ const commentFixture='<main><h1>Main</h1><!-- <h2>A</h2> --><h2>B</h2><h2>C</h2></main>';
+ assert.deepEqual(headings(commentFixture,'h2'),['B','C']);
+ assert.equal(test(headings(commentFixture,'h1'),headings(commentFixture,'h2')).headingParity,false);
+ assert.deepEqual(headings('<h1>Main</h1><!-- <h1>Ghost</h1> -->','h1'),['Main']);
+ assert.deepEqual(headings('<h2>A<!-- note -->B</h2>','h2'),['AB']);
+ assert.deepEqual(headings('<h2>A</h2><!-- <h2>B</h2>','h2'),['A']);
+ assert.deepEqual(headings('<main><h1>Main</h1><h2>A &amp; B</h2><h2>C</h2></main>','h2'),['A & B','C']);
+ console.log('Seventeen approved heading-parity, normalization and comment regression assertions passed.');
  process.exit(0);
 }
 const results=[];
