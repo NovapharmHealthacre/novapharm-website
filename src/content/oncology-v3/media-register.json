@@ -188,8 +188,14 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "NIH policy does not establish asset-specific rights",
-      "policySource": "https://policymanual.nih.gov/1184"
+      "rightsAssessment": "Related NIDCR article attributes its oral squamous carcinoma micrograph to Wellcome Collection. Exact review derivative identity and commercial-use rights are not verified. Do not clear by government-domain assumption.",
+      "policySource": "https://policymanual.nih.gov/1184",
+      "candidateEvidence": {
+        "relatedSourcePage": "https://www.nidcr.nih.gov/news-events/nidcr-news/2024/facing-cancer-head",
+        "credit": "Wellcome Collection",
+        "relatedRightsExample": "https://wellcomecollection.org/works/cywkmtct",
+        "status": "related image has noncommercial licence; exact match and commercial permission unverified"
+      }
     },
     {
       "source": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
