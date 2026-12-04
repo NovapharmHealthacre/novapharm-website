@@ -83,6 +83,9 @@ await import("./generate-connective-source-directory.mjs");
 await import("./generate-products-discovery-references.mjs");
 // Apply the approved retail detail experience to all generated consumer references.
 await import("./apply-novabeauty-product-details.mjs");
+// Canonical, evidence-bounded guides after product-detail rendering; no new routes.
+const { materialise: materialiseProject912Guides } = await import("./apply-project-912-buying-guides.mjs");
+materialiseProject912Guides(fileURLToPath(new URL("../", import.meta.url)));
 const { finalizePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 finalizePublicRtlArtifacts();
 
