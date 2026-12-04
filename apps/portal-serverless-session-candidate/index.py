@@ -81,6 +81,15 @@ class DynamoSessionStore:
             raise
 
 
+def _call_store(operation, *args):
+    # Adapter faults are service failures, even if the adapter raises one of
+    # the exception types used to reject invalid request input.
+    try:
+        return operation(*args)
+    except Exception:
+        raise RuntimeError("session store unavailable") from None
+
+
 def issue_fields(body, now):
     # The issuer is a separately approved identity broker, not a browser.
     # The broker must validate Entra identity, role grants and MFA independently.
@@ -153,7 +162,7 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
                 fields = issue_fields(body, now)
                 token = (random_token or (lambda: secrets.token_urlsafe(32)))()
                 expires = min(now + MAX_TTL, fields["authorityExpiresAt"])
-                store.create({"sessionKey": token_key(token, epoch), **fields, "state": "active",
+                _call_store(store.create, {"sessionKey": token_key(token, epoch), **fields, "state": "active",
                               "issuedAt": now, "expiresAt": expires})
                 return response(201, {"sessionToken": token, "expiresAt": expires})
             required = {"sessionToken", "tenant", "subject", "role"} if route.endswith("/resolve") else {"sessionToken", "tenant", "subject"}
@@ -161,13 +170,13 @@ def make_handler(store, roles, *, enabled=False, clock=time.time, random_token=N
                 return response(400, {"error": "invalid_request"})
             key = token_key(body["sessionToken"], epoch)
             if route.endswith("/revoke"):
-                store.revoke(key, body["tenant"], body["subject"], now)
+                _call_store(store.revoke, key, body["tenant"], body["subject"], now)
                 # Same response for nonexistent, expired, cross-tenant or already revoked token.
                 return response(200, {"processed": True})
             role = body["role"]
             if not isinstance(role, str) or role not in ROLES:
                 return response(400, {"error": "invalid_request"})
-            row = store.get(key)
+            row = _call_store(store.get, key)
             if (not isinstance(row, dict) or row.get("state") != "active"
                 or row.get("tenant") != body["tenant"] or row.get("subject") != body["subject"]
                 or row.get("role") != role

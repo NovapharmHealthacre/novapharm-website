@@ -136,6 +136,25 @@ class CandidateTest(unittest.TestCase):
         r = self.call("resolve", self.lookup)
         self.assertEqual(r["statusCode"], 503)
         self.assertNotIn("private detail", r["body"])
+
+    def test_storage_runtime_errors_are_not_reported_as_invalid_requests(self):
+        no_role = {k: v for k, v in self.lookup.items() if k != "role"}
+        for action, method, payload in (("issue", "create", self.assertion),
+                                        ("resolve", "get", self.lookup),
+                                        ("revoke", "revoke", no_role)):
+            with self.subTest(action=action):
+                def unavailable(*_):
+                    raise TypeError("internal adapter diagnostic")
+                original = getattr(self.store, method)
+                setattr(self.store, method, unavailable)
+                try:
+                    result = self.call(action, payload)
+                    self.assertEqual(result["statusCode"], 503)
+                    self.assertEqual(json.loads(result["body"]), {"error": "session_service_unavailable"})
+                    self.assertEqual(result["headers"]["cache-control"], "no-store")
+                finally:
+                    setattr(self.store, method, original)
+
     def test_adapter_consistency_and_condition(self):
         class Table:
             def put_item(self, **kw): self.put = kw
