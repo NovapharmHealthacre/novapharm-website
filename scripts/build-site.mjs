@@ -84,6 +84,8 @@ await import("./generate-products-discovery-references.mjs");
 // Apply the approved retail detail experience to all generated consumer references.
 await import("./apply-novabeauty-product-details.mjs");
 await import("./apply-approved-home-intelligence.mjs");
+const { compileOncologyV3, applyStaticOncologyV3 } = await import("./lib/oncology-v3.mjs");
+applyStaticOncologyV3(process.cwd(), compileOncologyV3(process.cwd()));
 const { finalizePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 finalizePublicRtlArtifacts();
 
