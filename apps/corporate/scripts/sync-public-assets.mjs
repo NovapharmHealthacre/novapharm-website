@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { cp, mkdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { compileOncologyV3, writeOncologyV3Assets } from "../../../scripts/lib/oncology-v3.mjs";
 
 const applicationRoot = process.cwd();
 const repositoryRoot = path.resolve(applicationRoot, "../..");
@@ -30,3 +31,7 @@ const logo = await readFile(path.join(publicRoot, "brand", "novapharm-healthcare
 assert.match(logo, /#9D1B32/i, "Official corporate logo does not use the approved identity red");
 assert.doesNotMatch(logo, /<text\b/i, "Official corporate logo must remain path-based");
 console.log("Corporate public media synchronised from the approved repository asset register.");
+
+const oncologyV3 = compileOncologyV3(repositoryRoot);
+if (oncologyV3.enabled) writeOncologyV3Assets(repositoryRoot, oncologyV3, publicRoot);
+await writeFile(path.join(applicationRoot, "data", "oncology-v3.generated.json"), JSON.stringify({enabled: oncologyV3.enabled, body: oncologyV3.body})+"\n");
