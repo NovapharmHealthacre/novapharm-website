@@ -299,3 +299,20 @@ test("persistent non-binding review and intent survive database reopen with orig
   for(const key of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(committed[key],false);
  } finally {db?.close();rmSync(directory,{recursive:true,force:true});}
 });
+
+
+
+
+test("coercible non-string request keys never reach review binding", async () => {
+ const {bindUnifiedCommerceReview}=await import("../src/core/unified-commerce-review-binding.mjs");
+ const now=1796200000000;
+ const lines=[{sku:"NUT-UK-VD3-T120",quantity:2}];
+ const offers=[{...offer(lines[0].sku),revision:"nut-1",expiresAt:now+600000}];
+ for(const idempotencyKey of [[request],{toString:()=>request},null,42]) {
+  const authority=input({basket:{idempotencyKey,lines},offers,release:{...release,revision:"release-1"}});
+  assert.equal(planUnifiedCustomerCommerce(authority).reason,"idempotency_key_required");
+  const bound=bindUnifiedCommerceReview(authority,now);
+  assert.equal(bound.state,"blocked");
+  assert.equal(bound.bindingOrderCreated,false);
+ }
+});
