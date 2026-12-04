@@ -43,6 +43,29 @@ const serviceNav='<nav class="np-review-services" aria-label="Existing NovaPharm
 // Retain the approved local prototype interactions, but canonical services
 // are handoffs to existing routes. No live payments, sessions or consent
 // state are initialized in this isolated review artifact.
+// Explicit, bounded acquisition of owner-approved reference images for the
+// isolated candidate. No browser hotlinking, and no inferred licence clearance.
+const acquired=new Map(),acquisitionErrors=[];
+if(process.argv.includes("--fetch-owner-approved-media")){
+ for(const url of ownerApprovedPhotoSources){
+  try{
+   const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(20000),headers:{"User-Agent":"NovaPharm-design-review/1.0 (https://novapharmhealthcare.com/contact/)",Accept:"image/jpeg,image/png,image/webp,image/avif"}});
+   assert.ok(response.ok,"HTTP "+response.status);
+   const type=(response.headers.get("content-type")||"").split(";")[0].toLowerCase();
+   const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"}[type];
+   assert.ok(ext,"Unsupported image MIME type "+type);
+   const limit=12*1024*1024;
+   assert.ok(Number(response.headers.get("content-length")||0)<=limit,"Image too large");
+   const chunks=[];let size=0;
+   for await(const chunk of response.body){size+=chunk.length;assert.ok(size<=limit,"Image too large");chunks.push(Buffer.from(chunk));}
+   const bytes=Buffer.concat(chunks);
+   assert.ok(bytes.length>0,"Empty image");
+   const valid=ext==="jpg"?bytes[0]===255&&bytes[1]===216:ext==="png"?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):ext==="webp"?bytes.toString("ascii",0,4)==="RIFF"&&bytes.toString("ascii",8,12)==="WEBP":bytes.toString("ascii",4,8)==="ftyp"&&/avif|avis/.test(bytes.toString("ascii",8,32));
+   assert.ok(valid,"Image signature does not match MIME");
+   acquired.set(url,{bytes,sha256:digest(bytes),ext,type});
+  }catch(error){acquisitionErrors.push({url,error:String(error.message||error)});}
+ }
+}
 const reports=[];
 for(const ref of manifest.references){
   const source=readFileSync(resolve(root,ref.source));
@@ -115,6 +138,13 @@ for(const ref of manifest.references){
         media.set(url,{source:url,local:name,sha256:hash,reviewStatus:"existing-product-reference; route acceptance pending"});
         return 'src="./'+name+'"';
       }
+      const approved=acquired.get(url);
+      if(approved){
+        const name="media/"+approved.sha256+"."+approved.ext;
+        write(resolve(dir,name),approved.bytes);
+        media.set(url,{source:url,local:name,sha256:approved.sha256,bytes:approved.bytes.length,contentType:approved.type,reviewStatus:"owner-approved candidate; independent rights and exact rendition review pending"});
+        return 'src="./'+name+'"';
+      }
       media.set(url,{source:url,local:null,sha256:null,reviewStatus:ownerApprovedPhotoSources.has(url)?"owner-approved-integration; exact-local-bytes-and-independent-rights-pending":"pending-exact-local-asset-and-independent-rights"});
       return 'data-review-image-source="'+esc(url)+'"';
     });
@@ -124,7 +154,8 @@ for(const ref of manifest.references){
   const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
   html=html.replace(/<head>/i,'<head><meta http-equiv="Content-Security-Policy" content="'+csp+'">');
   html=html.replace(/<body>/i,'<body><aside class="np-review-notice" role="note">Owner-approved design integration candidate — illustrative research only; not a production service. Owner-approved photography remains subject to exact local bytes and applicable independent rights checks. <a href="https://novapharmhealthcare.com/">Current website</a> · <a href="https://novapharmhealthcare.com/contact/">Contact</a></aside>');
-  html=html.replace("</aside>","</aside>"+serviceNav);\n  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>'<img'+attrs+' class="np-review-missing">');
+  html=html.replace("</aside>","</aside>"+serviceNav);
+  html=html.replace(/<img\b([^>]*data-review-image-source[^>]*)>/gi,(_,attrs)=>'<img'+attrs+' class="np-review-missing">');
   assert.doesNotMatch(html,/<script(?! src=)|<style\b|\son[a-z]+=["']|\sstyle=["']|<(?:img|image)\b[^>]*\s(?:src|href)="https?:\/\//i);
   assert.match(html,/noindex,nofollow/);
   write(resolve(dir,"design.css"),css);
@@ -132,6 +163,6 @@ for(const ref of manifest.references){
   const report={id:ref.id,referenceSha256:ref.sha256,sections:(html.match(/<section\b/g)||[]).length,scripts:scripts.length,canonicalHandoffs:canonicalHandoffs.map(([id,label,href])=>({id,label,href:serviceLink(href),runtimeAccepted:false})),ownerDesignApproval:true,ownerPhotographyApproval:true,media:[...media.values()],productionEligible:false};
   reports.push(report);
 }
-write(resolve(output,"media-and-release-report.json"),JSON.stringify({schema:"approved-design-candidate-v1",productionEligible:false,reports},null,2)+"\n");
+write(resolve(output,"media-and-release-report.json"),JSON.stringify({schema:"approved-design-candidate-v1",productionEligible:false,acquisitionErrors,reports},null,2)+"\n");
 console.log(JSON.stringify(reports.map(r=>({id:r.id,sections:r.sections,scripts:r.scripts,media:r.media.length,pending:r.media.filter(m=>!m.local).length,productionEligible:r.productionEligible}))));
 if(process.argv.includes("--verify-production"))throw Error("Independent media, production shell, interaction, protected runtime and visual acceptance must be completed before guarded publication.");
