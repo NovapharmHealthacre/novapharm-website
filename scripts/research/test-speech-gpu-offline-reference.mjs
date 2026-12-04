@@ -19,9 +19,18 @@ test("bounded integer CPU tiled matrix reference including partial tiles",()=>{
  assert.equal(r.cpuOnly,true);
  assert.deepEqual(r,runGpuReference());
 });
+function privateResearchPaths(source) {
+ const arms = [...source.matchAll(/^\s*([^\n]+)\)\s*\n\s*found_ml=true\s*\n\s*;;/gm)];
+ return new Set(arms.flatMap(arm=>arm[1].trim().split("|")));
+}
+test("private routing requires exact alternatives and private arm action",()=>{
+ const paths=privateResearchPaths("  exact-one|exact-two)\n    found_ml=true\n    ;;\n  public-path)\n    found_public=true\n    ;;");
+ assert.ok(paths.has("exact-one")); assert.ok(paths.has("exact-two"));
+ assert.equal(paths.has("exact"),false); assert.equal(paths.has("public-path"),false);
+});
 test("private exact paths and no new execution authority",()=>{
  for(const name of ["publish-aws-contact-production.yml","dispatch-approved-aws-contact-release.yml"]){
   const c=readFileSync(new URL("../../.github/workflows/"+name,import.meta.url),"utf8");
-  for(const path of ["scripts/research/speech-gpu-offline-reference.mjs","scripts/research/test-speech-gpu-offline-reference.mjs","docs/intelligence/SPEECH_GPU_OFFLINE_QUALIFICATION_20261203.md",".github/workflows/intelligence-speech-gpu-offline-reference.yml"])assert.ok(c.includes(path+"|"));
+  for(const path of ["scripts/research/speech-gpu-offline-reference.mjs","scripts/research/test-speech-gpu-offline-reference.mjs","docs/intelligence/SPEECH_GPU_OFFLINE_QUALIFICATION_20261203.md",".github/workflows/intelligence-speech-gpu-offline-reference.yml"])assert.ok(privateResearchPaths(c).has(path),name+" missing private case alternative "+path);
  }
 });
