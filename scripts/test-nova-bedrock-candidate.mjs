@@ -67,3 +67,39 @@ test("ambiguous upstream usage cannot release a draft or trigger fallback", asyn
   assert.equal(sends, 1);
   assert.equal(calls.includes("settle"), false);
 });
+
+test("unaccounted cached usage and inconsistent token totals retain the reservation", async () => {
+  for (const usage of [
+    { inputTokens: 30, outputTokens: 10, cacheReadInputTokens: 1 },
+    { inputTokens: 30, outputTokens: 10, cacheWriteInputTokens: 1 },
+    { inputTokens: 30, outputTokens: 10, totalTokens: 41 },
+    { inputTokens: Number.MAX_SAFE_INTEGER, outputTokens: 10 },
+    { inputTokens: 30, outputTokens: 10, cacheReadInputTokens: null }
+  ]) {
+    let sends = 0;
+    const { calls, provider } = harness({ client: { send: async () => {
+      sends++;
+      return { usage, stopReason: "end_turn", output: { message: { content: [{ text: "Draft" }] } } };
+    } } });
+    await assert.rejects(provider.complete(input), /usage_unverified/);
+    assert.equal(sends, 1);
+    assert.equal(calls.includes("settle"), false);
+    assert.equal(calls.includes("completed"), false);
+  }
+});
+test("consistent total and explicit zero cache usage can settle", async () => {
+  const { calls, provider } = harness({ client: { send: async () => ({
+    usage: { inputTokens: 30, outputTokens: 10, totalTokens: 40, cacheReadInputTokens: 0, cacheWriteInputTokens: 0 },
+    stopReason: "end_turn", output: { message: { content: [{ text: "Draft" }] } }
+  }) } });
+  assert.equal((await provider.complete(input)).productionCertified, false);
+  assert.ok(calls.includes("settle"));
+});
+test("mixed content union cannot release a draft after valid usage settlement", async () => {
+  const { calls, provider } = harness({ client: { send: async () => ({
+    usage: { inputTokens: 30, outputTokens: 10 }, stopReason: "end_turn",
+    output: { message: { content: [{ text: "Draft", reasoningContent: { reasoningText: { text: "Do not release" } } }] } }
+  }) } });
+  await assert.rejects(provider.complete(input), /incomplete_response/);
+  assert.ok(calls.includes("settle"));
+});
