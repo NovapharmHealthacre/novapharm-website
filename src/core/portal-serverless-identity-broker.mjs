@@ -1,4 +1,5 @@
-import { createPublicKey, verify } from "node:crypto";
+import { createHash, createPublicKey, verify } from "node:crypto";
+import { DeleteItemCommand, GetItemCommand } from "@aws-sdk/client-dynamodb";
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
@@ -66,10 +67,71 @@ export function matchCandidateToCanonicalUser({candidate, canonical, binding, re
      candidate.tenant!==binding.tenant || candidate.subject!==binding.subject ||
      candidate.role!==requiredRole || !Number.isSafeInteger(candidate.expiresAt) || candidate.expiresAt<=now ||
      canonical.username!==binding.canonicalUsername || !validId(binding.canonicalUsername) ||
+     !validId(binding.canonicalUserId) || canonical.id!==binding.canonicalUserId ||
+     !Number.isSafeInteger(binding.expiresAt) || binding.expiresAt<=now ||
      canonical.mustChangePassword!==false || !Array.isArray(canonical.accessScopes) ||
      !canonical.accessScopes.includes(requiredRole)) return null;
   if(requiredRole==="customer" && (canonical.customerAccountLinked!==true ||
-     !validId(binding.customerAccountId) || candidate.customerAccountId!==binding.customerAccountId)) return null;
+     !validId(binding.customerAccountId) || canonical.customerId!==binding.customerAccountId || candidate.customerAccountId!==binding.customerAccountId)) return null;
   // Never return admin expansion, extra roles, or candidate-provided display fields.
   return Object.freeze({...canonical,accessScopes:Object.freeze([requiredRole])});
+}
+
+
+const EPOCH=/^[a-f0-9]{64}$/;
+const BROWSER=/^[A-Za-z0-9_-]{43,128}$/;
+const NONCE=/^[A-Za-z0-9_-]{32,128}$/;
+const hash=value=>createHash("sha256").update(value,"utf8").digest("hex");
+const s=value=>({S:value});
+const n=value=>({N:String(value)});
+
+/** Durable, read-only entitlement + one-use nonce adapter for a trusted broker.
+ * No grant creation, no table creation, no fallback, no public caller access.
+ * The independently provisioned table must use identityKey (String) as its
+ * partition key. Nonces are created by a separate browser-bound OAuth start
+ * flow; that flow is not implemented or authorized by this adapter.
+ * Use an epoch external to database restore snapshots; rotate before serving
+ * traffic after recovery. Grant renewal/revocation remains owner-controlled.
+ */
+export function createCandidateIdentityStore({client,tableName,epoch,browserBinding,requestedRole,clock=()=>Math.floor(Date.now()/1000)}={}) {
+  if(!client || typeof client.send!=="function" ||
+     typeof tableName!=="string" || !/^novapharm-isolated-portal-identity-candidate-[0-9]{12}$/.test(tableName) ||
+     typeof epoch!=="string" || !EPOCH.test(epoch) ||
+     typeof browserBinding!=="string" || !BROWSER.test(browserBinding) || !ROLES.has(requestedRole) ||
+     typeof clock!=="function") deny();
+  const browserHash=hash(browserBinding);
+  function timestamp(){const now=clock();if(!Number.isSafeInteger(now)||now<0)deny();return now;}
+  function subjectKey(tenant,subject){if(typeof tenant!=="string"||!GUID.test(tenant)||typeof subject!=="string"||!GUID.test(subject))deny();return "grant#"+tenant+"#"+subject;}
+  return Object.freeze({
+    async lookupGrant({tenant,subject}) {
+      const key=subjectKey(tenant,subject),now=timestamp();
+      const item=(await client.send(new GetItemCommand({TableName:tableName,Key:{identityKey:s(key)},ConsistentRead:true})))?.Item;
+      if(!item || item.identityKey?.S!==key || item.tenant?.S!==tenant || item.subject?.S!==subject ||
+         item.active?.BOOL!==true || item.recoveryEpoch?.S!==epoch ||
+         typeof item.expiresAt?.N!=="string" || !/^[0-9]{1,12}$/.test(item.expiresAt.N) ||
+         !validId(item.evidenceId?.S) || !Array.isArray(item.roles?.SS) ||
+         item.roles.SS.some(role=>!ROLES.has(role))) return null;
+      const expiresAt=Number(item.expiresAt.N);
+      if(!Number.isSafeInteger(expiresAt)||expiresAt<=now || !item.roles.SS.includes(requestedRole))return null;
+      const customerAccountId=requestedRole==="customer"?item.customerAccountId?.S:null;
+      if(requestedRole==="customer"&&!validId(customerAccountId))return null;
+      return Object.freeze({tenant,subject,active:true,roles:Object.freeze([requestedRole]),evidenceId:item.evidenceId.S,expiresAt,customerAccountId});
+    },
+    async consumeNonce({tenant,subject,nonce}) {
+      subjectKey(tenant,subject);
+      if(typeof nonce!=="string"||!NONCE.test(nonce))return false;
+      const now=timestamp();
+      const identityKey="nonce#"+hash(epoch+":"+nonce);
+      try {
+        await client.send(new DeleteItemCommand({TableName:tableName,Key:{identityKey:s(identityKey)},
+          ConditionExpression:"attribute_exists(identityKey) AND tenant = :tenant AND browserHash = :browser AND #role = :role AND recoveryEpoch = :epoch AND expiresAt > :now",
+          ExpressionAttributeNames:{"#role":"role"},
+          ExpressionAttributeValues:{":tenant":s(tenant),":browser":s(browserHash),":role":s(requestedRole),":epoch":s(epoch),":now":n(now)}}));
+        return true;
+      } catch(error) {
+        if(error?.name==="ConditionalCheckFailedException")return false;
+        throw new Error("candidate_identity_store_unavailable");
+      }
+    }
+  });
 }
