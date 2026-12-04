@@ -7,7 +7,8 @@ const report=JSON.parse(readFileSync("artifacts/approved-v10-v13/media-and-relea
 assert.equal(report.productionEligible,false);
 const manifest=JSON.parse(readFileSync("src/content/approved-v10-v13.json","utf8"));
 // Offline original-to-candidate comparisons are evidence, not approval.
-// Remote photographs are deliberately blocked in both renders.
+// Remote browser requests are blocked; the original reuses the exact local
+// acquired media bytes where available.
 const comparisons=[];
 const geometry=page=>page.evaluate(()=>({
  viewport:{width:innerWidth,height:innerHeight},
@@ -33,11 +34,28 @@ for(const engine of [chromium,webkit]){
    assert.equal(h.replace(/\s+/g," ").trim(),ref.h1);
    const headings=(await page.locator("main h2").allInnerTexts()).map(x=>x.replace(/\s+/g," ").trim());
    assert.deepEqual(headings,ref.headings);
+   const candidateRecord=report.reports.find(r=>r.id===ref.id);
+   assert.ok(candidateRecord);
+   assert.equal(candidateRecord.canonicalHandoffs.length,8);
+   for(const handoff of candidateRecord.canonicalHandoffs){
+    const link=page.locator('[data-review-service="'+handoff.id+'"]');
+    assert.equal(await link.count(),1);
+    assert.equal(await link.getAttribute("href"),handoff.href);
+    assert.equal(handoff.runtimeAccepted,false);
+   }
    const reference=await browser.newPage({viewport});
    try{
     const referenceErrors=[];
     reference.on("pageerror",e=>referenceErrors.push(e.message));
-    await reference.route("**/*",route=>route.request().url().startsWith("data:")?route.continue():route.abort());
+    await reference.route("**/*",async route=>{
+     const url=route.request().url();
+     if(url.startsWith("data:"))return route.continue();
+     const media=candidateRecord.media.find(m=>m.source===url&&m.local);
+     if(!media)return route.abort();
+     assert.match(media.local,/^media\/[a-f0-9]{64}\.(png|jpg|svg|webp|avif)$/);
+     const type=media.contentType||({"png":"image/png","jpg":"image/jpeg","svg":"image/svg+xml","webp":"image/webp","avif":"image/avif"}[media.local.split(".").pop()]);
+     return route.fulfill({body:readFileSync(resolve("artifacts/approved-v10-v13",ref.id,media.local)),contentType:type});
+    });
     await reference.setContent(readFileSync(ref.source,"utf8"),{waitUntil:"load"});
     await reference.waitForFunction(()=>document.querySelectorAll(".ws-module").length>0);
     assert.equal((await reference.locator("h1").innerText()).replace(/\s+/g," ").trim(),ref.h1);
@@ -53,7 +71,7 @@ for(const engine of [chromium,webkit]){
      assert.equal(a.heading,b?.heading);
      return {heading:a.heading,deltaX:b.x-a.x,deltaY:b.y-a.y,deltaWidth:b.width-a.width,deltaHeight:b.height-a.height};
     });
-    comparisons.push({id:ref.id,engine:engine.name(),viewport,originalFile,candidateFile,baseline,candidate,headingDeltas,externalPhotographyExcluded:true,visualParityApproved:false});
+    comparisons.push({id:ref.id,engine:engine.name(),viewport,originalFile,candidateFile,baseline,candidate,headingDeltas,unlocalizedMedia:candidateRecord.media.filter(m=>!m.local).map(m=>m.source),canonicalHandoffsVerified:true,authenticatedRuntimeAccepted:false,visualParityApproved:false});
     report.visualComparisons=comparisons;
     writeFileSync("artifacts/approved-v10-v13/media-and-release-report.json",JSON.stringify(report,null,2)+"\n");
    }finally{await reference.close();}
