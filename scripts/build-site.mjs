@@ -83,6 +83,7 @@ await import("./generate-connective-source-directory.mjs");
 await import("./generate-products-discovery-references.mjs");
 // Apply the approved retail detail experience to all generated consumer references.
 await import("./apply-novabeauty-product-details.mjs");
+await import("./apply-approved-home-intelligence.mjs");
 const { finalizePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 finalizePublicRtlArtifacts();
 
