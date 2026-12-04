@@ -58,3 +58,5 @@ test('malformed release links fail closed rather than silently disappearing', ()
 import './test-intelligence-milestone-evidence.mjs';
 
 import './test-intelligence-architecture-milestone-report.mjs';
+
+import './test-intelligence-architecture-review-evidence.mjs';
