@@ -273,3 +273,22 @@ test("private Bedrock candidate enforces original citation and admission control
       complete:async()=>({...await provider.complete(),...altered})}}), e=>e.code==="nova_answer_unverifiable");
   }
 });
+
+test("private Bedrock egress receives the exact immutable rights snapshot and rejects expired rights", async () => {
+  let now=fixedNow;
+  const {options}=harness({authority:{...authority,mfaVerified:true},clock:()=>now,
+    resolveSourceRight:async()=>({...grant,validUntil:new Date(fixedNow+1000).toISOString()}),
+    verifyCurrentAuthority:async snapshot=>{
+      assert.ok(Object.isFrozen(snapshot.sourceRightsRevisions));
+      assert.ok(Object.isFrozen(snapshot.sourceRightsRevisions[0].source));
+      assert.deepEqual(snapshot.sourceRightsRevisions,[{source:["fda.labels","2026-11"],revision:"rights-1"}]);
+      return true;
+    },
+    provider:{id:"bedrock-candidate",complete:async input=>{
+      assert.equal(await input.verifyEgressAuthority(),true);
+      now=fixedNow+1000;
+      assert.equal(await input.verifyEgressAuthority(),false);
+      throw Object.assign(Error("authority expired"),{code:"nova_bedrock_authority_rejected"});
+    }}});
+  await assert.rejects(answerGovernedBedrockMedicineQuestion(options), e=>e.code==="nova_bedrock_authority_rejected");
+});

@@ -103,3 +103,18 @@ test("mixed content union cannot release a draft after valid usage settlement", 
   await assert.rejects(provider.complete(input), /incomplete_response/);
   assert.ok(calls.includes("settle"));
 });
+
+test("coherent source-rights revocation after reservation and audit prevents Bedrock egress", async()=>{
+  let checks=0;
+  const {calls,provider}=harness();
+  await assert.rejects(provider.complete({...input,verifyEgressAuthority:async()=>++checks===1}),/authority_rejected/);
+  assert.deepEqual(calls,["reserve","preflight"]);
+  assert.equal(checks,2);
+});
+test("coherent source-rights revocation after settlement suppresses draft",async()=>{
+  let checks=0;
+  const {calls,provider}=harness();
+  await assert.rejects(provider.complete({...input,verifyEgressAuthority:async()=>++checks<3}),/authority_rejected/);
+  assert.deepEqual(calls,["reserve","preflight","send","settle","completed"]);
+  assert.equal(checks,3);
+});

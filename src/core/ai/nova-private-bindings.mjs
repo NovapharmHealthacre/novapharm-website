@@ -45,7 +45,11 @@ export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,c
     authority,medicineId,question,loadAcceptedEvidence:atlas.loadAcceptedEvidence,
     resolveSourceRight:atlas.resolveSourceRight,
     verifyCurrentAuthority:snapshot=>approved("nova-medicine-authority",snapshot),
-    recordAudit:answerSinks.recordAudit,recordMetric:answerSinks.recordMetric,provider:bedrock,clock
+    recordAudit:answerSinks.recordAudit,recordMetric:answerSinks.recordMetric,
+    provider:Object.freeze({id:bedrock.id,complete:input=>{
+      if(typeof input?.verifyEgressAuthority!=="function")throw deny();
+      return bedrock.complete(input);
+    }}),clock
   });
   return Object.freeze({answerMedicineQuestion,close:bedrock.close,productionCertified:false});
 }
