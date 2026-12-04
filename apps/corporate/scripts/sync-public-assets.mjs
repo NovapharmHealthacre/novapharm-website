@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
-import { writeFile } from "node:fs/promises";
-import { compileOncologyV3, writeOncologyV3Assets } from "../../../scripts/lib/oncology-v3.mjs";
-import { cp, mkdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { compileOncologyV3, writeOncologyV3Assets } from "../../../scripts/lib/oncology-v3.mjs";
 
 const applicationRoot = process.cwd();
 const repositoryRoot = path.resolve(applicationRoot, "../..");

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Script from "next/script";
-import oncologyV3 from "@/data/oncology-v3.generated.json";
 import { oncologyContent } from "@/data/oncology";
+import oncologyV3 from "@/data/oncology-v3.generated.json";
 
 const enquiry = "/contact/?enquiry=Oncology%20%26%20specialist%20medicines";
 const handoffs = [
