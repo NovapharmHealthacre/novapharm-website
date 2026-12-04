@@ -12,7 +12,11 @@ const hash=x=>createHash("sha256").update(x).digest("hex");
 const json=x=>JSON.stringify(x);
 const must=(ok,msg)=>{if(!ok)throw Error(msg)};
 const seconds=x=>Number.isSafeInteger(x)&&x>0;
-const stamp=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x)?Date.parse(x)/1000:NaN;
+const stamp=x=>{
+ if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x))return NaN;
+ const milliseconds=Date.parse(x);
+ return Number.isFinite(milliseconds)&&new Date(milliseconds).toISOString()===x.slice(0,-1)+".000Z"?milliseconds/1000:NaN;
+};
 const uuid=x=>typeof x==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);
 function compute({snapshot,intake,catalogue,root,scope},now){
  must(seconds(now)&&scope?.region===REGION&&scope.table===TABLE&&/^\d{12}$/.test(scope.account??"")&&/^[a-f0-9]{40}$/.test(scope.sourceHead??"")&&uuid(scope.requestId),"Invalid deployment scope");
@@ -77,6 +81,15 @@ function selfTest(){
   const old=prepareOffers([{...rec,expiresAt:now+3600}],[p],root,now*1000).offers;
   const scope={account:"123456789012",region:REGION,table:TABLE,sourceHead:"a".repeat(40),requestId:"12345678-1234-4123-8123-123456789012"};
   const input={snapshot:{account:scope.account,region:REGION,table:TABLE,observedAt:now-30,coverageComplete:true,rows:old},intake:{records:[rec]},catalogue:[p],root,scope};
+  const calendarNow=Date.parse("2026-12-01T12:00:00Z")/1000;
+  const calendarEvidence=Object.fromEntries(Object.entries(evidence).map(([key,value])=>[key,{...value,observedAt:"2026-12-01T11:59:00Z"}]));
+  const calendarRecord={...rec,expiresAt:calendarNow+7200,evidence:calendarEvidence};
+  const calendarInput={...input,snapshot:{...input.snapshot,observedAt:calendarNow-30,rows:prepareOffers([{...calendarRecord,expiresAt:calendarNow+3600}],[p],root,calendarNow*1000).offers},intake:{records:[calendarRecord]}};
+  assert.equal(prepareRenewalReview(calendarInput,calendarNow).writeAuthorized,false);
+  for(const observedAt of ["2026-11-31T12:00:00Z","2026-11-30T24:00:00Z"]){
+   const malformed={...calendarRecord,evidence:{...calendarEvidence,fulfilment:{...calendarEvidence.fulfilment,observedAt}}};
+   assert.throws(()=>prepareRenewalReview({...calendarInput,intake:{records:[malformed]}},calendarNow),/Fresh supplier and seller fulfilment evidence required/);
+  }
   const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
   const pem=k=>k.publicKey.export({type:"spki",format:"pem"});
   const trust={...scope,supplierFulfilmentPublicKey:pem(a),independentReleasePublicKey:pem(b)};
