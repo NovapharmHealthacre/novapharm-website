@@ -26,6 +26,10 @@ function harness(overrides = {}) {
       policy.remainingMicros = N(Number(policy.remainingMicros.N) - Number(values[":amount"].N));
     } else {
       if (row.state.S !== "held") throw Error("conditional denial");
+      for (const [, name, parameter] of budget.Update.ConditionExpression.matchAll(/(#[A-Za-z]+) = (:[A-Za-z]+)/g)) {
+        const attribute = budget.Update.ExpressionAttributeNames[name];
+        if (!attribute || JSON.stringify(values[parameter]) !== JSON.stringify(policy[attribute])) throw Error("conditional denial");
+      }
       const v = reservation.Update.ExpressionAttributeValues;
       row = { ...row, state: S("settled"), actual: v[":actual"], inputTokens: v[":input"], outputTokens: v[":output"] };
       policy.remainingMicros = N(Number(policy.remainingMicros.N) + Number(values[":refund"].N));
@@ -106,4 +110,24 @@ test("settlement binds original reservation ownership and token-price envelope",
     assert.ok(update.ConditionExpression.includes(key + " = " + val));
     assert.deepEqual(update.ExpressionAttributeValues[val], expected);
   }
+});
+
+test("same policy revision cannot refund into a changed budget envelope", async () => {
+  for (const [attribute, changed] of [
+    ["modelId", S("different")], ["expiresAt", N(2100)], ["maxInputTokens", N(1001)],
+    ["maxOutputTokens", N(450)], ["inputMicrosPerToken", N(3)], ["outputMicrosPerToken", N(5)]
+  ]) {
+    const { ledger, policy, calls } = harness();
+    await ledger.reserve(request);
+    policy[attribute] = changed;
+    await assert.rejects(ledger.settle(event), /conditional denial/, attribute);
+    assert.equal(policy.remainingMicros.N, "96480", attribute);
+    assert.equal(calls[3].input.TransactItems[1].Update.ConditionExpression.includes("policyExpiresAt = :expiry"), true);
+  }
+});
+test("settlement uses the original policy output ceiling, not the request's smaller reservation", async () => {
+  const { ledger, policy } = harness({ maxOutputTokens: N(500) });
+  await ledger.reserve(request);
+  assert.deepEqual(await ledger.settle(event), { committed: true });
+  assert.equal(policy.remainingMicros.N, "99600");
 });
