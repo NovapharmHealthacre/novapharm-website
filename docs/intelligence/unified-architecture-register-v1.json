@@ -1515,7 +1515,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1532
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -2066,11 +2067,12 @@
       "id": "NPI-118",
       "workstream": "Production and operational acceptance",
       "title": "Exact-head CI and protected merges",
-      "state": "unreconciled",
+      "state": "source-candidate",
       "relatedPrs": [
         1444,
         1274,
-        1467
+        1467,
+        1531
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -2205,7 +2207,8 @@
       "workstream": "Medicines Terminal and market intelligence",
       "execution": "parallel-source-validation",
       "checks": [
-        "scripts/test-intelligence-22-workspace-readiness.mjs"
+        "scripts/test-intelligence-22-workspace-readiness.mjs",
+        "scripts/test-intelligence-architecture-forecast-reference.mjs"
       ],
       "productionAccepted": false
     },

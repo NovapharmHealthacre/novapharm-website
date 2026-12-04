@@ -70,7 +70,7 @@ jobs:
           - id: W08
             tests: "scripts/test-intelligence-global-source-registry.mjs scripts/test-atlas-v3-parity.mjs"
           - id: W09
-            tests: "scripts/test-intelligence-22-workspace-readiness.mjs"
+            tests: "scripts/test-intelligence-22-workspace-readiness.mjs scripts/test-intelligence-architecture-forecast-reference.mjs"
           - id: W10
             tests: "scripts/test-intelligence-medicine-decision-review.mjs"
           - id: W11

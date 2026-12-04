@@ -20,10 +20,10 @@ test('wrong identities and duplicate records fail closed',()=>{
 
 import {parseMilestoneGaps,attachMilestoneGaps} from './intelligence-milestone-gap-register.mjs';
 const gaps=parseMilestoneGaps(readFileSync(new URL('../docs/intelligence/milestone-evidence-gaps-v1.tsv',import.meta.url),'utf8'));
-test('all 33 historical gaps have reviewed dispositions, six have partial source links',()=>{
- assert.equal(gaps.length,33);assert.equal(gaps.filter(g=>g.kind==='partial-source').length,6);
+test('all 33 historical gaps have reviewed dispositions, seven have partial source links',()=>{
+ assert.equal(gaps.length,33);assert.equal(gaps.filter(g=>g.kind==='partial-source').length,7);
  const r=buildMilestoneReport(canonical,attachMilestoneGaps(historic,gaps));
- assert.equal(r.total,225);assert.equal(r.linked,201);assert.equal(r.unmapped,24);assert.equal(r.gapDispositions,33);
+ assert.equal(r.total,225);assert.equal(r.linked,202);assert.equal(r.unmapped,23);assert.equal(r.gapDispositions,33);
  assert.ok(r.rows.every(m=>!m.milestoneAccepted&&!m.productionAccepted));
  assert.equal(r.rows.find(m=>m.id==='AI-33').gap.kind,'not-demonstrated');
  assert.equal(r.rows.find(m=>m.id==='CORE-51').gap.kind,'infrastructure');
@@ -42,3 +42,5 @@ test('new parent evidence links do not erase prior gap dispositions or source ma
   const row=r.rows.find(m=>m.id===id);assert.deepEqual(row.releases.map(x=>x.number),refs);assert.equal(row.sourceState,'Revalidate');assert.equal(row.gap.accepted,false);
  }
 });
+
+test('forecasting partial source does not grant acceptance',()=>{const r=buildMilestoneReport(canonical,attachMilestoneGaps(historic,gaps));const row=r.rows.find(m=>m.id==='CORE-36');assert.deepEqual(row.releases.map(x=>x.number),[1532]);assert.equal(row.sourceState,'Pending');assert.equal(row.gap.accepted,false);assert.equal(row.productionAccepted,false);});

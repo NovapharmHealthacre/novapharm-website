@@ -1,0 +1,3 @@
+# Offline forecasting reference — CORE-36 / NPI-085
+
+Synthetic monthly series only. This dependency-free reference compares fixed seasonal-naive and last-observation baselines on a chronological calibration window, then evaluates the chosen model on a separate rolling-origin test window. It reports MAE, baseline MAE, empirical held-out coverage and a next-period point and error band. The band uses the 90% nearest-rank calibration absolute error; it is not a guaranteed predictive interval. Future production use needs approved observed series, source rights, independent validation, monitoring and approved runtime. No external services, credentials or paid resources. No production, clinical or financial decision authority.
