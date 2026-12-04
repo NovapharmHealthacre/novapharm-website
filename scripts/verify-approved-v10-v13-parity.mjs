@@ -9,6 +9,34 @@ const live=args.includes('--live');
 assert(!(root&&live),'Choose a staged directory or --live, not both');
 const normalized=s=>s.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const headings=(html,tag)=>Array.from(html.matchAll(new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'>','gi')),m=>normalized(m[1]));
+// Integrated pages may add headings, but the approved headings must appear
+// exactly once and in the original order.
+const assessHeadingParity=(ref,h1,h2)=>{
+ const approved=new Set(ref.headings);
+ const observed=h2.filter(h=>approved.has(h));
+ const counts=new Map();
+ for(const title of observed)counts.set(title,(counts.get(title)??0)+1);
+ const missingApprovedHeadings=ref.headings.filter(h=>!counts.has(h));
+ const duplicateApprovedHeadings=ref.headings.filter(h=>(counts.get(h)??0)>1);
+ const approvedHeadingOrderMatches=observed.length===ref.headings.length&&observed.every((h,i)=>h===ref.headings[i]);
+ return {missingApprovedHeadings,duplicateApprovedHeadings,approvedHeadingOrderMatches,headingParity:h1.length===1&&h1[0]===ref.h1&&approvedHeadingOrderMatches};
+};
+if(args.includes('--self-test')){
+ const ref={h1:'Main',headings:['A','B','C']};
+ const test=(h1,h2)=>assessHeadingParity(ref,h1,h2);
+ const main=['Main'];
+ assert.equal(test(main,['A','B','C']).headingParity,true);
+ assert.equal(test(main,['Added','A','B','Another','C']).headingParity,true);
+ assert.equal(test(main,['B','A','C']).headingParity,false);
+ assert.deepEqual(test(main,['A','B','B','C']).duplicateApprovedHeadings,['B']);
+ assert.equal(test(main,['A','B','B','C']).headingParity,false);
+ assert.deepEqual(test(main,['A','C']).missingApprovedHeadings,['B']);
+ assert.equal(test(main,['A','C']).headingParity,false);
+ assert.equal(test(['Wrong'],['A','B','C']).headingParity,false);
+ assert.equal(test(['Main','Main'],['A','B','C']).headingParity,false);
+ console.log('Nine approved heading-parity assertions passed.');
+ process.exit(0);
+}
 const results=[];
 for(const ref of manifest.references){
  const bytes=readFileSync(new URL('../'+ref.source,import.meta.url));
@@ -28,8 +56,7 @@ for(const ref of manifest.references){
  const result={id:ref.id,referenceVerified:true,sha256:ref.sha256};
  if(candidate!==undefined){
   const h1=headings(candidate,'h1'), h2=headings(candidate,'h2');
-  const missing=ref.headings.filter(h=>!h2.includes(h));
-  Object.assign(result,{route:ref.route,expectedH1:ref.h1,actualH1:h1,missingApprovedHeadings:missing,headingParity:h1.length===1&&h1[0]===ref.h1&&missing.length===0,visualAndInteractionParity:'not tested'});
+  Object.assign(result,{route:ref.route,expectedH1:ref.h1,actualH1:h1,...assessHeadingParity(ref,h1,h2),visualAndInteractionParity:'not tested'});
  }
  results.push(result);
 }
