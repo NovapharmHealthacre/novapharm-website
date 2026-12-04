@@ -1,10 +1,11 @@
 // Isolated synthetic HTTP acceptance: actual Next gateway, cookie sessions, CSRF and WMS database.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
-import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {DatabaseSync} from 'node:sqlite';
 import {join,resolve} from 'node:path';
+import {createBrowserValidationEnvironment} from './create-browser-validation-environment.mjs';
 const root=mkdtempSync(join(tmpdir(),'novapharm-wms-http-'));
 const origin='http://127.0.0.1:4303',api='http://127.0.0.1:4178';
 const env={...process.env,PORTAL_VALIDATION_ORIGIN:origin,WMS_COMMERCE_DRAFTS_ENABLED:'true',WMS_COMMERCE_EDITOR_ALLOWLIST:'Vishal',WMS_COMMERCE_PRICE_PUBLISH_ENABLED:'false',WMS_COMMERCE_PRICE_PUBLISH_SCOPE:'disabled'};
@@ -35,8 +36,9 @@ function session(){
  return {call,async login(credentials,accessType){const c=await call('security/csrf');assert.equal(c.status,200);csrf=c.payload.csrfToken;assert(csrf);const a=await call('auth/login','POST',{...credentials,accessType});assert.equal(a.status,200,'synthetic role login');assert.equal(a.payload.accessType,accessType);}};
 }
 try{
+ // Generate the ephemeral login in this process; never send file-derived credentials.
+ const credentials=createBrowserValidationEnvironment(root,4178,origin);
  run('start-browser-validation.mjs');
- const credentials=JSON.parse(readFileSync(join(root,'credentials.json'),'utf8'));
  const cwd=resolve('apps/portal/.next/standalone/apps/portal');
  portal=spawn(process.execPath,['server.js'],{cwd,env:{...env,HOSTNAME:'127.0.0.1',PORT:'4303',INTERNAL_API_ORIGIN:api,PUBLIC_API_ORIGIN:api,PORTAL_ORIGIN:origin,PORTAL_VALIDATION_MODE:'true',NEXT_PUBLIC_ENTRA_LOGIN_ENABLED:'false'},stdio:'ignore'});
  let ready=false;
