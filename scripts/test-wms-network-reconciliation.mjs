@@ -66,3 +66,15 @@ test("foreign tenant, replayed bin, stale ledger and missing evidence all block"
     assert.equal(r.dispatchAuthorised,false);
   }
 });
+
+
+test("matching quantities do not reconcile conflicting quality and expiry evidence",()=>{
+  for(const [field,value] of [["qualityStatus","quarantined"],["temperatureStatus","excursion"],["recallStatus","active"],["expiryDate","2027-01-01"],["qualityStatus",undefined]]){
+    const r=run(provider(),ledger([lot({[field]:value})]));
+    assert.equal(r.status,"variance_requires_review");
+    assert.deepEqual(r.varianceRows[0].fields,[field]);
+    assert.equal(r.varianceRows[0].reason,"safety_metadata_variance");
+    assert.equal(r.availableToPromise,null);
+    assert.equal(r.stockAdjustmentIssued,false);
+  }
+});

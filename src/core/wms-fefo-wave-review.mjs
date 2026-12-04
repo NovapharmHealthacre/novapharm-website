@@ -138,7 +138,9 @@ export function reviewFefoWaveCandidates({
   const picks = [], shortfalls = [];
   const today = dateOnlyEpoch(asOf.slice(0,10));
   for (const line of queue) {
-    const shelfLimit = today + line.minRemainingShelfLifeDays * 86400000;
+    // Preserve contracted remaining shelf life through the due date, not just review day.
+    // Overdue demand must still meet the current review-day minimum.
+    const shelfLimit = Math.max(today,dateOnlyEpoch(line.dueAt.slice(0,10))) + line.minRemainingShelfLifeDays * 86400000;
     let remaining = line.requestedUnits;
     for (const lot of candidates) {
       if (remaining === 0) break;

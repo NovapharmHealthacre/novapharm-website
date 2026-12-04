@@ -13,6 +13,8 @@ const validTime=x=>typeof x==="string"&&TIME.test(x)&&Number.isFinite(Date.parse
 const qty=x=>Number.isSafeInteger(x)&&x>=0;
 const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const fields=["onHand","reserved","quarantined","damaged"];
+// Equal counts cannot clear a conflicting expiry, quality, recall or temperature record.
+const safetyFields=["expiryDate","qualityStatus","temperatureStatus","recallStatus"];
 const lock=x=>Object.freeze(x);
 const base=(state,reasons,extras={})=>lock({
   status:state,reasons:lock(reasons),varianceRows:lock([]),
@@ -77,6 +79,11 @@ export function review3plInventoryReconciliation({
         reason:!w?"provider_row_missing":"ledger_row_missing",deltas:null}));
       continue;
     }
+    const mismatchedFields=safetyFields.filter(f=>typeof w[f]!=="string"||!w[f]||typeof l[f]!=="string"||!l[f]||w[f]!==l[f]);
+    if(mismatchedFields.length)variances.push(lock({
+      ownerId:w.ownerId,locationId:w.locationId,sku:w.sku,
+      batchNumber:w.batchNumber,reason:"safety_metadata_variance",fields:lock(mismatchedFields),deltas:null
+    }));
     const deltas=Object.fromEntries(fields.map(f=>[f,w[f]-l[f]]));
     if(Object.values(deltas).some(delta=>delta!==0))
       variances.push(lock({

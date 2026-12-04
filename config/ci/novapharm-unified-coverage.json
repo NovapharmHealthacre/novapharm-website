@@ -119,7 +119,9 @@
         "apps/portal/components/wms-commerce-editor.tsx",
         "src/core/wms-price-bridge.mjs",
         "src/core/wms-price-invoke.mjs",
-        "src/core/wms-price-bridge-contract.mjs"
+        "src/core/wms-price-bridge-contract.mjs",
+        "src/core/wms-network-reconciliation.mjs",
+        "src/core/wms-fefo-wave-review.mjs"
       ],
       "tests": [
         "scripts/test-wms-execution-review.mjs",
@@ -131,7 +133,8 @@
         "scripts/test-wms-commerce-drafts.mjs",
         "scripts/test-wms-price-publisher.mjs",
         "scripts/test-wms-price-bridge.mjs",
-        "scripts/test-wms-commerce-persistence.mjs"
+        "scripts/test-wms-commerce-persistence.mjs",
+        "scripts/test-wms-network-reconciliation.mjs"
       ]
     },
     "native-ios-swiftui": {
