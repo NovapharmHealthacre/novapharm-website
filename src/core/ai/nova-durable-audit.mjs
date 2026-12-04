@@ -23,3 +23,55 @@ export function createNovaDurableAudit({enabled=false,client,tableName,workspace
     return {committed:true};
   };
 }
+
+// Separate question-level audit and metric events, using the same approved
+// append-only audit table but independent keys. No model or answer bodies.
+export function createNovaAnswerAuditSinks({enabled=false,client,tableName,workspaceId,principalId,sessionRevision,clock=Date.now}={}) {
+  if(enabled!==true||typeof client?.send!=="function"||
+     ![tableName,workspaceId,principalId,sessionRevision].every(valid))throw deny();
+  const exact=(event,keys)=>event&&typeof event==="object"&&!Array.isArray(event)&&
+    Object.keys(event).length===keys.length&&keys.every(k=>Object.hasOwn(event,k));
+  const count=n=>Number.isSafeInteger(n)&&n>=1&&n<=8;
+  const hash=x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x);
+  async function put(pk,fields) {
+    const at=clock();
+    if(!Number.isSafeInteger(at)||at<0)throw deny();
+    await client.send(new PutItemCommand({TableName:tableName,ConditionExpression:"attribute_not_exists(pk)",
+      Item:{pk:S(pk),workspaceId:S(workspaceId),principalId:S(principalId),sessionRevision:S(sessionRevision),
+        recordedAt:N(at),promptBodyStored:{BOOL:false},answerBodyStored:{BOOL:false},...fields}}));
+  }
+  async function recordAudit(event) {
+    if(!valid(event?.eventId)||event.workspaceId!==workspaceId||event.principalId!==principalId||
+       !count(event.sourceCount)||event.promptBodyStored!==false)throw deny();
+    const base={eventId:S(event.eventId),sourceCount:N(event.sourceCount)};
+    if(event.action==="nova.medicine_answer.preflight") {
+      if(!exact(event,["eventId","action","workspaceId","principalId","authorityRevision","medicineFingerprint",
+        "sourceFingerprint","sourceCount","promptBodyStored"])||event.authorityRevision!==sessionRevision||
+        !hash(event.medicineFingerprint)||!hash(event.sourceFingerprint))throw deny();
+      await put("answer:"+event.eventId,{...base,action:S(event.action),
+        medicineFingerprint:S(event.medicineFingerprint),sourceFingerprint:S(event.sourceFingerprint)});
+    } else if(event.action==="nova.medicine_answer.draft") {
+      if(!exact(event,["eventId","parentEventId","action","workspaceId","principalId","sourceCount","citationCount",
+        "answerBodyStored","promptBodyStored"])||!valid(event.parentEventId)||event.parentEventId===event.eventId||
+        !count(event.citationCount)||event.citationCount>event.sourceCount||event.answerBodyStored!==false)throw deny();
+      await put("answer:"+event.eventId,{...base,action:S(event.action),
+        parentEventId:S(event.parentEventId),citationCount:N(event.citationCount)});
+    } else throw deny();
+    return {committed:true,eventId:event.eventId};
+  }
+  async function recordMetric(event) {
+    if(!valid(event?.eventId))throw deny();
+    const base={eventId:S(event.eventId)};
+    if(event.event==="nova_inference_preflight") {
+      if(!exact(event,["eventId","event","sourceCount"])||!count(event.sourceCount))throw deny();
+      await put("metric:"+event.eventId+":preflight",{...base,event:S(event.event),sourceCount:N(event.sourceCount)});
+    } else if(event.event==="nova_inference_completed") {
+      if(!exact(event,["eventId","event","outcome","citationCount"])||
+         event.outcome!=="draft_requires_human_review"||!count(event.citationCount))throw deny();
+      await put("metric:"+event.eventId+":completed",{...base,event:S(event.event),
+        outcome:S(event.outcome),citationCount:N(event.citationCount)});
+    } else throw deny();
+    return {recorded:true};
+  }
+  return Object.freeze({recordAudit,recordMetric});
+}

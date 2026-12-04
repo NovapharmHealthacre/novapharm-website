@@ -241,6 +241,9 @@ async function answerWithProvider({
     citationCount: citations.length
   });
   if (completedMetric?.recorded !== true) throw blocked("nova_monitoring_unavailable", 503);
+  // Recheck the private Bedrock grant after durable completion events, too.
+  if (expectedProvider === "bedrock-candidate" && !await currentAuthority())
+    throw blocked("nova_authority_revoked");
   return {
     status: "draft_requires_human_review", productionCertified: false,
     answer: text, citations, auditEventId: eventId,

@@ -1,16 +1,16 @@
 import { answerGovernedBedrockMedicineQuestion } from "./nova-governed-medicine-answer.mjs";
 import { createNovaAuthorityVerifier, novaAuthoritySubject } from "./nova-signed-authority.mjs";
-import { createNovaDurableAudit } from "./nova-durable-audit.mjs";
+import { createNovaDurableAudit, createNovaAnswerAuditSinks } from "./nova-durable-audit.mjs";
 import { createNovaBedrockRuntime } from "./nova-bedrock-runtime.mjs";
 import { createNovaAtlasRetrieval } from "../../data/nova-atlas-retrieval.mjs";
 const deny=()=>Object.assign(new Error("NOVA private binding denied"),{code:"nova_private_binding_denied"});
 // Trusted server composition, not an HTTP handler. No credentials are read
 // from a request. External authority service signs each scoped subject.
 export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,checkCurrent,fetchReceipt,
-  sdk,dynamoClient,ledgerTable,budgetKey,auditTable,evidenceCollection,rightsCollection,verifyInputTokenBound,recordAnswerAudit,recordAnswerMetric,clock=Date.now}={}) {
+  sdk,dynamoClient,ledgerTable,budgetKey,auditTable,evidenceCollection,rightsCollection,verifyInputTokenBound,clock=Date.now}={}) {
   if(enabled!==true||identity?.verified!==true||identity?.mfaVerified!==true||
       !Array.isArray(identity.accessScopes)||!identity.accessScopes.some(s=>["board","admin","intelligence:research"].includes(s))||
-      [fetchReceipt,recordAnswerAudit,recordAnswerMetric].some(f=>typeof f!=="function")||ledgerTable===auditTable)throw deny();
+      typeof fetchReceipt!=="function"||ledgerTable===auditTable)throw deny();
   const {principalId,workspaceId,sessionRevision}=identity;
   const verifyReceipt=createNovaAuthorityVerifier({enabled:true,publicKeyPem,principalId,workspaceId,sessionRevision,checkCurrent,clock});
   async function approved(purpose,value) {
@@ -19,6 +19,8 @@ export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,c
     return verifyReceipt(receipt,{purpose,subjectSha256});
   }
   const audit=createNovaDurableAudit({enabled:true,client:dynamoClient,tableName:auditTable,workspaceId,principalId,clock});
+  const answerSinks=createNovaAnswerAuditSinks({enabled:true,client:dynamoClient,tableName:auditTable,
+    workspaceId,principalId,sessionRevision,clock});
   const atlas=createNovaAtlasRetrieval({enabled:true,workspaceId,evidenceCollection,rightsCollection,
     verifySession:async()=>approved("nova-atlas-session",{principalId,workspaceId,sessionRevision}),
     verifyEvidenceAdmission:row=>approved("nova-evidence-admission",row),
@@ -43,7 +45,7 @@ export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,c
     authority,medicineId,question,loadAcceptedEvidence:atlas.loadAcceptedEvidence,
     resolveSourceRight:atlas.resolveSourceRight,
     verifyCurrentAuthority:snapshot=>approved("nova-medicine-authority",snapshot),
-    recordAudit:recordAnswerAudit,recordMetric:recordAnswerMetric,provider:bedrock,clock
+    recordAudit:answerSinks.recordAudit,recordMetric:answerSinks.recordMetric,provider:bedrock,clock
   });
   return Object.freeze({answerMedicineQuestion,close:bedrock.close,productionCertified:false});
 }
