@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { createNovaAuthorityVerifier,novaAuthoritySigningBytes,novaAuthoritySubject } from "../src/core/ai/nova-signed-authority.mjs";
-import { createNovaDurableAudit } from "../src/core/ai/nova-durable-audit.mjs";
+import { createNovaDurableAudit, createNovaAnswerAuditSinks } from "../src/core/ai/nova-durable-audit.mjs";
 import { createNovaPrivateBindings } from "../src/core/ai/nova-private-bindings.mjs";
 const {publicKey,privateKey}=generateKeyPairSync("ed25519");
 const publicKeyPem=publicKey.export({type:"spki",format:"pem"});
@@ -36,4 +36,29 @@ test("durable audit is conditional, metadata only and fails closed",async()=>{
 test("composition is default-off and rejects unverified or non-MFA identity",()=>{
   assert.throws(()=>createNovaPrivateBindings(),/denied/);
   assert.throws(()=>createNovaPrivateBindings({enabled:true,identity:{verified:true,mfaVerified:false}}),/denied/);
+});
+
+test("question-level audit and metric receipts are durable, scoped and metadata-only",async()=>{
+  const writes=[];
+  const sinks=createNovaAnswerAuditSinks({enabled:true,client:{async send(command){writes.push(command.input);}},
+    tableName:"test-audit",...scope,clock:()=>1500});
+  const preflight={eventId:"event-1",action:"nova.medicine_answer.preflight",workspaceId:scope.workspaceId,
+    principalId:scope.principalId,authorityRevision:scope.sessionRevision,medicineFingerprint:"a".repeat(64),
+    sourceFingerprint:"b".repeat(64),sourceCount:2,promptBodyStored:false};
+  assert.deepEqual(await sinks.recordAudit(preflight),{committed:true,eventId:"event-1"});
+  assert.deepEqual(await sinks.recordMetric({eventId:"event-1",event:"nova_inference_preflight",sourceCount:2}),{recorded:true});
+  const draft={eventId:"event-2",parentEventId:"event-1",action:"nova.medicine_answer.draft",workspaceId:scope.workspaceId,
+    principalId:scope.principalId,sourceCount:2,citationCount:1,promptBodyStored:false,answerBodyStored:false};
+  assert.deepEqual(await sinks.recordAudit(draft),{committed:true,eventId:"event-2"});
+  assert.deepEqual(await sinks.recordMetric({eventId:"event-1",event:"nova_inference_completed",
+    outcome:"draft_requires_human_review",citationCount:1}),{recorded:true});
+  assert.equal(new Set(writes.map(x=>x.Item.pk.S)).size,4);
+  assert.ok(writes.every(x=>x.ConditionExpression==="attribute_not_exists(pk)"&&x.Item.promptBodyStored.BOOL===false));
+  for(const event of [{...preflight,question:"not allowed"},{...preflight,workspaceId:"other"},
+    {...preflight,authorityRevision:"stale"},{...draft,citationCount:3}])
+    await assert.rejects(sinks.recordAudit(event),/denied/);
+  assert.equal(writes.length,4);
+  const failure=createNovaAnswerAuditSinks({enabled:true,client:{async send(){throw Error("storage failed");}},
+    tableName:"test-audit",...scope});
+  await assert.rejects(failure.recordAudit(preflight),/storage failed/);
 });
