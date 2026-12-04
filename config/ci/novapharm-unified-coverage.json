@@ -13,10 +13,11 @@
       "nutraxin-payments",
       "nutraxin-products-checkout",
       "portal",
+      "portal-serverless-session-candidate",
       "status",
       "technology",
-      "workforce-identity-proof",
-      "wms-price-publisher"
+      "wms-price-publisher",
+      "workforce-identity-proof"
     ],
     "packages": [
       "accessibility",
@@ -79,7 +80,10 @@
         "src/core/cognito-workforce-id-proof.mjs",
         "infra/aws/workforce-identity-proof-staging.json",
         "src/data/providers/azure-sql.mjs",
-        "database/azure"
+        "database/azure",
+        "apps/portal-serverless-session-candidate",
+        "infra/aws/portal-serverless-session-candidate.json",
+        "src/core/portal-serverless-identity-broker.mjs"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
@@ -89,7 +93,8 @@
         "scripts/test-workforce-https-deployment.mjs",
         "scripts/test-enterprise-sqlserver-engine.mjs",
         "scripts/test-enterprise-migrations.mjs",
-        "scripts/test-intelligence-backend-binding.mjs"
+        "scripts/test-intelligence-backend-binding.mjs",
+        "scripts/test-portal-serverless-session-candidate.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
@@ -274,6 +279,7 @@
     "workforce-entra-proof.yml",
     "workforce-https-proof.yml",
     "enterprise-sqlserver-engine.yml",
-    "wms-commerce-product-master.yml"
+    "wms-commerce-product-master.yml",
+    "portal-serverless-session-candidate.yml"
   ]
 }

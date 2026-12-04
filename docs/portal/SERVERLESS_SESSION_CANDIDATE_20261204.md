@@ -12,3 +12,6 @@ The template intentionally uses a literal false resource condition and disabled 
 
 ## Acceptance
 Offline tests cover IAM context, service role separation, malformed and spoofed input, MFA recency, customer linkage, tenant/subject/role denial, expiry, revocation, collision, storage failure, and template isolation. Independently verify AWS event shape and actual IAM policy, replay/revocation integration, load/concurrency, deployed artifact, persistent recovery and full #616 acceptance before any activation. No live certification granted.
+
+## Identity and SSR shadow compatibility
+The isolated broker verifies a signed Entra v2 token, exact tenant/audience/nonce, configured authentication context and freshness, then requires an authoritative immutable tenant+OID grant and atomic nonce consumption. The MFA authentication-context policy itself must be independently verified. The SSR shadow adapter can only narrow an already independently verified canonical SQL user; no existing SSR route or cookie contract changes. Nonce/entitlement adapters and production transport are not connected. Recovery still needs actual independently reviewed restore and revocation evidence. Cross-estate CI executes the Python suite and signed-token/SSR tests.
