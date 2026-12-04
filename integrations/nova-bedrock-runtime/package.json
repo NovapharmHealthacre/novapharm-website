@@ -6,5 +6,5 @@
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1179.0"
   },
-  "description": "Isolated dependency resolution input; not a deployment package or accepted lockfile."
+  "description": "Isolated locked SDK candidate; not a deployment package or independent production acceptance."
 }

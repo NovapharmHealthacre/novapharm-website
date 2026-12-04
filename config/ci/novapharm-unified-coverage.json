@@ -191,6 +191,8 @@
     "nova-bedrock-runtime-offline-boundaries": {
       "sources": [
         "integrations/nova-bedrock-runtime/package.json",
+        "integrations/nova-bedrock-runtime/package-lock.json",
+        "integrations/nova-bedrock-runtime/package-lock.json.sha256",
         "src/core/ai/nova-bedrock-runtime.mjs",
         "src/core/ai/nova-durable-audit.mjs",
         "src/core/ai/nova-dynamo-budget-ledger.mjs",
