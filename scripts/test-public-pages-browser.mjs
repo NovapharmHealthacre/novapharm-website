@@ -448,6 +448,19 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await purpose.locator(".npx-divisions a").count(), 4, `${label}: all four divisions required`);
               assert.match(await purpose.innerText(), /Healthcare is a human need/);
               assert.equal(await page.locator("[data-npx-assurance]").count(), 1);
+              assert.match(await page.locator("[data-npx-chapters]").innerText(), /Behind every medicine, a life/);
+              assert.match(await page.locator("[data-npx-closing]").innerText(), /Science is never finished/);
+              const lab=page.locator("[data-npx-supply-lab]");
+              assert.match(await lab.locator("[data-npx-supply-result]").innerText(), /£660.*80 packs.*20 packs/);
+              await lab.locator("[data-npx-budget]").fill("1");
+              await lab.locator("[data-npx-solve]").click();
+              assert.match(await lab.locator("[data-npx-supply-result]").innerText(), /No feasible allocation/);
+              await lab.locator("[data-npx-budget]").fill("900");
+              await lab.locator("[data-npx-demand]").fill("201");
+              await lab.locator("[data-npx-solve]").click();
+              assert.match(await lab.locator("[data-npx-supply-result]").innerText(), /Invalid assumptions/);
+              await lab.locator("[data-npx-demand]").fill("100");
+              await lab.locator("[data-npx-solve]").click();
               const state = await hero.evaluate((el) => {
                 const r = el.getBoundingClientRect();
                 const css = getComputedStyle(el);
