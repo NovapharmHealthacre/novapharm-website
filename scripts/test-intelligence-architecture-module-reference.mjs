@@ -19,3 +19,5 @@ test('native test cases remain exact copies of reviewed golden values',()=>{
   assert.ok(kotlin.includes('assertEquals('+(row.expected===null?'null':row.expected+'L')+',WorkspaceFunctionalReference.evaluate("'+row.slug+'",listOf('+row.values.map(v=>v+'L').join(',')+'),"synthetic-offline"))'));
  }
 });
+
+test('sparse arrays and invalid numeric input are denied',()=>{for(const slug of fixture.modules.map(x=>x.slug)){assert.equal(evaluateWorkspaceReference(slug,Array(3),'synthetic-offline'),null);assert.equal(evaluateWorkspaceReference(slug,[1,undefined,3],'synthetic-offline'),null);assert.equal(evaluateWorkspaceReference(slug,[1,Infinity,3],'synthetic-offline'),null);}});

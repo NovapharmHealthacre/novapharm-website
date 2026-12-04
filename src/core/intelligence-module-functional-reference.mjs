@@ -1,7 +1,7 @@
 // Synthetic reference operations, not service, entitlement or release authority.
 const div=(a,b)=>Math.trunc(a/b);
 export function evaluateWorkspaceReference(slug,values,mode){
- if(mode!=="synthetic-offline"||!Array.isArray(values)||values.length!==3||values.some(v=>!Number.isSafeInteger(v)||v<0||v>1000000))return null;
+ if(mode!=="synthetic-offline"||!Array.isArray(values)||values.length!==3||Array.from(values).some(v=>!Number.isSafeInteger(v)||v<0||v>1000000))return null;
  const [a,b,c]=values;
  switch(slug){
   case "medicine-search": return (true) ? ((a == b ? 1 : 0) + (a == c ? 1 : 0)) : null;
