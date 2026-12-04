@@ -579,5 +579,9 @@ if (!quantumCandidate.includes('name="robots" content="noindex, nofollow"') ||
   throw new Error("Quantum public candidate provenance mismatch");
 }
 
+// Verify the final canonical pages after V7 promotion and every later rewrite.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
+
 const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);
 console.log(`Staged ${stagedFiles.length.toLocaleString("en-GB")} public files (${totalBytes.toLocaleString("en-GB")} bytes) in ${relative(root, output) || output}.`);
