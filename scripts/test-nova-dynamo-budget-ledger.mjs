@@ -5,7 +5,7 @@ import { createNovaDynamoBudgetLedger } from "../src/core/ai/nova-dynamo-budget-
 const S = S => ({ S });
 const N = n => ({ N: String(n) });
 const model = "openai.gpt-oss-120b-1:0";
-const request = { id: "request-1", modelId: model, maxOutputTokens: 380 };
+const request = { id: "request-1", modelId: model, maxOutputTokens: 380, verifiedInputTokenUpperBound: 1000 };
 const event = { id: request.id, reservationId: request.id, modelId: model, inputTokens: 100, outputTokens: 50 };
 function harness(overrides = {}) {
   const calls = [];
@@ -69,4 +69,12 @@ test("usage outside reserved envelope retains hold", async () => {
   await ledger.reserve(request);
   await assert.rejects(ledger.settle({ ...event, inputTokens: 1001 }), /usage_exceeds_hold/);
   assert.equal(policy.remainingMicros.N, "96480");
+});
+
+test("missing or excessive verified input bounds deny before reservation", async () => {
+  for (const value of [undefined, null, 0, 1001, 1.5]) {
+    const { ledger, calls } = harness();
+    await assert.rejects(ledger.reserve({ ...request, verifiedInputTokenUpperBound: value }), /input_bound_denied/);
+    assert.equal(calls.length, 1);
+  }
 });

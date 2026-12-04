@@ -54,3 +54,44 @@ test("Atlas rejects cross-tenant input, operator injection, duplicate/overflow r
   for(const a of [atlas([row],[grant,grant]),atlas([row],[{...grant,revokedAt:"now"}]),atlas([row],[grant],{verifySignedRight:async()=>false})])
     await assert.rejects(a.adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
 });
+
+test("verified SDK runtime composes atomic hold, one inference and settlement", async () => {
+  const S = S => ({ S });
+  const N = n => ({ N: String(n) });
+  const model = "openai.gpt-oss-120b-1:0";
+  const policy = { revision:S("r1"),approved:{BOOL:true},modelId:S(model),expiresAt:N(2000),
+    remainingMicros:N(100000),maxInputTokens:N(1000),maxOutputTokens:N(380),
+    inputMicrosPerToken:N(2),outputMicrosPerToken:N(4) };
+  const stages = [];
+  let held;
+  class Client {
+    async send(command) {
+      stages.push("inference");
+      assert.equal(command.input.modelId, model);
+      assert.equal(command.input.inferenceConfig.maxTokens, 380);
+      assert.ok(held);
+      return { stopReason:"end_turn",usage:{inputTokens:30,outputTokens:10},
+        output:{message:{content:[{text:"Synthetic review draft"}]}} };
+    }
+  }
+  class Command { constructor(input){this.input=input;} }
+  const dynamoClient = { async send(command) {
+    const input=command.input;
+    if (input.Key) return { Item:input.Key.pk.S.startsWith("budget:")?policy:held };
+    const [budget,reservation]=input.TransactItems;
+    assert.match(budget.Update.ConditionExpression, /#rev = :rev/);
+    if (reservation.Put) { stages.push("hold"); held=reservation.Put.Item; }
+    else { stages.push("settle"); assert.equal(reservation.Update.ExpressionAttributeValues[":actual"].N,"100"); }
+    return {};
+  } };
+  const provider=createNovaBedrockRuntime({ enabled:true,sdk:{BedrockRuntimeClient:Client,ConverseCommand:Command},
+    dynamoClient,tableName:"test-ledger",budgetKey:"test-budget",now:()=>1000,
+    authorize:async r=>({approved:true,dataClass:"public-nonpersonal",modelId:r.modelId,
+      providerRightsApproved:true,productionWriteAllowed:false}),
+    verifyInputTokenBound:async r=>({verified:true,requestId:r.id,modelId:r.modelId,upperBound:100}),
+    recordAudit:async e=>{stages.push(e.stage);return {committed:true};} });
+  const result=await provider.complete({system:"Review evidence",prompt:"Summarize sample",sourceManifest:{
+    verifiedServerSide:true,externalAiRightsApproved:true,humanReviewRequired:true,sourceIds:["source-1"]}});
+  assert.deepEqual(stages,["hold","preflight","inference","settle","completed"]);
+  assert.equal(result.productionCertified,false);
+});

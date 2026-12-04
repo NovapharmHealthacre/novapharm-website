@@ -49,10 +49,9 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
         throw fail("nova_ledger_policy_denied");
       // Trusted runtime provides a verified bound for the exact serialized request.
       // Reserve the full policy envelope, never a caller-estimated token count.
-      if (request.verifiedInputTokenUpperBound !== undefined &&
-          (!integer(request.verifiedInputTokenUpperBound) ||
-           request.verifiedInputTokenUpperBound === 0 ||
-           request.verifiedInputTokenUpperBound > maxInput))
+      if (!integer(request.verifiedInputTokenUpperBound) ||
+          request.verifiedInputTokenUpperBound === 0 ||
+          request.verifiedInputTokenUpperBound > maxInput)
         throw fail("nova_ledger_input_bound_denied");
       const amount = price(maxInput, request.maxOutputTokens, inputRate, outputRate);
       if (amount > available) throw fail("nova_ledger_budget_denied");
