@@ -108,3 +108,40 @@ mod tests {
         }
     }
 }
+
+/// Decode the canonical decimal-string u64 wire representation for offline calculations.
+/// This is structural validation only; no source, runtime or financial authority.
+pub fn parse_canonical_u64(input: &str) -> Result<u64, CalcError> {
+    if input.is_empty()
+        || !input.bytes().all(|b| b.is_ascii_digit())
+        || (input.len() > 1 && input.starts_with('0'))
+    {
+        return Err(CalcError::InvalidInput);
+    }
+    if input.len() > 20 {
+        return Err(CalcError::Overflow);
+    }
+    input.parse::<u64>().map_err(|_| CalcError::Overflow)
+}
+
+#[cfg(test)]
+mod wire_tests {
+    use super::*;
+
+    #[test]
+    fn canonical_u64_vectors() {
+        for row in include_str!("../../../fixtures/canonical-u64-v1.tsv").lines().skip(1) {
+            let fields: Vec<_> = row.split('\t').collect();
+            assert_eq!(fields.len(), 3);
+            let expected = match fields[2] {
+                "INVALID" => Err(CalcError::InvalidInput),
+                "OVERFLOW" => Err(CalcError::Overflow),
+                value => Ok(value.parse::<u64>().unwrap()),
+            };
+            assert_eq!(parse_canonical_u64(fields[1]), expected, "{}", fields[0]);
+        }
+        for invalid in ["1\n", "1\r", "1\t", "1\0"] {
+            assert_eq!(parse_canonical_u64(invalid), Err(CalcError::InvalidInput));
+        }
+    }
+}
