@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createNovaBedrockCandidate, NOVA_BEDROCK_MODELS } from "../src/core/ai/provider-bedrock-candidate.mjs";
+const manifest = { verifiedServerSide: true, externalAiRightsApproved: true, humanReviewRequired: true, sourceIds: ["synthetic-1"] };
+const input = { system: "Review public synthetic evidence.", prompt: "Summarize the sample.", sourceManifest: manifest };
+function harness(overrides = {}) {
+  const calls = [];
+  const provider = createNovaBedrockCandidate({
+    enabled: true,
+    authorize: async r => ({ approved: true, dataClass: "public-nonpersonal", modelId: r.modelId,
+      providerRightsApproved: true, productionWriteAllowed: false, globalProcessingApproved: true }),
+    reserve: async r => { calls.push("reserve"); return { committed: true, requestId: r.id, reservationId: "reservation-1" }; },
+    recordAudit: async e => { calls.push(e.stage); assert.equal("prompt" in e, false); return { committed: true }; },
+    settle: async e => { calls.push("settle"); assert.equal(e.inputTokens, 30); return { committed: true }; },
+    makeConverseCommand: x => x,
+    client: { send: async x => { calls.push("send"); assert.equal(x.inferenceConfig.maxTokens, 380);
+      assert.ok(Object.values(NOVA_BEDROCK_MODELS).includes(x.modelId)); assert.equal("toolConfig" in x, false);
+      return { stopReason: "end_turn", usage: { inputTokens: 30, outputTokens: 10 }, output: { message: { content: [{ text: "Synthetic draft." }] } } }; } },
+    ...overrides
+  });
+  return { calls, provider };
+}
+test("default off and missing dependencies fail closed", () => {
+  assert.throws(() => createNovaBedrockCandidate(), /disabled/);
+  assert.throws(() => createNovaBedrockCandidate({ enabled: true }), /dependencies_missing/);
+});
+test("both model tiers use the governed command and settlement lifecycle", async () => {
+  for (const tier of ["operational", "advanced"]) {
+    const { calls, provider } = harness();
+    const result = await provider.complete({ ...input, tier });
+    assert.equal(result.modelId, NOVA_BEDROCK_MODELS[tier]);
+    assert.equal(result.productionCertified, false);
+    assert.deepEqual(calls, ["reserve", "preflight", "send", "settle", "completed"]);
+  }
+});
+test("unapproved global processing, private data and unapproved models deny egress", async () => {
+  const grant = { approved: true, providerRightsApproved: true, productionWriteAllowed: false };
+  for (const dataClass of ["public-nonpersonal", "private"]) {
+    const { calls, provider } = harness({ authorize: async r => ({ ...grant, modelId: r.modelId, dataClass }) });
+    await assert.rejects(provider.complete({ ...input, tier: "advanced" }), /authority_rejected/);
+    assert.equal(calls.length, 0);
+  }
+  const { calls, provider } = harness();
+  await assert.rejects(provider.complete({ ...input, tier: "constructor" }), /model_rejected/);
+  await assert.rejects(provider.complete({ ...input, sourceManifest: { ...manifest, sourceIds: ["same", "same"] } }), /source_rights/);
+  assert.equal(calls.length, 0);
+});
+test("budget denial, missing audit and revoked authority never send", async () => {
+  for (const [overrides, pattern] of [
+    [{ reserve: async () => ({ committed: false }) }, /budget_denied/],
+    [{ recordAudit: async () => ({ committed: false }) }, /audit_denied/]
+  ]) {
+    const { calls, provider } = harness(overrides);
+    await assert.rejects(provider.complete(input), pattern);
+    assert.equal(calls.includes("send"), false);
+  }
+  let checks = 0;
+  const { calls, provider } = harness({ authorize: async r => ({ approved: ++checks === 1,
+    modelId: r.modelId, dataClass: "public-nonpersonal", providerRightsApproved: true, productionWriteAllowed: false }) });
+  await assert.rejects(provider.complete(input), /authority_rejected/);
+  assert.equal(calls.includes("send"), false);
+});
+test("ambiguous upstream usage cannot release a draft or trigger fallback", async () => {
+  let sends = 0;
+  const { calls, provider } = harness({ client: { send: async () => { sends++; return {}; } } });
+  await assert.rejects(provider.complete(input), /usage_unverified/);
+  assert.equal(sends, 1);
+  assert.equal(calls.includes("settle"), false);
+});
