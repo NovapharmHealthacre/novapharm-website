@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Script from "next/script";
+import oncologyV3 from "@/data/oncology-v3.generated.json";
 import { oncologyContent } from "@/data/oncology";
 
 const enquiry = "/contact/?enquiry=Oncology%20%26%20specialist%20medicines";
@@ -11,6 +13,15 @@ const handoffs = [
 ];
 
 export function OncologyEditorialPage() {
+  if (oncologyV3.enabled) {
+    return (
+      <>
+        <link rel="stylesheet" href="/assets/css/oncology-v3.css" />
+        <div className="npoc-v3" dangerouslySetInnerHTML={{ __html: oncologyV3.body }} />
+        <Script src="/assets/js/oncology-v3.js" strategy="afterInteractive" />
+      </>
+    );
+  }
   return (
     <div className="npoc-page" data-oncology-design="hope-for-tomorrow-v3">
       <nav className="npoc-subnav" aria-label="Oncology page sections">
