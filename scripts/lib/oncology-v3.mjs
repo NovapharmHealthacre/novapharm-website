@@ -66,6 +66,12 @@ export function compileOncologyV3(root,{preview=false}={}){
  for(let n=0;n<=1000;n++)css+=".v3w"+n+"{width:"+(n/10)+"%!important}";
  css="@scope (.npoc-v3) {\n"+css+"\n}\n";
  let js=extractApprovedReviewScript(source);
+ // The primary peer-reviewed GLOBOCAN 2024 paper reports 4.7% for stomach
+ // cancer incidence; the IARC news summary reports 4.8%. Preserve the
+ // archived owner-approved source and correct only the candidate data.
+ assert.ok(js.includes("['Stomach',4.8]"),"Expected archived GLOBOCAN value");
+ js=js.replace("['Stomach',4.8]","['Stomach',4.7]");
+ js=js.replace("Source: IARC / ACS, GLOBOCAN 2024 (2026 publication).",'Source: IARC / ACS, GLOBOCAN 2024 (2026 publication), <a href="https://doi.org/10.3322/caac.70090">peer-reviewed paper</a>.');
  js=js.replace("const $=s=>document.querySelector(s);","const $=s=>root.querySelector(s);").replaceAll("document.querySelectorAll(","root.querySelectorAll(").replace("root.querySelectorAll('main img')","root.querySelectorAll('img')");
  js=js.replace("im.src=b.querySelector('img').src;","const url=b.querySelector('img').getAttribute('src');if(url){im.src=url;}else{im.removeAttribute('src');im.hidden=true;}");
  // Convert the three controlled analytical bar widths to predeclared CSS classes.
