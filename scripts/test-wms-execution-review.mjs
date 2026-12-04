@@ -112,3 +112,26 @@ test("missing rates, wrong country, stale scope or unreviewed price never create
     assert.equal(out.invoiceMatched,false);
   }
 });
+
+test("mismatched pick-to-delivery SKU or batch remains an explicit review exception",()=>{
+  for(const [kind,changes] of [
+    ["PACK_CONFIRMED",{sku:"NUTRAXIN-002"}],
+    ["DISPATCH_CONFIRMED",{batchNumber:"BATCH-002"}],
+    ["DELIVERY_CONFIRMED",{batchNumber:"BATCH-003"}]
+  ]){
+    const out=review(events.map(e=>e.kind===kind?{...e,...changes}:e));
+    assert.equal(out.status,"exceptions_require_review");
+    assert.ok(out.exceptions.some(e=>e.code==="inconsistent_pick_to_delivery_batch_identity"));
+    assert.equal(out.deliveryEstablished,false);
+    assert.equal(out.dispatchAuthorised,false);
+  }
+});
+test("proof of delivery for a different consignment cannot silently join dispatch evidence",()=>{
+  const out=review(events.map(e=>e.kind==="DELIVERY_CONFIRMED"?
+    {...e,carrierReference:"UPS-CONSIGNMENT-002"}:e));
+  assert.equal(out.status,"exceptions_require_review");
+  assert.ok(out.exceptions.some(e=>e.code==="inconsistent_dispatch_to_delivery_consignment"));
+  assert.equal(out.deliveryEstablished,false);
+  assert.equal(out.invoiceAuthorised,false);
+  assert.equal(review(events.slice(0,5)).status,"observations_for_independent_review");
+});
