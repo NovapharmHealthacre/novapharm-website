@@ -1,0 +1,343 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Source-only isolated portal session architecture; impossible to activate without separately reviewed source change. No mapping or commerce resources.",
+  "Parameters": {
+    "ArtifactBucket": {
+      "Type": "String"
+    },
+    "ArtifactKey": {
+      "Type": "String"
+    },
+    "ArtifactVersion": {
+      "Type": "String",
+      "MinLength": 1
+    },
+    "IssuerRoleArn": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9+=,.@_-]{1,64}$"
+    },
+    "ReaderRoleArn": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9+=,.@_-]{1,64}$"
+    },
+    "RevokerRoleArn": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9+=,.@_-]{1,64}$"
+    }
+  },
+  "Conditions": {
+    "ActivationReviewed": {
+      "Fn::Equals": [
+        "source-only",
+        "activation-authorized"
+      ]
+    }
+  },
+  "Resources": {
+    "SessionTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "Condition": "ActivationReviewed",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "TableName": {
+          "Fn::Sub": "novapharm-isolated-portal-candidate-${AWS::AccountId}"
+        },
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "sessionKey",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "sessionKey",
+            "KeyType": "HASH"
+          }
+        ],
+        "SSESpecification": {
+          "SSEEnabled": true
+        },
+        "PointInTimeRecoverySpecification": {
+          "PointInTimeRecoveryEnabled": true
+        },
+        "TimeToLiveSpecification": {
+          "AttributeName": "expiresAt",
+          "Enabled": true
+        },
+        "DeletionProtectionEnabled": true
+      }
+    },
+    "SessionLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/novapharm-isolated-portal-candidate-${AWS::AccountId}"
+        },
+        "RetentionInDays": 14
+      }
+    },
+    "SessionRole": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "SessionTableOnly",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:GetItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "SessionTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "SessionLogs",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "SessionFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "novapharm-isolated-portal-candidate-${AWS::AccountId}"
+        },
+        "Runtime": "python3.13",
+        "Handler": "index.lambda_handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "SessionRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ArtifactBucket"
+          },
+          "S3Key": {
+            "Ref": "ArtifactKey"
+          },
+          "S3ObjectVersion": {
+            "Ref": "ArtifactVersion"
+          }
+        },
+        "MemorySize": 512,
+        "Timeout": 5,
+        "ReservedConcurrentExecutions": 2,
+        "Environment": {
+          "Variables": {
+            "CANDIDATE_ENABLED": "false",
+            "SESSION_TABLE": {
+              "Ref": "SessionTable"
+            },
+            "ISSUER_ROLE_ARN": {
+              "Ref": "IssuerRoleArn"
+            },
+            "READER_ROLE_ARN": {
+              "Ref": "ReaderRoleArn"
+            },
+            "REVOKER_ROLE_ARN": {
+              "Ref": "RevokerRoleArn"
+            }
+          }
+        }
+      }
+    },
+    "SessionApi": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "Name": "novapharm-isolated-portal-session-candidate",
+        "ProtocolType": "HTTP"
+      }
+    },
+    "SessionIntegration": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "ApiId": {
+          "Ref": "SessionApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "SessionFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0"
+      }
+    },
+    "SessionStage": {
+      "Type": "AWS::ApiGatewayV2::Stage",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "ApiId": {
+          "Ref": "SessionApi"
+        },
+        "StageName": "$default",
+        "AutoDeploy": false,
+        "DefaultRouteSettings": {
+          "ThrottlingBurstLimit": 5,
+          "ThrottlingRateLimit": 2
+        }
+      }
+    },
+    "IssueRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "ApiId": {
+          "Ref": "SessionApi"
+        },
+        "RouteKey": "POST /v1/session/issue",
+        "AuthorizationType": "AWS_IAM",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "SessionIntegration"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "IssueInvoke": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "SessionFunction"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${SessionApi}/*/POST/v1/session/issue"
+        }
+      }
+    },
+    "ResolveRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "ApiId": {
+          "Ref": "SessionApi"
+        },
+        "RouteKey": "POST /v1/session/resolve",
+        "AuthorizationType": "AWS_IAM",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "SessionIntegration"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "ResolveInvoke": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "SessionFunction"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${SessionApi}/*/POST/v1/session/resolve"
+        }
+      }
+    },
+    "RevokeRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "ApiId": {
+          "Ref": "SessionApi"
+        },
+        "RouteKey": "POST /v1/session/revoke",
+        "AuthorizationType": "AWS_IAM",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "SessionIntegration"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "RevokeInvoke": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "ActivationReviewed",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "SessionFunction"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${SessionApi}/*/POST/v1/session/revoke"
+        }
+      }
+    }
+  }
+}
