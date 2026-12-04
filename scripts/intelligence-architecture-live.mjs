@@ -26,10 +26,14 @@ export async function readReleaseSnapshot(numbers, fetcher=fetch) {
     const pr=open.find(x=>x.number===number);
     if(!pr||!(/^[a-f0-9]{40}$/.test(pr.head?.sha??''))){rows.push({number,state:'unknown-not-in-open-list'});continue;}
     const head=pr.head.sha;
+    const base=pr.base?.sha;
+    const baseRef=pr.base?.ref;
+    if(!/^[a-f0-9]{40}$/.test(base??'')||typeof baseRef!=='string'||!baseRef){rows.push({number,head,state:'unknown-base'});continue;}
     try {
       const result=await get('/actions/runs?event=pull_request&head_sha='+head+'&per_page=100');
       if(!Array.isArray(result.workflow_runs))throw new Error('Invalid workflow list');
-      rows.push({number,head,draft:pr.draft===true,state:'observed',partial:result.total_count>result.workflow_runs.length,...classifyRuns(result.workflow_runs,head)});
+      const counts=classifyRuns(result.workflow_runs,head);
+      rows.push({number,head,base,baseRef,draft:pr.draft===true,state:counts.total?'observed':'unknown-no-exact-head-runs',partial:!Number.isSafeInteger(result.total_count)||result.total_count!==result.workflow_runs.length,...counts,mergeBaseVerified:false});
     } catch(e){rows.push({number,head,state:'unknown',error:String(e.message)});}
   }
   // Recheck all observed heads after the scan; changed/vanished heads cannot be displayed as current.
@@ -38,8 +42,14 @@ export async function readReleaseSnapshot(numbers, fetcher=fetch) {
     if(!Array.isArray(after))throw new Error('Invalid recheck list');
     for(let i=0;i<rows.length;i++){
       const row=rows[i];
-      if(row.state==='observed' && !after.some(p=>p.number===row.number && p.head?.sha===row.head)){
+      if(row.state!=='observed')continue;
+      const current=after.find(p=>p.number===row.number);
+      if(current?.head?.sha!==row.head){
         rows[i]={number:row.number,head:row.head,state:'unknown-head-changed'};
+      } else if(current.base?.sha!==row.base||current.base?.ref!==row.baseRef){
+        rows[i]={number:row.number,head:row.head,base:row.base,state:'unknown-base-changed'};
+      } else if((current.draft===true)!==row.draft){
+        rows[i]={number:row.number,head:row.head,base:row.base,state:'unknown-review-state-changed'};
       }
     }
   } catch(e) {

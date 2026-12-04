@@ -7,14 +7,34 @@ test('stale head and older attempt excluded; skipped never success',()=>{
  assert.deepEqual(classifyRuns([{...base,conclusion:'success'},{...base,run_attempt:2,conclusion:'failure'},{...base,workflow_id:2,id:11,conclusion:'skipped'},{...base,workflow_id:3,id:12,head_sha:'b'.repeat(40),conclusion:'success'}],head),{total:2,passed:0,failed:1,running:0,other:1});
 });
 test('live read reports unavailable PRs and HTTP failure as unknown',async()=>{
- const mock=async url=>url.includes('/pulls?')?{ok:true,json:async()=>[{number:1492,head:{sha:head},draft:true}]}:{ok:false,status:403};
+ const mock=async url=>url.includes('/pulls?')?{ok:true,json:async()=>[{number:1492,head:{sha:head},base:{sha:'c'.repeat(40),ref:'main'},draft:true}]}:{ok:false,status:403};
  const r=await readReleaseSnapshot([1492,1491],mock);
  assert.equal(r.rows[0].state,'unknown');assert.equal(r.rows[1].state,'unknown-not-in-open-list');
 });
 
 test('a head changed during collection invalidates prior success',async()=>{
  let reads=0;
- const mock=async url=>url.includes('/pulls?')?{ok:true,json:async()=>[{number:1492,head:{sha:++reads===1?head:'b'.repeat(40)},draft:true}]}:{ok:true,json:async()=>({total_count:1,workflow_runs:[{head_sha:head,workflow_id:1,id:10,status:'completed',conclusion:'success'}]})};
+ const mock=async url=>url.includes('/pulls?')?{ok:true,json:async()=>[{number:1492,head:{sha:++reads===1?head:'b'.repeat(40)},base:{sha:'c'.repeat(40),ref:'main'},draft:true}]}:{ok:true,json:async()=>({total_count:1,workflow_runs:[{head_sha:head,workflow_id:1,id:10,status:'completed',conclusion:'success'}]})};
  const r=await readReleaseSnapshot([1492],mock);
  assert.equal(r.rows[0].state,'unknown-head-changed');assert.equal(r.rows[0].passed,undefined);
+});
+
+function reply(body){return {ok:true,json:async()=>body};}
+const pr=(base='c'.repeat(40),draft=true)=>({number:1492,head:{sha:head},base:{sha:base,ref:'parent'},draft});
+const run={head_sha:head,workflow_id:1,id:10,status:'completed',conclusion:'success'};
+test('parent base changes with unchanged head invalidate observed counts',async()=>{
+ let reads=0;const mock=async url=>url.includes('/pulls?')?reply([pr(++reads===1?'c'.repeat(40):'d'.repeat(40))]):reply({total_count:1,workflow_runs:[run]});
+ const {rows}=await readReleaseSnapshot([1492],mock);assert.equal(rows[0].state,'unknown-base-changed');assert.equal(rows[0].passed,undefined);
+});
+test('draft change during scan invalidates counts',async()=>{
+ let reads=0;const mock=async url=>url.includes('/pulls?')?reply([pr('c'.repeat(40),++reads===1)]):reply({total_count:1,workflow_runs:[run]});
+ const {rows}=await readReleaseSnapshot([1492],mock);assert.equal(rows[0].state,'unknown-review-state-changed');assert.equal(rows[0].passed,undefined);
+});
+test('stable parent snapshot never implies tested merge base or production acceptance',async()=>{
+ const mock=async url=>url.includes('/pulls?')?reply([pr()]):reply({total_count:1,workflow_runs:[run]});
+ const {rows}=await readReleaseSnapshot([1492],mock);assert.equal(rows[0].passed,1);assert.equal(rows[0].base,'c'.repeat(40));assert.equal(rows[0].mergeBaseVerified,false);
+});
+test('empty or stale workflow list does not imply successful CI',async()=>{
+ const mock=async url=>url.includes('/pulls?')?reply([pr()]):reply({total_count:1,workflow_runs:[{...run,head_sha:'d'.repeat(40)}]});
+ const {rows}=await readReleaseSnapshot([1492],mock);assert.equal(rows[0].state,'unknown-no-exact-head-runs');assert.equal(rows[0].passed,0);
 });
