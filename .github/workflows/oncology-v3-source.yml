@@ -1,0 +1,33 @@
+name: Oncology V3 source candidate
+on:
+  pull_request:
+    paths:
+      - 'src/content/oncology-v3/**'
+      - 'scripts/*oncology-v3*.mjs'
+      - '.github/workflows/oncology-v3-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node scripts/test-oncology-v3-source.mjs
+      - run: node scripts/render-oncology-v3-candidate.mjs
+      - name: Verify preview makes no unapproved image requests
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFileSync} from "node:fs";const h=readFileSync("artifacts/oncology-v3/preview.html","utf8");for(const tag of h.match(/<img\b[^>]*>/g)||[])assert.doesNotMatch(tag, /\s(?:src|data-fallback)="https:\/\//);'
+          git diff --exit-code -- oncology/index.html
+      - name: Report independent media gate (not release acceptance)
+        run: |
+          if node scripts/render-oncology-v3-candidate.mjs --verify; then
+            echo "Media gate complete; independent production gates still required."
+          else
+            echo "::warning::V3 release blocked on independent media clearance."
+          fi
