@@ -1,0 +1,241 @@
+{
+  "schema": "novapharm-v10-v13-media-evidence-v1",
+  "inspectedRef": "96fd98ac206f9c9fd0f82ef2ce842a64dfbf6f80",
+  "local": [
+    {
+      "path": "assets/brand/novapharm-healthcare-logo.svg",
+      "sha256": "74c0fb2eb213242eb88a71dfd8cc1af068c8632696e08ec98aaf90f2cda63f82",
+      "bytes": 11195,
+      "expectedSha256": "74c0fb2eb213242eb88a71dfd8cc1af068c8632696e08ec98aaf90f2cda63f82",
+      "expectedBytes": 11195,
+      "licence": "owner-authorised NovaPharm Healthcare identity use",
+      "match": true
+    },
+    {
+      "path": "assets/brand/novapharm-distribution-logo.svg",
+      "sha256": "28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3",
+      "bytes": 11121,
+      "expectedSha256": "28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3",
+      "expectedBytes": 11121,
+      "licence": "Owner-authorised NovaPharm Distribution brand identity use; source rights controlled by NovaPharm Healthcare Ltd",
+      "match": true
+    },
+    {
+      "path": "assets/brand/novapharm-intelligence-logo.svg",
+      "sha256": "8fa70018b05d1bc51b1c114a917ae94f68b77ee2ed65350da341aa23040d860e",
+      "bytes": 4127,
+      "expectedSha256": "8fa70018b05d1bc51b1c114a917ae94f68b77ee2ed65350da341aa23040d860e",
+      "expectedBytes": 4127,
+      "licence": "Owner-authorised NovaPharm identity use; owner archive and source rights remain governed",
+      "match": true
+    },
+    {
+      "path": "apps/technology/public/assets/NIT-logo.svg",
+      "sha256": "26662aa0cb8217169f67699c7a6f602f1fd556683239cba2c17efc1c1e930b74",
+      "bytes": 17617,
+      "expectedSha256": "26662aa0cb8217169f67699c7a6f602f1fd556683239cba2c17efc1c1e930b74",
+      "expectedBytes": 17617,
+      "licence": "Owner-authorised NovaPharm Innovation Technology digital identity use",
+      "match": true
+    },
+    {
+      "path": "assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
+      "sha256": "33bed6415c20d5216f2817bdefae2045a8b4f67948367b77fed8b290890762ff",
+      "bytes": 347111,
+      "expectedSha256": "33bed6415c20d5216f2817bdefae2045a8b4f67948367b77fed8b290890762ff",
+      "expectedBytes": 347111,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "match": true
+    },
+    {
+      "path": "assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
+      "sha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
+      "bytes": 354100,
+      "expectedSha256": "bb0d93ae1a0dd0f47a153ef58ede34fc970a30cfbe0cfd4bf0c6df07537b6b6f",
+      "expectedBytes": 354100,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "match": true
+    },
+    {
+      "path": "assets/media/products/nutraxin/collagen-gold-30-tablets.png",
+      "sha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
+      "bytes": 535898,
+      "expectedSha256": "ab92725a6ec98562e96d3ad0df8dafedb983328c6f298bd1435e5723df0878a5",
+      "expectedBytes": 535898,
+      "licence": "Owner supplied the catalogue and expressly requested website implementation; underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "match": true
+    }
+  ],
+  "placements": [
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Healthcare",
+      "source": "embedded:53c2192f32c9a12263c81a3ea5ee7911971a4baf6b3839396d97f2e0b4fd2f55",
+      "bytes": 155645,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Healthcare professional in a clinical setting",
+      "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Healthcare",
+      "source": "embedded:53c2192f32c9a12263c81a3ea5ee7911971a4baf6b3839396d97f2e0b4fd2f55",
+      "bytes": 155645,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Distribution",
+      "source": "embedded:03caab236c67d07d1d8fa63450c1fb2d816e25d45582a96ae546a003b3235267",
+      "bytes": 164028,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Intelligence",
+      "source": "embedded:8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
+      "bytes": 3101,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Innovation Technology",
+      "source": "embedded:52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
+      "bytes": 259453,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Healthcare professionals in a care setting",
+      "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "International shipping port viewed from above",
+      "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Intelligence",
+      "source": "embedded:aa155ceae9299ea1777c5d1b25ee45620833eb7680cc560306d12ea17f636f8d",
+      "bytes": 3101,
+      "exactInventoryMatches": [
+        "assets/media/intelligence-v7/wordmark-white.svg"
+      ],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Embedded satellite map",
+      "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
+      "bytes": 273477,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Scientist working with a microscope",
+      "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "NovaPharm Innovation Technology",
+      "source": "embedded:52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
+      "bytes": 259453,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Representative research photograph",
+      "source": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Representative research photograph",
+      "source": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Representative research photograph",
+      "source": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Nutraxin Vitamin D3",
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Nutraxin Vitamin C",
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
+      "status": "pending"
+    },
+    {
+      "design": "homepage-v10",
+      "alt": "Nutraxin Collagen Gold",
+      "source": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
+      "status": "pending"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "NovaPharm Intelligence",
+      "source": "embedded:8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
+      "bytes": 3101,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "NASA Blue Marble Earth observation imagery",
+      "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
+      "bytes": 273477,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "Embedded satellite map",
+      "source": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
+      "bytes": 273477,
+      "exactInventoryMatches": [],
+      "status": "reference-only"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "Dilution refrigerator at the London Centre for Nanotechnology",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+      "status": "pending"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "Multiphoton fluorescence microscopy of HeLa cells",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+      "status": "pending"
+    },
+    {
+      "design": "intelligence-v13",
+      "alt": "James Webb Space Telescope Pillars of Creation infrared composite",
+      "source": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
+      "status": "pending"
+    }
+  ],
+  "productionEligible": false,
+  "independentRightsApproval": null
+}
