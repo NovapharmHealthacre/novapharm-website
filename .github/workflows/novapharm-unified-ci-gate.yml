@@ -68,5 +68,6 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           python3 scripts/test-project-912-inventory-preflight.py -v
+          node scripts/commerce-fulfilment-preflight.mjs --self-test
       - name: Run all registered cross-estate regression contracts
         run: node scripts/ci/verify-unified-ci-contract.mjs --run
