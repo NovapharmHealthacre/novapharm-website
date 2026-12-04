@@ -195,19 +195,24 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null,
+      "rightsAssessment": "RTVE provides a commercial licensing route through its commercial directorate. Exact still-image rights holder, licence scope and any third-party rights remain unverified.",
+      "policySource": "https://www.rtve.es/archivo-rtve/preguntas-frecuentes/",
       "candidateEvidence": {
         "triage": {
           "reviewDate": "2026-12-04",
           "category": "editorial-science",
-          "disposition": "exact-asset-rights-unverified",
+          "disposition": "publisher-restriction-permission-or-replacement",
           "requiredEvidence": [
             "exact asset identity and local SHA-256",
             "commercial publication and crop permission",
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "commercial-licence-route",
+          "scope": "General policy only, not a licence for the selected image."
         }
       }
     },
@@ -217,7 +222,7 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "rightsAssessment": "Original 2020 Merck press release and matching media identifier located; press distribution is not evidence of a commercial website reuse licence. Exact derivative and permissions remain outstanding.",
       "policySource": null,
       "candidateEvidence": {
         "triage": {
@@ -230,6 +235,14 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "pressRelease": {
+          "date": "2020-09-09",
+          "sourcePage": "https://www.prnewswire.com/news-releases/merck-anuncia-una-expansion-en-la-fabricacion-de-conjugados-de-anticuerpos-831127209.html",
+          "originalImage": "https://mma.prnewswire.com/media/1250213/Merck_ADC_Expansion.jpg",
+          "sourceId": "1250213",
+          "officialAnnouncement": "https://www.emdgroup.com/en/news/antibody-drug-conjugate-manufacturing-expansion-09-09-2020.html",
+          "scope": "Original release references same numeric media identifier and image name; exact bytes, derivative and commercial reuse rights remain unverified."
         }
       }
     },
@@ -342,19 +355,24 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null,
+      "rightsAssessment": "General site terms permit only personal noncommercial reuse, without modification and with notices retained. The selected filename includes a photographer-credit token; verify credit and obtain asset-specific commercial and crop permission or replace.",
+      "policySource": "https://www.axplora.com/legal-information/",
       "candidateEvidence": {
         "triage": {
           "reviewDate": "2026-12-04",
           "category": "industrial-photographer",
-          "disposition": "exact-asset-rights-unverified",
+          "disposition": "publisher-restriction-permission-or-replacement",
           "requiredEvidence": [
             "exact asset identity and local SHA-256",
             "commercial publication and crop permission",
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "publisher-restriction",
+          "scope": "General policy only, not a licence for the selected image."
         }
       }
     },
@@ -387,13 +405,13 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null,
+      "rightsAssessment": "Emory states that Emory University and Emory Healthcare may lack authority to permit republication of some materials on their websites. Exact photographer, commercial permission and applicable subject consent remain unverified.",
+      "policySource": "https://communications.emory.edu/resources/web-guide/copyright.html",
       "candidateEvidence": {
         "triage": {
           "reviewDate": "2026-12-04",
           "category": "clinical-staff",
-          "disposition": "exact-asset-rights-unverified",
+          "disposition": "publisher-restriction-permission-or-replacement",
           "requiredEvidence": [
             "exact asset identity and local SHA-256",
             "commercial publication and crop permission",
@@ -401,6 +419,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "third-party-rights-warning",
+          "scope": "General policy only, not a licence for the selected image."
         }
       }
     },
