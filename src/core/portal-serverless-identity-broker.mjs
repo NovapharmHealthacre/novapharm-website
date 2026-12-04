@@ -1,5 +1,5 @@
-import { createHash, createPublicKey, verify } from "node:crypto";
-import { DeleteItemCommand, GetItemCommand } from "@aws-sdk/client-dynamodb";
+import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
+import { DeleteItemCommand, GetItemCommand, PutItemCommand } from "@aws-sdk/client-dynamodb";
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
@@ -133,6 +133,42 @@ export function createCandidateIdentityStore({client,tableName,epoch,browserBind
         if(error?.name==="ConditionalCheckFailedException")return false;
         throw new Error("candidate_identity_store_unavailable");
       }
+    }
+  });
+}
+
+/** Server-only OAuth start primitive. Its narrowly scoped PutItem client must
+ * be independently provisioned; the grant reader/nonce consumer gains no new
+ * permissions. No OAuth callback, cookie, PKCE transport or live route here.
+ */
+export function createCandidateOAuthNonceIssuer({client,tableName,epoch,browserBinding,requestedRole,clock=()=>Math.floor(Date.now()/1000)}={}) {
+  if(!client || typeof client.send!=="function" ||
+     typeof tableName!=="string" || !/^novapharm-isolated-portal-identity-candidate-[0-9]{12}$/.test(tableName) ||
+     typeof epoch!=="string" || !EPOCH.test(epoch) ||
+     typeof browserBinding!=="string" || !BROWSER.test(browserBinding) ||
+     !ROLES.has(requestedRole) || typeof clock!=="function") deny();
+  const browserHash=hash(browserBinding);
+  return Object.freeze({
+    async issue({tenant}={}) {
+      if(typeof tenant!=="string" || !GUID.test(tenant)) deny();
+      const now=clock();
+      if(!Number.isSafeInteger(now)||now<=0||now>253402300499) deny();
+      const nonce=randomBytes(32).toString("base64url");
+      const identityKey="nonce#"+hash(epoch+":"+nonce);
+      const expiresAt=now+300;
+      try {
+        await client.send(new PutItemCommand({
+          TableName:tableName,
+          Item:{identityKey:s(identityKey),tenant:s(tenant),browserHash:s(browserHash),
+            role:s(requestedRole),recoveryEpoch:s(epoch),expiresAt:n(expiresAt)},
+          ConditionExpression:"attribute_not_exists(identityKey)"
+        }));
+      } catch {
+        throw new Error("candidate_identity_store_unavailable");
+      }
+      const after=clock();
+      if(!Number.isSafeInteger(after)||after<now||after>=expiresAt) deny();
+      return Object.freeze({nonce,expiresAt});
     }
   });
 }

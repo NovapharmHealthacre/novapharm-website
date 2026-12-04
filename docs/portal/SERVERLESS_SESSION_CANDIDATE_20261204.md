@@ -24,3 +24,6 @@ The candidate now includes an SDK-backed strongly consistent grant lookup and co
 
 ## Authority lifetime fence
 The broker now forwards the earlier of verified Entra token expiry and authoritative entitlement expiry as a mandatory absolute bound. Session issuance caps expiry at the earlier of that bound and 15 minutes; resolution rejects old or corrupt records lacking the bound, invalid timestamps and records exceeding their original authority expiry. The runtime remains disabled and IAM-only; early entitlement revocation integration and authenticated production proof remain required. Existing commerce, SQL and SSR paths are unchanged.
+
+## Isolated OAuth nonce issuance primitive
+A separate server-only SDK adapter now generates a random 256-bit nonce, conditionally writes only its epoch-namespaced hash and browser/tenant/role scope, and rejects persistence errors and expired writes. Nonce lifetime is five minutes. This is a source candidate only: its PutItem permissions must be independently scoped to nonce keys and must not permit writes to grants. The existing grant-reader/consumer adapter is unchanged. OAuth start/callback transport, PKCE/state, secure browser binding, IAM and live production evidence remain outstanding. No resource activation, SQL change or expenditure is authorized.

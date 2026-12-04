@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { verifyCandidateIdentity, matchCandidateToCanonicalUser, createCandidateIdentityStore } from "../src/core/portal-serverless-identity-broker.mjs";
+import { verifyCandidateIdentity, matchCandidateToCanonicalUser, createCandidateIdentityStore, createCandidateOAuthNonceIssuer } from "../src/core/portal-serverless-identity-broker.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url));
 test("isolated Python session and infrastructure contracts execute in cross-estate CI",()=>{
  const r=spawnSync("python3",["-m","unittest","discover","-s","apps/portal-serverless-session-candidate","-p","test_*.py","-v"],{cwd:root,encoding:"utf8",env:{...process.env,CANDIDATE_ENABLED:"false",PYTHONDONTWRITEBYTECODE:"1"},timeout:30000});
@@ -62,4 +62,28 @@ test("durable identity store requires strongly consistent immutable grant and at
  assert.throws(()=>createCandidateIdentityStore({client,tableName:"existing-commerce-table",epoch,browserBinding,requestedRole:"employee"}));
  const unavailable=createCandidateIdentityStore({client:{send:async()=>{throw new Error("private detail");}},tableName,epoch,browserBinding,requestedRole:"employee",clock:()=>now});
  await assert.rejects(()=>unavailable.consumeNonce({tenant,subject,nonce}),/candidate_identity_store_unavailable/);
+});
+
+test("server-side nonce issuer conditionally persists only a hashed, scoped, short-lived nonce",async()=>{
+ const epoch="b".repeat(64),browserBinding="z".repeat(43),tableName="novapharm-isolated-portal-identity-candidate-123456789012";
+ const calls=[];
+ const client={send:async cmd=>{calls.push(cmd);return {};}};
+ const options={client,tableName,epoch,browserBinding,requestedRole:"employee",clock:()=>now};
+ const issuer=createCandidateOAuthNonceIssuer(options);
+ const a=await issuer.issue({tenant}),b=await issuer.issue({tenant});
+ assert.match(a.nonce,/^[A-Za-z0-9_-]{43}$/);
+ assert.notEqual(a.nonce,b.nonce);
+ assert.equal(a.expiresAt,now+300);
+ assert.equal(calls[0].constructor.name,"PutItemCommand");
+ const input=calls[0].input;
+ assert.equal(input.ConditionExpression,"attribute_not_exists(identityKey)");
+ assert.deepEqual(input.Item,{identityKey:{S:"nonce#"+createHash("sha256").update(epoch+":"+a.nonce).digest("hex")},tenant:{S:tenant},browserHash:{S:createHash("sha256").update(browserBinding).digest("hex")},role:{S:"employee"},recoveryEpoch:{S:epoch},expiresAt:{N:String(now+300)}});
+ assert.ok(!JSON.stringify(input).includes(a.nonce));
+ assert.ok(!JSON.stringify(input).includes(browserBinding));
+ await assert.rejects(()=>issuer.issue({tenant:"invalid"}));
+ assert.equal(calls.length,2);
+ assert.throws(()=>createCandidateOAuthNonceIssuer({...options,tableName:"existing-commerce-table"}));
+ await assert.rejects(()=>createCandidateOAuthNonceIssuer({...options,client:{send:async()=>{throw new Error("private detail");}}}).issue({tenant}),/candidate_identity_store_unavailable/);
+ let time=now;
+ await assert.rejects(()=>createCandidateOAuthNonceIssuer({...options,clock:()=>time,client:{send:async()=>{time+=300;}}}).issue({tenant}),/candidate_identity_denied/);
 });
