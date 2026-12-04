@@ -15,7 +15,10 @@ export function createWorkforceModuleAuthorizationCandidate({resolveSession,isMo
       const scope=areaScope[m.area],s=await resolveSession(handle,scope);
       if(!s||!Object.hasOwn(roleName,s.role)||!Array.isArray(s.scopes)||!s.scopes.includes(scope)||
          !m.authorisedRoles.includes(roleName[s.role]))return false;
-      return await isModuleAccepted(m.code,roleName[s.role])===true;
+      if(await isModuleAccepted(m.code,roleName[s.role])!==true)return false;
+      // Approval lookup can outlive the session or race with revocation.
+      const current=await resolveSession(handle,scope);
+      return Boolean(current&&current.role===s.role&&Array.isArray(current.scopes)&&current.scopes.includes(scope));
     }catch{return false;}
   };
 }
