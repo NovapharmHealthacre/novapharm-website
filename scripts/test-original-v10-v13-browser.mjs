@@ -217,6 +217,21 @@ try{
        if(diff.differentFraction>.015)failures.push(label+" section "+(i+1)+" pixel difference "+diff.differentFraction);
       }
       const expected=await exercise(reference,r.id),observed=await exercise(candidate,r.id);assert.deepEqual(observed,expected,"Original interaction outputs must match");
+      if(r.id==="intelligence-v13"){
+       for(let i=0;i<pricingEvidence.plans.length;i++){
+        const p=pricingEvidence.plans[i];
+        await candidate.locator('[data-plan12="'+i+'"]').click();
+        const link=candidate.locator("#plandetail12 a.under");
+        assert.equal(await link.getAttribute("href"),"#original-plan-"+i);
+        const action=candidate.locator("#original-plan-"+i+" a");
+        assert.equal(await action.getAttribute("href"),p.canonicalHandoff);
+        assert.ok(await action.isVisible());
+       }
+       const disclosures=await candidate.locator("[data-original-plan-actions]").innerText();
+       assert.ok(disclosures.includes("Payment is not an automatic medicine-data entitlement"));
+       assert.ok(disclosures.includes("renew monthly until cancelled"));
+       assert.equal(await candidate.locator("[data-original-plan-actions] a").last().getAttribute("href"),pricingEvidence.subscriptionManagement);
+      }
       assert.deepEqual(errors,[],"No uncaught browser errors");
       results.push({label,sourceDriven:true,sections:r.sections,pixelComparisons:diffs,interactions:observed,unresolvedPhotoCount:r.unresolvedPhotoCount,allReferencedPhotosDecoded:r.unresolvedPhotoCount===0});
      }catch(err){failures.push(label+": "+err.message);}

@@ -15,6 +15,32 @@ const routes=[
 ];
 const stylesheet=':root{--container:1200px;--text:#0b0b0e;--surface:#fff}.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;color:#0b0b0e;border-top:1px solid #dedcd5;padding:20px;box-shadow:0 -8px 25px #0002}.cookie-banner-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}.cookie-banner h2,.cookie-dialog h2{font-size:24px;letter-spacing:normal}.cookie-banner p{font-size:14px}.cookie-actions,.cookie-dialog-actions{display:flex;flex-wrap:wrap;gap:8px}.cookie-banner button,.cookie-dialog button,[data-original-services] button{padding:10px 14px;min-height:44px;border:1px solid #0b0b0e;background:#fff;color:#0b0b0e}.cookie-dialog{max-width:min(680px,calc(100% - 24px));max-height:86vh;overflow:auto;background:#fff;color:#0b0b0e;border:1px solid #dedcd5;padding:24px}.cookie-dialog::backdrop{background:#0008}.cookie-dialog-heading{display:flex;justify-content:space-between;gap:16px}.cookie-preferences fieldset label{display:flex;justify-content:space-between;padding:12px;gap:12px}.cookie-preferences small{display:block}.cookie-dialog-actions{margin-block:14px}[data-original-services]{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px var(--pad);font-size:12px;border-top:1px solid #dedcd5;background:white;color:#0b0b0e}@media(max-width:760px){.cookie-banner-inner{grid-template-columns:1fr}}';
 const services='<nav data-original-services aria-label="Existing secure services"><a href="/products/">Shop</a><a href="/products/nutraxin/bag/">Bag &amp; checkout</a><a href="/products/nutraxin/account/">My account</a><a href="/products/track/">Track an order</a><a href="https://intelligence.novapharmhealthcare.com/">Medicines Terminal sign-in</a><a href="https://portal.novapharmhealthcare.com/">Secure Portal</a><a href="/legal/privacy/">Privacy</a><a href="/legal/cookies/">Cookie notice</a><button type="button" data-cookie-settings>Cookie settings</button></nav>';
+// Keep payment and identity authority with existing canonical links. These
+// are explicit user navigations, never form submissions or entitlement grants.
+function canonicalPlanHandoffs(prior){
+ const section=prior.match(/<section id="intelligence-pricing"[\s\S]*?<\/section>/)?.[0];assert.ok(section,"Canonical pricing authority missing");
+ const specs=[["trial","Free Trial","Create free account"],["starter","Starter","Continue to secure Stripe Checkout"],["professional","Professional","Continue to secure Stripe Checkout"],["enterprise","Enterprise","Contact sales"]];
+ const allowed=(raw,id)=>{
+  const u=new URL(raw.replaceAll("&amp;","&"),"https://novapharmhealthcare.com");
+  assert.ok(!u.username&&!u.password&&!u.hash);
+  if(id==="trial")assert.equal(u.href,"https://intelligence.novapharmhealthcare.com/auth/customer/register");
+  else if(id==="enterprise"){assert.equal(u.origin,"https://novapharmhealthcare.com");assert.equal(u.pathname,"/contact/");assert.equal(u.searchParams.get("intelligencePlan"),"enterprise");}
+  else{assert.equal(u.origin,"https://buy.stripe.com");assert.match(u.pathname,/^\/[A-Za-z0-9]+$/);assert.equal(u.search,"");}
+  return raw;
+ };
+ const plans=specs.map(([id,name,label],i)=>{
+  const card=[...section.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(x=>x.includes('data-npi-plan="'+id+'"'));
+  assert.ok(card,"Missing canonical plan "+id);
+  const href=card.match(/<a\b[^>]*class="npi-plan-cta"[^>]*href="([^"]+)"/)?.[1];assert.ok(href);
+  const price=card.match(/<div class="npi-plan-price[^"]*">[\s\S]*?<strong>([^<]+)<\/strong>/)?.[1];assert.equal(price,["£0","£199","£699","Custom"][i]);
+  return '<div id="original-plan-'+i+'"><strong>'+name+'</strong> <a href="'+esc(dec(allowed(href,id)))+'">'+label+'</a></div>';
+ });
+ const management=section.match(/href="(https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+)">Manage subscription<\/a>/)?.[1];assert.ok(management);
+ const disclosures=[...section.matchAll(/<p class="npi-pricing-footnote[^"]*"[^>]*>([^<]+)<\/p>/g)].map(m=>m[1]);
+ assert.equal(disclosures.length,2);
+ for(const required of ["excluding applicable VAT","renew monthly until cancelled","Payment is not an automatic medicine-data entitlement","does not automatically convert into a paid subscription"])assert.ok(disclosures.join(" ").includes(required));
+ return '<aside data-original-plan-actions aria-label="Official subscription and account actions"><h2>Official plan actions</h2>'+plans.join("")+disclosures.map(d=>"<p>"+esc(d)+"</p>").join("")+'<a href="'+esc(management)+'">Manage subscription</a></aside>';
+}
 export function buildOriginalDesignCandidate(output){
  // Do not write into any tracked/public directory. This is a separately built,
  // canonical-shaped acceptance artifact, NOT an alternate production publisher.
@@ -43,6 +69,11 @@ export function buildOriginalDesignCandidate(output){
    // Original demonstrations are local, bounded and explicitly simulated.
    assert.doesNotMatch(js,/\b(?:fetch|XMLHttpRequest|WebSocket|eval|Function)\s*\(/);
    assert.doesNotMatch(js,/\b(?:localStorage|sessionStorage|document\.cookie)\b/);
+   if(route.id==="intelligence-v13"&&js.includes("const plans12=")){
+    const legacy='href="https://novapharmhealthcare.com/technology/#intelligence-pricing">View official plan';
+    assert.equal(js.split(legacy).length,2,"Expected one legacy plan self-link");
+    js=js.replace(legacy,'href="#original-plan-${i}">View official plan');
+   }
    scripts.push(js);return '<script src="/assets/original-design/'+route.id+'-'+scripts.length+'.js" defer></script>';
   });
   assert.equal(scripts.length,route.id==="homepage-v10"?2:4);
@@ -78,7 +109,7 @@ export function buildOriginalDesignCandidate(output){
   // local demonstration; existing customer sign-in and checkout remain links.
   const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
   html=html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">'+metadata+'<link rel="stylesheet" href="/assets/original-design/'+route.id+'.css"><link rel="stylesheet" href="/assets/original-design/services.css"></head>');
-  html=html.replace("</body>",services+'<script src="/assets/original-design/'+route.id+'-media.js" defer></script><script type="module" src="/assets/js/cookie-consent.js"></script></body>');
+  html=html.replace("</body>",(route.id==="intelligence-v13"?canonicalPlanHandoffs(prior):"")+services+'<script src="/assets/original-design/'+route.id+'-media.js" defer></script><script type="module" src="/assets/js/cookie-consent.js"></script></body>');
   assert.ok(!html.includes(route.oldHero),"Obsolete hero must never enter original design candidate");
   const sectionCount=(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1].match(/<section\b/g)||[]).length;
   // The original also contains nested sections: compare the entire source count.
@@ -89,7 +120,7 @@ export function buildOriginalDesignCandidate(output){
   writeFileSync(candidate,html);writeFileSync(reference,bytes);
   reports.push({id:route.id,route:ref.route,sourceSha256:ref.sha256,sections:route.sections,photoRecords:files,unresolvedPhotoCount:files.filter(f=>!f.sha256).length,sourceDriven:true,obsoleteHeroRemoved:true});
  }
- writeFileSync(join(mediaRoot,"services.css"),stylesheet);
+ writeFileSync(join(mediaRoot,"services.css"),stylesheet+'[data-original-plan-actions]{padding:24px var(--pad);display:grid;gap:14px;background:#f8f7f3;color:#0b0b0e;font-size:14px;border-top:1px solid #dedcd5}[data-original-plan-actions] h2{font-size:24px;letter-spacing:normal}[data-original-plan-actions] a{text-decoration:underline;text-underline-offset:3px}[data-original-plan-actions] div{scroll-margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}[data-original-plan-actions] a:focus-visible{outline:3px solid #2546d8}');
  // No fabricated independent clearance or activation. The artifact is blocked
  // until all exact image assets and production service contracts are accepted.
  const report={releaseReady:false,publication:"not-authorized-by-this-candidate",reports,sourceMap};
