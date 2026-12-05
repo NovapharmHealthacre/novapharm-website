@@ -538,7 +538,7 @@ console.log("ChatGPT UK discovery feed:", chatGptStatus.published
  const originalDesignDelivery = join(output, "assets", "original-design");
  if (existsSync(originalDesignDelivery)) {
    for (const file of walk(originalDesignDelivery)) {
-     if (/\.(?:avif|jpe?g|png|webp)$/i.test(file) && statSync(file).size > 800_000) {
+     if ((relative(originalDesignDelivery, file).replaceAll("\\", "/").startsWith("photos/") || /\.(?:avif|jpe?g|png|webp)$/i.test(file)) && statSync(file).size > 800_000) {
        throw new Error("Original design public delivery image exceeds 800 KB: " + relative(output, file));
      }
    }
