@@ -304,3 +304,24 @@ test("Merchant unit prices use actual pack count or volume; unresolved pack is w
   }
   assert.equal(published, 18);
 });
+
+// Project 912: disputed nutrient amounts must remain unquantified across source and outputs.
+test("reviewed multivitamin ingredient identity and compact print amounts retain evidence", () => {
+  const women = registered.products.find(p => p.sku === "NUT-UK-MVW-T60");
+  assert.deepEqual(women.unquantifiedIngredients, ["Vitamin A", "Vitamin D"]);
+  assert(!women.formulation.some(i => women.unquantifiedIngredients.includes(i.name)));
+  const feed = parsed.find(p => p.id === women.sku);
+  const html = read("products/nutraxin/" + women.slug + "/index.html");
+  for (const name of women.unquantifiedIngredients) {
+    assert(feed.description.includes(name + " (amount under review)"));
+    assert(html.includes(name + " (amount under review)"));
+  }
+  for (const sku of ["NUT-UK-MVW-T60", "NUT-UK-MVM-T60"]) {
+    const p = registered.products.find(x => x.sku === sku);
+    assert.equal(p.formulation.find(i => i.name === "Vitamin E").amount, "10 mg");
+    assert(p.notes.some(n => n.includes("publisher-declared mass, not a verified UK pack quantity")));
+    const page = read("products/nutraxin/" + p.slug + "/index.html");
+    assert(page.includes("<dt>Vitamin E</dt><dd>10 mg</dd>"));
+    assert(page.includes("publisher-declared mass, not a verified UK pack quantity"));
+  }
+});

@@ -46,13 +46,18 @@ const ready = p => retail.delivery_verified === true &&
 const clean = s => String(s).replace(/[\t\r\n]+/g, " ").trim();
 // Product facts originate from the owner-supplied register. Catalogue entries that
 // carry unresolved notes must not silently turn preliminary amounts into UK label claims.
-const catalogueIngredients = (ref) => ref.formulation.map(item =>
-  clean(item.name) + ((ref.notes || []).length ? "" : " (" + clean(item.amount) + ")"));
+// Keep source-identified ingredients with disputed quantities separate from numeric composition.
+const unquantifiedNames = ref => (ref.unquantifiedIngredients || []).map(name => clean(name) + " (amount under review)");
+const catalogueIngredients = ref => [...unquantifiedNames(ref), ...ref.formulation.map(item =>
+  clean(item.name) + ((ref.notes || []).length ? "" : " (" + clean(item.amount) + ")"))];
+const ingredientEvidencePrefix = (ref, answers = false) => unquantifiedNames(ref).length
+  ? "Manufacturer evidence identifies "
+  : answers ? "The supplied Nutraxin catalogue names " : "The supplied product catalogue records ";
 const catalogDescription = (p, ref) => {
   const ingredients = catalogueIngredients(ref);
   assert(ingredients.length, "No documented ingredients for " + p.sku);
   return intentBySku.get(p.sku).discoveryCopy + " " + p.name + " is a food supplement supplied as " + p.pack +
-    " (" + ref.dosageForm + "). The supplied product catalogue records " +
+    " (" + ref.dosageForm + "). " + ingredientEvidencePrefix(ref) +
     ingredients.join("; ") + ". Composition is presented " + ref.servingText.toLowerCase() +
     ". The catalogue is a product information reference, not a substitute for " +
     "the final UK retail pack label. Check the physical label for the full " +
@@ -126,9 +131,9 @@ const feedTitle = (p) => {
 // FAQ rich-result markup is intentionally omitted; claims are limited to source
 // composition and already-approved UK retail terms.
 const answerSection = (p, ref, inStock) => {
-  const list = ref.formulation.map(item => clean(item.name)).join(", ");
+  const list = [...unquantifiedNames(ref), ...ref.formulation.map(item => clean(item.name))].join(", ");
   const composition = (ref.notes || []).length
-    ? "The supplied Nutraxin catalogue names " + list +
+    ? ingredientEvidencePrefix(ref, true) + list +
       ". Exact amounts and complete ingredient declarations need confirmation against the UK pack."
     : "The supplied Nutraxin catalogue records " +
       ref.formulation.map(item => clean(item.name) + " " + clean(item.amount)).join("; ") +
