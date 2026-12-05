@@ -148,6 +148,34 @@ const [assetRegister, productRegister, moduleRegister, provenanceRegister, modul
 ]);
 
 const registry = new Map();
+ // Original V10/V13 owner-uploaded source masters are registered for review,
+ // not independently cleared for publication. Keep all nine in the strict audit.
+ const originalDesignMedia = await json("src/content/original-v10-v13-owner-media.json");
+ if (originalDesignMedia.reviewOnly !== true || originalDesignMedia.independentRightsApproved !== false) throw Error("Original design media review status changed; independent release reconciliation required");
+ const originalMediaByPath = new Map();
+ for (const item of originalDesignMedia.records) {
+   if (!/^src\/content\/original-v10-v13-owner-media\/[a-z-]+\.(jpg|png)$/.test(item.path)) throw Error("Invalid original design photograph path");
+   const existing = originalMediaByPath.get(item.path);
+   if (existing && (existing.sha256 !== item.sha256 || existing.bytes !== item.bytes)) throw Error("Conflicting owner media fingerprints");
+   if (!existing) originalMediaByPath.set(item.path, {...item, urls: [item.url]});
+   else existing.urls.push(item.url);
+ }
+ if (originalDesignMedia.records.length !== 10 || originalMediaByPath.size !== 9) throw Error("Original design media coverage mismatch");
+ for (const [file, item] of originalMediaByPath) {
+   const bytes = await readFile(path.join(root, file));
+   if (bytes.length !== item.bytes || createHash("sha256").update(bytes).digest("hex") !== item.sha256) throw Error("Original design media bytes mismatch: " + file);
+   addRegistryRecord(registry, file, {
+     id: "original-v10-v13:" + path.basename(file),
+     source: "Owner-uploaded review rendition; reference: " + item.urls.join(" ; "),
+     licence: "Independent publication rights pending",
+     semanticPurpose: "Original V10/V13 photographic source master, review only",
+     pageUsage: [],
+     reviewStatus: "owner-uploaded-bytes-verified; independent rights and production approval pending",
+     technicalStatus: "checksum-verified-review-source",
+     provenanceRecord: "src/content/original-v10-v13-owner-media.json"
+   });
+ }
+
 // Provenance-specific records for the 61 source PDF photos. This establishes
 // source and model-code links, NOT an assumption that publication rights or
 // exact supply variants are independently approved.
@@ -651,6 +679,8 @@ for (const relativePath of mediaFiles) {
     perceptualDuplicateCandidateGroup: null,
     budgetReview: relativePath.startsWith("audit/evidence/")
       ? "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+      : originalMediaByPath.has(relativePath)
+        ? "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
       : relativePath.startsWith("creative-assets/brand/novapharm-logo-asset-pack/") || relativePath.startsWith("creative-assets/brand/pharmascope-logo-asset-pack/") || relativePath.startsWith("creative-assets/leadership/approved-")
         ? "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
       : info.size > 800_000

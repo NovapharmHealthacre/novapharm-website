@@ -10,17 +10,17 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1334,
+    "trackedAssetCount": 1343,
     "byClassification": {
-      "KEEP": 1334
+      "KEEP": 1343
     },
     "byProvenanceStatus": {
-      "registered": 1134,
+      "registered": 1143,
       "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
     "exactDuplicateGroups": 65,
-    "perceptualDuplicateCandidateGroups": 247,
+    "perceptualDuplicateCandidateGroups": 250,
     "overPublicDeliveryFileCeiling": 0,
     "lcpRelevantAssets": 194
   },
@@ -9757,7 +9757,7 @@
       "height": 826,
       "aspectRatio": 0.970944,
       "sha256": "8b12e01ffa636820faebfba04443aa2d34afe191dc8d1eee7203d98b4c479f65",
-      "perceptualHash": null,
+      "perceptualHash": "1f07270313070306",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
@@ -9839,7 +9839,7 @@
       "height": 826,
       "aspectRatio": 1.031477,
       "sha256": "ee741cc2064207a9ea0f248acddd35f1ff545fd421a85ef55d199864df9bf655",
-      "perceptualHash": null,
+      "perceptualHash": "4101071f37cfac30",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
@@ -9879,7 +9879,7 @@
       "height": 760,
       "aspectRatio": 1.947368,
       "sha256": "946f01e9246e4a5c253cd94084dd482ada254fcde73eaeed8492b13ef6b52147",
-      "perceptualHash": null,
+      "perceptualHash": "4b5753922323969f",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "NASA Earth Observatory Blue Marble historical satellite composite, cropped and rendered into UK map in approved V7 master; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
@@ -9920,7 +9920,7 @@
       "height": 760,
       "aspectRatio": 1.947368,
       "sha256": "e8509f0a06777bee00cf7473870157493bc10ea8bc1ef9e35d17d698090ba97f",
-      "perceptualHash": null,
+      "perceptualHash": "1b31672f25349121",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "NASA Earth Observatory Blue Marble historical satellite composite rendered into global map in approved V7 master; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
@@ -9961,7 +9961,7 @@
       "height": 831,
       "aspectRatio": 0.98917,
       "sha256": "6014585e295620c0d4261eb4bda0fc8f150547ded22cdf0d10bc13c1c8f6f11d",
-      "perceptualHash": null,
+      "perceptualHash": "020d3966cf9956e2",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "AI-generated celestial concept artwork, cropped for approved V7 final HTML master",
@@ -16096,7 +16096,7 @@
       "height": 401,
       "aspectRatio": 1.498753,
       "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961",
-      "perceptualHash": null,
+      "perceptualHash": "2012130b191b1820",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
@@ -16134,7 +16134,7 @@
       "height": 1280,
       "aspectRatio": 1.5,
       "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1",
-      "perceptualHash": null,
+      "perceptualHash": "27ab91ad8d518d15",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
@@ -16892,7 +16892,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "718e478b74fa8f507579f04b11a326584e0e2ff25d68b30b0761521f9a9fe55a",
-      "perceptualHash": "0070606070706000",
+      "perceptualHash": "0070607070706000",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/5f/b3/e4/a7/697b33fbf2d060a50c49eb87.jpg (original SHA256 cc4b4ab919319162c1946c3d557a54274faca16e5e366dcb7dbf0f0cda6aff11)",
@@ -16919,7 +16919,7 @@
         "src/content/approved-consumer-catalogue.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-070",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-069",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -20100,7 +20100,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "ca87d6016e6668b03847704a4e4287cadfcbfdafc60c5273b3cc2eac9c900020",
-      "perceptualHash": "3060607074707460",
+      "perceptualHash": "3060607074707060",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/ae/05/62/b9/47841a57140686fef001cba5.jpg (original SHA256 1b3558dffd634e22cd4536f1e4a884492fbcfcd10c8a5a1db32e468dbcf3661b)",
@@ -21623,7 +21623,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "365935e8ce760047df99de63d78a844596e695436679a1b39573e3ecdc217ca0",
-      "perceptualHash": "0070787060687010",
+      "perceptualHash": "0060787060687010",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/d8/c0/0e/8b/3236229286657edf7a22c9e4.jpg (original SHA256 c7911efc19c4654f54a99052b763067dd1fbae7a2e27820e3ab5c70ee9a7a5d9)",
@@ -25229,7 +25229,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "291fa5bd69a11201eaefed1b7370879515e4839823fc1a8bb4732c17c149f02c",
-      "perceptualHash": "c4f2f0f8f2f0ccd4",
+      "perceptualHash": "c4f0f0f8f2f0ccd4",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/8e/29/f2/45/9afed1569289f0c959c6ee5a.jpg (original SHA256 24a149c3b9069df97b8e6de97abc3cdcf85b03e1061ff1db9a61b151b94214d3)",
@@ -26043,7 +26043,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "b92fc62037deb73c1912f33079c344f053ce68c6ff93d4659ddaa90035ecadf8",
-      "perceptualHash": "c0c0706040406060",
+      "perceptualHash": "c0c0706060406060",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/f1/4e/5f/b3/1ffd67ac3333061caa6a1670.jpg (original SHA256 a9c86230cb5e55ec31e5f153a99d339053a2f52da85633a757e08da593bd947e)",
@@ -27839,7 +27839,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "726ddcf47e538e19c8cb94254251559f1537c7360317dbd79d6ac40e60b811ea",
-      "perceptualHash": "3030707078787070",
+      "perceptualHash": "3030707878787070",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/76/10/1d/70/30364415bcfde568e0b5f873.png (original SHA256 7ec09763ec79a506cfbb583273c3819fd2f01d6b473e35360f51174bfc4ee765)",
@@ -27864,7 +27864,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -27901,7 +27901,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28160,7 +28160,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-118",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28197,7 +28197,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-118",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-119",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28234,7 +28234,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-119",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-120",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28271,7 +28271,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-118",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28308,7 +28308,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-119",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-120",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28345,7 +28345,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-118",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28382,7 +28382,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-118",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-119",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28493,7 +28493,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-120",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28641,7 +28641,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28678,7 +28678,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-120",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28715,7 +28715,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28754,7 +28754,7 @@
         "src/content/approved-consumer-catalogue.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28791,7 +28791,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28828,7 +28828,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-121",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -28976,7 +28976,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-117",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29124,7 +29124,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-123",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29198,7 +29198,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-122",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-123",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29420,7 +29420,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-123",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29457,7 +29457,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-123",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29506,7 +29506,7 @@
       "height": 800,
       "aspectRatio": 1,
       "sha256": "f89cdf0c92dba395ecb68fbbb2201d52ddca8f1ad397c6e15597f1a25cb0a213",
-      "perceptualHash": "141c5c3c14948c0e",
+      "perceptualHash": "145c5c3c14948c0e",
       "classification": "KEEP",
       "provenanceStatus": "registered",
       "source": "Checksum-verified archived supplier/manufacturer candidate image: https://www.connectivepharma.com/userfiles/images/d0/54/69/06/3bfc6aff5ad4f64e73a36bce.jpg (original SHA256 ed6813088396926a32e82327edc4050905649a71c00fd1101bc7facaf90c6bdd)",
@@ -29568,7 +29568,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-123",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29643,7 +29643,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29680,7 +29680,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29717,7 +29717,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29754,7 +29754,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-126",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29791,7 +29791,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-126",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29828,7 +29828,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29902,7 +29902,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-126",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29939,7 +29939,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-126",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -29976,7 +29976,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-126",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30013,7 +30013,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-124",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-125",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30198,7 +30198,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-128",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30346,7 +30346,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-128",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30383,7 +30383,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-127",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-128",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30718,7 +30718,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-128",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-129",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -30755,7 +30755,7 @@
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-128",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-129",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31315,7 +31315,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-129",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31359,7 +31359,7 @@
         "scripts/finalise-social-cards.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-129",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31401,7 +31401,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-129",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31612,7 +31612,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-131",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31655,7 +31655,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-131",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31697,7 +31697,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-130",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-131",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31796,7 +31796,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-131",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-132",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31845,7 +31845,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-132",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-133",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31894,7 +31894,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-131",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-132",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31946,7 +31946,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-132",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-133",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -31997,7 +31997,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-133",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-134",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32047,7 +32047,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-134",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-135",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32097,7 +32097,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-133",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-134",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32147,7 +32147,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-134",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-135",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32200,7 +32200,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-133",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-134",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32251,7 +32251,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-135",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-136",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32301,7 +32301,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-136",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-137",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32351,7 +32351,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-135",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-136",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32401,7 +32401,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-136",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-137",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32454,7 +32454,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-135",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-136",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32566,7 +32566,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-137",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-138",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32621,7 +32621,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-138",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-139",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32676,7 +32676,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-137",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-138",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32736,7 +32736,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-138",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-139",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32786,7 +32786,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-139",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-140",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32835,7 +32835,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-140",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-141",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32884,7 +32884,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-139",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-140",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -32933,7 +32933,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-140",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-141",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33041,7 +33041,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-141",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-142",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33097,7 +33097,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-142",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33152,7 +33152,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-141",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-142",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33207,7 +33207,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-142",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33265,7 +33265,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-141",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-142",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33316,7 +33316,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33366,7 +33366,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33416,7 +33416,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33466,7 +33466,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33519,7 +33519,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-143",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33622,7 +33622,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33673,7 +33673,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-146",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33724,7 +33724,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33778,7 +33778,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-146",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33879,7 +33879,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-146",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-147",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33929,7 +33929,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-147",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-148",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -33979,7 +33979,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-146",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-147",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34032,7 +34032,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-147",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-148",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34082,7 +34082,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-148",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34180,7 +34180,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-148",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34281,7 +34281,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-148",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34333,7 +34333,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-150",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34384,7 +34384,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-150",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-151",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34435,7 +34435,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-150",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34486,7 +34486,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-150",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-151",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34542,7 +34542,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-149",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-150",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34693,7 +34693,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-151",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-152",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34796,7 +34796,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-151",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-152",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34910,7 +34910,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-152",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -34966,7 +34966,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35024,7 +35024,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-152",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35088,7 +35088,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35189,7 +35189,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-155",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35239,7 +35239,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35289,7 +35289,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-155",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35342,7 +35342,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-153",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-154",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35443,7 +35443,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-155",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-156",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35493,7 +35493,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-156",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-157",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35543,7 +35543,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-155",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-156",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35596,7 +35596,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-156",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-157",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35647,7 +35647,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-157",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-158",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35697,7 +35697,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-158",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-159",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35747,7 +35747,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-157",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-158",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35797,7 +35797,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-158",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-159",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35850,7 +35850,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-157",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-158",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35901,7 +35901,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-159",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-160",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -35951,7 +35951,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-160",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-161",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36001,7 +36001,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-159",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-160",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36051,7 +36051,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-160",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-161",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36104,7 +36104,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-159",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-160",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36211,7 +36211,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-161",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-162",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36264,7 +36264,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-162",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-163",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36317,7 +36317,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-161",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-162",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36373,7 +36373,7 @@
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-162",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-163",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36425,7 +36425,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-163",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36476,7 +36476,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36527,7 +36527,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-163",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36578,7 +36578,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-144",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-145",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36632,7 +36632,7 @@
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-163",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36681,7 +36681,7 @@
         "index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36728,7 +36728,7 @@
         "index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36777,7 +36777,7 @@
         "index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-166",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36834,7 +36834,7 @@
         "scripts/test-oncology-content.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36900,7 +36900,7 @@
         "sitemap-images.xml"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-164",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36954,7 +36954,7 @@
         "index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-165",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-166",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -36999,7 +36999,7 @@
         "docs/oncology-media-provenance.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-166",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-167",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37045,7 +37045,7 @@
         "scripts/finalise-social-cards.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-166",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-167",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37090,7 +37090,7 @@
         "docs/oncology-media-provenance.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-166",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-167",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37132,7 +37132,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-167",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-168",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37175,7 +37175,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-167",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-168",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37263,7 +37263,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-168",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37311,7 +37311,7 @@
         "scripts/finalise-social-cards.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-168",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37357,7 +37357,7 @@
         "scripts/apply-visual-refinement.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-168",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37407,7 +37407,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37507,7 +37507,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37557,7 +37557,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37607,7 +37607,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37657,7 +37657,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-169",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37714,7 +37714,7 @@
         "regulatory-services/index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37771,7 +37771,7 @@
         "regulatory-services/index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37828,7 +37828,7 @@
         "regulatory-services/index.html"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-172",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37886,7 +37886,7 @@
         "scripts/apply-pages-presentation-parity.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -37947,7 +37947,7 @@
         "sitemap-images.xml"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-170",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38005,7 +38005,7 @@
         "scripts/apply-pages-presentation-parity.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-171",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-172",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38054,7 +38054,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-172",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-173",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38152,7 +38152,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-173",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38201,7 +38201,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-172",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-173",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38253,7 +38253,7 @@
         "scripts/test-visual-contracts.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-172",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-173",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38302,7 +38302,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-173",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38352,7 +38352,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38402,7 +38402,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38452,7 +38452,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-176",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38502,7 +38502,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38552,7 +38552,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-174",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38602,7 +38602,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-175",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-176",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38652,7 +38652,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-176",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-177",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38752,7 +38752,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-177",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38802,7 +38802,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-176",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-177",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38852,7 +38852,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-176",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-177",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38902,7 +38902,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-177",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -38952,7 +38952,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39002,7 +39002,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39052,7 +39052,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-180",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39102,7 +39102,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39152,7 +39152,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-178",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39202,7 +39202,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-179",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-180",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39252,7 +39252,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-180",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-181",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39302,7 +39302,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-180",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-181",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39352,7 +39352,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-181",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-182",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39456,7 +39456,7 @@
         "sitemap-images.xml"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-180",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-181",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39506,7 +39506,7 @@
         "creative-assets/module-media-asset-register.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-181",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-182",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -39629,7 +39629,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-182",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-183",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39666,7 +39666,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-183",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-184",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39703,7 +39703,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-184",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-185",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39777,7 +39777,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-185",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-186",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39814,7 +39814,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-186",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-187",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39851,7 +39851,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-187",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-188",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39888,7 +39888,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-188",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-189",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -39962,7 +39962,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-189",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-190",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40036,7 +40036,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-190",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-191",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40110,7 +40110,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-191",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-192",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40147,7 +40147,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-192",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-193",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40184,7 +40184,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-193",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-194",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40221,7 +40221,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-194",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-195",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40258,7 +40258,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-195",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-196",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40332,7 +40332,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-196",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-197",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40369,7 +40369,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-197",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-198",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40406,7 +40406,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-198",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-199",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40480,7 +40480,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-199",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-200",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40517,7 +40517,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-182",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-183",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40554,7 +40554,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-183",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-184",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40591,7 +40591,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-184",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-185",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40665,7 +40665,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-185",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-186",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40702,7 +40702,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-186",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-187",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40739,7 +40739,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-187",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-188",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40776,7 +40776,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-188",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-189",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40850,7 +40850,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-189",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-190",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40924,7 +40924,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-190",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-191",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -40998,7 +40998,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-191",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-192",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41035,7 +41035,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-192",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-193",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41072,7 +41072,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-193",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-194",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41109,7 +41109,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-194",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-195",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41146,7 +41146,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-195",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-196",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41220,7 +41220,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-196",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-197",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41257,7 +41257,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-197",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-198",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41294,7 +41294,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-198",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-199",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41368,7 +41368,7 @@
         "audit/evidence/art-direction/after/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-199",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-200",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41479,7 +41479,7 @@
         "audit/evidence/art-direction/before/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-184",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-185",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -41627,7 +41627,7 @@
         "audit/evidence/art-direction/before/manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-187",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-188",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -42293,7 +42293,7 @@
         "scripts/capture-cro-owner-review.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-200",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-201",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -42398,7 +42398,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-200",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-201",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43173,7 +43173,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-030",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-201",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43208,7 +43208,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-031",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43243,7 +43243,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-032",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43278,7 +43278,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-033",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43313,7 +43313,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-034",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43348,7 +43348,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-035",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43383,7 +43383,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-036",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43418,7 +43418,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-037",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43453,7 +43453,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-038",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-210",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43488,7 +43488,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-039",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43523,7 +43523,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-040",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43558,7 +43558,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-041",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43593,7 +43593,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-042",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-210",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-211",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43628,7 +43628,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-043",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43663,7 +43663,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-044",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43698,7 +43698,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-045",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43735,7 +43735,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-030",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-201",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43772,7 +43772,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-031",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43809,7 +43809,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-032",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43846,7 +43846,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-033",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43883,7 +43883,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-034",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43920,7 +43920,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-035",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43957,7 +43957,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-036",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -43994,7 +43994,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-037",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44031,7 +44031,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-038",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-210",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44068,7 +44068,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-039",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-202",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44105,7 +44105,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-040",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-203",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44142,7 +44142,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-041",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-204",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44179,7 +44179,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-042",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-210",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-211",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44216,7 +44216,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-043",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-206",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44253,7 +44253,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-044",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-207",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -44290,7 +44290,7 @@
         "audit/evidence/design-system/visual-regression-report.json"
       ],
       "exactDuplicateGroup": "exact-045",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-208",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45238,7 +45238,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-211",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-212",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45275,7 +45275,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-212",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-213",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45312,7 +45312,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-213",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-214",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45386,7 +45386,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-214",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45423,7 +45423,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": "exact-046",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45460,7 +45460,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": "exact-046",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45497,7 +45497,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-217",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45534,7 +45534,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-217",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-218",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45571,7 +45571,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-211",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-212",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45608,7 +45608,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-212",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-213",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45645,7 +45645,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-213",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-214",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45719,7 +45719,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-214",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45756,7 +45756,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": "exact-047",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45793,7 +45793,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": "exact-047",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-215",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45830,7 +45830,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-216",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-217",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45867,7 +45867,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-217",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-218",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45941,7 +45941,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-218",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-219",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -45978,7 +45978,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-219",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-220",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46015,7 +46015,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-220",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-221",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46052,7 +46052,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-221",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-222",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46126,7 +46126,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-218",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-219",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46163,7 +46163,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-219",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-220",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46200,7 +46200,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-220",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-221",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46237,7 +46237,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-221",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-222",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46274,7 +46274,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-222",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-223",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46311,7 +46311,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-222",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-223",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46348,7 +46348,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-223",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-224",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46422,7 +46422,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-224",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-225",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46459,7 +46459,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-222",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-223",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46533,7 +46533,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-223",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-224",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46607,7 +46607,7 @@
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-224",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-225",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46868,7 +46868,7 @@
         "docs/data/medicines-intelligence-visual-acceptance.md"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-225",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-226",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46946,7 +46946,7 @@
         "docs/data/medicines-intelligence-visual-acceptance.md"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-226",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-227",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -46985,7 +46985,7 @@
         "docs/data/medicines-intelligence-visual-acceptance.md"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-227",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-228",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -47063,7 +47063,7 @@
         "docs/data/medicines-intelligence-visual-acceptance.md"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-225",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-226",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -47101,7 +47101,7 @@
         "audit/evidence/medicines-intelligence/provenance.json"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-226",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-227",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -47140,7 +47140,7 @@
         "docs/data/medicines-intelligence-visual-acceptance.md"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-227",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-228",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -47848,7 +47848,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-228",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -47953,7 +47953,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-228",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -48128,7 +48128,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-228",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -48970,7 +48970,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-230",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49005,7 +49005,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-230",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49040,7 +49040,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-229",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-230",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49744,7 +49744,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-050",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-230",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-231",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49814,7 +49814,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-051",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-231",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-232",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49849,7 +49849,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-050",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-230",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-231",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -49919,7 +49919,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-051",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-231",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-232",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -50794,7 +50794,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-232",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -50864,7 +50864,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-232",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -50899,7 +50899,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-232",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -50969,7 +50969,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51039,7 +51039,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51074,7 +51074,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51109,7 +51109,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-233",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51354,7 +51354,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-053",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-235",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51389,7 +51389,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-054",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-235",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-236",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51424,7 +51424,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-055",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-236",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51739,7 +51739,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -51844,7 +51844,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-053",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-234",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-235",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -52054,7 +52054,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -52089,7 +52089,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -52684,7 +52684,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-054",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-235",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-236",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -52719,7 +52719,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-055",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-236",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -52824,7 +52824,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": "exact-055",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-236",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-237",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53069,7 +53069,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53104,7 +53104,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53139,7 +53139,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-238",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53209,7 +53209,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-240",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53244,7 +53244,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-240",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53279,7 +53279,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-239",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-240",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53384,7 +53384,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-240",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-241",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53419,7 +53419,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-240",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-241",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53454,7 +53454,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-241",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-242",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53524,7 +53524,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-241",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-242",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53629,7 +53629,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-242",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-243",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53699,7 +53699,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-242",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-243",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53734,7 +53734,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-242",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-243",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53804,7 +53804,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-243",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -53874,7 +53874,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-243",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54049,7 +54049,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54084,7 +54084,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54119,7 +54119,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54154,7 +54154,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-244",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54224,7 +54224,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54294,7 +54294,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54329,7 +54329,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54364,7 +54364,7 @@
       "referenceCount": 0,
       "usageFiles": [],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-245",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
@@ -54791,7 +54791,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-061",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -54828,7 +54828,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-061",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -54865,7 +54865,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-062",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-248",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -54902,7 +54902,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-062",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-248",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -54939,7 +54939,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-063",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -54976,7 +54976,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-063",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55013,7 +55013,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-064",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55050,7 +55050,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-064",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55087,7 +55087,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-065",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55124,7 +55124,7 @@
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
       "exactDuplicateGroup": "exact-065",
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55162,7 +55162,7 @@
         "scripts/programme/generate-image-inventory.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
@@ -55238,8 +55238,341 @@
         "scripts/programme/generate-image-inventory.mjs"
       ],
       "exactDuplicateGroup": null,
-      "perceptualDuplicateCandidateGroup": "visual-candidate-246",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/clinical-hero.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/clinical-hero.jpg",
+      "format": "jpeg",
+      "bytes": 319958,
+      "width": 2048,
+      "height": 1365,
+      "aspectRatio": 1.500366,
+      "sha256": "d642f06deaa5efc21ac2bc7a0c0c597bc4e78c04bf590fdbddee4307b27a6d0c",
+      "perceptualHash": "3951573370f0eccc",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/healthcare-editorial.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/healthcare-editorial.jpg",
+      "format": "jpeg",
+      "bytes": 273474,
+      "width": 1800,
+      "height": 1200,
+      "aspectRatio": 1.5,
+      "sha256": "f0478456bc253c1c9313faa36a011075327c253f94b56e26f2dc32df0aa4d614",
+      "perceptualHash": "7b3e32371bc9a18f",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-249",
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/healthcare.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/healthcare.jpg",
+      "format": "jpeg",
+      "bytes": 401275,
+      "width": 2048,
+      "height": 1365,
+      "aspectRatio": 1.500366,
+      "sha256": "d7874b38e5c1ee464026b611f461c34620969d870ba21ce39d1096700078c453",
+      "perceptualHash": "7b1e32371bc9a18f",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-249",
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/hela.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/hela.jpg",
+      "format": "jpeg",
+      "bytes": 636622,
+      "width": 1280,
+      "height": 960,
+      "aspectRatio": 1.333333,
+      "sha256": "6d9bf04597b7576bddd226a0a1592b123c7c1f0c92092418b40e6781e5c11f20",
+      "perceptualHash": "5414b51d9713452a",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/laboratory.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/laboratory.jpg",
+      "format": "jpeg",
+      "bytes": 323263,
+      "width": 2048,
+      "height": 1367,
+      "aspectRatio": 1.498171,
+      "sha256": "a24a270b4fa58a41e754ad8f98e290396df88f9291e0e21ac0abfec02aa5861b",
+      "perceptualHash": "b331a16969391232",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85 ; https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 2,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/pillars.png",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/pillars.png",
+      "format": "png",
+      "bytes": 4601523,
+      "width": 1039,
+      "height": 1800,
+      "aspectRatio": 0.577222,
+      "sha256": "3fd3d48657fe4b451ad627dfac09f76a6aa55170e9aa9afb11da15e0b1a93f07",
+      "perceptualHash": "c951cf0f1f9cee6b",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/port-editorial.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/port-editorial.jpg",
+      "format": "jpeg",
+      "bytes": 679205,
+      "width": 1800,
+      "height": 1415,
+      "aspectRatio": 1.272085,
+      "sha256": "0dcf568859c09aac8099654b911c9b2259d49f28b586f0049c396323d97823b4",
+      "perceptualHash": "1f7ffe21d8b6be9a",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-250",
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/port.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/port.jpg",
+      "format": "jpeg",
+      "bytes": 1004520,
+      "width": 2048,
+      "height": 1610,
+      "aspectRatio": 1.27205,
+      "sha256": "6713e85ec7fb0c3fad80b8e3bb27f46d8d30dc2cf3ef5874ac57179561192176",
+      "perceptualHash": "3f7ffe21d8b6be9a",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": "visual-candidate-250",
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+    },
+    {
+      "path": "src/content/original-v10-v13-owner-media/quantum-refrigerator.jpg",
+      "canonicalDeliveryPath": "src/content/original-v10-v13-owner-media/quantum-refrigerator.jpg",
+      "format": "jpeg",
+      "bytes": 396281,
+      "width": 960,
+      "height": 1280,
+      "aspectRatio": 0.75,
+      "sha256": "df94eccf7fd90c1ee88ad09325158a92c6c1250828b27ae73425064f8da0d670",
+      "perceptualHash": "c6e56d28f9763625",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "Owner-uploaded review rendition; reference: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+      "licence": "Independent publication rights pending",
+      "reviewStatus": "owner-uploaded-bytes-verified; independent rights and production approval pending",
+      "technicalStatus": "checksum-verified-review-source",
+      "provenanceRecord": "src/content/original-v10-v13-owner-media.json",
+      "semanticPurpose": "Original V10/V13 photographic source master, review only",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/original-v10-v13-owner-media.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     }
   ]
 }
