@@ -29,3 +29,22 @@ export function evaluateWorkspaceReference(slug,values,mode){
   default:return null;
  }
 }
+
+const canonicalSlugs = Object.freeze(["medicine-search","medicine-overview","identity","evidence","observed-market","geography","market-structure","forecasts","signals","medicine-tape","supply-intelligence","regulatory-intelligence","pricing-reimbursement","tender-intelligence","portfolio","biotech-intelligence","capital-intelligence","decision-workspace","watchlists","alerts","reports","private-commercial"]);
+// One complete bounded synthetic snapshot; no live service or decision authority.
+export function evaluateWorkspaceBatch(entries, mode) {
+ if (mode !== "synthetic-offline" || !Array.isArray(entries) || entries.length !== canonicalSlugs.length) return null;
+ const bySlug = new Map();
+ for (const entry of entries) {
+  if (!entry || typeof entry !== "object" || !canonicalSlugs.includes(entry.slug) || bySlug.has(entry.slug) ||
+      !Array.isArray(entry.values) || entry.values.length !== 3) return null;
+  bySlug.set(entry.slug, Array.from(entry.values));
+ }
+ const modules = canonicalSlugs.map(slug => {
+  const value = evaluateWorkspaceReference(slug, bySlug.get(slug), mode);
+  return Object.freeze({slug, value, status: value === null ? "rejected" : "evaluated"});
+ });
+ return Object.freeze({mode:"synthetic-offline", productionAccepted:false, decisionAuthority:false,
+  evaluated:modules.filter(m=>m.status==="evaluated").length,
+  rejected:modules.filter(m=>m.status==="rejected").length, modules:Object.freeze(modules)});
+}
