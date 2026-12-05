@@ -19,6 +19,8 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 
+import { oncologyReviewMediaExclusions } from "./lib/oncology-review-media-exclusions.mjs";
+
 const root = resolve(process.cwd());
 const output = resolve(process.argv[2] || "_site");
 const originalDesignReview = process.argv.includes("--original-design-review");
@@ -150,6 +152,10 @@ const forbiddenPublicMarkers = [
   "data-enterprise-module"
 ];
 
+const oncologyReviewPaths = oncologyReviewMediaExclusions(
+  JSON.parse(readFileSync(join(root, "src/content/oncology-v3/media-register.json"), "utf8"))
+);
+
 function copyDirectory(source, destination) {
   cpSync(source, destination, {
     recursive: true,
@@ -158,7 +164,8 @@ function copyDirectory(source, destination) {
     force: true,
     filter(path) {
       const name = basename(path);
-      return name !== ".DS_Store" && name !== "Thumbs.db";
+      const publicPath = relative(root, path).replaceAll("\\", "/");
+      return name !== ".DS_Store" && name !== "Thumbs.db" && !oncologyReviewPaths.has(publicPath);
     }
   });
 }
@@ -545,6 +552,9 @@ console.log("ChatGPT UK discovery feed:", chatGptStatus.published
        throw new Error("Original design public delivery image exceeds 800 KB: " + relative(output, file));
      }
    }
+ }
+ for (const file of oncologyReviewPaths) {
+   if (existsSync(join(output, file))) throw new Error("Review-only Oncology photo entered the Pages artifact");
  }
  const stagedFiles = walk(output);
 if (!stagedFiles.length) throw new Error("Pages artifact contains no files.");

@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { spawnSync } from "node:child_process";
 import { platformModes, getPlatformCapabilities, resolvePlatformMode } from "../src/core/platform-mode.mjs";
 
+import { oncologyReviewMediaExclusions } from "./lib/oncology-review-media-exclusions.mjs";
+
 const output = ".pages-test";
 const protectedDashboard = "_secure/portal/dashboard/index.html";
 
@@ -75,6 +77,12 @@ try {
     assert.equal(existsSync(`${output}/portal/change-password`), false, "Protected route must not enter Pages output");
     assert.equal(existsSync(`${output}/admin`), false);
     assert.equal(existsSync(`${output}/employee`), false);
+    const oncologyRegister = JSON.parse(read("src/content/oncology-v3/media-register.json"));
+    for (const source of oncologyReviewMediaExclusions(oncologyRegister)) {
+      assert.equal(existsSync(source), true, "Keep the source file in the checkout for independent review");
+      assert.equal(existsSync(`${output}/${source}`), false, "Review-only Oncology photo must not enter the public artifact");
+    }
+    assert.equal(existsSync(`${output}/oncology/index.html`), true, "Do not exclude the public Oncology route");
   } finally {
     rmSync("portal/change-password", { recursive: true, force: true });
   }
