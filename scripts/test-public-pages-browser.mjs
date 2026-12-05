@@ -297,6 +297,42 @@ for (const [engineName, browserType] of engines) {
             await page.locator("main").waitFor({ state: "visible", timeout: 15_000 });
             await dismissConsent(page);
             await materialiseLazyMedia(page);
+
+            if (route.name === "home") {
+              assert.equal(await page.locator("[data-v10-labs] [data-lab]").count(),3);
+              const lab=page.locator('[data-v10-labs] [data-lab="allocation"]');
+              assert.equal(await lab.locator("[data-value]").textContent(),"£660");
+              await lab.locator('[data-field="budget"]').fill("100");
+              assert.equal(await lab.locator("[data-state]").textContent(),"Infeasible");
+              await lab.locator('[data-field="budget"]').fill("900");
+              const interval=page.locator('[data-v10-labs] [data-lab="interval"]'),before=await interval.locator("[data-detail]").textContent();
+              await interval.locator("select").selectOption("80");
+              assert.notEqual(await interval.locator("[data-detail]").textContent(),before);
+              await interval.locator("select").selectOption("95");
+              const evidence=page.locator('[data-v10-labs] [data-lab="evidence"]');
+              await evidence.locator("select").selectOption("missing");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"—");
+              await evidence.locator("select").selectOption("observed");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"0 packs");
+            }
+            if (route.name === "technology") {
+              assert.equal(await page.locator("[data-v13-labs] [data-lab]").count(),3);
+              const inventory=page.locator('[data-v13-labs] [data-lab="inventory"]');
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              await inventory.locator('[data-field="budget"]').fill("0");
+              assert.equal(await inventory.locator("[data-state]").textContent(),"No solution");
+              await inventory.locator("[data-reset]").click();
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              const models=page.locator('[data-v13-labs] [data-lab="models"]'),previous=await models.locator("[data-detail]").textContent();
+              await models.locator("select").selectOption("ses");
+              assert.notEqual(await models.locator("[data-detail]").textContent(),previous);
+              await models.locator("select").selectOption("last");
+              const quality=page.locator('[data-v13-labs] [data-lab="quality"]');
+              await quality.locator("[data-run]").click();
+              assert.equal(await quality.locator("[data-value]").textContent(),"155 packs");
+              assert.match(await quality.locator("[data-detail]").textContent(),/1 duplicate · 3 quarantined · 1 missing/);
+              await quality.locator("[data-reset]").click();
+            }
             if (route.path === "/products/nutraxin/") {
               const label = engineName + " " + viewport.name + " Nutraxin catalogue";
               await page.waitForFunction(() => {
