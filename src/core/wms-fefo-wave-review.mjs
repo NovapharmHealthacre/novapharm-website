@@ -133,12 +133,15 @@ export function reviewFefoWaveCandidates({
 
   const queue = [...orderLines].sort((a,b) =>
     (a.priority === "urgent" ? 0 : 1) - (b.priority === "urgent" ? 0 : 1) ||
-    a.dueAt.localeCompare(b.dueAt) || a.orderId.localeCompare(b.orderId) ||
+    // Valid UTC strings may use different fractional precision for the same instant.
+    Date.parse(a.dueAt) - Date.parse(b.dueAt) || a.orderId.localeCompare(b.orderId) ||
     a.lineId.localeCompare(b.lineId));
   const picks = [], shortfalls = [];
   const today = dateOnlyEpoch(asOf.slice(0,10));
   for (const line of queue) {
-    const shelfLimit = today + line.minRemainingShelfLifeDays * 86400000;
+    // Preserve contracted remaining shelf life through the due date, not just review day.
+    // Overdue demand must still meet the current review-day minimum.
+    const shelfLimit = Math.max(today,dateOnlyEpoch(line.dueAt.slice(0,10))) + line.minRemainingShelfLifeDays * 86400000;
     let remaining = line.requestedUnits;
     for (const lot of candidates) {
       if (remaining === 0) break;
