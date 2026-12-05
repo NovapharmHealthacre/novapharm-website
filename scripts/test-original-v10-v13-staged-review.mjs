@@ -6,7 +6,8 @@ import {resolve,join,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
 
 const root=resolve(process.argv[2]);
-const artifacts=resolve("artifacts/original-design/staged-canonical");
+const productionPreview=process.argv.includes("--production-preview");
+const artifacts=resolve("artifacts/original-design/"+(productionPreview?"production-shaped":"staged-canonical"));
 await mkdir(artifacts,{recursive:true});
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".svg":"image/svg+xml",".woff2":"font/woff2",".ico":"image/x-icon"};
 const server=createServer(async(req,res)=>{
@@ -41,10 +42,10 @@ try{
       page.on("pageerror",e=>errors.push(e.message));
       const response=await page.goto(origin+route,{waitUntil:"load"});
       assert.equal(response.status(),200);
-      assert.equal(await page.locator("body").getAttribute("data-original-design-review"),id);
+      assert.equal(await page.locator("body").getAttribute(productionPreview?"data-original-design-release":"data-original-design-review"),id);
       assert.equal(await page.locator("main > section").count(),sections);
       assert.ok(await page.locator(hero).isVisible());
-      assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),"noindex, nofollow");
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),productionPreview?"index, follow, max-snippet:-1, max-image-preview:large":"noindex, nofollow");
       const reject=page.locator('[data-consent-action="reject"]:visible').first();
       if(await reject.count())await reject.click();
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("np_cookie_consent")).categories.analytics),false);
@@ -54,6 +55,12 @@ try{
       assert.ok(await page.locator('[data-original-services] a[href="/products/nutraxin/bag/"]').count());
       assert.ok(await page.locator('[data-original-services] a[href="https://intelligence.novapharmhealthcare.com/"]').count());
       await page.locator("#tabecon").click();await page.locator("#cost").fill("1000");await page.locator("#effect").fill("0.2");await page.locator("#threshold").fill("20000");assert.ok((await page.locator("#nmb").innerText()).trim());
+      if(productionPreview){
+       assert.ok(await page.locator("header").count()===1);
+       assert.ok(await page.locator("header a[href=\"https://portal.novapharmhealthcare.com/\"]").count()||id==="intelligence-v13");
+       if(id==="homepage-v10")assert.ok(await page.locator('#distribution a[href="/distribution/"]').isVisible());
+       else assert.ok(await page.locator('[data-original-services] a[href="/technology/legacy/#intelligence-workspace-directory"]').isVisible());
+      }
       if(id==="intelligence-v13"){
        for(const i of [0,1,2,3]){await page.locator('[data-plan12="'+i+'"]').click();assert.equal(await page.locator("#plandetail12 a.under").getAttribute("href"),"#original-plan-"+i);}
        assert.equal(await page.locator("#original-plan-1 a").getAttribute("href"),"https://buy.stripe.com/00waEQ1gQ1Lr2x87aIdby00");
