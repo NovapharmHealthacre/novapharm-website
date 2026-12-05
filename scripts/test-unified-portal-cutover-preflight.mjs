@@ -40,7 +40,10 @@ const valid=()=>({
   rollback:{
     originalMappingRecorded:true,rollbackDrillPassed:true,operatorAssigned:true
   },
-  financeDecision:approved("finance-approval-001"),
+  financeDecision:{...approved("finance-approval-001"),
+    costEvidenceIndependentlyVerified:true,currency:"USD",
+    grossIncrementalMonthlyMinor:0,grossIncrementalOneTimeMinor:0,
+    excludesCredits:true,costEvidenceId:"cost-evidence-001"},
   securityDecision:approved("security-approval-001"),
   ownerChangeDecision:approved("owner-approval-001"),
   medicineDataAdmissionEnabled:false,customerBillingEnabled:false,
@@ -135,4 +138,30 @@ test("separately unapproved medicine, vendor and billing launches deny cutover",
   for(const field of ["medicineDataAdmissionEnabled","nativeVendorConnectionsEnabled","customerBillingEnabled"]){
     blocked(p=>{p[field]=true;},"prohibited_data_vendor_or_billing_activation");
   }
+});
+
+test("zero gross incremental cost requires a separate evidenced cost record, not credits",()=>{
+  for(const [key,value] of [
+    ["grossIncrementalMonthlyMinor",1],["grossIncrementalOneTimeMinor",1],
+    ["grossIncrementalMonthlyMinor","0"],["grossIncrementalOneTimeMinor",null],
+    ["excludesCredits",false],["costEvidenceIndependentlyVerified",false],
+    ["currency","unknown"],["costEvidenceId",""]
+  ]) blocked(p=>{p.financeDecision[key]=value;},"zero_incremental_cost_evidence_missing");
+  blocked(p=>{p.financeDecision=approved("finance-approval-001");},"zero_incremental_cost_evidence_missing");
+});
+test("legacy API identities must be present and distinct before dedicated ingress can be assessed",()=>{
+  blocked(p=>{delete p.stagingNutraxinApiId;},"missing_independent_authenticated_ingress");
+  blocked(p=>{delete p.intelligenceApiId;},"missing_independent_authenticated_ingress");
+  blocked(p=>{p.intelligenceApiId=p.stagingNutraxinApiId;},"missing_independent_authenticated_ingress");
+});
+
+test("incomplete or non-callback entries cannot pass identity evidence review",()=>{
+  for(const value of ["https://","https:///","https://portal.novapharmhealthcare.com/callback#section",
+    "https://operator@example.com/auth/callback","https://example.com/auth/callback "]) {
+    blocked(p=>{p.identity.approvedCallbackUrls.push(value);},"portal_domain_identity_not_accepted");
+  }
+  const validPacket=cloned();
+  validPacket.identity.approvedCallbackUrls.push("https://intelligence.novapharmhealthcare.com/auth/callback");
+  assert.equal(assess(validPacket).evidenceComplete,true);
+  assert.equal(assess(validPacket).deploymentAuthorised,false);
 });

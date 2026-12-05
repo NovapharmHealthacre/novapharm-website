@@ -5,6 +5,7 @@ import { createServer, type Server } from "node:http";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type BrowserType, chromium, webkit } from "playwright";
+import { captureStatusScreenshot } from "./screenshot-retry";
 
 const origin = "http://127.0.0.1:4304";
 const fixtureOrigin = "http://127.0.0.1:4305";
@@ -132,7 +133,9 @@ async function runEngine(name: string, browserType: BrowserType, scenario: Scena
       assert.deepEqual(errors, []);
       const directory = path.join(artifactRoot, "screenshots", scenario.name, name, viewport.name);
       await fs.mkdir(directory, { recursive: true });
-      await page.screenshot({ path: path.join(directory, "status.png"), fullPage: true, animations: "disabled" });
+      await captureStatusScreenshot(() => page.screenshot({
+        path: path.join(directory, "status.png"), fullPage: true, animations: "disabled", timeout: 20_000,
+      }));
       screenshots += 1;
       if (["desktop-1440", "mobile-390"].includes(viewport.name)) {
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
