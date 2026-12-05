@@ -1091,6 +1091,21 @@
             "sha256": "41905eb3f89de0dca3085d1e7561f2ba4d7f34f53ae9e2e4288bc47dd41c3b91"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-20-colorectal-cancer-candidate.webp",
+          "gitBlob": "3458c4f583aac12ecbce2df2870576c0441508c0",
+          "sha256": "83a1eefc4e42a460e016af1bb6576f2955da4d971658671c5422eddee499b2d7",
+          "bytes": 148704,
+          "width": 1920,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Purple_cells.jpg",
+          "credit": "Yves Pommier and Rozenn Josse / NCI",
+          "licenceEvidence": "NIH public-domain designation and Public Domain Mark 1.0; independent scientific and media acceptance pending.",
+          "proposedAlt": "Fluorescence micrograph of human colorectal cancer cells in a research experiment",
+          "proposedCaption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
+          "scope": "Review candidate only; not approved for publication."
         }
       }
     },

@@ -724,6 +724,21 @@
       "caption": "Representative radiopharmaceutical package tracking at GE Healthcare, Amersham, 2011. Photo: Dean Calma / IAEA Imagebank; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Owner-supplied resized derivative converted to WebP; adapted image licensed CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg. No NovaPharm facility or endorsement implied.",
       "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
       "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
+    },
+    {
+      "path": "assets/media/oncology/slot-20-colorectal-cancer-candidate.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Purple_cells.jpg",
+      "licence": "NIH public-domain designation and Public Domain Mark 1.0; independent scientific and media acceptance pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1920",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Fluorescence micrograph of human colorectal cancer cells in a research experiment",
+      "caption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "Owner approved; independent acceptance pending."
     }
   ],
   "missingApprovedAssets": [
