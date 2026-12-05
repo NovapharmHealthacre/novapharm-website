@@ -21,7 +21,7 @@
     },
     "exactDuplicateGroups": 65,
     "perceptualDuplicateCandidateGroups": 247,
-    "overPublicDeliveryFileCeiling": 0,
+    "overPublicDeliveryFileCeiling": 1,
     "lcpRelevantAssets": 194
   },
   "assets": [
