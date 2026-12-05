@@ -41,7 +41,11 @@ export function verifyOriginalHtml(html,id,sourceSha){
  assert.doesNotMatch(html,/<img\b[^>]*\bsrc=["']https?:\/\//i);
  assert.doesNotMatch(html,/\s(?:on[a-z]+|style)\s*=/i);
  assert.ok(html.includes("form-action 'none'")&&html.includes("object-src 'none'"));
- assert.ok(html.includes("connect-src 'none'"));
+ const ga=html.includes('<meta name="novapharm-ga4-id" content="G-897L1VS8BX">');
+ if(ga){
+  assert.ok(html.includes('src="/assets/js/consent-analytics.js"'));
+  assert.ok(html.includes("connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"));
+ }else assert.ok(html.includes("connect-src 'none'"));
  if(home){
   assert.ok(html.includes('id="nav"')&&html.includes('href="#distribution"'));
   assert.ok(html.includes('href="/distribution/"')||html.includes('href="https://novapharmhealthcare.com/distribution/"'));
@@ -58,8 +62,8 @@ function files(root,prefix){
 }
 export function receipt(root,sourceSha){
  assert.match(sourceSha,sha40);
- const list=[...paths,...files(root,"assets/original-design"),"assets/js/cookie-consent.js","assets/js/rtl-localization.js","assets/css/rtl-localization.css"].sort();
- const records=list.map(path=>{const bytes=readFileSync(join(root,path));if(path.includes("/photos/"))assert.ok(bytes.length<=800000);return {path,bytes:bytes.length,sha256:hash(bytes)};});
+ const list=[...paths,...files(root,"assets/original-design"),"assets/js/cookie-consent.js","assets/js/consent-analytics.js","assets/js/rtl-localization.js","assets/css/rtl-localization.css"].sort();
+ const records=list.map(path=>{const bytes=readFileSync(join(root,path));if(/\/(photos|embedded)\//.test(path))assert.ok(bytes.length<=800000);return {path,bytes:bytes.length,sha256:hash(bytes)};});
  for(const [i,path] of paths.entries())verifyOriginalHtml(readFileSync(join(root,path),"utf8"),i?"intelligence-v13":"homepage-v10",sourceSha);
  assert.equal(records.filter(x=>x.path.includes("/photos/")).length,13);
  const data={schema:"novapharm.original-design.exact-artifact.v1",sourceSha,scope:["/","/technology/"],records};
@@ -112,5 +116,22 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  if(mode==="--authorize")verifyAuthority(arg,sha);
  else if(mode==="--artifact"){
   const data=receipt(resolve(arg),sha);assert.equal(data.digest,process.env.ORIGINAL_DESIGN_DIGEST);console.log(JSON.stringify(data));
+ }else if(mode==="--live"){
+  assert.match(arg,sha40);assert.match(sha,sha64);
+  const data=JSON.parse(process.env.ORIGINAL_DESIGN_RECEIPT||"null");
+  assert.equal(data.sourceSha,arg);assert.equal(data.digest,sha);
+  const {digest,...unsigned}=data;assert.equal(hash(JSON.stringify(unsigned)),digest);
+  assert.deepEqual(data.scope,["/","/technology/"]);
+  assert.equal(data.records.filter(x=>x.path.includes("/photos/")).length,13);
+  for(const record of data.records){
+   assert.ok(paths.includes(record.path)||/^assets\/original-design\/(?:[a-z0-9-]+\.(?:css|js)|photos\/[a-f0-9]{24}\.(?:jpg|png|webp|avif)|embedded\/[a-f0-9]{64}\.(?:jpg|png))$/.test(record.path)||["assets/js/cookie-consent.js","assets/js/consent-analytics.js","assets/js/rtl-localization.js","assets/css/rtl-localization.css"].includes(record.path));
+   const route=record.path.endsWith("index.html")?record.path.slice(0,-10):record.path;
+   const response=await fetch(origin+"/"+route+"?original-release="+arg,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(20000)});
+   assert.equal(response.status,200,route);
+   const bytes=Buffer.from(await response.arrayBuffer());
+   assert.equal(bytes.length,record.bytes,route);assert.equal(hash(bytes),record.sha256,route);
+   if(paths.includes(record.path))verifyOriginalHtml(bytes.toString("utf8"),record.path==="index.html"?"homepage-v10":"intelligence-v13",arg);
+  }
+  console.log("Exact original-design canonical and delivery bytes verified live");
  }else throw Error("Explicit authority or artifact mode required");
 }
