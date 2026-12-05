@@ -8,6 +8,8 @@ on:
       - 'src/content/homepage-v10/**'
       - 'src/content/intelligence-v13/**'
       - 'src/content/approved-v10-v13.json'
+      - 'src/content/original-v10-v13-owner-media.json'
+      - 'src/content/original-v10-v13-owner-media/**'
   workflow_dispatch:
 permissions:
   contents: read

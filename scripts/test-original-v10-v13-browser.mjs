@@ -41,8 +41,29 @@ for(const [url,asset] of Object.entries(report.sourceMap)){
  }else assert.ok(reviewedPhotoUrls.has(url),"Unreviewed photo URL: "+url);
 }
 assert.deepEqual(Object.keys(report.sourceMap).sort(),mediaAudit.remote.map(x=>x.source).sort());
+const ownerManifest=JSON.parse(await readFile(join(root,"src/content/original-v10-v13-owner-media.json"),"utf8"));
+assert.equal(ownerManifest.reviewOnly,true);
+assert.equal(ownerManifest.independentRightsApproved,false);
+assert.deepEqual(ownerManifest.records.map(x=>x.url).sort(),[...reviewedPhotoUrls].sort());
+const ownerMedia=new Map(ownerManifest.records.map(x=>[x.url,x]));
 await Promise.all([...reviewedPhotoUrls].map(async url=>{
- const asset=report.sourceMap[url];
+ const asset=report.sourceMap[url],owner=ownerMedia.get(url);
+ assert.match(owner.path,/^src\/content\/original-v10-v13-owner-media\/[a-z-]+\.(jpg|png)$/);
+ let supplied;
+ try{supplied=await readFile(join(root,owner.path));}catch(error){if(error.code!=="ENOENT")throw error;}
+ if(supplied){
+  assert.equal(supplied.length,owner.bytes,"Owner media byte length mismatch: "+owner.path);
+  assert.equal(sha256(supplied),owner.sha256,"Owner media hash mismatch: "+owner.path);
+  const meta=await sharp(supplied,{limitInputPixels:40000000}).metadata();
+  const ext=extname(owner.path);
+  assert.equal(meta.format,ext===".png"?"png":"jpeg");
+  assert.equal(meta.width,owner.width);assert.equal(meta.height,owner.height);
+  const name=owner.sha256+ext,sourceFile=join(photoDir,name);
+  await writeFile(sourceFile,supplied);
+  Object.assign(asset,{sourceFile,status:"owner-uploaded-bytes-verified-for-review",hash:owner.sha256});
+  acquisition.push({url,sha256:owner.sha256,bytes:owner.bytes,mime:ext===".png"?"image/png":"image/jpeg",width:meta.width,height:meta.height,artifact:"review-photo-bytes/"+name,ownerByteMatch:true,reusedRendition:owner.reusedRendition,remoteByteEquivalenceEstablished:false,independentRightsApproved:false});
+  return;
+ }
  try{
   const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(25000),headers:{"User-Agent":"NovaPharm-design-review/1.0 (https://novapharmhealthcare.com/contact/)","Accept":"image/jpeg,image/png,image/webp,image/avif"}});
   assert.ok(response.ok,"HTTP "+response.status);
@@ -59,16 +80,16 @@ await Promise.all([...reviewedPhotoUrls].map(async url=>{
   assert.ok(meta.format===({jpg:"jpeg",png:"png",webp:"webp",avif:"heif"}[ext]),"Image signature differs from MIME");
   const name=hash+"."+ext,sourceFile=join(photoDir,name);
   await writeFile(sourceFile,bytes);
-  Object.assign(asset,{sourceFile,status:"exact-reference-rendition-acquired-for-review",hash});
-  acquisition.push({url,sha256:hash,bytes:size,mime,width:meta.width,height:meta.height,artifact:"review-photo-bytes/"+name,independentRightsApproved:false});
- }catch(error){acquisition.push({url,error:String(error.message||error),independentRightsApproved:false});}
+  Object.assign(asset,{sourceFile,status:hash===owner.sha256?"remote-bytes-match-owner-upload":"remote-reference-acquired-owner-bytes-not-verified",hash});
+  acquisition.push({url,sha256:hash,bytes:size,mime,width:meta.width,height:meta.height,artifact:"review-photo-bytes/"+name,ownerByteMatch:hash===owner.sha256,ownerFileMissing:true,reusedRendition:owner.reusedRendition,independentRightsApproved:false});
+ }catch(error){acquisition.push({url,error:String(error.message||error),ownerFileMissing:true,ownerByteMatch:false,independentRightsApproved:false});}
 }));
 acquisition.sort((a,b)=>a.url.localeCompare(b.url));
 for(const r of report.reports){
  for(const photo of r.photoRecords){const asset=report.sourceMap[photo.url];photo.status=asset.status;photo.sha256=asset.hash;}
  r.unresolvedPhotoCount=r.photoRecords.filter(f=>!f.sha256).length;
 }
-await writeFile(join(artifacts,"photo-acquisition.json"),JSON.stringify({acquisition,releaseReady:false,independentRightsApproved:false},null,2));
+await writeFile(join(artifacts,"photo-acquisition.json"),JSON.stringify({acquisition,ownerMediaReady:acquisition.every(x=>x.ownerByteMatch===true),releaseReady:false,independentRightsApproved:false},null,2));
 
 const fileByPath=new Map(Object.values(report.sourceMap).map(x=>[x.path,x]));
 const server=createServer(async(req,res)=>{
@@ -173,6 +194,6 @@ try{
   }finally{await browser.close();}
  }
 }finally{server.close();}
-await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact original versus source-driven candidate, acquired renditions decoded in both browsers; unavailable photos explicitly excluded; independent rights and live production acceptance pending",photoAcquisition:acquisition,independentRightsApproved:false,reports:report.reports,results,failures},null,2));
+await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact original versus source-driven candidate, owner-supplied or acquired renditions decoded in both browsers; owner hash match reported separately; unavailable photos explicitly excluded; independent rights and live production acceptance pending",photoAcquisition:acquisition,independentRightsApproved:false,reports:report.reports,results,failures},null,2));
 if(failures.length)throw Error(failures.join("\n"));
-console.log(JSON.stringify({message:"Original-source layout and interaction comparisons passed",externalPhotoRenditionsAcquired:acquisition.filter(x=>x.sha256).length,externalPhotoRenditionsMissing:acquisition.filter(x=>!x.sha256).length,independentRightsApproved:false,releaseReady:false}));
+console.log(JSON.stringify({message:"Original-source layout and interaction comparisons passed",externalPhotoRenditionsAcquired:acquisition.filter(x=>x.sha256).length,externalPhotoRenditionsMissing:acquisition.filter(x=>!x.sha256).length,ownerMatchedPlacements:acquisition.filter(x=>x.ownerByteMatch===true).length,independentRightsApproved:false,releaseReady:false}));
