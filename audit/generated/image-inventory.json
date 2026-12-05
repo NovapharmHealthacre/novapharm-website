@@ -16275,7 +16275,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_OVER_800_KB"
     },
     {
       "path": "assets/media/oncology/solid-tumours.jpg",
