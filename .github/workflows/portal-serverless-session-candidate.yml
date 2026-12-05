@@ -1,0 +1,20 @@
+name: Isolated portal serverless session candidate
+on:
+  pull_request:
+    paths:
+      - 'apps/portal-serverless-session-candidate/**'
+      - 'infra/aws/portal-serverless-session-candidate.json'
+      - '.github/workflows/portal-serverless-session-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  offline-security-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Test isolated candidate without credentials or cloud calls
+        env:
+          CANDIDATE_ENABLED: 'false'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s apps/portal-serverless-session-candidate -p 'test_*.py' -v
