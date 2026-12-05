@@ -12,6 +12,12 @@ assert.equal((candidate.body.match(/<button\b[^>]*data-tab=/g)||[]).length,4);
 assert.doesNotMatch(candidate.body,/\s(?:src|data-fallback)="https?:\/\/|\sstyle="|<script\b/i);
 assert.match(candidate.body,/novapharm-intelligence-logo-reverse.svg/);
 assert.match(candidate.body,/id="scope-boundary"/);
+// Preserve published legacy fragments and the archived top target in both renderers.
+const ids=[...candidate.body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+for(const id of ["top","oncology-focus","scope-boundary","approach","evidence","programmes","governance","oncology-faqs","oncology-enquiry","continuity-architecture","product-readiness","formulation-navigator"])assert.equal(ids.filter(value=>value===id).length,1,"Missing or duplicate migration target: "+id);
+assert.equal(new Set(ids).size,ids.length,"Duplicate candidate IDs");
+for(const [,target] of candidate.body.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(target),"Unresolved candidate fragment: "+target);
+assert.match(candidate.body,/href="\/contact\/\?enquiry=Oncology%20%26%20specialist%20medicines"/);
 assert.ok(candidate.js.includes("['Stomach',4.7]"));
 assert.ok(!candidate.js.includes("['Stomach',4.8]"));
 assert.ok(candidate.js.includes("https://doi.org/10.3322/caac.70090"));

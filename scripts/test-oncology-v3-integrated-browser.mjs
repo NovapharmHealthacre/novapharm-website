@@ -10,6 +10,13 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    await page.goto("http://127.0.0.1:4310/artifacts/oncology-v3/integrated.html");
    const root=page.locator(".npoc-v3");await root.waitFor();
    assert.equal(await root.locator("[data-group]").count(),28);
+   for(const id of ["top","oncology-focus","scope-boundary","approach","evidence","programmes","governance","oncology-faqs","oncology-enquiry","continuity-architecture","product-readiness","formulation-navigator"]){
+    assert.equal(await root.locator('[id="'+id+'"]').count(),1,"Missing or duplicate fragment: "+id);
+   }
+   assert.equal(await root.locator("#oncology-faqs details details").count(),6);
+   assert.equal(await root.locator('a[href="/contact/?enquiry=Oncology%20%26%20specialist%20medicines"]').count(),1);
+   const fragments=await root.locator('a[href^="#"]').evaluateAll(links=>links.map(link=>link.getAttribute("href").slice(1)));
+   for(const fragment of fragments)assert.equal(await root.locator('[id="'+fragment+'"]').count(),1,"Unresolved internal link: "+fragment);
    for(const card of await root.locator("[data-group]").all()){
     await card.click();await root.locator("dialog[open]").waitFor();
     assert.ok(await root.locator("#detailTitle").textContent());

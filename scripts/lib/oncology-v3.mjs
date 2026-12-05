@@ -40,7 +40,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  const dialog=source.match(/<dialog[\s\S]*?<\/dialog>/)?.[0];
  assert.ok(main&&sub&&dialog,"Approved source structure missing");
  const faq = '<section class="wrap v3-faq" id="oncology-faqs" aria-label="Operating boundaries"><details><summary>Operating boundaries and common questions</summary>'+oncologyContent.faqs.map(([question,answer])=>'<details><summary>'+esc(question)+'</summary><p>'+esc(answer)+'</p></details>').join("")+'</details></section>';
- let body=sub+main.replace('<section class="closing" id="partner">',faq+'<section class="closing" id="partner">')+dialog;
+ let body='<span id="top" class="v3-anchor" aria-hidden="true"></span>'+sub+main.replace('<section class="closing" id="partner">',faq+'<section class="closing" id="partner">')+dialog;
  body=body.replace(/<img\b[^>]*>/g,tag=>{
   if(tag.includes('alt="NovaPharm Intelligence"'))return '<img alt="NovaPharm Intelligence" class="intellogo" src="'+esc(brand.intelligence.darkSurfaceVector)+'"/>';
   return tag.replace(/\b(src|data-fallback)="(https:\/\/[^"]+)"/g,(_,attr,url)=>{
@@ -50,6 +50,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  body=body.replace(/href="https:\/\/novapharmhealthcare\.com\/([^"]*)"/g,'href="/$1"')
  .replace('href="/contact/">Explore qualified collaboration','href="/contact/?enquiry=Oncology%20%26%20specialist%20medicines">Explore qualified collaboration')
  .replace('<section class="soft program">','<section class="soft program" id="programmes">')
+ .replace('<section class="soft landscape" id="landscape">','<section class="soft landscape" id="landscape"><span id="oncology-focus" class="v3-anchor" aria-hidden="true"></span>')
  .replace('<section class="wrap purpose" id="purpose">','<section class="wrap purpose" id="purpose"><span id="approach" class="v3-anchor" aria-hidden="true"></span>')
  .replace('<section class="wrap" id="quality">','<section class="wrap" id="quality"><span id="evidence" class="v3-anchor" aria-hidden="true"></span><span id="governance" class="v3-anchor" aria-hidden="true"></span><span id="continuity-architecture" class="v3-anchor" aria-hidden="true"></span>')
  .replace('<section class="soft program" id="programmes">','<section class="soft program" id="programmes"><span id="product-readiness" class="v3-anchor" aria-hidden="true"></span><span id="formulation-navigator" class="v3-anchor" aria-hidden="true"></span>')
