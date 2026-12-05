@@ -679,6 +679,8 @@ for (const relativePath of mediaFiles) {
     perceptualDuplicateCandidateGroup: null,
     budgetReview: relativePath.startsWith("audit/evidence/")
       ? "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
+      : originalMediaByPath.has(relativePath)
+        ? "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
       : relativePath.startsWith("creative-assets/brand/novapharm-logo-asset-pack/") || relativePath.startsWith("creative-assets/brand/pharmascope-logo-asset-pack/") || relativePath.startsWith("creative-assets/leadership/approved-")
         ? "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
       : info.size > 800_000
