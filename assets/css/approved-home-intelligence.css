@@ -24,7 +24,7 @@ body:has(#hero-sequence) .terminal-stage .window{box-shadow:0 12px 50px #1220441
 /* PANDORA public research demonstrations: scoped, local assets only. */
 .npx-labs{display:grid;gap:24px;width:min(1120px,calc(100% - 40px));margin:40px auto;color:#0b0b0e;text-align:left;box-sizing:border-box}
 .npx-labs .npx-lab{display:block;background:#fff;color:#0b0b0e;border:1px solid #dedcd5;border-radius:12px;padding:clamp(18px,3vw,36px);min-width:0}
-.npx-labs .npx-lab h3{color:#0b0b0e;font-size:clamp(22px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.035em;margin:10px 0}
+.npx-labs .npx-lab h3{color:#0b0b0e;font-size:clamp(22px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:normal;margin:10px 0}
 .npx-labs .npx-lab p{color:#41474d;line-height:1.5;font-size:16px;overflow-wrap:anywhere}
 .npx-labs .npx-lab .npx-kicker{color:#2546d8;font-size:12px;font-weight:600}
 .npx-lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin:24px 0}
@@ -38,3 +38,9 @@ body:has(#hero-sequence) .terminal-stage .window{box-shadow:0 12px 50px #1220441
 .npx-lab-result strong{color:#0b0b0e;font-size:clamp(26px,4vw,48px);line-height:1.15;font-weight:600;overflow-wrap:anywhere}
 .npx-labs .npx-lab .npx-boundary{font-size:13px;color:#41474d}
 @media(max-width:760px){.npx-lab-grid{grid-template-columns:minmax(0,1fr)}.npx-labs{width:calc(100% - 24px)}.npx-lab-result{padding:16px}}
+
+.npx-lab-chart{display:block;width:100%;height:auto;max-width:100%;background:#fff;border:1px solid #dedcd5;border-radius:4px}
+.npx-lab-chart[hidden],.npx-lab-table[hidden]{display:none}
+.npx-lab-table{max-width:100%;overflow-x:auto}
+.npx-lab-table table{width:100%;border-collapse:collapse;font-size:13px;color:#0b0b0e;background:#fff;text-align:left}
+.npx-lab-table th,.npx-lab-table td{padding:8px;border-bottom:1px solid #dedcd5;overflow-wrap:anywhere}

@@ -486,6 +486,13 @@ if (cname !== "novapharmhealthcare.com") {
 // Promote only the staged public copy, after the legacy generator has passed its existing checks.
 const { promoteIntelligenceV7 } = await import("./promote-intelligence-v7.mjs");
 promoteIntelligenceV7(output, execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim());
+ // Confirm the actual staged canonical and retained routes contain the original
+ // six synthetic interactions; heading-only parity must not hide their loss.
+ for(const [file,rootMarker,expected] of [["index.html","data-v10-labs",["allocation","interval","evidence"]],["technology/index.html","data-v13-labs",["inventory","models","quality"]],["technology/legacy/index.html","data-v13-labs",["inventory","models","quality"]]]){
+  const html=readFileSync(join(output,file),"utf8");
+  if(!html.includes(rootMarker)||!html.includes("/assets/js/approved-intelligence-scope.js")||expected.some(id=>html.split('data-lab="'+id+'"').length!==2))throw Error("Missing staged PANDORA interaction: "+file);
+ }
+
 const { validatePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 const rtlValidation = validatePublicRtlArtifacts(output);
 console.log("Validated RTL bootstrap on " + rtlValidation.valid + " staged public HTML pages.");

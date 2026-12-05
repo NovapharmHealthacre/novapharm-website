@@ -10,16 +10,16 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1331,
+    "trackedAssetCount": 1332,
     "byClassification": {
-      "KEEP": 1331
+      "KEEP": 1332
     },
     "byProvenanceStatus": {
       "registered": 1132,
-      "registered-identical-delivery-copy": 1,
+      "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
-    "exactDuplicateGroups": 64,
+    "exactDuplicateGroups": 65,
     "perceptualDuplicateCandidateGroups": 247,
     "overPublicDeliveryFileCeiling": 0,
     "lcpRelevantAssets": 194
@@ -3420,7 +3420,7 @@
         "src/content/oncology-v3/media-register.json",
         "src/content/our-story.mjs"
       ],
-      "exactDuplicateGroup": null,
+      "exactDuplicateGroup": "exact-024",
       "perceptualDuplicateCandidateGroup": "visual-candidate-015",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -15928,6 +15928,43 @@
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
+      "path": "assets/media/oncology/novapharm-warehouse-original.jpg",
+      "canonicalDeliveryPath": "assets/media/oncology/novapharm-warehouse-original.jpg",
+      "format": "jpeg",
+      "bytes": 152189,
+      "width": 1600,
+      "height": 580,
+      "aspectRatio": 2.758621,
+      "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+      "perceptualHash": "1969f8f8f8d878dc",
+      "classification": "KEEP",
+      "provenanceStatus": "registered-identical-delivery-copy",
+      "source": "Byte-identical delivery copy of assets/media/about/novapharm-warehouse-original.jpg",
+      "licence": "Owner directly supplied photograph and approved its NovaPharm corporate use, including Distribution hero; photographed facility ownership and operating authorisation are not asserted.",
+      "reviewStatus": "Owner-approved original warehouse photograph for the live Distribution hero, 11 November 2026, and existing About page.",
+      "technicalStatus": null,
+      "provenanceRecord": null,
+      "semanticPurpose": null,
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": null,
+      "registeredCaption": null,
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 1,
+      "referenceCount": 1,
+      "usageFiles": [
+        "src/content/oncology-v3/media-register.json"
+      ],
+      "exactDuplicateGroup": "exact-024",
+      "perceptualDuplicateCandidateGroup": "visual-candidate-015",
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
       "path": "assets/media/oncology/oncology-condition-control.svg",
       "canonicalDeliveryPath": "assets/media/oncology/oncology-condition-control.svg",
       "format": "svg",
@@ -20681,7 +20718,7 @@
         "docs/retail/connective-next-six-consumer-source-evidence.json",
         "src/content/approved-consumer-catalogue.json"
       ],
-      "exactDuplicateGroup": "exact-024",
+      "exactDuplicateGroup": "exact-025",
       "perceptualDuplicateCandidateGroup": "visual-candidate-086",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -20979,7 +21016,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-025",
+      "exactDuplicateGroup": "exact-026",
       "perceptualDuplicateCandidateGroup": "visual-candidate-088",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -22035,7 +22072,7 @@
         "docs/retail/connective-next-seven-consumer-source-evidence-20261126.json",
         "src/content/approved-consumer-catalogue.json"
       ],
-      "exactDuplicateGroup": "exact-024",
+      "exactDuplicateGroup": "exact-025",
       "perceptualDuplicateCandidateGroup": "visual-candidate-086",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25325,7 +25362,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-026",
+      "exactDuplicateGroup": "exact-027",
       "perceptualDuplicateCandidateGroup": "visual-candidate-109",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25362,7 +25399,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-027",
+      "exactDuplicateGroup": "exact-028",
       "perceptualDuplicateCandidateGroup": "visual-candidate-110",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25436,7 +25473,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-028",
+      "exactDuplicateGroup": "exact-029",
       "perceptualDuplicateCandidateGroup": "visual-candidate-111",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25473,7 +25510,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-026",
+      "exactDuplicateGroup": "exact-027",
       "perceptualDuplicateCandidateGroup": "visual-candidate-109",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25510,7 +25547,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-027",
+      "exactDuplicateGroup": "exact-028",
       "perceptualDuplicateCandidateGroup": "visual-candidate-110",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25547,7 +25584,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-028",
+      "exactDuplicateGroup": "exact-029",
       "perceptualDuplicateCandidateGroup": "visual-candidate-111",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25732,7 +25769,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-026",
+      "exactDuplicateGroup": "exact-027",
       "perceptualDuplicateCandidateGroup": "visual-candidate-109",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25769,7 +25806,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-026",
+      "exactDuplicateGroup": "exact-027",
       "perceptualDuplicateCandidateGroup": "visual-candidate-109",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25806,7 +25843,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-027",
+      "exactDuplicateGroup": "exact-028",
       "perceptualDuplicateCandidateGroup": "visual-candidate-110",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -25843,7 +25880,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-027",
+      "exactDuplicateGroup": "exact-028",
       "perceptualDuplicateCandidateGroup": "visual-candidate-110",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -30010,7 +30047,7 @@
       "usageFiles": [
         "docs/retail/connective-395-owner-photo-candidates.json"
       ],
-      "exactDuplicateGroup": "exact-025",
+      "exactDuplicateGroup": "exact-026",
       "perceptualDuplicateCandidateGroup": "visual-candidate-088",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -43059,7 +43096,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-029",
+      "exactDuplicateGroup": "exact-030",
       "perceptualDuplicateCandidateGroup": "visual-candidate-201",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43094,7 +43131,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-030",
+      "exactDuplicateGroup": "exact-031",
       "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43129,7 +43166,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-031",
+      "exactDuplicateGroup": "exact-032",
       "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43164,7 +43201,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-032",
+      "exactDuplicateGroup": "exact-033",
       "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43199,7 +43236,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-033",
+      "exactDuplicateGroup": "exact-034",
       "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43234,7 +43271,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-034",
+      "exactDuplicateGroup": "exact-035",
       "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43269,7 +43306,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-035",
+      "exactDuplicateGroup": "exact-036",
       "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43304,7 +43341,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-036",
+      "exactDuplicateGroup": "exact-037",
       "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43339,7 +43376,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-037",
+      "exactDuplicateGroup": "exact-038",
       "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43374,7 +43411,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-038",
+      "exactDuplicateGroup": "exact-039",
       "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43409,7 +43446,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-039",
+      "exactDuplicateGroup": "exact-040",
       "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43444,7 +43481,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-040",
+      "exactDuplicateGroup": "exact-041",
       "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43479,7 +43516,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-041",
+      "exactDuplicateGroup": "exact-042",
       "perceptualDuplicateCandidateGroup": "visual-candidate-210",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43514,7 +43551,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-042",
+      "exactDuplicateGroup": "exact-043",
       "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43549,7 +43586,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-043",
+      "exactDuplicateGroup": "exact-044",
       "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43584,7 +43621,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-044",
+      "exactDuplicateGroup": "exact-045",
       "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43621,7 +43658,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-029",
+      "exactDuplicateGroup": "exact-030",
       "perceptualDuplicateCandidateGroup": "visual-candidate-201",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43658,7 +43695,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-030",
+      "exactDuplicateGroup": "exact-031",
       "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43695,7 +43732,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-031",
+      "exactDuplicateGroup": "exact-032",
       "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43732,7 +43769,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-032",
+      "exactDuplicateGroup": "exact-033",
       "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43769,7 +43806,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-033",
+      "exactDuplicateGroup": "exact-034",
       "perceptualDuplicateCandidateGroup": "visual-candidate-205",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43806,7 +43843,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-034",
+      "exactDuplicateGroup": "exact-035",
       "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43843,7 +43880,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-035",
+      "exactDuplicateGroup": "exact-036",
       "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43880,7 +43917,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-036",
+      "exactDuplicateGroup": "exact-037",
       "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43917,7 +43954,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-037",
+      "exactDuplicateGroup": "exact-038",
       "perceptualDuplicateCandidateGroup": "visual-candidate-209",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43954,7 +43991,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-038",
+      "exactDuplicateGroup": "exact-039",
       "perceptualDuplicateCandidateGroup": "visual-candidate-202",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -43991,7 +44028,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-039",
+      "exactDuplicateGroup": "exact-040",
       "perceptualDuplicateCandidateGroup": "visual-candidate-203",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -44028,7 +44065,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-040",
+      "exactDuplicateGroup": "exact-041",
       "perceptualDuplicateCandidateGroup": "visual-candidate-204",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -44065,7 +44102,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-041",
+      "exactDuplicateGroup": "exact-042",
       "perceptualDuplicateCandidateGroup": "visual-candidate-210",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -44102,7 +44139,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-042",
+      "exactDuplicateGroup": "exact-043",
       "perceptualDuplicateCandidateGroup": "visual-candidate-206",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -44139,7 +44176,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-043",
+      "exactDuplicateGroup": "exact-044",
       "perceptualDuplicateCandidateGroup": "visual-candidate-207",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -44176,7 +44213,7 @@
       "usageFiles": [
         "audit/evidence/design-system/visual-regression-report.json"
       ],
-      "exactDuplicateGroup": "exact-044",
+      "exactDuplicateGroup": "exact-045",
       "perceptualDuplicateCandidateGroup": "visual-candidate-208",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -45309,7 +45346,7 @@
       "usageFiles": [
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
-      "exactDuplicateGroup": "exact-045",
+      "exactDuplicateGroup": "exact-046",
       "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -45346,7 +45383,7 @@
       "usageFiles": [
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
-      "exactDuplicateGroup": "exact-045",
+      "exactDuplicateGroup": "exact-046",
       "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -45642,7 +45679,7 @@
       "usageFiles": [
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
-      "exactDuplicateGroup": "exact-046",
+      "exactDuplicateGroup": "exact-047",
       "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -45679,7 +45716,7 @@
       "usageFiles": [
         "audit/evidence/final-visual-lock/selected-screenshot-manifest.json"
       ],
-      "exactDuplicateGroup": "exact-046",
+      "exactDuplicateGroup": "exact-047",
       "perceptualDuplicateCandidateGroup": "visual-candidate-215",
       "budgetReview": "REVIEW_EVIDENCE_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -48681,7 +48718,7 @@
       "usageFiles": [
         "scripts/test-apple-app-icons.mjs"
       ],
-      "exactDuplicateGroup": "exact-047",
+      "exactDuplicateGroup": "exact-048",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -48961,7 +48998,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-048",
+      "exactDuplicateGroup": "exact-049",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49630,7 +49667,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-049",
+      "exactDuplicateGroup": "exact-050",
       "perceptualDuplicateCandidateGroup": "visual-candidate-230",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49700,7 +49737,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-050",
+      "exactDuplicateGroup": "exact-051",
       "perceptualDuplicateCandidateGroup": "visual-candidate-231",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49735,7 +49772,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-049",
+      "exactDuplicateGroup": "exact-050",
       "perceptualDuplicateCandidateGroup": "visual-candidate-230",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49770,7 +49807,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-048",
+      "exactDuplicateGroup": "exact-049",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49805,7 +49842,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-050",
+      "exactDuplicateGroup": "exact-051",
       "perceptualDuplicateCandidateGroup": "visual-candidate-231",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49875,7 +49912,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-048",
+      "exactDuplicateGroup": "exact-049",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -49910,7 +49947,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-047",
+      "exactDuplicateGroup": "exact-048",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -50015,7 +50052,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-047",
+      "exactDuplicateGroup": "exact-048",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -50085,7 +50122,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-048",
+      "exactDuplicateGroup": "exact-049",
       "perceptualDuplicateCandidateGroup": "visual-candidate-003",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -50260,7 +50297,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-051",
+      "exactDuplicateGroup": "exact-052",
       "perceptualDuplicateCandidateGroup": null,
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -50820,7 +50857,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-051",
+      "exactDuplicateGroup": "exact-052",
       "perceptualDuplicateCandidateGroup": null,
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51240,7 +51277,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-052",
+      "exactDuplicateGroup": "exact-053",
       "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51275,7 +51312,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-053",
+      "exactDuplicateGroup": "exact-054",
       "perceptualDuplicateCandidateGroup": "visual-candidate-235",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51310,7 +51347,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-054",
+      "exactDuplicateGroup": "exact-055",
       "perceptualDuplicateCandidateGroup": "visual-candidate-236",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51380,7 +51417,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-055",
+      "exactDuplicateGroup": "exact-056",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51415,7 +51452,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-056",
+      "exactDuplicateGroup": "exact-057",
       "perceptualDuplicateCandidateGroup": null,
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51485,7 +51522,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-057",
+      "exactDuplicateGroup": "exact-058",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51730,7 +51767,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-052",
+      "exactDuplicateGroup": "exact-053",
       "perceptualDuplicateCandidateGroup": "visual-candidate-234",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -51870,7 +51907,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-057",
+      "exactDuplicateGroup": "exact-058",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52360,7 +52397,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-056",
+      "exactDuplicateGroup": "exact-057",
       "perceptualDuplicateCandidateGroup": null,
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52535,7 +52572,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-058",
+      "exactDuplicateGroup": "exact-059",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52570,7 +52607,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-053",
+      "exactDuplicateGroup": "exact-054",
       "perceptualDuplicateCandidateGroup": "visual-candidate-235",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52605,7 +52642,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-054",
+      "exactDuplicateGroup": "exact-055",
       "perceptualDuplicateCandidateGroup": "visual-candidate-236",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52640,7 +52677,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-058",
+      "exactDuplicateGroup": "exact-059",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52675,7 +52712,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-057",
+      "exactDuplicateGroup": "exact-058",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52710,7 +52747,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-054",
+      "exactDuplicateGroup": "exact-055",
       "perceptualDuplicateCandidateGroup": "visual-candidate-236",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52745,7 +52782,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-055",
+      "exactDuplicateGroup": "exact-056",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -52780,7 +52817,7 @@
       "usageCount": 0,
       "referenceCount": 0,
       "usageFiles": [],
-      "exactDuplicateGroup": "exact-057",
+      "exactDuplicateGroup": "exact-058",
       "perceptualDuplicateCandidateGroup": "visual-candidate-011",
       "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
@@ -54602,7 +54639,7 @@
         "audit/generated/native-intelligence-icon-provenance.json",
         "scripts/programme/generate-image-inventory.mjs"
       ],
-      "exactDuplicateGroup": "exact-059",
+      "exactDuplicateGroup": "exact-060",
       "perceptualDuplicateCandidateGroup": "visual-candidate-008",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54640,7 +54677,7 @@
         "audit/generated/native-intelligence-icon-provenance.json",
         "scripts/programme/generate-image-inventory.mjs"
       ],
-      "exactDuplicateGroup": "exact-059",
+      "exactDuplicateGroup": "exact-060",
       "perceptualDuplicateCandidateGroup": "visual-candidate-008",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54677,7 +54714,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-060",
+      "exactDuplicateGroup": "exact-061",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54714,7 +54751,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-060",
+      "exactDuplicateGroup": "exact-061",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54751,7 +54788,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-061",
+      "exactDuplicateGroup": "exact-062",
       "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54788,7 +54825,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-061",
+      "exactDuplicateGroup": "exact-062",
       "perceptualDuplicateCandidateGroup": "visual-candidate-247",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54825,7 +54862,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-062",
+      "exactDuplicateGroup": "exact-063",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54862,7 +54899,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-062",
+      "exactDuplicateGroup": "exact-063",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54899,7 +54936,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-063",
+      "exactDuplicateGroup": "exact-064",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54936,7 +54973,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-063",
+      "exactDuplicateGroup": "exact-064",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -54973,7 +55010,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-064",
+      "exactDuplicateGroup": "exact-065",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
@@ -55010,7 +55047,7 @@
       "usageFiles": [
         "audit/generated/native-intelligence-icon-provenance.json"
       ],
-      "exactDuplicateGroup": "exact-064",
+      "exactDuplicateGroup": "exact-065",
       "perceptualDuplicateCandidateGroup": "visual-candidate-246",
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
