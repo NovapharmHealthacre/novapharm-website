@@ -309,6 +309,21 @@
             "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-06-killer-t-cells-candidate.webp",
+          "gitBlob": "4da5f9d6bd1475d5ebef402b454b8c0b4723e488",
+          "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961",
+          "bytes": 19494,
+          "width": 601,
+          "height": 401,
+          "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+          "credit": "Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH Image Gallery",
+          "licenceEvidence": "NIH gallery public-domain designation; Commons Public Domain Mark 1.0 and US federal-government public-domain basis. UK scope and independent clearance pending.",
+          "proposedAlt": "Super-resolution microscopy of cytotoxic T cells surrounding a cancer cell.",
+          "proposedCaption": "Representative microscopy; credit Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH. Owner-supplied image converted to WebP. Not evidence of treatment efficacy.",
+          "scope": "Actual owner-supplied WebP review bytes transferred and Git blob verified. Candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
         }
       }
     },
@@ -933,6 +948,21 @@
             "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
+          "gitBlob": "963da76ac129aae17d107901e79624b2baefad72",
+          "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1",
+          "bytes": 724172,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+          "credit": "Dr. Cecil Fox / National Cancer Institute (image 2289)",
+          "licenceEvidence": "Commons records worldwide public-domain dedication and fallback grant for any purpose by the author, with NCI unrestricted reuse and credit request. Independent rights and scientific equivalence pending.",
+          "proposedAlt": "H&E-stained histologic slide of breast cancer cells invading surrounding tissue.",
+          "proposedCaption": "Representative breast cancer histology, original microscopy at 200×. Credit Dr. Cecil Fox / NCI. Owner-supplied resized image converted to WebP; not fluorescence microscopy or evidence of efficacy.",
+          "scope": "Actual owner-supplied WebP review bytes transferred and Git blob verified. Candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
         }
       }
     },
