@@ -179,3 +179,49 @@ test("only a valid idempotency key may reach checkout review", () => {
  assert.equal(planUnifiedCustomerCommerce(input({basket:{idempotencyKey:request,lines},offers:noAtp})).state,"request_quote");
  assert.equal(planUnifiedCustomerCommerce(input({customer:{...customer,channel:"personal",businessApproved:false},basket:{idempotencyKey:request,lines},offers})).state,"blocked");
 });
+
+test("server-only review evidence binds exact tenant, offer revisions and release revision without financial effects", async () => {
+ const {bindUnifiedCommerceReview,revalidateUnifiedCommerceReview}=await import("../src/core/unified-commerce-review-binding.mjs");
+ const now=1796200000000;
+ const rows=[{sku:"NUT-UK-VD3-T120",quantity:2},{sku:"NP-CP-5021265243518",quantity:1}];
+ const offers=[{...offer(rows[0].sku),revision:"nut-1",expiresAt:now+600000},{...offer(rows[1].sku,"connective"),revision:"cp-1",expiresAt:now+120000}];
+ const authority=input({basket:{idempotencyKey:request,lines:rows},offers,release:{...release,revision:"release-1"}});
+ const reviewed=bindUnifiedCommerceReview(authority,now);
+ assert.equal(reviewed.state,"review_bound");
+ assert.equal(reviewed.reviewState,"split_review_required");
+ assert.equal(reviewed.expiresAt,now+120000);
+ assert.match(reviewed.fingerprint,/^[a-f0-9]{64}$/);
+ const reorder={...authority,basket:{...authority.basket,lines:[...rows].reverse()},offers:[...offers].reverse()};
+ assert.equal(bindUnifiedCommerceReview(reorder,now).fingerprint,reviewed.fingerprint);
+ assert.equal(revalidateUnifiedCommerceReview(reviewed,reorder,now+1000).state,"review_revalidated");
+ for(const changed of [
+  {...authority,release:{...authority.release,revision:"release-2"}},
+  {...authority,offers:[offers[0],{...offers[1],revision:"cp-2"}]},
+  {...authority,offers:[offers[0],{...offers[1],unitPriceMinor:1300}]},
+  {...authority,offers:[offers[0],{...offers[1],fulfilmentVerified:false}]},
+  {...authority,basket:{...authority.basket,lines:[rows[0],{...rows[1],quantity:2}]}},
+  {...authority,customer:{...customer,customerId:"CUS_OTHER-9999"},offers:offers.map(o=>({...o,customerId:"CUS_OTHER-9999"}))}
+ ]) assert.equal(revalidateUnifiedCommerceReview(reviewed,changed,now+1000).state,"blocked");
+ assert.equal(revalidateUnifiedCommerceReview(reviewed,authority,now+120000).state,"blocked");
+ assert.equal(bindUnifiedCommerceReview({...authority,offers:[offers[0],{...offers[1],revision:null}]},now).state,"blocked");
+ assert.equal(bindUnifiedCommerceReview({...authority,release:{}},now).state,"blocked");
+ for (const key of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"]) {
+  assert.equal(reviewed[key],false);
+  assert.equal(revalidateUnifiedCommerceReview(reviewed,authority,now+1000)[key],false);
+ }
+});
+
+
+test("coercible non-string request keys never reach review binding", async () => {
+ const {bindUnifiedCommerceReview}=await import("../src/core/unified-commerce-review-binding.mjs");
+ const now=1796200000000;
+ const lines=[{sku:"NUT-UK-VD3-T120",quantity:2}];
+ const offers=[{...offer(lines[0].sku),revision:"nut-1",expiresAt:now+600000}];
+ for(const idempotencyKey of [[request],{toString:()=>request},null,42]) {
+  const authority=input({basket:{idempotencyKey,lines},offers,release:{...release,revision:"release-1"}});
+  assert.equal(planUnifiedCustomerCommerce(authority).reason,"idempotency_key_required");
+  const bound=bindUnifiedCommerceReview(authority,now);
+  assert.equal(bound.state,"blocked");
+  assert.equal(bound.bindingOrderCreated,false);
+ }
+});
