@@ -29,6 +29,8 @@ const reviewedPhotoUrls=new Set([
 const mediaAudit=JSON.parse(await readFile(join(root,"src/content/approved-v10-v13-media-audit.json"),"utf8"));
 assert.deepEqual([...reviewedPhotoUrls].sort(),mediaAudit.remote.filter(x=>!x.localPath).map(x=>x.source).sort());
 const acquisition=[];
+// Untrusted remote bytes remain memory-only; never persist them as files.
+const remotePhotoBuffers=new Map();
 const photoDir=join(artifacts,"review-photo-bytes");
 await mkdir(photoDir,{recursive:true});
 const sha256=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -78,10 +80,9 @@ await Promise.all([...reviewedPhotoUrls].map(async url=>{
   const meta=await sharp(bytes,{limitInputPixels:40000000}).metadata();
   assert.ok(meta.width>0&&meta.height>0,"Missing dimensions");
   assert.ok(meta.format===({jpg:"jpeg",png:"png",webp:"webp",avif:"heif"}[ext]),"Image signature differs from MIME");
-  const name=hash+"."+ext,sourceFile=join(photoDir,name);
-  await writeFile(sourceFile,bytes);
-  Object.assign(asset,{sourceFile,status:hash===owner.sha256?"remote-bytes-match-owner-upload":"remote-reference-acquired-owner-bytes-not-verified",hash});
-  acquisition.push({url,sha256:hash,bytes:size,mime,width:meta.width,height:meta.height,artifact:"review-photo-bytes/"+name,ownerByteMatch:hash===owner.sha256,ownerFileMissing:true,reusedRendition:owner.reusedRendition,independentRightsApproved:false});
+  remotePhotoBuffers.set(asset.path,{bytes,mime});
+  Object.assign(asset,{status:hash===owner.sha256?"remote-bytes-match-owner-upload":"remote-reference-acquired-owner-bytes-not-verified",hash});
+  acquisition.push({url,sha256:hash,bytes:size,mime,width:meta.width,height:meta.height,storage:"memory-only",ownerByteMatch:hash===owner.sha256,ownerFileMissing:true,reusedRendition:owner.reusedRendition,independentRightsApproved:false});
  }catch(error){acquisition.push({url,error:String(error.message||error),ownerFileMissing:true,ownerByteMatch:false,independentRightsApproved:false});}
 }));
 acquisition.sort((a,b)=>a.url.localeCompare(b.url));
@@ -125,6 +126,7 @@ const server=createServer(async(req,res)=>{
   const url=new URL(req.url,"http://127.0.0.1"),p=decodeURIComponent(url.pathname);
   if(req.method!=="GET"||p.includes("..")){res.writeHead(403).end();return;}
   let file;
+  if(remotePhotoBuffers.has(p)){const {bytes,mime}=remotePhotoBuffers.get(p);res.writeHead(200,{"content-type":mime,"cache-control":"no-store","x-content-type-options":"nosniff"}).end(bytes);return;}
   if(fileByPath.has(p)){file=fileByPath.get(p).sourceFile;if(!file){res.writeHead(404).end();return;}}
   else if(p.startsWith("/assets/original-design/"))file=join(out,p.slice(1));
   else if(p==="/assets/js/cookie-consent.js")file=join(root,p.slice(1));
@@ -184,6 +186,8 @@ try{
         const url=route.request().url();
         if(url.startsWith(origin+"/"))return route.continue();
         const asset=report.sourceMap[url];
+        const remote=asset&&remotePhotoBuffers.get(asset.path);
+        if(remote)return route.fulfill({body:remote.bytes,contentType:remote.mime});
         if(asset?.sourceFile)return route.fulfill({body:await readFile(asset.sourceFile),contentType:types[extname(asset.sourceFile)]||"application/octet-stream"});
         return route.abort();
        });
