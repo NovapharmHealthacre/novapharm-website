@@ -41,17 +41,41 @@ for (const root of document.querySelectorAll("[data-npx-scope]")) {
  for(const lab of document.querySelectorAll(".npx-labs [data-lab]")){
   const field=k=>lab.querySelector('[data-field="'+k+'"]'),num=k=>field(k).valueAsNumber;
   const show=(state,value,detail)=>{for(const [k,v] of Object.entries({state,value,detail}))lab.querySelector("[data-"+k+"]").textContent=v;};
-  const invalid=()=>show("Invalid inputs","—","Enter finite values within the stated limits.");
+  const chart=lab.querySelector("[data-lab-chart]"),table=lab.querySelector("[data-lab-table]");
+  const clear=()=>{if(chart)chart.replaceChildren();if(table)table.replaceChildren();};
+  const invalid=()=>{clear();show("Invalid inputs","—","Enter finite values within the stated limits.");};
+  const svg=(tag,attrs={},label)=>{const node=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));if(label!==undefined)node.textContent=label;chart.append(node);return node;};
+  const txt=(x,y,label,anchor="start")=>svg("text",{x,y,"text-anchor":anchor,fill:"#41474d","font-size":13},label);
+  function plot({series,min,max,xmax,ylabel,xlabel,marks=[],band=[],interval}){
+   if(!chart)return;chart.replaceChildren();
+   const x=n=>55+n/xmax*550,y=n=>225-(n-min)/Math.max(max-min,1)*175;
+   txt(14,20,ylabel);
+   for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;svg("line",{x1:55,x2:605,y1:y(v),y2:y(v),stroke:"#dedcd5"});txt(48,y(v)+4,fmt(v),"end");}
+   for(const n of band)svg("rect",{x:x(n)-1.4,y:50,width:2.8,height:175,fill:"#e3ecff"});
+   series.forEach(({points,color,dash})=>svg("polyline",{points:points.map(([a,b])=>x(a)+","+y(b)).join(" "),fill:"none",stroke:color,"stroke-width":2.5,...(dash?{"stroke-dasharray":"5 4"}:{})}));
+   if(interval){const [a,lo,hi]=interval;svg("line",{x1:x(a),x2:x(a),y1:y(lo),y2:y(hi),stroke:"#9d1b32","stroke-width":3});}
+   marks.forEach(([a,b])=>svg("circle",{cx:x(a),cy:y(b),r:5,fill:"#9d1b32",stroke:"#fff"}));
+   txt(55,245,"0");txt(605,245,String(xmax),"end");txt(330,267,xlabel,"middle");
+  }
+  function renderRecords(run){
+   if(!table)return;table.replaceChildren();const t=document.createElement("table"),head=document.createElement("thead"),hr=document.createElement("tr"),body=document.createElement("tbody");
+   for(const v of ["Source ID","Medicine label","Quantity","Unit","Disposition"]){const th=document.createElement("th");th.scope="col";th.textContent=v;hr.append(th);}head.append(hr);t.append(head);
+   const seen=new Set();
+   for(const r of records){const [id,name,q,u]=r,key=JSON.stringify(r);let status="Pending review";if(run)status=seen.has(key)?"Duplicate excluded":u!=="packs"||name.trim()!=="Example compound A"||(q!==null&&(!Number.isFinite(q)||q<0))?"Quarantined":q===null?"Missing · unknown":q===0?"Accepted fixture · zero":"Accepted fixture";seen.add(key);const row=document.createElement("tr");for(const value of [id,run?name.trim():name,q===null?"—":q,u,status]){const td=document.createElement("td");td.textContent=String(value);row.append(td);}body.append(row);}
+   t.append(body);table.append(t);
+  }
   const kind=lab.dataset.lab;
   function update(){
    if(kind==="allocation"){
     const b=num("budget"),d=num("demand"),m=num("minimum");
     if(!bounded(b,0,100000)||!bounded(d,0,200)||!bounded(m,0,120)||!Number.isInteger(d)||!Number.isInteger(m))return invalid();
     let best=null;for(let a=0;a<=80;a++){const z=d-a,c=6*a+9*z;if(z>=m&&z<=120&&c<=b&&(!best||c<best.c))best={a,z,c};}
+    if(chart){chart.replaceChildren();if(best){const a=d?best.a/d*550:0,z=d?best.z/d*550:0;svg("rect",{x:45,y:90,width:a,height:52,fill:"#2546d8"});svg("rect",{x:45+a,y:90,width:z,height:52,fill:"#9d1b32"});txt(45,70,"Allocation · "+d+" packs");txt(45,177,"Source A: "+best.a+" packs");txt(45,207,"Source B: "+best.z+" packs");}}
     return best?show("Feasible · minimum cost",money(best.c),"Source A: "+best.a+" packs · Source B: "+best.z+" packs · Remaining budget: "+money(b-best.c)):show("Infeasible","—","No allocation meets all requirements.");
    }
    if(kind==="interval"){
     const c=field("confidence").value,z=c==="80"?1.28:1.96,errors=history.slice(1).map((v,i)=>v-history[i]),sd=Math.sqrt(errors.reduce((s,e)=>s+e*e,0)/errors.length),last=history.at(-1),mae=errors.reduce((s,e)=>s+Math.abs(e),0)/errors.length;
+    plot({series:[{points:history.map((v,i)=>[i,v]),color:"#2546d8"},{points:[[11,last],[12,last]],color:"#9d1b32",dash:true}],min:Math.min(40,last-z*sd),max:Math.max(120,last+z*sd),xmax:12,ylabel:"Packs per period · synthetic history",xlabel:"Period · next at 12",marks:[[12,last]],interval:[12,last-z*sd,last+z*sd]});
     return show("Approximate "+c+"% interval",last+" packs",fmt(last-z*sd)+"–"+fmt(last+z*sd)+" packs · Historical MAE "+fmt(mae));
    }
    if(kind==="evidence"){
@@ -61,25 +85,28 @@ for (const root of document.querySelectorAll("[data-npx-scope]")) {
    if(kind==="inventory"){
     const [m,c,p,h,b,s]=["multiplier","purchase","shortage","holding","budget","service"].map(num);
     if(![[m,70,150],[c,1,50],[p,0,100],[h,0,30],[b,0,20000],[s,50,100]].every(v=>bounded(...v)))return invalid();
-    const d=[70,100,140].map(v=>Math.round(v*m/100)),pr=[.25,.5,.25],mean=d.reduce((a,v,i)=>a+v*pr[i],0);let best=null;
-    for(let q=0;q<=200;q++){let cost=c*q,filled=0;d.forEach((v,i)=>{cost+=pr[i]*(p*Math.max(v-q,0)+h*Math.max(q-v,0));filled+=pr[i]*Math.min(v,q);});const rate=filled/mean;if(c*q<=b&&rate+1e-12>=s/100&&(!best||cost<best.cost))best={q,cost,rate};}
+    const d=[70,100,140].map(v=>Math.round(v*m/100)),pr=[.25,.5,.25],mean=d.reduce((a,v,i)=>a+v*pr[i],0);let best=null;const curve=[],feasible=[];
+    for(let q=0;q<=200;q++){let cost=c*q,filled=0;d.forEach((v,i)=>{cost+=pr[i]*(p*Math.max(v-q,0)+h*Math.max(q-v,0));filled+=pr[i]*Math.min(v,q);});const rate=filled/mean,ok=c*q<=b&&rate+1e-12>=s/100;curve.push([q,cost]);if(ok){feasible.push(q);if(!best||cost<best.cost)best={q,cost,rate};}}
+    plot({series:[{points:curve,color:"#2546d8"}],min:0,max:Math.max(...curve.map(p=>p[1]),1)*1.05,xmax:200,ylabel:"Expected total cost (£)",xlabel:"Order packs · shading = feasible",marks:best?[[best.q,best.cost]]:[],band:feasible});
     return best?show("Optimal synthetic order",best.q+" packs","Expected cost "+money(best.cost)+" · Expected fill "+fmt(100*best.rate)+"% · Demand states "+d.join(" / ")):show("No solution","—","No integer order satisfies budget and expected fill constraints.");
    }
    if(kind==="models"){
     const method=field("method").value,alpha=num("alpha")/100;field("alpha").disabled=method!=="ses";if(!bounded(alpha,.1,.9))return invalid();
     const predictions=[];for(let t=8;t<=held.length;t++){const prev=held.slice(0,t);let v=prev.at(-1);if(method==="avg")v=prev.slice(-3).reduce((a,x)=>a+x,0)/3;if(method==="ses"){v=prev[0];prev.slice(1).forEach(x=>{v=alpha*x+(1-alpha)*v;});}predictions.push(v);}
     const err=predictions.slice(0,-1).map((v,i)=>held[i+8]-v),mae=err.reduce((a,e)=>a+Math.abs(e),0)/err.length,rmse=Math.sqrt(err.reduce((a,e)=>a+e*e,0)/err.length);
+    plot({series:[{points:held.map((v,i)=>[i,v]),color:"#2546d8"},{points:predictions.map((v,i)=>[i+8,v]),color:"#9d1b32",dash:true}],min:40,max:150,xmax:18,ylabel:"Packs per period · blue observed, red forecast",xlabel:"Period · held-out prediction begins at 8",marks:[[18,predictions.at(-1)]]});
     return show("Held-out MAE",fmt(mae)+" packs","RMSE "+fmt(rmse)+" packs · Next prediction "+fmt(predictions.at(-1))+" packs");
    }
    if(kind==="quality"){
     const seen=new Set();let count=0,dup=0,quarantine=0,missing=0,total=0;
     for(const r of records){const key=JSON.stringify(r),[,name,q,u]=r;if(seen.has(key))dup++;else if(u!=="packs"||name.trim()!=="Example compound A"||(q!==null&&(!Number.isFinite(q)||q<0)))quarantine++;else if(q===null)missing++;else{count++;total+=q;}seen.add(key);}
+    renderRecords(true);
     return show("Accepted numeric records: "+count,total+" packs",dup+" duplicate · "+quarantine+" quarantined · "+missing+" missing · Explicit zero preserved");
    }
   }
   lab.querySelectorAll("input,select").forEach(el=>{el.addEventListener("input",update);el.addEventListener("change",update);});
   lab.querySelector("[data-run]")?.addEventListener("click",update);
-  lab.querySelector("[data-reset]")?.addEventListener("click",()=>{if(kind==="quality")show("Raw records: 8","—","Validation not run.");else{for(const el of lab.querySelectorAll("input"))el.value=el.defaultValue;update();}});
-  if(kind!=="quality")update();
+  lab.querySelector("[data-reset]")?.addEventListener("click",()=>{if(kind==="quality"){renderRecords(false);show("Raw records: 8","—","Validation not run.");}else{for(const el of lab.querySelectorAll("input"))el.value=el.defaultValue;update();}});
+  if(kind!=="quality")update();else renderRecords(false);
  }
 }

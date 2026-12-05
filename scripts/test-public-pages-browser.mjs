@@ -308,6 +308,7 @@ for (const [engineName, browserType] of engines) {
               const interval=page.locator('[data-v10-labs] [data-lab="interval"]'),before=await interval.locator("[data-detail]").textContent();
               await interval.locator("select").selectOption("80");
               assert.notEqual(await interval.locator("[data-detail]").textContent(),before);
+              assert.equal(await interval.locator("svg polyline").count(),2);
               await interval.locator("select").selectOption("95");
               const evidence=page.locator('[data-v10-labs] [data-lab="evidence"]');
               await evidence.locator("select").selectOption("missing");
@@ -323,13 +324,17 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await inventory.locator("[data-state]").textContent(),"No solution");
               await inventory.locator("[data-reset]").click();
               assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              assert.equal(await inventory.locator("svg polyline").count(),1);
               const models=page.locator('[data-v13-labs] [data-lab="models"]'),previous=await models.locator("[data-detail]").textContent();
               await models.locator("select").selectOption("ses");
               assert.notEqual(await models.locator("[data-detail]").textContent(),previous);
+              assert.equal(await models.locator("svg polyline").count(),2);
               await models.locator("select").selectOption("last");
               const quality=page.locator('[data-v13-labs] [data-lab="quality"]');
               await quality.locator("[data-run]").click();
               assert.equal(await quality.locator("[data-value]").textContent(),"155 packs");
+              assert.equal(await quality.locator("tbody tr").count(),8);
+              assert.equal(await quality.getByText("Accepted fixture · zero",{exact:true}).count(),1);
               assert.match(await quality.locator("[data-detail]").textContent(),/1 duplicate · 3 quarantined · 1 missing/);
               await quality.locator("[data-reset]").click();
             }
