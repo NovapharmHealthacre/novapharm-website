@@ -5,7 +5,7 @@ CORE-17	176	G6	runtime		Verify authorized authenticated 3D session and real plat
 CORE-21	451	R1	partial-source	834	Admit a rights-approved canonical identity graph and independently labelled mapping evaluation; source-local normalizers are not identity resolution.
 CORE-23	497	G2	partial-source	837,843	Complete independently rights-approved non-sample medicine ingestion, manifests, lineage and quality reconciliation; offline authorization tests do not admit data.
 CORE-36	451	R5	partial-source	1532	Verify accepted history, rolling-origin backtests, calibrated intervals and independent forecast review. Offline synthetic forecasting reference only; actual source rights, observed-series and independent validation still required.
-CORE-39	176	G5	approval		Verify cited retrieval against accepted rights-cleared evidence and approved model gateway with abstention.
+CORE-39	176	G5	partial-source	1534	Verify cited retrieval against accepted rights-cleared evidence and approved model gateway with abstention. Board-only default-off registry-status candidate and unbound receipt-checked retrieval engine; actual rights-approved content, authoritative audit/tenant adapter and independent runtime review remain required.
 CORE-40	176	G5	approval		Verify approved gateway, provider entitlement, residency, retention and financial authorization.
 CORE-41	451	R4	partial-source	449	Complete independent expert benchmark and calibration; offline research evaluation metrics are not model certification.
 CORE-44	780	Apple-native release	approval		Verify signed app, authorized model artifact and supported-hardware tests before on-device execution.

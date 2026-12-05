@@ -11,5 +11,22 @@ export function ModuleFunctionalReference({slug}:{slug:string}) {
  const ran = run?.slug === slug;
  const result = run?.slug === slug ? run.result : null;
  if (!sample) return null;
- return <details><summary>Synthetic functional reference — offline only</summary><p>Illustrative calculation. No accepted medicine facts, private records, access or decision authority.</p><dl>{sample.inputs.map((field,i)=><div key={field}><dt>{field}</dt><dd>{sample.values[i]}</dd></div>)}</dl><button type="button" onClick={()=>{setRun({slug,result:evaluateWorkspaceReference(slug,[...sample.values],"synthetic-offline")});}}>Run synthetic example</button><p role="status" aria-live="polite">{ran?(result===null?"Reference rejected":`Synthetic result: ${result}`):"No calculation run"}</p><hr/><button type="button" onClick={()=>setBatch(evaluateWorkspaceBatch(samples,"synthetic-offline"))}>Run all 22 synthetic module references</button>{batch ? <section aria-label="All-module synthetic execution"><p role="status" aria-live="polite">{batch.evaluated} evaluated / {batch.rejected} rejected. No production acceptance.</p><table><caption>One synthetic execution snapshot</caption><thead><tr><th scope="col">Module</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead><tbody>{batch.modules.map(m=><tr key={m.slug}><th scope="row">{m.slug}</th><td>{m.status}</td><td>{m.value===null?"Unavailable":m.value}</td></tr>)}</tbody></table></section>:null}</details>;
+ return <details><summary>Synthetic functional reference — offline only</summary><p>Illustrative calculation. No accepted medicine facts, private records, access or decision authority.</p><dl>{sample.inputs.map((field,i)=><div key={field}><dt>{field}</dt><dd>{sample.values[i]}</dd></div>)}</dl><button type="button" onClick={()=>{setRun({slug,result:evaluateWorkspaceReference(slug,[...sample.values],"synthetic-offline")});}}>Run synthetic example</button><p role="status" aria-live="polite">{ran?(result===null?"Reference rejected":`Synthetic result: ${result}`):"No calculation run"}</p><hr/><button type="button" onClick={()=>setBatch(evaluateWorkspaceBatch(samples,"synthetic-offline"))}>Run all 22 synthetic module references</button>{batch ? <section aria-label="All-module synthetic execution"><p role="status" aria-live="polite">{batch.evaluated} evaluated / {batch.rejected} rejected. No production acceptance.</p><table><caption>One synthetic execution snapshot</caption><thead><tr><th scope="col">Module</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead><tbody>{batch.modules.map(m=><tr key={m.slug}><th scope="row">{m.slug}</th><td>{m.status}</td><td>{m.value===null?"Unavailable":m.value}</td></tr>)}</tbody></table></section>:null}<GovernedSourceStatus key={slug} slug={slug}/></details>;
+}
+
+// A keyed child keeps pending evidence responses scoped to their original workspace.
+function GovernedSourceStatus({slug}:{slug:string}) {
+ const [evidenceStatus,setEvidenceStatus] = useState("Not checked");
+ const [checking,setChecking] = useState(false);
+ async function checkEvidence(){
+  setChecking(true);
+  try{
+   const response=await fetch("/intelligence-module-evidence/?module="+encodeURIComponent(slug),{credentials:"same-origin",cache:"no-store",redirect:"error"});
+   const data=await response.json();
+   if(response.ok&&data.contract==="npi.module-evidence-status.v1"&&data.module===slug&&data.sourceRightsCertified===false&&data.tenantEvidenceReturned===false&&Number.isSafeInteger(data.inventory?.listed)&&Number.isSafeInteger(data.inventory?.total)){
+    setEvidenceStatus(`Registry metadata: ${data.inventory.listed} of ${data.inventory.total} source entries. Independent rights and accepted evidence outstanding.`);
+   }else setEvidenceStatus("Governed evidence status unavailable or not authorized.");
+  }catch{setEvidenceStatus("Governed evidence status unavailable or not authorized.");}finally{setChecking(false);}
+ }
+ return <><button type="button" disabled={checking} onClick={()=>void checkEvidence()}>Check governed source status</button><p role="status" aria-live="polite">{evidenceStatus}</p></>;
 }
