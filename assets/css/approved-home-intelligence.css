@@ -20,3 +20,21 @@ body:has(#hero-sequence) .terminal-stage .window{box-shadow:0 12px 50px #1220441
 
 /* Shared service links preserve the existing checkout and identity boundaries. */
 .npx-canonical-services{background:#fff;color:#0b0b0e;border-bottom:1px solid #dedcd5}.npx-canonical-services-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 20px;padding-block:6px}.npx-canonical-services a{display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;color:#0b0b0e;text-decoration:none}.npx-canonical-services a:hover{text-decoration:underline;text-underline-offset:4px}.npx-canonical-services a:focus-visible{outline:2px solid #2546d8;outline-offset:3px}@media(max-width:760px){.npx-canonical-services-inner{justify-content:flex-start;gap:0 16px}}
+
+/* PANDORA public research demonstrations: scoped, local assets only. */
+.npx-labs{display:grid;gap:24px;width:min(1120px,calc(100% - 40px));margin:40px auto;color:#0b0b0e;text-align:left;box-sizing:border-box}
+.npx-labs .npx-lab{display:block;background:#fff;color:#0b0b0e;border:1px solid #dedcd5;border-radius:12px;padding:clamp(18px,3vw,36px);min-width:0}
+.npx-labs .npx-lab h3{color:#0b0b0e;font-size:clamp(22px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.035em;margin:10px 0}
+.npx-labs .npx-lab p{color:#41474d;line-height:1.5;font-size:16px;overflow-wrap:anywhere}
+.npx-labs .npx-lab .npx-kicker{color:#2546d8;font-size:12px;font-weight:600}
+.npx-lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin:24px 0}
+.npx-lab-controls{display:grid;align-content:start;gap:14px;min-width:0}
+.npx-lab-controls label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#0b0b0e;min-width:0}
+.npx-lab-controls :is(input,select,button){width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid #666d78;border-radius:6px;padding:10px;background:#fff;color:#0b0b0e;font:inherit}
+.npx-lab-controls input[type=range]{padding:0;accent-color:#2546d8}
+.npx-lab-controls button{background:#0b0b0e;color:#fff;cursor:pointer}
+.npx-lab-controls :is(input,select,button):focus-visible{outline:3px solid #2546d8;outline-offset:3px}
+.npx-lab-result{padding:24px;border:1px solid #dedcd5;background:#f8f7f3;border-radius:8px;align-content:center;display:grid;gap:12px;min-width:0}
+.npx-lab-result strong{color:#0b0b0e;font-size:clamp(26px,4vw,48px);line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.npx-labs .npx-lab .npx-boundary{font-size:13px;color:#41474d}
+@media(max-width:760px){.npx-lab-grid{grid-template-columns:minmax(0,1fr)}.npx-labs{width:calc(100% - 24px)}.npx-lab-result{padding:16px}}
