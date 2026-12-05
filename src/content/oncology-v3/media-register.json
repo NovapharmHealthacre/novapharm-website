@@ -738,6 +738,32 @@
             },
             "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
           }
+        },
+        "currentUploadVerification": {
+          "date": "2026-12-05",
+          "filename": "Package_tracking_barcode_scanner-3.jpg",
+          "bytes": 378439,
+          "width": 2048,
+          "height": 1362,
+          "format": "JPEG",
+          "sha256": "38b71f3337108c806680affe0068c02d075f12c55da3f8c4377f989ecae9bab4",
+          "gitBlob": "d64d907c225d00469c5448a4a1efe0044432619e",
+          "integrity": "Pillow verify and full decode passed; visual match to source, resized derivative not original publisher bytes."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "bytes": 87954,
+          "width": 1920,
+          "height": 1277,
+          "sha256": "651f7eeca2bc19bcf4370e721559b1f0fe99d5c624ae72817be02b3c74485f38",
+          "gitBlob": "39ccd1a1bfa5236db2f46d71f4fbdd2dfb15839c",
+          "path": "assets/media/oncology/slot-14-package-tracking-candidate.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+          "credit": "Dean Calma / IAEA Imagebank",
+          "licenceEvidence": "CC BY-SA 2.0 Generic; Wikimedia Commons Flickr licence review 2015-11-23; credit Dean Calma / IAEA, link source and https://creativecommons.org/licenses/by-sa/2.0/, disclose resize and WebP conversion, distribute adapted image under CC BY-SA 2.0 or compatible licence. No endorsement or NovaPharm facility claim; independent media and route acceptance pending.",
+          "proposedAlt": "Handheld barcode scanner used to track packages of radioactive pharmaceuticals.",
+          "proposedCaption": "Representative radiopharmaceutical package tracking at GE Healthcare, Amersham, 2011. Photo: Dean Calma / IAEA Imagebank; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Owner-supplied resized derivative converted to WebP; adapted image licensed CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg. No NovaPharm facility or endorsement implied.",
+          "scope": "Exact candidate binary transferred; review only. No localPath, rightsEvidence, active sha256 or reviewStatus publication gate changes. Independent media, scientific/visual and production acceptance required."
         }
       }
     },
@@ -1065,6 +1091,21 @@
             "sha256": "41905eb3f89de0dca3085d1e7561f2ba4d7f34f53ae9e2e4288bc47dd41c3b91"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-20-colorectal-cancer-candidate.webp",
+          "gitBlob": "3458c4f583aac12ecbce2df2870576c0441508c0",
+          "sha256": "83a1eefc4e42a460e016af1bb6576f2955da4d971658671c5422eddee499b2d7",
+          "bytes": 148704,
+          "width": 1920,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Purple_cells.jpg",
+          "credit": "Yves Pommier and Rozenn Josse / NCI",
+          "licenceEvidence": "NIH public-domain designation and Public Domain Mark 1.0; independent scientific and media acceptance pending.",
+          "proposedAlt": "Fluorescence micrograph of human colorectal cancer cells in a research experiment",
+          "proposedCaption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
+          "scope": "Review candidate only; not approved for publication."
         }
       }
     },
@@ -1144,7 +1185,37 @@
             "bytes": 133172,
             "sha256": "c587acf80412141ecfe36ee885792670e289d08e81233d76e554a783241d610f"
           },
-          "scope": "Exact uploaded original SHA-1 matched published Commons checksum. Supplementary detail candidate for slot 21, not a new slot; independent caption/visual clearance and local integration pending."
+          "scope": "Exact uploaded original SHA-1 matched published Commons checksum. Supplementary detail candidate for slot 21, not a new slot; independent caption/visual clearance and local integration pending.",
+          "repositoryBinaryCandidate": {
+            "date": "2026-12-05",
+            "path": "assets/media/oncology/slot-21-squamous-cell-detail-review.webp",
+            "gitBlob": "542a6296fc5d03609ae351f6dedf2a603514fe57",
+            "sha256": "c587acf80412141ecfe36ee885792670e289d08e81233d76e554a783241d610f",
+            "bytes": 133172,
+            "width": 578,
+            "height": 458,
+            "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+            "credit": "Mikael Häggström, MD",
+            "licenceEvidence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+            "proposedAlt": "Detail of abnormal keratinocytes across the epidermis in cutaneous squamous cell carcinoma in situ.",
+            "proposedCaption": "Supplementary detail of cutaneous squamous cell carcinoma in situ; not a separate slot. Owner-supplied image converted to WebP. Credit Mikael Häggström, MD.",
+            "scope": "Actual owner-supplied WebP bytes transferred as review candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-21-squamous-cell-carcinoma-candidate.webp",
+          "gitBlob": "a95737cf067ddf67dfd2e83b624aa7f3488b2dbc",
+          "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+          "bytes": 507452,
+          "width": 1280,
+          "height": 1707,
+          "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+          "credit": "Mikael Häggström, MD",
+          "licenceEvidence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+          "proposedAlt": "Light micrograph of cutaneous squamous cell carcinoma in situ.",
+          "proposedCaption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; owner-supplied resized derivative, converted to WebP. Not equivalent to the original microscopy technique. Credit Mikael Häggström, MD.",
+          "scope": "Actual owner-supplied WebP bytes transferred as review candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
         }
       }
     },
@@ -1349,6 +1420,31 @@
             },
             "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
           }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-25-cancer-cells-candidate.webp",
+          "gitBlob": "ae488d210b5e92b04e097695b5c35513bbf2a0da",
+          "sha256": "e0c9e77d65780adfd3a5a3baa87338d99c1f74164c153cce2627a5b7ee5704d0",
+          "bytes": 461264,
+          "width": 1920,
+          "height": 1283,
+          "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+          "credit": "Dr. Cecil Fox / NCI (image 2305)",
+          "licenceEvidence": "NCI Visuals Online image 2305 explicitly permits unrestricted reuse and requests source/creator credit; Commons records worldwide public-domain dedication. Independent rights and scientific equivalence pending.",
+          "proposedAlt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture.",
+          "proposedCaption": "Representative darkfield contrast microscopy of cancer cells in culture, original magnification 500×. Owner-supplied resized derivative converted to WebP; no claim of therapeutic efficacy. Credit Dr. Cecil Fox / NCI (image 2305). Re-encoded from the verified prior WebP at unchanged dimensions to meet the 800,000-byte ceiling; image-quality acceptance pending.",
+          "scope": "Exact candidate binary transferred; review only. No localPath, rightsEvidence, active sha256 or reviewStatus publication gate changes. Independent media, scientific/visual and production acceptance required."
+        },
+        "previousReviewBinary": {
+          "date": "2026-12-05",
+          "sourceCommit": "ccd83d7acf158d4cb5cf861675ee4204b6539a48",
+          "gitBlob": "883f3947d350de669b56ebac441b409129bb5f57",
+          "sha256": "f63d44e63bebc94995a9300403d395fe221c3a4e57cbd278a5e5ec260cc1a060",
+          "bytes": 846206,
+          "width": 1920,
+          "height": 1283,
+          "scope": "Byte-exact previous candidate retained in Git history; exceeds delivery ceiling; superseded by re-encoded WebP for independent image-quality acceptance."
         }
       }
     }
