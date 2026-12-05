@@ -21,7 +21,7 @@
     },
     "exactDuplicateGroups": 65,
     "perceptualDuplicateCandidateGroups": 250,
-    "overPublicDeliveryFileCeiling": 2,
+    "overPublicDeliveryFileCeiling": 0,
     "lcpRelevantAssets": 194
   },
   "assets": [
@@ -55276,7 +55276,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/healthcare-editorial.jpg",
@@ -55313,7 +55313,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-249",
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/healthcare.jpg",
@@ -55350,7 +55350,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-249",
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/hela.jpg",
@@ -55387,7 +55387,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/laboratory.jpg",
@@ -55424,7 +55424,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/pillars.png",
@@ -55461,7 +55461,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "REVIEW_OVER_800_KB"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/port-editorial.jpg",
@@ -55498,7 +55498,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-250",
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/port.jpg",
@@ -55535,7 +55535,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-250",
-      "budgetReview": "REVIEW_OVER_800_KB"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     },
     {
       "path": "src/content/original-v10-v13-owner-media/quantum-refrigerator.jpg",
@@ -55572,7 +55572,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+      "budgetReview": "REVIEW_GOVERNED_SOURCE_MASTER_EXEMPT_FROM_PUBLIC_DELIVERY_BUDGET"
     }
   ]
 }

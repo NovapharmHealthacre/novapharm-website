@@ -530,7 +530,20 @@ const chatGptStatus = stageChatGptFeed(root, output);
 console.log("ChatGPT UK discovery feed:", chatGptStatus.published
   ? chatGptStatus.rows + " verified retail product(s)" : "withheld — no verified eligible offers");
 
-const stagedFiles = walk(output);
+// Exact owner review masters are retained outside the public allowlist.
+ // The physical delivery ceiling still applies to all original-design raster derivatives.
+ if (existsSync(join(output, "src", "content", "original-v10-v13-owner-media"))) {
+   throw new Error("Nonpublic original design source masters entered the Pages artifact");
+ }
+ const originalDesignDelivery = join(output, "assets", "original-design");
+ if (existsSync(originalDesignDelivery)) {
+   for (const file of walk(originalDesignDelivery)) {
+     if ((relative(originalDesignDelivery, file).replaceAll("\\", "/").startsWith("photos/") || /\.(?:avif|jpe?g|png|webp)$/i.test(file)) && statSync(file).size > 800_000) {
+       throw new Error("Original design public delivery image exceeds 800 KB: " + relative(output, file));
+     }
+   }
+ }
+ const stagedFiles = walk(output);
 if (!stagedFiles.length) throw new Error("Pages artifact contains no files.");
 
 for (const file of stagedFiles) {
