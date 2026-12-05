@@ -343,6 +343,25 @@ async function verifyPage(page: Page, engine: string, viewport: (typeof viewport
   screenshots += 1;
 
   if (keyViewport) {
+    // Image preloading can scroll to a lower anchor, and smooth scrolling can
+    // leave the breadcrumb partially under the sticky header during Axe.
+    // Restore the normal entry viewport without changing any accessibility rule.
+    await page.evaluate(async () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
+    assert.equal(await page.evaluate(() => window.scrollY), 0, `${engine} ${route}: accessibility entry viewport not restored`);
+    if (route === "/news-insights/" && viewport.name === "mobile-390") {
+      const home = page.locator('.breadcrumbs a[href="/"]');
+      assert.equal(await home.count(), 1);
+      const target = await home.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const hit = (y: number) => { const e = document.elementFromPoint(x, y); return e !== null && el.contains(e); };
+        return { width: r.width, height: r.height, unobscured: hit(r.top + 2) && hit(r.top + r.height / 2) && hit(r.bottom - 2) };
+      });
+      assert.ok(target.width >= 24 && target.height >= 44 && target.unobscured, `${engine} ${route}: Home breadcrumb touch target is clipped: ${JSON.stringify(target)}`);
+    }
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     accessibilityRuns += 1;
     for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
