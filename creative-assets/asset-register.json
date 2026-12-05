@@ -634,6 +634,36 @@
       "caption": "Unmasked white foreground layer; Icon Composer background and appearance effects are composed in native tooling.",
       "technicalStatus": "exact-approved-path-derived-SVG; icon source only; Xcode native export and device QA pending",
       "ownerApproval": "Owner-directed HIG Icon Composer implementation, 16 November 2026; native app identity publication remains gated"
+    },
+    {
+      "path": "assets/media/oncology/slot-06-killer-t-cells-candidate.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+      "licence": "NIH gallery public-domain designation; Commons Public Domain Mark 1.0 and US federal-government public-domain basis. UK scope and independent clearance pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "601x401",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Super-resolution microscopy of cytotoxic T cells surrounding a cancer cell.",
+      "caption": "Representative microscopy; credit Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH. Owner-supplied image converted to WebP. Not evidence of treatment efficacy.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
+    },
+    {
+      "path": "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+      "licence": "Commons records worldwide public-domain dedication and fallback grant for any purpose by the author, with NCI unrestricted reuse and credit request. Independent rights and scientific equivalence pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "H&E-stained histologic slide of breast cancer cells invading surrounding tissue.",
+      "caption": "Representative breast cancer histology, original microscopy at 200×. Credit Dr. Cecil Fox / NCI. Owner-supplied resized image converted to WebP; not fluorescence microscopy or evidence of efficacy.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
     }
   ],
   "missingApprovedAssets": [
