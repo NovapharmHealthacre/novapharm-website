@@ -793,15 +793,17 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 6,
-      "referenceCount": 8,
+      "usageCount": 8,
+      "referenceCount": 12,
       "usageFiles": [
+        ".github/workflows/approved-v10-v13-candidate.yml",
         "apps/technology/app/layout.tsx",
         "apps/technology/app/manifest.ts",
         "apps/technology/components/brand.tsx",
         "apps/technology/lib/seo.ts",
         "apps/technology/package.json",
-        "docs/application-media-provenance.json"
+        "docs/application-media-provenance.json",
+        "src/content/approved-v10-v13-media-register.json"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -1492,8 +1494,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 11,
-      "referenceCount": 15,
+      "usageCount": 13,
+      "referenceCount": 18,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         ".github/workflows/publish-aws-contact-production.yml",
@@ -1505,7 +1507,9 @@
         "scripts/test-global-distribution-foundation.mjs",
         "scripts/test-official-brand-triad.mjs",
         "scripts/test-public-visual-versioning.mjs",
-        "scripts/verify-live-official-brand.mjs"
+        "scripts/verify-live-official-brand.mjs",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -2020,8 +2024,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 113,
-      "referenceCount": 233,
+      "usageCount": 115,
+      "referenceCount": 237,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         "404.html",
@@ -2132,6 +2136,8 @@
         "scripts/verify-live-official-brand.mjs",
         "service-unavailable/index.html",
         "services/index.html",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json",
         "src/content/contact-managed-release.html",
         "src/integrations/sharepoint/secure-content-branding.mjs",
         "technology/index.html",
@@ -2371,13 +2377,15 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 6,
+      "referenceCount": 7,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         "config/brand-identities.json",
         "scripts/programme/generate-image-inventory.mjs",
-        "scripts/test-official-brand-triad.mjs"
+        "scripts/test-official-brand-triad.mjs",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -2451,8 +2459,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 8,
-      "referenceCount": 12,
+      "usageCount": 10,
+      "referenceCount": 16,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         "config/brand-identities.json",
@@ -2460,6 +2468,8 @@
         "scripts/test-intelligence-technology-page.mjs",
         "scripts/test-official-brand-triad.mjs",
         "scripts/verify-live-official-brand.mjs",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json",
         "src/content/technology-intelligence.html",
         "technology/index.html"
       ],
@@ -3395,8 +3405,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 9,
-      "referenceCount": 24,
+      "usageCount": 11,
+      "referenceCount": 30,
       "usageFiles": [
         ".github/workflows/publish-aws-contact-production.yml",
         "about/index.html",
@@ -3406,6 +3416,8 @@
         "scripts/apply-global-distribution-foundation.mjs",
         "scripts/test-global-distribution-foundation.mjs",
         "scripts/validate-module-media-sanity.mjs",
+        "src/content/oncology-v3/approved-review.html.txt",
+        "src/content/oncology-v3/media-register.json",
         "src/content/our-story.mjs"
       ],
       "exactDuplicateGroup": null,
@@ -7316,8 +7328,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 10,
-      "referenceCount": 24,
+      "usageCount": 11,
+      "referenceCount": 25,
       "usageFiles": [
         ".github/workflows/pages-live-publish.yml",
         ".github/workflows/pages-public-release-recovery.yml",
@@ -7328,7 +7340,8 @@
         "scripts/apply-corporate-product-discipline.mjs",
         "scripts/audit-restored-public-routes.mjs",
         "scripts/programme/validate-post-pr53-candidate.mjs",
-        "scripts/stage-pages-artifact.mjs"
+        "scripts/stage-pages-artifact.mjs",
+        "scripts/verify-restored-commerce-392-live.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -10009,11 +10022,12 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 3,
-      "referenceCount": 5,
+      "usageCount": 4,
+      "referenceCount": 6,
       "usageFiles": [
         "apps/portal/components/intelligence-sign-in.tsx",
         "docs/application-media-provenance.json",
+        "src/content/approved-v10-v13-media-register.json",
         "technology/v7/index.html"
       ],
       "exactDuplicateGroup": null,
@@ -32591,8 +32605,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 11,
-      "referenceCount": 29,
+      "usageCount": 13,
+      "referenceCount": 35,
       "usageFiles": [
         "docs/nutraxin-media-provenance.json",
         "index.html",
@@ -32603,6 +32617,8 @@
         "products/nutraxin/index.html",
         "seo/generated/social-image-register.json",
         "sitemap-images.xml",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json",
         "src/content/nutraxin-showcase.html",
         "src/content/products-editorial.html"
       ],
@@ -34397,8 +34413,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 9,
-      "referenceCount": 21,
+      "usageCount": 11,
+      "referenceCount": 27,
       "usageFiles": [
         "docs/nutraxin-media-provenance.json",
         "index.html",
@@ -34408,6 +34424,8 @@
         "products/nutraxin/vitamin-c/index.html",
         "seo/generated/social-image-register.json",
         "sitemap-images.xml",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json",
         "src/content/nutraxin-showcase.html"
       ],
       "exactDuplicateGroup": null,
@@ -34936,8 +34954,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 14,
-      "referenceCount": 45,
+      "usageCount": 16,
+      "referenceCount": 51,
       "usageFiles": [
         "docs/nutraxin-media-provenance.json",
         "index.html",
@@ -34951,6 +34969,8 @@
         "scripts/reconcile-social-authority.mjs",
         "seo/generated/social-image-register.json",
         "sitemap-images.xml",
+        "src/content/approved-v10-v13-media-audit.json",
+        "src/content/approved-v10-v13-media-register.json",
         "src/content/nutraxin-showcase.html",
         "src/content/products-editorial.html"
       ],
