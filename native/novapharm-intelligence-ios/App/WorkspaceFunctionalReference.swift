@@ -31,4 +31,29 @@ public enum WorkspaceFunctionalReference {
   default: return nil
   }
  }
+ public struct BatchRow: Equatable {
+  public let slug: String
+  public let value: Int64?
+  public var status: String { value == nil ? "rejected" : "evaluated" }
+ }
+ public struct BatchResult: Equatable {
+  public let modules: [BatchRow]
+  public var mode: String { "synthetic-offline" }
+  public var productionAccepted: Bool { false }
+  public var decisionAuthority: Bool { false }
+  public var evaluated: Int { modules.filter { $0.value != nil }.count }
+  public var rejected: Int { modules.count - evaluated }
+ }
+ private static let canonicalSlugs = ["medicine-search","medicine-overview","identity","evidence","observed-market","geography","market-structure","forecasts","signals","medicine-tape","supply-intelligence","regulatory-intelligence","pricing-reimbursement","tender-intelligence","portfolio","biotech-intelligence","capital-intelligence","decision-workspace","watchlists","alerts","reports","private-commercial"]
+ public static func evaluateBatch(_ entries: [(String,[Int64])], mode: String) -> BatchResult? {
+  guard mode == "synthetic-offline", entries.count == canonicalSlugs.count else { return nil }
+  var snapshot: [String:[Int64]] = [:]
+  for (slug, values) in entries {
+   guard canonicalSlugs.contains(slug), snapshot[slug] == nil, values.count == 3 else { return nil }
+   snapshot[slug] = values
+  }
+  return BatchResult(modules: canonicalSlugs.map { slug in
+   BatchRow(slug: slug, value: evaluate(slug, snapshot[slug] ?? [], mode: mode))
+  })
+ }
 }
