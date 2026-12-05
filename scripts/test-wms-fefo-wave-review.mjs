@@ -176,3 +176,29 @@ test("remaining shelf life is assessed at the order due date, not review date",(
   assert.equal(short.shortfalls[0].unfilledUnits,20);
   assert.equal(short.availableToPromise,null);
 });
+
+test("picks scarce stock by actual due instant regardless of fractional seconds format",()=>{
+  const stock=[lot({onHand:40,reserved:0,quarantined:0})];
+  const lines=[
+    order({orderId:"ORDER-ZERO",dueAt:"2026-11-17T10:00:00Z"}),
+    order({orderId:"ORDER-LATER",dueAt:"2026-11-17T10:00:00.14Z"}),
+    order({orderId:"ORDER-FIRST",dueAt:"2026-11-17T10:00:00.1Z"}),
+  ];
+  for (const input of [lines,[...lines].reverse()]) {
+    const r=review(stock,input);
+    assert.equal(r.status,"partial_fefo_review_with_shortfalls");
+    assert.deepEqual(r.proposedPicks.map(x=>x.orderId),["ORDER-ZERO","ORDER-FIRST"]);
+    assert.deepEqual(r.shortfalls.map(x=>x.orderId),["ORDER-LATER"]);
+    assert.equal(r.waveReleased,false);
+  }
+});
+
+test("equivalent due timestamps use the stable order ID tie-breaker",()=>{
+  const stock=[lot({onHand:20,reserved:0,quarantined:0})];
+  const r=review(stock,[
+    order({orderId:"ORDER-BBB",dueAt:"2026-11-17T10:00:00.000Z"}),
+    order({orderId:"ORDER-AAA",dueAt:"2026-11-17T10:00:00Z"}),
+  ]);
+  assert.deepEqual(r.proposedPicks.map(x=>x.orderId),["ORDER-AAA"]);
+  assert.deepEqual(r.shortfalls.map(x=>x.orderId),["ORDER-BBB"]);
+});
