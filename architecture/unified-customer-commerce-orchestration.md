@@ -3,7 +3,7 @@
 **Status:** Repository implementation candidate; NOT a production cutover, approved checkout, order settlement, or external licence.  
 **Reviewed:** 14 November 2026.  
 **Source of truth:** `packages/portal-contracts/src/module-catalog.json` (54 modules: 18 customer, 13 employee, 18 board/executive, 5 administrator; 48 currently navigation-visible and 6 gated), `src/core/enterprise-domain-service-base.mjs`, `apps/portal/data/routes.ts`.  
-**Owner direction:** Do not offer a separate Nutraxin ordering application. Nutraxin and ESCO Anand are collections in **My Products** on the same authorised Customer workspace.
+**Owner direction:** Do not offer a separate Nutraxin ordering application. Nutraxin, Connective Pharma and ESCO Anand are collections in **My Products** on the same authorised Customer workspace.
 
 ## 1. One platform, four strict access boundaries
 
@@ -42,7 +42,7 @@ A personal consumer account is not automatically an approved trade account. Pres
 
 The 18 canonical Customer modules are: Customer Dashboard, My Account, My Orders, My Invoices, My Statements, My Products, Price Lists, Stock Availability, Order Tracking, Delivery Tracking, Returns, Quality Complaints, Documents, Support Tickets, Regulatory Documents, Downloads, Customer Analytics and Settings.
 
-**My Products** displays **account-authorised** Nutraxin and ESCO records from the same canonical product/price/stock rights views. Storefront-only code, supplier SSM provisional pricing and the ESCO public catalogue do **not** automatically confer customer prices or purchase eligibility. Public corporate product links may carry an allowlisted selection intent into the portal; they do not charge, reserve, submit or assign a tenant.
+**My Products** displays **account-authorised** Nutraxin, Connective and ESCO records from the same canonical product/price/stock rights views. Storefront-only code, supplier SSM provisional pricing and the ESCO public catalogue do **not** automatically confer customer prices or purchase eligibility. Public corporate product links may carry an allowlisted selection intent into the portal; they do not charge, reserve, submit or assign a tenant.
 
 ## 3. Unified basket → governed transaction, algorithm
 
@@ -51,7 +51,7 @@ One basket and one customer order interface can contain different collections. T
 ```mermaid
 flowchart TD
     A[Customer opens My Products] --> B[Load only customer-authorised collection records]
-    B --> C[Add items from Nutraxin / ESCO to one draft basket]
+    B --> C[Add items from Nutraxin / Connective / ESCO to one draft basket]
     C --> D[Server validates quantities and unique SKUs]
     D --> E{Verified customer + account scope?}
     E -->|No| X[Reject / audit; no customer data disclosed]
@@ -78,7 +78,7 @@ flowchart TD
 
 **Algorithms implemented in this candidate:** `src/core/unified-customer-commerce.mjs` performs a pure server-side PRE-CHECKOUT decision. It checks verified tenant identity and Customer scope, active account status, duplicate/invalid lines, account-owned offers, permitted collection/channel/market, explicit regulated authorisation, approved price/quantity, verified rights/ATP, and server-owned production/tax/fulfilment/payment gates. It returns only `access_denied`, `invalid_basket`, `blocked`, `browse_only`, `request_quote`, `split_review_required`, or `checkout_review`. **None** of these states creates an order, reserves stock, invoices or starts payment. `checkout_review` requires an idempotency key and *still* demands the transactional backend's final commit checks.
 
-**Unimplemented release dependencies:** An approved and durable order transaction service and idempotency ledger; up-to-date Nutraxin and ESCO source rights / jurisdiction / sellable-stock mappings; tax and merchant-of-record acceptance; customer identity reconciliation; vendor-leg settlement and delivery contract; signed Stripe reconciliation and refund/return handling; tested production ingress to the governed Enterprise Portal. No new test passing in isolation satisfies these dependencies.
+**Unimplemented release dependencies:** An approved and durable order transaction service and idempotency ledger; up-to-date Nutraxin, Connective and ESCO source rights / jurisdiction / sellable-stock mappings; tax and merchant-of-record acceptance; customer identity reconciliation; vendor-leg settlement and delivery contract; signed Stripe reconciliation and refund/return handling; tested production ingress to the governed Enterprise Portal. No new test passing in isolation satisfies these dependencies.
 
 ## 4. Order and fulfilment lifecycle
 
@@ -125,3 +125,6 @@ No UI-created "paid" or "delivered" claim. The server must enforce allowed trans
 6. Rehearse reversible DNS/API cutover; only then transfer `portal.novapharmhealthcare.com` and retire the standalone Nutraxin ordering UI while preserving customer accounts and records.
 
 **Non-negotiable:** no unverified regulated sale, invented customer records, external messages/emails, production payment activation, unreviewed DNS cutover, or cross-role privilege escalation.
+
+### 2 December 2026 — three-collection planning extension
+Connective is included in the pure pre-checkout collection registry. This does not activate a customer route, confer access, merge settlement legs, enable payments, or treat supplier-backed ordering capacity as verified available-to-promise stock. Existing public retail and ESCO checkout remain independent until transactional and identity integration are accepted.

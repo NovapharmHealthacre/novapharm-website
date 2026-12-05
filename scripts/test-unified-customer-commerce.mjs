@@ -43,10 +43,10 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-test("both collections map into the same customer Products workspace, not independent checkout portals", () => {
-  assert.deepEqual(Object.keys(UNIFIED_COLLECTIONS), ["nutraxin", "esco"]);
+test("all three collections map into the same customer Products workspace, not independent checkout portals", () => {
+  assert.deepEqual(Object.keys(UNIFIED_COLLECTIONS), ["nutraxin", "connective", "esco"]);
   for (const collection of Object.values(UNIFIED_COLLECTIONS)) {
-    assert.match(collection.workspaceRoute, /^\/portal\/products\/\?collection=(?:nutraxin|esco)$/u);
+    assert.match(collection.workspaceRoute, /^\/portal\/products\/\?collection=(?:nutraxin|connective|esco)$/u);
   }
 });
 
@@ -161,4 +161,21 @@ test("only a valid idempotency key may reach checkout review", () => {
   assert.equal(planUnifiedCustomerCommerce(input({
     release: { ...release, bindingOrdersEnabled: false },
   })).state, "request_quote");
+});
+
+ test("three-supplier basket remains one review with separate governed legs and no financial side effects", () => {
+ const lines=[{sku:"NUT-UK-VD3-T120",quantity:2},{sku:"NP-CP-5021265243518",quantity:1},{sku:"NP-ESCO-0003",quantity:1}];
+ const offers=[offer(lines[0].sku),offer(lines[1].sku,"connective",{unitPriceMinor:1099}),offer(lines[2].sku,"esco",{productClass:"medical-device",unitPriceMinor:71000})];
+ const plan=planUnifiedCustomerCommerce(input({basket:{idempotencyKey:request,lines},offers}));
+ assert.equal(plan.state,"split_review_required");
+ assert.deepEqual(plan.groups.map(g=>g.collection),["nutraxin","connective","esco"]);
+ assert.deepEqual(plan.groups.map(g=>g.indicativeSubtotalMinor),[2500,1099,71000]);
+ for(const key of ["paymentStarted","stockReserved","bindingOrderCreated","invoiceCreated"])assert.equal(plan[key],false);
+ for(const extra of [{entitled:false},{customerId:"CUS_OTHER-9999"},{saleStatus:"held"}]){
+  const invalid=offers.map((o,i)=>i===1?{...o,...extra}:o);
+  assert.equal(planUnifiedCustomerCommerce(input({basket:{idempotencyKey:request,lines},offers:invalid})).state,"blocked");
+ }
+ const noAtp=offers.map((o,i)=>i===1?{...o,availableToPromiseVerified:false}:o);
+ assert.equal(planUnifiedCustomerCommerce(input({basket:{idempotencyKey:request,lines},offers:noAtp})).state,"request_quote");
+ assert.equal(planUnifiedCustomerCommerce(input({customer:{...customer,channel:"personal",businessApproved:false},basket:{idempotencyKey:request,lines},offers})).state,"blocked");
 });

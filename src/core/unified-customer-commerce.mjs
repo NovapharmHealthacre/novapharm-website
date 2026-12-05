@@ -8,6 +8,7 @@
  */
 export const UNIFIED_COLLECTIONS = Object.freeze({
   nutraxin: Object.freeze({ label: "Nutraxin", workspaceRoute: "/portal/products/?collection=nutraxin" }),
+  connective: Object.freeze({ label: "Connective Pharma", workspaceRoute: "/portal/products/?collection=connective" }),
   esco: Object.freeze({ label: "ESCO Anand", workspaceRoute: "/portal/products/?collection=esco" }),
 });
 
