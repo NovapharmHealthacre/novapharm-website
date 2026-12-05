@@ -10,6 +10,8 @@ on:
       - 'scripts/stage-pages-artifact.mjs'
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
+      - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
+      - 'docs/original-v10-v13-sole-owner-rights.json'
       - 'scripts/test-original-v10-v13-production-contract.mjs'
       - 'scripts/verify-original-design-oncology-unchanged.mjs'
       - '.github/workflows/publish-aws-contact-production.yml'
@@ -24,6 +26,8 @@ on:
     paths:
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
+      - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
+      - 'docs/original-v10-v13-sole-owner-rights.json'
       - '.github/workflows/original-v10-v13-design-acceptance.yml'
       - '.github/workflows/publish-aws-contact-production.yml'
   workflow_dispatch:

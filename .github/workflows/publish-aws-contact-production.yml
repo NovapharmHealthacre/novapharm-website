@@ -142,8 +142,13 @@ on:
         type: boolean
         required: false
         default: false
+      original_design_sole_owner:
+        description: Explicit scoped sole-owner governance (authenticated owner, complete rights dossier, exact-main CI)
+        type: boolean
+        required: false
+        default: false
       original_design_approval_pr:
-        description: Merged exact-main PR carrying two independent artifact approvals
+        description: Merged exact-main PR carrying the selected authorization
         type: string
         required: false
       original_design_digest:
@@ -158,6 +163,7 @@ permissions:
   deployments: read
   pull-requests: read
   issues: read
+  actions: read
 
 # Builds may be queued from a reviewed ancestor, but production publication
 # requires exact current main and forward ancestry from the last live release.
@@ -189,6 +195,7 @@ jobs:
           RELEASE_EVENT: ${{ github.event_name }}
           BRANDING_ONLY_REQUESTED: ${{ inputs.branding_only }}
           ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
           ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
           ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
           GH_TOKEN: ${{ github.token }}
@@ -838,6 +845,7 @@ jobs:
           RELEASE_EVENT: ${{ github.event_name }}
           BRANDING_ONLY: ${{ inputs.branding_only }}
           ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
           ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
           ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
@@ -936,6 +944,7 @@ jobs:
           RELEASE_EVENT: ${{ github.event_name }}
           BRANDING_ONLY: ${{ inputs.branding_only }}
           ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
           ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
           ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
