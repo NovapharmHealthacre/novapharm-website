@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {open,stat,mkdir} from "node:fs/promises";
+import {constants} from "node:fs";
+import {resolve,join,extname,sep} from "node:path";
+import {chromium,webkit} from "playwright";
+
+const root=resolve(process.argv[2]);
+const artifacts=resolve("artifacts/original-design/staged-canonical");
+await mkdir(artifacts,{recursive:true});
+const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".svg":"image/svg+xml",".woff2":"font/woff2",".ico":"image/x-icon"};
+const server=createServer(async(req,res)=>{
+ try{
+  if(req.method!=="GET"){res.writeHead(405).end();return;}
+  const p=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+  let f=resolve(root,"."+p);
+  if(f!==root&&!f.startsWith(root+sep)){res.writeHead(403).end();return;}
+  // Resolve only explicit directory URLs and read the same checked descriptor.
+  if(p.endsWith("/"))f=join(f,"index.html");
+  const fd=await open(f,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+  let bytes;
+  try{
+   if(!(await fd.stat()).isFile()){res.writeHead(404).end();return;}
+   bytes=await fd.readFile();
+  }finally{await fd.close();}
+  res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
+ }catch{res.writeHead(404).end();}
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const origin="http://127.0.0.1:"+server.address().port;
+try{
+ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
+  const browser=await driver.launch({headless:true});
+  try{
+   for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+    const context=await browser.newContext({viewport,locale:"en-GB",reducedMotion:"reduce",serviceWorkers:"block"});
+    try{
+     await context.route("**/*",r=>r.request().url().startsWith(origin+"/")?r.continue():r.abort());
+     for(const [route,id,hero,sections] of [["/","homepage-v10",".hero10.photo",12],["/technology/","intelligence-v13",".techhero",11]]){
+      const page=await context.newPage(),errors=[];
+      page.on("pageerror",e=>errors.push(e.message));
+      const response=await page.goto(origin+route,{waitUntil:"load"});
+      assert.equal(response.status(),200);
+      assert.equal(await page.locator("body").getAttribute("data-original-design-review"),id);
+      assert.equal(await page.locator("main > section").count(),sections);
+      assert.ok(await page.locator(hero).isVisible());
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),"noindex, nofollow");
+      const reject=page.locator('[data-consent-action="reject"]:visible').first();
+      if(await reject.count())await reject.click();
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("np_cookie_consent")).categories.analytics),false);
+      const media=await page.locator('img[src^="/assets/original-design/photos/"]').evaluateAll(async imgs=>{for(const i of imgs)i.loading="eager";await Promise.all(imgs.map(i=>i.decode()));return imgs.map(i=>({src:i.getAttribute("src"),w:i.naturalWidth,h:i.naturalHeight}));});
+      assert.ok(media.length>0&&media.every(x=>x.w>0&&x.h>0));
+      for(const image of media){assert.match(image.src,/^\/assets\/original-design\/photos\/[a-f0-9]{24}\.(jpg|png|webp|avif)$/);assert.ok((await stat(join(root,image.src.slice(1)))).size<=800_000);}
+      assert.ok(await page.locator('[data-original-services] a[href="/products/nutraxin/bag/"]').count());
+      assert.ok(await page.locator('[data-original-services] a[href="https://intelligence.novapharmhealthcare.com/"]').count());
+      await page.locator("#tabecon").click();await page.locator("#cost").fill("1000");await page.locator("#effect").fill("0.2");await page.locator("#threshold").fill("20000");assert.ok((await page.locator("#nmb").innerText()).trim());
+      if(id==="intelligence-v13"){
+       for(const i of [0,1,2,3]){await page.locator('[data-plan12="'+i+'"]').click();assert.equal(await page.locator("#plandetail12 a.under").getAttribute("href"),"#original-plan-"+i);}
+       assert.equal(await page.locator("#original-plan-1 a").getAttribute("href"),"https://buy.stripe.com/00waEQ1gQ1Lr2x87aIdby00");
+      }
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.screenshot({path:join(artifacts,name+"-"+viewport.width+"-"+id+".png"),animations:"disabled"});
+      assert.deepEqual(errors,[]);
+      await page.close();
+     }
+    }finally{await context.close();}
+   }
+  }finally{await browser.close();}
+ }
+ console.log("Both staged canonical routes passed local delivery, consent, service handoffs and representative interactions in Chromium/WebKit; no external actions or publication.");
+}finally{server.close();}
