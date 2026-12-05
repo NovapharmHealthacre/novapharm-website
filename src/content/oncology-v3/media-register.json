@@ -1269,6 +1269,20 @@
             },
             "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
           }
+        },
+        "ownerIntakeV72": {
+          "date": "2026-12-05",
+          "source": "https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no",
+          "credit": "Louis Reed / Unsplash",
+          "licence": "https://unsplash.com/license",
+          "sourceDate": "2018-07-21",
+          "originalSha256": "8fab84c7d6aa2ffe9ce65466cdfed47de8d1a1cb0207bc33dd9dffead0255015",
+          "deliverySha256": "632550d459cfb9fd7f22d2b6ef7ace23380b36e696a41a6a90682853a7926688",
+          "gitBlob": "111a158ba392194ed3a99c05d72cc611dd1f6219",
+          "bytes": 254978,
+          "width": 1920,
+          "height": 1280,
+          "scope": "Generic laboratory sample preparation only. No Pfizer or NovaPharm facility, ADC manufacturing, oncology-specific efficacy or endorsement claim. Source copyright licence checked; independent media and science acceptance pending. Physical repository transfer outstanding."
         }
       }
     },
