@@ -357,8 +357,12 @@ async function verifyPage(page: Page, engine: string, viewport: (typeof viewport
       const target = await home.evaluate(el => {
         const r = el.getBoundingClientRect();
         const x = r.left + r.width / 2;
-        const hit = (y: number) => { const e = document.elementFromPoint(x, y); return e !== null && el.contains(e); };
-        return { width: r.width, height: r.height, unobscured: hit(r.top + 2) && hit(r.top + r.height / 2) && hit(r.bottom - 2) };
+        // Inline the predicate so tsx does not serialize a Node-only function-name helper.
+        const unobscured = [r.top + 2, r.top + r.height / 2, r.bottom - 2].every(y => {
+          const hitElement = document.elementFromPoint(x, y);
+          return hitElement !== null && el.contains(hitElement);
+        });
+        return { width: r.width, height: r.height, unobscured };
       });
       assert.ok(target.width >= 24 && target.height >= 44 && target.unobscured, `${engine} ${route}: Home breadcrumb touch target is clipped: ${JSON.stringify(target)}`);
     }
