@@ -11,6 +11,7 @@ on:
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
       - 'scripts/test-original-v10-v13-production-contract.mjs'
+      - 'scripts/verify-original-design-oncology-unchanged.mjs'
       - '.github/workflows/publish-aws-contact-production.yml'
       - '.github/workflows/original-v10-v13-design-acceptance.yml'
       - 'src/content/homepage-v10/**'
@@ -18,6 +19,13 @@ on:
       - 'src/content/approved-v10-v13.json'
       - 'src/content/original-v10-v13-owner-media.json'
       - 'src/content/original-v10-v13-owner-media/**'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/prepare-original-v10-v13-release.mjs'
+      - 'scripts/lib/original-v10-v13-production-contract.mjs'
+      - '.github/workflows/original-v10-v13-design-acceptance.yml'
+      - '.github/workflows/publish-aws-contact-production.yml'
   workflow_dispatch:
 permissions:
   contents: read
