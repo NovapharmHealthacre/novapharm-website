@@ -4,3 +4,6 @@ Each canonical module has one bounded, deterministic synthetic numeric operation
 
 ## Unified web execution
 The web reference can run all 22 operations from one complete synthetic input snapshot. The batch requires the exact canonical module set, rejects missing, duplicate and unknown modules and live mode, reports each rejected calculation as unavailable, and never confers production or decision authority. Native per-module references remain unchanged; a native batch screen and authenticated live services require separate implementation and acceptance.
+
+## Native batch parity
+Swift and Kotlin now implement the same complete 22-module synthetic batch contract, with canonical ordering, invalid/missing/duplicate/unknown module rejection, live-mode denial, per-module unavailable values and immutable result snapshots. Both native preview screens expose all-module execution. Golden tests use the same reviewed fixture values as the web. No live service, production certification or decision authority is introduced.
