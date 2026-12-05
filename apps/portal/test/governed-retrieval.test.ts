@@ -34,3 +34,15 @@ test("receipt must postdate the observed evidence; session revocation during aud
  const revoked=fixture();let audited=false;revoked.authority.recordAccess=async()=>{audited=true;return {committed:true,auditId:"audit-1"};};revoked.authority.resolveSession=async()=>audited?{...context,active:false}:context;
  const result=await retrieveGovernedEvidence({...input,authority:revoked.authority});assert.equal(result.reason,"session_revoked_after_audit");assert.deepEqual(result.citations,[]);
 });
+
+
+test("retrieval binds the released excerpt to the detached admitted row and original request",async()=>{
+ const f=fixture(),original=f.row.text,originalHash=f.row.sha256;
+ const request={...input.request};
+ f.authority.resolveSession=async()=>{request.module="reports";request.limit=10;return context;};
+ f.authority.verifyReceipt=async()=>{f.row.text="unadmitted replacement";f.row.sha256="b".repeat(64);return f.proof;};
+ const result=await retrieveGovernedEvidence({...input,request,authority:f.authority});
+ assert.equal(result.state,"candidate_retrieval");
+ assert.equal(result.citations[0]?.excerpt,original);
+ assert.equal(result.citations[0]?.sha256,originalHash);
+});
