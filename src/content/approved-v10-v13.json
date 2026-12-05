@@ -1,0 +1,56 @@
+{
+  "schema": "novapharm-approved-design-baseline-v1",
+  "approvedDate": "2026-12-04",
+  "references": [
+    {
+      "id": "homepage-v10",
+      "route": "/",
+      "source": "src/content/homepage-v10/approved-review.html.txt",
+      "bytes": 1852958,
+      "sha256": "9968e5748f01bd45c02a7c1297c960831549565a4f32ab0c96648d0edc1937d5",
+      "h1": "Medicine. Beyond borders.",
+      "headings": [
+        "Healthcare is a human need. Access is a systems challenge.",
+        "Behind every medicine, a life.",
+        "The world. Within reach.",
+        "See the whole system.",
+        "Better questions. Better decisions.",
+        "Science is never finished.",
+        "Knowledge is only the beginning.",
+        "Health, in everyday life.",
+        "Trust is earned. Not assumed.",
+        "Science. Access. Human possibility."
+      ]
+    },
+    {
+      "id": "intelligence-v13",
+      "route": "/technology/",
+      "source": "src/content/intelligence-v13/approved-review.html.txt",
+      "bytes": 974050,
+      "sha256": "035e8c8223e05f3a975e59475d9c60253d4564da0e0078177e16936c91369f9f",
+      "h1": "Understand what comes next.",
+      "headings": [
+        "Data is everywhere. Understanding is not.",
+        "Start with a question. Follow the evidence.",
+        "See the whole system.",
+        "Four perspectives. One connected intelligence.",
+        "See the decision before you make it.",
+        "From raw information to reproducible intelligence.",
+        "Knowledge is a beginning. Discovery is the work.",
+        "Every conclusion should be accountable.",
+        "Choose the depth of your research.",
+        "Beyond information. Towards understanding."
+      ]
+    }
+  ],
+  "policy": {
+    "reviewOnly": true,
+    "exactVisualAcceptanceRequired": true,
+    "authenticatedRuntimeSeparate": true,
+    "existingProductionPublisherOnly": true,
+    "independentApprovals": [
+      "#1467",
+      "#495"
+    ]
+  }
+}

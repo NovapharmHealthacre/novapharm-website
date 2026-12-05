@@ -11,7 +11,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://cdn.prod.website-files.com/641371e21643b94fed11b7ca/647e8ddec5092e1c43e3d088_Healthcare%20Visitation%20Services%2C%20volunteer%20holding%20hands%20with%20cancer%20patient.jpg",
@@ -20,7 +34,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://d10p6pkj5na3og.cloudfront.net/oufoundation/Assets/Images/Oncology-doctors007-2-jpg/Oncology-doctors007-2x1500.jpg",
@@ -29,7 +57,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://fpajob.jp/recruit/images/scroll1.jpg",
@@ -38,7 +80,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "staff",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://i.natgeofe.com/n/5691a965-84a4-4b90-9072-9ca5e9747558/M1320895-T_lymphocytes_and_cancer_cell_SEM.jpg",
@@ -46,8 +102,21 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "National Geographic directs reuse applicants to original creators; no exact commercial licence established.",
+      "policySource": "https://ngpdesk.my.site.com/s/article/where-can-i-get-permission-to-use-an-article-photograph-or-map-from-one-of-your-magazines-books-or-websites",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://i.natgeofe.com/n/efcf601f-304f-4396-b873-766c324a903c/further-cancer-treatment-t-cell.jpg",
@@ -55,8 +124,21 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "National Geographic directs reuse applicants to original creators; no exact commercial licence established.",
+      "policySource": "https://ngpdesk.my.site.com/s/article/where-can-i-get-permission-to-use-an-article-photograph-or-map-from-one-of-your-magazines-books-or-websites",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "scientific",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://ilrorwxhkoprlo5p-static.micyjz.com/cloud/ljBpkKrklrSRolirooknjo/1-600-400.png",
@@ -65,7 +147,20 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "equipment",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://image.made-in-china.com/365f3j00IEThmjvfJyGa/Pharma-Syrup-Bottle-Filler-Packaging-Automatic-Liquid-Syrup-Filling-and-Capping-Machine.webp",
@@ -73,8 +168,26 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "Terms V.2–3 retain supplier/platform intellectual property and restrict reuse absent written consent or applicable legal exception. No asset-specific commercial license or rights-holder authorization established.",
+      "policySource": "https://www.made-in-china.com/help/terms/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "equipment",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-04",
+          "section": "V. Intellectual Property, paragraphs 2–3",
+          "scope": "General platform terms, not an asset-specific license."
+        }
+      }
     },
     {
       "source": "https://img2.rtve.es/n/1744757?w=1600",
@@ -82,8 +195,26 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "RTVE provides a commercial licensing route through its commercial directorate. Exact still-image rights holder, licence scope and any third-party rights remain unverified.",
+      "policySource": "https://www.rtve.es/archivo-rtve/preguntas-frecuentes/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "editorial-science",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "commercial-licence-route",
+          "scope": "General policy only, not a licence for the selected image."
+        }
+      }
     },
     {
       "source": "https://mma.prnasia.com/media2/1250213/merck_adc_expansion.jpg?p=medium600",
@@ -91,8 +222,29 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "Original 2020 Merck press release and matching media identifier located; press distribution is not evidence of a commercial website reuse licence. Exact derivative and permissions remain outstanding.",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial-press",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "pressRelease": {
+          "date": "2020-09-09",
+          "sourcePage": "https://www.prnewswire.com/news-releases/merck-anuncia-una-expansion-en-la-fabricacion-de-conjugados-de-anticuerpos-831127209.html",
+          "originalImage": "https://mma.prnewswire.com/media/1250213/Merck_ADC_Expansion.jpg",
+          "sourceId": "1250213",
+          "officialAnnouncement": "https://www.emdgroup.com/en/news/antibody-drug-conjugate-manufacturing-expansion-09-09-2020.html",
+          "scope": "Original release references same numeric media identifier and image name; exact bytes, derivative and commercial reuse rights remain unverified."
+        }
+      }
     },
     {
       "source": "https://novapharmhealthcare.com/assets/media/about/novapharm-warehouse-original.jpg",
@@ -107,7 +259,28 @@
         "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
         "width": 1600,
         "height": 580,
-        "status": "source metadata confirmed; independent review and physical-byte verification outstanding"
+        "status": "Existing repository photograph physical bytes verified; Oncology-specific independent rights and route acceptance outstanding.",
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "owner-warehouse",
+          "disposition": "verify-owner-supplied-bytes-and-route-approval",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "byteVerification": {
+          "verifiedDate": "2026-12-04",
+          "sourceCommit": "9f52a2e4efc3a1b420f9edd78234490cefe684fe",
+          "repositoryPath": "assets/media/about/novapharm-warehouse-original.jpg",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "bytes": 152189,
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "method": "Decoded exact GitHub repository file base64 and independently recomputed SHA-256; matched recorded inventory; JPEG SOI and EOI present.",
+          "scope": "Existing About image bytes only; does not establish Oncology-local copy, crop or independent publication acceptance."
+        }
       }
     },
     {
@@ -117,7 +290,20 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/bdc7f903b32d4434b33ec7ea4f9591d2?v=8993042a",
@@ -126,7 +312,20 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "unidentified-laboratory",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
@@ -135,7 +334,20 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.axplora.com/content/uploads/2026/01/Axplora_ADC-manufacturing_%40DavidPiole-4-1-scaled.jpg",
@@ -143,8 +355,26 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "General site terms permit only personal noncommercial reuse, without modification and with notices retained. The selected filename includes a photographer-credit token; verify credit and obtain asset-specific commercial and crop permission or replace.",
+      "policySource": "https://www.axplora.com/legal-information/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial-photographer",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "publisher-restriction",
+          "scope": "General policy only, not a licence for the selected image."
+        }
+      }
     },
     {
       "source": "https://www.cancer.org/content/dam/cancer-org/images/photographs/news/woman-hugs-lady-wearing-hospital-gown.jpg",
@@ -152,8 +382,22 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "ACS requires prior written consent for reuse of website imagery unless otherwise indicated; no asset-specific exception or consent established.",
+      "policySource": "https://www.cancer.org/about-us/policies/content-usage.html",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/images/blog/2023/01/winshipspecialtypharmacy2000x1333.jpg",
@@ -161,8 +405,27 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "Emory states that Emory University and Emory Healthcare may lack authority to permit republication of some materials on their websites. Exact photographer, commercial permission and applicable subject consent remain unverified.",
+      "policySource": "https://communications.emory.edu/resources/web-guide/copyright.html",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-staff",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "third-party-rights-warning",
+          "scope": "General policy only, not a licence for the selected image."
+        }
+      }
     },
     {
       "source": "https://www.icr.ac.uk/images/default-source/appius-qa-test-images/breast-cancer-cells-%28stained-with-anti-cytokeratin---green%29-invading-through-a-layer-of-fibroblasts-%28stained-for-actin---red%29-nuclei-were-counterstained-with-dapi---blue.jpg?sfvrsn=1a303c1_1",
@@ -170,8 +433,21 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "ICR website terms limit site content to personal noncommercial use; obtain exact asset commercial licence or replacement.",
+      "policySource": "https://www.icr.ac.uk/legal/terms-and-conditions",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.jeffersonhealth.org/content/dam/health2021/images/photos/stock/people/clinical/ethnic-elderly-cancer-patient-with-nurse.jpg",
@@ -180,7 +456,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.nidcr.nih.gov/sites/default/files/styles/large_featured_item/public/colorized-scanning-electron%20micrograph_1.jpg?h=fb2d81bf&itok=zS2-dfay",
@@ -188,8 +478,25 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "NIH policy does not establish asset-specific rights",
-      "policySource": "https://policymanual.nih.gov/1184"
+      "rightsAssessment": "Related NIDCR article attributes its oral squamous carcinoma micrograph to Wellcome Collection. Exact review derivative identity and commercial-use rights are not verified. Do not clear by government-domain assumption.",
+      "policySource": "https://policymanual.nih.gov/1184",
+      "candidateEvidence": {
+        "relatedSourcePage": "https://www.nidcr.nih.gov/news-events/nidcr-news/2024/facing-cancer-head",
+        "credit": "Wellcome Collection",
+        "relatedRightsExample": "https://wellcomecollection.org/works/cywkmtct",
+        "status": "related image has noncommercial licence; exact match and commercial permission unverified",
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
@@ -198,7 +505,22 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "NIH policy does not establish asset-specific rights",
-      "policySource": "https://policymanual.nih.gov/1184"
+      "policySource": "https://policymanual.nih.gov/1184",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "relatedSourcePage": "https://beta.nih.gov/news-events/nih-research-matters/genomic-analysis-33-cancer-types-completed",
+        "status": "Related 2018 NIH article describes a squamous cell carcinoma image; exact derivative, credit and reuse rights not established."
+      }
     },
     {
       "source": "https://www.pfizer.com/sites/default/files/investors/financial_reports/annual_reports/2015/assets/images/innovation/oncology/page-intro.jpg",
@@ -206,8 +528,21 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "Pfizer FAQ requires written permission for use of Pfizer materials; no asset-specific permission established.",
+      "policySource": "https://www.pfizer.com/contact/faqs",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "corporate-research",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.rcsi.com/online/-/media/feature/course-online/course-online-details/pgdip-cancer-nursing.jpg",
@@ -216,7 +551,21 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-staff",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
@@ -224,8 +573,21 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "rightsAssessment": "UK UPS terms restrict copying and distribution absent express authorization or appropriate third-party permission; no asset-specific exception established.",
+      "policySource": "https://www.ups.com/gb/en/support/shipping-support/legal-terms-conditions/website-terms-of-use",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     },
     {
       "source": "https://www.vol.at/2026/01/newsimage416514-1536x1024.jpg",
@@ -234,7 +596,20 @@
       "rightsEvidence": null,
       "reviewStatus": "pending",
       "rightsAssessment": "third-party commercial-use and subject-release evidence required",
-      "policySource": null
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "editorial-science",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        }
+      }
     }
   ]
 }
