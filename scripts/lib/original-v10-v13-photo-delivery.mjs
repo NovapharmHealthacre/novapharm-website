@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile,writeFile,mkdir} from "node:fs/promises";
-import {join,extname} from "node:path";
+import {join} from "node:path";
 import sharp from "sharp";
 
 const hash=b=>createHash("sha256").update(b).digest("hex");
@@ -12,7 +12,7 @@ export const deliveryCeiling=800_000;
 export async function makeOriginalPhotoDelivery(bytes){
  const input=await sharp(bytes,{limitInputPixels:40_000_000}).metadata();
  assert.ok(["png","jpeg","webp","avif"].includes(input.format));
- assert.ok(input.width>0&&input.height>0&&!input.hasAlpha || input.width>0&&input.height>0);
+ assert.ok(input.width>0&&input.height>0);
  if(bytes.length<=deliveryCeiling)return {bytes,extension:input.format==="jpeg"?".jpg":"."+input.format,width:input.width,height:input.height,transformation:"byte-identical"};
  for(const quality of [100,97,95,92,90,87,84,80,75,70]){
   const candidate=await sharp(bytes,{limitInputPixels:40_000_000}).webp({quality,effort:6,smartSubsample:true}).toBuffer();
