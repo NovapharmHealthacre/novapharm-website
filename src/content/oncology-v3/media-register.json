@@ -405,12 +405,12 @@
         "byteRecheck": {
           "date": "2026-12-05",
           "repositoryRef": "main",
-          "repositoryPath": "assets/media/about/novapharm-warehouse-original.jpg",
           "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
           "bytes": 152189,
           "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
           "method": "Decoded current repository base64, recomputed SHA-256 and validated JPEG SOI/EOI; matches prior inventory.",
-          "scope": "Existing corporate asset only; no Oncology-local publication or independent acceptance asserted."
+          "scope": "Existing corporate asset only; no Oncology-local publication or independent acceptance asserted.",
+          "repositoryPathRef": "#/assets/10/candidateEvidence/byteVerification/repositoryPath"
         }
       }
     },
