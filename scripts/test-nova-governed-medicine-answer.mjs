@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { answerGovernedMedicineQuestion } from "../src/core/ai/nova-governed-medicine-answer.mjs";
+import { answerGovernedMedicineQuestion, answerGovernedBedrockMedicineQuestion } from "../src/core/ai/nova-governed-medicine-answer.mjs";
 
 const sha = "a".repeat(64);
 const contentHash = row => createHash("sha256").update(JSON.stringify({
@@ -252,4 +252,80 @@ test("server supplied acceptance and grant receipts are both required before any
   await assert.rejects(() => answerGovernedMedicineQuestion(missingRights.options), error =>
     error.code === "nova_source_rights_not_approved");
   assert.equal(missingRights.calls.model, 0);
+});
+
+test("private Bedrock candidate enforces original citation and admission controls without changing OpenAI policy", async () => {
+  const provider = { id:"bedrock-candidate", complete:async()=>({
+    status:"draft_requires_human_review",productionCertified:false,productionWriteAllowed:false,
+    modelId:"openai.gpt-oss-120b-1:0",text:"The source registers an apixaban label. [source:fda-label-1]"
+  }) };
+  const {options}=harness({provider,authority:{...authority,mfaVerified:true}});
+  await assert.rejects(answerGovernedMedicineQuestion(options), e=>e.code==="nova_production_dependencies_missing");
+  const result=await answerGovernedBedrockMedicineQuestion(options);
+  assert.equal(result.productionCertified,false);
+  assert.equal(result.citations[0].recordId,"fda-label-1");
+  await assert.rejects(answerGovernedBedrockMedicineQuestion({...options,authority}),e=>e.code==="nova_request_denied");
+  for(const altered of [
+    {modelId:"global.amazon.ergo-1.0"}, {productionCertified:true},
+    {text:"Uncited statement"}, {text:"The market has 999 entries. [source:fda-label-1]"}
+  ]) {
+    await assert.rejects(answerGovernedBedrockMedicineQuestion({...options,provider:{...provider,
+      complete:async()=>({...await provider.complete(),...altered})}}), e=>e.code==="nova_answer_unverifiable");
+  }
+});
+
+test("private Bedrock egress receives the exact immutable rights snapshot and rejects expired rights", async () => {
+  let now=fixedNow;
+  const {options}=harness({authority:{...authority,mfaVerified:true},clock:()=>now,
+    resolveSourceRight:async()=>({...grant,validUntil:new Date(fixedNow+1000).toISOString()}),
+    verifyCurrentAuthority:async snapshot=>{
+      assert.ok(Object.isFrozen(snapshot.sourceRightsRevisions));
+      assert.ok(Object.isFrozen(snapshot.sourceRightsRevisions[0].source));
+      assert.deepEqual(snapshot.sourceRightsRevisions,[{source:["fda.labels","2026-11"],revision:"rights-1"}]);
+      return true;
+    },
+    provider:{id:"bedrock-candidate",complete:async input=>{
+      assert.equal(await input.verifyEgressAuthority(),true);
+      now=fixedNow+1000;
+      assert.equal(await input.verifyEgressAuthority(),false);
+      throw Object.assign(Error("authority expired"),{code:"nova_bedrock_authority_rejected"});
+    }}});
+  await assert.rejects(answerGovernedBedrockMedicineQuestion(options), e=>e.code==="nova_bedrock_authority_rejected");
+});
+
+
+test("adapter-owned evidence and identity mutations cannot change the admitted request", async () => {
+  const mutableRow = { ...row };
+  const mutableAuthority = { ...authority, accessScopes: [...authority.accessScopes], mfaVerified: true };
+  const { options } = harness({
+    authority: mutableAuthority,
+    loadAcceptedEvidence: async () => [mutableRow],
+    resolveSourceRight: async () => {
+      mutableRow.passage = "Unadmitted replacement passage.";
+      mutableRow.sourceUrl = "https://unapproved.example/label";
+      mutableAuthority.workspaceId = "tenant_beta";
+      return { ...grant };
+    },
+    verifyCurrentAuthority: async snapshot => {
+      assert.equal(snapshot.workspaceId, "tenant_alpha");
+      return true;
+    },
+    provider: { id: "bedrock-candidate", complete: async input => {
+      assert.equal(await input.verifyEgressAuthority(), true);
+      assert.equal(JSON.parse(input.prompt).acceptedEvidence[0].passage, row.passage);
+      return { status: "draft_requires_human_review", productionCertified: false,
+        productionWriteAllowed: false, modelId: "openai.gpt-oss-120b-1:0",
+        text: "The source registers an apixaban label. [source:fda-label-1]" };
+    }}
+  });
+  const result = await answerGovernedBedrockMedicineQuestion(options);
+  assert.equal(result.citations[0].sourceUrl, row.sourceUrl);
+});
+
+test("missing authority identifiers cannot pass regex coercion", async () => {
+  for (const key of ["principalId", "workspaceId", "authorityRevision"]) {
+    const {calls, options} = harness({ authority: { ...authority, [key]: undefined } });
+    await assert.rejects(answerGovernedMedicineQuestion(options), e => e.code === "nova_request_denied");
+    assert.equal(calls.read, 0);
+  }
 });

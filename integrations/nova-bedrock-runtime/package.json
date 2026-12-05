@@ -1,0 +1,10 @@
+{
+  "name": "nova-bedrock-runtime-candidate",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "3.1179.0"
+  },
+  "description": "Isolated locked SDK candidate; not a deployment package or independent production acceptance."
+}
