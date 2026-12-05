@@ -108,4 +108,48 @@ final class WorkspaceFunctionalReferenceTests: XCTestCase {
   XCTAssertNil(WorkspaceFunctionalReference.evaluate("private-commercial",[1,2,3],mode:"live"))
   XCTAssertNil(WorkspaceFunctionalReference.evaluate("private-commercial",[-1,2,3],mode:"synthetic-offline"))
  }
+ func testCompleteBatchGoldenParityAndDenials() throws {
+  var entries: [(String,[Int64])] = [
+   ("medicine-search",[42,42,43]),
+   ("medicine-overview",[1,0,3]),
+   ("identity",[7,7,0]),
+   ("evidence",[12,3,2]),
+   ("observed-market",[10,20,30]),
+   ("geography",[2,2,2]),
+   ("market-structure",[25,100,1]),
+   ("forecasts",[4,7,3]),
+   ("signals",[20,10,10]),
+   ("medicine-tape",[10,20,30]),
+   ("supply-intelligence",[100,20,10]),
+   ("regulatory-intelligence",[10,20,10]),
+   ("pricing-reimbursement",[999,30,1]),
+   ("tender-intelligence",[50,60,1]),
+   ("portfolio",[20,3,2]),
+   ("biotech-intelligence",[3,4,2]),
+   ("capital-intelligence",[1000,100,50]),
+   ("decision-workspace",[8,5,1]),
+   ("watchlists",[4,2,4]),
+   ("alerts",[10,10,1]),
+   ("reports",[5,5,1]),
+   ("private-commercial",[1,1,1])
+  ]
+  let expected: [Int64?] = [1,2,1,7,60,2,2500,7,1,20,70,1,33,1,15,9,850,3,1,1,1,1]
+  let result = try XCTUnwrap(WorkspaceFunctionalReference.evaluateBatch(Array(entries.reversed()),mode:"synthetic-offline"))
+  XCTAssertEqual(result.modules.map(\.slug), entries.map { $0.0 })
+  XCTAssertEqual(result.modules.map(\.value), expected)
+  XCTAssertEqual(result.evaluated,22)
+  XCTAssertEqual(result.rejected,0)
+  XCTAssertFalse(result.productionAccepted)
+  XCTAssertFalse(result.decisionAuthority)
+  XCTAssertNil(WorkspaceFunctionalReference.evaluateBatch(entries,mode:"live"))
+  XCTAssertNil(WorkspaceFunctionalReference.evaluateBatch(Array(entries.dropFirst()),mode:"synthetic-offline"))
+  XCTAssertNil(WorkspaceFunctionalReference.evaluateBatch(Array(entries.dropFirst()) + [entries[1]],mode:"synthetic-offline"))
+  XCTAssertNil(WorkspaceFunctionalReference.evaluateBatch([("unknown",[1,2,3])] + Array(entries.dropFirst()),mode:"synthetic-offline"))
+  entries[0].1[0] = -1
+  let partial = try XCTUnwrap(WorkspaceFunctionalReference.evaluateBatch(entries,mode:"synthetic-offline"))
+  XCTAssertEqual(partial.evaluated,21)
+  XCTAssertEqual(partial.rejected,1)
+  XCTAssertNil(partial.modules[0].value)
+  XCTAssertEqual(result.modules.map(\.value),expected)
+ }
 }
