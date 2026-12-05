@@ -406,6 +406,16 @@
             "sha256": "8b7eeba8e4fc4868c087626a56913748e5ab0988606097adb5d6451e34917feb"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Aseptic_filler.jpg",
+          "creator": "Ami Abdul-rahman",
+          "reportedRights": "CC0 1.0 Universal",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "dimensions": "3048 × 4064",
+          "description": "Aseptic filling equipment; representative process photograph, not evidence of specific syrup or oncology production.",
+          "status": "candidate-only-not-approved",
+          "evidenceLimit": "Source page and published licence statement inspected 2026-12-05. No source bytes, local derivative, visual equivalence, subject/privacy clearance or independent approval asserted. Retain original owner-upload evidence; no production path."
         }
       }
     },
@@ -766,6 +776,16 @@
             "sha256": "9be9c71678ca4aa4caeb3200b4d6150aece25f084f8d43867275a32417b9b78b"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:USP_DSP_Plant.jpg",
+          "creator": "CC1984USA",
+          "reportedRights": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "dimensions": "1600 × 1200",
+          "description": "Veterinary vaccine bioreactor and filtration equipment; representative bioprocess context only, not an ADC production site. Caption and fit must be independently accepted.",
+          "status": "candidate-only-not-approved",
+          "evidenceLimit": "Source page and published licence statement inspected 2026-12-05. No source bytes, local derivative, visual equivalence, subject/privacy clearance or independent approval asserted. Retain original owner-upload evidence; no production path."
         }
       }
     },
@@ -977,6 +997,16 @@
             "sha256": "3f1978eeb1d86085b5f8de79cf9f68f0222610cac2c9565b305df9d118a7103b"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Oncology_doctor_consults_with_patient.jpg",
+          "creator": "Bill Branson / National Cancer Institute",
+          "reportedRights": "Public Domain Mark 1.0; source reports no reuse restrictions",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "dimensions": "2700 × 1800",
+          "description": "Oncology consultation; identifiable individuals require applicable privacy/subject permission assessment before commercial publication.",
+          "status": "candidate-only-not-approved",
+          "evidenceLimit": "Source page and published licence statement inspected 2026-12-05. No source bytes, local derivative, visual equivalence, subject/privacy clearance or independent approval asserted. Retain original owner-upload evidence; no production path."
         }
       }
     },
@@ -1258,6 +1288,16 @@
             "sha256": "8ce24da7800672a810674d2d5a09b0db9f4dd453c912c2ead8c091936ee7298e"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_in_NIAID_lab_freezer.jpg",
+          "creator": "NIAID / NIH",
+          "reportedRights": "US federal public domain; Public Domain Mark 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "dimensions": "1600 × 1100",
+          "description": "Research freezer; representative cold-storage context only, not a validated commercial cold-chain warehouse. UK reuse scope and caption require review.",
+          "status": "candidate-only-not-approved",
+          "evidenceLimit": "Source page and published licence statement inspected 2026-12-05. No source bytes, local derivative, visual equivalence, subject/privacy clearance or independent approval asserted. Retain original owner-upload evidence; no production path."
         }
       }
     },
