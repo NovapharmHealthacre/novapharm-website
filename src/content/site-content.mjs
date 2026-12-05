@@ -457,8 +457,8 @@ export const pageMeta = Object.freeze({
     eyebrow: "Products"
   },
   "products/nutraxin": {
-    title: "Nutraxin UK Supplements | Explore 19 Products | NovaPharm",
-    description: "Discover 19 Nutraxin food supplements across six ranges. Explore original pack images, clear product details and build your Bag on the NovaPharm website.",
+    title: "Nutraxin UK | Vitamins & Supplements | NovaPharm Healthcare",
+    description: "Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK, including vitamins, magnesium and collagen. Review product details and ordering information.",
     eyebrow: "Nutraxin collection"
   },
   "products/strategic-portfolio": {

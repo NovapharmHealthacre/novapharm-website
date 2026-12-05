@@ -776,8 +776,8 @@ materialize("products/index.html", "/products/", productsMain(), {
   description: "Explore NovaPharm's Nutraxin food supplement collection and separate strategic pharmaceutical portfolio. Consumer browsing and regulated B2B opportunities follow distinct routes."
 }, productsTemplate);
 materialize("products/nutraxin/index.html", "/products/nutraxin/", nutraxinMain(), {
-  title: "Nutraxin Vitamins & Supplements UK | NovaPharm",
-  description: "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm."
+  title: "Nutraxin UK | Vitamins & Supplements | NovaPharm Healthcare",
+  description: "Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK, including vitamins, magnesium and collagen. Review product details and ordering information."
 }, nutraxinTemplate);
 materialize("products/nutraxin/bag/index.html", "/products/nutraxin/bag/", nutraxinBagMain(), {
   title: "Your Bag | Nutraxin | NovaPharm Healthcare",

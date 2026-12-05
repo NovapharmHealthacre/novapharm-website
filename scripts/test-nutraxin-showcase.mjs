@@ -23,13 +23,16 @@ assert.equal(ranges.length,6,"The approved catalogue must contain six ranges");
 assert.equal((master.match(/class="nx-product-card"/g)||[]).length,19,"All 19 product cards must appear exactly once");
 assert.equal((master.match(/class="nx-range-section nx-range-section-/g)||[]).length,6,"All six ranges must appear");
 assert.equal((master.match(/<h1\b/g)||[]).length,1,"One page title");
+assert.ok(master.includes('<h1 id="nx-title">Nutraxin in the UK.</h1>') && page.includes('<h1 id="nx-title">Nutraxin in the UK.</h1>'), "Canonical collection title must identify Nutraxin and the UK");
+assert.ok(master.includes("Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK") && page.includes("Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK"), "Visible copy must identify the retailer and collection");
+assert.ok(master.includes("Review current product information and availability before ordering."), "Preserve the product information boundary");
 assert.match(master, /collagen-gold-30-tablets\.png"[^>]*width="980" height="654"/,
   "Original Collagen Gold 30 tablets pack must declare its real 980x654 raster ratio");
 assert.match(page, /collagen-gold-30-tablets\.png"[^>]*width="980" height="654"/,
   "Published Collagen Gold 30 tablets pack must preserve real raster ratio");
 assert.ok(master.includes("Wellness, without the noise.") && page.includes("Wellness, without the noise."), "The Nutraxin product-led message must be published");
-const organicTitle = "Nutraxin Vitamins & Supplements UK | NovaPharm";
-const organicDescription = "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm.";
+const organicTitle = "Nutraxin UK | Vitamins & Supplements | NovaPharm Healthcare";
+const organicDescription = "Explore 19 Nutraxin food supplements at NovaPharm Healthcare in the UK, including vitamins, magnesium and collagen. Review product details and ordering information.";
 assert.ok(page.includes(`<title>${organicTitle.replaceAll("&", "&amp;")}</title>`), "Nutraxin must have accurate consumer-facing organic search title");
 assert.ok(page.includes(`"name":"${organicTitle}"`), "Nutraxin structured WebPage name must agree with its search title");
 assert.ok(page.includes(`<meta name="description" content="${organicDescription}">`) && page.includes(`"description":"${organicDescription}"`), "Nutraxin must publish its accurate consumer collection meta description");
