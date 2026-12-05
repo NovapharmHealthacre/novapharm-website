@@ -74,7 +74,7 @@ jobs:
           - id: W10
             tests: "scripts/test-intelligence-medicine-decision-review.mjs"
           - id: W11
-            tests: "scripts/test-novapharm-native-ios-source-parity.mjs scripts/test-intelligence-architecture-module-reference.mjs"
+            tests: "scripts/test-novapharm-native-ios-source-parity.mjs scripts/test-intelligence-architecture-module-reference.mjs scripts/test-intelligence-architecture-module-evidence-wire.mjs"
           - id: W12
             tests: "scripts/test-intelligence-architecture-live.mjs scripts/test-intelligence-two-tenant-isolation.mjs"
     steps:

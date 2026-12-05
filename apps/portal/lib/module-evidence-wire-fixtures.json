@@ -1,0 +1,1307 @@
+[
+  {
+    "label": "valid medicine-search",
+    "expected": "medicine-search",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "medicine-search",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid medicine-overview",
+    "expected": "medicine-overview",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "medicine-overview",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid identity",
+    "expected": "identity",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "identity",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid evidence",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid observed-market",
+    "expected": "observed-market",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "observed-market",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid geography",
+    "expected": "geography",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "geography",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid market-structure",
+    "expected": "market-structure",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "market-structure",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid forecasts",
+    "expected": "forecasts",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "forecasts",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid signals",
+    "expected": "signals",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "signals",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid medicine-tape",
+    "expected": "medicine-tape",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "medicine-tape",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid supply-intelligence",
+    "expected": "supply-intelligence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "supply-intelligence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid regulatory-intelligence",
+    "expected": "regulatory-intelligence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "regulatory-intelligence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid pricing-reimbursement",
+    "expected": "pricing-reimbursement",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "pricing-reimbursement",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid tender-intelligence",
+    "expected": "tender-intelligence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "tender-intelligence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid portfolio",
+    "expected": "portfolio",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "portfolio",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid biotech-intelligence",
+    "expected": "biotech-intelligence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "biotech-intelligence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid capital-intelligence",
+    "expected": "capital-intelligence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "capital-intelligence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid decision-workspace",
+    "expected": "decision-workspace",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "decision-workspace",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid watchlists",
+    "expected": "watchlists",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "watchlists",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid alerts",
+    "expected": "alerts",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "alerts",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid reports",
+    "expected": "reports",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "reports",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "valid private-commercial",
+    "expected": "private-commercial",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "private-commercial",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "wrong module",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "identity",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "rights claim",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": true,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "tenant evidence",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": true,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "production claim",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": true,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "decision claim",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": true
+    },
+    "valid": false
+  },
+  {
+    "label": "wrong status",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "accepted",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "extra payload",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false,
+      "privateRecord": "not allowed"
+    },
+    "valid": false
+  },
+  {
+    "label": "missing field",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false
+    },
+    "valid": false
+  },
+  {
+    "label": "invalid count",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": -1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "boolean count",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": true,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "fractional count",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 1.5,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "unsafe count",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 9007199254740992,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "false truncation",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": true,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "duplicate source",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 2,
+        "listed": 2,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          },
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "row rights claim",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": true
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "row extra evidence",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false,
+            "excerpt": "not allowed"
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "wrong citation type",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "accepted-fact",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "wrong source id",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "bad source",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "wrong licence type",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": "true",
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "wrong listed count",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 0,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "unknown requested module",
+    "expected": "unknown",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 1,
+        "listed": 1,
+        "truncated": false,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": false
+  },
+  {
+    "label": "empty registry",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 0,
+        "listed": 0,
+        "truncated": false,
+        "sources": []
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  },
+  {
+    "label": "truncated registry",
+    "expected": "evidence",
+    "data": {
+      "contract": "npi.module-evidence-status.v1",
+      "module": "evidence",
+      "inventory": {
+        "total": 2,
+        "listed": 1,
+        "truncated": true,
+        "sources": [
+          {
+            "sourceId": "nhsbsa.epd",
+            "licenceRecorded": true,
+            "reportedNonSampleRuns": 2,
+            "reportedNonSampleRows": 100,
+            "citationType": "registry-metadata-only",
+            "productionRightsCertified": false
+          }
+        ]
+      },
+      "evidenceStatus": "abstain_pending_independent_source_rights",
+      "sourceRightsCertified": false,
+      "tenantEvidenceReturned": false,
+      "productionAccepted": false,
+      "decisionAuthority": false
+    },
+    "valid": true
+  }
+]
