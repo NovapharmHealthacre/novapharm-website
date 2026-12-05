@@ -49,7 +49,7 @@ async function exercise(page,id){
  if(id==="homepage-v10"){
   await page.locator("#budget8").fill("900");await page.locator("#demand8").fill("100");await page.locator("#minb8").fill("20");await page.locator("#solve8").click();
   const allocation=await snap(["#solverstate","#solvercost","#allocA","#allocB"]);
-  await page.locator("#confidence8").selectOption("95");const forecast=await snap(["#point8","#mae8","#range8"]);
+  await page.locator("#confidence8").selectOption("1.28");await page.locator("#confidence8").selectOption("1.96");const forecast=await snap(["#point8","#mae8","#range8"]);
   const evidence=page.locator("#evidence8");await evidence.selectOption({index:1});
   return {economic,medicine,map,viewBox,allocation,forecast,evidence:await snap(["#evstatus","#evvalue","#evmeaning"])};
  }
@@ -88,9 +88,11 @@ try{
       const sections=page=>page.locator("main > section").evaluateAll(nodes=>nodes.map(n=>({id:n.id,heading:n.querySelector("h1,h2")?.textContent.trim()||"",className:n.className})));
       assert.deepEqual(await sections(candidate),await sections(reference));assert.equal((await sections(candidate)).length,r.sections);
       const diffs=[];
+      for(let j=0;j<2;j++){await pages[j].evaluate(()=>window.scrollTo(0,0));await pages[j].screenshot({path:join(artifacts,label+"-initial-"+(j?"candidate":"reference")+".png"),animations:"disabled",caret:"hide"});}
+      const initial=await compare(join(artifacts,label+"-initial-reference.png"),join(artifacts,label+"-initial-candidate.png"));diffs.push({section:"initial-header-and-hero",...initial});if(initial.differentFraction>.015)failures.push(label+" initial viewport pixel difference "+initial.differentFraction);
       for(let i=0;i<r.sections;i++){
        const names=[];
-       for(let j=0;j<2;j++){const page=pages[j],kind=j?"candidate":"reference";await page.locator("main > section").nth(i).evaluate(n=>n.scrollIntoView({block:"start",behavior:"instant"}));const file=join(artifacts,label+"-"+String(i+1).padStart(2,"0")+"-"+kind+".png");await page.screenshot({path:file,animations:"disabled",caret:"hide"});names.push(file);}
+       for(let j=0;j<2;j++){const page=pages[j],kind=j?"candidate":"reference",section=page.locator("main > section").nth(i);await section.evaluate(n=>n.scrollIntoView({block:"start",behavior:"instant"}));const bounds=await section.boundingBox();assert.ok(bounds);const top=Math.max(0,Math.round(bounds.y)),height=Math.min(viewport.height-top,Math.floor(bounds.height+Math.min(0,bounds.y)));assert.ok(height>0,"Section must be visible");const file=join(artifacts,label+"-"+String(i+1).padStart(2,"0")+"-"+kind+".png");const screenshot=await page.screenshot({animations:"disabled",caret:"hide"});await sharp(screenshot).extract({left:0,top,width:viewport.width,height}).png().toFile(file);names.push(file);}
        const diff=await compare(...names);diffs.push({section:i+1,...diff});
        if(diff.differentFraction>.015)failures.push(label+" section "+(i+1)+" pixel difference "+diff.differentFraction);
       }
