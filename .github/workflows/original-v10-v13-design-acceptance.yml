@@ -39,9 +39,13 @@ jobs:
       - name: Compare original reference with source-driven candidate in both browsers
         run: node scripts/test-original-v10-v13-browser.mjs
       - name: Build existing public artifact with original canonical review overlay
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           npm run build:public-only
           review_dir="$(mktemp -d)"
           node scripts/stage-pages-artifact.mjs "$review_dir" --original-design-review | tee artifacts/original-design/staged-build.log
