@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { all, audit, nowIso, one, run, transaction } from "../data/database.mjs";
 import { portalModuleByCode } from "./portal-module-catalog.mjs";
+import { readBoardCommerceEvidence } from "./commerce-control-centre-board.mjs";
 
 function forbidden(message = "You do not have permission for this module.") {
   return Object.assign(new Error(message), { statusCode: 403 });
@@ -503,7 +504,7 @@ async function adminSnapshot(module) {
   ], notices: ["State changes remain available only through authorised, CSRF-protected workflow endpoints. Raw-table editing is intentionally unavailable."] });
 }
 
-export async function enterpriseModuleSnapshot(code, context) {
+export async function enterpriseModuleSnapshot(code, context, options = {}) {
   const module = portalModuleByCode.get(code);
   if (!module) throw Object.assign(new Error("Portal module not found."), { statusCode: 404 });
   if (!module.visibleInNavigation || module.releaseClassification === "hidden_until_dependency_exists" || module.releaseClassification === "removed") {
@@ -520,6 +521,29 @@ export async function enterpriseModuleSnapshot(code, context) {
     snapshot = await executiveSnapshot(module, context);
   } else {
     snapshot = await adminSnapshot(module, context);
+  }
+  // The optional provider must be composed by a trusted server caller, never
+  // from request parameters. Existing callers and routes are unchanged.
+  if (code === "executive.command-centre" && typeof options?.readCommerceEvidence === "function") {
+    const evidence = await readBoardCommerceEvidence(code, context, options.readCommerceEvidence, nowIso());
+    const availability = Object.entries(evidence.sources).map(([source, value]) => ({
+      source, status: value.status, observed: value.observedAt ?? "Unavailable"
+    }));
+    const describe = (value) => value == null ? "Unavailable" : value ? "Matched" : "Requires review";
+    const aggregate = [
+      { label: "Configured references", value: evidence.coverage ? String(evidence.coverage.configured) : "Unavailable" },
+      { label: "Catalogue references", value: evidence.coverage ? String(evidence.coverage.total) : "Unavailable" },
+      { label: "Payment reconciliation", value: describe(evidence.financialReconciled) },
+      { label: "Fulfilment reconciliation", value: describe(evidence.fulfilmentAligned) },
+      { label: "Connective earliest expiry", value: evidence.sources.offers.data?.connectiveEarliestExpiry ?? "Unavailable" }
+    ];
+    snapshot = {
+      ...snapshot,
+      sections: [...snapshot.sections,
+        section("Commerce evidence freshness", [["source", "Authority"], ["status", "Evidence state"], ["observed", "Observed UTC"]], availability, "No source evidence.", { source: "Server-provided aggregate evidence; no customer records" }),
+        section("Commerce control centre", [["label", "Control"], ["value", "Evidence"]], aggregate, "No commerce evidence.", { source: "Read-only aggregate reconciliation" })],
+      notices: [...snapshot.notices, "Commerce evidence is non-authorizing. Missing or stale sources are unavailable, not zero.", ...evidence.issues]
+    };
   }
   if (module.releaseClassification === "informational_only") {
     return {
