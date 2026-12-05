@@ -685,6 +685,21 @@
             },
             "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
           }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-13-laboratory-equipment-candidate.webp",
+          "gitBlob": "e1637359e76649405ca08dcfd0ba46da2cba840e",
+          "sha256": "88fc69a64e103f5b728a32ba52c30b9d77ca722878cbcfcfcbc85b82b6895c47",
+          "bytes": 209076,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://unsplash.com/photos/woman-standing-in-front-of-the-digital-machine-oCLuFi9GYNA",
+          "credit": "Daniel Sone / National Cancer Institute",
+          "licenceEvidence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+          "proposedAlt": "Researcher operating laboratory equipment",
+          "proposedCaption": "Technician working with genomic sequencing equipment at the NCI Cancer Genomics Research Laboratory. Representative research context only. No NovaPharm facility or ADC manufacturing claim.",
+          "scope": "Review candidate only; not approved for publication."
         }
       }
     },
@@ -1396,6 +1411,21 @@
             "sha256": "8ce24da7800672a810674d2d5a09b0db9f4dd453c912c2ead8c091936ee7298e"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-24-warehouse-storage-candidate.webp",
+          "gitBlob": "06efbd34b19b54d0542b7967a47d946f611449a1",
+          "sha256": "a86922591c2550a62ed7c3f4d6eb8b8e90ae48a049468fcef00f540ff5a00d3d",
+          "bytes": 159566,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://unsplash.com/photos/a-warehouse-filled-with-lots-of-boxes-and-pallets-VnMbc9Szs-E",
+          "credit": "Arum Visuals / Unsplash",
+          "licenceEvidence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+          "proposedAlt": "Palletized cartons on industrial warehouse shelving",
+          "proposedCaption": "Representative industrial warehouse storage. No NovaPharm facility, GDP compliance or temperature-controlled storage claim.",
+          "scope": "Review candidate only; not approved for publication."
         }
       }
     },
