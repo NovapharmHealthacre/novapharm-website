@@ -211,6 +211,43 @@ test("server-only review evidence binds exact tenant, offer revisions and releas
  }
 });
 
+test("isolated SQLite transaction fixture commits once, rolls back partial stock and audit, and rejects cross-tenant or stale reviews", async () => {
+ const {createUnifiedCommerceTransactionFixture}=await import("../src/core/unified-commerce-transaction-fixture.mjs");
+ const {bindUnifiedCommerceReview}=await import("../src/core/unified-commerce-review-binding.mjs");
+ const now=1796200000000;
+ const rows=[{sku:"NUT-UK-VD3-T120",quantity:2},{sku:"NP-CP-5021265243518",quantity:1}];
+ const offers=[{...offer(rows[0].sku),revision:"nut-1",expiresAt:now+600000},{...offer(rows[1].sku,"connective"),revision:"cp-1",expiresAt:now+600000}];
+ const authority=input({basket:{idempotencyKey:request,lines:rows},offers,release:{...release,revision:"release-1"}});
+ const review=bindUnifiedCommerceReview(authority,now);
+ const fixture=createUnifiedCommerceTransactionFixture();
+ try {
+  fixture.seedInventory(rows[0].sku,4);
+  const initial=fixture.snapshot();
+  assert.equal(fixture.submit(review,authority,now).reason,"fixture_inventory_unavailable");
+  assert.deepEqual(fixture.snapshot(),initial);
+  fixture.seedInventory(rows[1].sku,2);
+  const seeded=fixture.snapshot();
+  assert.equal(fixture.submit(review,authority,now,{injectFailure:true}).reason,"fixture_transaction_rolled_back");
+  assert.deepEqual(fixture.snapshot(),seeded);
+  const committed=fixture.submit(review,authority,now);
+  assert.equal(committed.state,"synthetic_intent_committed");
+  assert.equal(committed.replayed,false);
+  assert.deepEqual(fixture.submit(review,authority,now+1),{...committed,replayed:true});
+  const snapshot=fixture.snapshot();
+  assert.deepEqual(snapshot.inventory,[{sku:rows[1].sku,available:1},{sku:rows[0].sku,available:2}]);
+  assert.equal(snapshot.intents,1);
+  assert.equal(snapshot.audit,1);
+  const changed={...authority,basket:{...authority.basket,lines:[{...rows[0],quantity:1},rows[1]]}};
+  assert.equal(fixture.submit(bindUnifiedCommerceReview(changed,now),changed,now).reason,"idempotency_conflict");
+  assert.equal(fixture.submit(review,authority,now+300000).reason,"review_expired_or_missing");
+  const other={...authority,customer:{...customer,customerId:"CUS_TEST-9999"},offers:offers.map(o=>({...o,customerId:"CUS_TEST-9999"}))};
+  assert.equal(fixture.submit(review,other,now).state,"blocked");
+  assert.deepEqual(fixture.snapshot(),snapshot);
+  for(const key of ["bindingOrderCreated","paymentStarted","stockReserved","invoiceCreated"])assert.equal(committed[key],false);
+ } finally {fixture.close();}
+});
+
+
 
 test("coercible non-string request keys never reach review binding", async () => {
  const {bindUnifiedCommerceReview}=await import("../src/core/unified-commerce-review-binding.mjs");
