@@ -10,12 +10,12 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1348,
+    "trackedAssetCount": 1349,
     "byClassification": {
-      "KEEP": 1348
+      "KEEP": 1349
     },
     "byProvenanceStatus": {
-      "registered": 1148,
+      "registered": 1149,
       "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
@@ -16309,6 +16309,45 @@
       "referenceCount": 2,
       "usageFiles": [
         "creative-assets/asset-register.json",
+        "src/content/oncology-v3/media-register.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
+      "path": "assets/media/oncology/slot-22-sample-preparation-candidate.webp",
+      "canonicalDeliveryPath": "assets/media/oncology/slot-22-sample-preparation-candidate.webp",
+      "format": "webp",
+      "bytes": 254978,
+      "width": 1920,
+      "height": 1280,
+      "aspectRatio": 1.5,
+      "sha256": "632550d459cfb9fd7f22d2b6ef7ace23380b36e696a41a6a90682853a7926688",
+      "perceptualHash": "38398f37274f2e3c",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no",
+      "licence": "Unsplash commercial copyright licence; independent media and scientific acceptance pending.",
+      "reviewStatus": "Owner approved; independent acceptance pending.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "provenanceRecord": null,
+      "semanticPurpose": "owner-supplied-oncology-laboratory-review-candidate",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": "Pipette dispensing liquid into a rack of sample tubes",
+      "registeredCaption": "Representative laboratory sample preparation. Photo: Louis Reed / Unsplash; resized and converted to WebP. Not a NovaPharm or Pfizer facility or oncology-specific process.",
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 3,
+      "referenceCount": 3,
+      "usageFiles": [
+        "creative-assets/asset-register.json",
+        "scripts/stage-oncology-slot22.mjs",
         "src/content/oncology-v3/media-register.json"
       ],
       "exactDuplicateGroup": null,
