@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFileSync,writeFileSync,existsSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {execFileSync} from "node:child_process";
 import sharp from "sharp";
@@ -18,7 +18,6 @@ assert.equal(slot.reviewStatus,"pending");
 assert.equal(slot.sha256,null);
 assert.equal(slot.rightsEvidence,null);
 assert.ok(!slot.candidateEvidence.repositoryBinaryCandidate);
-assert.ok(!existsSync(target));
 assert.ok(!registry.assets.some(x=>x.path===target));
 const bytes=readFileSync(resolve(input));
 const hash=createHash("sha256").update(bytes).digest("hex");
@@ -35,6 +34,7 @@ const alt="Pipette dispensing liquid into a rack of sample tubes";
 const licence="Unsplash commercial copyright licence; independent media and scientific acceptance pending.";
 slot.candidateEvidence.repositoryBinaryCandidate={date:e.date,path:target,gitBlob:blob,sha256:hash,bytes:bytes.length,width:meta.width,height:meta.height,source:e.source,credit:e.credit,licenceEvidence:licence,proposedAlt:alt,proposedCaption:caption,scope:"Review candidate only; not approved for publication."};
 registry.assets.push({path:target,type:"owner-supplied-oncology-laboratory-review-candidate",source:e.source,licence,generated:false,modified:true,dimensions:e.width+"x"+e.height,optimisedVariants:[],pageUsage:[],altText:alt,caption,technicalStatus:"byte-verified-owner-supplied-webp-review-candidate",ownerApproval:"Owner approved; independent acceptance pending."});
+// Exclusive creation is atomic: EEXIST fails closed without overwriting a candidate.
 writeFileSync(target,bytes,{flag:"wx"});
 writeFileSync(mediaPath,JSON.stringify(media,null,2)+"\n");
 writeFileSync(registryPath,JSON.stringify(registry,null,2)+"\n");
