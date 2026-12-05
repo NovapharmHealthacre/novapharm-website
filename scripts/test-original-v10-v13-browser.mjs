@@ -91,6 +91,34 @@ for(const r of report.reports){
 }
 await writeFile(join(artifacts,"photo-acquisition.json"),JSON.stringify({acquisition,ownerMediaReady:acquisition.every(x=>x.ownerByteMatch===true),releaseReady:false,independentRightsApproved:false},null,2));
 
+function reconcilePricing(canonical,original) {
+ const section=canonical.match(/<section id="intelligence-pricing"[\s\S]*?<\/section>/)?.[0];
+ if(!section)throw Error("Canonical pricing section missing");
+ const required=[
+ {id:"trial",price:0,allowance:25,tablePrice:"£0 / 30 days",tableAllowance:"25 total",priceLabel:"£0",allowanceText:"25 total",href:"https://intelligence.novapharmhealthcare.com/auth/customer/register"},
+ {id:"starter",price:199,allowance:25,tablePrice:"£199 / month",tableAllowance:"25 / month",priceLabel:"£199",allowanceText:"25 governed searches each month",href:"https://buy.stripe.com/00waEQ1gQ1Lr2x87aIdby00"},
+ {id:"professional",price:699,allowance:250,tablePrice:"£699 / month",tableAllowance:"250 / month",priceLabel:"£699",allowanceText:"250 governed searches each month",href:"https://buy.stripe.com/6oUeV64t2bm16NobqYdby01"},
+ {id:"enterprise",price:null,allowance:null,tablePrice:"Custom",tableAllowance:"By agreement",priceLabel:"Custom",allowanceText:"Indicative planning from £2,799/month",href:"/contact/?enquiry=General%20enquiry&amp;intelligencePlan=enterprise"}
+ ];
+ const priceRow="<tr><td>Published price (GBP)</td>"+required.map(p=>"<td>"+p.tablePrice+"</td>").join("")+"</tr>";
+ const allowanceRow="<tr><td>Governed searches</td>"+required.map(p=>"<td>"+p.tableAllowance+"</td>").join("")+"</tr>";
+ if(!original.includes(priceRow)||!original.includes(allowanceRow))throw Error("V13 snapshot differs from reviewed plan values");
+ const runtimeRows=[["Free Trial",0,25],["Starter",199,25],["Professional",699,250],["Enterprise",null,null]];
+ for(const [name,price,allowance] of runtimeRows){
+  if(!original.includes("['"+name+"',"+price+","+allowance+","))throw Error("V13 interactive pricing drift: "+name);
+ }
+ for(const p of required){
+  const card=[...section.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(x=>x.includes('data-npi-plan="'+p.id+'"'));
+  if(!card||!card.includes("<strong>"+p.priceLabel+"</strong>")||!card.includes(p.allowanceText)||!card.includes('href="'+p.href+'"'))throw Error("Canonical plan contract drift: "+p.id);
+ }
+ const disclosures=["Approved monthly prices in GBP","excluding applicable VAT","actual tax depends","Paid subscriptions are charged immediately at Checkout and renew monthly until cancelled","Payment is not an automatic medicine-data entitlement","does not automatically convert into a paid subscription"];
+ for(const d of disclosures)if(!section.includes(d))throw Error("Canonical disclosure missing: "+d);
+ const management="https://billing.stripe.com/p/login/00waEQ1gQ1Lr2x87aIdby00";
+ if(!section.includes('href="'+management+'"')||!original.includes("£2,799/month"))throw Error("Pricing management or Enterprise terms drift");
+ return {schema:"original-v13-pricing-reconciliation-v1",currency:"GBP",numericSnapshotMatchesCanonical:true,interactivePlanValuesMatch:true,plans:required.map(({id,price,allowance,href})=>({id,monthlyGbp:price,governedSearchAllowance:allowance,canonicalHandoff:href.replaceAll("&amp;","&")})),trialDays:30,enterpriseIndicativeMonthlyGbp:2799,subscriptionManagement:management,canonicalDisclosuresPresent:true,productionHandoffIntegrated:false,liveStripeVerified:false,releaseReady:false};
+}
+const pricingEvidence=reconcilePricing(await readFile(join(root,"technology/index.html"),"utf8"),await readFile(join(root,"src/content/intelligence-v13/approved-review.html.txt"),"utf8"));
+await writeFile(join(artifacts,"pricing-reconciliation.json"),JSON.stringify(pricingEvidence,null,2));
 const fileByPath=new Map(Object.values(report.sourceMap).map(x=>[x.path,x]));
 const server=createServer(async(req,res)=>{
  try{
@@ -194,6 +222,6 @@ try{
   }finally{await browser.close();}
  }
 }finally{server.close();}
-await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact original versus source-driven candidate, owner-supplied or acquired renditions decoded in both browsers; owner hash match reported separately; unavailable photos explicitly excluded; independent rights and live production acceptance pending",photoAcquisition:acquisition,independentRightsApproved:false,reports:report.reports,results,failures},null,2));
+await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact original versus source-driven candidate, owner-supplied or acquired renditions decoded in both browsers; owner hash match reported separately; unavailable photos explicitly excluded; independent rights and live production acceptance pending",photoAcquisition:acquisition,pricingReconciliation:pricingEvidence,independentRightsApproved:false,reports:report.reports,results,failures},null,2));
 if(failures.length)throw Error(failures.join("\n"));
 console.log(JSON.stringify({message:"Original-source layout and interaction comparisons passed",externalPhotoRenditionsAcquired:acquisition.filter(x=>x.sha256).length,externalPhotoRenditionsMissing:acquisition.filter(x=>!x.sha256).length,ownerMatchedPlacements:acquisition.filter(x=>x.ownerByteMatch===true).length,independentRightsApproved:false,releaseReady:false}));
