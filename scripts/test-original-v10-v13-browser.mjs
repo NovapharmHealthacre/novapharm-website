@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {mkdtemp,readFile,mkdir,writeFile,stat} from "node:fs/promises";
 import {resolve,join,extname} from "node:path";
@@ -10,7 +11,65 @@ const root=process.cwd(),out=await mkdtemp(join(tmpdir(),"novapharm-original-des
 const report=buildOriginalDesignCandidate(out);
 const artifacts=resolve(process.env.ORIGINAL_DESIGN_ARTIFACT_ROOT||"artifacts/original-design");
 await mkdir(artifacts,{recursive:true});
-const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".svg":"image/svg+xml"};
+const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".svg":"image/svg+xml"};
+// Fixed, owner-reviewed reference renditions only. Acquisition is isolated from
+// browser sessions and never grants publication or independent usage rights.
+const reviewedPhotoUrls=new Set([
+  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+  "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+  "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+  "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
+  "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+  "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+  "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+  "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040"
+]);
+const mediaAudit=JSON.parse(await readFile(join(root,"src/content/approved-v10-v13-media-audit.json"),"utf8"));
+assert.deepEqual([...reviewedPhotoUrls].sort(),mediaAudit.remote.filter(x=>!x.localPath).map(x=>x.source).sort());
+const acquisition=[];
+const photoDir=join(artifacts,"review-photo-bytes");
+await mkdir(photoDir,{recursive:true});
+const sha256=bytes=>createHash("sha256").update(bytes).digest("hex");
+for(const [url,asset] of Object.entries(report.sourceMap)){
+ const entry=mediaAudit.remote.find(x=>x.source===url);
+ assert.ok(entry,"Original external image must be registered: "+url);
+ if(asset.sourceFile){
+  assert.equal(asset.hash,entry.sha256,"Existing product image hash must match audit");
+  assert.equal(resolve(asset.sourceFile),resolve(root,entry.localPath));
+ }else assert.ok(reviewedPhotoUrls.has(url),"Unreviewed photo URL: "+url);
+}
+assert.deepEqual(Object.keys(report.sourceMap).sort(),mediaAudit.remote.map(x=>x.source).sort());
+await Promise.all([...reviewedPhotoUrls].map(async url=>{
+ const asset=report.sourceMap[url];
+ try{
+  const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(25000),headers:{"User-Agent":"NovaPharm-design-review/1.0 (https://novapharmhealthcare.com/contact/)","Accept":"image/jpeg,image/png,image/webp,image/avif"}});
+  assert.ok(response.ok,"HTTP "+response.status);
+  const mime=(response.headers.get("content-type")||"").split(";")[0].toLowerCase();
+  const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"}[mime];
+  assert.ok(ext,"Unexpected photo MIME "+mime);
+  const limit=12*1024*1024;
+  assert.ok(Number(response.headers.get("content-length")||0)<=limit,"Photo exceeds byte limit");
+  const chunks=[];let size=0;
+  for await(const chunk of response.body){size+=chunk.length;assert.ok(size<=limit,"Photo exceeds byte limit");chunks.push(Buffer.from(chunk));}
+  const bytes=Buffer.concat(chunks),hash=sha256(bytes);
+  const meta=await sharp(bytes,{limitInputPixels:40000000}).metadata();
+  assert.ok(meta.width>0&&meta.height>0,"Missing dimensions");
+  assert.ok(meta.format===({jpg:"jpeg",png:"png",webp:"webp",avif:"heif"}[ext]),"Image signature differs from MIME");
+  const name=hash+"."+ext,sourceFile=join(photoDir,name);
+  await writeFile(sourceFile,bytes);
+  Object.assign(asset,{sourceFile,status:"exact-reference-rendition-acquired-for-review",hash});
+  acquisition.push({url,sha256:hash,bytes:size,mime,width:meta.width,height:meta.height,artifact:"review-photo-bytes/"+name,independentRightsApproved:false});
+ }catch(error){acquisition.push({url,error:String(error.message||error),independentRightsApproved:false});}
+}));
+acquisition.sort((a,b)=>a.url.localeCompare(b.url));
+for(const r of report.reports){
+ for(const photo of r.photoRecords){const asset=report.sourceMap[photo.url];photo.status=asset.status;photo.sha256=asset.hash;}
+ r.unresolvedPhotoCount=r.photoRecords.filter(f=>!f.sha256).length;
+}
+await writeFile(join(artifacts,"photo-acquisition.json"),JSON.stringify({acquisition,releaseReady:false,independentRightsApproved:false},null,2));
+
 const fileByPath=new Map(Object.values(report.sourceMap).map(x=>[x.path,x]));
 const server=createServer(async(req,res)=>{
  try{
@@ -85,6 +144,14 @@ try{
        await page.evaluate(async()=>{await document.fonts.ready;for(const i of document.images)i.loading="eager";await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
       }
       const [reference,candidate]=pages;
+      // Verify that each resolved photo is genuinely decoded in both browsers,
+      // not merely present as a URL or replaced by a matching blank.
+      for(const photo of r.photoRecords.filter(f=>f.sha256)){
+       const dimensions=async(page,src)=>page.locator("img").evaluateAll((nodes,source)=>nodes.filter(n=>n.getAttribute("src")?.replaceAll("&amp;","&")===source).map(n=>[n.naturalWidth,n.naturalHeight]),src);
+       const a=await dimensions(reference,photo.url),b=await dimensions(candidate,photo.path);
+       assert.ok(a.length>0&&a.every(([w,h])=>w>0&&h>0),"Original photo failed to decode: "+photo.url);
+       assert.deepEqual(b,a,"Candidate photo dimensions differ: "+photo.url);
+      }
       const sections=page=>page.locator("main > section").evaluateAll(nodes=>nodes.map(n=>({id:n.id,heading:n.querySelector("h1,h2")?.textContent.trim()||"",className:n.className})));
       assert.deepEqual(await sections(candidate),await sections(reference));assert.equal((await sections(candidate)).length,r.sections);
       const diffs=[];
@@ -98,7 +165,7 @@ try{
       }
       const expected=await exercise(reference,r.id),observed=await exercise(candidate,r.id);assert.deepEqual(observed,expected,"Original interaction outputs must match");
       assert.deepEqual(errors,[],"No uncaught browser errors");
-      results.push({label,sourceDriven:true,sections:r.sections,pixelComparisons:diffs,interactions:observed,unresolvedPhotoCount:r.unresolvedPhotoCount,fullPhotographicParity:false});
+      results.push({label,sourceDriven:true,sections:r.sections,pixelComparisons:diffs,interactions:observed,unresolvedPhotoCount:r.unresolvedPhotoCount,allReferencedPhotosDecoded:r.unresolvedPhotoCount===0});
      }catch(err){failures.push(label+": "+err.message);}
      finally{for(const c of contexts)await c.close();}
     }
@@ -106,6 +173,6 @@ try{
   }finally{await browser.close();}
  }
 }finally{server.close();}
-await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact uploaded originals versus source-driven candidate with identical unavailable-photo fallback; not full photographic or live production parity",reports:report.reports,results,failures},null,2));
+await writeFile(join(artifacts,"report.json"),JSON.stringify({releaseReady:false,sourceDrivenCandidate:true,comparisonScope:"Exact original versus source-driven candidate, acquired renditions decoded in both browsers; unavailable photos explicitly excluded; independent rights and live production acceptance pending",photoAcquisition:acquisition,independentRightsApproved:false,reports:report.reports,results,failures},null,2));
 if(failures.length)throw Error(failures.join("\n"));
-console.log("Original-source layout and interaction comparisons passed with unresolved photography explicitly excluded from full release acceptance.");
+console.log(JSON.stringify({message:"Original-source layout and interaction comparisons passed",externalPhotoRenditionsAcquired:acquisition.filter(x=>x.sha256).length,externalPhotoRenditionsMissing:acquisition.filter(x=>!x.sha256).length,independentRightsApproved:false,releaseReady:false}));
