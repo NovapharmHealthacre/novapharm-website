@@ -51,6 +51,15 @@ object WorkspaceFunctionalReferenceScreen {
    override fun onNothingSelected(parent:AdapterView<*>?) { inputs.text="";output.text="No calculation run" }
   }
   root.addView(inputs);root.addView(run);root.addView(output)
+  val batchOutput=TextView(context).apply { accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE }
+  root.addView(Button(context).apply { text="Run all 22 synthetic module references";setOnClickListener {
+   val batch=WorkspaceFunctionalReference.evaluateBatch(examples.map { it.slug to it.values },"synthetic-offline")
+   batchOutput.text=if(batch==null) "Batch rejected" else buildString {
+    append("${batch.evaluated} evaluated / ${batch.rejected} rejected. No production acceptance.")
+    for(row in batch.modules) append("\n${row.slug}: ${row.value?.toString() ?: "Unavailable"}")
+   }
+  } })
+  root.addView(batchOutput)
   return ScrollView(context).apply { addView(root) }
  }
 }
