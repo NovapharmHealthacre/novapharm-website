@@ -62,3 +62,17 @@ test("concurrent revocation, malformed session and invalid response media type f
   assert.equal(result.body.productionAccepted,false);assert.equal(result.body.decisionAuthority,false);
  }
 });
+
+test("an unavailable evidence response releases its unread body",async()=>{
+ for(const [status,contentType,code] of [[503,"application/json","registry_unavailable"],[200,"text/plain","registry_unavailable"]]){
+  let discarded=false;
+  const stream=new ReadableStream({cancel(){discarded=true;}});
+  const result=await loadModuleEvidenceStatus({...options(moduleSlugs[0],0),
+    fetchImpl:async()=>new Response(stream,{status,headers:{"content-type":contentType}})});
+  assert.equal(result.status,503);
+  assert.equal(result.body.code,code);
+  assert.equal(result.body.productionAccepted,false);
+  assert.equal(discarded,true);
+  assert.equal(stream.locked,false);
+ }
+});
