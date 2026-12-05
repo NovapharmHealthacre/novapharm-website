@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { gatewayJson, professionalError } from "../lib/gateway";
+import { PandoraValueResearchPanel } from "./nova-pandora-research-panels";
 import styles from "./professional-workspaces.module.css";
 
 export type ProfessionalWorkspaceKind =
@@ -352,6 +353,7 @@ export function ProfessionalWorkspace({ kind, detail, analytics }: WorkspaceProp
     {kind === "tender-intelligence" ? <TenderResearch /> : null}
     {kind === "alerts" || kind === "signals" ? <AlertPreview analytics={analytics} /> : null}
     {kind === "reports" || kind === "decision-workspace" ? <DraftReport kind={kind} detail={detail} analytics={analytics} /> : null}
+    {kind === "decision-workspace" ? <PandoraValueResearchPanel /> : null}
     {kind === "portfolio" ? <p className={styles.disclaimer}>Portfolio records are not writable until tenant ownership, authorised product rights and durable audit history are proven. No stock or marketing authorisation is inferred.</p> : null}
     {kind === "observed-market" ? <p className={styles.disclaimer}>Use the source-separated filters and charts in the connected market view. Do not combine EPD, PCA, secondary care or private commercial volumes.</p> : null}
     {kind === "regulatory-intelligence" ? <p className={styles.disclaimer}>The FDA research panel below is public label discovery only. No cross-jurisdiction equivalence or product licence conclusion is inferred.</p> : null}
