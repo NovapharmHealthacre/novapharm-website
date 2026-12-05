@@ -59,6 +59,8 @@ function setup(grants = [record()], overrides = {}) {
         find: (query, opts) => {
         queries.push(query);
         assert.equal(opts.projection._id, 0);
+        assert.equal(opts.maxTimeMS,3000);
+        assert.deepEqual(opts.readConcern,{level:"majority"});
         return {limit: n => {
           assert.equal(n,2);
           return {toArray: async () => grants};
@@ -87,7 +89,8 @@ test("production rights read is a strict private, read-only operation", async ()
   assert.equal(v.status,"active");
   assert.equal(v.customerAccessEnabled,undefined);
   assert.equal(v.resourceSha256,sha);
-  assert.equal(s.queries.length,1);
+  assert.equal(s.queries.length,2);
+  assert.deepEqual(s.queries[1],s.queries[0]);
   assert.deepEqual(s.queries[0], {
     workspace_id: "novapharm-internal-staging",
     source_id: "nhsbsa_english_prescribing",
@@ -178,4 +181,47 @@ test("read refuses until the exact compound unique rights constraint exists", as
     assert.equal(s.queries.length, 0);
     assert.equal(s.calls(), 0);
   }
+});
+
+test("revoked, replaced or deleted grant during external signature check denies receipt", async()=>{
+  for (const mutate of [
+    grants=>{grants[0].revoked=true;},
+    grants=>{grants[0].terms_sha256="c".repeat(64);},
+    grants=>{grants[0].allowed_purposes.push("customer");},
+    grants=>{grants.length=0;}
+  ]) {
+    const grants=[record()];
+    const s=setup(grants,{verifySignedGrant:async input=>{
+      assert.equal(input.grantDigestSha256,dig(grants[0]));
+      mutate(grants);
+      return {verifiedSignature:true,grantDigestSha256:input.grantDigestSha256,
+        verifierId:"authority_001",revoked:false,checkedAt:new Date(at).toISOString()};
+    }});
+    assert.equal(await s.verify(request()),null);
+    assert.equal(s.queries.length,2);
+  }
+});
+test("original request scope survives asynchronous caller mutation",async()=>{
+  const req=request();
+  const grants=[record()];
+  const s=setup(grants,{verifySignedGrant:async input=>{
+    req.sourceVersion="different-version";
+    req.rightsRevision="different-revision";
+    return {verifiedSignature:true,grantDigestSha256:input.grantDigestSha256,
+      verifierId:"authority_001",revoked:false,checkedAt:new Date(at).toISOString()};
+  }});
+  const receipt=await s.verify(req);
+  assert.equal(receipt.sourceVersion,"epd-snomed-2026-08");
+  assert.equal(receipt.rightsRevision,"independently-reviewed-001");
+  assert.deepEqual(s.queries[0],s.queries[1]);
+});
+test("unique index removed during signature verification denies receipt",async()=>{
+  const indexes=[requiredIndex];
+  const s=setup([record()],{indexes,verifySignedGrant:async input=>{
+    indexes.length=0;
+    return {verifiedSignature:true,grantDigestSha256:input.grantDigestSha256,
+      verifierId:"authority_001",revoked:false,checkedAt:new Date(at).toISOString()};
+  }});
+  assert.equal(await s.verify(request()),null);
+  assert.equal(s.queries.length,1);
 });

@@ -435,3 +435,35 @@ test("G2 rejects ambiguous or forged source codes before any database writes",as
     assert.equal(sys.stats().started,0);
   }
 });
+
+test("atomic commit uses one detached validated payload through asynchronous identity checks", async()=>{
+  const input=sample();
+  const original=structuredClone(input);
+  const sys=fake({verifyIdentityCallback:async claim=>{
+    assert.equal(claim.rows[0].medicineIdentity,original.records[0].medicine_identity);
+    input.records[0].value=999;
+    input.records[0].medicine_identity="medicine:unverified:2";
+    input.records[0].patient_name="must never persist";
+    input.records[0].rights_revision="unreviewed-rights";
+    input.principalId="unverified-actor";
+    input.manifestSha256=h("e");
+    input.eventId=randomUUID();
+    input.customerPublishApproved=true;
+    return true;
+  }});
+  const receipt=await sys.store.commitAtomic(input);
+  const row=sys.data.npi_medicine_evidence[0];
+  const manifest=sys.data.npi_evidence_manifests[0];
+  const audit=sys.data.npi_audit_events[0];
+  assert.equal(row.value,original.records[0].value);
+  assert.equal(row.medicine_identity,original.records[0].medicine_identity);
+  assert.equal(row.rights_revision,original.rightsRevision);
+  assert.equal(row.patient_name,undefined);
+  assert.equal(row.customer_publish_approved,false);
+  assert.equal(manifest.manifest_sha256,original.manifestSha256);
+  assert.equal(audit.actor_id,original.principalId);
+  assert.equal(receipt.eventId,original.eventId);
+  assert.equal(receipt.manifestSha256,original.manifestSha256);
+  assert.equal(receipt.customerPublishApproved,false);
+  assert.deepEqual(sys.stats(),{started:1,committed:1,rolledBack:0});
+});
