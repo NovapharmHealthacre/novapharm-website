@@ -1,0 +1,188 @@
+name: Project 912 scoped storefront publication preflight (read only)
+
+on:
+  pull_request:
+    paths:
+      - 'config/retail/project-912-storefront-publication-preflight-20261203.json'
+      - 'docs/commerce/project-912-uk-consumer-information-acceptance-20261203.md'
+      - 'scripts/project-912-storefront-publication-preflight.mjs'
+      - 'scripts/test-project-912-storefront-publication-preflight.mjs'
+      - '.github/workflows/project-912-storefront-publication-preflight.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Verify exact reviewed source and deny-by-default preflight tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test scripts/test-project-912-storefront-publication-preflight.mjs
+          node scripts/project-912-storefront-publication-preflight.mjs
+      - name: Confirm production publisher is untouched
+        run: |
+          node scripts/test-static-public-source-safety.mjs
+
+  deployed-baseline:
+    name: Establish authoritative Pages baseline (GET only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+    steps:
+      - name: Prove latest successful deployment and current live receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_SHA: 694251ad589ea12c53382485da85b7f84356de49
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --jq '.[] | [.id,.sha] | @tsv' > "$RUNNER_TEMP/deployments.tsv"
+          latest=""
+          while IFS=$'\t' read -r id sha; do
+            [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            status=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" --jq '.[0].state // ""')
+            if [ "$status" = success ]; then latest="$sha"; break; fi
+          done < "$RUNNER_TEMP/deployments.tsv"
+          [[ "$latest" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::No current successful Pages deployment"; exit 1; }
+          echo "Latest successful deployment: $latest"
+          test "$latest" = "$BASELINE_SHA" || { echo "::error::Historical archive is not latest; retrieve corresponding new artifact"; exit 1; }
+          for route in / /contact/ /products/nutraxin/ /products/nutraxin/vitamin-d3-120-tablets/; do
+            curl --fail --silent --show-error --max-time 30 --proto '=https' -H 'Cache-Control: no-cache' "https://novapharmhealthcare.com${route}?preflight=$GITHUB_RUN_ID" > "$RUNNER_TEMP/live.html"
+            grep -Fq "<meta name=\"novapharm-source-sha\" content=\"$latest\">" "$RUNNER_TEMP/live.html"
+            echo "Matching live receipt: $route"
+          done
+          echo "Baseline provenance established for this run only."
+
+  candidate-delta:
+    name: Build full candidate and compare retained historical artifact (non-publishing)
+    needs: [preflight, deployed-baseline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify exact source before any generated files change
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node scripts/project-912-storefront-publication-preflight.mjs
+      - name: Retrieve verified historical deployment archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The historical archive is mandatory evidence, not a rebuild or a sample of live pages.
+          # Fail before npm installation/build if it is unavailable, expired, or mismatched.
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15592006492" > "$RUNNER_TEMP/baseline-meta.json"; then
+            echo '::error title=Historical deployment archive unavailable::Pinned artifact 15592006492 is not accessible. Recover the exact previously verified archive; do not substitute a reconstructed baseline.'
+            exit 1
+          fi
+          jq -e '.id == 15592006492 and .name == "github-pages" and .expired == false and .workflow_run.head_sha == "694251ad589ea12c53382485da85b7f84356de49"' "$RUNNER_TEMP/baseline-meta.json" > /dev/null
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15592006492/zip" > "$RUNNER_TEMP/baseline.zip"; then
+            echo '::error title=Historical deployment archive download failed::Exact deployed archive bytes remain required.'
+            exit 1
+          fi
+          echo "200bc13f0547a5a5cba3ad8d17fda29f958ac87561f959c047ff9677bba169d6  $RUNNER_TEMP/baseline.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, tarfile, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=root/"project912-baseline"
+          out.mkdir()
+          with zipfile.ZipFile(root/"baseline.zip") as z:
+              assert z.namelist()==["artifact.tar"]
+              with z.open("artifact.tar") as f, tarfile.open(fileobj=f,mode="r|*") as t:
+                  seen=set()
+                  for m in t:
+                      p=pathlib.PurePosixPath(m.name)
+                      assert not p.is_absolute() and ".." not in p.parts
+                      assert m.isdir() or m.isfile(), "Unsafe archive entry"
+                      target=out.joinpath(*p.parts)
+                      if m.isdir():
+                          target.mkdir(parents=True,exist_ok=True)
+                      else:
+                          assert target not in seen, "Duplicate archive entry"
+                          seen.add(target)
+                          target.parent.mkdir(parents=True,exist_ok=True)
+                          with t.extractfile(m) as src, target.open("xb") as dst:
+                              import shutil
+                              shutil.copyfileobj(src,dst)
+                  assert len(seen)==1878
+          PY
+      - name: Build complete public candidate with existing consent configuration
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          PUBLIC_ANALYTICS_PRIVACY_APPROVED=true PUBLIC_GA4_MEASUREMENT_ID=G-897L1VS8BX npm run build:public-only
+          npm run validate
+          node scripts/stage-pages-artifact.mjs _site
+      - name: Preserve existing managed Contact in isolated candidate only
+        env:
+          NOVAPHARM_CONTACT_RELEASE_ACCEPTED: "yes"
+          NOVAPHARM_CONTACT_ARTIFACT_ROOT: "_site"
+          NOVAPHARM_CONTACT_API_ORIGIN: "https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com"
+        run: |
+          node scripts/activate-contact-intake.mjs
+          node scripts/verify-sitewide-published-design.mjs --artifact _site "$(git rev-parse HEAD)"
+          test ! -e "$RUNNER_TEMP/project912-candidate"
+          mv _site "$RUNNER_TEMP/project912-candidate"
+      - name: Prove scoped preview preserves deployed bytes (no upload or publication)
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+          import { join } from "node:path";
+          import { prepareScopedPreview, verifyDeliveredPages } from "./scripts/project-912-storefront-publication-preflight.mjs";
+          const manifest=JSON.parse(readFileSync("config/retail/project-912-storefront-publication-preflight-20261203.json"));
+          const cat=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json"));
+          const pages=cat.products.map(p=>({path:"products/nutraxin/"+p.slug+"/index.html",total:"£"+((p.retail_price_pence+449)/100).toFixed(2)}));
+          const tmp=process.env.RUNNER_TEMP;
+          const preview=mkdtempSync(join(tmp,"project912-review-preview-"));
+          try {
+            const report=prepareScopedPreview(join(tmp,"project912-baseline"),join(tmp,"project912-candidate"),preview,manifest.allowedArtifactChanges);
+            verifyDeliveredPages(pages,p=>readFileSync(join(preview,p),"utf8"));
+            console.log(JSON.stringify({...report,productTotalsVerified:pages.length,reviewPreviewOnly:true},null,2));
+          } finally {
+            rmSync(preview,{recursive:true,force:true});
+          }
+          JS
+      - name: Report full byte delta and fail closed on unrelated changes
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import { readFileSync } from "node:fs";
+          import { inventory, artifactDelta, verifyDeliveredPages } from "./scripts/project-912-storefront-publication-preflight.mjs";
+          const m=JSON.parse(readFileSync("config/retail/project-912-storefront-publication-preflight-20261203.json"));
+          const a=inventory(process.env.RUNNER_TEMP+"/project912-baseline");
+          const b=inventory(process.env.RUNNER_TEMP+"/project912-candidate");
+          const changed=[...new Set([...a.keys(),...b.keys()])].filter(p=>a.get(p)!==b.get(p)).sort();
+          const outside=changed.filter(p=>!m.allowedArtifactChanges.includes(p));
+          console.log(JSON.stringify({baselineFiles:a.size,candidateFiles:b.size,changed:changed.length,outsideScope:outside.length,outsideScopePaths:outside},null,2));
+          artifactDelta(a,b,m.allowedArtifactChanges);
+          const cat=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json"));
+          verifyDeliveredPages(cat.products.map(p=>({path:"products/nutraxin/"+p.slug+"/index.html",total:"£"+((p.retail_price_pence+449)/100).toFixed(2)})),p=>readFileSync(process.env.RUNNER_TEMP+"/project912-candidate/"+p,"utf8"));
+          console.log("Historical comparison passed; current provenance and legal acceptance are separate. No publication.");
+          JS
