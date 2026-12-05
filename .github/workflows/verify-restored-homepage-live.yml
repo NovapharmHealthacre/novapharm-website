@@ -62,14 +62,13 @@ jobs:
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
               -H 'Pragma: no-cache' \
               "$LIVE_ORIGIN/?${cache}-${attempt}" -o /tmp/novapharm-restored-home.html; then
-              # The source-approved 2026-11-23 release replaced the retired
-              # editorial-home copy. Verify its new headline, actual Earth
-              # artwork, source receipt and exact browser theme instead.
-              if grep -Fq 'Medicine. Where it needs to be' /tmp/novapharm-restored-home.html \
-                && grep -Fq 'class="npd-apple-hero nph-earth-hero"' /tmp/novapharm-restored-home.html \
+              # The public static homepage uses the approved V10 hero. The
+              # separate Corporate Next.js source check above remains unchanged.
+              if grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' /tmp/novapharm-restored-home.html \
+                && grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' /tmp/novapharm-restored-home.html \
                 && grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' /tmp/novapharm-restored-home.html \
                 && grep -Fq '<meta name="theme-color" content="#FFFFFF">' /tmp/novapharm-restored-home.html \
-                && grep -Fq 'name="novapharm-source-sha" content="' /tmp/novapharm-restored-home.html \
+                && grep -Eq '<meta name="novapharm-source-sha" content="[0-9a-f]{40}">' /tmp/novapharm-restored-home.html \
                 && ! grep -Fq 'class="npd-hero npd-hero-media"' /tmp/novapharm-restored-home.html; then
                 successful=true
                 break
