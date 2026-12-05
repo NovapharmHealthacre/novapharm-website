@@ -173,3 +173,19 @@ test("unexpectedly oversized paid projection remains bounded and reports truncat
   assert.equal(result.worklistTruncated,true);
   assert.equal(result.networkCoverageVerified,false);
 });
+
+test("shipment findings on the same record have unique, independently stable display keys", () => {
+  const shipment = { shipment_number: "SHIP-001", shipment_status: "delivered" };
+  const findings = (changes = {}) => reviewWmsOperationalExceptionWorklist(sample([
+    section("Shipment and carrier observations", [{ ...shipment, ...changes }]),
+  ])).rows;
+  const both = findings();
+  assert.equal(both.length, 2);
+  assert.equal(new Set(both.map((row) => row.observationKey)).size, 2);
+  const withTracking = findings({ tracking_reference: "TRACK-001" });
+  const withTimestamp = findings({ delivered_at: "2026-12-05T04:00:00Z" });
+  for (const one of [withTracking, withTimestamp]) {
+    assert.equal(one.length, 1);
+    assert.equal(one[0].observationKey, both.find((row) => row.signal === one[0].signal)?.observationKey);
+  }
+});

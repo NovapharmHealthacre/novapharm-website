@@ -27,12 +27,13 @@ const identifier = (value) =>
     ? value : "Not recorded";
 const nonnegative = (x) => typeof x === "number" && Number.isSafeInteger(x) && x >= 0;
 const lower = (x) => typeof x === "string" ? x.trim().toLowerCase() : "";
-const flag = (domain, signal, priority, reference, owner, source, index) => Object.freeze({
+const flag = (domain, signal, priority, reference, owner, source, index, findingCode) => Object.freeze({
   priority, domain, reference: identifier(reference), signal,
   reviewOwner: owner, observedFrom: source,
   // An observed application record is NOT an authenticated provider incident.
   evidenceState: "application_record_not_3pl_reconciled",
-  observationKey: `${source}:${index}`,
+  // A single source row can produce more than one independently tracked finding.
+  observationKey: `${source}:${index}${findingCode ? ":" + findingCode : ""}`,
 });
 const priorities = Object.freeze({ high: 0, standard: 1 });
 
@@ -107,12 +108,12 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
         identifier(row.tracking_reference) === "Not recorded") {
       add("Outbound", "Recorded outbound shipment lacks tracking reference",
         "high", row.shipment_number || row.order_number,
-        "3PL / Carrier reconciliation", "Shipment and carrier observations", i);
+        "3PL / Carrier reconciliation", "Shipment and carrier observations", i, "missing_tracking");
     }
     if (state === "delivered" && !row.delivered_at) {
       add("Outbound", "Recorded delivery lacks delivery timestamp",
         "high", row.shipment_number || row.order_number,
-        "Carrier / Proof-of-delivery review", "Shipment and carrier observations", i);
+        "Carrier / Proof-of-delivery review", "Shipment and carrier observations", i, "missing_delivery_timestamp");
     }
   });
 
