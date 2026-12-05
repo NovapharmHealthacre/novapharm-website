@@ -2254,10 +2254,9 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 3,
+      "referenceCount": 3,
       "usageFiles": [
-        ".github/workflows/intelligence-live-smoke.yml",
         "config/brand-identities.json",
         "creative-assets/asset-register.json",
         "scripts/test-official-brand-triad.mjs"
@@ -2459,10 +2458,11 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 10,
-      "referenceCount": 16,
+      "usageCount": 11,
+      "referenceCount": 19,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
+        ".github/workflows/intelligence-live-smoke.yml",
         "config/brand-identities.json",
         "scripts/programme/install-three-brand-release.mjs",
         "scripts/test-intelligence-technology-page.mjs",
