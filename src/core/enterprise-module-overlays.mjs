@@ -388,7 +388,7 @@ export function rollingWarehouseView(snapshot) {
   const triage = reviewWmsOperationalExceptionWorklist({
     ...snapshot,
     sections: [...snapshot.sections,
-      { title: "Warehouse exception review", rows: wms.findings.slice(0, 120) }],
+      { title: "Warehouse exception review", rows: wms.findings.slice(0, 120), sampleTruncated: wms.findings.length > 120 }],
   });
   const expired = ledger.filter((row) => row.expiry_date && row.expiry_date < todayKey).length;
   const expiring = ledger.filter((row) => row.expiry_date && row.expiry_date >= todayKey && row.expiry_date <= horizonKey).length;
@@ -418,7 +418,7 @@ export function rollingWarehouseView(snapshot) {
           ["reviewOwner", "Suggested review team"], ["evidenceState", "Evidence quality", "status"]],
         triage.rows, "No exceptions appear in the bounded application samples. This does not establish a healthy warehouse network.",
         { source: "Derived from employee-authorised application evidence only",
-          description: "Priorities are screening suggestions, not formal case severity or instructions to release, reserve, dispatch, invoice or notify anyone." }
+          description: "Priorities are screening suggestions, not formal case severity or instructions to release, reserve, dispatch, invoice or notify anyone." + (triage.worklistTruncated ? " This worklist is truncated; additional findings or source rows require review." : "") }
       )
     ],
     notices: [
@@ -426,7 +426,7 @@ export function rollingWarehouseView(snapshot) {
       `Expiry posture is evaluated against the current UTC date with a rolling 90-day horizon ending ${horizonKey}; no fixed calendar cutoff is used.`,
       "WMS control tower: legacy ledger rows have not been reconciled to a trusted Polar Speed/UPS warehouse snapshot. Zero displayed exceptions does not verify stock.",
       "FEFO, temperature, recall, quarantine and batch checks are review controls only. Reservation, order release and warehouse dispatch remain disabled.",
-      "NovaPharm Distribution worklist: limited recent records across seven application sections; missing feeds and zero flags are unknown, never verified healthy or available-to-promise."
+      "NovaPharm Distribution worklist: limited recent records across application sections and the optional private paid-order queue; missing feeds and zero flags are unknown, never verified healthy or available-to-promise."
     ]
   };
 }
