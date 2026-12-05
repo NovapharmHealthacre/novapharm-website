@@ -172,6 +172,8 @@ private struct ModuleDetailView: View {
                 LabeledContent("Area", value: module.area.title)
             } header: { Text("Scope") }
 
+            if module.area == .intelligence { WorkspaceFunctionalReferenceView(slug:module.slug) }
+
             Section("Release requirements") {
                 Text("Requires dedicated Cognito mobile OIDC/PKCE, MFA, validated native callback, revocable sessions, server-side tenant and data-rights checks, accessibility/device testing and independent approval.")
                 Text("No operational action is available in this preview.")

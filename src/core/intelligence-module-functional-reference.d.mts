@@ -1,0 +1,2 @@
+export function evaluateWorkspaceReference(slug:string,values:readonly number[],mode:string):number|null;
+export function evaluateWorkspaceBatch(entries:readonly Readonly<{slug:string;values:readonly number[]}>[],mode:string):Readonly<{mode:"synthetic-offline";productionAccepted:false;decisionAuthority:false;evaluated:number;rejected:number;modules:readonly Readonly<{slug:string;value:number|null;status:"evaluated"|"rejected"}>[]}>|null;

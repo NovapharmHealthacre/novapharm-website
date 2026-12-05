@@ -12,6 +12,7 @@ import { ClinicalTrialsDiscovery } from "./clinical-trials-discovery";
 import { CountrySourceCoverage } from "./country-source-coverage";
 import { GovernedHealthcareMap } from "./governed-healthcare-map";
 import styles from "./medicines-intelligence.module.css";
+import { ModuleFunctionalReference } from "./module-functional-reference";
 import { NovaMlWorkspace } from "./nova-ml-workspaces";
 import { ObservedMedicineWorkspace } from "./observed-medicine-workspaces";
 import { PharmaScopeBrand } from "./pharmascope-brand";
@@ -1071,7 +1072,7 @@ export function MedicinesIntelligence({ loading, onLogout, onRefresh, parentStat
       <div className={styles.liveRegion}><p className="workflow-status" aria-live="polite">{parentStatus}</p>{!isNovaMlView ? <><p className="medicine-search-status" role="status" aria-live="polite">{searchStatus}</p><p role="status" aria-live="polite">{analyticsStatus}</p></> : null}</div>
       {!isNovaMlView ? <div className={`data-context ${styles.dataContext}`}><span>{activeDataStateLabel(snapshot.dataState, analytics)}</span><span>{updatedLabel(snapshot.dataFreshness)}</span><span>Read only</span></div> : null}
       <div className={isNovaMlView ? styles.novaMlCanvas : styles.workspaceGrid}>
-        <section className={styles.central}>{central}{!isNovaMlView ? <section className={`${styles.boundary} intelligence-boundary`}><h2>Evidence boundary</h2><ul>{snapshot.notices.map((notice) => <li key={notice}>{notice}</li>)}</ul></section> : null}</section>
+        <section className={styles.central}>{central}{intelligenceWorkspaceBySlug.has(current) ? <ModuleFunctionalReference key={current} slug={current} /> : null}{!isNovaMlView ? <section className={`${styles.boundary} intelligence-boundary`}><h2>Evidence boundary</h2><ul>{snapshot.notices.map((notice) => <li key={notice}>{notice}</li>)}</ul></section> : null}</section>
         {!isNovaMlView ? <aside id="medicines-context-panel" className={`${styles.rightRail} ${filtersOpen ? styles.rightRailOpen : ""}`} aria-label="Contextual intelligence"><div className={styles.railMobileHeader}><h2>Filters and context</h2>{filtersOpen ? <button ref={focusFiltersClose} type="button" onClick={() => { setFiltersOpen(false); filterToggleRef.current?.focus(); }}>Close filters</button> : null}</div><ContextRail analytics={analytics} busy={busy} detail={detail} filters={filters} onChange={changeFilter} onReset={resetFilters} onRun={() => void runAnalytics()} snapshot={snapshot} /></aside> : null}
       </div>
       {!isNovaMlView && filtersOpen ? <button className={styles.railScrim} type="button" aria-label="Close filters" onClick={() => { setFiltersOpen(false); filterToggleRef.current?.focus(); }} /> : null}

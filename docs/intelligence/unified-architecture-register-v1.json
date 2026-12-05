@@ -1447,7 +1447,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1464,7 +1465,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1481,7 +1483,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1498,7 +1501,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1516,7 +1520,8 @@
         1439,
         1444,
         1483,
-        1532
+        1532,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1533,7 +1538,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1550,7 +1556,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1567,7 +1574,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1584,7 +1592,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1601,7 +1610,8 @@
         1436,
         1439,
         1444,
-        1483
+        1483,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1618,7 +1628,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1635,7 +1646,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1652,7 +1664,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1669,7 +1682,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1686,7 +1700,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1703,7 +1718,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1720,7 +1736,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1737,7 +1754,8 @@
         1440,
         1442,
         1294,
-        1292
+        1292,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1789,7 +1807,8 @@
         1442,
         1446,
         1479,
-        1484
+        1484,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1807,7 +1826,8 @@
         1442,
         1446,
         1479,
-        1484
+        1484,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -1825,7 +1845,8 @@
         1442,
         1446,
         1479,
-        1484
+        1484,
+        1533
       ],
       "productionAccepted": false,
       "acceptance": "Exact-head validation, independent evidence and applicable runtime/rights/owner gates; conditional technology needs measured fit.",
@@ -2228,7 +2249,8 @@
       "workstream": "Web and native product experience",
       "execution": "parallel-source-validation",
       "checks": [
-        "scripts/test-novapharm-native-ios-source-parity.mjs"
+        "scripts/test-novapharm-native-ios-source-parity.mjs",
+        "scripts/test-intelligence-architecture-module-reference.mjs"
       ],
       "productionAccepted": false
     },

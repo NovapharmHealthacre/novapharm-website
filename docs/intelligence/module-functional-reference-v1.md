@@ -1,0 +1,9 @@
+# Twenty-two module functional reference
+
+Each canonical module has one bounded, deterministic synthetic numeric operation with input labels in the fixture. Search and geography count synthetic matches; identity detects conflict; evidence excludes disjoint counts; observed market aggregates compatible fixture values; market share is floor basis points; forecasting here is a last-observation baseline, distinct from #1532; signals, tape, inventory, date windows, comparable pack pricing, tender checks, portfolio, pipeline, proceeds, decision-score delta, membership, consent threshold, report completeness and tenant-label match are illustrative offline arithmetic or predicates only. These are NOT actual eligibility, clinical/regulatory decisions, access control, source verification or live services. No private data, persistence, notifications, networking or transactions. JavaScript, Swift and Kotlin golden tests run separately; no native app/device acceptance or production release is implied.
+
+## Unified web execution
+The web reference can run all 22 operations from one complete synthetic input snapshot. The batch requires the exact canonical module set, rejects missing, duplicate and unknown modules and live mode, reports each rejected calculation as unavailable, and never confers production or decision authority. Native per-module references remain unchanged; a native batch screen and authenticated live services require separate implementation and acceptance.
+
+## Native batch parity
+Swift and Kotlin now implement the same complete 22-module synthetic batch contract, with canonical ordering, invalid/missing/duplicate/unknown module rejection, live-mode denial, per-module unavailable values and immutable result snapshots. Both native preview screens expose all-module execution. Golden tests use the same reviewed fixture values as the web. No live service, production certification or decision authority is introduced.
