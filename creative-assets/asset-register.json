@@ -664,6 +664,51 @@
       "caption": "Representative breast cancer histology, original microscopy at 200×. Credit Dr. Cecil Fox / NCI. Owner-supplied resized image converted to WebP; not fluorescence microscopy or evidence of efficacy.",
       "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
       "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
+    },
+    {
+      "path": "assets/media/oncology/slot-21-squamous-cell-carcinoma-candidate.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+      "licence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1280x1707",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Light micrograph of cutaneous squamous cell carcinoma in situ.",
+      "caption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; owner-supplied resized derivative, converted to WebP. Not equivalent to the original microscopy technique. Credit Mikael Häggström, MD.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
+    },
+    {
+      "path": "assets/media/oncology/slot-21-squamous-cell-detail-review.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+      "licence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "578x458",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Detail of abnormal keratinocytes across the epidermis in cutaneous squamous cell carcinoma in situ.",
+      "caption": "Supplementary detail of cutaneous squamous cell carcinoma in situ; not a separate slot. Owner-supplied image converted to WebP. Credit Mikael Häggström, MD.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
+    },
+    {
+      "path": "assets/media/oncology/slot-25-cancer-cells-candidate.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+      "licence": "NCI Visuals Online image 2305 explicitly permits unrestricted reuse and requests source/creator credit; Commons records worldwide public-domain dedication. Independent rights and scientific equivalence pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1283",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture.",
+      "caption": "Representative darkfield contrast microscopy of cancer cells in culture, original magnification 500×. Owner-supplied resized derivative converted to WebP; no claim of therapeutic efficacy. Credit Dr. Cecil Fox / NCI (image 2305).",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "owner-approved; independent media and scientific acceptance pending; not for public route delivery"
     }
   ],
   "missingApprovedAssets": [
