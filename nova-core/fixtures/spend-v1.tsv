@@ -1,0 +1,7 @@
+case	quantity	unit_minor	currency	expected_minor
+basic	2	150	GBP	300
+zero	0	150	GBP	0
+large_exact	9007199254740993	1	USD	9007199254740993
+max	18446744073709551615	1	EUR	18446744073709551615
+overflow	18446744073709551615	2	GBP	OVERFLOW
+invalid_currency	1	10	gbp	INVALID
