@@ -1,5 +1,6 @@
 import type { PortalView } from "../data/routes";
 import { areaScopes } from "../data/routes";
+import { trustedPortalApiOrigin } from "./api-origin";
 import type { PortalUser } from "./gateway";
 
 export type PortalSessionDecision = "allow" | "deny" | "change-password";
@@ -22,20 +23,8 @@ type SessionLookupOptions = Readonly<{
   production?: boolean;
   validationMode?: boolean;
   fetchImpl?: typeof fetch;
+  environment?: Readonly<Record<string, string | undefined>>;
 }>;
-
-function trustedApiOrigin(value: string | undefined, production: boolean, validationMode: boolean): string | null {
-  if (!value) return null;
-  try {
-    const target = new URL(value);
-    if (target.username || target.password || target.search || target.hash || target.pathname !== "/") return null;
-    if (target.protocol === "https:") return target.origin;
-    if ((!production || validationMode) && target.protocol === "http:" && ["127.0.0.1", "localhost"].includes(target.hostname)) return target.origin;
-  } catch {
-    // Malformed or untrusted API origins must never trigger outbound requests.
-  }
-  return null;
-}
 
 /**
  * Resolve an authenticated, revocable session before sending a protected
@@ -48,8 +37,9 @@ export async function verifiedPortalSession({
   production = process.env["NODE_ENV"] === "production",
   validationMode = process.env["PORTAL_VALIDATION_MODE"] === "true",
   fetchImpl = globalThis.fetch,
+  environment = process.env,
 }: SessionLookupOptions): Promise<PortalUser | null> {
-  const origin = trustedApiOrigin(apiOrigin, production, validationMode);
+  const origin = trustedPortalApiOrigin(apiOrigin, { production, validationMode, environment });
   if (!origin || !/^[A-Za-z0-9_-]{16,128}\.[a-f0-9]{64}$/.test(cookieValue)) return null;
   try {
     const response = await fetchImpl(new URL("/api/portal/session", origin), {

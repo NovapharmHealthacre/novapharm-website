@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { createPortalGatewaySignature, validPortalGatewaySecret } from "../../../../../src/core/portal-gateway-signature.mjs";
+import { trustedPortalApiOrigin } from "../../../lib/api-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,9 @@ function apiOrigin(): string {
   const loopback = parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost";
   if (validationMode && (!loopback || parsed.protocol !== "http:")) throw new Error("Portal validation may use HTTP only on a loopback API origin.");
   if (process.env["NODE_ENV"] === "production" && parsed.protocol !== "https:" && !validationMode) throw new Error("The production API origin must use HTTPS.");
-  return parsed.origin;
+  const trusted = trustedPortalApiOrigin(configured, { production: process.env["NODE_ENV"] === "production", validationMode, environment: process.env });
+  if (!trusted) throw new Error("The secure API origin is not approved.");
+  return trusted;
 }
 
 function portalOrigin(request: NextRequest): string {
