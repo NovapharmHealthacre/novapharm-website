@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, webkit } from "playwright";
@@ -297,6 +297,42 @@ for (const [engineName, browserType] of engines) {
             await page.locator("main").waitFor({ state: "visible", timeout: 15_000 });
             await dismissConsent(page);
             await materialiseLazyMedia(page);
+
+            if (route.name === "home") {
+              assert.equal(await page.locator("[data-v10-labs] [data-lab]").count(),3);
+              const lab=page.locator('[data-v10-labs] [data-lab="allocation"]');
+              assert.equal(await lab.locator("[data-value]").textContent(),"£660");
+              await lab.locator('[data-field="budget"]').fill("100");
+              assert.equal(await lab.locator("[data-state]").textContent(),"Infeasible");
+              await lab.locator('[data-field="budget"]').fill("900");
+              const interval=page.locator('[data-v10-labs] [data-lab="interval"]'),before=await interval.locator("[data-detail]").textContent();
+              await interval.locator("select").selectOption("80");
+              assert.notEqual(await interval.locator("[data-detail]").textContent(),before);
+              await interval.locator("select").selectOption("95");
+              const evidence=page.locator('[data-v10-labs] [data-lab="evidence"]');
+              await evidence.locator("select").selectOption("missing");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"—");
+              await evidence.locator("select").selectOption("observed");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"0 packs");
+            }
+            if (route.name === "technology") {
+              assert.equal(await page.locator("[data-v13-labs] [data-lab]").count(),3);
+              const inventory=page.locator('[data-v13-labs] [data-lab="inventory"]');
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              await inventory.locator('[data-field="budget"]').fill("0");
+              assert.equal(await inventory.locator("[data-state]").textContent(),"No solution");
+              await inventory.locator("[data-reset]").click();
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              const models=page.locator('[data-v13-labs] [data-lab="models"]'),previous=await models.locator("[data-detail]").textContent();
+              await models.locator("select").selectOption("ses");
+              assert.notEqual(await models.locator("[data-detail]").textContent(),previous);
+              await models.locator("select").selectOption("last");
+              const quality=page.locator('[data-v13-labs] [data-lab="quality"]');
+              await quality.locator("[data-run]").click();
+              assert.equal(await quality.locator("[data-value]").textContent(),"155 packs");
+              assert.match(await quality.locator("[data-detail]").textContent(),/1 duplicate · 3 quarantined · 1 missing/);
+              await quality.locator("[data-reset]").click();
+            }
             if (route.path === "/products/nutraxin/") {
               const label = engineName + " " + viewport.name + " Nutraxin catalogue";
               await page.waitForFunction(() => {
@@ -951,6 +987,23 @@ for (const [engineName, browserType] of engines) {
               fullPage: false,
               animations: "disabled"
             });
+            // Source originals are review-only. Render offline, without requests to third parties,
+            // and retain clearly labelled comparison evidence; never claim pixel parity from capture.
+            if (["home","technology"].includes(route.name) && viewport.name !== "tablet-768") {
+              const labRoot=page.locator(route.name==="home"?"[data-v10-labs]":"[data-v13-labs]");
+              await labRoot.locator("article").first().scrollIntoViewIfNeeded();
+              await page.screenshot({path:path.join(directory,route.name+"-candidate-pandora.png"),animations:"disabled"});
+              const referenceContext=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},locale:"en-GB",colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});
+              try {
+                await referenceContext.route("**/*",request=>request.abort());
+                const referencePage=await referenceContext.newPage();
+                const refFile=route.name==="home"?"src/content/homepage-v10/approved-review.html.txt":"src/content/intelligence-v13/approved-review.html.txt";
+                await referencePage.setContent(await readFile(refFile,"utf8"),{waitUntil:"load",timeout:20000});
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-offline.png"),animations:"disabled"});
+                await referencePage.locator("#pandora").scrollIntoViewIfNeeded();
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-pandora-offline.png"),animations:"disabled"});
+              } finally {await referenceContext.close();}
+            }
             screenshots += 1;
           } finally {
             await page.close();
