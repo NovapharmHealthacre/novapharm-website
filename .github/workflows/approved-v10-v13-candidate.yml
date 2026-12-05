@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/verify-approved-v10-v13-parity.mjs
+      - run: node scripts/verify-approved-v10-v13-parity.mjs --self-test
+      - run: node scripts/verify-approved-v10-v13-parity.mjs .
       - run: node scripts/verify-approved-v10-v13-media.mjs
       - name: Acquire approved reference imagery and build isolated candidate
         run: node scripts/render-approved-v10-v13-candidate.mjs --fetch-owner-approved-media

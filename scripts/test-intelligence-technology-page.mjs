@@ -15,7 +15,12 @@ const materialiser = read("scripts/apply-corporate-product-discipline.mjs");
 const metadata = read("src/content/site-content.mjs");
 
 // The build regenerates technology/index.html from src/content; assert exact hero parity.
-const heroSource = (text) => text.slice(text.indexOf('<section class="npi-hero'), text.indexOf('<section id="intelligence-research"'));
+const heroSource = (text) => {
+  const start = text.indexOf('<section class="npi-hero');
+  const close = text.indexOf("</section>", start);
+  assert.ok(start >= 0 && close > start, "The canonical Intelligence hero section must be present");
+  return text.slice(start, close + "</section>".length);
+};
 const approvedV13 = JSON.parse(read("src/content/approved-v10-v13.json")).references.find(ref => ref.id === "intelligence-v13");
 assert.ok(approvedV13, "The approved V13 baseline must be present");
 const approvedV13Intro = "Medicine, economics and scientific evidence. Connected through intelligence, designed for the decisions that move healthcare forward.";
