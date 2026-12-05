@@ -844,6 +844,7 @@ jobs:
           CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
+          node scripts/verify-original-design-oncology-unchanged.mjs _site
           receipt_dir="$(mktemp -d)"
           ORIGINAL_DESIGN_RECEIPT_PATH="$receipt_dir/receipt.json" node scripts/prepare-original-v10-v13-release.mjs --publish _site "$EXPECTED_SHA"
           node scripts/lib/original-v10-v13-production-contract.mjs --artifact _site "$EXPECTED_SHA"
