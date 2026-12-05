@@ -55,8 +55,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 104,
-      "referenceCount": 132,
+      "usageCount": 105,
+      "referenceCount": 133,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         "404.html",
@@ -156,6 +156,7 @@
         "scripts/test-official-brand-triad.mjs",
         "scripts/validate-app.mjs",
         "scripts/validate-site.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "service-unavailable/index.html",
         "services/index.html",
         "src/content/contact-managed-release.html",
@@ -837,8 +838,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 84,
-      "referenceCount": 88,
+      "usageCount": 85,
+      "referenceCount": 89,
       "usageFiles": [
         "404.html",
         "500.html",
@@ -920,6 +921,7 @@
         "scripts/validate-app.mjs",
         "scripts/validate-site.mjs",
         "scripts/verify-live-official-brand.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "service-unavailable/index.html",
         "services/index.html",
         "technology/index.html",
@@ -1133,8 +1135,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 90,
-      "referenceCount": 94,
+      "usageCount": 91,
+      "referenceCount": 95,
       "usageFiles": [
         ".github/workflows/brand-raster-candidate.yml",
         "404.html",
@@ -1221,6 +1223,7 @@
         "scripts/test-official-brand-triad.mjs",
         "scripts/validate-app.mjs",
         "scripts/validate-site.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "service-unavailable/index.html",
         "services/index.html",
         "src/content/contact-managed-release.html",
@@ -1866,8 +1869,8 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 101,
-      "referenceCount": 258,
+      "usageCount": 102,
+      "referenceCount": 259,
       "usageFiles": [
         ".github/workflows/publish-aws-contact-production.yml",
         "404.html",
@@ -1958,6 +1961,7 @@
         "scripts/validate-app.mjs",
         "scripts/validate-site.mjs",
         "scripts/verify-live-official-brand.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "scripts/verify-seo-pages-release-preflight.mjs",
         "scripts/version-public-visual-assets.mjs",
         "seo/generated/entity-register.json",
@@ -3281,8 +3285,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 76,
-      "referenceCount": 77,
+      "usageCount": 77,
+      "referenceCount": 78,
       "usageFiles": [
         "404.html",
         "500.html",
@@ -3356,6 +3360,7 @@
         "scripts/test-official-brand-triad.mjs",
         "scripts/test-official-public-brand-metadata.mjs",
         "scripts/validate-site.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "service-unavailable/index.html",
         "services/index.html",
         "technology/index.html",
@@ -15872,13 +15877,14 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 5,
+      "referenceCount": 5,
       "usageFiles": [
         "apps/corporate/components/oncology-editorial.tsx",
         "docs/application-media-provenance.json",
         "oncology/index.html",
-        "scripts/apply-corporate-product-discipline.mjs"
+        "scripts/apply-corporate-product-discipline.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -15914,14 +15920,15 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 5,
-      "referenceCount": 7,
+      "usageCount": 6,
+      "referenceCount": 8,
       "usageFiles": [
         "apps/corporate/components/oncology-editorial.tsx",
         "apps/corporate/test/editorial-oncology.test.ts",
         "docs/application-media-provenance.json",
         "oncology/index.html",
-        "scripts/apply-corporate-product-discipline.mjs"
+        "scripts/apply-corporate-product-discipline.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -15955,9 +15962,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 1,
-      "referenceCount": 1,
+      "usageCount": 2,
+      "referenceCount": 2,
       "usageFiles": [
+        "scripts/verify-original-design-oncology-unchanged.mjs",
         "src/content/oncology-v3/media-register.json"
       ],
       "exactDuplicateGroup": "exact-024",
@@ -15994,12 +16002,13 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 3,
-      "referenceCount": 3,
+      "usageCount": 4,
+      "referenceCount": 4,
       "usageFiles": [
         "docs/oncology-corrective-media-register.md",
         "scripts/apply-owner-corrections.mjs",
-        "scripts/test-owner-corrections.mjs"
+        "scripts/test-owner-corrections.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -16035,12 +16044,13 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 3,
-      "referenceCount": 3,
+      "usageCount": 4,
+      "referenceCount": 4,
       "usageFiles": [
         "docs/oncology-corrective-media-register.md",
         "scripts/apply-owner-corrections.mjs",
-        "scripts/test-owner-corrections.mjs"
+        "scripts/test-owner-corrections.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -16076,12 +16086,13 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 3,
-      "referenceCount": 3,
+      "usageCount": 4,
+      "referenceCount": 4,
       "usageFiles": [
         "docs/oncology-corrective-media-register.md",
         "scripts/apply-owner-corrections.mjs",
-        "scripts/test-owner-corrections.mjs"
+        "scripts/test-owner-corrections.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -16383,13 +16394,15 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 6,
+      "referenceCount": 7,
       "usageFiles": [
         "apps/corporate/components/oncology-editorial.tsx",
         "docs/application-media-provenance.json",
         "oncology/index.html",
-        "scripts/apply-corporate-product-discipline.mjs"
+        "scripts/apply-corporate-product-discipline.mjs",
+        "scripts/test-original-v10-v13-production-contract.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
@@ -16425,13 +16438,14 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 5,
+      "referenceCount": 5,
       "usageFiles": [
         "apps/corporate/components/oncology-editorial.tsx",
         "docs/application-media-provenance.json",
         "oncology/index.html",
-        "scripts/apply-corporate-product-discipline.mjs"
+        "scripts/apply-corporate-product-discipline.mjs",
+        "scripts/verify-original-design-oncology-unchanged.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
