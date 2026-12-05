@@ -4,6 +4,10 @@ on:
     paths:
       - 'scripts/build-original-v10-v13-candidate.mjs'
       - 'scripts/test-original-v10-v13-browser.mjs'
+      - 'scripts/lib/original-v10-v13-photo-delivery.mjs'
+      - 'scripts/compose-original-v10-v13-staging-review.mjs'
+      - 'scripts/test-original-v10-v13-staged-review.mjs'
+      - 'scripts/stage-pages-artifact.mjs'
       - '.github/workflows/original-v10-v13-design-acceptance.yml'
       - 'src/content/homepage-v10/**'
       - 'src/content/intelligence-v13/**'
@@ -22,7 +26,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
       options: --shm-size=1gb
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -34,6 +38,15 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Compare original reference with source-driven candidate in both browsers
         run: node scripts/test-original-v10-v13-browser.mjs
+      - name: Build existing public artifact with original canonical review overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build:public-only
+          review_dir="$(mktemp -d)"
+          node scripts/stage-pages-artifact.mjs "$review_dir" --original-design-review | tee artifacts/original-design/staged-build.log
+          node scripts/test-original-v10-v13-staged-review.mjs "$review_dir"
+          rm -rf "$review_dir"
       - name: Upload source-driven visual and interaction report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
