@@ -6,6 +6,7 @@ private struct WorkspaceExample {
 struct WorkspaceFunctionalReferenceView: View {
  let slug:String
  @State private var output:String = "No calculation run"
+ @State private var batch: WorkspaceFunctionalReference.BatchResult?
  private static let examples:[String:WorkspaceExample] = [
   "medicine-search": .init(fields:["queryCode","candidateCode1","candidateCode2"],values:[42,42,43]),
   "medicine-overview": .init(fields:["identityRecords","marketRecords","evidenceRecords"],values:[1,0,3]),
@@ -42,7 +43,17 @@ struct WorkspaceFunctionalReferenceView: View {
      output=result.map { "Synthetic result: \($0)" } ?? "Reference rejected"
     }.frame(minHeight:44).accessibilityIdentifier("novapharm.reference.run")
     Text(output).accessibilityIdentifier("novapharm.reference.result")
-   }
+    Button("Run all 22 synthetic module references") {
+     batch = WorkspaceFunctionalReference.evaluateBatch(Self.examples.map { ($0.key,$0.value.values) },mode:"synthetic-offline")
+    }.frame(minHeight:44).accessibilityIdentifier("novapharm.reference.batch.run")
+    if let batch {
+     Text("\(batch.evaluated) evaluated / \(batch.rejected) rejected. No production acceptance.")
+      .accessibilityIdentifier("novapharm.reference.batch.status")
+     ForEach(batch.modules,id:\.slug) { row in
+      LabeledContent(row.slug,value:row.value.map { String($0) } ?? "Unavailable")
+     }
+    }
+   }.onChange(of: slug) { _, _ in output = "No calculation run"; batch = nil }
   }
  }
 }
