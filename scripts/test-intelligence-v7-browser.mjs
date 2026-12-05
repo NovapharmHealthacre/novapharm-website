@@ -54,7 +54,7 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
         assert.equal(await scope.count(), 1);
         const normalize = value => value.replace(/\s+/g, " ").trim();
         const approvedTitles = new Set(approved.headings);
-        const visibleHeadings = (await page.locator("main h2").allTextContents()).map(normalize);
+        const visibleHeadings = (await page.locator("main h2").evaluateAll(nodes => nodes.map(node => node.innerText))).map(normalize);
         assert.deepEqual(visibleHeadings.filter(title => approvedTitles.has(title)), approved.headings, "Every approved V13 H2 must occur exactly once and in editorial order");
         assert.equal(normalize(await page.locator("h1").innerText()), approved.h1);
         assert.equal(await scope.getByRole("heading", { level: 2, name: "Four perspectives. One connected intelligence.", exact: true }).count(), 1);
