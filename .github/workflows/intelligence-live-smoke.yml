@@ -57,6 +57,13 @@ jobs:
             curl --fail --silent --show-error --location --max-time 15 \
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
               "$origin/contact/?$key" -o /tmp/novapharm-contact-live.html || true
+            # Verify the current official primary vector, not the preserved original.
+            primary_logo_fetched=no
+            if curl --fail --silent --show-error --location --max-time 15 \
+              -H 'Cache-Control: no-cache, no-store, max-age=0' \
+              "$origin/assets/brand/novapharm-intelligence-logo.svg?$key" -o /tmp/novapharm-intelligence-primary-logo.svg; then
+              primary_logo_fetched=yes
+            fi
             # Verify the actual new hero image, not just an old text-compatible page.
             curl --fail --silent --show-error --location --max-time 15 \
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
@@ -66,7 +73,9 @@ jobs:
             sed -n '/<section class="npi-hero/,/<section id="intelligence-research"/p' \
               /tmp/novapharm-technology-live.html > /tmp/novapharm-intelligence-hero-markup.html
             if grep -Fq 'class="npi-hero npi-hero--editorial"' /tmp/novapharm-technology-live.html \
-              && grep -Fq 'class="npi-hero-logo"><img src="/assets/brand/novapharm-intelligence-approved.svg"' /tmp/novapharm-technology-live.html \
+              && grep -Fq 'class="npi-hero-logo"><img src="/assets/brand/novapharm-intelligence-logo.svg"' /tmp/novapharm-technology-live.html \
+              && test "$primary_logo_fetched" = yes \
+              && cmp -s assets/brand/novapharm-intelligence-logo.svg /tmp/novapharm-intelligence-primary-logo.svg \
               && ! grep -Fq '<p class="npi-kicker">NOVAPHARM INTELLIGENCE</p>' /tmp/novapharm-intelligence-hero-markup.html \
               && grep -Fq 'id="intelligence-pricing"' /tmp/novapharm-technology-live.html \
               && grep -Fq '<h2 id="npi-pricing-title">Choose the depth of your research.</h2>' /tmp/novapharm-technology-live.html \
