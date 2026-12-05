@@ -37,3 +37,30 @@ test("Oncology verification only admits explicitly reviewed fixed public asset p
  assert.throws(()=>requiredAssetCoverage('<img src="https://example.org/image.jpg">'));
  assert.ok(Object.isFrozen(reviewedAssetPaths));
 });
+
+import {evaluateSoleOwner,ownerApprovalBody,requiredWorkflows,ownerLogin,ownerId,validateRightsDossier} from "./lib/original-v10-v13-sole-owner-contract.mjs";
+const dossierSha="c".repeat(64);
+const expectedRecords=[{key:"fixture:photo",sha256:"d".repeat(64)}];
+const docEvidence="Synthetic test only: a documentary reference and rationale.";
+const dossier={schema:"novapharm.v10-v13.sole-owner-media-rights.v1",scope:["/","/technology/"],status:"owner-verified",records:[{...expectedRecords[0],approved:true,sourceIdentityEvidence:docEvidence,commercialLicenceEvidence:docEvidence,modelPropertyReleaseEvidence:docEvidence,creditAndDerivativeEvidence:docEvidence,placementAndProductUsageEvidence:docEvidence}]};
+const exactRuns=requiredWorkflows.map((name,i)=>({name,head_sha:sha,head_branch:"main",event:"push",status:"completed",conclusion:"success",run_number:i+1,run_attempt:1,updated_at:"2026-12-05T10:30:00Z"}));
+const ownerComment={...comment(ownerLogin,ownerApprovalBody(sha,digest,dossierSha),99),user:{login:ownerLogin,id:ownerId,type:"User"}};
+const ownerCase={pr,comments:[ownerComment],repositoryOwner:{login:ownerLogin,id:ownerId,type:"User"},permission:"admin",actor:ownerLogin,triggeringActor:ownerLogin,sourceSha:sha,digest,dossierSha,dossier,expectedRecords,runs:exactRuns};
+test("sole-owner explicit exact artifact, documented rights and successful exact-main CI",()=>{
+ assert.equal(evaluateSoleOwner(ownerCase).commentId,99);
+});
+test("sole-owner rejects unauthenticated or changed authorization, stale, missing or failed CI",()=>{
+ for(const patch of [
+  {actor:"other"},{triggeringActor:"other"},{permission:"write"},{repositoryOwner:{...ownerCase.repositoryOwner,type:"Organization"}},
+  {comments:[]},{comments:[{...ownerComment,user:{...ownerComment.user,id:1}}]},
+  {comments:[{...ownerComment,updated_at:"2026-12-05T12:00:00Z"}]},
+  {comments:[{...ownerComment,created_at:"2026-12-05T10:10:00Z",updated_at:"2026-12-05T10:10:00Z"}]},
+  {comments:[ownerComment,ownerComment]},{digest:"e".repeat(64)},{dossierSha:"e".repeat(64)},
+  {runs:exactRuns.slice(1)},{runs:exactRuns.map(x=>({...x,head_sha:"e".repeat(40)}))},
+  {runs:[...exactRuns,{...exactRuns[0],run_number:999,conclusion:"failure"}]},
+  {pr:{...pr,merged:false}},{pr:{...pr,base:{ref:"other"}}}
+ ])assert.throws(()=>evaluateSoleOwner({...ownerCase,...patch}));
+});
+test("sole-owner requires every exact rights record; no pending dossier, placeholders, broader scope or changed hash",()=>{
+ for(const invalid of [{...dossier,status:"pending"},{...dossier,scope:["/","/technology/","/oncology/"]},{...dossier,records:[]},{...dossier,records:[{...dossier.records[0],approved:false}]},{...dossier,records:[{...dossier.records[0],commercialLicenceEvidence:"pending"}]},{...dossier,records:[{...dossier.records[0],sha256:"f".repeat(64)}]}])assert.throws(()=>validateRightsDossier(invalid,expectedRecords));
+});
