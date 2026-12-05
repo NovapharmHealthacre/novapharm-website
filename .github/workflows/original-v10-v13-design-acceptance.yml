@@ -8,6 +8,10 @@ on:
       - 'scripts/compose-original-v10-v13-staging-review.mjs'
       - 'scripts/test-original-v10-v13-staged-review.mjs'
       - 'scripts/stage-pages-artifact.mjs'
+      - 'scripts/prepare-original-v10-v13-release.mjs'
+      - 'scripts/lib/original-v10-v13-production-contract.mjs'
+      - 'scripts/test-original-v10-v13-production-contract.mjs'
+      - '.github/workflows/publish-aws-contact-production.yml'
       - '.github/workflows/original-v10-v13-design-acceptance.yml'
       - 'src/content/homepage-v10/**'
       - 'src/content/intelligence-v13/**'
@@ -26,7 +30,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
       options: --shm-size=1gb
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -50,6 +54,21 @@ jobs:
           review_dir="$(mktemp -d)"
           node scripts/stage-pages-artifact.mjs "$review_dir" --original-design-review | tee artifacts/original-design/staged-build.log
           node scripts/test-original-v10-v13-staged-review.mjs "$review_dir"
+          rm -rf "$review_dir"
+      - name: Verify guarded production contract and prepare exact nonpublished release receipt
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_ANALYTICS_PRIVACY_APPROVED: "true"
+          PUBLIC_GA4_MEASUREMENT_ID: G-897L1VS8BX
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/test-original-v10-v13-production-contract.mjs
+          npm run build:public-only
+          review_dir="$(mktemp -d)"
+          node scripts/stage-pages-artifact.mjs "$review_dir"
+          ORIGINAL_DESIGN_RECEIPT_PATH="$PWD/artifacts/original-design/production-receipt.json" node scripts/prepare-original-v10-v13-release.mjs --preview "$review_dir" "$EXPECTED_SOURCE_SHA"
+          node scripts/test-original-v10-v13-staged-review.mjs "$review_dir" --production-preview
           rm -rf "$review_dir"
       - name: Upload source-driven visual and interaction report
         if: always()
