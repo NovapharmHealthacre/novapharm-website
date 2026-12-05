@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFile,writeFile,mkdtemp,mkdir,cp,rm,readdir} from "node:fs/promises";
+import {readFile,writeFile,mkdtemp,cp,rm,readdir} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join,resolve,relative} from "node:path";
+import {join,resolve} from "node:path";
 import {buildOriginalDesignCandidate} from "./build-original-v10-v13-candidate.mjs";
 import {materializeOriginalPhotoDelivery} from "./lib/original-v10-v13-photo-delivery.mjs";
 import {officialPublicBrandPalette,normaliseOfficialPublicBrandMetadata,assertOfficialPublicBrandMetadata} from "./normalise-official-public-brand-metadata.mjs";
@@ -29,7 +29,7 @@ export async function composeOriginalDesignStagingReview(output,sourceSha){
   const report=buildOriginalDesignCandidate(temp);
   const delivery=await materializeOriginalPhotoDelivery({root,output:temp,report,ownerManifest,mediaAudit});
   const mediaPath=join(output,"assets/original-design");
-  await mkdir(mediaPath,{recursive:true});
+  // The copy itself creates the destination; retain exclusive no-overwrite behavior.
   await cp(join(temp,"assets/original-design"),mediaPath,{recursive:true,force:false,errorOnExist:true});
   const localeHash=digest(await readFile(join(output,"assets/js/rtl-localization.js"))).slice(0,16);
   const localeCssHash=digest(await readFile(join(output,"assets/css/rtl-localization.css"))).slice(0,16);
@@ -45,7 +45,7 @@ export async function composeOriginalDesignStagingReview(output,sourceSha){
    assert.doesNotMatch(html,/<img\b[^>]*\bsrc="https?:\/\//i);
    const oldHead=prior.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];assert.ok(oldHead);
    const canonical=oldHead.match(/<link\b[^>]*rel="canonical"[^>]*>/i)?.[0];assert.ok(canonical);
-   html=html.replace(/<link\b[^>]*rel="canonical"[^>]*>/gi,"").replace(/<meta\b[^>]*name="(?:robots|novapharm-source-sha)"[^>]*>/gi,"");
+   html=html.replace(/<link\b[^>]*rel="canonical"[^>]*>/gi,"").replace(/<meta\b[^>]*\bname=["\'](?:robots|novapharm-source-sha)["\'][^>]*>/gi,"");
    html=html.replace("</head>",canonical+'<meta name="robots" content="noindex, nofollow"><meta name="novapharm-source-sha" content="'+sourceSha+'"><link rel="stylesheet" href="/assets/css/rtl-localization.css?v='+localeCssHash+'"><script src="/assets/js/rtl-localization.js?v='+localeHash+'"></script></head>');
    html=html.replace(/<body\b([^>]*)>/i,(_,attrs)=>'<body'+attrs+' data-original-design-review="'+report.reports[i].id+'">');
    html=html.replace(/<main\b[^>]*>/i,tag=>{if(!/\blang=/.test(tag))tag=tag.slice(0,-1)+' lang="en-GB">';if(!tag.includes("data-np-untranslated"))tag=tag.slice(0,-1)+" data-np-untranslated>";return tag;});
