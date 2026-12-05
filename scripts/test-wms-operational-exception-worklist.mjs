@@ -189,3 +189,26 @@ test("shipment findings on the same record have unique, independently stable dis
     assert.equal(one[0].observationKey, both.find((row) => row.signal === one[0].signal)?.observationKey);
   }
 });
+
+test("a delivered state does not suppress triage when the delivery timestamp is malformed", () => {
+  const review = (delivered_at) => reviewWmsOperationalExceptionWorklist(sample([
+    section("Shipment and carrier observations", [{
+      shipment_number: "SHIP-001",
+      shipment_status: "delivered",
+      tracking_reference: "TRACK-001",
+      delivered_at,
+    }]),
+  ]));
+  for (const value of [null, "", " ", "not-a-date", "2026-12-05",
+    "2026-02-30T04:00:00Z", "2026-12-05T24:00:00Z", true, 1796443200000, new Date(NaN)]) {
+    const result = review(value);
+    assert.equal(result.rows.length, 1, String(value));
+    assert.match(result.rows[0].observationKey, /:missing_delivery_timestamp$/);
+    assert.equal(result.rows[0].priority, "high");
+    assert.equal(result.shipmentAuthorised, false);
+  }
+  for (const value of ["2026-12-05T04:00:00Z", "2026-12-05T04:00:00.123Z",
+    new Date("2026-12-05T04:00:00.123Z")]) {
+    assert.equal(review(value).rows.length, 0);
+  }
+});

@@ -27,6 +27,15 @@ const identifier = (value) =>
     ? value : "Not recorded";
 const nonnegative = (x) => typeof x === "number" && Number.isSafeInteger(x) && x >= 0;
 const lower = (x) => typeof x === "string" ? x.trim().toLowerCase() : "";
+function hasDeliveryTimestamp(value) {
+  // Azure SQL returns a Date for datetime2; the SQLite ledger stores UTC ISO text.
+  if (value instanceof Date) return Number.isFinite(value.getTime());
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/u.test(value)) return false;
+  const epoch = Date.parse(value);
+  // Date.parse normalises impossible calendar dates and 24:00 to valid instants.
+  return Number.isFinite(epoch) && new Date(epoch).toISOString().slice(0, 19) === value.slice(0, 19);
+}
 const flag = (domain, signal, priority, reference, owner, source, index, findingCode) => Object.freeze({
   priority, domain, reference: identifier(reference), signal,
   reviewOwner: owner, observedFrom: source,
@@ -110,8 +119,8 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
         "high", row.shipment_number || row.order_number,
         "3PL / Carrier reconciliation", "Shipment and carrier observations", i, "missing_tracking");
     }
-    if (state === "delivered" && !row.delivered_at) {
-      add("Outbound", "Recorded delivery lacks delivery timestamp",
+    if (state === "delivered" && !hasDeliveryTimestamp(row.delivered_at)) {
+      add("Outbound", "Recorded delivery lacks a valid delivery timestamp",
         "high", row.shipment_number || row.order_number,
         "Carrier / Proof-of-delivery review", "Shipment and carrier observations", i, "missing_delivery_timestamp");
     }
