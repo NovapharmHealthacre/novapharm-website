@@ -79,5 +79,18 @@
   ],
   "independentAcceptance": null,
   "mediaClearance": "0/25",
-  "productionEnabled": false
+  "productionEnabled": false,
+  "ownerScientificReview": {
+    "date": "2026-12-05",
+    "status": "approved-by-owner-in-chat",
+    "scope": "Owner states all scientific content has been reviewed and approved; covers five registered domains. This is owner acceptance, not an independently authenticated scientific reviewer submission.",
+    "domains": [
+      "Global burden",
+      "Molecular foundations",
+      "Therapeutic science",
+      "Clinical evidence",
+      "Responsible access"
+    ],
+    "deploymentIntent": "Owner states they can perform deployment and live verification; guarded release and independent production acceptance remain required."
+  }
 }

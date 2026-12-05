@@ -24,6 +24,37 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Pharmacist.jpg",
+          "creator": "Bill Branson / NCI Clinical Center",
+          "reportedRights": "Public domain as documented by Commons; NCI ID 2350",
+          "dimensions": "1600 × 1824",
+          "description": "Pharmacist examining liquid solution; alternative to pharmacy staff imagery, not the original person or facility. Verify UK scope and subject permissions.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Pharmacist.jpg",
+            "bytes": 401093,
+            "width": 1280,
+            "height": 1459,
+            "sha256": "48fa4f3c7e08c241277b0b30f985e7c25f20616b1d57f0b7e9b5eb79a5abd25f",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 456652,
+              "sha256": "b42288708df44b4d180b481a25da10954cacd801e8d63c1006749384c8e82dc8",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     },
@@ -47,6 +78,37 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Health_professional_consults_with_patient.jpg",
+          "creator": "NCI Clinical Center / Mathews Media Group",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 1847",
+          "dimensions": "2219 × 1800",
+          "description": "Clinical conversation; not a hand-holding scene. Actual patient likeness and commercial context need privacy/subject clearance.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Health_professional_consults_with_patient.jpg",
+            "bytes": 276683,
+            "width": 1920,
+            "height": 1557,
+            "sha256": "3b9c54158e3f1d961073a328a1dd4d68f2960fa5b498ec9f52d119c67f3c26e2",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 204960,
+              "sha256": "c8b6069f3124e3166aef023d73640224775a4b9c7e22f057efbd067941c0b93b",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     },
@@ -70,6 +132,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -93,6 +160,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -115,6 +187,11 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -137,6 +214,25 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+          "originalSource": "https://www.flickr.com/photos/nihgov/20673870162/in/album-72157656657569008/",
+          "creator": "Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, National Institutes of Health (credit as listed by original NIH Flickr record)",
+          "description": "Superresolution microscopy of cytotoxic T cells surrounding a cancer cell",
+          "reportedRights": "Original NIH Image Gallery record https://www.flickr.com/photos/nihgov/20673870162/ displays a Public domain designation and names all three contributors; Commons identifies US federal public-domain status. UK commercial reuse scope and independent clearance remain to be verified.",
+          "evidenceLimit": "Original NIH record and credit confirmed 2026-12-05. Commons file is 601 x 401 pixels; may be insufficient for approved crop. Exact physical bytes, attribution implementation, no-endorsement, UK reuse scope and independent visual/scientific acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "directFileReview": {
+            "date": "2026-12-05",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Killer_T_cells_surround_a_cancer_cell.png",
+            "scope": "Exact linked image viewable; rendered preview is not physical-byte verification. No integration or clearance asserted."
+          }
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -159,6 +255,11 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -186,6 +287,11 @@
           "date": "2026-12-04",
           "section": "V. Intellectual Property, paragraphs 2–3",
           "scope": "General platform terms, not an asset-specific license."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -213,6 +319,11 @@
           "date": "2026-12-05",
           "type": "commercial-licence-route",
           "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -243,6 +354,11 @@
           "sourceId": "1250213",
           "officialAnnouncement": "https://www.emdgroup.com/en/news/antibody-drug-conjugate-manufacturing-expansion-09-09-2020.html",
           "scope": "Original release references same numeric media identifier and image name; exact bytes, derivative and commercial reuse rights remain unverified."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -280,6 +396,21 @@
           "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
           "method": "Decoded exact GitHub repository file base64 and independently recomputed SHA-256; matched recorded inventory; JPEG SOI and EOI present.",
           "scope": "Existing About image bytes only; does not establish Oncology-local copy, crop or independent publication acceptance."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "byteRecheck": {
+          "date": "2026-12-05",
+          "repositoryRef": "main",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "bytes": 152189,
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "method": "Decoded current repository base64, recomputed SHA-256 and validated JPEG SOI/EOI; matches prior inventory.",
+          "scope": "Existing corporate asset only; no Oncology-local publication or independent acceptance asserted.",
+          "repositoryPathRef": "#/assets/10/candidateEvidence/byteVerification/repositoryPath"
         }
       }
     },
@@ -302,6 +433,11 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -324,6 +460,37 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Researchers_in_laboratory.jpg",
+          "creator": "Rhoda Baer / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 7985",
+          "dimensions": "3000 × 2443",
+          "description": "Research team using a microscope; verify model rights and generic illustration caption.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Researchers_in_laboratory.jpg",
+            "bytes": 451419,
+            "width": 1920,
+            "height": 1564,
+            "sha256": "6ab21bcfc42a372c88f96fb81af73ce86e345e3f4d8b51c5089a33a2e93bd97a",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 397790,
+              "sha256": "285f0616e567afcb928fe205d4a2f327e734995efd131a53d6c904410c18384b",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     },
@@ -346,6 +513,37 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+          "creator": "Dean Calma / IAEA Imagebank (Commons image metadata credits Dean Calma)",
+          "reportedRights": "CC BY-SA 2.0, Flickr licence review 2015-11-23",
+          "dimensions": "4018 × 2673 publisher original",
+          "description": "Radio-pharmaceutical package tracker at GE Healthcare Amersham in 2011; credit IAEA, link licence, indicate edits and apply compatible share-alike to adapted image. No affiliation or NovaPharm facility claim.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Package_tracking_barcode_scanner.jpg",
+            "bytes": 331118,
+            "width": 1920,
+            "height": 1277,
+            "sha256": "95d0fbfdb119bc7a997b4a64ca1ae311fb7418c2de37276dfd2f31aa58c14805",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 299116,
+              "sha256": "c5b128374247919536952aed00a4e9e70e267416929218ac8cdcd346c26627db",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     },
@@ -373,6 +571,11 @@
           "date": "2026-12-05",
           "type": "publisher-restriction",
           "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -396,6 +599,11 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -424,6 +632,11 @@
           "date": "2026-12-05",
           "type": "third-party-rights-warning",
           "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -446,6 +659,25 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+          "originalSource": "https://visualsonline.cancer.gov/details.cfm?imageid=2289",
+          "creator": "Dr. Cecil Fox",
+          "description": "Histologic slide of breast cancer cells invading surrounding tissue",
+          "reportedRights": "Author public-domain dedication worldwide with fallback grant for any purpose; Commons record reproduces NCI unrestricted reuse statement.",
+          "evidenceLimit": "Primary NCI image record not accessible in this review (rechecked 2026-12-05). Commons lists 2700 x 1800 pixels, H&E histology at 200x and Dr. Cecil Fox attribution. Exact downloaded bytes, independent scientific caption verification, crop, visual equivalence, UK commercial rights and independent owner/media acceptance remain pending.",
+          "status": "candidate-only-not-approved",
+          "directFileReview": {
+            "date": "2026-12-05",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Breast_cancer_cells_(1).jpg",
+            "scope": "Exact linked image viewable; rendered preview is not physical-byte verification. No integration or clearance asserted."
+          }
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -469,6 +701,16 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "subjectConsentPolicy": {
+          "source": "https://www.jeffersonhealth.org/your-health/patients-guests/patient-rights-responsibilities/patient-rights-statement",
+          "finding": "Patient rights statement requires permission for photography outside identification, care, diagnosis or therapy.",
+          "scope": "General patient consent policy; does not establish whether selected stock photograph depicts actual patients, nor grant consent or copyright rights for reuse."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -495,6 +737,11 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -504,7 +751,7 @@
       "sha256": null,
       "rightsEvidence": null,
       "reviewStatus": "pending",
-      "rightsAssessment": "NIH policy does not establish asset-specific rights",
+      "rightsAssessment": "Exact NIH article image and Rockefeller University researcher credits established; NIH hosting alone does not establish third-party commercial reuse or crop permission.",
       "policySource": "https://policymanual.nih.gov/1184",
       "candidateEvidence": {
         "triage": {
@@ -519,7 +766,63 @@
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
         },
         "relatedSourcePage": "https://beta.nih.gov/news-events/nih-research-matters/genomic-analysis-33-cancer-types-completed",
-        "status": "Related 2018 NIH article describes a squamous cell carcinoma image; exact derivative, credit and reuse rights not established."
+        "status": "Related 2018 NIH article describes a squamous cell carcinoma image; exact derivative, credit and reuse rights not established.",
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "exactSourceReview": {
+          "date": "2026-12-05",
+          "sourcePage": "https://www.nih.gov/news-events/nih-research-matters/genomic-analysis-33-cancer-types-completed",
+          "directImage": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
+          "credit": "Markus Schober and Elaine Fuchs, The Rockefeller University",
+          "finding": "NIH article links the exact registered image URL and credits university researchers; image depicts squamous cell carcinoma.",
+          "scope": "Exact linked asset identity and published attribution established; no commercial licence, crop permission, byte hash or independent clearance established."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+          "creator": "Mikael Häggström, MD",
+          "reportedRights": "CC0 1.0; author records no identifiable patient features",
+          "dimensions": "2448 × 3264",
+          "description": "Cutaneous squamous cell carcinoma in situ on light microscopy, not equivalent to original microscopy technique. Requires updated scientific caption and independent equivalence review.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+            "bytes": 501411,
+            "width": 1280,
+            "height": 1707,
+            "sha256": "37db1d16dde32e117f75764c0954dcffe5ec5022fda2d7b424e6d380a3324219",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 507452,
+              "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "additionalPathologyDetail": {
+          "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+          "creator": "Mikael Häggström",
+          "reportedRights": "CC0 1.0",
+          "filename": "Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+          "width": 578,
+          "height": 458,
+          "bytes": 175069,
+          "sha1": "c78ce1af38826aa1cd292fceaf824a93e0af3d5f",
+          "sha256": "7a99c0d2e42405d9aeaae50f7f6b03f696329a7ff84acde9485cd30cc148b7dd",
+          "publisherChecksumMatch": true,
+          "stagingWebp": {
+            "bytes": 133172,
+            "sha256": "c587acf80412141ecfe36ee885792670e289d08e81233d76e554a783241d610f"
+          },
+          "scope": "Exact uploaded original SHA-1 matched published Commons checksum. Supplementary detail candidate for slot 21, not a new slot; independent caption/visual clearance and local integration pending."
+        }
       }
     },
     {
@@ -541,6 +844,37 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Scientist_working_in_laboratory_(1).jpg",
+          "creator": "Diane A. Reid / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 3891",
+          "dimensions": "2038 × 1929",
+          "description": "Scientist adding samples to centrifuge; not Pfizer or NovaPharm staff. Verify subject rights.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Scientist_working_in_laboratory_(1).jpg",
+            "bytes": 243928,
+            "width": 1280,
+            "height": 1212,
+            "sha256": "c54cf0ecc254ccfebd3c89d9853181154ea2d68dbbbcc4fa54b638d6de588b75",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 213918,
+              "sha256": "cd098c84d11a5c9e11662930a6f8418cfdcef5a4ec456b170b4a55966b88df8c",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     },
@@ -564,6 +898,16 @@
             "applicable privacy, subject or model-release evidence"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "copyrightReviewRoute": {
+          "source": "https://www.rcsi.com/dublin/library/researchers",
+          "finding": "Library provides copyright advice and support.",
+          "scope": "Possible rights research route only; no licence for selected course image and no contact initiated."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -586,6 +930,11 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
         }
       }
     },
@@ -608,6 +957,37 @@
             "independent media acceptance"
           ],
           "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+          "creator": "Dr. Cecil Fox / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 2305",
+          "dimensions": "2693 × 1800",
+          "description": "Darkfield tissue culture microscopy at 500x; verify fit to original editorial-science slot and scientific caption.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Cancer_cells.jpg",
+            "bytes": 729754,
+            "width": 1920,
+            "height": 1283,
+            "sha256": "ade9afa29598a26b196e9d4ed4eafbc164c7c07ca2f164f3ad8072b52fdf87e5",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 846206,
+              "sha256": "f63d44e63bebc94995a9300403d395fe221c3a4e57cbd278a5e5ec260cc1a060",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
         }
       }
     }
