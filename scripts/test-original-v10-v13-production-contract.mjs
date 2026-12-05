@@ -28,3 +28,12 @@ test("indexing conversion requires one explicit review marker and exact source S
  assert.throws(()=>releaseHtml(html,"homepage-v10","c".repeat(40)));
  assert.throws(()=>releaseHtml(html+html,"homepage-v10",sha));
 });
+
+import {requiredAssetCoverage,reviewedAssetPaths} from "./verify-original-design-oncology-unchanged.mjs";
+test("Oncology verification only admits explicitly reviewed fixed public asset paths",()=>{
+ assert.deepEqual([...requiredAssetCoverage('<link href="/assets/css/novapharm.bundle.css?v=1"><img src="/assets/media/oncology/solid-tumours.jpg">')],["/assets/css/novapharm.bundle.css","/assets/media/oncology/solid-tumours.jpg"]);
+ assert.throws(()=>requiredAssetCoverage('<img src="/assets/private/secret.json">'));
+ assert.throws(()=>requiredAssetCoverage('<img src="/assets/../private.txt">'));
+ assert.throws(()=>requiredAssetCoverage('<img src="https://example.org/image.jpg">'));
+ assert.ok(Object.isFrozen(reviewedAssetPaths));
+});
