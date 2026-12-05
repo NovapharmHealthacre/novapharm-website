@@ -133,7 +133,8 @@ export function reviewFefoWaveCandidates({
 
   const queue = [...orderLines].sort((a,b) =>
     (a.priority === "urgent" ? 0 : 1) - (b.priority === "urgent" ? 0 : 1) ||
-    a.dueAt.localeCompare(b.dueAt) || a.orderId.localeCompare(b.orderId) ||
+    // Valid UTC strings may use different fractional precision for the same instant.
+    Date.parse(a.dueAt) - Date.parse(b.dueAt) || a.orderId.localeCompare(b.orderId) ||
     a.lineId.localeCompare(b.lineId));
   const picks = [], shortfalls = [];
   const today = dateOnlyEpoch(asOf.slice(0,10));
