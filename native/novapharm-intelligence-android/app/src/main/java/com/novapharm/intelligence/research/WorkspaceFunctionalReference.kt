@@ -30,4 +30,25 @@ object WorkspaceFunctionalReference {
    else -> null
   }
  }
+ data class BatchRow(val slug:String,val value:Long?) {
+  val status:String get() = if (value == null) "rejected" else "evaluated"
+ }
+ class BatchResult internal constructor(rows:List<BatchRow>) {
+  val modules:List<BatchRow> = java.util.Collections.unmodifiableList(rows.toList())
+  val mode:String get() = "synthetic-offline"
+  val productionAccepted:Boolean get() = false
+  val decisionAuthority:Boolean get() = false
+  val evaluated:Int get() = modules.count { it.value != null }
+  val rejected:Int get() = modules.size - evaluated
+ }
+ private val canonicalSlugs = listOf("medicine-search","medicine-overview","identity","evidence","observed-market","geography","market-structure","forecasts","signals","medicine-tape","supply-intelligence","regulatory-intelligence","pricing-reimbursement","tender-intelligence","portfolio","biotech-intelligence","capital-intelligence","decision-workspace","watchlists","alerts","reports","private-commercial")
+ fun evaluateBatch(entries:List<Pair<String,List<Long>>>,mode:String):BatchResult? {
+  if (mode != "synthetic-offline" || entries.size != canonicalSlugs.size) return null
+  val snapshot = mutableMapOf<String,List<Long>>()
+  for ((slug,values) in entries) {
+   if (slug !in canonicalSlugs || slug in snapshot || values.size != 3) return null
+   snapshot[slug] = values.toList()
+  }
+  return BatchResult(canonicalSlugs.map { slug -> BatchRow(slug,evaluate(slug,snapshot.getValue(slug),mode)) })
+ }
 }
