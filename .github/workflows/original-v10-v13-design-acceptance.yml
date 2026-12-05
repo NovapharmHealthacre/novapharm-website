@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/build-original-v10-v13-candidate.mjs'
       - 'scripts/test-original-v10-v13-browser.mjs'
+      - 'scripts/test-original-v10-v13-service-handoffs.mjs'
       - '.github/workflows/original-v10-v13-design-acceptance.yml'
       - 'src/content/homepage-v10/**'
       - 'src/content/intelligence-v13/**'
@@ -32,6 +33,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Verify canonical service handoffs on both layouts
+        run: node --test scripts/test-original-v10-v13-service-handoffs.mjs
       - name: Compare original reference with source-driven candidate in both browsers
         run: node scripts/test-original-v10-v13-browser.mjs
       - name: Upload source-driven visual and interaction report
