@@ -70,5 +70,6 @@ jobs:
           python3 scripts/test-project-912-inventory-preflight.py -v
           node scripts/commerce-fulfilment-preflight.mjs --self-test
           node scripts/plan-connective-expiry-renewal.mjs --self-test
+          node scripts/compile-connective-renewal-transaction.mjs --self-test
       - name: Run all registered cross-estate regression contracts
         run: node scripts/ci/verify-unified-ci-contract.mjs --run
