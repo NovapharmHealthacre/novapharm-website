@@ -15,15 +15,31 @@ const materialiser = read("scripts/apply-corporate-product-discipline.mjs");
 const metadata = read("src/content/site-content.mjs");
 
 // The build regenerates technology/index.html from src/content; assert exact hero parity.
-const heroSource = (text) => text.slice(text.indexOf('<section class="npi-hero'), text.indexOf('<section id="intelligence-research"'));
-assert.equal(heroSource(source), heroSource(published), "The published hero must match the canonical source template");
+const heroSource = (text) => {
+  const start = text.indexOf('<section class="npi-hero');
+  const close = text.indexOf("</section>", start);
+  assert.ok(start >= 0 && close > start, "The canonical Intelligence hero section must be present");
+  return text.slice(start, close + "</section>".length);
+};
+const approvedV13 = JSON.parse(read("src/content/approved-v10-v13.json")).references.find(ref => ref.id === "intelligence-v13");
+assert.ok(approvedV13, "The approved V13 baseline must be present");
+const approvedV13Intro = "Medicine, economics and scientific evidence. Connected through intelligence, designed for the decisions that move healthcare forward.";
+const canonicalHero = heroSource(source);
+const titleMarkup = /(<h1 id="npi-title">)[\s\S]*?(<\/h1>)/;
+const introMarkup = /(<p class="npi-hero-intro">)[\s\S]*?(<\/p>)/;
+assert.match(canonicalHero, titleMarkup);
+assert.match(canonicalHero, introMarkup);
+const expectedPublishedHero = canonicalHero
+  .replace(titleMarkup, (_, open, close) => open + approvedV13.h1 + close)
+  .replace(introMarkup, (_, open, close) => open + approvedV13Intro + close);
+assert.equal(heroSource(published), expectedPublishedHero, "The published hero must preserve canonical markup with exactly the approved V13 title and intro");
 for (const [label, html] of [["source", source], ["published", published]]) {
   const hero = heroSource(html);
   assert.ok(hero.includes('npi-hero--editorial'), label + " must use the editorial hero");
   assert.ok(hero.includes('class="npi-hero-photo" aria-hidden="true"'), label + " must keep photography decorative");
   assert.ok(hero.includes('class="npi-hero-logo"'), label + " must use approved vector branding in the hero");
   assert.ok(hero.includes('alt="NovaPharm Intelligence"'), label + " must provide a meaningful logo alt");
-  assert.ok(hero.includes("Medicine is complex."), label + " must preserve the owner-approved headline");
+  assert.ok(hero.includes(label === "published" ? approvedV13.h1 : "Medicine is complex."), label + " must preserve its approved headline");
   assert.ok(hero.includes('href="#intelligence-research"'), label + " must preserve medicine search");
   assert.ok(!hero.includes('<p class="npi-kicker">NOVAPHARM INTELLIGENCE</p>'), label + " must not keep the old text label");
 }
@@ -45,7 +61,9 @@ const required = [
 ];
 for (const phrase of required) {
   assert.ok(source.toLowerCase().includes(phrase.toLowerCase()), "Missing Intelligence copy: " + phrase);
-  assert.ok(published.toLowerCase().includes(phrase.toLowerCase()), "Missing published Intelligence copy: " + phrase);
+  const publishedPhrase = phrase === "Medicine is complex." ? approvedV13.h1
+    : phrase === "The industry doesn't lack data. It lacks connection." ? approvedV13Intro : phrase;
+  assert.ok(published.toLowerCase().includes(publishedPhrase.toLowerCase()), "Missing published Intelligence copy: " + publishedPhrase);
 }
 assert.equal((source.match(/<h1\b/g) || []).length, 1, "Exactly one primary page heading");
 assert.equal((source.match(/<main\b/g) || []).length, 1, "Exactly one main landmark");
