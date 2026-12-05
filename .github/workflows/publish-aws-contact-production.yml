@@ -199,7 +199,7 @@ jobs:
           # Never let a branding-only dispatch inherit a broader customer release.
           # This branch must pass the separate exact-SHA, pinned-Contact, denied-
           # customer-permissions contract even if general customer signoff changes.
-          if [ "$ORIGINAL_DESIGN" = "true" ]; then
+          if [ "${ORIGINAL_DESIGN:-false}" = "true" ]; then
             if [ "$RELEASE_EVENT" = "workflow_dispatch" ] && [ "$BRANDING_ONLY_REQUESTED" = "true" ] && \
                  BRANDING_ONLY=true node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"; then
               echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -873,7 +873,7 @@ jobs:
           bundle_css_sha256="${bundle_css_sha256%% *}"
           [[ "$bundle_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
           for page in index.html capabilities/index.html oncology/index.html products/index.html; do
-            if [ "$ORIGINAL_DESIGN" = true ] && [ "$page" = index.html ]; then continue; fi
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$page" = index.html ]; then continue; fi
             test -s "_site/$page"
             grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "_site/$page"
           done
@@ -942,7 +942,7 @@ jobs:
           CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
-          if [ "$ORIGINAL_DESIGN" = true ]; then
+          if [ "${ORIGINAL_DESIGN:-false}" = true ]; then
             node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
           else
             for route in "" "technology/"; do
@@ -1397,7 +1397,7 @@ jobs:
           for attempt in $(seq 1 18); do
             verified=true
             for route in home capabilities oncology products; do
-              if [ "$ORIGINAL_DESIGN" = true ] && [ "$route" = home ]; then continue; fi
+              if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
               target="/tmp/owner-final-${route}.html"
               url="https://novapharmhealthcare.com/${path}?owner-final-${GITHUB_SHA}-${attempt}-$(date +%s)"
@@ -1521,7 +1521,7 @@ jobs:
           # Prove Distribution exists in the actual visible primary navigation on
           # both the homepage and all three commercial routes (not only footers).
           for route in home distribution market-access markets; do
-            if [ "$ORIGINAL_DESIGN" = true ] && [ "$route" = home ]; then continue; fi
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
             verified=false
             for attempt in $(seq 1 18); do
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
@@ -1578,7 +1578,7 @@ jobs:
           grep -Fq 'US regulatory and trial searches send the medicine term' /tmp/npi-live-technology.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' /tmp/npi-live-intelligence.js
           grep -Fq 'data-live-b2b-enquiry-form' /tmp/npi-live-contact.html
-          if [ "$ORIGINAL_DESIGN" != true ]; then node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"; fi
+          if [ "${ORIGINAL_DESIGN:-false}" != true ]; then node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"; fi
           echo 'Live Intelligence official research and existing AWS-backed contact verified.'
       - name: Verify exact published brand/source receipts and retained managed Contact
         env:
