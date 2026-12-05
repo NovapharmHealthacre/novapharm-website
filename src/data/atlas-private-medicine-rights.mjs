@@ -129,6 +129,14 @@ export function createAtlasPrivateMedicineRightsVerifier({
   }
   return async function verifyCurrentRights(request) {
     if (!validQuery(request)) return null;
+    // Bind the verification to the original scalar request, before any await.
+    request = Object.freeze({
+      principalId: request.principalId, authorityRevision: request.authorityRevision,
+      workspaceId: request.workspaceId, sourceId: request.sourceId,
+      sourceVersion: request.sourceVersion, resourceId: request.resourceId,
+      resourceSha256: request.resourceSha256, rightsRevision: request.rightsRevision,
+      purpose: request.purpose
+    });
     if (!(await hasRequiredUniqueIndex(collection))) return null;
     // Exact scalar selectors only; no untrusted operators or dynamic projection.
     const query = Object.freeze({
@@ -139,12 +147,22 @@ export function createAtlasPrivateMedicineRightsVerifier({
       resource_sha256: request.resourceSha256,
       rights_revision: request.rightsRevision
     });
-    const cursor = collection.find(query, { projection });
-    if (typeof cursor?.limit !== "function") return null;
-    const grants = await cursor.limit(2).toArray();
-    if (!Array.isArray(grants) || grants.length !== 1) return null;
+    async function readExactGrant() {
+      try {
+        const cursor = collection.find(query, {
+          projection, maxTimeMS: 3000, readConcern: { level: "majority" }
+        });
+        if (typeof cursor?.limit !== "function") return null;
+        const grants = await cursor.limit(2).toArray();
+        if (!Array.isArray(grants) || grants.length !== 1) return null;
+        // Detach the signed candidate from a shared cursor/cache object.
+        return structuredClone(grants[0]);
+      } catch {
+        return null;
+      }
+    }
+    const g = await readExactGrant();
     const now = safeTime(clock);
-    const g = grants[0];
     if (now === null || !validateGrant(g, request, now)) return null;
     const digest = candidateDigest(g);
     let signed;
@@ -165,10 +183,15 @@ export function createAtlasPrivateMedicineRightsVerifier({
       !validUtc(signed.checkedAt) ||
       Date.parse(signed.checkedAt) > now ||
       now - Date.parse(signed.checkedAt) > 60_000) return null;
+    // A signature over an old grant cannot authorize a newer or revoked row.
+    // Check the exact unique constraint and majority-read the same revision again.
+    if (!(await hasRequiredUniqueIndex(collection))) return null;
+    const current = await readExactGrant();
     const postCheck = safeTime(clock);
     if (postCheck === null || postCheck < now ||
       postCheck - Date.parse(signed.checkedAt) > 60_000 ||
-      (g.valid_until != null && Date.parse(g.valid_until) <= postCheck)) return null;
+      !validateGrant(current, request, postCheck) ||
+      candidateDigest(current) !== digest) return null;
     return Object.freeze({
       verifiedByRightsAuthority: true,
       status: "active", revoked: false,
