@@ -388,7 +388,7 @@ export function rollingWarehouseView(snapshot) {
   const triage = reviewWmsOperationalExceptionWorklist({
     ...snapshot,
     sections: [...snapshot.sections,
-      { title: "Warehouse exception review", rows: wms.findings.slice(0, 120) }],
+      { title: "Warehouse exception review", rows: wms.findings.slice(0, 120), sampleTruncated: wms.findings.length > 120 }],
   });
   const expired = ledger.filter((row) => row.expiry_date && row.expiry_date < todayKey).length;
   const expiring = ledger.filter((row) => row.expiry_date && row.expiry_date >= todayKey && row.expiry_date <= horizonKey).length;
@@ -418,7 +418,7 @@ export function rollingWarehouseView(snapshot) {
           ["reviewOwner", "Suggested review team"], ["evidenceState", "Evidence quality", "status"]],
         triage.rows, "No exceptions appear in the bounded application samples. This does not establish a healthy warehouse network.",
         { source: "Derived from employee-authorised application evidence only",
-          description: "Priorities are screening suggestions, not formal case severity or instructions to release, reserve, dispatch, invoice or notify anyone." }
+          description: "Priorities are screening suggestions, not formal case severity or instructions to release, reserve, dispatch, invoice or notify anyone." + (triage.worklistTruncated ? " This worklist is truncated; additional findings or source rows require review." : "") }
       )
     ],
     notices: [

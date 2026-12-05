@@ -84,7 +84,13 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
   });
 
   collect("Receiving and purchasing evidence", (row, i) => {
-    if (nonnegative(row.rejected_quantity) && row.rejected_quantity > 0) {
+    if ((row.received_quantity != null && !nonnegative(row.received_quantity)) ||
+        (row.rejected_quantity != null && !nonnegative(row.rejected_quantity)) ||
+        (nonnegative(row.received_quantity) && nonnegative(row.rejected_quantity) && row.rejected_quantity > row.received_quantity)) {
+      add("Inbound", "Recorded receipt quantities are inconsistent or invalid",
+        "high", row.receipt_number || row.po_number, "Warehouse receiving / quality",
+        "Receiving and purchasing evidence", i);
+    } else if (nonnegative(row.rejected_quantity) && row.rejected_quantity > 0) {
       add("Inbound", "Recorded rejected receipt quantity",
         "high", row.receipt_number || row.po_number, "Warehouse receiving / quality",
         "Receiving and purchasing evidence", i);
@@ -158,7 +164,7 @@ export function reviewWmsOperationalExceptionWorklist(snapshot) {
 
   rows.sort((a, b) => priorities[a.priority] - priorities[b.priority] ||
     a.domain.localeCompare(b.domain) || a.observationKey.localeCompare(b.observationKey));
-  const limited = paidSource?.sampleTruncated === true || rows.length > WORKLIST_LIMIT ||
+  const limited = [...byTitle.values()].some(source => source.sampleTruncated === true) || rows.length > WORKLIST_LIMIT ||
     [...byTitle].some(([name, source]) => Array.isArray(source.rows) && source.rows.length > scanLimit(name));
   return Object.freeze({
     status: "bounded_application_observations",

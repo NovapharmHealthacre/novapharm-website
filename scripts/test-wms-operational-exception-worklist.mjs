@@ -212,3 +212,22 @@ test("a delivered state does not suppress triage when the delivery timestamp is 
     assert.equal(review(value).rows.length, 0);
   }
 });
+
+
+test("invalid or contradictory goods receipt counts become high-priority review findings",()=>{
+  for(const [received_quantity,rejected_quantity] of [[-1,0],[10,-1],[2,3],[2.5,0],[10,"bad"]]){
+    const result=reviewWmsOperationalExceptionWorklist(sample([section("Receiving and purchasing evidence",[{receipt_number:"GR-001",received_quantity,rejected_quantity}])]));
+    assert.equal(result.rows.length,1);
+    assert.match(result.rows[0].signal,/inconsistent or invalid/);
+    assert.equal(result.rows[0].priority,"high");
+    assert.equal(result.warehouseCommandIssued,false);
+  }
+});
+test("upstream warehouse truncation remains visible even if projected worklist has no overflow",()=>{
+  const result=reviewWmsOperationalExceptionWorklist(sample([{...section("Warehouse exception review",[{reason:"EXPIRED_BATCH",batchNumber:"BATCH-001"}]),sampleTruncated:true}]));
+  assert.equal(result.worklistTruncated,true);
+  assert.equal(result.networkCoverageVerified,false);
+  const overlay=readFileSync("src/core/enterprise-module-overlays.mjs","utf8");
+  assert.match(overlay,/sampleTruncated: wms.findings.length > 120/);
+  assert.match(overlay,/This worklist is truncated/);
+});
