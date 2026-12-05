@@ -1,0 +1,44 @@
+name: Original V10 V13 source-driven visual and interaction acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-original-v10-v13-candidate.mjs'
+      - 'scripts/test-original-v10-v13-browser.mjs'
+      - '.github/workflows/original-v10-v13-design-acceptance.yml'
+      - 'src/content/homepage-v10/**'
+      - 'src/content/intelligence-v13/**'
+      - 'src/content/approved-v10-v13.json'
+      - 'src/content/original-v10-v13-owner-media.json'
+      - 'src/content/original-v10-v13-owner-media/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: original-design-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  original-design:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+      options: --shm-size=1gb
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Compare original reference with source-driven candidate in both browsers
+        run: node scripts/test-original-v10-v13-browser.mjs
+      - name: Upload source-driven visual and interaction report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: original-v10-v13-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/original-design
+          if-no-files-found: warn
+          retention-days: 14
