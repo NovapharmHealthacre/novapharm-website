@@ -548,7 +548,9 @@ test("live Technology pricing checks match current markup and reject retired cal
   assert.ok(start >= 0 && end > start);
   const checks = lines.slice(start, end).map(line => line.match(/grep -Fq ('[^']+') \/tmp\/novapharm-technology-live\.html/)?.[1]).filter(Boolean);
   assert.equal(checks.length, 8, "Keep the pricing heading, four plan identities and two current action checks");
-  const canonical = read(sourceRoot, "src/content/technology-intelligence.html");
+  // The live check targets the retained, transformed legacy page, not the pre-transform source template.
+  const canonical = read(sourceRoot, "technology/index.html");
+  assert.ok(canonical.includes('<h2 id="npi-pricing-title">Choose the depth of your research.</h2>'));
   const htmlFile = join(root, "current-technology.html");
   const code = ["set -euo pipefail", ...checks.map(pattern => `grep -Fq ${pattern} "$1"`)].join("\n");
   const inspect = markup => {
@@ -557,7 +559,8 @@ test("live Technology pricing checks match current markup and reject retired cal
     assert.equal(result.error, undefined);
     return result.status;
   };
-  assert.equal(inspect(canonical), 0, "The actual live workflow must accept current canonical pricing markup");
+  assert.equal(inspect(canonical), 0, "The actual live workflow must accept current approved legacy pricing markup");
+  assert.equal(inspect(canonical.replace("Choose the depth of your research.", "Intelligence. Made simple.")), 1, "Pre-approval heading must not pass");
   assert.equal(inspect(canonical.replaceAll("Create free account", "Request free trial")), 1, "Retired trial action must not pass");
   assert.equal(inspect(canonical.replaceAll("Subscribe", "Request Professional")), 1, "Retired paid action must not pass");
   assert.equal(inspect(canonical.replaceAll('data-npi-plan="trial"', 'data-npi-plan="missing"')), 1, "Missing trial plan must not pass");
