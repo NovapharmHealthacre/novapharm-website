@@ -21,8 +21,15 @@ const uuid=x=>typeof x==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab]
 function compute({snapshot,intake,catalogue,root,scope},now){
  must(seconds(now)&&scope?.region===REGION&&scope.table===TABLE&&/^\d{12}$/.test(scope.account??"")&&/^[a-f0-9]{40}$/.test(scope.sourceHead??"")&&uuid(scope.requestId),"Invalid deployment scope");
  must(snapshot?.coverageComplete===true&&snapshot.account===scope.account&&snapshot.region===REGION&&snapshot.table===TABLE&&seconds(snapshot.observedAt)&&snapshot.observedAt<=now&&now-snapshot.observedAt<=300,"Fresh complete source snapshot required");
- must(Array.isArray(intake?.records),"Reviewed intake required");
+ must(Array.isArray(intake?.records)&&intake.records.length>=1&&intake.records.length<=25,"Reviewed intake must contain 1–25 records");
  for(const rec of intake.records){
+  // The underlying admission helper permits a small future-clock tolerance and
+  // Date.parse normalization. Independent renewal review must bind real, current
+  // calendar instants for every time-stamped approval, not only supplier evidence.
+  for(const k of ["retailAuthority","retailPrice","vat"]){
+   const t=stamp(rec?.evidence?.[k]?.observedAt);
+   must(Number.isFinite(t)&&t<=now&&now-t<=30*86400,"Current exact calendar retail approval required");
+  }
   for(const k of ["fulfilment","ordering","sellerDelivery"]){
    const e=rec.evidence?.[k],t=stamp(e?.observedAt);
    must(e?.confirmed===true&&Number.isFinite(t)&&t<=now&&now-t<=48*3600&&rec.expiresAt<=t+31*86400,"Fresh supplier and seller fulfilment evidence required");
@@ -90,6 +97,13 @@ function selfTest(){
    const malformed={...calendarRecord,evidence:{...calendarEvidence,fulfilment:{...calendarEvidence.fulfilment,observedAt}}};
    assert.throws(()=>prepareRenewalReview({...calendarInput,intake:{records:[malformed]}},calendarNow),/Fresh supplier and seller fulfilment evidence required/);
   }
+  for(const key of ["retailAuthority","retailPrice","vat"]){
+   for(const observedAt of ["2026-11-31T12:00:00Z","2026-12-01T12:01:00Z"]){
+    const malformed={...calendarRecord,evidence:{...calendarEvidence,[key]:{...calendarEvidence[key],observedAt}}};
+    assert.throws(()=>prepareRenewalReview({...calendarInput,intake:{records:[malformed]}},calendarNow),/Current exact calendar retail approval required/);
+   }
+  }
+  for(const records of [[],Array(26).fill(calendarRecord)])assert.throws(()=>prepareRenewalReview({...calendarInput,intake:{records}},calendarNow),/1–25 records/);
   const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
   const pem=k=>k.publicKey.export({type:"spki",format:"pem"});
   const trust={...scope,supplierFulfilmentPublicKey:pem(a),independentReleasePublicKey:pem(b)};
