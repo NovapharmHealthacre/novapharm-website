@@ -38,3 +38,9 @@ body:has(#hero-sequence) .terminal-stage .window{box-shadow:0 12px 50px #1220441
 .npx-lab-result strong{color:#0b0b0e;font-size:clamp(26px,4vw,48px);line-height:1.15;font-weight:600;overflow-wrap:anywhere}
 .npx-labs .npx-lab .npx-boundary{font-size:13px;color:#41474d}
 @media(max-width:760px){.npx-lab-grid{grid-template-columns:minmax(0,1fr)}.npx-labs{width:calc(100% - 24px)}.npx-lab-result{padding:16px}}
+
+.npx-lab-chart{display:block;width:100%;height:auto;max-width:100%;background:#fff;border:1px solid #dedcd5;border-radius:4px}
+.npx-lab-chart[hidden],.npx-lab-table[hidden]{display:none}
+.npx-lab-table{max-width:100%;overflow-x:auto}
+.npx-lab-table table{width:100%;border-collapse:collapse;font-size:13px;color:#0b0b0e;background:#fff;text-align:left}
+.npx-lab-table th,.npx-lab-table td{padding:8px;border-bottom:1px solid #dedcd5;overflow-wrap:anywhere}

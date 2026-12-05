@@ -308,6 +308,8 @@ for (const [engineName, browserType] of engines) {
               const interval=page.locator('[data-v10-labs] [data-lab="interval"]'),before=await interval.locator("[data-detail]").textContent();
               await interval.locator("select").selectOption("80");
               assert.notEqual(await interval.locator("[data-detail]").textContent(),before);
+              assert.equal(await interval.locator("canvas").getAttribute("data-series-count"),"2");
+              assert.ok(await interval.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
               await interval.locator("select").selectOption("95");
               const evidence=page.locator('[data-v10-labs] [data-lab="evidence"]');
               await evidence.locator("select").selectOption("missing");
@@ -323,13 +325,19 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await inventory.locator("[data-state]").textContent(),"No solution");
               await inventory.locator("[data-reset]").click();
               assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              assert.equal(await inventory.locator("canvas").getAttribute("data-series-count"),"1");
+              assert.ok(await inventory.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
               const models=page.locator('[data-v13-labs] [data-lab="models"]'),previous=await models.locator("[data-detail]").textContent();
               await models.locator("select").selectOption("ses");
               assert.notEqual(await models.locator("[data-detail]").textContent(),previous);
+              assert.equal(await models.locator("canvas").getAttribute("data-series-count"),"2");
+              assert.ok(await models.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
               await models.locator("select").selectOption("last");
               const quality=page.locator('[data-v13-labs] [data-lab="quality"]');
               await quality.locator("[data-run]").click();
               assert.equal(await quality.locator("[data-value]").textContent(),"155 packs");
+              assert.equal(await quality.locator("tbody tr").count(),8);
+              assert.equal(await quality.getByText("Accepted fixture · zero",{exact:true}).count(),1);
               assert.match(await quality.locator("[data-detail]").textContent(),/1 duplicate · 3 quarantined · 1 missing/);
               await quality.locator("[data-reset]").click();
             }
