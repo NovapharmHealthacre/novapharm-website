@@ -50,9 +50,12 @@ for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
 
         const scope = page.locator("[data-npx-scope]");
         assert.equal(await scope.count(), 1);
-        assert.equal(await scope.locator(".npx-ecosystem-title").innerText(), "Four perspectives. One connected intelligence.");
+        assert.equal(await scope.getByRole("heading", { level: 2, name: "Four perspectives. One connected intelligence.", exact: true }).count(), 1);
+        assert.equal(await scope.locator(".npx-ecosystem-title").innerText(), "Research perspectives");
         assert.equal(await scope.locator(".npx-products a").count(), 4);
-        assert.match(await scope.locator("[data-npx-assurance]").innerText(), /Every conclusion should be accountable/);
+        assert.equal(await page.locator("#trust").getByRole("heading", { level: 2, name: "Every conclusion should be accountable.", exact: true }).count(), 1);
+        assert.equal(await scope.locator("[data-npx-assurance]").getByRole("heading", { level: 3, name: "Evidence before authority.", exact: true }).count(), 1);
+        assert.match(await scope.locator("[data-npx-assurance]").innerText(), /Independent production acceptance and source rights remain separate/);
         assert.equal(await scope.locator("[data-npx-assurance] a").getAttribute("href"), "/trust-centre/");
         assert.equal(await scope.locator("[data-npx-record]").count(), 22);
         await scope.locator("[data-npx-filter]").fill("pricing");
