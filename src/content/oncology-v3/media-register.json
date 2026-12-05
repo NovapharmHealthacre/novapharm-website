@@ -141,10 +141,10 @@
         "replacementCandidate": {
           "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
           "originalSource": "https://www.flickr.com/photos/nihgov/20673870162/in/album-72157656657569008/",
-          "creator": "NIH as listed by Commons; underlying creator to verify",
+          "creator": "Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, National Institutes of Health (credit as listed by original NIH Flickr record)",
           "description": "Superresolution microscopy of cytotoxic T cells surrounding a cancer cell",
-          "reportedRights": "Commons identifies US federal public-domain status; UK commercial reuse and original contributor attribution still require verification.",
-          "evidenceLimit": "601 x 401 pixels, may be insufficient for approved crop; original source, physical bytes, attribution, no-endorsement and independent visual/scientific acceptance outstanding.",
+          "reportedRights": "Original NIH Image Gallery record https://www.flickr.com/photos/nihgov/20673870162/ displays a Public domain designation and names all three contributors; Commons identifies US federal public-domain status. UK commercial reuse scope and independent clearance remain to be verified.",
+          "evidenceLimit": "Original NIH record and credit confirmed 2026-12-05. Commons file is 601 x 401 pixels; may be insufficient for approved crop. Exact physical bytes, attribution implementation, no-endorsement, UK reuse scope and independent visual/scientific acceptance remain outstanding.",
           "status": "candidate-only-not-approved"
         }
       }
@@ -462,7 +462,7 @@
           "creator": "Dr. Cecil Fox",
           "description": "Histologic slide of breast cancer cells invading surrounding tissue",
           "reportedRights": "Author public-domain dedication worldwide with fallback grant for any purpose; Commons record reproduces NCI unrestricted reuse statement.",
-          "evidenceLimit": "Primary NCI image record not accessible in this review. Exact downloaded bytes, scientific caption, crop, visual equivalence, UK commercial rights and independent owner/media acceptance remain pending.",
+          "evidenceLimit": "Primary NCI image record not accessible in this review (rechecked 2026-12-05). Commons lists 2700 x 1800 pixels, H&E histology at 200x and Dr. Cecil Fox attribution. Exact downloaded bytes, independent scientific caption verification, crop, visual equivalence, UK commercial rights and independent owner/media acceptance remain pending.",
           "status": "candidate-only-not-approved"
         }
       }
