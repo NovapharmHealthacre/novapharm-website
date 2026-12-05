@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile,stat,mkdir} from "node:fs/promises";
+import {open,stat,mkdir} from "node:fs/promises";
+import {constants} from "node:fs";
 import {resolve,join,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
 
@@ -14,8 +15,14 @@ const server=createServer(async(req,res)=>{
   const p=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
   let f=resolve(root,"."+p);
   if(f!==root&&!f.startsWith(root+sep)){res.writeHead(403).end();return;}
-  if((await stat(f)).isDirectory())f=join(f,"index.html");
-  const bytes=await readFile(f);
+  // Resolve only explicit directory URLs and read the same checked descriptor.
+  if(p.endsWith("/"))f=join(f,"index.html");
+  const fd=await open(f,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+  let bytes;
+  try{
+   if(!(await fd.stat()).isFile()){res.writeHead(404).end();return;}
+   bytes=await fd.readFile();
+  }finally{await fd.close();}
   res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
  }catch{res.writeHead(404).end();}
 });
