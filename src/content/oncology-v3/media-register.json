@@ -137,6 +137,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Oncology-doctors007-2x1500.jpg",
+          "width": 1500,
+          "height": 999,
+          "bytes": 320123,
+          "sha256": "67f331d38f897a73626a867a7399b6d7427ffcee588aeaea5a09c0764a698424",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-03.webp",
+            "width": 1500,
+            "height": 999,
+            "bytes": 207856,
+            "sha256": "05e26b1fc16080ce8f392304ac74dccd22cae20dec4eea384ff082813ab23cf3"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -165,6 +184,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "scroll1.jpg",
+          "width": 640,
+          "height": 480,
+          "bytes": 195888,
+          "sha256": "415f282a6a522d4698fd5f46e3a57f76686e8802b85fa5358a1d4349d9bd6bf1",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-04.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 35888,
+            "sha256": "b885dbe8940e92cc6c79138f4627b4f98cf65127d7661c319e173c4a588c7c7b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -192,6 +230,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "M1320895-T_lymphocytes_and_cancer_cell_SEM.jpg",
+          "width": 2048,
+          "height": 1535,
+          "bytes": 736629,
+          "sha256": "2f353fd60d65d5f140097e95a2af34d609cfdfa03aac0687946819aa544dcab9",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-05.webp",
+            "width": 1920,
+            "height": 1439,
+            "bytes": 398010,
+            "sha256": "61f844e8fac9916390108c6bbe9a7e90ddb93d85fce204bad8e2701bb7cb99f6"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -233,6 +290,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Killer_T_cells_surround_a_cancer_cell.png",
+          "width": 601,
+          "height": 401,
+          "bytes": 210281,
+          "sha256": "b401433434dd22acb56cea20850adadffbe0bb1190ea505dcae10de563cca72f",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered replacement filename and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-06.webp",
+            "width": 601,
+            "height": 401,
+            "bytes": 19494,
+            "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -260,6 +336,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "1-600-400.png",
+          "width": 600,
+          "height": 396,
+          "bytes": 635302,
+          "sha256": "d963f99fcc60782760663888a9dbdf640ac5cf9135a181f174bef44698cce18d",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-07.webp",
+            "width": 600,
+            "height": 396,
+            "bytes": 42880,
+            "sha256": "0eacabdc5b6c9d350668b6c28288ae6b09a40742c0a2b1b46bcf332ca3416209"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -292,6 +387,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Pharma-Syrup-Bottle-Filler-Packaging-Automatic-Liquid-Syrup-Filling-and-Capping-Machine.webp",
+          "width": 750,
+          "height": 682,
+          "bytes": 79804,
+          "sha256": "b9ded83dd7927c03c64d9c8a0c7746986570142a85b7ed098d8864e9280ffe4d",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-08.webp",
+            "width": 750,
+            "height": 682,
+            "bytes": 92470,
+            "sha256": "8b7eeba8e4fc4868c087626a56913748e5ab0988606097adb5d6451e34917feb"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -324,6 +438,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "1744757.jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 317428,
+          "sha256": "e9965a15b359b6a268a7fab51e86262b393753120f798525c0b5faae454901cf",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-09.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 312270,
+            "sha256": "79140b9da4ea9ad6084132421871a4cc73b98d2c145887dd8d52e99d237edd24"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -359,6 +492,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "merck_adc_expansion.jpg",
+          "width": 600,
+          "height": 400,
+          "bytes": 45471,
+          "sha256": "d589e7a040faad916c26f485cb369d06d0bff2fc0ae8713113d70ced6897a94f",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-10.webp",
+            "width": 600,
+            "height": 400,
+            "bytes": 50200,
+            "sha256": "82ab50050b187a5f74c49933807c6f727d477a26226ec800825727ff79ab53bc"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -438,6 +590,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "biz-packaging-CtnCspmt.jpg",
+          "width": 1280,
+          "height": 896,
+          "bytes": 125173,
+          "sha256": "6f0efbb2081c468d34b71b03882acb4642eace8871e0626f29f394f9bf0b55c7",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-12.webp",
+            "width": 1280,
+            "height": 896,
+            "bytes": 118346,
+            "sha256": "7606aa53a639bdcde44fafe7c2391ac809c42741d809ff1ca595727d14cb2e52"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -576,6 +747,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Axplora_ADC-manufacturing_@DavidPiole-4-1-scaled.jpg",
+          "width": 2048,
+          "height": 1366,
+          "bytes": 404789,
+          "sha256": "38805618ccb6db8dc932a0f8491e041ee941e63e4e46ffcbc5fc3900cbbe9b8c",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-15.webp",
+            "width": 1920,
+            "height": 1281,
+            "bytes": 164368,
+            "sha256": "9be9c71678ca4aa4caeb3200b4d6150aece25f084f8d43867275a32417b9b78b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -604,6 +794,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "woman-hugs-lady-wearing-hospital-gown.jpg",
+          "width": 710,
+          "height": 396,
+          "bytes": 206557,
+          "sha256": "2776430065976e0373027e5cd0b07f8272473bd079f7b9b95ad98afdbdf95cd2",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-16.webp",
+            "width": 710,
+            "height": 396,
+            "bytes": 35804,
+            "sha256": "fca8fcaa2f662ab41f113539f60f97ad9e69e4e5a88c0f55ed8b2f1a3c5b147c"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -637,6 +846,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "winshipspecialtypharmacy2000x1333.jpg",
+          "width": 700,
+          "height": 467,
+          "bytes": 127015,
+          "sha256": "59ca13d0ce7e054329c06cfeedaa2adbd80f3471d5472deeedf005055e6a6599",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-17.webp",
+            "width": 700,
+            "height": 467,
+            "bytes": 46326,
+            "sha256": "8045eb4b251ed2b63593f06763bdd7939f6e6283d67063f1724c341f4353ccf5"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -678,6 +906,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Breast_cancer_cells_(1).jpg",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 797665,
+          "sha256": "89643671d7546bd6bdf469ce354790631434e4c99226a3f9b666158cb5a0b680",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered replacement filename and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-18.webp",
+            "width": 1920,
+            "height": 1280,
+            "bytes": 724172,
+            "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -711,6 +958,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "ethnic-elderly-cancer-patient-with-nurse.jpg",
+          "width": 1254,
+          "height": 836,
+          "bytes": 478220,
+          "sha256": "6e57b19852967d370dfc10d93735f4c79b0e1a6f62a9f466110fa5986249ee09",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-19.webp",
+            "width": 1254,
+            "height": 836,
+            "bytes": 96616,
+            "sha256": "3f1978eeb1d86085b5f8de79cf9f68f0222610cac2c9565b305df9d118a7103b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -742,6 +1008,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "colorized-scanning-electron micrograph_1.jpg",
+          "width": 850,
+          "height": 650,
+          "bytes": 231712,
+          "sha256": "2a604cb76115cfd54a4f1a592b447a1af5500010f58177975c8d074d3c97f6ea",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-20.webp",
+            "width": 850,
+            "height": 650,
+            "bytes": 194622,
+            "sha256": "41905eb3f89de0dca3085d1e7561f2ba4d7f34f53ae9e2e4288bc47dd41c3b91"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -908,6 +1193,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "PgDip Cancer Nursing.jpg",
+          "width": 435,
+          "height": 388,
+          "bytes": 161498,
+          "sha256": "4165c86a456936cf13599bdbc8f844d081f68fbda57e31292b257814f4c581bb",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-23.webp",
+            "width": 435,
+            "height": 388,
+            "bytes": 29684,
+            "sha256": "beb83272abb5b9d991f9e8177713659c269ec0ab00a99b2f7747cd69c2342277"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
@@ -935,6 +1239,25 @@
           "date": "2026-12-05",
           "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
           "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "cold-chain-storage-03-940x540.jpg",
+          "width": 959,
+          "height": 540,
+          "bytes": 89280,
+          "sha256": "c1bbdd1c39a774ffb85a547fae760a0586b831a5f9a12e48bce79c059543a954",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-24.webp",
+            "width": 959,
+            "height": 540,
+            "bytes": 67696,
+            "sha256": "8ce24da7800672a810674d2d5a09b0db9f4dd453c912c2ead8c091936ee7298e"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         }
       }
     },
