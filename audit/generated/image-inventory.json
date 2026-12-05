@@ -10,18 +10,18 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1337,
+    "trackedAssetCount": 1338,
     "byClassification": {
-      "KEEP": 1337
+      "KEEP": 1338
     },
     "byProvenanceStatus": {
-      "registered": 1137,
+      "registered": 1138,
       "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
     "exactDuplicateGroups": 65,
     "perceptualDuplicateCandidateGroups": 247,
-    "overPublicDeliveryFileCeiling": 1,
+    "overPublicDeliveryFileCeiling": 0,
     "lcpRelevantAssets": 194
   },
   "assets": [
@@ -16126,6 +16126,44 @@
       "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
+      "path": "assets/media/oncology/slot-14-package-tracking-candidate.webp",
+      "canonicalDeliveryPath": "assets/media/oncology/slot-14-package-tracking-candidate.webp",
+      "format": "webp",
+      "bytes": 87954,
+      "width": 1920,
+      "height": 1277,
+      "aspectRatio": 1.503524,
+      "sha256": "651f7eeca2bc19bcf4370e721559b1f0fe99d5c624ae72817be02b3c74485f38",
+      "perceptualHash": null,
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+      "licence": "CC BY-SA 2.0 Generic; Wikimedia Commons Flickr licence review 2015-11-23; credit Dean Calma / IAEA, link source and https://creativecommons.org/licenses/by-sa/2.0/, disclose resize and WebP conversion, distribute adapted image under CC BY-SA 2.0 or compatible licence. No endorsement or NovaPharm facility claim; independent media and route acceptance pending.",
+      "reviewStatus": "owner-approved; independent media and scientific acceptance pending; not for public route delivery",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "provenanceRecord": null,
+      "semanticPurpose": "owner-supplied-oncology-logistics-review-candidate",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": "Handheld barcode scanner used to track packages of radioactive pharmaceuticals.",
+      "registeredCaption": "Representative radiopharmaceutical package tracking at GE Healthcare, Amersham, 2011. Photo: Dean Calma / IAEA Imagebank; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Owner-supplied resized derivative converted to WebP; adapted image licensed CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg. No NovaPharm facility or endorsement implied.",
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 2,
+      "referenceCount": 2,
+      "usageFiles": [
+        "creative-assets/asset-register.json",
+        "src/content/oncology-v3/media-register.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
       "path": "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
       "canonicalDeliveryPath": "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
       "format": "webp",
@@ -16243,11 +16281,11 @@
       "path": "assets/media/oncology/slot-25-cancer-cells-candidate.webp",
       "canonicalDeliveryPath": "assets/media/oncology/slot-25-cancer-cells-candidate.webp",
       "format": "webp",
-      "bytes": 846206,
+      "bytes": 461264,
       "width": 1920,
       "height": 1283,
       "aspectRatio": 1.496493,
-      "sha256": "f63d44e63bebc94995a9300403d395fe221c3a4e57cbd278a5e5ec260cc1a060",
+      "sha256": "e0c9e77d65780adfd3a5a3baa87338d99c1f74164c153cce2627a5b7ee5704d0",
       "perceptualHash": null,
       "classification": "KEEP",
       "provenanceStatus": "registered",
@@ -16260,7 +16298,7 @@
       "routes": [],
       "focalPoint": null,
       "registeredAltText": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture.",
-      "registeredCaption": "Representative darkfield contrast microscopy of cancer cells in culture, original magnification 500×. Owner-supplied resized derivative converted to WebP; no claim of therapeutic efficacy. Credit Dr. Cecil Fox / NCI (image 2305).",
+      "registeredCaption": "Representative darkfield contrast microscopy of cancer cells in culture, original magnification 500×. Owner-supplied resized derivative converted to WebP; no claim of therapeutic efficacy. Credit Dr. Cecil Fox / NCI (image 2305). Re-encoded from the verified prior WebP at unchanged dimensions to meet the 800,000-byte ceiling; image-quality acceptance pending.",
       "observedAltText": [],
       "observedCaptions": [],
       "responsiveDerivatives": [],
@@ -16275,7 +16313,7 @@
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": null,
-      "budgetReview": "REVIEW_OVER_800_KB"
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
     },
     {
       "path": "assets/media/oncology/solid-tumours.jpg",
