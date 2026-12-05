@@ -14,12 +14,23 @@ function originFor(value,production,validationMode){
  return null;
 }
 function board(user){
- return user&&["board","admin"].includes(user.accessType)&&user.mustChangePassword===false&&Array.isArray(user.accessScopes)&&user.accessScopes.some(s=>s==="board"||s==="admin");
+ return user&&typeof user.username==="string"&&user.username.trim().length>0&&["board","admin"].includes(user.accessType)&&user.mustChangePassword===false&&Array.isArray(user.accessScopes)&&user.accessScopes.some(s=>s==="board"||s==="admin");
+}
+function discardBody(body){
+ // Release rejected responses without delaying the caller's unavailable result.
+ if(body) void body.cancel().catch(()=>{});
 }
 async function boundedJson(response,max=524288){
- if(!response.body||!response.headers.get("content-type")?.toLowerCase().startsWith("application/json"))throw Error("Unexpected response");
+ const mediaType=response.headers.get("content-type")?.split(";",1)[0]?.trim().toLowerCase();
+ if(!response.body||mediaType!=="application/json"){
+  discardBody(response.body);
+  throw Error("Unexpected response");
+ }
  const reader=response.body.getReader(), decoder=new TextDecoder("utf-8",{fatal:true});let length=0,body="";
- try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>max){await reader.cancel();throw Error("Oversize");}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();return JSON.parse(body);}finally{reader.releaseLock();}
+ try{
+  while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>max)throw Error("Oversize");body+=decoder.decode(value,{stream:true});}
+  body+=decoder.decode();return JSON.parse(body);
+ }catch(error){discardBody(reader);throw error;}finally{reader.releaseLock();}
 }
 export async function loadModuleEvidenceStatus({slug,cookieValue,apiOrigin,production=true,validationMode=false,enabled=false,verifySession,fetchImpl=globalThis.fetch}={}){
  if(!slugs.has(slug))return deny(400,"invalid_module");
@@ -29,7 +40,7 @@ export async function loadModuleEvidenceStatus({slug,cookieValue,apiOrigin,produ
  try{
   const user=await verifySession(cookieValue);if(!board(user))return deny(403,"board_required");
   const response=await fetchImpl(new URL("/api/v1/intelligence/readiness",origin),{method:"GET",headers:{Cookie:"np_session="+encodeURIComponent(cookieValue),Accept:"application/json"},cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(5000)});
-  if(response.status!==200)return deny(503,"registry_unavailable");
+  if(response.status!==200){discardBody(response.body);return deny(503,"registry_unavailable");}
   const data=await boundedJson(response), reg=data?.sourceRegister;
   if(data?.contract!=="novapharm.intelligence.release-readiness.v1"||data?.access!=="board-admin-only"||data?.production?.status!=="not-certified"||!reg||!count(reg.total)||typeof reg.truncated!=="boolean"||!Array.isArray(reg.sources)||reg.sources.length>500||reg.total<reg.sources.length||reg.truncated!==(reg.total>reg.sources.length))return deny(503,"invalid_registry_contract");
   const seen=new Set(),entries=[];
