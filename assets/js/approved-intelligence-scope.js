@@ -34,7 +34,7 @@ for (const root of document.querySelectorAll("[data-npx-scope]")) {
 
 /* V10/V13 PANDORA: original synthetic fixtures; no network, storage or authority. */
 {
- const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:2}).format(n);
+ const money=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
  const fmt=n=>n.toFixed(1), bounded=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
  const history=[62,68,65,78,72,84,80,87,83,91,85,94],held=[62,70,67,82,75,86,83,94,89,106,91,112,102,119,105,128,114,133];
  const records=[["S-01"," Example compound A ",120,"packs"],["S-01"," Example compound A ",120,"packs"],["S-02","Example compound A",0,"packs"],["S-03","Example compound A",null,"packs"],["S-04","Example compound A",80,"unknown"],["S-05","Compound ?",30,"packs"],["S-06","Example compound A",-4,"packs"],["S-07","Example compound A",35,"packs"]];

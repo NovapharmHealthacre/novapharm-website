@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, webkit } from "playwright";
@@ -987,6 +987,23 @@ for (const [engineName, browserType] of engines) {
               fullPage: false,
               animations: "disabled"
             });
+            // Source originals are review-only. Render offline, without requests to third parties,
+            // and retain clearly labelled comparison evidence; never claim pixel parity from capture.
+            if (["home","technology"].includes(route.name) && viewport.name !== "tablet-768") {
+              const labRoot=page.locator(route.name==="home"?"[data-v10-labs]":"[data-v13-labs]");
+              await labRoot.locator("article").first().scrollIntoViewIfNeeded();
+              await page.screenshot({path:path.join(directory,route.name+"-candidate-pandora.png"),animations:"disabled"});
+              const referenceContext=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},locale:"en-GB",colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});
+              try {
+                await referenceContext.route("**/*",request=>request.abort());
+                const referencePage=await referenceContext.newPage();
+                const refFile=route.name==="home"?"src/content/homepage-v10/approved-review.html.txt":"src/content/intelligence-v13/approved-review.html.txt";
+                await referencePage.setContent(await readFile(refFile,"utf8"),{waitUntil:"load",timeout:20000});
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-offline.png"),animations:"disabled"});
+                await referencePage.locator("#pandora").scrollIntoViewIfNeeded();
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-pandora-offline.png"),animations:"disabled"});
+              } finally {await referenceContext.close();}
+            }
             screenshots += 1;
           } finally {
             await page.close();
