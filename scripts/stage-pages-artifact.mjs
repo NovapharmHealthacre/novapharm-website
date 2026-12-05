@@ -17,9 +17,12 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
 
 const root = resolve(process.cwd());
 const output = resolve(process.argv[2] || "_site");
+const originalDesignReview = process.argv.includes("--original-design-review");
+if (originalDesignReview && !output.startsWith(resolve(tmpdir()) + "/")) throw new Error("Original-design review is temporary and nonpublishable");
 
 const allowedTopLevelDirectories = new Set([
   ".well-known",
@@ -602,6 +605,12 @@ if (!quantumCandidate.includes('name="robots" content="noindex, nofollow"') ||
 // Verify the final canonical pages after V7 promotion and every later rewrite.
 execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
   { cwd: root, stdio: "inherit" });
+
+if (originalDesignReview) {
+  const { composeOriginalDesignStagingReview } = await import("./compose-original-v10-v13-staging-review.mjs");
+  const review = await composeOriginalDesignStagingReview(output, releaseSha);
+  console.log("Original-design staging review only:", JSON.stringify(review));
+}
 
 const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);
 console.log(`Staged ${stagedFiles.length.toLocaleString("en-GB")} public files (${totalBytes.toLocaleString("en-GB")} bytes) in ${relative(root, output) || output}.`);
