@@ -32,13 +32,14 @@ export async function runViewportBatches<T>(
     async function drainSegment(): Promise<void> {
       const queue = segment;
       segment = [];
-      let next = 0;
+      const iterator = queue.values();
       const failures: unknown[] = [];
       async function worker(): Promise<void> {
-        while (failures.length === 0 && next < queue.length) {
-          const item = queue[next++];
+        while (failures.length === 0) {
+          const next = iterator.next();
+          if (next.done) return;
           try {
-            await run(item);
+            await run(next.value);
           } catch (error) {
             failures.push(error);
           }
