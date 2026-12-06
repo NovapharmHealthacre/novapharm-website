@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, symlinkSync, renameSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { captureBuildIdentity, assertSameBuild, requireCheckedBuild, hashStaticTree } from "./portal-ci-build-reuse.mjs";
+import { captureBuildIdentity, assertSameBuild, requireCheckedBuild, hashStaticTree, checkedBuildExecutionIdentity } from "./portal-ci-build-reuse.mjs";
 
 test("same-job build receipt rejects changed server, lock, build ID, and run identity", () => {
   const root = mkdtempSync(join(tmpdir(), "novapharm-portal-build-test-"));
@@ -128,4 +128,18 @@ test("build receipt reads the checked descriptor and does not reopen a checked f
   assert.match(source, /constants\.O_NONBLOCK/);
   assert.match(source, /closeSync\(fd\)/);
   assert.doesNotMatch(source, /lstatSync\(|readFileSync\(absolute\)/);
+});
+
+test("receipt identity is bound to the Actions job and Node runtime as well as run and attempt", () => {
+  const env = { GITHUB_RUN_ID: "1", GITHUB_RUN_ATTEMPT: "1", GITHUB_JOB: "secure-portal" };
+  const identity = checkedBuildExecutionIdentity(env);
+  assert.equal(identity.job, "secure-portal");
+  assert.equal(identity.runtime.node, process.version);
+  assert.equal(identity.runtime.abi, process.versions.modules);
+  assert.equal(identity.runtime.platform, process.platform);
+  assert.equal(identity.runtime.arch, process.arch);
+  assert.throws(() => checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "" }), /job identity/);
+  assert.throws(() => checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "../other" }), /job identity/);
+  assert.throws(() => assertSameBuild(identity, checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "portal-lighthouse" })), /identity changed/);
+  assert.throws(() => assertSameBuild(identity, { ...identity, runtime: { ...identity.runtime, node: "other" } }), /identity changed/);
 });
