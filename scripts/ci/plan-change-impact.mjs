@@ -118,6 +118,7 @@ export async function fetchExactPRPaths(event, request = fetch) {
   await assertHeadStable();
   const fileCount = pr.changed_files;
   const names = [];
+  const entryNames = new Set();
   let entries = 0;
   for (let page = 1; page <= Math.ceil(fileCount / 100); page += 1) {
     const items = await get(apiRoot + "/pulls/" + event.number + "/files?per_page=100&page=" + page);
@@ -125,6 +126,9 @@ export async function fetchExactPRPaths(event, request = fetch) {
     entries += items.length;
     for (const entry of items) {
       assert.ok(safePath(entry.filename), "Unsafe PR path");
+      assert.ok(!entryNames.has(entry.filename), "Duplicate changed-file entry; diff cannot be certified");
+      entryNames.add(entry.filename);
+      assert.ok(["added", "removed", "modified", "renamed", "copied", "changed", "unchanged"].includes(entry.status), "Unknown PR file status");
       names.push(entry.filename);
       if (entry.status === "renamed") {
         assert.ok(safePath(entry.previous_filename), "Rename previous path unavailable");
@@ -137,6 +141,7 @@ export async function fetchExactPRPaths(event, request = fetch) {
   // Renames produce two names, but one API entry; check total entries separately.
   // GitHub caps this endpoint at 3000 changed files. Exceeding the cap fails closed.
   assert.equal(entries, fileCount, "Changed-file count mismatch; do not infer impacted domains");
+  assert.equal(entryNames.size, fileCount, "Distinct changed-file count mismatch");
   return paths;
 }
 

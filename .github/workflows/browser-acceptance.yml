@@ -11,13 +11,19 @@ on:
       - 'docs/ci/**'
       - '.github/ISSUE_TEMPLATE/**'
   workflow_dispatch:
+    inputs:
+      experimental_webkit_reuse:
+        description: 'Opt-in bounded WebKit page lifecycle experiment (not required PR acceptance)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: novapharm-unified-browser-${{ github.ref }}
-  cancel-in-progress: true
+  group: novapharm-unified-browser-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   public-applications:
@@ -125,6 +131,7 @@ jobs:
           PORTAL_BROWSER_ENGINES: ${{ matrix.engine }}
           # Candidate: keep the existing two workers occupied only for WebKit.
           PORTAL_BROWSER_VIEWPORT_SCHEDULER: ${{ matrix.engine == 'webkit' && 'work-conserving' || 'batch' }}
+          PORTAL_BROWSER_PAGE_REUSE: ${{ github.event_name == 'workflow_dispatch' && inputs.experimental_webkit_reuse == true && matrix.engine == 'webkit' && 'bounded' || 'fresh' }}
         run: npm run portal:test:browser -- --reuse-checked-ci-build
       - name: Upload protected-portal acceptance evidence (private repositories only)
         if: ${{ always() && github.event.repository.private }}

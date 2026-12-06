@@ -43,3 +43,32 @@ test("five research suites only supersede PR runs; keep source and manual eviden
   assert.match(mobile, /npm ci --ignore-scripts --no-audit --no-fund --prefer-offline/);
   assert.match(mobile, /npm audit --omit=dev --audit-level=high --no-fund/);
 });
+
+test("routing audit reports standalone and combined invocations, runtime and trigger differences without removing coverage", () => {
+  const root = mkdtempSync(join(tmpdir(), "ci-routing-inventory-"));
+  try {
+    const dir = join(root, ".github", "workflows");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "a.yml"), [
+      "on:", "  push:", "jobs:", "  test:", "    runs-on: ubuntu-latest",
+      "    steps:", "      - with:", "          node-version: 22",
+      "        run: node --test scripts/aws/contact-release-routing.test.mjs",
+    ].join("\n"));
+    writeFileSync(join(dir, "b.yml"), [
+      "on:", "  workflow_dispatch:", "jobs:", "  test:", "    runs-on: ubuntu-24.04",
+      "    steps:", "      - with:", "          node-version: 24",
+      "        run: |", "          node --test scripts/other.mjs scripts/aws/contact-release-routing.test.mjs",
+      "          # node --test scripts/aws/contact-release-routing.test.mjs",
+    ].join("\n"));
+    const result = inventory(root).routingEquivalenceAudit;
+    assert.equal(result.occurrences.length, 2);
+    assert.equal(result.occurrences[0].standalone, true);
+    assert.equal(result.occurrences[0].declaresPush, true);
+    assert.deepEqual(result.occurrences[0].nodeDeclarations, ["node-version: 22"]);
+    assert.equal(result.occurrences[1].standalone, false);
+    assert.equal(result.occurrences[1].declaresManual, true);
+    assert.deepEqual(result.occurrences[1].nodeDeclarations, ["node-version: 24"]);
+    assert.equal(result.removalApproved, false);
+    assert.equal(result.testsSkipped, 0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
