@@ -25,6 +25,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/stage-pages-artifact.mjs'
+      - 'scripts/lib/oncology-review-media-exclusions.mjs'
+      - 'src/content/oncology-v3/media-register.json'
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
