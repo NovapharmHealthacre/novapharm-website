@@ -56,7 +56,7 @@ test("work-conserving mode is explicit and invalid settings fail closed", () => 
 });
 
 test("work-conserving scheduling starts next ordinary viewport without waiting for slow sibling and preserves serial barriers", async () => {
-  let releaseSlow = () => { throw new Error("Deferred viewport not initialized"); };
+  let releaseSlow: () => void = () => { throw new Error("Deferred viewport not initialized"); };
   const slow = new Promise<void>((resolve) => { releaseSlow = resolve; });
   const started: number[] = [];
   let active = 0;
