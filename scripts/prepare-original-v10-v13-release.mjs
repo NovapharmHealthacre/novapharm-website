@@ -4,7 +4,7 @@ import {readFile,writeFile,cp,mkdir,mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve,dirname} from "node:path";
 import {composeOriginalDesignStagingReview} from "./compose-original-v10-v13-staging-review.mjs";
-import {paths,convertReview,verifyAuthority,receipt} from "./lib/original-v10-v13-production-contract.mjs";
+import {paths,convertReview,verifyAuthority,receipt,rewriteOriginalEarthSourceLink} from "./lib/original-v10-v13-production-contract.mjs";
 const sha256=b=>createHash("sha256").update(b).digest("hex");
 const [mode,folder,sha]=process.argv.slice(2);
 assert.ok(["--preview","--publish"].includes(mode));
@@ -68,9 +68,7 @@ try{
    html=html.replaceAll(m[0],route);
   }
   // Keep NASA source/credit visible and do not claim endorsement or original map identity.
-  const priorMapLink="https://visibleearth.nasa.gov/collection/1484/blue-marble";
-  assert.ok(html.includes(priorMapLink));
-  html=html.replaceAll(priorMapLink,"https://svs.gsfc.nasa.gov/2915/")
+  html=rewriteOriginalEarthSourceLink(html)
    .replaceAll("NASA Blue Marble Next Generation","NASA/GSFC SVS Blue Marble; data: Reto Stockli and NASA Earth Observatory")
    .replaceAll("Earth imagery · NASA Blue Marble / Product in development","Earth imagery · NASA/GSFC SVS Blue Marble · no NASA endorsement / Product in development");
   const mapCreditEnd="Generalised boundaries · Research locations, not verified opportunity rankings";

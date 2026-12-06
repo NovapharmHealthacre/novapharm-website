@@ -64,3 +64,13 @@ test("sole-owner rejects unauthenticated or changed authorization, stale, missin
 test("sole-owner requires every exact rights record; no pending dossier, placeholders, broader scope or changed hash",()=>{
  for(const invalid of [{...dossier,status:"pending"},{...dossier,scope:["/","/technology/","/oncology/"]},{...dossier,records:[]},{...dossier,records:[{...dossier.records[0],approved:false}]},{...dossier,records:[{...dossier.records[0],commercialLicenceEvidence:"pending"}]},{...dossier,records:[{...dossier.records[0],sha256:"f".repeat(64)}]}])assert.throws(()=>validateRightsDossier(invalid,expectedRecords));
 });
+
+import {rewriteOriginalEarthSourceLink} from "./lib/original-v10-v13-production-contract.mjs";
+test("NASA source rewrite requires exact complete href and rejects deceptive host or path",()=>{
+ const original='<a href="https://visibleearth.nasa.gov/collection/1484/blue-marble">Source</a>';
+ assert.equal(rewriteOriginalEarthSourceLink(original),'<a href="https://svs.gsfc.nasa.gov/2915/">Source</a>');
+ for(const value of ["https://example.com/https://visibleearth.nasa.gov/collection/1484/blue-marble","https://visibleearth.nasa.gov.example.com/collection/1484/blue-marble","https://visibleearth.nasa.gov/collection/1484/blue-marble/extra","https://visibleearth.nasa.gov/collection/1484/blue-marble?next=example"]){
+  assert.throws(()=>rewriteOriginalEarthSourceLink('<a href="'+value+'">Source</a>'));
+ }
+ assert.throws(()=>rewriteOriginalEarthSourceLink('<a data-href="https://visibleearth.nasa.gov/collection/1484/blue-marble">Source</a>'));
+});
