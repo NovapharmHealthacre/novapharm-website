@@ -104,7 +104,7 @@
     "test:oncology-browser": "node scripts/run-oncology-ai-browser-acceptance.mjs",
     "test:owner-corrections": "PLATFORM_MODE=PUBLIC_ONLY node scripts/test-owner-corrections.mjs",
     "test:owner-corrections:public-only": "PLATFORM_MODE=PUBLIC_ONLY node scripts/test-owner-corrections.mjs",
-    "test:oncology-release": "npm run test:oncology-content && npm run test:oncology-schema && npm run test:owner-corrections",
+    "test:oncology-release": "npm run test:oncology-content && npm run test:oncology-schema && npm run test:owner-corrections && node --test scripts/test-oncology-review-removal-plan.mjs",
     "test:pages-artifact": "node scripts/test-platform-modes.mjs",
     "evidence:art-direction": "node scripts/capture-art-direction-evidence.mjs",
     "evidence:cro-owner-review": "node scripts/capture-cro-owner-review.mjs",
