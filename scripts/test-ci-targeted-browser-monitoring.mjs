@@ -59,3 +59,23 @@ test("operation profiling keeps full capture, Axe and navigation evidence inside
   assert.match(profile, /throw error;/);
   assert.doesNotMatch(profile, /\bfetch\s*\(|process\.env|writeFile/);
 });
+
+test("page lifecycle candidate preserves role-scoped full document and independent evidence", () => {
+  const runner = source("apps/portal/test/browser-acceptance.ts");
+  const workflow = source(".github/workflows/browser-acceptance.yml");
+  const helper = source("apps/portal/test/browser-page-lifecycle.ts");
+  assert.match(workflow, /PORTAL_BROWSER_PAGE_REUSE: \$\{\{ matrix\.engine == 'webkit' && 'bounded' \|\| 'fresh' \}\}/);
+  assert.match(runner, /for \(const area of areas\)/);
+  assert.match(runner, /await runModulePageSequence\(modules,/);
+  assert.match(runner, /context\.newPage\(\)/);
+  assert.match(runner, /sessionStorage\.length === 0 && window\.name === "" && window\.opener === null/);
+  assert.match(runner, /page\.goto\(\x60\$\{portalOrigin\}\$\{module\.route\}\x60/);
+  assert.match(runner, /page\.off\("console", onConsole\)/);
+  assert.match(runner, /page\.off\("pageerror", onError\)/);
+  assert.match(runner, /page\.off\("response", onResponse\)/);
+  assert.match(helper, /uses >= 3/);
+  assert.match(helper, /module\.writeCapability === "none_read_only"/);
+  assert.match(helper, /module\.validationDataState === "synthetic_non_confidential_only"/);
+  assert.match(helper, /"desktop-1280", "desktop-1440", "mobile-390", "mobile-320"/);
+  assert.match(helper, /const value = env\["PORTAL_BROWSER_PAGE_REUSE"\] \?\? "fresh"/);
+});

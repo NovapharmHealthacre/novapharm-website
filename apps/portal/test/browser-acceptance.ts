@@ -5,8 +5,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
-import { type Browser, type BrowserContext, type BrowserType, chromium, type Page, webkit } from "playwright";
+import { type Browser, type BrowserContext, type BrowserType, chromium, type ConsoleMessage, type Page, type Response, webkit } from "playwright";
 import { createOperationProfile, verifyNavigationSnapshot } from "./browser-operation-profile";
+import { canReuseModulePage, pageReuseMode, runModulePageSequence } from "./browser-page-lifecycle";
 import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 type StoredBrowserState = Awaited<ReturnType<BrowserContext["storageState"]>>;
@@ -302,22 +303,25 @@ async function captureInteractionState(
 }
 
 async function inspectModule(
-  context: BrowserContext,
+  page: Page,
   engine: string,
   viewport: (typeof viewports)[number],
   module: PortalModule,
 ): Promise<void> {
-  const page = await operationProfile.measure("page-open", () => context.newPage());
   const consoleErrors: string[] = [];
   const failedResources: string[] = [];
-  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
-  page.on("pageerror", (error) => consoleErrors.push(error.message));
-  page.on("response", (response) => {
+  const onConsole = (message: ConsoleMessage) => { if (message.type() === "error") consoleErrors.push(message.text()); };
+  const onError = (error: Error) => consoleErrors.push(error.message);
+  const onResponse = (response: Response) => {
     if (response.status() >= 400 && !response.request().isNavigationRequest()) failedResources.push(`${response.status()} ${response.url()}`);
-  });
+  };
+  page.on("console", onConsole);
+  page.on("pageerror", onError);
+  page.on("response", onResponse);
   try {
     const response = await operationProfile.measure("navigation", () => page.goto(`${portalOrigin}${module.route}`, { waitUntil: "domcontentloaded", timeout: 30_000 }));
     assert.equal(response?.status(), 200, `${engine} ${module.route}: navigation failed`);
+    assert.equal(page.url(), new URL(module.route, portalOrigin).href, `${engine} ${module.route}: unexpected document URL`);
     assert.match(response?.headers()["content-security-policy"] ?? "", /frame-ancestors 'none'/);
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
     // Retain the original strict visibility gate; report the failing scope without
@@ -337,9 +341,14 @@ async function inspectModule(
       await page.locator(".icon-command:not(:disabled)").waitFor({ state: "visible", timeout: 20_000 });
     }
     const expectedHeading = module.code === "executive.nhs-data" ? "Search a medicine" : module.code === "customer.dashboard" ? "Everything for your NovaPharm business." : module.code === "employee.dashboard" ? "One network. Clear decisions." : module.code === "employee.orders" ? "Telesales, without friction." : module.title;
-    assert.equal(await page.locator("h1").textContent(), expectedHeading);
-    assert.equal(await page.locator(".workflow-status").textContent(), "");
-    assert.match(await page.locator('meta[name="robots"]').getAttribute("content") ?? "", /noindex/);
+    const [heading, workflowStatus, robots] = await Promise.all([
+      page.locator("h1").textContent(),
+      page.locator(".workflow-status").textContent(),
+      page.locator('meta[name="robots"]').getAttribute("content"),
+    ]);
+    assert.equal(heading, expectedHeading);
+    assert.equal(workflowStatus, "");
+    assert.match(robots ?? "", /noindex/);
     if (module.code === "executive.nhs-data") {
       assert.equal(await page.locator('img[alt="PharmaScope"]').count(), 1);
       assert.match(await page.locator('img[alt="PharmaScope"]').getAttribute("src") ?? "", /pharmascope-logo-reverse\.svg/);
@@ -439,8 +448,13 @@ async function inspectModule(
         findings.push({ engine, viewport: viewport.name, route: module.route, type: `axe:${violation.id}`, detail: axeDetail(violation) });
       }
     }
+    // Also observe late resource/console failures during screenshot and Axe.
+    assert.deepEqual(failedResources, [], `${engine} ${module.route}: failed subresources after evidence capture`);
+    assert.deepEqual(consoleErrors, [], `${engine} ${module.route}: console errors after evidence capture`);
   } finally {
-    await operationProfile.measure("page-close", () => page.close());
+    page.off("console", onConsole);
+    page.off("pageerror", onError);
+    page.off("response", onResponse);
   }
 }
 
@@ -933,7 +947,7 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
     // strictly after all matrix work. Local runs retain the serial default.
     const concurrency = viewportConcurrency(process.env);
     const scheduling = viewportScheduling(process.env);
-    console.log(`${engine}: viewport matrix concurrency ${concurrency}, scheduler ${scheduling}`);
+    console.log(`${engine}: viewport matrix concurrency ${concurrency}, scheduler ${scheduling}, page reuse ${pageReuseMode(process.env)}`);
     await runViewportBatches(interactionOnly ? [] : viewports, concurrency,
       (viewport) => viewport.name === "desktop-1440" || viewport.name === "mobile-390",
       async (viewport) => {
@@ -948,9 +962,16 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
       for (const area of areas) {
         const context = await browser.newContext(contextOptions(viewport, states.get(area)));
         try {
-          for (const module of visiblePortalModules.filter((entry) => entry.area === area)) {
-            await inspectModule(context, engine, viewport, module);
-          }
+          const modules = visiblePortalModules.filter((entry) => entry.area === area);
+          const reuseMode = pageReuseMode(process.env);
+          await runModulePageSequence(modules, {
+            eligible: (module) => canReuseModulePage(reuseMode, engine, viewport.name, area, module),
+            open: () => operationProfile.measure("page-open", () => context.newPage()),
+            inspect: (page, module) => inspectModule(page, engine, viewport, module),
+            clean: async (page) => !page.isClosed() && context.pages().length === 1 &&
+              await page.evaluate(() => sessionStorage.length === 0 && window.name === "" && window.opener === null),
+            close: (page) => operationProfile.measure("page-close", () => page.close()),
+          });
           if (area === "customer") {
             await inspectSystemPage(context, engine, viewport, "/portal/change-password/", 200, "Replace your temporary password", "password-change");
           }

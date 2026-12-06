@@ -125,6 +125,7 @@ jobs:
           PORTAL_BROWSER_ENGINES: ${{ matrix.engine }}
           # Candidate: keep the existing two workers occupied only for WebKit.
           PORTAL_BROWSER_VIEWPORT_SCHEDULER: ${{ matrix.engine == 'webkit' && 'work-conserving' || 'batch' }}
+          PORTAL_BROWSER_PAGE_REUSE: ${{ matrix.engine == 'webkit' && 'bounded' || 'fresh' }}
         run: npm run portal:test:browser -- --reuse-checked-ci-build
       - name: Upload protected-portal acceptance evidence (private repositories only)
         if: ${{ always() && github.event.repository.private }}
