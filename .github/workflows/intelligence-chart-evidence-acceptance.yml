@@ -1,10 +1,7 @@
 name: Medicines observed trend evidence acceptance
 on:
-  pull_request:
-    paths:
-      - 'apps/portal/components/medicines-intelligence.tsx'
-      - 'apps/portal/test/browser-acceptance.ts'
-      - '.github/workflows/intelligence-chart-evidence-acceptance.yml'
+  # Standalone re-run available; PR execution is consolidated into accepted-facts.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
