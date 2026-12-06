@@ -88,17 +88,25 @@ export function assertSameBuild(record, current) {
   assert.deepEqual(record, current, "Checked Portal build identity changed; rebuild required");
 }
 
+export function checkedBuildExecutionIdentity(env) {
+  assert.match(env.GITHUB_RUN_ID ?? "", /^\d+$/);
+  assert.match(env.GITHUB_RUN_ATTEMPT ?? "", /^\d+$/);
+  assert.match(env.GITHUB_JOB ?? "", /^[A-Za-z0-9_-]+$/, "Missing or invalid Actions job identity");
+  return { runId: env.GITHUB_RUN_ID, attempt: env.GITHUB_RUN_ATTEMPT, job: env.GITHUB_JOB,
+    runtime: { node: process.version, abi: process.versions.modules,
+      platform: process.platform, arch: process.arch } };
+}
+
 function context(root, env) {
   assert.equal(env.GITHUB_ACTIONS, "true", "Build reuse is Actions-only");
   assert.equal(process.platform, "linux", "Checked build reuse requires Linux descriptor-anchored traversal");
   assert.match(env.PORTAL_CI_EXPECTED_SHA ?? "", /^[0-9a-f]{40}$/);
-  assert.match(env.GITHUB_RUN_ID ?? "", /^\d+$/);
-  assert.match(env.GITHUB_RUN_ATTEMPT ?? "", /^\d+$/);
+  const execution = checkedBuildExecutionIdentity(env);
   assert.ok(env.RUNNER_TEMP && isAbsolute(env.RUNNER_TEMP), "Missing runner temp directory");
   const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
   assert.equal(sha, env.PORTAL_CI_EXPECTED_SHA, "Portal build is not from the exact checked commit");
   return { receipt: join(env.RUNNER_TEMP, "novapharm-portal-checked-build.json"),
-    identity: { sha, runId: env.GITHUB_RUN_ID, attempt: env.GITHUB_RUN_ATTEMPT } };
+    identity: { sha, ...execution } };
 }
 
 export function recordCheckedBuild(root = process.cwd(), env = process.env) {
