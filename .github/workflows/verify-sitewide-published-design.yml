@@ -1,8 +1,15 @@
 name: Verify sitewide public design after Pages releases
 
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-sitewide-published-design.yml'
+      - 'config/oncology-scoped-publication-readback.json'
+      - 'scripts/lib/sitewide-scoped-publication.mjs'
+      - 'scripts/test-sitewide-scoped-publication.mjs'
+      - 'scripts/verify-sitewide-published-design.mjs'
   workflow_run:
-    workflows: [pages build and deployment, Publish verified AWS-backed contact form]
+    workflows: [pages build and deployment, Publish verified AWS-backed contact form, Oncology V3 scoped publication]
     types: [completed]
   deployment_status:
   schedule:
@@ -13,8 +20,17 @@ permissions:
   contents: read
 
 jobs:
+  verify-source:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node --test scripts/test-sitewide-scoped-publication.mjs
   verify-live:
-    if: ${{ (github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')) && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'gh-pages'))) }}
+    if: ${{ github.event_name != 'pull_request' && (github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')) && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'gh-pages'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
