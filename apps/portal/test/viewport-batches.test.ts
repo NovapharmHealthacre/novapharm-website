@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { runViewportBatches, viewportConcurrency } from "./viewport-batches";
+import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 test("CI uses two workers, local uses one, and invalid settings fail closed", () => {
   assert.equal(viewportConcurrency({}), 1);
@@ -47,4 +47,58 @@ test("a failed viewport drains its sibling, propagates failure and does not laun
     completed.push(value);
   }), /Portal viewport acceptance failed/);
   assert.deepEqual(completed, [2]);
+});
+
+test("work-conserving mode is explicit and invalid settings fail closed", () => {
+  assert.equal(viewportScheduling({}), "batch");
+  assert.equal(viewportScheduling({ PORTAL_BROWSER_VIEWPORT_SCHEDULER: "work-conserving" }), "work-conserving");
+  assert.throws(() => viewportScheduling({ PORTAL_BROWSER_VIEWPORT_SCHEDULER: "unsafe" }), /Invalid portal viewport scheduler/);
+});
+
+test("work-conserving scheduling starts next ordinary viewport without waiting for slow sibling and preserves serial barriers", async () => {
+  let releaseSlow = () => {};
+  const slow = new Promise<void>((resolve) => { releaseSlow = resolve; });
+  const started: number[] = [];
+  let active = 0;
+  let peak = 0;
+  const run = runViewportBatches([0, 1, 2, 3, 4, 5, 6], 2, (item) => item === 3 || item === 5, async (item) => {
+    started.push(item);
+    active += 1;
+    peak = Math.max(active, peak);
+    if (item === 3 || item === 5) assert.equal(active, 1);
+    if (item === 0) await slow;
+    active -= 1;
+  }, "work-conserving");
+  try {
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    assert.deepEqual(started, [0, 1, 2]);
+    assert.equal(active, 1);
+  } finally {
+    releaseSlow();
+    await run;
+  }
+  assert.deepEqual(started, [0, 1, 2, 3, 4, 5, 6]);
+  assert.equal(active, 0);
+  assert.equal(peak, 2);
+});
+
+test("work-conserving scheduler drains running sibling and never crosses failed segment", async () => {
+  const started: number[] = [];
+  const completed: number[] = [];
+  await assert.rejects(runViewportBatches([0, 1, 2, 3], 2, (item) => item === 3, async (item) => {
+    started.push(item);
+    if (item === 0) throw new Error("synthetic viewport failure");
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    completed.push(item);
+  }, "work-conserving"), /Portal viewport acceptance failed/);
+  assert.deepEqual(started, [0, 1]);
+  assert.deepEqual(completed, [1]);
+});
+
+test("work-conserving setting retains serial order with one worker", async () => {
+  const seen: number[] = [];
+  await runViewportBatches([1, 2, 3], 1, () => false, async (item) => {
+    seen.push(item);
+  }, "work-conserving");
+  assert.deepEqual(seen, [1, 2, 3]);
 });

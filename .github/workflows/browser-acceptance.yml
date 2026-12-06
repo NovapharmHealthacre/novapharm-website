@@ -123,6 +123,8 @@ jobs:
         env:
           PORTAL_CI_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PORTAL_BROWSER_ENGINES: ${{ matrix.engine }}
+          # Candidate: keep the existing two workers occupied only for WebKit.
+          PORTAL_BROWSER_VIEWPORT_SCHEDULER: ${{ matrix.engine == 'webkit' && 'work-conserving' || 'batch' }}
         run: npm run portal:test:browser -- --reuse-checked-ci-build
       - name: Upload protected-portal acceptance evidence (private repositories only)
         if: ${{ always() && github.event.repository.private }}
