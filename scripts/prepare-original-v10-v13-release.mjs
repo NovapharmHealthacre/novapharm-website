@@ -47,6 +47,13 @@ try{
    assert.equal(html.split(old).length,2);
    html=html.replace(old,'href="/distribution/">Explore distribution');
   }else{
+   // Preserve the original credits and make the licence and derivative terms explicit.
+   const cc='>CC BY 2.0</a> · crop';
+   const webb='NASA, ESA, CSA, STScI · <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/">Pillars of Creation</a> · crop';
+   assert.equal(html.split(cc).length,2);
+   assert.equal(html.split(webb).length,2);
+   html=html.replace(cc,'>Source</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · crop / delivery format');
+   html=html.replace(webb,'NASA, ESA, CSA, STScI; processing: Joseph DePasquale, Anton Koekemoer, Alyssa Pagan (STScI) · <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/">Pillars of Creation</a> · crop / delivery format');
    html=html.replace('<nav data-original-services aria-label="Existing secure services">','<nav data-original-services aria-label="Existing secure services"><a href="/technology/legacy/#intelligence-workspace-directory">All 22 workspaces and public research</a>');
   }
   // Keep precisely the already-approved optional public analytics module.
