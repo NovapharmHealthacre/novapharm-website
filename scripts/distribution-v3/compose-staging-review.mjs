@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,readdirSync,statSync,mkdirSync,cpSync,rmSync,mkdtemp,writeFileSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync,statSync,mkdirSync,cpSync,rmSync,mkdtempSync,writeFileSync} from 'node:fs';
 import {join,resolve,relative} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
@@ -10,7 +10,7 @@ export function composeDistributionV3StagingReview(target,sha){
  const files=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):e.isFile()?[join(dir,e.name)]:[]);
  const snapshot=()=>new Map(files(target).map(p=>[relative(target,p),hash(readFileSync(p))]));
  const before=snapshot(),path='distribution/index.html';assert.ok(before.has(path));
- const scratch=mkdtemp(join(tmpdir(),'npd-v33-compose-'));
+ const scratch=mkdtempSync(join(tmpdir(),'npd-v33-compose-'));
  try{
   execFileSync(process.execPath,['scripts/distribution-v3/prepare.mjs',scratch,target],{stdio:'inherit'});
   const html=readFileSync(join(scratch,path),'utf8');assert.ok(html.includes('name="novapharm-source-sha" content="'+sha+'"'));assert.ok(html.includes('not authorised for publication'));assert.ok(html.includes('Regulated pharmaceutical wholesale supply has not commenced'));
