@@ -151,3 +151,22 @@ export function rewriteOriginalEarthSourceLink(html){
  assert.ok([...html.matchAll(exact)].length>0,"Expected exact NASA map source href");
  return html.replace(exact,'$1href="https://svs.gsfc.nasa.gov/2915/"');
 }
+
+export function verifyCommerceHomepageReceipt(html,data,sourceSha,expectedDigest){
+ assert.match(sourceSha,sha40);
+ assert.match(expectedDigest,sha64);
+ assert.equal(data?.schema,"novapharm.original-design.exact-artifact.v1");
+ assert.equal(data.sourceSha,sourceSha);
+ assert.deepEqual(data.scope,["/","/technology/"]);
+ assert.equal(data.digest,expectedDigest);
+ const {digest,...unsigned}=data;
+ assert.equal(hash(JSON.stringify(unsigned)),digest,"Receipt digest mismatch");
+ assert.ok(Array.isArray(data.records));
+ const records=data.records.filter(x=>x.path==="index.html");
+ assert.equal(records.length,1,"Expected exactly one homepage receipt record");
+ const bytes=Buffer.from(html,"utf8");
+ assert.equal(bytes.length,records[0].bytes,"Homepage length differs from approved artifact");
+ assert.equal(hash(bytes),records[0].sha256,"Homepage bytes differ from approved artifact");
+ verifyOriginalHtml(html,"homepage-v10",sourceSha);
+ assert.equal((html.match(/<h1\b[^>]*>/gi)||[]).length,1,"Expected one homepage H1");
+}

@@ -74,3 +74,41 @@ test("NASA source rewrite requires exact complete href and rejects deceptive hos
  }
  assert.throws(()=>rewriteOriginalEarthSourceLink('<a data-href="https://visibleearth.nasa.gov/collection/1484/blue-marble">Source</a>'));
 });
+
+import {createHash} from "node:crypto";
+import {verifyCommerceHomepageReceipt} from "./lib/original-v10-v13-production-contract.mjs";
+test("commerce homepage accepts only the exact authorized original V10 receipt in original mode",()=>{
+ const html=[
+  '<body data-original-design-release="homepage-v10">',
+  '<meta name="novapharm-source-sha" content="'+sha+'">',
+  '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">',
+  '<link rel="canonical" href="https://novapharmhealthcare.com/">',
+  '<section class="hero10 photo"><h1>Medicine.<br>Beyond borders.</h1></section>',
+  '<div data-original-services></div>',
+  '<link href="/assets/original-design/homepage-v10.css?v=1">',
+  '<script src="/assets/js/cookie-consent.js"></script>',
+  '<script src="/assets/js/rtl-localization.js?v=1"></script>',
+  '<a href="https://portal.novapharmhealthcare.com/">Portal</a>',
+  '<a href="https://intelligence.novapharmhealthcare.com/">Intelligence</a>',
+  '<meta content="form-action \'none\'; object-src \'none\'; connect-src \'none\'">',
+  '<nav id="nav"><a href="#distribution">Distribution</a><a href="/distribution/">Distribution</a></nav>',
+  '</body>'
+ ].join("");
+ const hash=x=>createHash("sha256").update(x).digest("hex");
+ const makeReceipt=(body,patch={})=>{
+  const unsigned={schema:"novapharm.original-design.exact-artifact.v1",sourceSha:sha,scope:["/","/technology/"],records:[{path:"index.html",bytes:Buffer.byteLength(body),sha256:hash(body)}],...patch};
+  return {...unsigned,digest:hash(JSON.stringify(unsigned))};
+ };
+ const receipt=makeReceipt(html);
+ assert.doesNotThrow(()=>verifyCommerceHomepageReceipt(html,receipt,sha,receipt.digest));
+ assert.throws(()=>verifyCommerceHomepageReceipt(html+" ",receipt,sha,receipt.digest));
+ assert.throws(()=>verifyCommerceHomepageReceipt(html,receipt,sha,"e".repeat(64)));
+ assert.throws(()=>verifyCommerceHomepageReceipt(html,null,sha,receipt.digest));
+ assert.throws(()=>verifyCommerceHomepageReceipt(html,receipt,"e".repeat(40),receipt.digest));
+ for(const bad of [html.replace("homepage-v10","legacy"),html+"<h1>Duplicate</h1>"]){
+  const r=makeReceipt(bad);
+  assert.throws(()=>verifyCommerceHomepageReceipt(bad,r,sha,r.digest));
+ }
+ const duplicate=makeReceipt(html,{records:[receipt.records[0],receipt.records[0]]});
+ assert.throws(()=>verifyCommerceHomepageReceipt(html,duplicate,sha,duplicate.digest));
+});
