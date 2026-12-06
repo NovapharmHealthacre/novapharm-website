@@ -11,6 +11,32 @@ const safePath = path => typeof path === "string" && path.length > 0 &&
   !path.startsWith("/") && !path.includes("\\") && !path.split("/").some(part => !part || part === "." || part === "..") &&
   !/[\x00-\x1f\x7f]/.test(path);
 
+// Conservative overlap graph of registered evidence scopes; deliberately
+// advisory, not a resolved import graph or permission to omit validation.
+export function registeredDependencyClosure(direct, domains) {
+  const reached = new Set(direct);
+  const overlap = (a, b) => prefix(a, b) || prefix(b, a);
+  const scopes = new Map(domains.map(([name, item]) => [name, [...item.sources, ...item.tests]]));
+  const edges = [];
+  for (let i = 0; i < domains.length; i += 1) {
+    for (let j = i + 1; j < domains.length; j += 1) {
+      const a = domains[i][0], b = domains[j][0];
+      if (scopes.get(a).some(left => scopes.get(b).some(right => overlap(left, right)))) edges.push([a, b]);
+    }
+  }
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [a, b] of edges) {
+      if (reached.has(a) === reached.has(b)) continue;
+      reached.add(a);
+      reached.add(b);
+      changed = true;
+    }
+  }
+  return { domains: [...reached].sort(), edges };
+}
+
 // Advisory only. Registered paths are coverage evidence, not a proven
 // transitive dependency graph. Nothing in this module can skip a test.
 export function planImpact(paths, policy) {
@@ -29,12 +55,15 @@ export function planImpact(paths, policy) {
     if (!matches.length) fallback.add("unregistered-path");
     for (const [name] of matches) direct.add(name);
   }
+  const closure = registeredDependencyClosure([...direct], domains);
   return {
     mode: "shadow-only",
     decision: fallback.size ? "full-estate" : "direct-impact-candidate",
     fallbackReasons: [...fallback].sort(),
     directDomains: [...direct].sort(),
-    candidateDomains: fallback.size ? all : [...direct].sort(),
+    candidateDomains: fallback.size ? all : closure.domains,
+    registeredScopeOverlapEdges: closure.edges,
+    dependencyModel: "registered-scope overlap only; import/runtime dependency proof pending",
     actualRequiredDomains: all,
     actualRequiredWorkflows: [...policy.criticalWorkflows].sort(),
     testsSkipped: 0,

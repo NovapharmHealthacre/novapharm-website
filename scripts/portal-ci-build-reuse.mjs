@@ -1,12 +1,37 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, lstatSync } from "node:fs";
 import { join, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 export const reuseFlag = "--reuse-checked-ci-build";
+
+// Bind the complete static payload, not just its directory name. No cross-run
+// artifacts, permissions, executable caches or credentials are introduced.
+export function hashStaticTree(root) {
+  const digest = createHash("sha256");
+  let files = 0;
+  function walk(directory, relative = "") {
+    for (const name of readdirSync(directory).sort()) {
+      const absolute = join(directory, name);
+      const logical = relative ? relative + "/" + name : name;
+      const info = lstatSync(absolute);
+      assert.ok(!info.isSymbolicLink(), "Static build contains an unexpected symbolic link");
+      if (info.isDirectory()) {
+        walk(absolute, logical);
+      } else {
+        assert.ok(info.isFile(), "Static build contains a non-regular file");
+        digest.update(JSON.stringify([logical, hash(readFileSync(absolute))]) + "\n");
+        files += 1;
+      }
+    }
+  }
+  walk(root);
+  assert.ok(files > 0, "Standalone static assets missing");
+  return { files, sha256: digest.digest("hex") };
+}
 
 // Only a fresh build within the same Actions job may be reused. No cross-run
 // artifact/cache lookup, credential persistence, or source checkout fallback.
@@ -20,7 +45,8 @@ export function captureBuildIdentity(root, identity) {
   assert.ok(readdirSync(join(standalone, ".next", "static")).length,
     "Standalone static assets missing");
   return { ...identity, buildId, serverSha256: hash(readFileSync(join(standalone, "server.js"))),
-    lockSha256: hash(readFileSync(join(root, "package-lock.json"))) };
+    lockSha256: hash(readFileSync(join(root, "package-lock.json"))),
+    staticTree: hashStaticTree(join(standalone, ".next", "static")) };
 }
 
 export function assertSameBuild(record, current) {

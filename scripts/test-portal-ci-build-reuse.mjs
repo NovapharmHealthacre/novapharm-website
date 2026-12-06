@@ -26,6 +26,10 @@ test("same-job build receipt rejects changed server, lock, build ID, and run ide
     writeFileSync(server, "server-two");
     assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
     writeFileSync(server, "server-one");
+    const staticFile = join(standalone, ".next", "static", "example.js");
+    writeFileSync(staticFile, "changed asset");
+    assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
+    writeFileSync(staticFile, "asset");
     writeFileSync(lock, "changed");
     assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
     writeFileSync(standaloneId, "build-two");
