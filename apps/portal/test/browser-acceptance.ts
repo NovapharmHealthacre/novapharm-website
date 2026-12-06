@@ -6,7 +6,7 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
 import { type Browser, type BrowserContext, type BrowserType, chromium, type Page, webkit } from "playwright";
-import { runViewportBatches, viewportConcurrency } from "./viewport-batches";
+import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 type StoredBrowserState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type AcceptanceViewport = Readonly<{ name: string; width: number; height: number }>;
@@ -929,7 +929,8 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
     // Keep keyboard-focus and Axe evidence viewports serial, and interactions
     // strictly after all matrix work. Local runs retain the serial default.
     const concurrency = viewportConcurrency(process.env);
-    console.log(`${engine}: viewport matrix concurrency ${concurrency}`);
+    const scheduling = viewportScheduling(process.env);
+    console.log(`${engine}: viewport matrix concurrency ${concurrency}, scheduler ${scheduling}`);
     await runViewportBatches(interactionOnly ? [] : viewports, concurrency,
       (viewport) => viewport.name === "desktop-1440" || viewport.name === "mobile-390",
       async (viewport) => {
@@ -958,7 +959,7 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
         }
       }
       console.log(`${engine}: completed ${viewport.name} in ${Math.round(performance.now() - viewportStartedAt)} ms`);
-    });
+    }, scheduling);
   } finally {
     await browser.close();
   }
