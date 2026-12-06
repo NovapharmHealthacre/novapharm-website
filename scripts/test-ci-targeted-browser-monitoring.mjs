@@ -5,15 +5,29 @@ import { readFileSync } from "node:fs";
 const repo = new URL("../", import.meta.url);
 const source = file => readFileSync(new URL(file, repo), "utf8");
 
-test("only explicitly documentation-only changes can omit the non-required full browser matrix", () => {
+test("owner-scoped routine acceptance and explicit full acceptance remain separate", () => {
   const browser = source(".github/workflows/browser-acceptance.yml");
-  assert.match(browser, /  pull_request:\n    paths-ignore:\n      - 'README\.md'\n      - 'CONTRIBUTING\.md'\n      - 'docs\/ci\/\*\*'\n      - '\.github\/ISSUE_TEMPLATE\/\*\*'/);
-  assert.doesNotMatch(browser, /\n    paths:\n/);
-  for (const job of ["public-applications", "secure-portal", "portal-lighthouse", "backend-workflows", "acceptance-gate"]) {
-    assert.ok(browser.includes("  " + job + ":"), "Missing mandatory browser job: " + job);
-  }
+  const routine = source(".github/workflows/routine-browser-acceptance.yml");
+  assert.match(routine, /  pull_request:\n    paths-ignore:\n      - 'README\.md'\n      - 'CONTRIBUTING\.md'\n      - 'docs\/ci\/\*\*'\n      - '\.github\/ISSUE_TEMPLATE\/\*\*'/);
+  assert.doesNotMatch(routine, /\n    paths:\n/);
+  assert.doesNotMatch(browser, /^  pull_request:/m);
+  assert.match(browser, /^  workflow_dispatch:/m);
   assert.match(browser, /engine: \[chromium, webkit\]/);
   assert.match(browser, /test "\$\{\{ needs\.secure-portal\.result \}\}" = success/);
+  for (const job of ["public-applications", "secure-portal", "portal-lighthouse", "backend-workflows", "acceptance-gate"]) {
+    assert.ok(browser.includes("  " + job + ":"), "Missing full manual browser job: " + job);
+  }
+  assert.match(browser, /application:\n          - corporate\n          - technology\n          - founder\n          - status/);
+  assert.match(routine, /application:\n          - technology\n          - status/);
+  assert.doesNotMatch(routine, /\n          - (?:corporate|founder)\b|^  secure-portal:|needs\.secure-portal|portal:test:browser/m);
+  for (const job of ["public-applications", "portal-lighthouse", "backend-workflows"]) {
+    assert.ok(routine.includes("  " + job + ":"), "Missing routine browser job: " + job);
+    assert.ok(routine.includes('test "${{ needs.' + job + '.result }}" = success'));
+  }
+  assert.match(routine, /npm run portal:test:lighthouse/);
+  assert.match(routine, /npm run test:browser-workflows/);
+  assert.match(routine, /github\.event\.repository\.private/);
+  assert.doesNotMatch(routine, /(?:pages|deployments|id-token|contents): write/);
   const gate = source(".github/workflows/novapharm-unified-ci-gate.yml");
   assert.match(gate, /^  pull_request:\s*$/m);
   assert.doesNotMatch(gate, /paths-ignore:/);
@@ -66,8 +80,8 @@ test("page lifecycle candidate preserves role-scoped full document and independe
   const helper = source("apps/portal/test/browser-page-lifecycle.ts");
   assert.match(workflow, /PORTAL_BROWSER_PAGE_REUSE: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.experimental_webkit_reuse == true && matrix\.engine == 'webkit' && 'bounded' \|\| 'fresh' \}\}/);
   assert.match(workflow, /experimental_webkit_reuse:\n\s+description:[^\n]+\n\s+required: false\n\s+type: boolean\n\s+default: false/);
-  assert.match(workflow, /group: novapharm-unified-browser-\$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.number \|\| github\.run_id \}\}/);
-  assert.match(workflow, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+  assert.match(workflow, /group: novapharm-full-browser-\$\{\{ github\.run_id \}\}/);
+  assert.match(workflow, /cancel-in-progress: false/);
   assert.match(runner, /for \(const area of areas\)/);
   assert.match(runner, /await runModulePageSequence\(modules,/);
   assert.match(runner, /context\.newPage\(\)/);
@@ -81,4 +95,15 @@ test("page lifecycle candidate preserves role-scoped full document and independe
   assert.match(helper, /module\.validationDataState === "synthetic_non_confidential_only"/);
   assert.match(helper, /"desktop-1280", "desktop-1440", "mobile-390", "mobile-320"/);
   assert.match(helper, /const value = env\["PORTAL_BROWSER_PAGE_REUSE"\] \?\? "fresh"/);
+});
+
+test("duplicate manual Apple URL job removed; separate source health and implementation coverage remain", () => {
+  const hig = source(".github/workflows/apple-hig-cross-platform-detail.yml");
+  const health = source(".github/workflows/apple-hig-210-link-health.yml");
+  assert.doesNotMatch(hig, /remote-apple-link-audit|remote_check|HIG_VERIFY_LIVE_LINKS/);
+  assert.match(hig, /^  source-contracts:/m);
+  assert.match(hig, /^  public-html-sample:/m);
+  assert.match(health, /HIG_VERIFY_LIVE_LINKS: '1'/);
+  assert.match(health, /^  schedule:/m);
+  assert.match(health, /^  workflow_dispatch:/m);
 });

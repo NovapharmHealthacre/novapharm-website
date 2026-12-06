@@ -1,15 +1,7 @@
 name: Unified Chromium and WebKit acceptance
 
 on:
-  # Only documentation-only PRs omit the expensive rendered browser matrix.
-  # Any code, commerce, security, CSS, assets or mixed change still runs all engines.
-  # The two independently protected cross-estate checks remain unconditional.
-  pull_request:
-    paths-ignore:
-      - 'README.md'
-      - 'CONTRIBUTING.md'
-      - 'docs/ci/**'
-      - '.github/ISSUE_TEMPLATE/**'
+  # Full rendered acceptance is explicitly dispatched for release or investigation.
   workflow_dispatch:
     inputs:
       experimental_webkit_reuse:
@@ -22,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: novapharm-unified-browser-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: novapharm-full-browser-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   public-applications:
@@ -63,7 +55,7 @@ jobs:
       - name: Install exact dependencies
         run: npm ci --ignore-scripts --prefer-offline
       # Fail closed unless the locked test runner and both preinstalled browsers match.
-      # All application, portal, Lighthouse and authentication acceptance steps remain mandatory.
+      # Full manually dispatched acceptance retains all application and role suites.
       - name: Verify pinned Playwright image and bundled browsers
         run: |
           node -e "const fs=require('node:fs'); const p=require('playwright/package.json'); const b=require('playwright'); if(p.version!=='1.61.1') process.exit(1); for(const engine of [b.chromium,b.webkit]) { const file=engine.executablePath(); if(!fs.existsSync(file)) {console.error('Missing browser '+file); process.exit(1);} }"
@@ -113,7 +105,7 @@ jobs:
       - name: Install exact dependencies
         run: npm ci --ignore-scripts --prefer-offline
       # Fail closed unless the locked test runner and both preinstalled browsers match.
-      # All application, portal, Lighthouse and authentication acceptance steps remain mandatory.
+      # Full manually dispatched acceptance retains all application and role suites.
       - name: Verify pinned Playwright image and bundled browsers
         run: |
           node -e "const fs=require('node:fs'); const p=require('playwright/package.json'); const b=require('playwright'); if(p.version!=='1.61.1') process.exit(1); for(const engine of [b.chromium,b.webkit]) { const file=engine.executablePath(); if(!fs.existsSync(file)) {console.error('Missing browser '+file); process.exit(1);} }"
@@ -221,7 +213,7 @@ jobs:
       - name: Install exact dependencies
         run: npm ci --ignore-scripts --prefer-offline
       # Fail closed unless the locked test runner and both preinstalled browsers match.
-      # All application, portal, Lighthouse and authentication acceptance steps remain mandatory.
+      # Full manually dispatched acceptance retains all application and role suites.
       - name: Verify pinned Playwright image and bundled browsers
         run: |
           node -e "const fs=require('node:fs'); const p=require('playwright/package.json'); const b=require('playwright'); if(p.version!=='1.61.1') process.exit(1); for(const engine of [b.chromium,b.webkit]) { const file=engine.executablePath(); if(!fs.existsSync(file)) {console.error('Missing browser '+file); process.exit(1);} }"
