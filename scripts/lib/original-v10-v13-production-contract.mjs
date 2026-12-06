@@ -170,3 +170,13 @@ export function verifyCommerceHomepageReceipt(html,data,sourceSha,expectedDigest
  verifyOriginalHtml(html,"homepage-v10",sourceSha);
  assert.equal((html.match(/<h1\b[^>]*>/gi)||[]).length,1,"Expected one homepage H1");
 }
+
+ // Scheduled read-only health probes are not publication authorization.
+ // Validate the active canonical design and its source marker without
+ // pretending an observed public marker is an independently approved receipt.
+export function verifyCommerceHomepageLiveStructure(html){
+ const matches=[...html.matchAll(/<meta name="novapharm-source-sha" content="([a-f0-9]{40})">/g)];
+ assert.equal(matches.length,1,"Expected one live source marker");
+ verifyOriginalHtml(html,"homepage-v10",matches[0][1]);
+ assert.equal((html.match(/<h1\b[^>]*>/gi)||[]).length,1,"Expected one homepage H1");
+}

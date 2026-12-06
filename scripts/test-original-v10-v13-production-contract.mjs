@@ -76,7 +76,7 @@ test("NASA source rewrite requires exact complete href and rejects deceptive hos
 });
 
 import {createHash} from "node:crypto";
-import {verifyCommerceHomepageReceipt} from "./lib/original-v10-v13-production-contract.mjs";
+import {verifyCommerceHomepageReceipt,verifyCommerceHomepageLiveStructure} from "./lib/original-v10-v13-production-contract.mjs";
 test("commerce homepage accepts only the exact authorized original V10 receipt in original mode",()=>{
  const html=[
   '<body data-original-design-release="homepage-v10">',
@@ -101,6 +101,10 @@ test("commerce homepage accepts only the exact authorized original V10 receipt i
  };
  const receipt=makeReceipt(html);
  assert.doesNotThrow(()=>verifyCommerceHomepageReceipt(html,receipt,sha,receipt.digest));
+ assert.doesNotThrow(()=>verifyCommerceHomepageLiveStructure(html));
+ assert.throws(()=>verifyCommerceHomepageLiveStructure(html.replace("homepage-v10","legacy")));
+ assert.throws(()=>verifyCommerceHomepageLiveStructure(html.replace(sha,"invalid")));
+ assert.throws(()=>verifyCommerceHomepageLiveStructure(html+"<h1>Duplicate</h1>"));
  assert.throws(()=>verifyCommerceHomepageReceipt(html+" ",receipt,sha,receipt.digest));
  assert.throws(()=>verifyCommerceHomepageReceipt(html,receipt,sha,"e".repeat(64)));
  assert.throws(()=>verifyCommerceHomepageReceipt(html,null,sha,receipt.digest));

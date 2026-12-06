@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { verifyCommerceHomepageReceipt } from "./lib/original-v10-v13-production-contract.mjs";
+import { verifyCommerceHomepageReceipt, verifyCommerceHomepageLiveStructure } from "./lib/original-v10-v13-production-contract.mjs";
 import { validateCommerceSitemap, approvedRetailRoutes } from "./lib/verified-commerce-sitemap.mjs";
 
 const origin="https://novapharmhealthcare.com";
@@ -78,6 +78,10 @@ await Promise.all([
   check("/", "text/html", html=>{
     if(process.env.ORIGINAL_DESIGN==="true"){
       verifyCommerceHomepageReceipt(html,JSON.parse(process.env.ORIGINAL_DESIGN_RECEIPT||"null"),process.env.EXPECTED_SHA,process.env.ORIGINAL_DESIGN_DIGEST);
+      return;
+    }
+    if(process.env.COMMERCE_READ_ONLY_AUDIT==="true" && html.includes('data-original-design-release="homepage-v10"')){
+      verifyCommerceHomepageLiveStructure(html);
       return;
     }
     assert(html.includes('<h1 id="home-title">Medicine. Beyond borders.</h1>') &&
