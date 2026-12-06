@@ -1099,6 +1099,51 @@
       "caption": "Representative storage setting; not verified cold-chain storage, GDP compliance or a NovaPharm facility.",
       "technicalStatus": "source-hash-and-owner-signature-verified",
       "ownerApproval": "signed reviewed replacement; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-05-v100-73bed690d665.webp",
+      "type": "owner-licensed-oncology-editorial-replacement",
+      "source": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+      "licence": "CC BY 2.0; https://creativecommons.org/licenses/by/2.0/; Commons revision 1103648772. ",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1493",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Colourised scanning electron micrograph of a healthy T lymphocyte",
+      "caption": "Representative healthy T lymphocyte; not an engineered cell or treatment outcome.",
+      "technicalStatus": "source-hash-and-owner-signature-verified",
+      "ownerApproval": "signed reviewed replacement; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-06-v100-8e350d91be0e.webp",
+      "type": "owner-licensed-oncology-editorial-replacement",
+      "source": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+      "licence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 884457385. ",
+      "generated": false,
+      "modified": true,
+      "dimensions": "300x300",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Static frame from label-free live-cell microscopy of T-cell and cancer-cell interaction",
+      "caption": "Static frame from experimental live-cell microscopy footage of cytotoxic T cells and cancer cells; not proof of clinical efficacy.",
+      "technicalStatus": "source-hash-and-owner-signature-verified",
+      "ownerApproval": "signed reviewed replacement; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-20-v100-0dbbd4262efd.webp",
+      "type": "owner-licensed-oncology-editorial-replacement",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+      "licence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 865559141. ",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "High-magnification histopathology of colorectal adenocarcinoma",
+      "caption": "Representative colorectal adenocarcinoma histopathology; not a treatment response or a diagnostic result for a specific patient.",
+      "technicalStatus": "source-hash-and-owner-signature-verified",
+      "ownerApproval": "signed reviewed replacement; production acceptance separate"
     }
   ],
   "missingApprovedAssets": [
