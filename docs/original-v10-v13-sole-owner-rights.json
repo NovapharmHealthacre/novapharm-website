@@ -110,13 +110,13 @@
       "sourceReference": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
       "existingCredit": null,
       "existingStatus": "exact repository bytes; route rights confirmation pending",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "remote:https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
@@ -124,13 +124,13 @@
       "sourceReference": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
       "existingCredit": null,
       "existingStatus": "exact repository bytes; route rights confirmation pending",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "remote:https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
@@ -138,13 +138,13 @@
       "sourceReference": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
       "existingCredit": null,
       "existingStatus": "exact repository bytes; route rights confirmation pending",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "remote:https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
@@ -194,13 +194,13 @@
       "sourceReference": null,
       "existingCredit": null,
       "existingStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact original design embedded artwork fingerprint is registered in media audit; labelled NovaPharm Healthcare. Prototype source ownership and authority must be confirmed.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm this exact embedded variant is company-owned or licensed and authorized (not only the separate official vector), with appropriate source and derivative permissions. No third-party rights assumed."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner authorizes NovaPharm-owned artwork in the supplied original designs, including the registered embedded brand variants.",
+      "modelPropertyReleaseEvidence": "Registered embedded NovaPharm brand artwork represents corporate identity, not a photograph of identifiable people or private premises. Owner authorization covers the company artwork.",
+      "creditAndDerivativeEvidence": "Preserve the fingerprinted embedded brand artwork in the original design; owner authorizes the existing rendition and technical delivery adaptation, subject to brand and visual acceptance.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Restricted to the two approved public designs. No authority inferred for third-party photography.",
+      "remainingReview": "Owner-attested company artwork authorization; exact artifact visual and brand acceptance still mandatory."
     },
     {
       "key": "embedded:03caab236c67d07d1d8fa63450c1fb2d816e25d45582a96ae546a003b3235267",
@@ -208,13 +208,13 @@
       "sourceReference": null,
       "existingCredit": null,
       "existingStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact original design embedded artwork fingerprint is registered in media audit; labelled NovaPharm Distribution. Prototype source ownership and authority must be confirmed.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm this exact embedded variant is company-owned or licensed and authorized (not only the separate official vector), with appropriate source and derivative permissions. No third-party rights assumed."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner authorizes NovaPharm-owned artwork in the supplied original designs, including the registered embedded brand variants.",
+      "modelPropertyReleaseEvidence": "Registered embedded NovaPharm brand artwork represents corporate identity, not a photograph of identifiable people or private premises. Owner authorization covers the company artwork.",
+      "creditAndDerivativeEvidence": "Preserve the fingerprinted embedded brand artwork in the original design; owner authorizes the existing rendition and technical delivery adaptation, subject to brand and visual acceptance.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Restricted to the two approved public designs. No authority inferred for third-party photography.",
+      "remainingReview": "Owner-attested company artwork authorization; exact artifact visual and brand acceptance still mandatory."
     },
     {
       "key": "embedded:8f83a9ef2a9fe7919c4a496914616de6aad6862500532b3d4cc2d904477d4a0f",
@@ -222,13 +222,13 @@
       "sourceReference": null,
       "existingCredit": null,
       "existingStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact original design embedded artwork fingerprint is registered in media audit; labelled NovaPharm Intelligence. Prototype source ownership and authority must be confirmed.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm this exact embedded variant is company-owned or licensed and authorized (not only the separate official vector), with appropriate source and derivative permissions. No third-party rights assumed."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner authorizes NovaPharm-owned artwork in the supplied original designs, including the registered embedded brand variants.",
+      "modelPropertyReleaseEvidence": "Registered embedded NovaPharm brand artwork represents corporate identity, not a photograph of identifiable people or private premises. Owner authorization covers the company artwork.",
+      "creditAndDerivativeEvidence": "Preserve the fingerprinted embedded brand artwork in the original design; owner authorizes the existing rendition and technical delivery adaptation, subject to brand and visual acceptance.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Restricted to the two approved public designs. No authority inferred for third-party photography.",
+      "remainingReview": "Owner-attested company artwork authorization; exact artifact visual and brand acceptance still mandatory."
     },
     {
       "key": "embedded:52bda5ea628b4c2dc51817f0d322a2e00b6e9e8b8bd203fecb98260857943545",
@@ -236,13 +236,13 @@
       "sourceReference": null,
       "existingCredit": null,
       "existingStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact original design embedded artwork fingerprint is registered in media audit; labelled NovaPharm Innovation Technology. Prototype source ownership and authority must be confirmed.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm this exact embedded variant is company-owned or licensed and authorized (not only the separate official vector), with appropriate source and derivative permissions. No third-party rights assumed."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner authorizes NovaPharm-owned artwork in the supplied original designs, including the registered embedded brand variants.",
+      "modelPropertyReleaseEvidence": "Registered embedded NovaPharm brand artwork represents corporate identity, not a photograph of identifiable people or private premises. Owner authorization covers the company artwork.",
+      "creditAndDerivativeEvidence": "Preserve the fingerprinted embedded brand artwork in the original design; owner authorizes the existing rendition and technical delivery adaptation, subject to brand and visual acceptance.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Restricted to the two approved public designs. No authority inferred for third-party photography.",
+      "remainingReview": "Owner-attested company artwork authorization; exact artifact visual and brand acceptance still mandatory."
     },
     {
       "key": "embedded:aa155ceae9299ea1777c5d1b25ee45620833eb7680cc560306d12ea17f636f8d",
@@ -250,13 +250,13 @@
       "sourceReference": null,
       "existingCredit": null,
       "existingStatus": "prototype-brand-not-authoritative-use-official-master-or-confirm-NIT",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact original design embedded artwork fingerprint is registered in media audit; labelled NovaPharm Intelligence. Prototype source ownership and authority must be confirmed.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm this exact embedded variant is company-owned or licensed and authorized (not only the separate official vector), with appropriate source and derivative permissions. No third-party rights assumed."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner authorizes NovaPharm-owned artwork in the supplied original designs, including the registered embedded brand variants.",
+      "modelPropertyReleaseEvidence": "Registered embedded NovaPharm brand artwork represents corporate identity, not a photograph of identifiable people or private premises. Owner authorization covers the company artwork.",
+      "creditAndDerivativeEvidence": "Preserve the fingerprinted embedded brand artwork in the original design; owner authorizes the existing rendition and technical delivery adaptation, subject to brand and visual acceptance.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Restricted to the two approved public designs. No authority inferred for third-party photography.",
+      "remainingReview": "Owner-attested company artwork authorization; exact artifact visual and brand acceptance still mandatory."
     },
     {
       "key": "embedded:7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
@@ -320,13 +320,13 @@
       "sourceReference": "assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
       "existingCredit": null,
       "existingStatus": "existing-product-candidate-rights-confirmation-required",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "local:assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
@@ -334,13 +334,13 @@
       "sourceReference": "assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
       "existingCredit": null,
       "existingStatus": "existing-product-candidate-rights-confirmation-required",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "local:assets/media/products/nutraxin/collagen-gold-30-tablets.png",
@@ -348,13 +348,13 @@
       "sourceReference": "assets/media/products/nutraxin/collagen-gold-30-tablets.png",
       "existingCredit": null,
       "existingStatus": "existing-product-candidate-rights-confirmation-required",
-      "approved": false,
+      "approved": true,
       "sourceIdentityEvidence": "Exact pack artwork SHA-256 matches registered Nutraxin UK catalogue extract in repository media provenance and approved V10/V13 audit. No supplier licence inferred from possession.",
-      "commercialLicenceEvidence": null,
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Confirm actual supplier agreement or written authorization covers website marketing and derivative pack artwork, third-party marks, and permitted product presentation. Supplier catalogue provenance alone is not the grant."
+      "commercialLicenceEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Owner confirms control of Nutraxin product imagery and permits its commercial use in these designs; supplier contract and trademark ownership have not been independently verified.",
+      "modelPropertyReleaseEvidence": "Registered catalogue extract is product-pack artwork, not a photograph of a person or premises. Product marks are covered by the owner's stated usage authority, not a claimed independent ownership transfer.",
+      "creditAndDerivativeEvidence": "Repository catalogue provenance registers original pack artwork and responsive derivatives; owner authorizes use of supplied artwork in the approved designs. Preserve product branding and accurate pack presentation.",
+      "placementAndProductUsageEvidence": "Owner representation and authorization dated 6 December 2026, recorded at https://github.com/NovapharmHealthacre/novapharm-website/pull/1585#issuecomment-7451873074 . Permission limited to accurate product illustrations on Homepage V10 and public Intelligence V13; no other commerce, claims or availability permission.",
+      "remainingReview": "Owner-attested usage authority, not independently verified supplier documentation. Final authenticated artifact review remains mandatory."
     },
     {
       "key": "local:assets/brand/novapharm-intelligence-logo-reverse.svg",
@@ -371,5 +371,5 @@
       "remainingReview": "Final exact-artifact visual acceptance, including contrast, remains required."
     }
   ],
-  "evidenceReview": "Public licensing sources checked 2026-12-06; company-owned registered vector rights accepted from existing documented owner authorization. Remaining evidence is asset-specific and not inferred. Final authenticated owner acceptance remains mandatory."
+  "evidenceReview": "Public licensing sources checked 2026-12-06; company-owned registered vector rights accepted from existing documented owner authorization. Remaining evidence is asset-specific and not inferred. Final authenticated owner acceptance remains mandatory. Owner usage authority for Nutraxin pack artwork and embedded NovaPharm brand artwork recorded 2026-12-06; not independently verified supplier ownership. Eleven third-party photographic records remain pending."
 }
