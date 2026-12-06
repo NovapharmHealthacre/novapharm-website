@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - scripts/verify-restored-commerce-392-live.mjs
+      - scripts/lib/original-v10-v13-production-contract.mjs
+      - scripts/test-original-v10-v13-production-contract.mjs
       - scripts/lib/verified-commerce-sitemap.mjs
       - scripts/test-verified-commerce-sitemap.mjs
       - assets/data/nutraxin-uk-category-intents.json
@@ -43,6 +45,8 @@ jobs:
       - name: Prove exact public sitemap canonical route set
         run: node --test scripts/test-verified-commerce-sitemap.mjs
       - name: Independently verify live Commerce HTML, 392 catalogue records, status boundary and assets
+        env:
+          COMMERCE_READ_ONLY_AUDIT: "true"
         run: node scripts/verify-restored-commerce-392-live.mjs
       - name: Preserve sanitized production verification report
         if: always()
