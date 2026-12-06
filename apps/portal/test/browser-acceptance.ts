@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
-import { type Browser, type BrowserContext, type BrowserType, chromium, type ConsoleMessage, type Page, type Response, webkit } from "playwright";
+import { type Browser, type BrowserContext, type BrowserType, type ConsoleMessage, chromium, type Page, type Response, webkit } from "playwright";
 import { createOperationProfile, verifyNavigationSnapshot } from "./browser-operation-profile";
 import { canReuseModulePage, pageReuseMode, runModulePageSequence } from "./browser-page-lifecycle";
 import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
