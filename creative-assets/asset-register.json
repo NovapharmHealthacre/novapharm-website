@@ -829,6 +829,21 @@
       "caption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
       "technicalStatus": "source-verified-owner-editorial-candidate",
       "ownerApproval": "signed owner editorial media decision; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+      "type": "oncology-photographic-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+      "licence": "Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Gloved hands holding covered research culture plates",
+      "caption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "ownerApproval": "signed owner editorial media decision; production acceptance separate"
     }
   ],
   "missingApprovedAssets": [

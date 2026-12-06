@@ -867,7 +867,44 @@
             "sha256": "9be9c71678ca4aa4caeb3200b4d6150aece25f084f8d43867275a32417b9b78b"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+          "gitBlob": "00d67da283e948795219140b0aa4f737c2399941",
+          "sha256": "a9b3ad2e34f3c262024ceafd1965faf57dbb8b372bc4e3fb4cb421530b8be9c9",
+          "bytes": 343300,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+          "credit": "Linda Bartlett / National Cancer Institute",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331.",
+          "proposedAlt": "Gloved hands holding covered research culture plates",
+          "proposedCaption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Monoclonal_antibodies_%285%29.jpg",
+          "originalSha256": "6079b7cc017fadb67099d8a7bfcbb85e1134412a161f52ef00cdda9000dc5d76"
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+        "sha256": "a9b3ad2e34f3c262024ceafd1965faf57dbb8b372bc4e3fb4cb421530b8be9c9",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: Culture plates and gloved hands, no identifiable individual or visible branding; no facility or endorsement claim.. Exact source SHA256 6079b7cc017fadb67099d8a7bfcbb85e1134412a161f52ef00cdda9000dc5d76, derivative MAE 1.961, RMSE 3.169. Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331..",
+        "credit": "Linda Bartlett / National Cancer Institute",
+        "alt": "Gloved hands holding covered research culture plates",
+        "caption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:42:11.327Z",
+        "signature": "onPfg/AJh5COn1BCk7dcN9u0sV1oz7HoMWQVvZUnU8r/XuoKbu/8PQ+kCnFE2j9a33RerEu8RfCpixOHrCLmDw=="
       }
     },
     {

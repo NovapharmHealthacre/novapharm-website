@@ -10,12 +10,12 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1354,
+    "trackedAssetCount": 1355,
     "byClassification": {
-      "KEEP": 1354
+      "KEEP": 1355
     },
     "byProvenanceStatus": {
-      "registered": 1154,
+      "registered": 1155,
       "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
@@ -16242,6 +16242,44 @@
       "lcpRelevance": false,
       "usageCount": 2,
       "referenceCount": 2,
+      "usageFiles": [
+        "creative-assets/asset-register.json",
+        "src/content/oncology-v3/media-register.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
+      "path": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+      "canonicalDeliveryPath": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+      "format": "webp",
+      "bytes": 343300,
+      "width": 1920,
+      "height": 1280,
+      "aspectRatio": 1.5,
+      "sha256": "a9b3ad2e34f3c262024ceafd1965faf57dbb8b372bc4e3fb4cb421530b8be9c9",
+      "perceptualHash": "37774783571e1e82",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+      "licence": "Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331.",
+      "reviewStatus": "signed owner editorial media decision; production acceptance separate",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "provenanceRecord": null,
+      "semanticPurpose": "oncology-photographic-review-candidate",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": "Gloved hands holding covered research culture plates",
+      "registeredCaption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 2,
+      "referenceCount": 3,
       "usageFiles": [
         "creative-assets/asset-register.json",
         "src/content/oncology-v3/media-register.json"
