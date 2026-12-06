@@ -92,6 +92,11 @@ export function compileOncologyV3(root,{preview=false}={}){
  js=js.replace("Source: IARC / ACS, GLOBOCAN 2024 (2026 publication).",'Source: IARC / ACS, GLOBOCAN 2024 (2026 publication), <a href="https://doi.org/10.3322/caac.70090">peer-reviewed paper</a>.');
  js=js.replace("const $=s=>document.querySelector(s);","const $=s=>root.querySelector(s);").replaceAll("document.querySelectorAll(","root.querySelectorAll(").replace("root.querySelectorAll('main img')","root.querySelectorAll('img')");
  js=js.replace("im.src=b.querySelector('img').src;","const url=b.querySelector('img').getAttribute('src');if(url){im.src=url;}else{im.removeAttribute('src');im.hidden=true;}");
+ // WebKit can defer or omit native Escape dismissal depending on focus.
+ // Handle Escape within this dialog only; preserve the native close event and focus restoration.
+ const detailClose="dialog.addEventListener('close',()=>lastButton?.focus());";
+ assert.ok(js.includes(detailClose),"Expected archived dialog close handler");
+ js=js.replace(detailClose,"dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open){e.preventDefault();dialog.close();}});"+detailClose);
  // Convert the three controlled analytical bar widths to predeclared CSS classes.
  const expr="$"+"{";
  js=js.replace('class="bar" style="width:'+expr+'v/max*100}%"','class="bar v3w'+expr+'Math.round(v/max*1000)}"')
