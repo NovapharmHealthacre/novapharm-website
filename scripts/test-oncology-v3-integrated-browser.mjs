@@ -9,6 +9,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    page.on("request",r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith("http://127.0.0.1:4310/"))external.push(r.url());});
    await page.goto("http://127.0.0.1:4310/artifacts/oncology-v3/integrated.html");
    const root=page.locator(".npoc-v3");await root.waitFor();
+   assert.equal(await root.locator("#intelligence .intro h2").evaluate(e=>getComputedStyle(e).color),"rgb(255, 255, 255)");
    assert.equal(await root.locator("[data-group]").count(),28);
    for(const id of ["top","oncology-focus","scope-boundary","approach","evidence","programmes","governance","oncology-faqs","oncology-enquiry","continuity-architecture","product-readiness","formulation-navigator"]){
     assert.equal(await root.locator('[id="'+id+'"]').count(),1,"Missing or duplicate fragment: "+id);

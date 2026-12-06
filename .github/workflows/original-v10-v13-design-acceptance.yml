@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/build-original-v10-v13-candidate.mjs'
+      - 'scripts/lib/editorial-accessibility.mjs'
       - 'scripts/test-original-v10-v13-browser.mjs'
       - 'scripts/lib/original-v10-v13-photo-delivery.mjs'
       - 'scripts/compose-original-v10-v13-staging-review.mjs'
@@ -25,6 +26,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/build-original-v10-v13-candidate.mjs'
+      - 'scripts/lib/editorial-accessibility.mjs'
+      - 'scripts/test-original-v10-v13-staged-review.mjs'
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'

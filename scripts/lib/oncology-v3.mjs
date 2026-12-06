@@ -2,6 +2,7 @@ import {readFileSync,existsSync,mkdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {resolve,dirname} from "node:path";
 import assert from "node:assert/strict";
+import {oncologyResearchContrast} from "./editorial-accessibility.mjs";
 import {approvedOncologyMedia,readOwnerMediaPolicy} from "./oncology-media-approval.mjs";
 import { oncologyContent } from "../../src/content/oncology-content.mjs";
 const read=(root,p)=>readFileSync(resolve(root,p),"utf8");
@@ -82,7 +83,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  css+="\n"+[...styles].map(([v,k])=>'[data-v3-style="'+k+'"]{'+v+'}').join("\n");
  css+="\n.v3-anchor{display:block;position:absolute;width:0;height:0;scroll-margin-top:90px}.v3-faq summary{cursor:pointer;padding:16px 0;border-bottom:1px solid #DEDCD5;font-weight:600}.v3-faq details p{max-width:840px}[hidden]{display:none!important}.visual img:not([src]),.cinema>img:not([src]),.hero>img:not([src]),.closing>img:not([src]),.purpose-photo img:not([src]){display:none}.hero:has(>img:not([src])),.closing:has(>img:not([src])){min-height:520px}.cinema:has(>img:not([src])){min-height:420px}.purpose-photo:has(img:not([src])){min-height:220px;background:#F8F7F3}.bar,.scenario-track i{width:0}.scenario-track i{background:#16758a}.scenario-track i.crimson{background:#9d1b32}";
  for(let n=0;n<=1000;n++)css+=".v3w"+n+"{width:"+(n/10)+"%!important}";
- css="@scope (.npoc-v3) {\n"+css+"\n}\n";
+ css="@scope (.npoc-v3) {\n"+css+"\n"+oncologyResearchContrast+"\n}\n";
  let js=extractApprovedReviewScript(source);
  // The primary peer-reviewed GLOBOCAN 2024 paper reports 4.7% for stomach
  // cancer incidence; the IARC news summary reports 4.8%. Preserve the

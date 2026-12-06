@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { unstampedReviewedContactHtml } from "./lib/reviewed-contact-provenance.mjs";
 
@@ -61,8 +61,20 @@ if (requireReviewedDesign) await check("Approved Contact visual identity and fai
   const link='href="/assets/css/novapharm-unified-20261107.css"';
   insist(page.includes(link) && page.indexOf(link)<page.indexOf("<style>"),"Shared CSS not present ahead of scoped Contact styles");
   const published=unstampedReviewedContactHtml(page);
-  insist(reviewedGitBlob(published.unstampedHtml)===reviewedBlobs.html,
-    "Live Contact HTML differs from reviewed release after exact provenance stamp removal");
+  const template=readFileSync(new URL("../src/content/contact-managed-release.html",import.meta.url),"utf8");
+  insist(reviewedGitBlob(template)===reviewedBlobs.html,"Local managed Contact template is not the reviewed Git blob");
+  if (published.unstampedHtml!==template) {
+    // The publisher composes exactly the reviewed template and the current
+    // public corporate chrome. Check all remaining bytes, including the form
+    // and layout, without treating the shared header/footer as template bytes.
+    insist(process.env.NOVAPHARM_CONTACT_RELEASE_ACCEPTED!=="yes","Read-only Contact verification cannot activate a release");
+    const {composeManagedContactChrome}=await import("./activate-contact-intake.mjs");
+    const {verifyPublishedHtml}=await import("./verify-public-brand-source-live.mjs");
+    const issues=verifyPublishedHtml(page,"/contact/",published.sourceSha);
+    insist(issues.length===0,"Managed Contact published contract: "+issues.join("; "));
+    insist(published.unstampedHtml===composeManagedContactChrome(template,published.unstampedHtml),
+      "Live Contact HTML differs from reviewed release after exact provenance stamp removal and approved chrome composition");
+  }
   const css=await read(website,"/assets/css/novapharm-unified-20261107.css","text/css");
   insist(css.includes(".site-header") || css.includes(".nav"),"Reviewed Contact shared CSS missing expected layout rules");
   insist(reviewedGitBlob(css)===reviewedBlobs.stylesheet,"Live Contact CSS differs from reviewed release");

@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from "node:fs";
 import {resolve,dirname,join} from "node:path";
 import {tmpdir} from "node:os";
 import {pathToFileURL} from "node:url";
+import {homeResearchContrast,intelligenceResearchContrast,intelligenceTableKeyboard,labelIntelligenceResearchTables} from "./lib/editorial-accessibility.mjs";
 const root=resolve(new URL("..",import.meta.url).pathname);
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const manifest=JSON.parse(readFileSync(join(root,"src/content/approved-v10-v13.json"),"utf8"));
@@ -95,7 +96,12 @@ export function buildOriginalDesignCandidate(output){
    files.push({url,path,status,sha256:hash});
    return 'src="'+path+'"';
   }));
-  const css=styles[0]+"\n"+[...inline].map(([k,v])=>'[data-original-style="'+k+'"]{'+v+'}').join("\n")+'\n[data-original-series-colour]{font-size:11px}[data-original-series-colour="#2546d8"]{color:#2546d8}[data-original-series-colour="#d51c2f"]{color:#d51c2f}[data-original-series-colour="#008c83"]{color:#008c83}';
+  const isHome=route.id==="homepage-v10";
+  const css=styles[0]+"\n"+[...inline].map(([k,v])=>'[data-original-style="'+k+'"]{'+v+'}').join("\n")+'\n[data-original-series-colour]{font-size:11px}[data-original-series-colour="#2546d8"]{color:#2546d8}[data-original-series-colour="#d51c2f"]{color:#d51c2f}[data-original-series-colour="#008c83"]{color:#008c83}'+"\n"+(isHome?homeResearchContrast:intelligenceResearchContrast);
+  if(!isHome){
+   html=labelIntelligenceResearchTables(html);
+   scripts[scripts.length-1]+=intelligenceTableKeyboard;
+  }
   writeFileSync(join(mediaRoot,route.id+".css"),css);
   scripts.forEach((js,i)=>writeFileSync(join(mediaRoot,route.id+"-"+(i+1)+".js"),js));
   writeFileSync(join(mediaRoot,route.id+"-media.js"),'for(const i of document.querySelectorAll("[data-original-offline]")){const fallback=()=>{i.hidden=true;i.parentElement.classList.add("offline12")};i.addEventListener("error",fallback,{once:true});if(i.complete&&!i.naturalWidth)fallback();}');
