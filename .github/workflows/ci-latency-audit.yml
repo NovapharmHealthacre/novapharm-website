@@ -47,6 +47,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CI_AUDIT_LIMIT: ${{ inputs.sample_runs || '25' }}
         run: node scripts/ci/ci-latency-audit.mjs
+      - name: Inventory workflow definitions and repeated command candidates
+        run: node scripts/ci/audit-workflow-inventory.mjs
       - name: Preserve short diagnostic evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

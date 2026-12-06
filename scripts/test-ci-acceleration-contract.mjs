@@ -6,6 +6,7 @@ import "./test-portal-ci-build-reuse.mjs";
 import "./test-parallel-app-checks.mjs";
 import "./test-react-singleton-ci.mjs";
 import "./test-ci-targeted-browser-monitoring.mjs";
+import "./test-ci-v4-inventory.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const file = path => readFileSync(new URL(path, "file://" + root), "utf8");
