@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {verifySoleOwner} from "./original-v10-v13-sole-owner-contract.mjs";
 import {createHash} from "node:crypto";
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
@@ -100,6 +101,13 @@ export function verifyAuthority(sourceSha,digest){
  const pr=gh("repos/"+repo+"/pulls/"+number);
  const comments=gh("repos/"+repo+"/issues/"+number+"/comments?per_page=100");
  assert.ok(Array.isArray(comments)&&comments.length<100,"Approval comment set incomplete");
+ const soleOwner=env.ORIGINAL_DESIGN_SOLE_OWNER||"false";
+ assert.ok(["false","true"].includes(soleOwner));
+ if(soleOwner==="true"){
+  const approval=verifySoleOwner({gh,pr,comments,repo,sourceSha,digest,actor:env.GITHUB_ACTOR,triggeringActor:env.GITHUB_TRIGGERING_ACTOR});
+  console.log("Scoped sole-owner exact-artifact authorization verified:",JSON.stringify(approval));
+  return;
+ }
  const expected=approvalBodies(sourceSha,digest),permissions={};
  for(const c of comments.filter(c=>expected.includes(c.body?.trim())&&c.user?.type==="User"&&/^[a-z\d][a-z\d-]{0,38}$/i.test(c.user.login))) permissions[c.user.login]=gh("repos/"+repo+"/collaborators/"+c.user.login+"/permission").permission;
  const reviewers=evaluateIndependentApprovals({pr,comments,permissions,actor:env.GITHUB_ACTOR,owner:repo.split("/")[0],sourceSha,digest});
@@ -134,4 +142,12 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   }
   console.log("Exact original-design canonical and delivery bytes verified live");
  }else throw Error("Explicit authority or artifact mode required");
+}
+
+
+ // Match only the complete quoted href attribute, never a URL substring.
+export function rewriteOriginalEarthSourceLink(html){
+ const exact=/(\s)href="https:\/\/visibleearth\.nasa\.gov\/collection\/1484\/blue-marble"/g;
+ assert.ok([...html.matchAll(exact)].length>0,"Expected exact NASA map source href");
+ return html.replace(exact,'$1href="https://svs.gsfc.nasa.gov/2915/"');
 }

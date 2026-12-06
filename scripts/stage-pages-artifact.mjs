@@ -153,7 +153,8 @@ const forbiddenPublicMarkers = [
 ];
 
 const oncologyReviewPaths = oncologyReviewMediaExclusions(
-  JSON.parse(readFileSync(join(root, "src/content/oncology-v3/media-register.json"), "utf8"))
+  JSON.parse(readFileSync(join(root, "src/content/oncology-v3/media-register.json"), "utf8")),
+  readdirSync(join(root, "assets/media/oncology"))
 );
 
 function copyDirectory(source, destination) {

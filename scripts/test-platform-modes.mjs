@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { platformModes, getPlatformCapabilities, resolvePlatformMode } from "../src/core/platform-mode.mjs";
 
@@ -78,7 +78,12 @@ try {
     assert.equal(existsSync(`${output}/admin`), false);
     assert.equal(existsSync(`${output}/employee`), false);
     const oncologyRegister = JSON.parse(read("src/content/oncology-v3/media-register.json"));
-    for (const source of oncologyReviewMediaExclusions(oncologyRegister)) {
+    const reviewOnly = oncologyReviewMediaExclusions(oncologyRegister, readdirSync("assets/media/oncology"));
+    for (const retired of [
+      "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
+      "assets/media/oncology/slot-25-cancer-cells-candidate.webp"
+    ]) assert.ok(reviewOnly.has(retired), "Superseded Oncology file must remain review-only");
+    for (const source of reviewOnly) {
       assert.equal(existsSync(source), true, "Keep the source file in the checkout for independent review");
       assert.equal(existsSync(`${output}/${source}`), false, "Review-only Oncology photo must not enter the public artifact");
     }
