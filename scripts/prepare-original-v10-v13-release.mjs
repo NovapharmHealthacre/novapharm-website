@@ -4,6 +4,7 @@ import {readFile,writeFile,cp,mkdir,mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve,dirname} from "node:path";
 import {composeOriginalDesignStagingReview} from "./compose-original-v10-v13-staging-review.mjs";
+import {prepareSharedChrome,applySharedChrome} from "./lib/original-v10-v13-shared-chrome.mjs";
 import {paths,convertReview,verifyAuthority,receipt,rewriteOriginalEarthSourceLink} from "./lib/original-v10-v13-production-contract.mjs";
 const sha256=b=>createHash("sha256").update(b).digest("hex");
 const [mode,folder,sha]=process.argv.slice(2);
@@ -20,6 +21,7 @@ try{
   await cp(join(target,p),join(scratch,p),{force:false,errorOnExist:true});
  }
  await composeOriginalDesignStagingReview(scratch,sha);
+ const sharedChrome=await prepareSharedChrome(target,scratch);
  // Final scoped privacy-delivery overlay; original HTML and photo masters stay immutable.
  const rights=JSON.parse(await readFile("docs/original-v10-v13-sole-owner-rights.json","utf8"));
  const correction=JSON.parse(await readFile("src/content/original-v10-v13-privacy-delivery.json","utf8"));
@@ -107,6 +109,7 @@ try{
     .replace("connect-src 'none'","connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com")
     .replace("img-src 'self' data:","img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com");
   }
+  html=await applySharedChrome(html,i===0?"homepage-v10":"intelligence-v13",scratch,sharedChrome);
   assert.ok(Buffer.byteLength(html)<1600000,"Original page exceeds existing live response budget");
   await writeFile(file,html);
  }
