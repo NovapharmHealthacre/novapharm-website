@@ -21,6 +21,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     await card.click();await root.locator("dialog[open]").waitFor();
     assert.ok(await root.locator("#detailTitle").textContent());
     await page.keyboard.press("Escape");
+    await root.locator("dialog[open]").waitFor({state:"hidden"});
     assert.equal(await root.locator("dialog[open]").count(),0);
    }
    for(const stage of await root.locator("[data-stage]").all()){await stage.click();assert.equal(await stage.getAttribute("aria-pressed"),"true");}
