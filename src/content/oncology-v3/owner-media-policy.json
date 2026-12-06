@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "scope": "oncology-v3-public-editorial-media",
+  "enabled": false,
+  "owner": null,
+  "publicKeyPem": null,
+  "note": "Provision the verified owner's Ed25519 public key through reviewed governance before enabling. No current rights or release acceptance inferred."
+}
