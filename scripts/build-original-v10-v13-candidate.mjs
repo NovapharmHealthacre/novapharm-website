@@ -14,7 +14,30 @@ const routes=[
  {id:"intelligence-v13",file:"technology/index.html",className:"techhero",oldHero:"hero-sequence",sections:11}
 ];
 const stylesheet=':root{--container:1200px;--text:#0b0b0e;--surface:#fff}.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;color:#0b0b0e;border-top:1px solid #dedcd5;padding:20px;box-shadow:0 -8px 25px #0002}.cookie-banner-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}.cookie-banner h2,.cookie-dialog h2{font-size:24px;letter-spacing:normal}.cookie-banner p{font-size:14px}.cookie-actions,.cookie-dialog-actions{display:flex;flex-wrap:wrap;gap:8px}.cookie-banner button,.cookie-dialog button,[data-original-services] button{padding:10px 14px;min-height:44px;border:1px solid #0b0b0e;background:#fff;color:#0b0b0e}.cookie-dialog{max-width:min(680px,calc(100% - 24px));max-height:86vh;overflow:auto;background:#fff;color:#0b0b0e;border:1px solid #dedcd5;padding:24px}.cookie-dialog::backdrop{background:#0008}.cookie-dialog-heading{display:flex;justify-content:space-between;gap:16px}.cookie-preferences fieldset label{display:flex;justify-content:space-between;padding:12px;gap:12px}.cookie-preferences small{display:block}.cookie-dialog-actions{margin-block:14px}[data-original-services]{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px var(--pad);font-size:12px;border-top:1px solid #dedcd5;background:white;color:#0b0b0e}@media(max-width:760px){.cookie-banner-inner{grid-template-columns:1fr}}';
-const services='<nav data-original-services aria-label="Existing secure services"><a href="/products/">Shop</a><a href="/products/nutraxin/bag/">Bag &amp; checkout</a><a href="/products/nutraxin/account/">My account</a><a href="/products/track/">Track an order</a><a href="https://intelligence.novapharmhealthcare.com/">Medicines Terminal sign-in</a><a href="https://portal.novapharmhealthcare.com/">Secure Portal</a><a href="/legal/privacy/">Privacy</a><a href="/legal/cookies/">Cookie notice</a><button type="button" data-cookie-settings>Cookie settings</button></nav>';
+const governedServiceLinks=[
+ ["/products/","Shop"],
+ ["/products/nutraxin/bag/","Bag &amp; checkout"],
+ ["/products/nutraxin/account/","My account"],
+ ["/products/track/","Track an order"],
+ ["/account-application/","Open a business account"],
+ ["https://intelligence.novapharmhealthcare.com/","Medicines Terminal sign-in"],
+ ["https://portal.novapharmhealthcare.com/","Secure Portal"],
+ ["/legal/privacy/","Privacy"],
+ ["/legal/cookies/","Cookie notice"]
+];
+export function renderOriginalServiceHandoffs(canonical){
+ const published=new Set(
+  [...canonical.matchAll(/<a\b[^>]*>/gi)]
+   .map(([tag])=>tag.match(/\shref\s*=\s*(?:"([^"]+)"|'([^']+)')/i))
+   .filter(Boolean)
+   .map(([,double,single])=>dec(double??single))
+ );
+ const links=governedServiceLinks.map(([href,label])=>{
+  assert.ok(published.has(href),"Canonical public service handoff missing: "+href);
+  return '<a href="'+esc(href)+'">'+label+'</a>';
+ });
+ return '<nav data-original-services aria-label="Existing secure services">'+links.join("")+'<button type="button" data-cookie-settings>Cookie settings</button></nav>';
+}
 // Keep payment and identity authority with existing canonical links. These
 // are explicit user navigations, never form submissions or entitlement grants.
 function canonicalPlanHandoffs(prior){
@@ -109,7 +132,7 @@ export function buildOriginalDesignCandidate(output){
   // local demonstration; existing customer sign-in and checkout remain links.
   const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
   html=html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="'+esc(csp)+'">'+metadata+'<link rel="stylesheet" href="/assets/original-design/'+route.id+'.css"><link rel="stylesheet" href="/assets/original-design/services.css"></head>');
-  html=html.replace("</body>",(route.id==="intelligence-v13"?canonicalPlanHandoffs(prior):"")+services+'<script src="/assets/original-design/'+route.id+'-media.js" defer></script><script type="module" src="/assets/js/cookie-consent.js"></script></body>');
+  html=html.replace("</body>",(route.id==="intelligence-v13"?canonicalPlanHandoffs(prior):"")+renderOriginalServiceHandoffs(prior)+'<script src="/assets/original-design/'+route.id+'-media.js" defer></script><script type="module" src="/assets/js/cookie-consent.js"></script></body>');
   assert.ok(!html.includes(route.oldHero),"Obsolete hero must never enter original design candidate");
   const sectionCount=(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1].match(/<section\b/g)||[]).length;
   // The original also contains nested sections: compare the entire source count.
