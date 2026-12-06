@@ -258,6 +258,7 @@
   "criticalWorkflows": [
     "audit-restored-public-routes.yml",
     "browser-acceptance.yml",
+    "routine-browser-acceptance.yml",
     "ci.yml",
     "codeql.yml",
     "intelligence-owner-production-constraints.yml",
