@@ -1,3 +1,4 @@
+import "./test-oncology-v100-replacements.mjs";
 import "./test-oncology-v3-owner-media.mjs";
 import assert from "node:assert/strict";
 import {writeFileSync,mkdirSync} from "node:fs";

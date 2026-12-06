@@ -21,7 +21,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     await card.click();await root.locator("dialog[open]").waitFor();
     assert.ok(await root.locator("#detailTitle").textContent());
     await page.keyboard.press("Escape");
-    assert.equal(await root.locator("dialog[open]").count(),0);
+    await root.locator("dialog[open]").waitFor({state:"hidden",timeout:5000});
+    assert.equal(await root.locator("dialog[open]").count(),0, name+" "+viewport.width+" Escape dismissal");
+    await page.waitForFunction(button=>document.activeElement===button,await card.elementHandle(),{timeout:5000});
    }
    for(const stage of await root.locator("[data-stage]").all()){await stage.click();assert.equal(await stage.getAttribute("aria-pressed"),"true");}
    for(const tab of await root.locator("[data-tab]").all()){await tab.click();assert.equal(await tab.getAttribute("aria-selected"),"true");}

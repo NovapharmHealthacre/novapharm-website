@@ -46,9 +46,14 @@ export function compileOncologyV3(root,{preview=false}={}){
   if(tag.includes('alt="NovaPharm Intelligence"'))return '<img alt="NovaPharm Intelligence" class="intellogo" src="'+esc(brand.intelligence.darkSurfaceVector)+'"/>';
   const original=tag.match(/\bsrc="(https:\/\/[^"]+)"/)?.[1];
   const decision=original&&approved.get(decode(original))?.ownerMediaDecision;
-  const rendered=tag.replace(/\b(src|data-fallback)="(https:\/\/[^"]+)"/g,(_,attr,url)=>{
+  const fallbackOriginal=tag.match(/\bdata-fallback="(https:\/\/[^"]+)"/)?.[1];
+  const fallbackDecisionV100=fallbackOriginal&&approved.get(decode(fallbackOriginal))?.ownerMediaDecision;
+  let rendered=tag.replace(/\b(src|data-fallback)="(https:\/\/[^"]+)"/g,(_,attr,url)=>{
    const a=approved.get(decode(url));return a?attr+'="/'+esc(a.localPath)+'"':'data-unapproved-'+attr+'="'+esc(decode(url))+'"';
   });
+  if(fallbackDecisionV100){
+   rendered=/\bdata-fallback-alt="[^"]*"/.test(rendered)?rendered.replace(/\bdata-fallback-alt="[^"]*"/,()=> 'data-fallback-alt="'+esc(fallbackDecisionV100.alt)+'"'):rendered.replace(/<img\b/,'<img data-fallback-alt="'+esc(fallbackDecisionV100.alt)+'"');
+  }
   if(!decision)return rendered;
   return /\balt="[^"]*"/.test(rendered)?rendered.replace(/\balt="[^"]*"/,()=> 'alt="'+esc(decision.alt)+'"'):rendered.replace(/<img\b/,'<img alt="'+esc(decision.alt)+'"');
  });
@@ -63,6 +68,7 @@ export function compileOncologyV3(root,{preview=false}={}){
  .replace('<section class="closing" id="partner">','<section class="closing" id="partner"><span id="oncology-enquiry" class="v3-anchor" aria-hidden="true"></span>')
  .replace('id="detail"','id="detail" aria-labelledby="detailTitle"')
  .replace(/Photograph unavailable — internet connection required for this review image\./g,"Representative photograph unavailable.");
+ body=body.replace("Colourised scanning electron micrograph · representative cancer research imagery.","Representative cancer research microscopy. See photograph credits for the source and technique.");
  const htmlText=s=>esc(s).replace(/</g,"&lt;").replace(/>/g,"&gt;");
  const credits=[...approved.values()].filter(a=>a.approvalMode==="owner-licensed-editorial").map(a=>{
   const d=a.ownerMediaDecision;
@@ -86,6 +92,11 @@ export function compileOncologyV3(root,{preview=false}={}){
  js=js.replace("Source: IARC / ACS, GLOBOCAN 2024 (2026 publication).",'Source: IARC / ACS, GLOBOCAN 2024 (2026 publication), <a href="https://doi.org/10.3322/caac.70090">peer-reviewed paper</a>.');
  js=js.replace("const $=s=>document.querySelector(s);","const $=s=>root.querySelector(s);").replaceAll("document.querySelectorAll(","root.querySelectorAll(").replace("root.querySelectorAll('main img')","root.querySelectorAll('img')");
  js=js.replace("im.src=b.querySelector('img').src;","const url=b.querySelector('img').getAttribute('src');if(url){im.src=url;}else{im.removeAttribute('src');im.hidden=true;}");
+ // WebKit can defer or omit native Escape dismissal depending on focus.
+ // Handle Escape within this dialog only; preserve the native close event and focus restoration.
+ const detailClose="dialog.addEventListener('close',()=>lastButton?.focus());";
+ assert.ok(js.includes(detailClose),"Expected archived dialog close handler");
+ js=js.replace(detailClose,"dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open){e.preventDefault();dialog.close();}});"+detailClose);
  // Convert the three controlled analytical bar widths to predeclared CSS classes.
  const expr="$"+"{";
  js=js.replace('class="bar" style="width:'+expr+'v/max*100}%"','class="bar v3w'+expr+'Math.round(v/max*1000)}"')
