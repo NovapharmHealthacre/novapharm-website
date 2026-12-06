@@ -11,3 +11,7 @@ No new runners, no removed workflow, no changed mandatory context, no production
 ### Additional shadow evidence
 
 Existing scheduled workflow inventory now reports routing-test occurrences in inline or block commands with observed runtime and trigger declarations, distinguishing standalone from combined invocations. All are explicitly nonapproved for removal. Duplicate or unknown changed-file entries now trigger full-estate shadow fallback. Added deterministic fixtures to the existing protected source tests. No additional workflow or test selection.
+
+### Architecture 5.0 activation boundary (7 Dec IST)
+
+#1607 bounded run (950s, 528 page creations) preserved 680 screenshots and 115 Axe scans, but #1608 independent fresh-page run (770s, 663 creations) was faster. Neither is controlled comparative evidence. All normal PR and default manual acceptance therefore use fresh pages on every route/viewport. Bounded reuse is available only via explicit boolean manual opt-in on WebKit, not an automatic trigger or replacement for required PR acceptance. No manual experiment dispatched by this change. Manual runs use unique run IDs and cannot supersede PR runs. Independent review and controlled matched timing evidence are still required before enabling bounded reuse in mandatory acceptance. This reconciles with #1608 merged job/runtime-bound receipt and step-level telemetry; no receipt changes here.

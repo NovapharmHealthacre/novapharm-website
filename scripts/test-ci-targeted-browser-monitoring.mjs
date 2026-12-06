@@ -64,7 +64,10 @@ test("page lifecycle candidate preserves role-scoped full document and independe
   const runner = source("apps/portal/test/browser-acceptance.ts");
   const workflow = source(".github/workflows/browser-acceptance.yml");
   const helper = source("apps/portal/test/browser-page-lifecycle.ts");
-  assert.match(workflow, /PORTAL_BROWSER_PAGE_REUSE: \$\{\{ matrix\.engine == 'webkit' && 'bounded' \|\| 'fresh' \}\}/);
+  assert.match(workflow, /PORTAL_BROWSER_PAGE_REUSE: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.experimental_webkit_reuse == true && matrix\.engine == 'webkit' && 'bounded' \|\| 'fresh' \}\}/);
+  assert.match(workflow, /experimental_webkit_reuse:\n\s+description:[^\n]+\n\s+required: false\n\s+type: boolean\n\s+default: false/);
+  assert.match(workflow, /group: novapharm-unified-browser-\$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.number \|\| github\.run_id \}\}/);
+  assert.match(workflow, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
   assert.match(runner, /for \(const area of areas\)/);
   assert.match(runner, /await runModulePageSequence\(modules,/);
   assert.match(runner, /context\.newPage\(\)/);

@@ -24,7 +24,7 @@ export function jobObservation(job, workflow) {
   // independently proven runner-capacity shortage.
   const queueMinutes = differenceMinutes(job.created_at, job.started_at);
   const executionMinutes = differenceMinutes(job.started_at, job.completed_at);
-  if (queueMinutes === null || executionMinutes === null) return null;
+  if (executionMinutes === null) return null;
   return {
     workflow,
     job: String(job.name ?? "unnamed"),
@@ -34,10 +34,24 @@ export function jobObservation(job, workflow) {
   };
 }
 
+// The jobs API may omit created_at while retaining valid start/end times.
+// Never discard execution evidence solely because queue time is unavailable.
+export function stepObservations(job, workflow) {
+  if (!jobObservation(job, workflow) || !Array.isArray(job.steps)) return [];
+  return job.steps.flatMap(step => {
+    const executionMinutes = differenceMinutes(step.started_at, step.completed_at);
+    if (executionMinutes === null || step.conclusion === "skipped" || !step.conclusion) return [];
+    return [{ workflow, job: String(job.name ?? "unnamed"),
+      step: String(step.name ?? "unnamed"), executionMinutes,
+      conclusion: String(step.conclusion) }];
+  });
+}
+
 export function summarizeRuns(samples) {
   const observations = samples.flatMap(sample =>
     sample.jobs.map(job => jobObservation(job, sample.name)).filter(Boolean));
-  const queue = observations.map(row => row.queueMinutes);
+  const queue = observations.flatMap(row => row.queueMinutes === null ? [] : [row.queueMinutes]);
+  const steps = samples.flatMap(sample => sample.jobs.flatMap(job => stepObservations(job, sample.name)));
   const execution = observations.map(row => row.executionMinutes);
   const grouped = new Map();
   const groupedJobs = new Map();
@@ -51,21 +65,21 @@ export function summarizeRuns(samples) {
     jobArr.push(row);
     groupedJobs.set(key, jobArr);
   }
-  const slowestQueues = [...observations].sort((a, b) => b.queueMinutes - a.queueMinutes).slice(0, 10);
+  const slowestQueues = observations.filter(row => row.queueMinutes !== null).sort((a, b) => b.queueMinutes - a.queueMinutes).slice(0, 10);
   const slowestExecution = [...observations].sort((a, b) => b.executionMinutes - a.executionMinutes).slice(0, 10);
   const byWorkflow = [...grouped].map(([workflow, jobs]) => ({
     workflow,
     jobs: jobs.length,
-    queueP50Minutes: percentile(jobs.map(row => row.queueMinutes), 0.5),
-    queueP95Minutes: percentile(jobs.map(row => row.queueMinutes), 0.95),
+    queueP50Minutes: percentile(jobs.flatMap(row => row.queueMinutes === null ? [] : [row.queueMinutes]), 0.5),
+    queueP95Minutes: percentile(jobs.flatMap(row => row.queueMinutes === null ? [] : [row.queueMinutes]), 0.95),
     executionP95Minutes: percentile(jobs.map(row => row.executionMinutes), 0.95),
   })).sort((a, b) => b.queueP95Minutes - a.queueP95Minutes);
   const byJob = [...groupedJobs].map(([key, jobs]) => {
     const [workflow, job] = JSON.parse(key);
     return {
       workflow, job, samples: jobs.length,
-      queueP50Minutes: percentile(jobs.map(row => row.queueMinutes), 0.5),
-      queueP95Minutes: percentile(jobs.map(row => row.queueMinutes), 0.95),
+      queueP50Minutes: percentile(jobs.flatMap(row => row.queueMinutes === null ? [] : [row.queueMinutes]), 0.5),
+      queueP95Minutes: percentile(jobs.flatMap(row => row.queueMinutes === null ? [] : [row.queueMinutes]), 0.95),
       executionP50Minutes: percentile(jobs.map(row => row.executionMinutes), 0.5),
       executionP95Minutes: percentile(jobs.map(row => row.executionMinutes), 0.95),
       failedOrTimedOut: jobs.filter(row => ["failure", "timed_out"].includes(row.conclusion)).length,
@@ -74,6 +88,10 @@ export function summarizeRuns(samples) {
   return {
     sampledCompletedPrRuns: samples.length,
     timedJobs: observations.length,
+    queueTimedJobs: queue.length,
+    jobsMissingQueueTime: observations.length - queue.length,
+    timedSteps: steps.length,
+    slowestSteps: [...steps].sort((a, b) => b.executionMinutes - a.executionMinutes).slice(0, 20),
     queueP50Minutes: percentile(queue, 0.5),
     queueP95Minutes: percentile(queue, 0.95),
     executionP50Minutes: percentile(execution, 0.5),
@@ -84,6 +102,8 @@ export function summarizeRuns(samples) {
     slowestExecution,
     limitations: [
       "Completed pull_request runs only; live queued runs are not sampled.",
+      "Missing queue timestamps are reported separately; valid execution timings remain included.",
+      "Completed step durations are descriptive observations, not a critical-path dependency graph.",
       "Job scheduling latency does not by itself prove runner-capacity constraints.",
       "Samples are recent-run observations, not a representative long-term merge-time baseline.",
       "Individual jobs may have dependencies; queue and execution timings are not additive across parallel jobs.",
@@ -120,7 +140,7 @@ function markdownReport(report) {
   return [
     "## NovaPharm CI latency: read-only sample",
     "",
-    "Recent completed PR workflow runs: **" + report.sampledCompletedPrRuns + "**; timed jobs: **" + report.timedJobs + "**.",
+    "Recent completed PR workflow runs: **" + report.sampledCompletedPrRuns + "**; timed jobs: **" + report.timedJobs + "**; queue timestamps available: **" + report.queueTimedJobs + "**; timed steps: **" + report.timedSteps + "**.",
     "",
     "| Metric | Minutes |",
     "| --- | ---: |",
@@ -144,6 +164,15 @@ function markdownReport(report) {
       " | " + row.job.replaceAll("|", "/") + " | " + row.samples +
       " | " + row.executionP50Minutes + " | " + row.executionP95Minutes +
       " | " + row.queueP95Minutes + " | " + row.failedOrTimedOut + " |")),
+    "",
+    "### Slowest observed completed steps (execution minutes)",
+    "",
+    "| Workflow | Job | Step | Minutes | Conclusion |",
+    "| --- | --- | --- | ---: | --- |",
+    ...report.slowestSteps.map(row =>
+      "| " + row.workflow.replaceAll("|", "/") + " | " + row.job.replaceAll("|", "/") +
+      " | " + row.step.replaceAll("|", "/") + " | " + row.executionMinutes + " | " +
+      row.conclusion.replaceAll("|", "/") + " |"),
     "",
     "### Important limitations",
     ...report.limitations.map(value => "- " + value),
