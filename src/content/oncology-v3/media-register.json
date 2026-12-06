@@ -1232,6 +1232,26 @@
           "proposedCaption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; owner-supplied resized derivative, converted to WebP. Not equivalent to the original microscopy technique. Credit Mikael Häggström, MD.",
           "scope": "Actual owner-supplied WebP bytes transferred as review candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-21-squamous-cell-carcinoma-candidate.webp",
+        "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+        "licence": "cc0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source visual reviewed 2026-12-06: microscopy only, no identifiable people or brands. Author CC0 worldwide dedication; source specifically states absence of identifiable features in image and case information. Local derivative byte hash verified; source pixel comparison MAE 1.696, RMSE 3.027; source SHA-256 f06aa418205681ca6539368eb8fd9e576a99e8f0b17148bd7084c0cf2c1ce0ef; no EXIF/IPTC/XMP in candidate.",
+        "credit": "Mikael Häggström, MD",
+        "alt": "Light micrograph of cutaneous squamous cell carcinoma in situ",
+        "caption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; not evidence of treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "cc0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:26:59.000Z",
+        "signature": "Nv/QAOdyo7MpbMtEpeSiaasiUXOn++ycZ4qQjUTvJaPUKA6Fj5ERgnPBBPBUi88t01zHT7Lq1q3n+L7qvwL+DQ=="
       }
     },
     {
