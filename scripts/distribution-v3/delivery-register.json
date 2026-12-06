@@ -1,0 +1,430 @@
+{
+  "schema": "novapharm.distribution-v3.delivery.v1",
+  "originalSha256": "5d60014cb1fe2fed35438a868ba332e3625e6155555f24e2ad6abd8385302183",
+  "slots": [
+    {
+      "slot": 1,
+      "key": "photo-01",
+      "source": "https://novapharmhealthcare.com/assets/brand/novapharm-distribution-logo.svg",
+      "alt": "NovaPharm Distribution",
+      "credit": "",
+      "firstParty": true,
+      "delivery": {
+        "path": "assets/brand/novapharm-distribution-logo.svg",
+        "sha256": "28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3",
+        "disposition": "existing-owner-approved-distribution-asset",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 2,
+      "key": "photo-02",
+      "source": "https://novapharmhealthcare.com/assets/media/about/novapharm-warehouse-original.jpg",
+      "alt": "Actual NovaPharm warehouse exterior hero image",
+      "credit": "",
+      "firstParty": true,
+      "delivery": {
+        "path": "assets/media/about/novapharm-warehouse-original.jpg",
+        "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+        "disposition": "existing-owner-approved-distribution-asset",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 3,
+      "key": "photo-03",
+      "source": "https://images.bd.nl/NTcyNzk3NGU5MWNlYmE0MjlmMWUvZGlvLzIyODM0ODU5OC9mb2N1cy1hbmQtZmlsbC8wLjM3LzAuNDgvMTIwMC82MzA/het-gigantische-distributiecentrum-van-allogoa-in-veghel-vol-met-farmaceutische-producten-het-dc-omvat-26-voetbalvelden-maar-aan-uitbreiding-wordt-al-gewerkt",
+      "alt": "Large distribution centre with high-bay pallet storage",
+      "credit": "BD / Alloga facility, representative reference",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 4,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "Aerial container terminal and cargo ships",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 5,
+      "key": "photo-05",
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "alt": "Temperature-controlled storage with refrigeration units and pallet handling",
+      "credit": "UPS Healthcare",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 6,
+      "key": "photo-06",
+      "source": "https://www.whistlparcels.co.uk/hs-fs/hubfs/Parcels/Website%20Images/Amazon%20Seller%20Fulfilled%20Prime%20Operation.webp?height=460&name=Amazon+Seller+Fulfilled+Prime+Operation.webp&width=700",
+      "alt": "Parcel fulfilment operations",
+      "credit": "Whistl",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 7,
+      "key": "photo-07",
+      "source": "https://www.enterohealthcare.com/images/about-us/supply-chain/banner3.png",
+      "alt": "Pharmaceutical warehouse order picking",
+      "credit": "Entero Healthcare",
+      "firstParty": false,
+      "delivery": {
+        "id": "respiratory-manufacturing",
+        "path": "assets/media/products/respiratory-manufacturing.jpg",
+        "sha256": "b4a11877f696da09266795b31be2c540dceea092428bb4df967910ca0e5f5af7",
+        "sourcePage": "https://www.pexels.com/photo/pharmaceutical-workers-in-a-production-line-37466061/",
+        "creator": "Elements Interactive",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Protected workers monitoring medicine packaging on a controlled production line",
+        "claimBoundary": "Representative third-party manufacturing context; NovaPharm does not claim to own the facility.",
+        "sourceRecord": "creative-assets/image-asset-register.json#respiratory-manufacturing",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 8,
+      "key": "photo-08",
+      "source": "https://primegurkha.com/media/services/E-Commerce_Logistics_TXKacJY.jpg",
+      "alt": "Parcel packing and conveyor fulfilment",
+      "credit": "Prime Gurkha",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 9,
+      "key": "photo-05",
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "alt": "Refrigerated logistics room with visible cooling equipment and pallet handler",
+      "credit": "UPS Healthcare",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 10,
+      "key": "photo-09",
+      "source": "https://al-inaya.net/img/uploads1/larg/about__71_34.jpg",
+      "alt": "Pharmaceutical cartons on storage racks with air conditioning",
+      "credit": "AL-INAYA Drugstore; reference storage image, temperature not verified",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 11,
+      "key": "photo-10",
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "alt": "Handheld scanner reading a carton tracking barcode",
+      "credit": "Arrowhead",
+      "firstParty": false,
+      "delivery": {
+        "id": "cardiovascular-quality-control",
+        "path": "assets/media/products/cardiovascular-quality-control.jpg",
+        "sha256": "c1a433588fe0ca6314e69387b84656c6385f2feb25d21d5d0817d90a89e863f6",
+        "sourcePage": "https://www.pexels.com/photo/scientist-in-laboratory-3735716/",
+        "creator": "Polina Tankilevitch",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Laboratory scientist examining samples and recording quality-control observations",
+        "claimBoundary": "Representative quality-control context; not a NovaPharm laboratory or current product programme.",
+        "sourceRecord": "creative-assets/image-asset-register.json#cardiovascular-quality-control",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 12,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "Aerial container terminal, cranes and cargo vessels",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 13,
+      "key": "photo-10",
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "alt": "Barcode capture for shipment traceability",
+      "credit": "Arrowhead",
+      "firstParty": false,
+      "delivery": {
+        "id": "cardiovascular-quality-control",
+        "path": "assets/media/products/cardiovascular-quality-control.jpg",
+        "sha256": "c1a433588fe0ca6314e69387b84656c6385f2feb25d21d5d0817d90a89e863f6",
+        "sourcePage": "https://www.pexels.com/photo/scientist-in-laboratory-3735716/",
+        "creator": "Polina Tankilevitch",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Laboratory scientist examining samples and recording quality-control observations",
+        "claimBoundary": "Representative quality-control context; not a NovaPharm laboratory or current product programme.",
+        "sourceRecord": "creative-assets/image-asset-register.json#cardiovascular-quality-control",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 14,
+      "key": "photo-11",
+      "source": "https://sonexopharmaceuticals.com/assets/biz-packaging-CtnCspmt.jpg",
+      "alt": "Pharmaceutical blister packaging",
+      "credit": "Sonexo Pharmaceuticals",
+      "firstParty": false,
+      "delivery": {
+        "id": "licensed-generics-packaging",
+        "path": "assets/media/products/licensed-generics-packaging.jpg",
+        "sha256": "549a0edcb1077ca28150ffaf30f52ffdac1eeaa77f5225aae6b68f0a661f2660",
+        "sourcePage": "https://www.pexels.com/photo/person-holding-blister-packs-5995060/",
+        "creator": "Maksim Goncharenok",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Hand holding unbranded medicine blister packs against a clean blue background",
+        "claimBoundary": "Representative packaging image; no licence ownership, stock or availability is implied.",
+        "sourceRecord": "creative-assets/image-asset-register.json#licensed-generics-packaging",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 15,
+      "key": "photo-12",
+      "source": "https://news.emory.edu/features/2017/12/best-photos-2017/assets/5jfv5G9LKR/ch-mm71401-17jk-f097-pharmacyfinal-2560x1440.jpeg",
+      "alt": "Pharmacy technician handling chemotherapy medicines",
+      "credit": "Emory University",
+      "firstParty": false,
+      "delivery": {
+        "id": "oncology-vial-handling",
+        "path": "assets/media/products/oncology-vial-handling-960.jpg",
+        "sha256": "95ddcfed9f4e45e7be21b0a291609008323e45c6f3b9fbe15361099ea4d81c34",
+        "sourcePage": "https://www.pexels.com/photo/anonymous-lab-worker-using-pipette-for-injecting-sample-into-flask-4299424/",
+        "creator": "Jorge Sepulveda",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Gloved laboratory professional using a pipette to handle a vial in a controlled scientific setting",
+        "claimBoundary": "Representative stock image; not a NovaPharm product, facility or efficacy claim.",
+        "sourceRecord": "creative-assets/image-asset-register.json#oncology-vial-handling",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 16,
+      "key": "photo-13",
+      "source": "https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=900&q=80",
+      "alt": "Generics and OTC",
+      "credit": "Unsplash · retained reference; rendering unverified",
+      "firstParty": false,
+      "delivery": {
+        "id": "licensed-generics-packaging",
+        "path": "assets/media/products/licensed-generics-packaging.jpg",
+        "sha256": "549a0edcb1077ca28150ffaf30f52ffdac1eeaa77f5225aae6b68f0a661f2660",
+        "sourcePage": "https://www.pexels.com/photo/person-holding-blister-packs-5995060/",
+        "creator": "Maksim Goncharenok",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Hand holding unbranded medicine blister packs against a clean blue background",
+        "claimBoundary": "Representative packaging image; no licence ownership, stock or availability is implied.",
+        "sourceRecord": "creative-assets/image-asset-register.json#licensed-generics-packaging",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 17,
+      "key": "photo-14",
+      "source": "https://www.braunoviny.cz/sites/default/files/Tema/2010/04-bezpecne-pracovat-s-cytostatiky/gammex-xp-appliction4.jpg",
+      "alt": "Specialist vial handling",
+      "credit": "B. Braun",
+      "firstParty": false,
+      "delivery": {
+        "id": "specialty-pharmacy-handling",
+        "path": "assets/media/products/specialty-pharmacy-handling.jpg",
+        "sha256": "379c6720bac38af65117ad2f389c2c5f33686f55689aeccec0053e6e2a0f7e00",
+        "sourcePage": "https://www.pexels.com/photo/close-up-of-a-lab-worker-distributing-medication-into-capsules-8940469/",
+        "creator": "Thirdman",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Gloved laboratory professional using a multichannel pipette during controlled sample analysis",
+        "claimBoundary": "Representative stock image; not a NovaPharm facility, employee, product or operational-capability claim.",
+        "sourceRecord": "creative-assets/image-asset-register.json#specialty-pharmacy-handling",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 18,
+      "key": "photo-15",
+      "source": "https://doublewoodsupplements.com/cdn/shop/files/Double_Wood1810_Retouch_1.jpg?v=1700353957&width=980",
+      "alt": "Supplement capsules in bottles",
+      "credit": "Double Wood",
+      "firstParty": false,
+      "delivery": {
+        "id": "oral-liquid-formulation",
+        "path": "assets/media/products/oral-liquid-formulation.jpg",
+        "sha256": "4f72c9b3260a4cdc366ec2bcef4bca20651adcbbd338f3cfd9c59aac0a8180f3",
+        "sourcePage": "https://www.pexels.com/photo/person-hands-holding-lab-9628804/",
+        "creator": "Ivan S",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Gloved laboratory professional holding an amber glass bottle during liquid analysis",
+        "claimBoundary": "Representative formulation context; not a NovaPharm laboratory or marketed product.",
+        "sourceRecord": "creative-assets/image-asset-register.json#oral-liquid-formulation",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 19,
+      "key": "photo-16",
+      "source": "https://kitaibarakicity-hosp.jp/departments/bumon/images/kensaRoom.jpg",
+      "alt": "Clinical laboratory equipment",
+      "credit": "Kitaibaraki City Hospital",
+      "firstParty": false,
+      "delivery": {
+        "id": "metabolic-laboratory-analysis",
+        "path": "assets/media/products/metabolic-laboratory-analysis.jpg",
+        "sha256": "ad9016283b85c21ae095cca55205cca78e5f1c1c918621fb7dba2a24b4a6580f",
+        "sourcePage": "https://www.pexels.com/photo/person-holding-glass-flasks-3082451/",
+        "creator": "Chokniti Khongchum",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Scientist wearing gloves and safety glasses holding laboratory flasks for analysis",
+        "claimBoundary": "Representative scientific analysis; not evidence of a NovaPharm product or facility.",
+        "sourceRecord": "creative-assets/image-asset-register.json#metabolic-laboratory-analysis",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    },
+    {
+      "slot": 20,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "International cargo terminal and shipping network",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false,
+      "delivery": {
+        "id": "hospital-supply-logistics",
+        "path": "assets/media/products/hospital-supply-logistics.jpg",
+        "sha256": "a72f9dc54a588a7a3c42358ba134d3c869526634f6f38d15a0f1f71dc48df6c6",
+        "sourcePage": "https://www.pexels.com/photo/parcels-inside-a-delivery-van-6170458/",
+        "creator": "Tima Miroshnichenko",
+        "licence": "Commercial corporate website use and responsive crops under the Pexels licence.",
+        "alt": "Sealed cartons arranged inside a delivery vehicle for controlled logistics handling",
+        "claimBoundary": "Representative general logistics image; not a NovaPharm vehicle, warehouse or validated cold-chain process.",
+        "sourceRecord": "creative-assets/image-asset-register.json#hospital-supply-logistics",
+        "disposition": "existing-corporate-stock-substitute",
+        "independentVisualReview": "pending"
+      }
+    }
+  ],
+  "landcover": {
+    "source": "https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_LC_SR.zip",
+    "publisherPage": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "licence": "Natural Earth public-domain raster data",
+    "sourceArchiveSha256": "991bade88d0b14a2a0ba080ce40e03ba7e2dbe96454ec319f77a7c25b17c8c3d",
+    "sourceTiffSha256": "1b89be2d9e99500a4c841cb08b1c77ef16389ca1470ca1db2c048ae24c0ecdbe",
+    "deliverySha256": "cb9cdf5dfb9655657f7bdd051f3dcf936b26dbdf99dc0aaf628d91c9a6350ec6",
+    "width": 1800,
+    "height": 900,
+    "sourceWidth": 10800,
+    "sourceHeight": 5400,
+    "description": "Satellite-derived land cover and shaded relief; not real-time satellite imagery",
+    "independentReview": "pending"
+  },
+  "independentRightsReview": "pending",
+  "independentVisualReview": "pending",
+  "productionAuthority": false
+}

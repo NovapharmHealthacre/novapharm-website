@@ -1,0 +1,176 @@
+{
+  "schema": "novapharm.distribution-v3.media.v1",
+  "originalSha256": "5d60014cb1fe2fed35438a868ba332e3625e6155555f24e2ad6abd8385302183",
+  "slots": [
+    {
+      "slot": 1,
+      "key": "photo-01",
+      "source": "https://novapharmhealthcare.com/assets/brand/novapharm-distribution-logo.svg",
+      "alt": "NovaPharm Distribution",
+      "credit": "",
+      "firstParty": true
+    },
+    {
+      "slot": 2,
+      "key": "photo-02",
+      "source": "https://novapharmhealthcare.com/assets/media/about/novapharm-warehouse-original.jpg",
+      "alt": "Actual NovaPharm warehouse exterior hero image",
+      "credit": "",
+      "firstParty": true
+    },
+    {
+      "slot": 3,
+      "key": "photo-03",
+      "source": "https://images.bd.nl/NTcyNzk3NGU5MWNlYmE0MjlmMWUvZGlvLzIyODM0ODU5OC9mb2N1cy1hbmQtZmlsbC8wLjM3LzAuNDgvMTIwMC82MzA/het-gigantische-distributiecentrum-van-allogoa-in-veghel-vol-met-farmaceutische-producten-het-dc-omvat-26-voetbalvelden-maar-aan-uitbreiding-wordt-al-gewerkt",
+      "alt": "Large distribution centre with high-bay pallet storage",
+      "credit": "BD / Alloga facility, representative reference",
+      "firstParty": false
+    },
+    {
+      "slot": 4,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "Aerial container terminal and cargo ships",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false
+    },
+    {
+      "slot": 5,
+      "key": "photo-05",
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "alt": "Temperature-controlled storage with refrigeration units and pallet handling",
+      "credit": "UPS Healthcare",
+      "firstParty": false
+    },
+    {
+      "slot": 6,
+      "key": "photo-06",
+      "source": "https://www.whistlparcels.co.uk/hs-fs/hubfs/Parcels/Website%20Images/Amazon%20Seller%20Fulfilled%20Prime%20Operation.webp?height=460&name=Amazon+Seller+Fulfilled+Prime+Operation.webp&width=700",
+      "alt": "Parcel fulfilment operations",
+      "credit": "Whistl",
+      "firstParty": false
+    },
+    {
+      "slot": 7,
+      "key": "photo-07",
+      "source": "https://www.enterohealthcare.com/images/about-us/supply-chain/banner3.png",
+      "alt": "Pharmaceutical warehouse order picking",
+      "credit": "Entero Healthcare",
+      "firstParty": false
+    },
+    {
+      "slot": 8,
+      "key": "photo-08",
+      "source": "https://primegurkha.com/media/services/E-Commerce_Logistics_TXKacJY.jpg",
+      "alt": "Parcel packing and conveyor fulfilment",
+      "credit": "Prime Gurkha",
+      "firstParty": false
+    },
+    {
+      "slot": 9,
+      "key": "photo-05",
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "alt": "Refrigerated logistics room with visible cooling equipment and pallet handler",
+      "credit": "UPS Healthcare",
+      "firstParty": false
+    },
+    {
+      "slot": 10,
+      "key": "photo-09",
+      "source": "https://al-inaya.net/img/uploads1/larg/about__71_34.jpg",
+      "alt": "Pharmaceutical cartons on storage racks with air conditioning",
+      "credit": "AL-INAYA Drugstore; reference storage image, temperature not verified",
+      "firstParty": false
+    },
+    {
+      "slot": 11,
+      "key": "photo-10",
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "alt": "Handheld scanner reading a carton tracking barcode",
+      "credit": "Arrowhead",
+      "firstParty": false
+    },
+    {
+      "slot": 12,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "Aerial container terminal, cranes and cargo vessels",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false
+    },
+    {
+      "slot": 13,
+      "key": "photo-10",
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "alt": "Barcode capture for shipment traceability",
+      "credit": "Arrowhead",
+      "firstParty": false
+    },
+    {
+      "slot": 14,
+      "key": "photo-11",
+      "source": "https://sonexopharmaceuticals.com/assets/biz-packaging-CtnCspmt.jpg",
+      "alt": "Pharmaceutical blister packaging",
+      "credit": "Sonexo Pharmaceuticals",
+      "firstParty": false
+    },
+    {
+      "slot": 15,
+      "key": "photo-12",
+      "source": "https://news.emory.edu/features/2017/12/best-photos-2017/assets/5jfv5G9LKR/ch-mm71401-17jk-f097-pharmacyfinal-2560x1440.jpeg",
+      "alt": "Pharmacy technician handling chemotherapy medicines",
+      "credit": "Emory University",
+      "firstParty": false
+    },
+    {
+      "slot": 16,
+      "key": "photo-13",
+      "source": "https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=900&q=80",
+      "alt": "Generics and OTC",
+      "credit": "Unsplash \u00b7 retained reference; rendering unverified",
+      "firstParty": false
+    },
+    {
+      "slot": 17,
+      "key": "photo-14",
+      "source": "https://www.braunoviny.cz/sites/default/files/Tema/2010/04-bezpecne-pracovat-s-cytostatiky/gammex-xp-appliction4.jpg",
+      "alt": "Specialist vial handling",
+      "credit": "B. Braun",
+      "firstParty": false
+    },
+    {
+      "slot": 18,
+      "key": "photo-15",
+      "source": "https://doublewoodsupplements.com/cdn/shop/files/Double_Wood1810_Retouch_1.jpg?v=1700353957&width=980",
+      "alt": "Supplement capsules in bottles",
+      "credit": "Double Wood",
+      "firstParty": false
+    },
+    {
+      "slot": 19,
+      "key": "photo-16",
+      "source": "https://kitaibarakicity-hosp.jp/departments/bumon/images/kensaRoom.jpg",
+      "alt": "Clinical laboratory equipment",
+      "credit": "Kitaibaraki City Hospital",
+      "firstParty": false
+    },
+    {
+      "slot": 20,
+      "key": "photo-04",
+      "source": "https://images.maritimeprofessional.com/images/maritime/w1658h932/illustration-credit-2badobestock-125148.jpg",
+      "alt": "International cargo terminal and shipping network",
+      "credit": "Maritime Professional / Adobe Stock",
+      "firstParty": false
+    }
+  ],
+  "satellite": {
+    "sha256": "7087d0662336998e32d4d21b2bbae947ac3baa9f7b812bb69c67aa19a05468d7",
+    "credit": "NASA Blue Marble (as stated in prototype)",
+    "status": "hold"
+  },
+  "boundaries": {
+    "status": "hold",
+    "reason": "Source and reuse rights not independently established"
+  },
+  "publication": "not-authorised"
+}
