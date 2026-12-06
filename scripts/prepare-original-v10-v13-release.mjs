@@ -20,6 +20,29 @@ try{
   await cp(join(target,p),join(scratch,p),{force:false,errorOnExist:true});
  }
  await composeOriginalDesignStagingReview(scratch,sha);
+ // Final scoped privacy-delivery overlay; original HTML and photo masters stay immutable.
+ const rights=JSON.parse(await readFile("docs/original-v10-v13-sole-owner-rights.json","utf8"));
+ const correction=JSON.parse(await readFile("src/content/original-v10-v13-privacy-delivery.json","utf8"));
+ assert.equal(correction.schema,"novapharm.v10-v13.privacy-delivery.v1");
+ assert.deepEqual(Object.keys(correction.images).sort(),["clinical","earth","lab"]);
+ const corrected=new Map();
+ for(const [kind,item] of Object.entries(correction.images)){
+  const data=Buffer.from(item.data,"base64");
+  assert.equal(sha256(data),item.deliverySha256);assert.ok(data.length>0&&data.length<=800000);
+  const records=rights.records.filter(r=>r.sha256===item.originalSha256);
+  assert.equal(records.length,kind==="lab"?2:1);
+  for(const r of records){assert.equal(r.approved,true);assert.equal(r.deliverySha256,item.deliverySha256);assert.equal(r.disposition,kind==="earth"?"replacement-only":"adapted-delivery-only");}
+  if(kind!=="earth"){
+   assert.deepEqual([...item.sourceUrls].sort(),records.map(r=>r.key.slice(7)).sort());
+   for(const url of item.sourceUrls){
+    const route="assets/original-design/photos/"+sha256(url).slice(0,24)+".jpg";
+    const prior=await readFile(join(scratch,route));assert.equal(sha256(prior),item.originalSha256);
+    await writeFile(join(scratch,route),data);
+   }
+  }
+  corrected.set(kind,{...item,bytes:data});
+ }
+
  // Externalize exact embedded raster bytes to keep the released HTML below
  // the existing 1.6MB response ceiling, with no recompression or artwork change.
  const seen=new Set();
@@ -29,7 +52,9 @@ try{
   const embedded=[...html.matchAll(/data:image\/(png|jpeg|svg\+xml);base64,([A-Za-z0-9+/=]+)/g)];
   assert.ok(embedded.length>0);
   for(const m of embedded){
-   const bytes=Buffer.from(m[2],"base64");
+   const originalBytes=Buffer.from(m[2],"base64");
+   const map=corrected.get("earth");
+   const bytes=sha256(originalBytes)===map.originalSha256?map.bytes:originalBytes;
    assert.ok(bytes.length>0&&bytes.length<=800000);
    const type=m[1],ext=type==="jpeg"?"jpg":type==="svg+xml"?"svg":"png";
    // Retain inline SVG logo data: a data URI in an image is inert and
@@ -42,7 +67,22 @@ try{
    }
    html=html.replaceAll(m[0],route);
   }
+  // Keep NASA source/credit visible and do not claim endorsement or original map identity.
+  const priorMapLink="https://visibleearth.nasa.gov/collection/1484/blue-marble";
+  assert.ok(html.includes(priorMapLink));
+  html=html.replaceAll(priorMapLink,"https://svs.gsfc.nasa.gov/2915/")
+   .replaceAll("NASA Blue Marble Next Generation","NASA/GSFC SVS Blue Marble; data: Reto Stockli and NASA Earth Observatory")
+   .replaceAll("Earth imagery · NASA Blue Marble / Product in development","Earth imagery · NASA/GSFC SVS Blue Marble · no NASA endorsement / Product in development");
+  const mapCreditEnd="Generalised boundaries · Research locations, not verified opportunity rankings";
+  assert.ok(html.includes(mapCreditEnd));
+  html=html.replaceAll(mapCreditEnd,mapCreditEnd+" · Illustrative source imagery; no NASA endorsement");
+  assert.ok(html.includes("/assets/original-design/embedded/"+corrected.get("earth").deliverySha256+".jpg"));
+  assert.ok(!html.includes("/assets/original-design/embedded/"+corrected.get("earth").originalSha256+".jpg"));
   if(i===0){
+   const heroCopy="Connecting the science of medicine with the world that needs it.";
+   assert.equal(html.split(heroCopy).length,2);
+   html=html.replace(heroCopy,heroCopy+" Representative photography; no affiliation or endorsement is implied.");
+   html=html.replaceAll("Kelly Chiang · Representative photography","Kelly Chiang · Representative photography (privacy adapted)");
    const old='href="https://novapharmhealthcare.com/services/">Explore distribution';
    assert.equal(html.split(old).length,2);
    html=html.replace(old,'href="/distribution/">Explore distribution');

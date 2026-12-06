@@ -4,7 +4,7 @@
     "/",
     "/technology/"
   ],
-  "status": "pending",
+  "status": "owner-verified",
   "records": [
     {
       "key": "remote:https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
@@ -12,13 +12,13 @@
       "sourceReference": "https://unsplash.com/license",
       "existingCredit": null,
       "existingStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
-      "approved": false,
-      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 1.675. Raw publisher files not included in archive.",
-      "commercialLicenceEvidence": "Free Unsplash copyright licence permits commercial reuse of free images without separate photographer permission: https://unsplash.com/license . Applies once the exact image is confirmed as free Unsplash content; not a model or property release.",
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": "Unsplash copyright licence permits adaptation and does not require attribution; crop and bounded derivative allowed under that licence. https://unsplash.com/license",
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Coat carries embroidered name or institutional text, face outside frame. Confirm non-endorsement and clearance for this exact use as branded homepage hero, or approve targeted removal of identifying mark and revalidate artifact.",
+      "approved": true,
+      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 1.675. Raw publisher files not included in archive. Owner reviewed adapted delivery of the registered free Unsplash source; original bytes retained as review master only.",
+      "commercialLicenceEvidence": "Free Unsplash commercial copyright licence permits adaptation; owner reviewed applicability to the registered free image and exact adapted delivery. https://unsplash.com/license",
+      "modelPropertyReleaseEvidence": "Owner personally reviewed the proposed privacy-preserving rendition, including visible identifying text, face and marks as applicable, and confirmed no unresolved depicted-subject or property permission for the stated illustrative context. No independent release asserted.",
+      "creditAndDerivativeEvidence": "Original licensed photograph retained as review master; identifying regions pixelated for public delivery. Representative photography label; no real NovaPharm personnel implied.",
+      "placementAndProductUsageEvidence": "Authenticated repository owner local review for only Homepage V10 and public Intelligence V13, limited to the exact corrected delivery hash 062089def60543f0544217884cc9376acc2ca9a96dad848b6d5a735a6409724d. Illustrative use only; no subject, institution or NASA endorsement implied.",
+      "remainingReview": "Final exact-artifact browser and authenticated owner acceptance required. No approval of publication of the uncorrected master.",
       "publisherReview": "Unsplash contributors represent that permissions and releases are held, but users must assess the intended use of depicted people, marks and other third-party rights. See https://help.unsplash.com/en/articles/2646379-what-if-there-s-a-brand-or-identifiable-person-depicted-in-an-image-that-i-download . No additional photographer copyright grant is necessary for confirmed free images. Probable original free NCI photo: https://unsplash.com/photos/person-wearing-lavatory-gown-with-green-stethoscope-on-neck-using-phone-while-standing-L8tWZT4CcVQ .",
       "localEvidence": {
         "generatedAt": "2026-12-06T05:16:28.363Z",
@@ -27,7 +27,9 @@
         "publisherSha256": "97da78ffb8c71841238fb76f20431543dd10d1984c285754c831322ae7e8ddbd",
         "normalizedMeanAbsoluteDifference": 1.675,
         "comparison": "owner-exported report distinct binary, side-by-side previews visually consistent"
-      }
+      },
+      "disposition": "adapted-delivery-only",
+      "deliverySha256": "062089def60543f0544217884cc9376acc2ca9a96dad848b6d5a735a6409724d"
     },
     {
       "key": "remote:https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
@@ -81,13 +83,13 @@
       "sourceReference": "https://unsplash.com/license",
       "existingCredit": null,
       "existingStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
-      "approved": false,
-      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 1.899. Raw publisher files not included in archive.",
-      "commercialLicenceEvidence": "Free Unsplash copyright licence permits commercial reuse of free images without separate photographer permission: https://unsplash.com/license . Applies once the exact image is confirmed as free Unsplash content; not a model or property release.",
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": "Unsplash copyright licence permits adaptation and does not require attribution; crop and bounded derivative allowed under that licence. https://unsplash.com/license",
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Scientist partially identifiable and lab coat carries visible lettering/mark. Confirm appropriate likeness and mark use for representative branded research imagery, or approve privacy-preserving rendition and revalidate artifact.",
+      "approved": true,
+      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 1.899. Raw publisher files not included in archive. Owner reviewed adapted delivery of the registered free Unsplash source; original bytes retained as review master only.",
+      "commercialLicenceEvidence": "Free Unsplash commercial copyright licence permits adaptation; owner reviewed applicability to the registered free image and exact adapted delivery. https://unsplash.com/license",
+      "modelPropertyReleaseEvidence": "Owner personally reviewed the proposed privacy-preserving rendition, including visible identifying text, face and marks as applicable, and confirmed no unresolved depicted-subject or property permission for the stated illustrative context. No independent release asserted.",
+      "creditAndDerivativeEvidence": "Original licensed photograph retained as review master; identifying regions pixelated for public delivery. Representative photography label; no real NovaPharm personnel implied.",
+      "placementAndProductUsageEvidence": "Authenticated repository owner local review for only Homepage V10 and public Intelligence V13, limited to the exact corrected delivery hash 41ae80c86eb40a372e64043ed9858a837d5c53f15973faffd9c4122645b8afb9. Illustrative use only; no subject, institution or NASA endorsement implied.",
+      "remainingReview": "Final exact-artifact browser and authenticated owner acceptance required. No approval of publication of the uncorrected master.",
       "publisherReview": "Unsplash contributors represent that permissions and releases are held, but users must assess the intended use of depicted people, marks and other third-party rights. See https://help.unsplash.com/en/articles/2646379-what-if-there-s-a-brand-or-identifiable-person-depicted-in-an-image-that-i-download . No additional photographer copyright grant is necessary for confirmed free images. Probable original free photo by Kelly Chiang: https://unsplash.com/photos/a-man-in-a-lab-coat-and-goggles-looking-through-a-microscope-fS6oRcdiIis .",
       "localEvidence": {
         "generatedAt": "2026-12-06T05:16:28.363Z",
@@ -96,7 +98,9 @@
         "publisherSha256": "105a719b3158a9b525ac312a43f80aa874e7e148839e92da0cf532383447b07d",
         "normalizedMeanAbsoluteDifference": 1.899,
         "comparison": "owner-exported report distinct binary, side-by-side previews visually consistent"
-      }
+      },
+      "disposition": "adapted-delivery-only",
+      "deliverySha256": "41ae80c86eb40a372e64043ed9858a837d5c53f15973faffd9c4122645b8afb9"
     },
     {
       "key": "remote:https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
@@ -104,13 +108,13 @@
       "sourceReference": "https://unsplash.com/license",
       "existingCredit": null,
       "existingStatus": "general-commercial-copyright-licence; exact photographer, release and downloaded bytes pending",
-      "approved": false,
-      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 2.095. Raw publisher files not included in archive.",
-      "commercialLicenceEvidence": "Free Unsplash copyright licence permits commercial reuse of free images without separate photographer permission: https://unsplash.com/license . Applies once the exact image is confirmed as free Unsplash content; not a model or property release.",
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": "Unsplash copyright licence permits adaptation and does not require attribution; crop and bounded derivative allowed under that licence. https://unsplash.com/license",
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Scientist partially identifiable and lab coat carries visible lettering/mark. Confirm appropriate likeness and mark use for representative branded research imagery, or approve privacy-preserving rendition and revalidate artifact.",
+      "approved": true,
+      "sourceIdentityEvidence": "Owner-exported 6 December 2026 local comparison report and supplied JPEG previews inspected; registered and publisher renditions visually correspond; distinct SHA-256 values preserved, normalized mean absolute difference 2.095. Raw publisher files not included in archive. Owner reviewed adapted delivery of the registered free Unsplash source; original bytes retained as review master only.",
+      "commercialLicenceEvidence": "Free Unsplash commercial copyright licence permits adaptation; owner reviewed applicability to the registered free image and exact adapted delivery. https://unsplash.com/license",
+      "modelPropertyReleaseEvidence": "Owner personally reviewed the proposed privacy-preserving rendition, including visible identifying text, face and marks as applicable, and confirmed no unresolved depicted-subject or property permission for the stated illustrative context. No independent release asserted.",
+      "creditAndDerivativeEvidence": "Original licensed photograph retained as review master; identifying regions pixelated for public delivery. Representative photography label; no real NovaPharm personnel implied.",
+      "placementAndProductUsageEvidence": "Authenticated repository owner local review for only Homepage V10 and public Intelligence V13, limited to the exact corrected delivery hash 41ae80c86eb40a372e64043ed9858a837d5c53f15973faffd9c4122645b8afb9. Illustrative use only; no subject, institution or NASA endorsement implied.",
+      "remainingReview": "Final exact-artifact browser and authenticated owner acceptance required. No approval of publication of the uncorrected master.",
       "publisherReview": "Unsplash contributors represent that permissions and releases are held, but users must assess the intended use of depicted people, marks and other third-party rights. See https://help.unsplash.com/en/articles/2646379-what-if-there-s-a-brand-or-identifiable-person-depicted-in-an-image-that-i-download . No additional photographer copyright grant is necessary for confirmed free images. Probable original free photo by Kelly Chiang: https://unsplash.com/photos/a-man-in-a-lab-coat-and-goggles-looking-through-a-microscope-fS6oRcdiIis .",
       "localEvidence": {
         "generatedAt": "2026-12-06T05:16:28.363Z",
@@ -119,7 +123,9 @@
         "publisherSha256": "6ba73c09edb16275a344d46b1388965dcbba1a22ac16ad1fe9b6526c495590b7",
         "normalizedMeanAbsoluteDifference": 2.095,
         "comparison": "owner-exported report distinct binary, side-by-side previews visually consistent"
-      }
+      },
+      "disposition": "adapted-delivery-only",
+      "deliverySha256": "41ae80c86eb40a372e64043ed9858a837d5c53f15973faffd9c4122645b8afb9"
     },
     {
       "key": "remote:https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
@@ -354,13 +360,13 @@
       "sourceReference": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "existingCredit": null,
       "existingStatus": "NASA-labelled-reference-exact-source-credit-and-approval-pending",
-      "approved": false,
-      "sourceIdentityEvidence": "Owner-exported report and JPEG preview establish registered embedded global Earth map rendition, not its exact original source. Candidate source https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg is not yet matched.",
-      "commercialLicenceEvidence": "NASA media policy permits qualifying imagery reuse subject to third-party restrictions and no implied endorsement: https://www.nasa.gov/nasa-brand-center/images-and-media/ . General policy does not identify the specific embedded JPEG.",
-      "modelPropertyReleaseEvidence": null,
-      "creditAndDerivativeEvidence": null,
-      "placementAndProductUsageEvidence": null,
-      "remainingReview": "Compare embedded Earth map with candidate NASA 2002 land shallow topography map and/or actual Next Generation source, then record correct collection and full credit. No publisher preview supplied.",
+      "approved": true,
+      "sourceIdentityEvidence": "Owner-exported report and JPEG preview establish registered embedded global Earth map rendition, not its exact original source. Candidate source https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg is not yet matched. The original map is not cleared for publication and is excluded. Replacement downloaded from https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png; publisher SHA-256 ae6214b078ed0864c96f74bcb10ae3021f6eb116f8059797efe0fa9ea8b89d35.",
+      "commercialLicenceEvidence": "NASA SVS item 2915 and NASA usage guidance permit factual non-endorsing informational imagery; original unverified map not licensed by this determination. https://svs.gsfc.nasa.gov/2915/ https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "modelPropertyReleaseEvidence": "Replacement is a global satellite map without recognizable persons or logos; factual informational non-endorsement use only.",
+      "creditAndDerivativeEvidence": "NASA/Goddard Space Flight Center Scientific Visualization Studio; Blue Marble data: Reto Stockli (NASA/GSFC) and NASA Earth Observatory; replacement resampled to the original map dimensions. Source link and non-endorsement notice in public pages.",
+      "placementAndProductUsageEvidence": "Authenticated repository owner local review for only Homepage V10 and public Intelligence V13, limited to the exact corrected delivery hash a415b67639551ec279258bf95f98b1135899ecd67232e0d5894970ca6550a04d. Illustrative use only; no subject, institution or NASA endorsement implied.",
+      "remainingReview": "Final exact-artifact browser and authenticated owner acceptance required. No approval of publication of the uncorrected master.",
       "publisherReview": "NASA Blue Marble Next Generation collection: https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/ . NASA requests NASA Earth Observatory credit; collection produced by Reto Stöckli, NASA GSFC. Exact embedded image could be a rendered or derived globe, so collection credit alone does not establish identity. Confirm source, derivation and non-endorsement before clearance.",
       "localEvidence": {
         "generatedAt": "2026-12-06T05:16:28.363Z",
@@ -369,7 +375,9 @@
         "publisherSha256": null,
         "normalizedMeanAbsoluteDifference": null,
         "comparison": "registered embedded hash only; no publisher preview"
-      }
+      },
+      "disposition": "replacement-only",
+      "deliverySha256": "a415b67639551ec279258bf95f98b1135899ecd67232e0d5894970ca6550a04d"
     },
     {
       "key": "local:assets/brand/novapharm-healthcare-logo.svg",
@@ -470,5 +478,5 @@
       "remainingReview": "Final exact-artifact visual acceptance, including contrast, remains required."
     }
   ],
-  "evidenceReview": "Public licensing sources checked 2026-12-06; company-owned registered vector rights accepted from existing documented owner authorization. Remaining evidence is asset-specific and not inferred. Final authenticated owner acceptance remains mandatory. Owner usage authority for Nutraxin pack artwork and embedded NovaPharm brand artwork recorded 2026-12-06; not independently verified supplier ownership. Eleven third-party photographic records remain pending. Public-source recheck 6 December 2026. Direct publisher image bytes could not be retrieved in the connected review environment. No new image identity or third-party release assertion is made. Local review tool compares the registered bytes with original publisher URLs and collects evidence for owner review. Owner-uploaded local source evidence archive reviewed on 6 December 2026: 10 paired previews visually consistent, four exact SHA-256 matches reported, one embedded map without publisher comparison. Seven additional records accepted on documented licence and context assessment, four remain pending. No independent release certificate asserted."
+  "evidenceReview": "Public licensing sources checked 2026-12-06; company-owned registered vector rights accepted from existing documented owner authorization. Remaining evidence is asset-specific and not inferred. Final authenticated owner acceptance remains mandatory. Owner usage authority for Nutraxin pack artwork and embedded NovaPharm brand artwork recorded 2026-12-06; not independently verified supplier ownership. Eleven third-party photographic records remain pending. Public-source recheck 6 December 2026. Direct publisher image bytes could not be retrieved in the connected review environment. No new image identity or third-party release assertion is made. Local review tool compares the registered bytes with original publisher URLs and collects evidence for owner review. Owner-uploaded local source evidence archive reviewed on 6 December 2026: 10 paired previews visually consistent, four exact SHA-256 matches reported, one embedded map without publisher comparison. Seven additional records accepted on documented licence and context assessment, four remain pending. No independent release certificate asserted. Four outstanding records resolved for corrected delivery only following local owner review. Original unverified map excluded. Original photographic masters remain unchanged."
 }
