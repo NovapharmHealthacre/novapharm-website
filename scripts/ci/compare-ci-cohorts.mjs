@@ -89,6 +89,19 @@ export function validateManifest(manifest) {
   }
   return manifest.pairs;
 }
+// GitHub Actions can omit pull_requests on a run. A separate exact-head
+// pull-request metadata export can establish the reported PR association.
+// This validates structure/consistency, not the authenticity of an offline export.
+export function pullRequestAssociation(snapshot) {
+  const pr = snapshot?.pullRequest;
+  if (!pr) return null;
+  assert.ok(Number.isSafeInteger(pr.number) && pr.number > 0, "Invalid PR number");
+  assert.equal(pr.head?.sha, snapshot.sha, "PR metadata head differs from evidence head");
+  assert.equal(pr.base?.repo?.full_name, "NovapharmHealthacre/novapharm-website",
+    "Unexpected PR base repository");
+  return pr.number;
+}
+
 // Analysis is deliberately offline. The reviewed manifest and exported
 // GitHub responses are data only: no network client, token or outbound request.
 export function compareEvidence(manifest, evidence) {
@@ -102,21 +115,36 @@ export function compareEvidence(manifest, evidence) {
     snapshots.set(snapshot.sha, snapshot);
   }
   const pairs = [], rejected = [];
+  const associatedPRs = new Set();
   function load(sha, expected) {
     const snapshot = snapshots.get(sha);
     assert.ok(snapshot, "Missing exact-head evidence snapshot");
-    return observeHead(sha, snapshot.workflows, snapshot.checks, expected);
+    return { ...observeHead(sha, snapshot.workflows, snapshot.checks, expected),
+      pullRequestNumber: pullRequestAssociation(snapshot) };
   }
   for (const p of specs) {
     try {
       const before = load(p.before, p.expected), after = load(p.after, p.expected);
+      const associations = [before.pullRequestNumber, after.pullRequestNumber].filter(n => n !== null);
+      assert.equal(new Set(associations).size, associations.length, "Pair reuses one pull request");
+      assert.ok(associations.every(n => !associatedPRs.has(n)), "Pull request reused across pairs");
+      for (const n of associations) associatedPRs.add(n);
       pairs.push({ riskClass:p.riskClass, rationale:p.rationale, before, after });
     } catch (error) {
       rejected.push({ before:p.before, after:p.after, reason:error.message });
     }
   }
+  const summary = summarizePairs(pairs, rejected);
+  const independenceEvidenceComplete = pairs.length > 0 && associatedPRs.size === pairs.length * 2;
   return {
-    ...summarizePairs(pairs, rejected),
+    ...summary,
+    observedThresholdMet: summary.observedThresholdMet && independenceEvidenceComplete,
+    target70Observed: summary.target70Observed && independenceEvidenceComplete,
+    independenceEvidenceComplete,
+    distinctAssociatedPullRequests: associatedPRs.size,
+    limitations: [...summary.limitations,
+      "Threshold requires separately exported exact-head metadata for distinct pull requests; absent associations remain descriptive only.",
+      "Offline metadata consistency is not independent provenance or proof of causal comparability."],
     evidenceSource: "offline GitHub response exports; provenance requires independent verification",
     evidenceProvenanceVerified: false
   };
