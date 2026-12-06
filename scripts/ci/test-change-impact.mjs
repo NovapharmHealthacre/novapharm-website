@@ -96,3 +96,13 @@ test("registered scope overlap expands transitively without declaring execution 
   assert.deepEqual(registeredDependencyClosure(["d"], domains).domains, ["d"]);
   assert.equal(planImpact(["apps/portal/components/wms-prototype-workspace-map.tsx"], policy).testsSkipped, 0);
 });
+
+test("duplicate entries and unknown file status cannot certify a narrow shadow diff", async () => {
+  const first = { filename: "apps/portal/index.tsx", status: "modified" };
+  for (const entries of [[first, first], [first, { filename: "apps/corporate/index.tsx", status: "unrecognised" }]]) {
+    const result = await planGitHubEvent(event(), mockAPI(entries));
+    assert.equal(result.decision, "full-estate");
+    assert.equal(result.testsSkipped, 0);
+    assert.ok(result.fallbackReasons.includes("diff-unavailable-or-head-changed"));
+  }
+});
