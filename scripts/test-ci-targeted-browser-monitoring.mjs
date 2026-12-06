@@ -44,6 +44,18 @@ test("portal retains full engine and viewport coverage with duration evidence", 
   assert.match(runner, /const interactionStartedAt = performance\.now\(\)/);
   assert.match(runner, /runViewportBatches\(interactionOnly \? \[\] : viewports/);
   assert.match(runner, /for \(const area of areas\)/);
-  assert.match(runner, /await verifyInteractions\(interactionBrowser, engine, states\)/);
+  assert.match(runner, /await operationProfile\.measure\("interactions", \(\) => verifyInteractions\(interactionBrowser, engine, states\)\)/);
   assert.match(runner, /Portal browser acceptance passed:/);
+});
+
+
+test("operation profiling keeps full capture, Axe and navigation evidence inside the existing runner", () => {
+  const runner = source("apps/portal/test/browser-acceptance.ts");
+  assert.match(runner, /operationProfile\.measure\("screenshot", \(\) => page\.screenshot\(/);
+  assert.equal((runner.match(/operationProfile\.measure\("axe", \(\) => new AxeBuilder/g) ?? []).length, 3);
+  assert.match(runner, /verifyNavigationSnapshot\(links, destinations, module\.code\)/);
+  assert.match(runner, /operationProfile: operationProfile\.summary\(\)/);
+  const profile = source("apps/portal/test/browser-operation-profile.ts");
+  assert.match(profile, /throw error;/);
+  assert.doesNotMatch(profile, /\bfetch\s*\(|process\.env|writeFile/);
 });
