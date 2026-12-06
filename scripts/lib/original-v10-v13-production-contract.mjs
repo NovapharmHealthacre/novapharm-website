@@ -48,7 +48,10 @@ export function verifyOriginalHtml(html,id,sourceSha){
   assert.ok(html.includes("connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"));
  }else assert.ok(html.includes("connect-src 'none'"));
  if(home){
-  assert.ok(html.includes('id="nav"')&&html.includes('href="#distribution"'));
+  if(html.includes('data-original-shared-chrome="true"')){
+   assert.ok(html.includes('class="site-header npd-header"')&&html.includes('class="site-footer npd-footer"'));
+   assert.ok(html.includes('data-mega-trigger="distribution"')&&html.includes('data-cookie-settings'));
+  }else assert.ok(html.includes('id="nav"')&&html.includes('href="#distribution"'));
   assert.ok(html.includes('href="/distribution/"')||html.includes('href="https://novapharmhealthcare.com/distribution/"'));
  }else{
   for(const v of ['data-original-plan-actions','https://buy.stripe.com/00waEQ1gQ1Lr2x87aIdby00','https://buy.stripe.com/6oUeV64t2bm16NobqYdby01','https://billing.stripe.com/p/login/00waEQ1gQ1Lr2x87aIdby00','Payment is not an automatic medicine-data entitlement','/technology/legacy/'])assert.ok(html.includes(v),"Missing governed handoff: "+v);

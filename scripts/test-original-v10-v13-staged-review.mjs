@@ -57,6 +57,33 @@ try{
       await page.locator("#tabecon").click();await page.locator("#cost").fill("1000");await page.locator("#effect").fill("0.2");await page.locator("#threshold").fill("20000");assert.ok((await page.locator("#nmb").innerText()).trim());
       if(productionPreview){
        assert.ok(await page.locator("header").count()===1);
+       assert.equal(await page.locator("header.site-header.npd-header").count(),1);
+       assert.equal(await page.locator("footer.site-footer.npd-footer").count(),1);
+       assert.equal(await page.locator("header").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(23, 23, 25)");
+       assert.equal(await page.locator("footer").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(245, 245, 247)");
+       assert.equal(await page.locator("header [data-mega-trigger=distribution]").count(),1);
+       assert.equal(await page.locator("header [href='https://portal.novapharmhealthcare.com/']").count(),1);
+       assert.ok(await page.locator("footer [data-cookie-settings]").count());
+       assert.ok(await page.locator("footer [data-np-locale-control]").count());
+       if(viewport.width<1180){
+        await page.locator("header [data-nav-toggle]").click();
+        assert.equal(await page.locator("header [data-nav-toggle]").getAttribute("aria-expanded"),"true");
+        await page.keyboard.press("Escape");
+        assert.equal(await page.locator("header [data-nav-toggle]").getAttribute("aria-expanded"),"false");
+       }else{
+        await page.locator("header [data-mega-trigger=distribution]").focus();
+        assert.equal(await page.locator("header [data-mega-trigger=distribution]").getAttribute("aria-expanded"),"true");
+        await page.keyboard.press("Escape");
+       }
+       if(id==="homepage-v10"){
+        const {officialMasters}=await import("./lib/original-v10-v13-shared-chrome.mjs");
+        const masters=await officialMasters();
+        for(const name of ["NovaPharm Healthcare","NovaPharm Distribution","NovaPharm Intelligence","NovaPharm Innovation Technology"]){
+         const imgs=await page.locator('main img[alt="'+name+'"]').evaluateAll(async nodes=>{await Promise.all(nodes.map(n=>n.decode()));return nodes.map(n=>n.getAttribute("src"));});
+         assert.ok(imgs.includes(masters.get(name)),name+" exact vector missing");
+        }
+       }
+       await page.locator("footer").screenshot({path:join(artifacts,name+"-"+viewport.width+"-"+id+"-footer.png"),animations:"disabled"});
        assert.ok(await page.locator("header a[href=\"https://portal.novapharmhealthcare.com/\"]").count()||id==="intelligence-v13");
        if(id==="homepage-v10")assert.ok(await page.locator('#distribution a[href="/distribution/"]').isVisible());
        else assert.ok(await page.locator('[data-original-services] a[href="/technology/legacy/#intelligence-workspace-directory"]').isVisible());
