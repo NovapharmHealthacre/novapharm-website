@@ -472,7 +472,44 @@
             "sha256": "79140b9da4ea9ad6084132421871a4cc73b98d2c145887dd8d52e99d237edd24"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+          "gitBlob": "362fc1ee5fca2b866d36424fa0439c12a2f890a1",
+          "sha256": "4f254934d01afac5a002a0fe2943776c8a0278f58ac11127b2667b5f378d8a74",
+          "bytes": 264352,
+          "width": 1920,
+          "height": 1440,
+          "source": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+          "credit": "InfoSources / Wikimedia Commons",
+          "licenceEvidence": "Author worldwide public-domain dedication and unconditional fallback grant; Commons file page revision 1198063242.",
+          "proposedAlt": "Library shelves containing books",
+          "proposedCaption": "Representative library shelves; no claim of NovaPharm facilities or institutional affiliation.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/LibraryBooksandEmptyshelves.jpg",
+          "originalSha256": "6c7ce030a9a0f762fd9024b28ffc66054bd17ef11a28cbad3664516f0590a7a0"
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+        "sha256": "4f254934d01afac5a002a0fe2943776c8a0278f58ac11127b2667b5f378d8a74",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: Library shelves, no identifiable individuals; book titles are incidental, no endorsement claimed.. Exact source SHA256 6c7ce030a9a0f762fd9024b28ffc66054bd17ef11a28cbad3664516f0590a7a0, derivative MAE 1.878, RMSE 2.864. Author worldwide public-domain dedication and unconditional fallback grant; Commons file page revision 1198063242..",
+        "credit": "InfoSources / Wikimedia Commons",
+        "alt": "Library shelves containing books",
+        "caption": "Representative library shelves; no claim of NovaPharm facilities or institutional affiliation.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:48:01.605Z",
+        "signature": "pAQuZUB+xR6rz3YNZlFVW3JAfEK1KQAk/6xhyh6sn3PtDuQCb0kgyx+HAUD3aZRboTO58n4+TPYwqLqkUxFbAw=="
       }
     },
     {

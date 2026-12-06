@@ -10,12 +10,12 @@
     "Null semantic or provenance fields are explicit gaps, not inferred approvals."
   ],
   "summary": {
-    "trackedAssetCount": 1355,
+    "trackedAssetCount": 1356,
     "byClassification": {
-      "KEEP": 1355
+      "KEEP": 1356
     },
     "byProvenanceStatus": {
-      "registered": 1155,
+      "registered": 1156,
       "registered-identical-delivery-copy": 2,
       "repository-generated-test-evidence": 198
     },
@@ -16128,6 +16128,44 @@
       "lcpRelevance": false,
       "usageCount": 2,
       "referenceCount": 2,
+      "usageFiles": [
+        "creative-assets/asset-register.json",
+        "src/content/oncology-v3/media-register.json"
+      ],
+      "exactDuplicateGroup": null,
+      "perceptualDuplicateCandidateGroup": null,
+      "budgetReview": "WITHIN_PHYSICAL_FILE_CEILING"
+    },
+    {
+      "path": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+      "canonicalDeliveryPath": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+      "format": "webp",
+      "bytes": 264352,
+      "width": 1920,
+      "height": 1440,
+      "aspectRatio": 1.333333,
+      "sha256": "4f254934d01afac5a002a0fe2943776c8a0278f58ac11127b2667b5f378d8a74",
+      "perceptualHash": "0bc3090909989908",
+      "classification": "KEEP",
+      "provenanceStatus": "registered",
+      "source": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+      "licence": "Author worldwide public-domain dedication and unconditional fallback grant; Commons file page revision 1198063242.",
+      "reviewStatus": "signed owner editorial media decision; production acceptance separate",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "provenanceRecord": null,
+      "semanticPurpose": "oncology-photographic-review-candidate",
+      "routes": [],
+      "focalPoint": null,
+      "registeredAltText": "Library shelves containing books",
+      "registeredCaption": "Representative library shelves; no claim of NovaPharm facilities or institutional affiliation.",
+      "observedAltText": [],
+      "observedCaptions": [],
+      "responsiveDerivatives": [],
+      "observedLoading": [],
+      "observedFetchPriority": [],
+      "lcpRelevance": false,
+      "usageCount": 2,
+      "referenceCount": 3,
       "usageFiles": [
         "creative-assets/asset-register.json",
         "src/content/oncology-v3/media-register.json"
