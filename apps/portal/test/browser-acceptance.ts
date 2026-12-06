@@ -6,8 +6,8 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
 import { type Browser, type BrowserContext, type BrowserType, chromium, type Page, webkit } from "playwright";
-import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 import { createOperationProfile, verifyNavigationSnapshot } from "./browser-operation-profile";
+import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 type StoredBrowserState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type AcceptanceViewport = Readonly<{ name: string; width: number; height: number }>;

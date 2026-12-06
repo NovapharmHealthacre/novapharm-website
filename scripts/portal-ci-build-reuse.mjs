@@ -1,34 +1,71 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, readdirSync, lstatSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, openSync, closeSync, fstatSync, constants } from "node:fs";
 import { join, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 export const reuseFlag = "--reuse-checked-ci-build";
 
-// Bind the complete static payload, not just its directory name. No cross-run
-// artifacts, permissions, executable caches or credentials are introduced.
+// Open first, then check and read the same descriptor. O_NOFOLLOW rejects
+// final-component symlinks, and O_NONBLOCK prevents a substituted FIFO from
+// hanging verification. No path-based check followed by a path-based read.
+function withDescriptor(path, run, directoryOnly = false) {
+  assert.ok(Number.isInteger(constants.O_NOFOLLOW) && constants.O_NOFOLLOW > 0,
+    "Safe no-follow file opens are unavailable on this platform");
+  assert.ok(Number.isInteger(constants.O_NONBLOCK) && constants.O_NONBLOCK > 0,
+    "Safe nonblocking file opens are unavailable on this platform");
+  const flags = constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK |
+    (directoryOnly ? constants.O_DIRECTORY : 0);
+  const fd = openSync(path, flags);
+  try {
+    const before = fstatSync(fd, { bigint: true });
+    const result = run(fd, before);
+    const after = fstatSync(fd, { bigint: true });
+    for (const key of ["dev", "ino", "mode", "size", "mtimeNs", "ctimeNs"]) {
+      assert.equal(after[key], before[key], "Checked build entry changed during verification");
+    }
+    return result;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function readRegularFile(path) {
+  return withDescriptor(path, (fd, info) => {
+    assert.ok(info.isFile(), "Checked build entry is not a regular file");
+    return readFileSync(fd);
+  });
+}
+
+// Bind every regular static-file path and its SHA-256 contents. Linux Actions
+// anchors child resolution to the already-open parent via /proc/self/fd.
+// Non-Linux local diagnostics use the normal directory path: final entries
+// still open no-follow, but ancestor replacement protection is Linux-only.
+// The reuse boundary is the isolated, trusted same-job Linux workspace;
+// this is not a sandbox against a malicious process with workspace access.
 export function hashStaticTree(root) {
   const digest = createHash("sha256");
   let files = 0;
-  function walk(directory, relative = "") {
-    for (const name of readdirSync(directory).sort()) {
-      const absolute = join(directory, name);
+  function walk(fd, info, directory, relative = "") {
+    assert.ok(info.isDirectory(), "Static build root is not a directory");
+    const anchored = process.platform === "linux" ? "/proc/self/fd/" + fd : directory;
+    for (const name of readdirSync(anchored).sort()) {
+      const absolute = join(anchored, name);
       const logical = relative ? relative + "/" + name : name;
-      const info = lstatSync(absolute);
-      assert.ok(!info.isSymbolicLink(), "Static build contains an unexpected symbolic link");
-      if (info.isDirectory()) {
-        walk(absolute, logical);
-      } else {
-        assert.ok(info.isFile(), "Static build contains a non-regular file");
-        digest.update(JSON.stringify([logical, hash(readFileSync(absolute))]) + "\n");
-        files += 1;
-      }
+      withDescriptor(absolute, (childFd, childInfo) => {
+        if (childInfo.isDirectory()) {
+          walk(childFd, childInfo, absolute, logical);
+        } else {
+          assert.ok(childInfo.isFile(), "Static build contains a non-regular file");
+          digest.update(JSON.stringify([logical, hash(readFileSync(childFd))]) + "\n");
+          files += 1;
+        }
+      });
     }
   }
-  walk(root);
+  withDescriptor(root, (fd, info) => walk(fd, info, root), true);
   assert.ok(files > 0, "Standalone static assets missing");
   return { files, sha256: digest.digest("hex") };
 }
@@ -38,14 +75,12 @@ export function hashStaticTree(root) {
 export function captureBuildIdentity(root, identity) {
   const next = join(root, "apps", "portal", ".next");
   const standalone = join(next, "standalone", "apps", "portal");
-  const buildId = readFileSync(join(next, "BUILD_ID"), "utf8").trim();
+  const buildId = readRegularFile(join(next, "BUILD_ID")).toString("utf8").trim();
   assert.ok(buildId, "Missing Portal build identity");
-  assert.equal(readFileSync(join(standalone, ".next", "BUILD_ID"), "utf8").trim(),
+  assert.equal(readRegularFile(join(standalone, ".next", "BUILD_ID")).toString("utf8").trim(),
     buildId, "Standalone build ID differs from the checked build");
-  assert.ok(readdirSync(join(standalone, ".next", "static")).length,
-    "Standalone static assets missing");
-  return { ...identity, buildId, serverSha256: hash(readFileSync(join(standalone, "server.js"))),
-    lockSha256: hash(readFileSync(join(root, "package-lock.json"))),
+  return { ...identity, buildId, serverSha256: hash(readRegularFile(join(standalone, "server.js"))),
+    lockSha256: hash(readRegularFile(join(root, "package-lock.json"))),
     staticTree: hashStaticTree(join(standalone, ".next", "static")) };
 }
 
@@ -55,6 +90,7 @@ export function assertSameBuild(record, current) {
 
 function context(root, env) {
   assert.equal(env.GITHUB_ACTIONS, "true", "Build reuse is Actions-only");
+  assert.equal(process.platform, "linux", "Checked build reuse requires Linux descriptor-anchored traversal");
   assert.match(env.PORTAL_CI_EXPECTED_SHA ?? "", /^[0-9a-f]{40}$/);
   assert.match(env.GITHUB_RUN_ID ?? "", /^\d+$/);
   assert.match(env.GITHUB_RUN_ATTEMPT ?? "", /^\d+$/);
@@ -74,7 +110,7 @@ export function recordCheckedBuild(root = process.cwd(), env = process.env) {
 
 export function requireCheckedBuild(root = process.cwd(), env = process.env) {
   const { receipt, identity } = context(root, env);
-  assertSameBuild(JSON.parse(readFileSync(receipt, "utf8")), captureBuildIdentity(root, identity));
+  assertSameBuild(JSON.parse(readRegularFile(receipt).toString("utf8")), captureBuildIdentity(root, identity));
   console.log("Reusing exact-commit checked Portal build within this Actions job.");
 }
 

@@ -9,3 +9,7 @@ Base 7941cdaca4822a276141e62d15c9401c0738ceb2, merged #1604. Existing WebKit res
 - Six repeated release-routing occurrences in nine publisher-dependent workflows remain intact: Node22 vs Node24, manual vs main-push, and combined vs separate invocations differ. No central replacement until independently reviewed equivalence and trigger coverage established.
 
 Rollback by protected revert; no change to mandatory checks. Fresh full exact-head acceptance and comparative measured profiling required. No >50% or 70% claim.
+
+## Architecture 4.7 remediation (6 Dec)
+
+PR #1606 previous head 4bd365287415c1bb08abd64fd24e72e13e3a69c4 failed Biome import ordering (five downstream jobs) and CodeQL finding #204 (potential filesystem race). Correct imports and replace lstat/path-read with O_NOFOLLOW/O_NONBLOCK descriptor opens, fstat before and after descriptor reads, deterministic sorted static paths, Linux parent descriptor anchoring via /proc/self/fd, and guaranteed close. Root, nested links, changed names, added files and changed bytes have regression coverage. Build IDs, server, lock and receipt are also read through verified regular descriptors. Production CI reuse remains Linux-only within the isolated same job. Non-Linux local diagnostic traversal lacks the Linux ancestor-anchoring guarantee; no cross-run reuse or malicious-process isolation claimed. Fresh CodeQL and full CI required; no alert suppression or threshold relaxation. Existing public HIG advisory evidence is separate and remains open.
