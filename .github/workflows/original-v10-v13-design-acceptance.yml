@@ -9,6 +9,7 @@ on:
       - 'scripts/test-original-v10-v13-staged-review.mjs'
       - 'scripts/stage-pages-artifact.mjs'
       - 'scripts/prepare-original-v10-v13-release.mjs'
+      - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
       - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
       - 'docs/original-v10-v13-sole-owner-rights.json'
@@ -25,6 +26,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/prepare-original-v10-v13-release.mjs'
+      - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
       - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
       - 'docs/original-v10-v13-sole-owner-rights.json'
