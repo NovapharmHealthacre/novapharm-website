@@ -632,7 +632,44 @@
             "sha256": "7606aa53a639bdcde44fafe7c2391ac809c42741d809ff1ca595727d14cb2e52"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-12-v75-review-candidate.webp",
+          "gitBlob": "7eb5b8cd9d4642af9949fe46c79eb4c18dce4352",
+          "sha256": "e45259084b741db19502f4d0b819b16e9bca63df4df2c36fce3ea83fb975f066",
+          "bytes": 16584,
+          "width": 660,
+          "height": 746,
+          "source": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+          "credit": "Sprinno / Wikimedia Commons",
+          "licenceEvidence": "Author CC0 1.0 worldwide dedication",
+          "proposedAlt": "Empty medication blister pack",
+          "proposedCaption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Medication_blister_pack.jpg",
+          "originalSha256": "c7acabebfe99909c758ab3a1dd2902f8e4bf1e5a0eed8ed52a73a45e1bc476e6"
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-12-v75-review-candidate.webp",
+        "sha256": "e45259084b741db19502f4d0b819b16e9bca63df4df2c36fce3ea83fb975f066",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+        "licence": "cc0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: empty generic blister pack, no identifiable people or visible branding. Exact source SHA256 c7acabebfe99909c758ab3a1dd2902f8e4bf1e5a0eed8ed52a73a45e1bc476e6, derivative MAE 0.991, RMSE 1.852. Author CC0 1.0 worldwide dedication.",
+        "credit": "Sprinno / Wikimedia Commons",
+        "alt": "Empty medication blister pack",
+        "caption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "cc0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:01.967Z",
+        "signature": "Hh5QQCfBhg5iUNgPDw9d7JMWuhwVM/R4ueUBiT77eP4NyS8dVHGu/A/Flw3O5HgG4YmSsMQAHb4v4PyFOlxcAw=="
       }
     },
     {
@@ -992,19 +1029,41 @@
         },
         "repositoryBinaryCandidate": {
           "date": "2026-12-05",
-          "path": "assets/media/oncology/slot-18-breast-cancer-histology-candidate.webp",
-          "gitBlob": "963da76ac129aae17d107901e79624b2baefad72",
-          "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1",
-          "bytes": 724172,
+          "path": "assets/media/oncology/slot-18-v94-source-verified.webp",
+          "gitBlob": "39d1192adaec5b8cbeeb3352b9b02c6ec47dcaff",
+          "sha256": "91ea28fe3221ece614c9b5b30d9fded541818ba88cab087b2496ac9479036cb8",
+          "bytes": 519436,
           "width": 1920,
           "height": 1280,
           "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
-          "credit": "Dr. Cecil Fox / National Cancer Institute (image 2289)",
-          "licenceEvidence": "Commons records worldwide public-domain dedication and fallback grant for any purpose by the author, with NCI unrestricted reuse and credit request. Independent rights and scientific equivalence pending.",
-          "proposedAlt": "H&E-stained histologic slide of breast cancer cells invading surrounding tissue.",
-          "proposedCaption": "Representative breast cancer histology, original microscopy at 200×. Credit Dr. Cecil Fox / NCI. Owner-supplied resized image converted to WebP; not fluorescence microscopy or evidence of efficacy.",
-          "scope": "Actual owner-supplied WebP review bytes transferred and Git blob verified. Candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
+          "credit": "Dr. Cecil Fox / NCI (2289)",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+          "proposedAlt": "H&E-stained histology of breast cancer cells invading surrounding tissue",
+          "proposedCaption": "Representative breast cancer histology, original microscopy at 200×; not fluorescence microscopy or treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Breast_cancer_cells_%281%29.jpg",
+          "originalSha256": "c1d5b2ae9deaaac1deb68dfe68d46450b9b4a8c6000ca166440264ff3174482f"
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-18-v94-source-verified.webp",
+        "sha256": "91ea28fe3221ece614c9b5b30d9fded541818ba88cab087b2496ac9479036cb8",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: microscopy without identifiable individuals or branding. Exact source SHA256 c1d5b2ae9deaaac1deb68dfe68d46450b9b4a8c6000ca166440264ff3174482f, derivative MAE 4.863, RMSE 6.664. Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request.",
+        "credit": "Dr. Cecil Fox / NCI (2289)",
+        "alt": "H&E-stained histology of breast cancer cells invading surrounding tissue",
+        "caption": "Representative breast cancer histology, original microscopy at 200×; not fluorescence microscopy or treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:00.734Z",
+        "signature": "MtqLdVYTvGD4CT5iy6n3A/55ZlrxBUX9L9VxCIziSw/u7L/5tKjbtEKSDt97DJZXN0CW3mv1hje4LmtLMDiiBw=="
       }
     },
     {
@@ -1502,18 +1561,20 @@
         },
         "repositoryBinaryCandidate": {
           "date": "2026-12-05",
-          "path": "assets/media/oncology/slot-25-cancer-cells-candidate.webp",
-          "gitBlob": "ae488d210b5e92b04e097695b5c35513bbf2a0da",
-          "sha256": "e0c9e77d65780adfd3a5a3baa87338d99c1f74164c153cce2627a5b7ee5704d0",
-          "bytes": 461264,
+          "path": "assets/media/oncology/slot-25-v94-source-verified.webp",
+          "gitBlob": "ae63659d38cfa562f08ae271f2e4e6d6d4b9f94d",
+          "sha256": "35eb82aa7890c9936ef2e53ed92eb4bdbb026d1f39b569e22a39ae07d66936c9",
+          "bytes": 509490,
           "width": 1920,
           "height": 1283,
           "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
-          "credit": "Dr. Cecil Fox / NCI (image 2305)",
-          "licenceEvidence": "NCI Visuals Online image 2305 explicitly permits unrestricted reuse and requests source/creator credit; Commons records worldwide public-domain dedication. Independent rights and scientific equivalence pending.",
-          "proposedAlt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture.",
-          "proposedCaption": "Representative darkfield contrast microscopy of cancer cells in culture, original magnification 500×. Owner-supplied resized derivative converted to WebP; no claim of therapeutic efficacy. Credit Dr. Cecil Fox / NCI (image 2305). Re-encoded from the verified prior WebP at unchanged dimensions to meet the 800,000-byte ceiling; image-quality acceptance pending.",
-          "scope": "Exact candidate binary transferred; review only. No localPath, rightsEvidence, active sha256 or reviewStatus publication gate changes. Independent media, scientific/visual and production acceptance required."
+          "credit": "Dr. Cecil Fox / NCI (2305)",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+          "proposedAlt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture",
+          "proposedCaption": "Representative darkfield microscopy of cancer cells in culture, original magnification 500×; not evidence of treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Cancer_cells.jpg",
+          "originalSha256": "93bdb0eb380f1bef5bf1eaf7eab20af31ec9781de34d46f2ccc1bb94b66c8c67"
         },
         "previousReviewBinary": {
           "date": "2026-12-05",
@@ -1525,6 +1586,26 @@
           "height": 1283,
           "scope": "Byte-exact previous candidate retained in Git history; exceeds delivery ceiling; superseded by re-encoded WebP for independent image-quality acceptance."
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-25-v94-source-verified.webp",
+        "sha256": "35eb82aa7890c9936ef2e53ed92eb4bdbb026d1f39b569e22a39ae07d66936c9",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: microscopy without identifiable individuals or branding. Exact source SHA256 93bdb0eb380f1bef5bf1eaf7eab20af31ec9781de34d46f2ccc1bb94b66c8c67, derivative MAE 3.593, RMSE 5.317. Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request.",
+        "credit": "Dr. Cecil Fox / NCI (2305)",
+        "alt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture",
+        "caption": "Representative darkfield microscopy of cancer cells in culture, original magnification 500×; not evidence of treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:01.951Z",
+        "signature": "t3oYkDf6X8HiBEhmpufhjXQtlBvqHI4ggYFEPvHnUByEcBa7FBq4/Jw5nzFXO0LVb86XRrKuPaGGk4EMSh/HCg=="
       }
     }
   ]

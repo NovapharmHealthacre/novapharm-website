@@ -784,6 +784,51 @@
       "caption": "Representative industrial warehouse storage. No NovaPharm facility, GDP compliance or temperature-controlled storage claim.",
       "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
       "ownerApproval": "Owner approved; independent acceptance pending."
+    },
+    {
+      "path": "assets/media/oncology/slot-18-v94-source-verified.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+      "licence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "H&E-stained histology of breast cancer cells invading surrounding tissue",
+      "caption": "Representative breast cancer histology, original microscopy at 200×; not fluorescence microscopy or treatment efficacy.",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "ownerApproval": "signed owner editorial media decision; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-25-v94-source-verified.webp",
+      "type": "owner-supplied-oncology-microscopy-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+      "licence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1283",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture",
+      "caption": "Representative darkfield microscopy of cancer cells in culture, original magnification 500×; not evidence of treatment efficacy.",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "ownerApproval": "signed owner editorial media decision; production acceptance separate"
+    },
+    {
+      "path": "assets/media/oncology/slot-12-v75-review-candidate.webp",
+      "type": "oncology-photographic-review-candidate",
+      "source": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+      "licence": "Author CC0 1.0 worldwide dedication",
+      "generated": false,
+      "modified": true,
+      "dimensions": "660x746",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Empty medication blister pack",
+      "caption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
+      "technicalStatus": "source-verified-owner-editorial-candidate",
+      "ownerApproval": "signed owner editorial media decision; production acceptance separate"
     }
   ],
   "missingApprovedAssets": [
