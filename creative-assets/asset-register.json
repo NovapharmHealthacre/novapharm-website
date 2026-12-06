@@ -739,6 +739,51 @@
       "caption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
       "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
       "ownerApproval": "Owner approved; independent acceptance pending."
+    },
+    {
+      "path": "assets/media/oncology/slot-22-sample-preparation-candidate.webp",
+      "type": "owner-supplied-oncology-laboratory-review-candidate",
+      "source": "https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no",
+      "licence": "Unsplash commercial copyright licence; independent media and scientific acceptance pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Pipette dispensing liquid into a rack of sample tubes",
+      "caption": "Representative laboratory sample preparation. Photo: Louis Reed / Unsplash; resized and converted to WebP. Not a NovaPharm or Pfizer facility or oncology-specific process.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "Owner approved; independent acceptance pending."
+    },
+    {
+      "path": "assets/media/oncology/slot-13-laboratory-equipment-candidate.webp",
+      "type": "owner-supplied-oncology-review-candidate",
+      "source": "https://unsplash.com/photos/woman-standing-in-front-of-the-digital-machine-oCLuFi9GYNA",
+      "licence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Researcher operating laboratory equipment",
+      "caption": "Technician working with genomic sequencing equipment at the NCI Cancer Genomics Research Laboratory. Representative research context only. No NovaPharm facility or ADC manufacturing claim.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "Owner approved; independent acceptance pending."
+    },
+    {
+      "path": "assets/media/oncology/slot-24-warehouse-storage-candidate.webp",
+      "type": "owner-supplied-oncology-review-candidate",
+      "source": "https://unsplash.com/photos/a-warehouse-filled-with-lots-of-boxes-and-pallets-VnMbc9Szs-E",
+      "licence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+      "generated": false,
+      "modified": true,
+      "dimensions": "1920x1280",
+      "optimisedVariants": [],
+      "pageUsage": [],
+      "altText": "Palletized cartons on industrial warehouse shelving",
+      "caption": "Representative industrial warehouse storage. No NovaPharm facility, GDP compliance or temperature-controlled storage claim.",
+      "technicalStatus": "byte-verified-owner-supplied-webp-review-candidate",
+      "ownerApproval": "Owner approved; independent acceptance pending."
     }
   ],
   "missingApprovedAssets": [
