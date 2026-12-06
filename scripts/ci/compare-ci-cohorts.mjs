@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { percentile } from "./ci-latency-audit.mjs";
 
-const REPO = "NovapharmHealthacre/novapharm-website";
 const REQUIRED = ["Policy coverage and invariant verification",
   "Cross-estate regulated, AI, Google, Apple and native contracts"];
 const shaPattern = /^[a-f0-9]{40}$/;
@@ -90,33 +89,48 @@ export function validateManifest(manifest) {
   }
   return manifest.pairs;
 }
-async function get(path) {
-  const token=process.env.GITHUB_TOKEN;
-  const headers={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",
-    "User-Agent":"novapharm-ci-cohort-readonly"};
-  if(token)headers.Authorization="Bearer "+token;
-  const r=await fetch("https://api.github.com/repos/"+REPO+path,{headers,signal:AbortSignal.timeout(15000)});
-  assert.ok(r.ok,"Read-only GitHub API HTTP "+r.status);
-  return r.json();
-}
-async function load(sha,expected) {
-  const [runs,checks]=await Promise.all([
-    get("/actions/runs?event=pull_request&head_sha="+sha+"&per_page=100"),
-    get("/commits/"+sha+"/check-runs?filter=latest&per_page=100")]);
-  return observeHead(sha,runs,checks,expected);
-}
-async function main(){
-  const path=process.argv[2]; assert.ok(path,"Usage: node scripts/ci/compare-ci-cohorts.mjs manifest.json");
-  const specs=validateManifest(JSON.parse(readFileSync(path,"utf8")));
-  const pairs=[],rejected=[];
-  for(const p of specs){
-    try{
-      const before=await load(p.before,p.expected),after=await load(p.after,p.expected);
-      pairs.push({riskClass:p.riskClass,rationale:p.rationale,before,after});
-    }catch(e){rejected.push({before:p.before,after:p.after,reason:e.message});}
+// Analysis is deliberately offline. The reviewed manifest and exported
+// GitHub responses are data only: no network client, token or outbound request.
+export function compareEvidence(manifest, evidence) {
+  const specs = validateManifest(manifest);
+  assert.equal(evidence?.schemaVersion, 1, "Unsupported evidence schema");
+  assert.ok(Array.isArray(evidence.snapshots), "Missing evidence snapshots");
+  const snapshots = new Map();
+  for (const snapshot of evidence.snapshots) {
+    assert.match(snapshot?.sha, shaPattern, "Invalid evidence head");
+    assert.ok(!snapshots.has(snapshot.sha), "Duplicate evidence snapshot");
+    snapshots.set(snapshot.sha, snapshot);
   }
-  console.log(JSON.stringify(summarizePairs(pairs,rejected),null,2));
-  if(rejected.length) process.exitCode=1;
+  const pairs = [], rejected = [];
+  function load(sha, expected) {
+    const snapshot = snapshots.get(sha);
+    assert.ok(snapshot, "Missing exact-head evidence snapshot");
+    return observeHead(sha, snapshot.workflows, snapshot.checks, expected);
+  }
+  for (const p of specs) {
+    try {
+      const before = load(p.before, p.expected), after = load(p.after, p.expected);
+      pairs.push({ riskClass:p.riskClass, rationale:p.rationale, before, after });
+    } catch (error) {
+      rejected.push({ before:p.before, after:p.after, reason:error.message });
+    }
+  }
+  return {
+    ...summarizePairs(pairs, rejected),
+    evidenceSource: "offline GitHub response exports; provenance requires independent verification",
+    evidenceProvenanceVerified: false
+  };
+}
+async function main() {
+  const [manifestPath, evidencePath] = process.argv.slice(2);
+  assert.ok(manifestPath && evidencePath,
+    "Usage: node scripts/ci/compare-ci-cohorts.mjs manifest.json evidence.json");
+  const report = compareEvidence(
+    JSON.parse(readFileSync(manifestPath, "utf8")),
+    JSON.parse(readFileSync(evidencePath, "utf8"))
+  );
+  console.log(JSON.stringify(report, null, 2));
+  if (report.rejectedPairs) process.exitCode = 1;
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   main().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { observeHead, summarizePairs, validateManifest } from "./ci/compare-ci-cohorts.mjs";
+import { observeHead, summarizePairs, validateManifest, compareEvidence } from "./ci/compare-ci-cohorts.mjs";
 const sha="a".repeat(40), next="b".repeat(40);
 const names=["Policy coverage and invariant verification","Cross-estate regulated, AI, Google, Apple and native contracts"];
 const expected={workflows:["Unified"],checks:names};
@@ -39,4 +39,20 @@ test("manifest prevents reusing the same head or unreviewed scope",()=>{
   assert.equal(validateManifest({schemaVersion:1,pairs:[p]}).length,1);
   assert.throws(()=>validateManifest({schemaVersion:1,pairs:[p,p]}));
   assert.throws(()=>validateManifest({schemaVersion:1,pairs:[{...p,rationale:""}]}));
+});
+
+test("offline comparator accepts only complete exact-head evidence and never certifies provenance",()=>{
+  const a=fixture(), b=fixture();
+  b.workflows.workflow_runs[0].head_sha=next;
+  for(const check of b.checks.check_runs)check.head_sha=next;
+  const manifest={schemaVersion:1,pairs:[{riskClass:"R3",rationale:"same scope",before:sha,after:next,expected}]};
+  const evidence={schemaVersion:1,snapshots:[{sha,...a},{sha:next,...b}]};
+  const report=compareEvidence(manifest,evidence);
+  assert.equal(report.acceptedPairs,1);
+  assert.equal(report.evidenceProvenanceVerified,false);
+  assert.equal(report.observedThresholdMet,false);
+  assert.equal(compareEvidence(manifest,{schemaVersion:1,snapshots:[{sha,...a}]}).rejectedPairs,1);
+  assert.throws(()=>compareEvidence(manifest,{schemaVersion:1,snapshots:[{sha,...a},{sha,...a}]}),/Duplicate evidence snapshot/);
+  b.checks.check_runs[0].head_sha=sha;
+  assert.equal(compareEvidence(manifest,evidence).rejectedPairs,1);
 });
