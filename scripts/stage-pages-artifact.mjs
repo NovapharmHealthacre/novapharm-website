@@ -22,6 +22,8 @@ import { tmpdir } from "node:os";
 const root = resolve(process.cwd());
 const output = resolve(process.argv[2] || "_site");
 const originalDesignReview = process.argv.includes("--original-design-review");
+const distributionV3Review = process.argv.includes("--distribution-v3-review");
+if (distributionV3Review && (!output.startsWith(resolve(tmpdir()) + "/") || originalDesignReview)) throw new Error("Distribution V3 staging review must be isolated and temporary");
 if (originalDesignReview && !output.startsWith(resolve(tmpdir()) + "/")) throw new Error("Original-design review is temporary and nonpublishable");
 
 const allowedTopLevelDirectories = new Set([
@@ -610,6 +612,12 @@ if (originalDesignReview) {
   const { composeOriginalDesignStagingReview } = await import("./compose-original-v10-v13-staging-review.mjs");
   const review = await composeOriginalDesignStagingReview(output, releaseSha);
   console.log("Original-design staging review only:", JSON.stringify(review));
+}
+
+if (distributionV3Review) {
+  const { composeDistributionV3StagingReview } = await import("./distribution-v3/compose-staging-review.mjs");
+  const review = composeDistributionV3StagingReview(output, releaseSha);
+  console.log("Distribution V3 staging review only:", JSON.stringify(review));
 }
 
 const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);

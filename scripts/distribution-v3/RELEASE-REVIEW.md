@@ -1,0 +1,10 @@
+# Distribution V3.3 — protected production integration review
+
+This draft implements only a temporary review option of the existing Pages staging command. The default artifact and automatic protected publisher are unchanged. Do not merge as a production launch or remove the existing legacy Distribution checks. The review artifact contains an explicit nonpublication notice.
+
+- Existing stock photographs replace 18 held placements, with exact registered checksums and commercial corporate use terms. This is not exact photographic parity; independently review the substitution suitability, privacy, attribution, reuse and distribution rights. Do not imply the photographs show a port, refrigerated room, actual facility or contracted service. Exact original third-party images remain unlicensed and are not copied.
+- Natural Earth v5.1.2 boundaries and Natural Earth I satellite-derived land cover: verify source hashes, geometry, attribution and raster alignment; no live satellite feed or geopolitical endorsement.
+- The staging option isolates Distribution HTML and three delivery assets; all other staged paths must remain byte-identical, including V10/V13, Oncology, commerce, auth and consent.
+- Independently review all 20 placements and full desktop/mobile Chromium/WebKit screenshots, keyboard/accessibility, shared chrome, links, CSP, consent, actual map interactions, WMS preview (16/64), economics and quality controls (6). Source CI and browser receipts are not independent approval.
+- For production, separately add scoped exact-head and exact-artifact authority to the existing guarded publisher, reconcile obsolete Distribution-specific assertions with the new contract and preserve all unrelated checks. Obtain real independent media/quality/security review events and owner signoff; no self-issued acceptance. Verify staged provenance, live bytes, browser journeys and rollback. Do not publish the review artifact.
+- No regulated wholesale, 3PL integration, inventory write, payments, emails, new paid services or changes to #1467/#495. Retain master #356, #689, #664 (25 work packages, 40 module targets).

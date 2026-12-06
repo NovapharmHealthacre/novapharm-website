@@ -1,0 +1,30 @@
+{
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_admin_0_countries.geojson",
+  "release": "v5.1.2",
+  "sourceCommit": "f1890d9f152c896d250a77557a5751a93d494776",
+  "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+  "licenseSha256": "2631b5b39b6d1acc56de75235109b5af2dbb4b0ac5a127b6f06185977247fd4b",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "license": "Public domain per publisher",
+  "regions": 176,
+  "satellite": "replaced-with-natural-earth-land-cover",
+  "independentMapReview": "pending",
+  "productionAuthority": false,
+  "normalizedLicenseSha256": "c5e1662cfd5c45c555e61b39ecbf601581e91ecb5c8835f8646852db4f8c79cd",
+  "licenseNormalization": "Trailing whitespace only; original publisher bytes retained in local evidence.",
+  "raster": {
+    "source": "https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_LC_SR.zip",
+    "publisherPage": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "licence": "Natural Earth public-domain raster data",
+    "sourceArchiveSha256": "991bade88d0b14a2a0ba080ce40e03ba7e2dbe96454ec319f77a7c25b17c8c3d",
+    "sourceTiffSha256": "1b89be2d9e99500a4c841cb08b1c77ef16389ca1470ca1db2c048ae24c0ecdbe",
+    "deliverySha256": "cb9cdf5dfb9655657f7bdd051f3dcf936b26dbdf99dc0aaf628d91c9a6350ec6",
+    "width": 1800,
+    "height": 900,
+    "sourceWidth": 10800,
+    "sourceHeight": 5400,
+    "description": "Satellite-derived land cover and shaded relief; not real-time satellite imagery",
+    "independentReview": "pending"
+  }
+}
