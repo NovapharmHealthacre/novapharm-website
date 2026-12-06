@@ -1,3 +1,4 @@
+import "./test-oncology-v3-scoped-release.mjs";
 import "./test-oncology-v100-replacements.mjs";
 import "./test-oncology-v3-owner-media.mjs";
 import assert from "node:assert/strict";
