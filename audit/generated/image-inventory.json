@@ -15966,9 +15966,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 2,
-      "referenceCount": 2,
+      "usageCount": 3,
+      "referenceCount": 3,
       "usageFiles": [
+        "scripts/test-platform-modes.mjs",
         "scripts/verify-original-design-oncology-unchanged.mjs",
         "src/content/oncology-v3/media-register.json"
       ],
@@ -16890,10 +16891,11 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 1,
-      "referenceCount": 1,
+      "usageCount": 2,
+      "referenceCount": 2,
       "usageFiles": [
-        "creative-assets/asset-register.json"
+        "creative-assets/asset-register.json",
+        "scripts/test-platform-modes.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-067",
@@ -17346,10 +17348,11 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 1,
-      "referenceCount": 1,
+      "usageCount": 2,
+      "referenceCount": 2,
       "usageFiles": [
-        "creative-assets/asset-register.json"
+        "creative-assets/asset-register.json",
+        "scripts/test-platform-modes.mjs"
       ],
       "exactDuplicateGroup": null,
       "perceptualDuplicateCandidateGroup": "visual-candidate-068",
