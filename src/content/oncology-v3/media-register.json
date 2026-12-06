@@ -405,7 +405,46 @@
             "sha256": "61f844e8fac9916390108c6bbe9a7e90ddb93d85fce204bad8e2701bb7cb99f6"
           },
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-05-v100-73bed690d665.webp",
+          "sha256": "73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09",
+          "gitBlob": "8a6d792d4529b6bf052dae9fa327a74566c45bc5",
+          "bytes": 538538,
+          "width": 1920,
+          "height": 1493,
+          "source": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+          "credit": "NIAID",
+          "licenceEvidence": "CC BY 2.0; https://creativecommons.org/licenses/by/2.0/; Commons revision 1103648772. ",
+          "proposedAlt": "Colourised scanning electron micrograph of a healthy T lymphocyte",
+          "proposedCaption": "Representative healthy T lymphocyte; not an engineered cell or treatment outcome.",
+          "originalSha1": "25ce72c8124a3edf4898b9c1e3a61682196bb220",
+          "originalSha256": "0f52f1af0c6a02fcafebb1aa86dde565b110b7490867f35010a4be52fc1e516a",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/T_Lymphocyte_-_NIAID.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1103648772,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-05-v100-73bed690d665.webp",
+        "sha256": "73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+        "licence": "cc-by-2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg\",\"sourceRevision\":1103648772,\"originalSha1\":\"25ce72c8124a3edf4898b9c1e3a61682196bb220\",\"originalSha256\":\"0f52f1af0c6a02fcafebb1aa86dde565b110b7490867f35010a4be52fc1e516a\",\"derivativeSha256\":\"73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "NIAID",
+        "alt": "Colourised scanning electron micrograph of a healthy T lymphocyte",
+        "caption": "Representative healthy T lymphocyte; not an engineered cell or treatment outcome.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-2.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.256Z",
+        "signature": "QvUWUA5tXqKkdSDdPG0nGDtuzWpH9VtwkJIyPNisUizGt1IQ6TAFcLE20Mvw0S4R6qARt+jrr++rK1cX1ZrsBA=="
       }
     },
     {
@@ -467,6 +506,25 @@
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         },
         "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-06-v100-8e350d91be0e.webp",
+          "sha256": "8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e",
+          "gitBlob": "9f7e6aeecc29d821b026eb20961c60a4d4f9eda2",
+          "bytes": 10160,
+          "width": 300,
+          "height": 300,
+          "source": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+          "credit": "Evilonan",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 884457385. ",
+          "proposedAlt": "Static frame from label-free live-cell microscopy of T-cell and cancer-cell interaction",
+          "proposedCaption": "Static frame from experimental live-cell microscopy footage of cytotoxic T cells and cancer cells; not proof of clinical efficacy.",
+          "originalSha1": "d5b1907b1df167e64838d962998c21c93de368a9",
+          "originalSha256": "656528840e5504b98ef0d5cbdd31d0eee2b6cb66af23fa7787f0dbc20091a345",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/T-cell_killing_cancer_cell.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 884457385,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
           "date": "2026-12-05",
           "path": "assets/media/oncology/slot-06-killer-t-cells-candidate.webp",
           "gitBlob": "4da5f9d6bd1475d5ebef402b454b8c0b4723e488",
@@ -481,6 +539,26 @@
           "proposedCaption": "Representative microscopy; credit Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH. Owner-supplied image converted to WebP. Not evidence of treatment efficacy.",
           "scope": "Actual owner-supplied WebP review bytes transferred and Git blob verified. Candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-06-v100-8e350d91be0e.webp",
+        "sha256": "8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif\",\"sourceRevision\":884457385,\"originalSha1\":\"d5b1907b1df167e64838d962998c21c93de368a9\",\"originalSha256\":\"656528840e5504b98ef0d5cbdd31d0eee2b6cb66af23fa7787f0dbc20091a345\",\"derivativeSha256\":\"8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Evilonan",
+        "alt": "Static frame from label-free live-cell microscopy of T-cell and cancer-cell interaction",
+        "caption": "Static frame from experimental live-cell microscopy footage of cytotoxic T cells and cancer cells; not proof of clinical efficacy.",
+        "changes": "Extracted static frame 49 (zero-based), metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.259Z",
+        "signature": "90eSXv8I5K/qK4Omh290Mi8NB0dVcOeOD7+cw4JpvOyOr0epw7uTRuUxKNmK/8p1n0LOgz1ksqZ2ayooS+yYDQ=="
       }
     },
     {
@@ -1748,6 +1826,25 @@
           "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
         },
         "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-20-v100-0dbbd4262efd.webp",
+          "sha256": "0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715",
+          "gitBlob": "f4df279d908089336acf30b38052912eecc3859c",
+          "bytes": 414054,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+          "credit": "CoRus13",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 865559141. ",
+          "proposedAlt": "High-magnification histopathology of colorectal adenocarcinoma",
+          "proposedCaption": "Representative colorectal adenocarcinoma histopathology; not a treatment response or a diagnostic result for a specific patient.",
+          "originalSha1": "7e98400b7bfc1795240f52dec4a0802474a21ab3",
+          "originalSha256": "6a4341c27195dd0a36a865443b4eab8ba14710332b3eb27fa0989b3f79f85b19",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 865559141,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
           "date": "2026-12-05",
           "path": "assets/media/oncology/slot-20-colorectal-cancer-candidate.webp",
           "gitBlob": "3458c4f583aac12ecbce2df2870576c0441508c0",
@@ -1762,6 +1859,26 @@
           "proposedCaption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
           "scope": "Review candidate only; not approved for publication."
         }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-20-v100-0dbbd4262efd.webp",
+        "sha256": "0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg\",\"sourceRevision\":865559141,\"originalSha1\":\"7e98400b7bfc1795240f52dec4a0802474a21ab3\",\"originalSha256\":\"6a4341c27195dd0a36a865443b4eab8ba14710332b3eb27fa0989b3f79f85b19\",\"derivativeSha256\":\"0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "CoRus13",
+        "alt": "High-magnification histopathology of colorectal adenocarcinoma",
+        "caption": "Representative colorectal adenocarcinoma histopathology; not a treatment response or a diagnostic result for a specific patient.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.264Z",
+        "signature": "9Gcge4U6xvALtwcyaDI6ILaCnXOEjzR5yFg0BcAw/GTqK39ssRTvm49PaRWViHmXB+j03B7nZIEi9tGAJeLNDw=="
       }
     },
     {
