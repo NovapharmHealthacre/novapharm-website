@@ -35,6 +35,8 @@ jobs:
           python3 nova-core/quantum/qsharp/validate.py --reference-tests
           python3 nova-core/science/reference.py --test
           python3 nova-core/science/advanced.py
+          python3 nova-core/science/ml.py
+          python3 nova-core/science/quantum_reference.py
           python3 nova-core/science/validate_programme.py
           node scripts/intelligence-architecture-dashboard.mjs > "$RUNNER_TEMP/npi-architecture.html"
       - name: Compile and test dependency-free Rust reference
@@ -46,6 +48,7 @@ jobs:
           cargo test --locked --offline
           cargo clippy --locked --offline --all-targets -- -D warnings
           python3 science/numerical.py --parity
+          python3 science/parity_float.py --parity
 
   parallel-workstreams:
     name: Workstream ${{ matrix.lane.id }} source checks
