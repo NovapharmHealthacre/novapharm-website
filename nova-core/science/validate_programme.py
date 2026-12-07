@@ -34,3 +34,23 @@ for category, mapping in (("departments", "parents"), ("quantum", "parent")):
         assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", mapping))
 assert audit["constraints"] == data["constraints"]
 print("V3 evidence snapshot: parent, department and quantum states preserved.")
+
+# V3.1 comprehensive evidence register and V3.2 observations are additive.
+v31 = json.loads((root / "nova-core/science/evidence-v31.json").read_text())
+assert len(v31["milestones"]) == 120
+assert [m["id"] for m in v31["milestones"]] == [m["id"] for m in parent["milestones"]]
+for old, new in zip(parent["milestones"], v31["milestones"]):
+    assert all(old[k] == new[k] for k in ("id", "title", "state", "productionAccepted", "workPackage", "relatedPrs"))
+    assert new["evidence"] is None or isinstance(new["evidence"], str) and new["evidence"]
+    assert isinstance(new["remaining"], str) and new["remaining"]
+for category, mapping in (("departments", "parents"), ("quantum", "parent")):
+    assert len(v31[category]) == 20
+    for old, new in zip(data[category], v31[category]):
+        assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", mapping))
+assert v31["constraints"] == data["constraints"]
+v32 = json.loads((root / "nova-core/science/evidence-v32.json").read_text())
+assert v32["productionAccepted"] is False
+assert v32["priorEvidence"] == "nova-core/science/evidence-v31.json"
+assert len({x["id"] for x in v32["observations"]}) == len(v32["observations"])
+assert all(x["id"] in ids and isinstance(x["evidence"], str) and x["evidence"] for x in v32["observations"])
+print("V3.1/V3.2 evidence: 120 parent, 20 department and 20 quantum records preserved; additive observations only.")
