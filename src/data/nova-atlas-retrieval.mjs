@@ -1,3 +1,4 @@
+import { validateNovaNormalizedEvidencePair } from "../core/ai/nova-governed-medicine-answer.mjs";
 // Private read-only candidate for the existing governed medicine-answer contract.
 // Handles are bound by an independently reviewed server identity. No connection,
 // schema creation, source approval, vector search or public route is performed.
@@ -84,4 +85,66 @@ export function createNovaAtlasRetrieval({
     return grant;
   }
   return Object.freeze({ loadAcceptedEvidence, resolveSourceRight });
+}
+
+// Source-only projection contract. The trusted operator supplies independently
+// reviewed content and exact resource-level rights, never inferred text or grants.
+// The two verifiers must be externally owned, current and cryptographically
+// bound to the complete frozen subject. No collection is written or created here.
+export function createNovaNormalizedEvidenceReadModel({enabled=false,workspaceId,
+  verifyLineageAdmission,verifyResourceExternalAiRight,clock=Date.now}={}) {
+  if(enabled!==true||!scalar(workspaceId,WORKSPACE)||
+     [verifyLineageAdmission,verifyResourceExternalAiRight,clock].some(v=>typeof v!=="function"))throw deny();
+  const sha=v=>typeof v==="string"&&/^[a-f0-9]{64}$/u.test(v);
+  const exact=(v,keys)=>safeRow(v,keys)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+  const snapshot=v=>{
+    const copy=structuredClone(v);
+    for(const value of Object.values(copy)){
+      if(Array.isArray(value)){
+        if(!value.every(x=>typeof x==="string"))throw deny();
+        Object.freeze(value);
+      }else if(value!==null&&!["string","boolean","number"].includes(typeof value))throw deny();
+    }
+    return Object.freeze(copy);
+  };
+  const lineageKeys=["workspaceId","medicineId","sourceId","sourceVersion","resourceId","resourceSha256",
+    "rowId","provenanceSha256","manifestSha256","transactionId","identityRevision","privateRightsRevision",
+    "privateAdmissionStatus","customerPublishApproved"];
+  const approvalKeys=["workspaceId","sourceId","sourceVersion","resourceId","resourceSha256","manifestSha256",
+    "rowId","recordContentSha256","rightsRevision","approvalRecordSha256","purpose"];
+  return Object.freeze({
+    async project(input) {
+      if(!exact(input,["lineage","evidence","right","resourceApproval"])||
+         !exact(input.lineage,lineageKeys)||!exact(input.evidence,evidenceFields)||
+         !exact(input.right,rightFields)||!exact(input.resourceApproval,approvalKeys))throw deny();
+      const lineage=snapshot(input.lineage), evidence=snapshot(input.evidence),
+        right=snapshot(input.right), resourceApproval=snapshot(input.resourceApproval);
+      const subject=Object.freeze({lineage,evidence,right,resourceApproval});
+      const valid=now=>Number.isSafeInteger(now)&&now>=0&&
+        lineage.workspaceId===workspaceId&&
+        [lineage.medicineId,lineage.sourceId,lineage.sourceVersion,lineage.resourceId,lineage.rowId,
+          lineage.transactionId,lineage.identityRevision,lineage.privateRightsRevision,
+          evidence.id,right.rightsRevision,right.reviewedBy].every(v=>scalar(v,ID))&&
+        [lineage.resourceSha256,lineage.provenanceSha256,lineage.manifestSha256].every(sha)&&
+        lineage.privateAdmissionStatus==="privately_admitted_not_published"&&lineage.customerPublishApproved===false&&
+        evidence.id===lineage.rowId&&evidence.sourceId===lineage.sourceId&&evidence.sourceVersion===lineage.sourceVersion&&
+        evidence.provenanceSha256===lineage.provenanceSha256&&
+        validateNovaNormalizedEvidencePair({row:evidence,grant:right,workspaceId,medicineId:lineage.medicineId,now})&&
+        resourceApproval.workspaceId===workspaceId&&resourceApproval.sourceId===lineage.sourceId&&
+        resourceApproval.sourceVersion===lineage.sourceVersion&&resourceApproval.resourceId===lineage.resourceId&&
+        resourceApproval.resourceSha256===lineage.resourceSha256&&resourceApproval.manifestSha256===lineage.manifestSha256&&
+        resourceApproval.rowId===lineage.rowId&&resourceApproval.recordContentSha256===evidence.recordContentSha256&&
+        resourceApproval.rightsRevision===right.rightsRevision&&
+        resourceApproval.approvalRecordSha256===right.approvalRecordSha256&&resourceApproval.purpose===PURPOSE;
+      const before=clock();
+      if(!valid(before)||await verifyLineageAdmission(subject)!==true||
+        await verifyResourceExternalAiRight(subject)!==true)throw deny();
+      const after=clock();
+      if(after<before||!valid(after))throw deny();
+      // Keep linkage with projection. This is not a source-wide grant or
+      // publication receipt. Storage and per-request revocation are separate.
+      return Object.freeze({contract:"nova.normalized-evidence-candidate.v1",...subject,
+        productionCertified:false,customerPublishApproved:false});
+    }
+  });
 }

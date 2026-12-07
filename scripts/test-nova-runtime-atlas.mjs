@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createNovaBedrockRuntime, loadNovaBedrockRuntime } from "../src/core/ai/nova-bedrock-runtime.mjs";
-import { createNovaAtlasRetrieval } from "../src/data/nova-atlas-retrieval.mjs";
+import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel } from "../src/data/nova-atlas-retrieval.mjs";
 const workspaceId = "nova-internal";
 const medicineId = "medicine-1";
 const row = { workspaceId, medicineId, id:"record-1", acceptanceStatus:"accepted",isSample:false,evidenceType:"observed_fact" };
@@ -141,4 +142,55 @@ test("raw private admission status and resource-scoped rights never imply extern
   await assert.rejects(adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
   const privateOnly={...grant,allowedPurposes:["private_medicine_admission"]};
   await assert.rejects(atlas([row],[privateOnly]).adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
+});
+
+function normalizedFixture(){
+  const h="a".repeat(64), b="b".repeat(64);
+  const content={workspaceId,medicineId,id:"record-1",sourceId:"source-1",sourceVersion:"version-1",
+    title:"Synthetic test title",passage:"Synthetic test passage",sourceUrl:"https://publisher.example.org/evidence"};
+  const evidence={...content,acceptanceStatus:"accepted",isSample:false,verifiedByEvidenceAuthority:true,
+    acceptanceReceiptSha256:h,evidenceType:"observed_fact",provenanceSha256:h,
+    recordContentSha256:createHash("sha256").update(JSON.stringify(content)).digest("hex")};
+  const right={workspaceId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,status:"active",
+    revokedAt:null,verifiedByRightsAuthority:true,externalAiMedicineAnswerApproved:true,rightsRevision:"external-1",
+    approvalRecordSha256:b,reviewedBy:"reviewer-1",reviewedAt:"2026-01-01T00:00:00Z",
+    approvedPublisherHosts:["publisher.example.org"],allowedPurposes:["external_ai_medicine_answer"],
+    validFrom:"2026-01-01T00:00:00Z",validUntil:"2027-01-01T00:00:00Z"};
+  const lineage={workspaceId,medicineId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,resourceId:"resource-1",
+    resourceSha256:h,rowId:content.id,provenanceSha256:h,manifestSha256:b,transactionId:"transaction-1",
+    identityRevision:"identity-1",privateRightsRevision:"private-1",privateAdmissionStatus:"privately_admitted_not_published",
+    customerPublishApproved:false};
+  const resourceApproval={workspaceId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,
+    resourceId:lineage.resourceId,resourceSha256:h,manifestSha256:b,rowId:content.id,
+    recordContentSha256:evidence.recordContentSha256,rightsRevision:right.rightsRevision,
+    approvalRecordSha256:b,purpose:"external_ai_medicine_answer"};
+  return {lineage,evidence,right,resourceApproval};
+}
+const projectionModel=overrides=>createNovaNormalizedEvidenceReadModel({enabled:true,workspaceId,
+  clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifyLineageAdmission:async()=>true,
+  verifyResourceExternalAiRight:async()=>true,...overrides});
+test("normalized projection preserves exact reviewed content and resource linkage without publishing",async()=>{
+  assert.throws(()=>createNovaNormalizedEvidenceReadModel(),/denied/);
+  const input=normalizedFixture();const original=input.evidence.passage;
+  const model=projectionModel({verifyLineageAdmission:async subject=>{
+    assert.ok(Object.isFrozen(subject.evidence));input.evidence.passage="changed";return true;
+  }});
+  const out=await model.project(input);
+  assert.equal(out.evidence.passage,original);assert.equal(out.resourceApproval.resourceId,"resource-1");
+  assert.equal(out.productionCertified,false);assert.equal(out.customerPublishApproved,false);
+});
+test("normalized projection rejects wrong resource, altered content, cross-workspace and private-only rights",async()=>{
+  for(const change of [x=>x.resourceApproval.resourceId="other",x=>x.evidence.passage="changed",
+    x=>x.lineage.workspaceId="other",x=>x.right.allowedPurposes=["private_observed_prescribing_ingestion"],
+    x=>x.lineage.privateAdmissionStatus="quarantined_never_publish",x=>x.resourceApproval.manifestSha256="c".repeat(64),
+    x=>x.right.externalAiMedicineAnswerApproved=false]){
+    const input=normalizedFixture();change(input);await assert.rejects(projectionModel().project(input),/denied/);
+  }
+  for(const override of [{verifyLineageAdmission:async()=>false},{verifyResourceExternalAiRight:async()=>false}])
+    await assert.rejects(projectionModel(override).project(normalizedFixture()),/denied/);
+});
+test("normalized projection denies a right expiring during independent verification",async()=>{
+  let now=Date.parse("2026-12-01T00:00:00Z");
+  const model=projectionModel({clock:()=>now,verifyResourceExternalAiRight:async()=>{now=Date.parse("2027-01-01T00:00:00Z");return true;}});
+  await assert.rejects(model.project(normalizedFixture()),/denied/);
 });

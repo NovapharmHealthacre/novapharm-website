@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { createNovaAuthorityVerifier,novaAuthoritySigningBytes,novaAuthoritySubject } from "../src/core/ai/nova-signed-authority.mjs";
 import { createNovaDurableAudit, createNovaAnswerAuditSinks } from "../src/core/ai/nova-durable-audit.mjs";
-import { createNovaPrivateBindings } from "../src/core/ai/nova-private-bindings.mjs";
+import { createNovaPrivateBindings, createNovaAuthenticatedQuestionBoundary } from "../src/core/ai/nova-private-bindings.mjs";
 const {publicKey,privateKey}=generateKeyPairSync("ed25519");
 const publicKeyPem=publicKey.export({type:"spki",format:"pem"});
 const scope={principalId:"reviewer-1",workspaceId:"nova-internal",sessionRevision:"revision-1"};
@@ -61,4 +61,33 @@ test("question-level audit and metric receipts are durable, scoped and metadata-
   const failure=createNovaAnswerAuditSinks({enabled:true,client:{async send(){throw Error("storage failed");}},
     tableName:"test-audit",...scope});
   await assert.rejects(failure.recordAudit(preflight),/storage failed/);
+});
+
+test("authenticated question boundary accepts only request fields and closes request-local runtime",async()=>{
+  assert.throws(()=>createNovaAuthenticatedQuestionBoundary(),/denied/);
+  const identity={...scope,verified:true,mfaVerified:true,accessScopes:["intelligence:research"]};
+  let calls=0,closed=0,created=0;
+  const boundary=createNovaAuthenticatedQuestionBoundary({enabled:true,resolveSession:async()=>identity,
+    createRuntime:async bound=>{created++;assert.ok(Object.isFrozen(bound));return {productionCertified:false,
+      answerMedicineQuestion:async q=>{calls++;assert.deepEqual(q,{medicineId:"medicine-1",question:"Review evidence"});return {
+        status:"draft_requires_human_review",productionCertified:false,controls:{productionWriteAllowed:false}};},
+      close(){closed++;}};}});
+  await assert.rejects(boundary({medicineId:"medicine-1",question:"Review evidence",identity}),/denied/);
+  assert.equal(created,0);
+  await boundary({medicineId:"medicine-1",question:"Review evidence"});
+  assert.equal(calls,1);assert.equal(closed,1);
+  identity.mfaVerified=false;
+  await assert.rejects(boundary({medicineId:"medicine-1",question:"Review evidence"}),/denied/);
+  assert.equal(created,1);
+});
+test("authenticated question boundary discards a draft if the server session changes and closes runtime",async()=>{
+  const identity={...scope,verified:true,mfaVerified:true,accessScopes:["board"]};
+  let closed=0;
+  const boundary=createNovaAuthenticatedQuestionBoundary({enabled:true,resolveSession:async()=>identity,
+    createRuntime:async()=>({productionCertified:false,answerMedicineQuestion:async()=>{
+      identity.sessionRevision="revoked";return {status:"draft_requires_human_review",productionCertified:false,
+        controls:{productionWriteAllowed:false}};
+    },close(){closed++;}})});
+  await assert.rejects(boundary({medicineId:"medicine-1",question:"Review evidence"}),/denied/);
+  assert.equal(closed,1);
 });
