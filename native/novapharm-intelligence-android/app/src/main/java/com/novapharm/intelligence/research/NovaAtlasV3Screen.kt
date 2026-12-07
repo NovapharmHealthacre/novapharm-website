@@ -141,7 +141,12 @@ object NovaAtlasV3Screen {
         val hypothesis = EditText(context).apply { hint = "Working hypothesis"; contentDescription = hint }
         column.addView(hypothesis)
         text("02 / Investigate", 17f)
-        val reviewStatus = text("", 13f)
+        val reviewStatus = text("", 16f).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val reviewProgress = android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
+            contentDescription = "Local research review progress"
+        }
+        column.addView(reviewProgress, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (16 * context.resources.displayMetrics.density).toInt()))
+        val reviewRemaining = text("", 13f)
         val reviewControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         column.addView(reviewControls)
         text("03 / Decide · Evidence not admitted", 17f)
@@ -159,6 +164,9 @@ object NovaAtlasV3Screen {
                 fun updateCoverage() {
                     val count = (0 until reviewControls.childCount).count { (reviewControls.getChildAt(it) as CheckBox).isChecked }
                     reviewStatus.text = "$count / ${drivers.size} self-reviewed topics · not verified evidence"
+                    reviewProgress.max = drivers.size.coerceAtLeast(1)
+                    reviewProgress.progress = count
+                    reviewRemaining.text = "${drivers.size - count} not yet self-reviewed. All ${drivers.size} topics still require accepted evidence."
                 }
                 drivers.forEach { driver -> reviewControls.addView(CheckBox(context).apply { text = driver; setOnCheckedChangeListener { _, _ -> updateCoverage() } }) }
                 updateCoverage()

@@ -174,8 +174,15 @@ struct AtlasV3View: View {
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(reviewed.contains(driver) ? .isSelected : [])
                     }
-                    ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
-                    Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Research review progress").font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                        Text("\(reviewed.count) / \(layer.drivers.count)").font(.title2.weight(.semibold)).monospacedDigit()
+                        ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
+                            .accessibilityLabel("Local research review progress")
+                        Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                        Text("\(layer.drivers.filter { !reviewed.contains($0) }.count) not yet self-reviewed. All \(layer.drivers.count) topics still require accepted evidence.").font(.caption).foregroundStyle(.secondary)
+                    }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
                     Text("03 / Decide · Evidence not admitted").font(.headline)
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)
