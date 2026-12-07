@@ -332,7 +332,7 @@
         "NPI-085",
         "NPI-100"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -362,7 +362,7 @@
         "NPI-068",
         "NPI-070"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -400,7 +400,7 @@
         "NPI-050",
         "NPI-107"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -562,14 +562,14 @@
       "id": "Q14",
       "name": "Quantum machine learning",
       "parent": "NPI-059",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
       "id": "Q15",
       "name": "Quantum chemistry",
       "parent": "NPI-057",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
@@ -590,7 +590,7 @@
       "id": "Q18",
       "name": "Quantum-classical benchmarking",
       "parent": "NPI-056",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
