@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,14 +78,15 @@ test("readiness job reuse verifies bytes and never crosses job attempts or produ
     assert.match(push.stdout, /Leadership encoding workers: 1/);
     expectCounts(9, 0, { GITHUB_WORKFLOW: "Other workflow" });
     expectCounts(9, 0, { RUNNER_ENVIRONMENT: "self-hosted" });
-    // A failing derivative must not publish a new receipt. A subsequent run of
-    // that exact attempt must regenerate every output, not trust partial bytes.
+    // A failing derivative must not publish any new receipt.
     const configPath = path.join(cwd, "config/leadership-media.json");
     const config = JSON.parse(await readFile(configPath, "utf8"));
     await writeFile(configPath, JSON.stringify({ ...config, deliveryCeilingBytes: 1 }));
+    const receiptsBefore = (await readdir(runnerTemp)).sort();
     const failed = run({ GITHUB_RUN_ATTEMPT: "failure-fixture" });
     assert.notEqual(failed.status, 0);
     assert.match(failed.stderr, /exceeds 1 bytes/);
+    assert.deepEqual((await readdir(runnerTemp)).sort(), receiptsBefore);
     await writeFile(configPath, JSON.stringify(config));
     await writeFile(path.join(cwd, "master.png"), Buffer.from("invalid master"));
     const rejected = run();
