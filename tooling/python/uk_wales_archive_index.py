@@ -14,7 +14,7 @@ ROOT = "/ourservices/primary-care-services/primary-care-services-documents/"
 SOURCES = {
     "nwssp.gp-prescribing": ("general-practice-prescribing-data-extract-docs", "GP Data Extract", 3),
     "nwssp.hospital-prescribing": ("hospital-prescribing-data-extract-docs", "Hospital Data Extract", 3),
-    "nwssp.dental-prescribing": ("dental-prescriber-extracts", "Dental Prescriber Extract", 3),
+    "nwssp.dental-prescribing": ("dental-prescriber-extracts", "Dental Prescrib(?:er (?:Extracts?|Data)|ing Extracts?)", 3),
     "nwssp.independent-pharmacist-prescribing": ("ip-pharmacist-data-extracts", "Independent Prescriber (?:Pharmacy|Pharmacist)(?: Extract)?", 4),
 }
 MONTHS = {m.lower(): i for i, m in enumerate(
@@ -61,7 +61,7 @@ def parse_index(source, payload, page):
         raise ValueError("index exceeds metadata limit")
     parser = Anchors()
     parser.feed(payload.decode("utf-8", errors="strict"))
-    pattern = re.compile(r"^" + prefix + r"\s*[-–]\s*([A-Za-z]+)\s+(20\d{2})(?:\s*[-–]?\s*(AMENDED|REVISED|UPDATED|CORRECTED))?$", re.I)
+    pattern = re.compile(r"^" + prefix + r"\s*[-–]\s*([A-Za-z]+)\s+(20\d{2}|2[0-9])(?:\s*[-–]?\s*(AMENDED|REVISED|UPDATED|CORRECTED))?$", re.I)
     rows, starts = [], set()
     for href, label in parser.links:
         u = safe_url(href, page)
@@ -80,10 +80,12 @@ def parse_index(source, payload, page):
         month = MONTHS.get(m[1].lower())
         if not month:
             continue
+        # Two-digit years are admitted only for the documented 2020s archive naming convention.
+        year = int(m[2]) + (2000 if len(m[2]) == 2 else 0)
         # Store candidate identity only; never follow archive links.
         url = u.geturl()
         key = hashlib.sha256((source + "\n" + url + "\n" + label).encode()).hexdigest()
-        rows.append({"listing_id": key, "period": f"{m[2]}-{month:02}", "label": label,
+        rows.append({"listing_id": key, "period": f"{year:04}-{month:02}", "label": label,
                      "url": url, "amended_label": bool(m[3]), "can_ingest": False})
     if not rows:
         raise ValueError("no recognized publisher archive listings")
@@ -124,10 +126,15 @@ def inventory(source, fetch=fetch_page, pause=time.sleep):
             pause(0.5)
     periods = sorted({r["period"] for r in rows.values()})
     versions = {p:sum(r["period"] == p for r in rows.values()) for p in periods}
+    first_year, first_month = map(int, periods[0].split("-"))
+    last_year, last_month = map(int, periods[-1].split("-"))
+    calendar = [f"{n//12:04}-{n%12+1:02}" for n in range(first_year*12+first_month-1,last_year*12+last_month)]
+    missing = sorted(set(calendar)-set(periods))
     return {"source_id":source,"observed_at":datetime.now(timezone.utc).isoformat(),
             "page_receipts":receipts,"listed_periods":periods,
             "listings":sorted(rows.values(),key=lambda x:(x["period"],x["listing_id"])),
             "multiple_listing_periods":[p for p,n in versions.items() if n > 1],
+            "observed_calendar_months":len(calendar), "unresolved_calendar_months":missing,
             "publisher_described_members":members,"archive_members_verified":False,
             "historical_denominator_verified":False,"source_rights_approved":False,
             "archive_bytes_read":0,"accepted_observations":0,"can_publish":False}
