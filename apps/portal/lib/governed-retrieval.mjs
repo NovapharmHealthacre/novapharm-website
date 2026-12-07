@@ -25,11 +25,15 @@ export async function retrieveGovernedEvidence({request,sessionHandle,authority,
  // The four callbacks must be supplied by an independently approved server adapter, never a client.
  if(!authority||!["resolveSession","readCandidates","verifyReceipt","recordAccess"].every(k=>typeof authority[k]==="function"))return abstain("authority_unbound");
  try{
-  const context=await authority.resolveSession(sessionHandle);
-  if(!permitted(context,request.module))return abstain("not_authorized");
-  const scope={tenantId:context.tenantId,medicineId:request.medicineId,module:request.module,purpose:"internal-research",limit:request.limit};
-  const rows=await authority.readCandidates(scope);
-  if(!Array.isArray(rows)||rows.length>request.limit)return abstain("invalid_candidate_set");
+  // Detach request and session claims before any asynchronous authority checks.
+  const query=Object.freeze({module:request.module,medicineId:request.medicineId,limit:request.limit});
+  const context=structuredClone(await authority.resolveSession(sessionHandle));
+  if(!permitted(context,query.module))return abstain("not_authorized");
+  const scope=Object.freeze({tenantId:context.tenantId,medicineId:query.medicineId,module:query.module,purpose:"internal-research",limit:query.limit});
+  const loaded=await authority.readCandidates(scope);
+  if(!Array.isArray(loaded)||loaded.length>query.limit)return abstain("invalid_candidate_set");
+  // The verified hash and released excerpt must describe the same detached row.
+  const rows=structuredClone(loaded);
   if(!rows.length)return abstain("no_accepted_evidence");
   const citations=[],seen=new Set(),receipts=new Set();
   for(const row of rows){
