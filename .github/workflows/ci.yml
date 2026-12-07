@@ -88,7 +88,7 @@ jobs:
         run: node --test scripts/test-ci-azure-artifact-validation.mjs
       - name: Build and boot-test six isolated Azure artifacts
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ github.head_ref }}" = "ci/architecture-v69-azure-validation-20261207" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "${GITHUB_HEAD_REF:-}" = "ci/architecture-v69-azure-validation-20261207" ]; then
             npm run azure:package -- --benchmark-validation
           else
             npm run azure:package
