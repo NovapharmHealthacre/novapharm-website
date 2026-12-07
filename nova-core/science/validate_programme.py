@@ -102,3 +102,19 @@ assert v37["coverage"] == {"parent":120, "previousBounded":len(covered),
     "readinessOnly":len(readiness_ids-covered), "additionalLocalFramework":len(local_ids),
     "anyObservation":len(all_observed), "withoutObservation":120-len(all_observed)}
 print("V3.7: local framework observations and outstanding gap register validated; no acceptance promoted.")
+
+v38 = json.loads((root / "nova-core/science/evidence-v38.json").read_text())
+assert v38["productionAccepted"] is False
+assert v38["prior"] == "nova-core/science/evidence-v37.json"
+interop_ids = {x["id"] for x in v38["observations"]}
+assert interop_ids == {"NPI-025", "NPI-026", "NPI-061"}
+assert not interop_ids & all_observed
+assert all(x["productionAccepted"] is False and x["fixedChecks"] == 9
+           and x["expected"] == 1001000 for x in v38["observations"])
+observed_v38 = all_observed | interop_ids
+assert {x["id"] for x in v38["gaps"]} == ids - observed_v38
+assert len(v38["gaps"]) == len(ids - observed_v38)
+assert v38["coverage"] == {"parent":120, "priorAnyObservation":len(all_observed),
+    "additionalCrossLanguage":len(interop_ids), "anyObservation":len(observed_v38),
+    "withoutObservation":120-len(observed_v38)}
+print("V3.8: cross-language observations and gap inventory validated; no acceptance promoted.")
