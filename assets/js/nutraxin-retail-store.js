@@ -91,6 +91,34 @@ export function merchantSaleReady(product, data) {
     product?.available_to_sell === true && (!CP_SKU.test(product?.sku||"") || product.retailOfferVerified===true);
 }
 
+export function connectiveCatalogueAvailability(response, data, listedSkus) {
+  if (response?.schema !== "novapharm-retail-offers-v1" ||
+      response.currency !== "GBP" || !Array.isArray(response.products)) {
+    return "Current prices and availability could not be confirmed. Online ordering is unavailable right now.";
+  }
+  // Count only eligible, priced records from the trusted offer feed that have
+  // a purchase panel in this collection. Saved unavailable lines do not count.
+  const listed = new Set(listedSkus);
+  const orderable = data.products.filter(p => CP_SKU.test(p.sku) && listed.has(p.sku) &&
+    merchantSaleReady(p, data) && publicPrice(p, data) !== null).length;
+  if (!orderable) return "No products in this collection are currently available to order online.";
+  return orderable === 1 ? "1 product in this collection is currently available to order online." :
+    orderable + " products in this collection are currently available to order online.";
+}
+
+export function retailDeliveryLabel(bag, products, data, delivery) {
+  if (!bag.length) return "—";
+  if (!Number.isSafeInteger(delivery) || delivery < 0 ||
+      bag.some(line => !merchantSaleReady(products.get(line.sku), data))) return "Not confirmed";
+  const hasConnective = bag.some(line => CP_SKU.test(line.sku));
+  const hasNutraxin = bag.some(line => line.sku.startsWith("NUT-UK-"));
+  if (hasConnective && !hasNutraxin && delivery === 0) return "Standard UK delivery included";
+  if (hasConnective && hasNutraxin && delivery > 0) {
+    return formatGBP(delivery) + " · Nutraxin delivery; Connective delivery included";
+  }
+  return formatGBP(delivery) + " · UK";
+}
+
 // Comparison is a transient, explicitly selected shortlist, not medical advice.
 export function comparisonProducts(skus, data) {
   if (!catalogueIsSafe(data) || !Array.isArray(skus)) return [];
@@ -340,6 +368,7 @@ function runStore(data) {
   const sharedCollection=!!collectionUI&&collectionRecords.length>0;
   if ((pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-slug]")) || sharedCollection) {
     const shopPrice = (product, amount) => {
+      if(CP_SKU.test(product?.sku||"")) return formatGBP(amount) + " · Standard UK delivery included";
       const total = nutraxinDeliveredTotal(product, 1, data);
       return total === null ? formatGBP(amount) :
         formatGBP(total) + " total for one pack with UK delivery · " + formatGBP(amount) + " per pack";
@@ -349,7 +378,10 @@ function runStore(data) {
     const collectionHeading=sharedCollection?top.querySelector("h1"):null;
     if(sharedCollection){
       top.classList.add("np-store","nps-health-store");
-      collectionUI.querySelector("[data-nps-collection-title]").append(collectionHeading);
+      const title=collectionUI.querySelector("[data-nps-collection-title]");
+      title.append(collectionHeading);
+      const offerSummary=top.querySelector("[data-npr-offer-summary]");
+      if(offerSummary) title.after(offerSummary);
     }
     const quick = top.querySelector("[data-nps-quick]");
     const drawer = top.querySelector("[data-nps-bag]");
@@ -392,7 +424,8 @@ function runStore(data) {
         const delivery=deliveryMinor();
         bagItems.append(make("p",null,"Items including VAT · "+formatGBP(subtotal)));
         if(Number.isSafeInteger(delivery)){
-          if(delivery>0)bagItems.append(make("p",null,"Standard UK delivery · "+formatGBP(delivery)));
+          if(bag.some(line=>CP_SKU.test(line.sku))) bagItems.append(make("p",null,retailDeliveryLabel(bag,productMap,data,delivery)));
+          else if(delivery>0)bagItems.append(make("p",null,"Standard UK delivery · "+formatGBP(delivery)));
           bagItems.append(make("p","nps-price","Total · "+formatGBP(subtotal+delivery)));
         }
       }
@@ -838,7 +871,7 @@ function runStore(data) {
         const indicative = data.price_authority === "owner_authorized_provisional_public_display";
         subtotal.textContent = subtotalMinor === null ? "Pending" : (indicative ? "Guide " : "") + formatGBP(subtotalMinor);
         const delivery = deliveryMinor();
-        shipping.textContent = Number.isSafeInteger(delivery) ? formatGBP(delivery) + " · UK" : "Not confirmed";
+        shipping.textContent = retailDeliveryLabel(bag, productMap, data, delivery);
         tax.textContent = bag.some(line=>CP_SKU.test(line.sku))?"Applicable UK VAT included":"20% UK VAT included";
         promoSection.hidden = !promoSupported || !approvedRelease || !bag.length || !!confirmedOrder || !!awaitingOrder;
         privileges.hidden = promoSection.hidden || !privilegesSupported;
@@ -1244,7 +1277,13 @@ async function init() {
       offers=await fetchRetailOffers();
       }
     }catch{}
-    runStore(mergeRetailOffers(catalogue,offers,saved));
+    const data=mergeRetailOffers(catalogue,offers,saved);
+    const collectionStatus=document.querySelector("[data-npr-live-offer-status]");
+    if(collectionStatus){
+      const listed=[...document.querySelectorAll(".npr-main [data-npr-retail-sku]")].map(node=>node.dataset.nprRetailSku);
+      collectionStatus.textContent=connectiveCatalogueAvailability(offers,data,listed);
+    }
+    runStore(data);
   } catch {
     // Fail closed: don't show invented prices or a misleading payment journey.
     const main = document.querySelector("main");
