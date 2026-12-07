@@ -268,7 +268,10 @@ export function createNovaNormalizedPersistencePreparation({enabled=false,worksp
       customerPublishApproved:false,productionCertified:false});
     if(await verifyPersistenceAuthority(intent)!==true)throw deny();
     await preflight();
-    if(await verifySession({workspaceId})!==true||
+    // A rights decision can change during the separate persistence-authority await.
+    const current=await model.project(document);
+    if(JSON.stringify({lineage:current.lineage,evidence:current.evidence,right:current.right,resourceApproval:current.resourceApproval})!==JSON.stringify(document)||
+       await verifySession({workspaceId})!==true||
        !validateNovaNormalizedEvidencePair({row:document.evidence,grant:document.right,
          workspaceId,medicineId:packet.lineage.medicineId,now:clock()}))throw deny();
     return Object.freeze({intent,committed:false,requiresIndependentTransactionApproval:true});
