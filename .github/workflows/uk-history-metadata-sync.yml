@@ -19,6 +19,9 @@ on:
       - 'tooling/python/test_uk_historical_resource_reconciliation.py'
       - 'tooling/python/uk_wales_archive_index.py'
       - 'tooling/python/test_uk_wales_archive_index.py'
+      - 'tooling/python/uk_ogl_dispensing_pilot.py'
+      - 'tooling/python/test_uk_ogl_dispensing_pilot.py'
+      - 'tooling/python/requirements-uk-ogl-pilot.txt'
       - 'scripts/run-uk-history-metadata-sync.mjs'
       - '.github/workflows/uk-history-metadata-sync.yml'
   workflow_dispatch:
@@ -46,6 +49,8 @@ jobs:
         run: python3 -m unittest discover -s tooling/python -p test_uk_historical_resource_reconciliation.py -v
       - name: Validate Welsh archive index discovery
         run: python3 -m unittest discover -s tooling/python -p test_uk_wales_archive_index.py -v
+      - name: Validate source-specific OGL and projection contract
+        run: python3 -m unittest discover -s tooling/python -p test_uk_ogl_dispensing_pilot.py -v
   metadata-only:
     if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true')
     needs: offline-contract
@@ -89,4 +94,30 @@ jobs:
         with:
           name: uk-wales-index-review
           path: artifacts/uk-wales-index/summary.json
+          retention-days: 7
+
+  open-data-bulk-pilot:
+    # No scheduled bulk download. Run only when the pilot is changed in a same-repository PR.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: offline-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install hash-pinned Parquet wheel in isolated Python environment
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/uk-ogl-venv"
+          "$RUNNER_TEMP/uk-ogl-venv/bin/python" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r tooling/python/requirements-uk-ogl-pilot.txt
+      - name: Download and transform one pinned publisher CSV; no cloud writes
+        run: |
+          mkdir -p artifacts
+          "$RUNNER_TEMP/uk-ogl-venv/bin/python" tooling/python/uk_ogl_dispensing_pilot.py artifacts/uk-ogl-pilot
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: uk-ogl-bulk-pilot
+          path: |
+            artifacts/uk-ogl-pilot/receipt.json
+            artifacts/uk-ogl-pilot/dispensing-quality.parquet
           retention-days: 7
