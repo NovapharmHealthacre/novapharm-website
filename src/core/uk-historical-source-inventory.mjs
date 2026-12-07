@@ -1,5 +1,5 @@
 import {createHash} from "node:crypto";
-import {parseReportingPeriod,resourceFingerprint} from "../../packages/medicines-intelligence/src/resource-discovery.ts";
+import {parseReportingPeriod} from "../../packages/medicines-intelligence/src/resource-discovery.ts";
 import {FOUR_NATION_SOURCES,UK_MEDICINE_PRESENTATION_SOURCES} from "./uk-four-nation-source-metadata.mjs";
 
 // Metadata only. No record queries, file downloads, admission, or publication.
@@ -7,6 +7,7 @@ const nhs=(sourceId,packageName,startPeriod=null,endPeriod=null)=>Object.freeze(
 export const UK_HISTORY_SOURCES=Object.freeze([
  nhs("nhsbsa.epd-legacy","english-prescribing-data-epd","2014-01","2025-06"),
  nhs("nhsbsa.epd","english-prescribing-dataset-epd-with-snomed-code"),
+ nhs("nhsbsa.scmd-legacy","secondary-care-medicines-data","2019-01","2022-12"),
  nhs("nhsbsa.scmd-provisional","secondary-care-medicines-data-indicative-price","2021-04"),
  nhs("nhsbsa.scmd-final","finalised-secondary-care-medicines-data-scmd-with-indicative-price","2019-04"),
  nhs("nhsbsa.pca","prescription-cost-analysis-pca-monthly-data"),
@@ -33,12 +34,12 @@ export function buildHistoryInventory(sourceId,envelope,{checkedAt,metadataSha25
  if(!dateOK(checkedAt)||!SHA.test(metadataSha256??"")||envelope?.success!==true||envelope.result?.name!==s.packageName||!Array.isArray(envelope.result.resources)||envelope.result.resources.length<1||envelope.result.resources.length>2048)fail("incomplete/wrong metadata");
  const resources=[],ids=new Set();
  for(const r of envelope.result.resources){
-  if(!r||!ID.test(r.id??"")||ids.has(r.id))fail("malformed or duplicate resource identity");
-  ids.add(r.id);
+  if(!r||!ID.test(r.id??"")||ids.has(r.id.toLowerCase()))fail("malformed or duplicate resource identity");
+  ids.add(r.id.toLowerCase());
   const format=String(r.format??"").toUpperCase(),period=readPeriod(r,s);
   const state=r.state==="deleted"?"publisher-deleted":(!r.state||r.state==="active")?"listed":"state-unresolved";
-  const fingerprint=resourceFingerprint(r);
-  resources.push({resourceId:r.id,period,format,publicationState:state,metadataFingerprint:fingerprint,publisherAdvertisedSha256:SHA.test(r.sha256??"")?r.sha256:null,classification:state!=="listed"?state:!formats.has(format)||!period?"unclassified":qualityHold(sourceId,period)?"quality-hold":"dated-candidate"});
+  const fingerprint=hash(JSON.stringify([r.id.toLowerCase(),r.name??null,r.title??null,format,r.url??null,r.zip_url??null,r.size??null,r.sha256??r.hash??null,r.last_modified??null,r.metadata_modified??null,r.created??null,r.schema??null]));
+  resources.push({resourceId:r.id.toLowerCase(),period,format,publicationState:state,metadataFingerprint:fingerprint,publisherAdvertisedSha256:SHA.test(r.sha256??"")?r.sha256:null,classification:state!=="listed"?state:!formats.has(format)||!period?"unclassified":qualityHold(sourceId,period)?"quality-hold":"dated-candidate"});
  }
  resources.sort((a,b)=>a.resourceId.localeCompare(b.resourceId));
  if(!resources.some(r=>["dated-candidate","quality-hold"].includes(r.classification)))fail("no dated resources; not a complete usable snapshot");
@@ -62,7 +63,7 @@ export function compareHistoryInventories(previous,current){
  if(p&&(p.sourceId!==c.sourceId||Date.parse(p.checkedAt)>=Date.parse(c.checkedAt)))fail("wrong or non-forward prior snapshot");
  const old=new Map((p?.resources??[]).map(r=>[r.resourceId,r])),next=new Map(c.resources.map(r=>[r.resourceId,r]));
  const changes=[];
- for(const r of c.resources){const before=old.get(r.resourceId);if(!before||before.metadataFingerprint!==r.metadataFingerprint||before.publicationState!==r.publicationState||before.classification!==r.classification)changes.push({resourceId:r.resourceId,period:r.period,action:!before?"new-resource-review":"changed-resource-review",classification:r.classification});}
+ for(const r of c.resources){const before=old.get(r.resourceId);if(!before||before.period!==r.period||before.metadataFingerprint!==r.metadataFingerprint||before.publicationState!==r.publicationState||before.classification!==r.classification)changes.push({resourceId:r.resourceId,period:r.period,action:!before?"new-resource-review":"changed-resource-review",classification:r.classification});}
  for(const r of old.values())if(!next.has(r.resourceId))changes.push({resourceId:r.resourceId,period:r.period,action:"missing-resource-review",classification:"possible-withdrawal"});
  return {sourceId:c.sourceId,previousCheckedAt:p?.checkedAt??null,currentCheckedAt:c.checkedAt,changes,canIngest:false,canPublish:false,automaticAdmission:false};
 }
