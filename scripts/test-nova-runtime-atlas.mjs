@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createNovaBedrockRuntime, loadNovaBedrockRuntime } from "../src/core/ai/nova-bedrock-runtime.mjs";
-import { createNovaAtlasRetrieval } from "../src/data/nova-atlas-retrieval.mjs";
+import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel, createNovaNormalizedQuestionRetrieval, createNovaNormalizedPersistencePreparation, novaNormalizedPersistenceSpec } from "../src/data/nova-atlas-retrieval.mjs";
 const workspaceId = "nova-internal";
 const medicineId = "medicine-1";
 const row = { workspaceId, medicineId, id:"record-1", acceptanceStatus:"accepted",isSample:false,evidenceType:"observed_fact" };
@@ -120,4 +121,155 @@ test("Atlas admission and source-right verification use immutable detached snaps
   const right=await adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"});
   assert.deepEqual(right.approvedPublisherHosts,["approved.example"]);
   assert.deepEqual(right.allowedPurposes,["external_ai_medicine_answer"]);
+});
+
+
+test("first-country raw admission and rights handles cannot bind to NOVA retrieval", () => {
+  for (const name of ["npi_medicine_evidence", "npi_source_rights"]) {
+    let reads=0;
+    const raw={collectionName:name,find(){reads++;throw Error("must not query raw admission store");}};
+    for (const override of [{evidenceCollection:raw},{rightsCollection:raw}]) {
+      assert.throws(()=>atlas([row],[grant],override),/denied/);
+    }
+    assert.equal(reads,0);
+  }
+});
+test("raw private admission status and resource-scoped rights never imply external AI permission",async()=>{
+  const rawEvidence={workspace_id:workspaceId,medicine_identity:medicineId,source_id:"source-1",status:"privately_admitted_not_published"};
+  const rawRight={workspace_id:workspaceId,source_id:"source-1",source_version:"version-1",resource_id:"resource-1",rights_revision:"r1",allowed_purposes:["private_medicine_admission"]};
+  const {adapter}=atlas([rawEvidence],[rawRight]);
+  await assert.rejects(adapter.loadAcceptedEvidence({workspaceId,medicineId,limit:1}),/denied/);
+  await assert.rejects(adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
+  const privateOnly={...grant,allowedPurposes:["private_medicine_admission"]};
+  await assert.rejects(atlas([row],[privateOnly]).adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
+});
+
+function normalizedFixture(){
+  const h="a".repeat(64), b="b".repeat(64);
+  const content={workspaceId,medicineId,id:"record-1",sourceId:"source-1",sourceVersion:"version-1",
+    title:"Synthetic test title",passage:"Synthetic test passage",sourceUrl:"https://publisher.example.org/evidence"};
+  const evidence={...content,acceptanceStatus:"accepted",isSample:false,verifiedByEvidenceAuthority:true,
+    acceptanceReceiptSha256:h,evidenceType:"observed_fact",provenanceSha256:h,
+    recordContentSha256:createHash("sha256").update(JSON.stringify(content)).digest("hex")};
+  const right={workspaceId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,status:"active",
+    revokedAt:null,verifiedByRightsAuthority:true,externalAiMedicineAnswerApproved:true,rightsRevision:"external-1",
+    approvalRecordSha256:b,reviewedBy:"reviewer-1",reviewedAt:"2026-01-01T00:00:00Z",
+    approvedPublisherHosts:["publisher.example.org"],allowedPurposes:["external_ai_medicine_answer"],
+    validFrom:"2026-01-01T00:00:00Z",validUntil:"2027-01-01T00:00:00Z"};
+  const lineage={workspaceId,medicineId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,resourceId:"resource-1",
+    resourceSha256:h,rowId:content.id,provenanceSha256:h,manifestSha256:b,transactionId:"transaction-1",
+    identityRevision:"identity-1",privateRightsRevision:"private-1",privateAdmissionStatus:"privately_admitted_not_published",
+    customerPublishApproved:false};
+  const resourceApproval={workspaceId,sourceId:content.sourceId,sourceVersion:content.sourceVersion,
+    resourceId:lineage.resourceId,resourceSha256:h,manifestSha256:b,rowId:content.id,
+    recordContentSha256:evidence.recordContentSha256,rightsRevision:right.rightsRevision,
+    approvalRecordSha256:b,purpose:"external_ai_medicine_answer"};
+  return {lineage,evidence,right,resourceApproval};
+}
+const projectionModel=overrides=>createNovaNormalizedEvidenceReadModel({enabled:true,workspaceId,
+  clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifyLineageAdmission:async()=>true,
+  verifyResourceExternalAiRight:async()=>true,...overrides});
+test("normalized projection preserves exact reviewed content and resource linkage without publishing",async()=>{
+  assert.throws(()=>createNovaNormalizedEvidenceReadModel(),/denied/);
+  const input=normalizedFixture();const original=input.evidence.passage;
+  const model=projectionModel({verifyLineageAdmission:async subject=>{
+    assert.ok(Object.isFrozen(subject.evidence));input.evidence.passage="changed";return true;
+  }});
+  const out=await model.project(input);
+  assert.equal(out.evidence.passage,original);assert.equal(out.resourceApproval.resourceId,"resource-1");
+  assert.equal(out.productionCertified,false);assert.equal(out.customerPublishApproved,false);
+});
+test("normalized projection rejects wrong resource, altered content, cross-workspace and private-only rights",async()=>{
+  for(const change of [x=>x.resourceApproval.resourceId="other",x=>x.evidence.passage="changed",
+    x=>x.lineage.workspaceId="other",x=>x.right.allowedPurposes=["private_observed_prescribing_ingestion"],
+    x=>x.lineage.privateAdmissionStatus="quarantined_never_publish",x=>x.resourceApproval.manifestSha256="c".repeat(64),
+    x=>x.right.externalAiMedicineAnswerApproved=false]){
+    const input=normalizedFixture();change(input);await assert.rejects(projectionModel().project(input),/denied/);
+  }
+  for(const override of [{verifyLineageAdmission:async()=>false},{verifyResourceExternalAiRight:async()=>false}])
+    await assert.rejects(projectionModel(override).project(normalizedFixture()),/denied/);
+});
+test("normalized projection denies a right expiring during independent verification",async()=>{
+  let now=Date.parse("2026-12-01T00:00:00Z");
+  const model=projectionModel({clock:()=>now,verifyResourceExternalAiRight:async()=>{now=Date.parse("2027-01-01T00:00:00Z");return true;}});
+  await assert.rejects(model.project(normalizedFixture()),/denied/);
+});
+
+
+function questionRetrieval(rows, overrides={}){
+  const calls=[];
+  const adapter=createNovaNormalizedQuestionRetrieval({enabled:true,workspaceId,medicineId,
+    packetCollection:{collectionName:"npi_nova_normalized_evidence",...collection(rows,calls)},
+    clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifySession:async()=>true,
+    verifyLineageAdmission:async()=>true,verifyResourceExternalAiRight:async()=>true,
+    verifyCurrentSnapshot:async()=>true,...overrides});
+  return {adapter,calls};
+}
+const query={workspaceId,medicineId,limit:8};
+const authoritySnapshot={workspaceId,principalId:"reviewer-1",authorityRevision:"revision-1"};
+test("normalized question retrieval binds exact resource packets and rechecks coherent authority",async()=>{
+  const rows=[normalizedFixture()];let snapshots=0;
+  const {adapter,calls}=questionRetrieval(rows,{verifyCurrentSnapshot:async subject=>{
+    snapshots++;assert.equal(subject.packets[0].resourceApproval.resourceId,"resource-1");
+    assert.equal(subject.medicineId,medicineId);return true;
+  }});
+  assert.equal((await adapter.loadAcceptedEvidence(query)).length,1);
+  assert.deepEqual(calls[0].filter,{"lineage.workspaceId":workspaceId,"lineage.medicineId":medicineId});
+  assert.equal(calls[1],9);
+  assert.equal((await adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"})).rightsRevision,"external-1");
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),true);
+  assert.equal(snapshots,1);
+  rows[0].resourceApproval.resourceId="revoked-resource";
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),false);
+  assert.equal(snapshots,1);
+  await assert.rejects(adapter.loadAcceptedEvidence(query),/denied/);
+});
+test("normalized retrieval denies raw handles, cross-medicine data, duplicate rows and revoked batch",async()=>{
+  assert.throws(()=>questionRetrieval([],{packetCollection:{collectionName:"npi_medicine_evidence",find(){}}}),/denied/);
+  const other=normalizedFixture();other.lineage.medicineId="other";
+  for(const rows of [[],[other],[normalizedFixture(),normalizedFixture()]]){
+    await assert.rejects(questionRetrieval(rows).adapter.loadAcceptedEvidence(query),/denied/);
+  }
+  let permitted=true;
+  const {adapter}=questionRetrieval([normalizedFixture()],{verifyResourceExternalAiRight:async()=>permitted});
+  await adapter.loadAcceptedEvidence(query);
+  permitted=false;
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),false);
+  const denied=questionRetrieval([normalizedFixture()],{verifyCurrentSnapshot:async()=>false}).adapter;
+  await denied.loadAcceptedEvidence(query);
+  assert.equal(await denied.verifyCurrentAuthority(authoritySnapshot),false);
+});
+
+
+function persistencePreparation(overrides={}){
+  const spec=novaNormalizedPersistenceSpec;
+  const index={name:spec.indexName,key:spec.keys,unique:true};
+  return createNovaNormalizedPersistencePreparation({enabled:true,workspaceId,
+    packetCollection:{dbName:spec.databaseName,collectionName:spec.collectionName,
+      listIndexes(){return {async toArray(){return [index];}};},
+      insertOne(){throw Error("preparation must never write");}},
+    clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifySession:async()=>true,
+    verifyLineageAdmission:async()=>true,verifyResourceExternalAiRight:async()=>true,
+    verifyPersistenceAuthority:async()=>true,...overrides});
+}
+test("normalized persistence prepares an exact insert-only intent without writing",async()=>{
+  assert.throws(()=>createNovaNormalizedPersistencePreparation(),/denied/);
+  const input=normalizedFixture();
+  const {intent,committed,requiresIndependentTransactionApproval}=await persistencePreparation({
+    verifyPersistenceAuthority:async v=>{assert.ok(Object.isFrozen(v.document.evidence));return true;}
+  }).prepare(input);
+  assert.equal(committed,false);assert.equal(requiresIndependentTransactionApproval,true);
+  assert.equal(intent.operation,"insert_only");
+  assert.deepEqual(intent.document,input);
+  assert.equal(intent.documentSha256,createHash("sha256").update(JSON.stringify(input)).digest("hex"));
+  assert.equal(intent.customerPublishApproved,false);
+});
+test("normalized persistence denies absent index, wrong namespace and revoked authorization",async()=>{
+  const spec=novaNormalizedPersistenceSpec;
+  assert.throws(()=>persistencePreparation({packetCollection:{dbName:"wrong",collectionName:spec.collectionName}}),/denied/);
+  await assert.rejects(persistencePreparation({packetCollection:{dbName:spec.databaseName,collectionName:spec.collectionName,
+    listIndexes(){return {async toArray(){return [];}};}}}).prepare(normalizedFixture()),/denied/);
+  await assert.rejects(persistencePreparation({verifyPersistenceAuthority:async()=>false}).prepare(normalizedFixture()),/denied/);
+  let current=true;
+  await assert.rejects(persistencePreparation({verifySession:async()=>current,verifyPersistenceAuthority:async()=>{current=false;return true;}}).prepare(normalizedFixture()),/denied/);
 });
