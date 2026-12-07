@@ -1,0 +1,6722 @@
+{
+  "schema": "novapharm.intelligence.global-data-masterplan.v1",
+  "inputArchiveSha256": "93056c1f54341d1614c103d66c8fecad045c29f7f5287b3dc98f3998871a4b0d",
+  "status": "research-candidate-only",
+  "productionAccepted": false,
+  "scope": "249 ISO entries plus separately coded Kosovo; geography is not national regulatory status",
+  "markets": [
+    {
+      "iso2": "AF",
+      "iso3": "AFG",
+      "isoNumeric": "004",
+      "name": "Afghanistan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AL",
+      "iso3": "ALB",
+      "isoNumeric": "008",
+      "name": "Albania",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DZ",
+      "iso3": "DZA",
+      "isoNumeric": "012",
+      "name": "Algeria",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S099"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AS",
+      "iso3": "ASM",
+      "isoNumeric": "016",
+      "name": "American Samoa",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "US",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AD",
+      "iso3": "AND",
+      "isoNumeric": "020",
+      "name": "Andorra",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AO",
+      "iso3": "AGO",
+      "isoNumeric": "024",
+      "name": "Angola",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AI",
+      "iso3": "AIA",
+      "isoNumeric": "660",
+      "name": "Anguilla",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AQ",
+      "iso3": "ATA",
+      "isoNumeric": "010",
+      "name": "Antarctica",
+      "region": "Antarctica",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AG",
+      "iso3": "ATG",
+      "isoNumeric": "028",
+      "name": "Antigua and Barbuda",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AR",
+      "iso3": "ARG",
+      "isoNumeric": "032",
+      "name": "Argentina",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S054"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AM",
+      "iso3": "ARM",
+      "isoNumeric": "051",
+      "name": "Armenia",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AW",
+      "iso3": "ABW",
+      "isoNumeric": "533",
+      "name": "Aruba",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NL",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AU",
+      "iso3": "AUS",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "region": "Oceania",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S079",
+        "S080"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AT",
+      "iso3": "AUT",
+      "isoNumeric": "040",
+      "name": "Austria",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S031"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AZ",
+      "iso3": "AZE",
+      "isoNumeric": "031",
+      "name": "Azerbaijan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BS",
+      "iso3": "BHS",
+      "isoNumeric": "044",
+      "name": "Bahamas",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BH",
+      "iso3": "BHR",
+      "isoNumeric": "048",
+      "name": "Bahrain",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S088"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BD",
+      "iso3": "BGD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S076"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BB",
+      "iso3": "BRB",
+      "isoNumeric": "052",
+      "name": "Barbados",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BY",
+      "iso3": "BLR",
+      "isoNumeric": "112",
+      "name": "Belarus",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BE",
+      "iso3": "BEL",
+      "isoNumeric": "056",
+      "name": "Belgium",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S023"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "isoNumeric": "084",
+      "name": "Belize",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BJ",
+      "iso3": "BEN",
+      "isoNumeric": "204",
+      "name": "Benin",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S102"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BM",
+      "iso3": "BMU",
+      "isoNumeric": "060",
+      "name": "Bermuda",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BT",
+      "iso3": "BTN",
+      "isoNumeric": "064",
+      "name": "Bhutan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S103"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BO",
+      "iso3": "BOL",
+      "isoNumeric": "068",
+      "name": "Bolivia",
+      "region": "South America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BQ",
+      "iso3": "BES",
+      "isoNumeric": "535",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NL",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BA",
+      "iso3": "BIH",
+      "isoNumeric": "070",
+      "name": "Bosnia and Herzegovina",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BW",
+      "iso3": "BWA",
+      "isoNumeric": "072",
+      "name": "Botswana",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BV",
+      "iso3": "BVT",
+      "isoNumeric": "074",
+      "name": "Bouvet Island",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S053"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IO",
+      "iso3": "IOT",
+      "isoNumeric": "086",
+      "name": "British Indian Ocean Territory",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BN",
+      "iso3": "BRN",
+      "isoNumeric": "096",
+      "name": "Brunei",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BG",
+      "iso3": "BGR",
+      "isoNumeric": "100",
+      "name": "Bulgaria",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S039"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BF",
+      "iso3": "BFA",
+      "isoNumeric": "854",
+      "name": "Burkina Faso",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BI",
+      "iso3": "BDI",
+      "isoNumeric": "108",
+      "name": "Burundi",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CV",
+      "iso3": "CPV",
+      "isoNumeric": "132",
+      "name": "Cabo Verde",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KH",
+      "iso3": "KHM",
+      "isoNumeric": "116",
+      "name": "Cambodia",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CM",
+      "iso3": "CMR",
+      "isoNumeric": "120",
+      "name": "Cameroon",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CA",
+      "iso3": "CAN",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "region": "North America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S050",
+        "S051"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KY",
+      "iso3": "CYM",
+      "isoNumeric": "136",
+      "name": "Cayman Islands",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CF",
+      "iso3": "CAF",
+      "isoNumeric": "140",
+      "name": "Central African Republic",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TD",
+      "iso3": "TCD",
+      "isoNumeric": "148",
+      "name": "Chad",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CL",
+      "iso3": "CHL",
+      "isoNumeric": "152",
+      "name": "Chile",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S055"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CN",
+      "iso3": "CHN",
+      "isoNumeric": "156",
+      "name": "China",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S064"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CX",
+      "iso3": "CXR",
+      "isoNumeric": "162",
+      "name": "Christmas Island",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "AU",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CC",
+      "iso3": "CCK",
+      "isoNumeric": "166",
+      "name": "Cocos (Keeling) Islands",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "AU",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CO",
+      "iso3": "COL",
+      "isoNumeric": "170",
+      "name": "Colombia",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S056"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KM",
+      "iso3": "COM",
+      "isoNumeric": "174",
+      "name": "Comoros",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CK",
+      "iso3": "COK",
+      "isoNumeric": "184",
+      "name": "Cook Islands",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NZ",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "isoNumeric": "188",
+      "name": "Costa Rica",
+      "region": "North America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HR",
+      "iso3": "HRV",
+      "isoNumeric": "191",
+      "name": "Croatia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S040"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CU",
+      "iso3": "CUB",
+      "isoNumeric": "192",
+      "name": "Cuba",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CW",
+      "iso3": "CUW",
+      "isoNumeric": "531",
+      "name": "Curaçao",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NL",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CY",
+      "iso3": "CYP",
+      "isoNumeric": "196",
+      "name": "Cyprus",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CZ",
+      "iso3": "CZE",
+      "isoNumeric": "203",
+      "name": "Czechia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S030"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CI",
+      "iso3": "CIV",
+      "isoNumeric": "384",
+      "name": "Côte d’Ivoire",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DK",
+      "iso3": "DNK",
+      "isoNumeric": "208",
+      "name": "Denmark",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S024"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DJ",
+      "iso3": "DJI",
+      "isoNumeric": "262",
+      "name": "Djibouti",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DM",
+      "iso3": "DMA",
+      "isoNumeric": "212",
+      "name": "Dominica",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DO",
+      "iso3": "DOM",
+      "isoNumeric": "214",
+      "name": "Dominican Republic",
+      "region": "North America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CD",
+      "iso3": "COD",
+      "isoNumeric": "180",
+      "name": "DR Congo",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "EC",
+      "iso3": "ECU",
+      "isoNumeric": "218",
+      "name": "Ecuador",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S058"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "EG",
+      "iso3": "EGY",
+      "isoNumeric": "818",
+      "name": "Egypt",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S098"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SV",
+      "iso3": "SLV",
+      "isoNumeric": "222",
+      "name": "El Salvador",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GQ",
+      "iso3": "GNQ",
+      "isoNumeric": "226",
+      "name": "Equatorial Guinea",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ER",
+      "iso3": "ERI",
+      "isoNumeric": "232",
+      "name": "Eritrea",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "EE",
+      "iso3": "EST",
+      "isoNumeric": "233",
+      "name": "Estonia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S043"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SZ",
+      "iso3": "SWZ",
+      "isoNumeric": "748",
+      "name": "Eswatini",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ET",
+      "iso3": "ETH",
+      "isoNumeric": "231",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S100"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FK",
+      "iso3": "FLK",
+      "isoNumeric": "238",
+      "name": "Falkland Islands (Malvinas)",
+      "region": "South America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FO",
+      "iso3": "FRO",
+      "isoNumeric": "234",
+      "name": "Faroe Islands",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "DK",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "isoNumeric": "242",
+      "name": "Fiji",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FI",
+      "iso3": "FIN",
+      "isoNumeric": "246",
+      "name": "Finland",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S027"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FR",
+      "iso3": "FRA",
+      "isoNumeric": "250",
+      "name": "France",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S016",
+        "S017"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GF",
+      "iso3": "GUF",
+      "isoNumeric": "254",
+      "name": "French Guiana",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PF",
+      "iso3": "PYF",
+      "isoNumeric": "258",
+      "name": "French Polynesia",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TF",
+      "iso3": "ATF",
+      "isoNumeric": "260",
+      "name": "French Southern Territories",
+      "region": "Seven seas (open ocean)",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GA",
+      "iso3": "GAB",
+      "isoNumeric": "266",
+      "name": "Gabon",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GM",
+      "iso3": "GMB",
+      "isoNumeric": "270",
+      "name": "Gambia",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GE",
+      "iso3": "GEO",
+      "isoNumeric": "268",
+      "name": "Georgia",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "DE",
+      "iso3": "DEU",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S020"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GH",
+      "iso3": "GHA",
+      "isoNumeric": "288",
+      "name": "Ghana",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S094"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GI",
+      "iso3": "GIB",
+      "isoNumeric": "292",
+      "name": "Gibraltar",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GR",
+      "iso3": "GRC",
+      "isoNumeric": "300",
+      "name": "Greece",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S037"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GL",
+      "iso3": "GRL",
+      "isoNumeric": "304",
+      "name": "Greenland",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "DK",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GD",
+      "iso3": "GRD",
+      "isoNumeric": "308",
+      "name": "Grenada",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GP",
+      "iso3": "GLP",
+      "isoNumeric": "312",
+      "name": "Guadeloupe",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GU",
+      "iso3": "GUM",
+      "isoNumeric": "316",
+      "name": "Guam",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "US",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GT",
+      "iso3": "GTM",
+      "isoNumeric": "320",
+      "name": "Guatemala",
+      "region": "North America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GG",
+      "iso3": "GGY",
+      "isoNumeric": "831",
+      "name": "Guernsey",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GN",
+      "iso3": "GIN",
+      "isoNumeric": "324",
+      "name": "Guinea",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GW",
+      "iso3": "GNB",
+      "isoNumeric": "624",
+      "name": "Guinea-Bissau",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GY",
+      "iso3": "GUY",
+      "isoNumeric": "328",
+      "name": "Guyana",
+      "region": "South America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HT",
+      "iso3": "HTI",
+      "isoNumeric": "332",
+      "name": "Haiti",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HM",
+      "iso3": "HMD",
+      "isoNumeric": "334",
+      "name": "Heard Island and McDonald Islands",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VA",
+      "iso3": "VAT",
+      "isoNumeric": "336",
+      "name": "Holy See",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HN",
+      "iso3": "HND",
+      "isoNumeric": "340",
+      "name": "Honduras",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HK",
+      "iso3": "HKG",
+      "isoNumeric": "344",
+      "name": "Hong Kong",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "CN",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "HU",
+      "iso3": "HUN",
+      "isoNumeric": "348",
+      "name": "Hungary",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S034"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IS",
+      "iso3": "ISL",
+      "isoNumeric": "352",
+      "name": "Iceland",
+      "region": "Europe",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IN",
+      "iso3": "IND",
+      "isoNumeric": "356",
+      "name": "India",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S060",
+        "S061",
+        "S062",
+        "S063"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ID",
+      "iso3": "IDN",
+      "isoNumeric": "360",
+      "name": "Indonesia",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S071"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IR",
+      "iso3": "IRN",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S104"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "isoNumeric": "368",
+      "name": "Iraq",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S105"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IE",
+      "iso3": "IRL",
+      "isoNumeric": "372",
+      "name": "Ireland",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S015"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IM",
+      "iso3": "IMN",
+      "isoNumeric": "833",
+      "name": "Isle of Man",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IL",
+      "iso3": "ISR",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S084"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "IT",
+      "iso3": "ITA",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S019"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "JM",
+      "iso3": "JAM",
+      "isoNumeric": "388",
+      "name": "Jamaica",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "JP",
+      "iso3": "JPN",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S065"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "JE",
+      "iso3": "JEY",
+      "isoNumeric": "832",
+      "name": "Jersey",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "JO",
+      "iso3": "JOR",
+      "isoNumeric": "400",
+      "name": "Jordan",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S085"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KZ",
+      "iso3": "KAZ",
+      "isoNumeric": "398",
+      "name": "Kazakhstan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KE",
+      "iso3": "KEN",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S093"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KI",
+      "iso3": "KIR",
+      "isoNumeric": "296",
+      "name": "Kiribati",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "XK",
+      "iso3": "XKX",
+      "isoNumeric": null,
+      "name": "Kosovo",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "Kosovo",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KW",
+      "iso3": "KWT",
+      "isoNumeric": "414",
+      "name": "Kuwait",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S089"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KG",
+      "iso3": "KGZ",
+      "isoNumeric": "417",
+      "name": "Kyrgyzstan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LA",
+      "iso3": "LAO",
+      "isoNumeric": "418",
+      "name": "Laos",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S106"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LV",
+      "iso3": "LVA",
+      "isoNumeric": "428",
+      "name": "Latvia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S044"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LB",
+      "iso3": "LBN",
+      "isoNumeric": "422",
+      "name": "Lebanon",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LS",
+      "iso3": "LSO",
+      "isoNumeric": "426",
+      "name": "Lesotho",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S107"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LR",
+      "iso3": "LBR",
+      "isoNumeric": "430",
+      "name": "Liberia",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S108"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LY",
+      "iso3": "LBY",
+      "isoNumeric": "434",
+      "name": "Libya",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LI",
+      "iso3": "LIE",
+      "isoNumeric": "438",
+      "name": "Liechtenstein",
+      "region": "Europe",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LT",
+      "iso3": "LTU",
+      "isoNumeric": "440",
+      "name": "Lithuania",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S045"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LU",
+      "iso3": "LUX",
+      "isoNumeric": "442",
+      "name": "Luxembourg",
+      "region": "Europe",
+      "baseline": "geography-only",
+      "nationalSourceIds": [
+        "S109"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MO",
+      "iso3": "MAC",
+      "isoNumeric": "446",
+      "name": "Macao",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "CN",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MG",
+      "iso3": "MDG",
+      "isoNumeric": "450",
+      "name": "Madagascar",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S110"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MW",
+      "iso3": "MWI",
+      "isoNumeric": "454",
+      "name": "Malawi",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S111"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MY",
+      "iso3": "MYS",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S070"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MV",
+      "iso3": "MDV",
+      "isoNumeric": "462",
+      "name": "Maldives",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S112"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ML",
+      "iso3": "MLI",
+      "isoNumeric": "466",
+      "name": "Mali",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MT",
+      "iso3": "MLT",
+      "isoNumeric": "470",
+      "name": "Malta",
+      "region": "Europe",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MH",
+      "iso3": "MHL",
+      "isoNumeric": "584",
+      "name": "Marshall Islands",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MQ",
+      "iso3": "MTQ",
+      "isoNumeric": "474",
+      "name": "Martinique",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MR",
+      "iso3": "MRT",
+      "isoNumeric": "478",
+      "name": "Mauritania",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MU",
+      "iso3": "MUS",
+      "isoNumeric": "480",
+      "name": "Mauritius",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "YT",
+      "iso3": "MYT",
+      "isoNumeric": "175",
+      "name": "Mayotte",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "region": "North America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S052"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "FM",
+      "iso3": "FSM",
+      "isoNumeric": "583",
+      "name": "Micronesia",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MD",
+      "iso3": "MDA",
+      "isoNumeric": "498",
+      "name": "Moldova",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MC",
+      "iso3": "MCO",
+      "isoNumeric": "492",
+      "name": "Monaco",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MN",
+      "iso3": "MNG",
+      "isoNumeric": "496",
+      "name": "Mongolia",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ME",
+      "iso3": "MNE",
+      "isoNumeric": "499",
+      "name": "Montenegro",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MS",
+      "iso3": "MSR",
+      "isoNumeric": "500",
+      "name": "Montserrat",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MA",
+      "iso3": "MAR",
+      "isoNumeric": "504",
+      "name": "Morocco",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S097"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "isoNumeric": "508",
+      "name": "Mozambique",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MM",
+      "iso3": "MMR",
+      "isoNumeric": "104",
+      "name": "Myanmar",
+      "region": "Asia",
+      "baseline": "geography-only",
+      "nationalSourceIds": [
+        "S113"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NA",
+      "iso3": "NAM",
+      "isoNumeric": "516",
+      "name": "Namibia",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [
+        "S114"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NR",
+      "iso3": "NRU",
+      "isoNumeric": "520",
+      "name": "Nauru",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NP",
+      "iso3": "NPL",
+      "isoNumeric": "524",
+      "name": "Nepal",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S077"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NL",
+      "iso3": "NLD",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S021",
+        "S022"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NC",
+      "iso3": "NCL",
+      "isoNumeric": "540",
+      "name": "New Caledonia",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S081"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NI",
+      "iso3": "NIC",
+      "isoNumeric": "558",
+      "name": "Nicaragua",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S115"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NE",
+      "iso3": "NER",
+      "isoNumeric": "562",
+      "name": "Niger",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NG",
+      "iso3": "NGA",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S092"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NU",
+      "iso3": "NIU",
+      "isoNumeric": "570",
+      "name": "Niue",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NZ",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NF",
+      "iso3": "NFK",
+      "isoNumeric": "574",
+      "name": "Norfolk Island",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "AU",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KP",
+      "iso3": "PRK",
+      "isoNumeric": "408",
+      "name": "North Korea",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MK",
+      "iso3": "MKD",
+      "isoNumeric": "807",
+      "name": "North Macedonia",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MP",
+      "iso3": "MNP",
+      "isoNumeric": "580",
+      "name": "Northern Mariana Islands",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "US",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "NO",
+      "iso3": "NOR",
+      "isoNumeric": "578",
+      "name": "Norway",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S026"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "OM",
+      "iso3": "OMN",
+      "isoNumeric": "512",
+      "name": "Oman",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S086"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PK",
+      "iso3": "PAK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S075"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PW",
+      "iso3": "PLW",
+      "isoNumeric": "585",
+      "name": "Palau",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PS",
+      "iso3": "PSE",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PA",
+      "iso3": "PAN",
+      "isoNumeric": "591",
+      "name": "Panama",
+      "region": "North America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PG",
+      "iso3": "PNG",
+      "isoNumeric": "598",
+      "name": "Papua New Guinea",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PY",
+      "iso3": "PRY",
+      "isoNumeric": "600",
+      "name": "Paraguay",
+      "region": "South America",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PE",
+      "iso3": "PER",
+      "isoNumeric": "604",
+      "name": "Peru",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S057"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PH",
+      "iso3": "PHL",
+      "isoNumeric": "608",
+      "name": "Philippines",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S074"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PN",
+      "iso3": "PCN",
+      "isoNumeric": "612",
+      "name": "Pitcairn",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PL",
+      "iso3": "POL",
+      "isoNumeric": "616",
+      "name": "Poland",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S028",
+        "S029"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PT",
+      "iso3": "PRT",
+      "isoNumeric": "620",
+      "name": "Portugal",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S033"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PR",
+      "iso3": "PRI",
+      "isoNumeric": "630",
+      "name": "Puerto Rico",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "US",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "QA",
+      "iso3": "QAT",
+      "isoNumeric": "634",
+      "name": "Qatar",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S087"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CG",
+      "iso3": "COG",
+      "isoNumeric": "178",
+      "name": "Republic of the Congo",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "RO",
+      "iso3": "ROU",
+      "isoNumeric": "642",
+      "name": "Romania",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S038"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "RU",
+      "iso3": "RUS",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S036"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "RW",
+      "iso3": "RWA",
+      "isoNumeric": "646",
+      "name": "Rwanda",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S096"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "RE",
+      "iso3": "REU",
+      "isoNumeric": "638",
+      "name": "Réunion",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "BL",
+      "iso3": "BLM",
+      "isoNumeric": "652",
+      "name": "Saint Barthélemy",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SH",
+      "iso3": "SHN",
+      "isoNumeric": "654",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KN",
+      "iso3": "KNA",
+      "isoNumeric": "659",
+      "name": "Saint Kitts and Nevis",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LC",
+      "iso3": "LCA",
+      "isoNumeric": "662",
+      "name": "Saint Lucia",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "MF",
+      "iso3": "MAF",
+      "isoNumeric": "663",
+      "name": "Saint Martin (French part)",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "PM",
+      "iso3": "SPM",
+      "isoNumeric": "666",
+      "name": "Saint Pierre and Miquelon",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VC",
+      "iso3": "VCT",
+      "isoNumeric": "670",
+      "name": "Saint Vincent and the Grenadines",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "WS",
+      "iso3": "WSM",
+      "isoNumeric": "882",
+      "name": "Samoa",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SM",
+      "iso3": "SMR",
+      "isoNumeric": "674",
+      "name": "San Marino",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ST",
+      "iso3": "STP",
+      "isoNumeric": "678",
+      "name": "Sao Tome and Principe",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SA",
+      "iso3": "SAU",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S082"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SN",
+      "iso3": "SEN",
+      "isoNumeric": "686",
+      "name": "Senegal",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "RS",
+      "iso3": "SRB",
+      "isoNumeric": "688",
+      "name": "Serbia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S046"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SC",
+      "iso3": "SYC",
+      "isoNumeric": "690",
+      "name": "Seychelles",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SL",
+      "iso3": "SLE",
+      "isoNumeric": "694",
+      "name": "Sierra Leone",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SG",
+      "iso3": "SGP",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S069"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SX",
+      "iso3": "SXM",
+      "isoNumeric": "534",
+      "name": "Sint Maarten (Dutch part)",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NL",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SK",
+      "iso3": "SVK",
+      "isoNumeric": "703",
+      "name": "Slovakia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S042"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SI",
+      "iso3": "SVN",
+      "isoNumeric": "705",
+      "name": "Slovenia",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S041"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SB",
+      "iso3": "SLB",
+      "isoNumeric": "090",
+      "name": "Solomon Islands",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S116"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SO",
+      "iso3": "SOM",
+      "isoNumeric": "706",
+      "name": "Somalia",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S090",
+        "S091"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GS",
+      "iso3": "SGS",
+      "isoNumeric": "239",
+      "name": "South Georgia and the South Sandwich Islands",
+      "region": "Americas",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "KR",
+      "iso3": "KOR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S066",
+        "S067"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SS",
+      "iso3": "SSD",
+      "isoNumeric": "728",
+      "name": "South Sudan",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ES",
+      "iso3": "ESP",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S018"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "LK",
+      "iso3": "LKA",
+      "isoNumeric": "144",
+      "name": "Sri Lanka",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S078"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SD",
+      "iso3": "SDN",
+      "isoNumeric": "729",
+      "name": "Sudan",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S117"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SR",
+      "iso3": "SUR",
+      "isoNumeric": "740",
+      "name": "Suriname",
+      "region": "South America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S118"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SJ",
+      "iso3": "SJM",
+      "isoNumeric": "744",
+      "name": "Svalbard and Jan Mayen",
+      "region": "Europe",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NO",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SE",
+      "iso3": "SWE",
+      "isoNumeric": "752",
+      "name": "Sweden",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S025"
+      ],
+      "discovery": "EEA",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "CH",
+      "iso3": "CHE",
+      "isoNumeric": "756",
+      "name": "Switzerland",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S032"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "SY",
+      "iso3": "SYR",
+      "isoNumeric": "760",
+      "name": "Syria",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S119"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TW",
+      "iso3": "TWN",
+      "isoNumeric": "158",
+      "name": "Taiwan",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S068"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TJ",
+      "iso3": "TJK",
+      "isoNumeric": "762",
+      "name": "Tajikistan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "isoNumeric": "834",
+      "name": "Tanzania",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S095"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TH",
+      "iso3": "THA",
+      "isoNumeric": "764",
+      "name": "Thailand",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S072"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TL",
+      "iso3": "TLS",
+      "isoNumeric": "626",
+      "name": "Timor-Leste",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TG",
+      "iso3": "TGO",
+      "isoNumeric": "768",
+      "name": "Togo",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S120"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TK",
+      "iso3": "TKL",
+      "isoNumeric": "772",
+      "name": "Tokelau",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "NZ",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TO",
+      "iso3": "TON",
+      "isoNumeric": "776",
+      "name": "Tonga",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TT",
+      "iso3": "TTO",
+      "isoNumeric": "780",
+      "name": "Trinidad and Tobago",
+      "region": "North America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [
+        "S121"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TN",
+      "iso3": "TUN",
+      "isoNumeric": "788",
+      "name": "Tunisia",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TM",
+      "iso3": "TKM",
+      "isoNumeric": "795",
+      "name": "Turkmenistan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TC",
+      "iso3": "TCA",
+      "isoNumeric": "796",
+      "name": "Turks and Caicos Islands",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TV",
+      "iso3": "TUV",
+      "isoNumeric": "798",
+      "name": "Tuvalu",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "TR",
+      "iso3": "TUR",
+      "isoNumeric": "792",
+      "name": "Türkiye",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S047"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "UG",
+      "iso3": "UGA",
+      "isoNumeric": "800",
+      "name": "Uganda",
+      "region": "Africa",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S101"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "UA",
+      "iso3": "UKR",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S035"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AE",
+      "iso3": "ARE",
+      "isoNumeric": "784",
+      "name": "United Arab Emirates",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S083"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "GB",
+      "iso3": "GBR",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S013",
+        "S014"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "US",
+      "iso3": "USA",
+      "isoNumeric": "840",
+      "name": "United States",
+      "region": "North America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S048",
+        "S049"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "UM",
+      "iso3": "UMI",
+      "isoNumeric": "581",
+      "name": "United States Minor Outlying Islands",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "special",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "UY",
+      "iso3": "URY",
+      "isoNumeric": "858",
+      "name": "Uruguay",
+      "region": "South America",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S059"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "UZ",
+      "iso3": "UZB",
+      "isoNumeric": "860",
+      "name": "Uzbekistan",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VU",
+      "iso3": "VUT",
+      "isoNumeric": "548",
+      "name": "Vanuatu",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VE",
+      "iso3": "VEN",
+      "isoNumeric": "862",
+      "name": "Venezuela",
+      "region": "South America",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VN",
+      "iso3": "VNM",
+      "isoNumeric": "704",
+      "name": "Vietnam",
+      "region": "Asia",
+      "baseline": "publisher-candidates",
+      "nationalSourceIds": [
+        "S073"
+      ],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VG",
+      "iso3": "VGB",
+      "isoNumeric": "092",
+      "name": "Virgin Islands, British",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "GB",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "VI",
+      "iso3": "VIR",
+      "isoNumeric": "850",
+      "name": "Virgin Islands, U.S.",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "US",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "WF",
+      "iso3": "WLF",
+      "isoNumeric": "876",
+      "name": "Wallis and Futuna",
+      "region": "Oceania",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FR",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "EH",
+      "iso3": "ESH",
+      "isoNumeric": "732",
+      "name": "Western Sahara",
+      "region": "Africa",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "YE",
+      "iso3": "YEM",
+      "isoNumeric": "887",
+      "name": "Yemen",
+      "region": "Asia",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ZM",
+      "iso3": "ZMB",
+      "isoNumeric": "894",
+      "name": "Zambia",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "ZW",
+      "iso3": "ZWE",
+      "isoNumeric": "716",
+      "name": "Zimbabwe",
+      "region": "Africa",
+      "baseline": "geography-only",
+      "nationalSourceIds": [],
+      "discovery": "local",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    },
+    {
+      "iso2": "AX",
+      "iso3": "ALA",
+      "isoNumeric": "248",
+      "name": "Åland Islands",
+      "region": "Other",
+      "baseline": "outside-directory",
+      "nationalSourceIds": [],
+      "discovery": "FI",
+      "production": "not-verified",
+      "platforms": {
+        "web": "not-verified",
+        "ios": "not-verified",
+        "android": "not-verified"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "S001",
+      "scope": "GLOBAL",
+      "publisher": "US ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/data-api/api",
+      "mode": "API",
+      "description": "Trial registrations, sites, sponsors, status, results",
+      "repositoryCandidateKey": "global-global-us-clinicaltrials-gov",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S002",
+      "scope": "GLOBAL",
+      "publisher": "Europe PMC",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+      "mode": "API",
+      "description": "Scientific articles, references, citations",
+      "repositoryCandidateKey": "global-global-europe-pmc",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S003",
+      "scope": "GLOBAL",
+      "publisher": "NCBI PubMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "mode": "API",
+      "description": "Biomedicine literature and metadata",
+      "repositoryCandidateKey": "global-global-ncbi-pubmed",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S004",
+      "scope": "GLOBAL",
+      "publisher": "ChEMBL",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/",
+      "mode": "API",
+      "description": "Compounds, targets, bioactivity",
+      "repositoryCandidateKey": "global-global-chembl",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S005",
+      "scope": "GLOBAL",
+      "publisher": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+      "mode": "API",
+      "description": "Chemical identities and substance properties",
+      "repositoryCandidateKey": "global-global-pubchem",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S006",
+      "scope": "GLOBAL",
+      "publisher": "UN Comtrade",
+      "url": "https://comtradeapi.un.org/",
+      "mode": "API",
+      "description": "Pharmaceutical commodity cross-border trade",
+      "repositoryCandidateKey": "global-global-un-comtrade",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S007",
+      "scope": "GLOBAL",
+      "publisher": "EPO OPS",
+      "url": "https://www.epo.org/en/searching-for-patents/data/web-services/ops",
+      "mode": "API",
+      "description": "Patent filings and families",
+      "repositoryCandidateKey": "global-global-epo-ops",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S008",
+      "scope": "GLOBAL",
+      "publisher": "WHO Global Health Observatory",
+      "url": "https://www.who.int/data/gho/info/gho-odata-api",
+      "mode": "API-review",
+      "description": "Demography, health indicators, contextual demand",
+      "repositoryCandidateKey": "global-global-who-global-health-observatory",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S009",
+      "scope": "GLOBAL",
+      "publisher": "WHO-UMC VigiAccess",
+      "url": "https://who-umc.org/vigibase-data-access/vigiaccess-api/",
+      "mode": "Restricted/API",
+      "description": "Aggregated global adverse-event summaries",
+      "repositoryCandidateKey": "global-global-who-umc-vigiaccess",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S010",
+      "scope": "EU/EEA",
+      "publisher": "EMA PMS Public API",
+      "url": "https://api.pms.ema.europa.eu/public/v1/swagger",
+      "mode": "Beta API",
+      "description": "Public human medicine regulatory product master data",
+      "repositoryCandidateKey": "europe-european-union-eea-ema-pms-public-api",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S011",
+      "scope": "EU/EEA",
+      "publisher": "EMA ESMP",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/european-shortages-monitoring-platform",
+      "mode": "Restricted/API",
+      "description": "Medicine shortage reporting",
+      "repositoryCandidateKey": "europe-european-union-eea-ema-esmp",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S012",
+      "scope": "EU/EEA",
+      "publisher": "TED",
+      "url": "https://docs.ted.europa.eu/api/latest/search.html",
+      "mode": "API",
+      "description": "EU procurement notices and awards",
+      "repositoryCandidateKey": "europe-european-union-eea-ted",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S013",
+      "scope": "GB",
+      "publisher": "NHSBSA English Prescribing Dataset",
+      "url": "https://opendata.nhsbsa.net/dataset/english-prescribing-dataset-epd-with-snomed-code",
+      "mode": "API/Download",
+      "description": "England community dispensing, SNOMED/BNF, period, geography",
+      "repositoryCandidateKey": "europe-united-kingdom-nhsbsa-english-prescribing-dataset",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S014",
+      "scope": "GB",
+      "publisher": "MHRA Products",
+      "url": "https://products.mhra.gov.uk/",
+      "mode": "Portal",
+      "description": "Medicine approvals, SmPC and patient leaflets",
+      "repositoryCandidateKey": "europe-united-kingdom-mhra-products",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S015",
+      "scope": "IE",
+      "publisher": "HPRA authorised medicines",
+      "url": "https://data.gov.ie/en_GB/dataset/medicines-authorised-or-transfer-pending-products",
+      "mode": "Download",
+      "description": "Authorised medicines and transfer-pending products",
+      "repositoryCandidateKey": "europe-ireland-hpra-authorised-medicines",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S016",
+      "scope": "FR",
+      "publisher": "ANSM BDPM",
+      "url": "https://www.data.gouv.fr/datasets/base-de-donnees-publique-des-medicaments-base-officielle",
+      "mode": "Download",
+      "description": "Marketed medicine records, product characteristics",
+      "repositoryCandidateKey": "europe-france-ansm-bdpm",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S017",
+      "scope": "FR",
+      "publisher": "Open Medic",
+      "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/open-medic-base-complete-depenses-medicaments",
+      "mode": "Download-review",
+      "description": "Reimbursement and medicine spend",
+      "repositoryCandidateKey": "europe-france-open-medic",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S018",
+      "scope": "ES",
+      "publisher": "AEMPS CIMA",
+      "url": "https://cima.aemps.es/cima/rest/medicamentos",
+      "mode": "API",
+      "description": "Medicines, authorisations, SmPC, packs",
+      "repositoryCandidateKey": "europe-spain-aemps-cima",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S019",
+      "scope": "IT",
+      "publisher": "AIFA OsMed and authorised lists",
+      "url": "https://www.aifa.gov.it/dati-e-analisi",
+      "mode": "Download",
+      "description": "Consumption, expenditure, medicines lists",
+      "repositoryCandidateKey": "europe-italy-aifa-osmed-and-authorised-lists",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S020",
+      "scope": "DE",
+      "publisher": "BfArM AMIce / PharmNet.Bund",
+      "url": "https://www.pharmnet-bund.de/dynamic/de/arzneimittel-informationssystem/index.html",
+      "mode": "Portal/Restricted",
+      "description": "Registered medicinal products and authorisation details",
+      "repositoryCandidateKey": "europe-germany-bfarm-amice-pharmnet-bund",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S021",
+      "scope": "NL",
+      "publisher": "MEB Medicines Evaluation Board",
+      "url": "https://www.geneesmiddeleninformatiebank.nl/",
+      "mode": "Download",
+      "description": "Medicines, package leaflets, authorisations",
+      "repositoryCandidateKey": "europe-netherlands-meb-medicines-evaluation-board",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S022",
+      "scope": "NL",
+      "publisher": "GIP Databank",
+      "url": "https://www.gipdatabank.nl/",
+      "mode": "Portal/Download",
+      "description": "Outpatient drug utilization and expenditure",
+      "repositoryCandidateKey": "europe-netherlands-gip-databank",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S023",
+      "scope": "BE",
+      "publisher": "FAMHP / SAM",
+      "url": "https://www.famhp.be/en/human_use/medicines",
+      "mode": "API-review",
+      "description": "Authorisations, medicine references and prices",
+      "repositoryCandidateKey": "europe-belgium-famhp-sam",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S024",
+      "scope": "DK",
+      "publisher": "Medicinpriser API",
+      "url": "https://api.medicinpriser.dk/",
+      "mode": "API",
+      "description": "Active medicine packs and official prices",
+      "repositoryCandidateKey": "europe-denmark-medicinpriser-api",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S025",
+      "scope": "SE",
+      "publisher": "Fass and TLV",
+      "url": "https://api.fass.se/documentation/index.html",
+      "mode": "Restricted/API",
+      "description": "Medicine information plus separate reimbursement/price authority",
+      "repositoryCandidateKey": "europe-sweden-fass-and-tlv",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S026",
+      "scope": "NO",
+      "publisher": "DMP medicine FHIR service",
+      "url": "https://www.dmp.no/en/about-us/distribution-of-data-on-medicinal-products/FHIR-service/content-of-the-fhir-service",
+      "mode": "API",
+      "description": "Medicinal products and regulatory data",
+      "repositoryCandidateKey": "europe-norway-dmp-medicine-fhir-service",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S027",
+      "scope": "FI",
+      "publisher": "Fimea",
+      "url": "https://fimea.fi/en/databases_and_registers",
+      "mode": "Portal/Download",
+      "description": "Medicines register and consumption statistics",
+      "repositoryCandidateKey": "europe-finland-fimea",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S028",
+      "scope": "PL",
+      "publisher": "NFZ drug-program statistics",
+      "url": "https://api.nfz.gov.pl/app-stat-api-pl/swagger-docs",
+      "mode": "API",
+      "description": "Drug-program reimbursement spend by substance and programme",
+      "repositoryCandidateKey": "europe-poland-nfz-drug-program-statistics",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S029",
+      "scope": "PL",
+      "publisher": "URPL",
+      "url": "https://rejestry.ezdrowie.gov.pl/rpl/search/public",
+      "mode": "Portal",
+      "description": "Registered medicinal products",
+      "repositoryCandidateKey": "europe-poland-urpl",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S030",
+      "scope": "CZ",
+      "publisher": "SÚKL",
+      "url": "https://sukl.gov.cz/",
+      "mode": "Download",
+      "description": "Medicine registrations, distributions and shortages",
+      "repositoryCandidateKey": "europe-czechia-sukl",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S031",
+      "scope": "AT",
+      "publisher": "BASG",
+      "url": "https://www.basg.gv.at/en/",
+      "mode": "Portal/Download",
+      "description": "Medicine register and supply disruptions",
+      "repositoryCandidateKey": "europe-austria-basg",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S032",
+      "scope": "CH",
+      "publisher": "Swissmedic",
+      "url": "https://www.swissmedic.ch/swissmedic/en/home/services/listen_neu.html",
+      "mode": "Download",
+      "description": "Authorised medicinal product lists",
+      "repositoryCandidateKey": "europe-switzerland-swissmedic",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S033",
+      "scope": "PT",
+      "publisher": "INFARMED / SNS Transparência",
+      "url": "https://transparencia.sns.gov.pt/",
+      "mode": "API/Download",
+      "description": "Medicine expenditure and dispensing data",
+      "repositoryCandidateKey": "europe-portugal-infarmed-sns-transparencia",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S034",
+      "scope": "HU",
+      "publisher": "NNGYK / OGYEI",
+      "url": "https://ogyei.gov.hu/drug_database/",
+      "mode": "Portal",
+      "description": "Authorised medicines and SPCs",
+      "repositoryCandidateKey": "europe-hungary-nngyk-ogyei",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S035",
+      "scope": "UA",
+      "publisher": "State Expert Center register",
+      "url": "https://www.dec.gov.ua/en/announcement/informaczijne-povidomlennya-pro-oficzijni-dzherela-danyh-derzhavnogo-reyestru-likarskyh-zasobiv/",
+      "mode": "Portal/Download",
+      "description": "Medicines registrations and official registry links",
+      "repositoryCandidateKey": "europe-ukraine-state-expert-center-register",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S036",
+      "scope": "RU",
+      "publisher": "Ministry of Health GRLS",
+      "url": "https://minzdrav.gov.ru/opendata/7707778246-grls",
+      "mode": "Download/Portal",
+      "description": "Registered medicinal products",
+      "repositoryCandidateKey": "europe-russia-ministry-of-health-grls",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S037",
+      "scope": "GR",
+      "publisher": "EOF",
+      "url": "https://www.eof.gr/",
+      "mode": "Discovery",
+      "description": "National medicine licensing and safety",
+      "repositoryCandidateKey": "europe-greece-eof",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S038",
+      "scope": "RO",
+      "publisher": "ANMDMR",
+      "url": "https://www.anm.ro/en/",
+      "mode": "Discovery",
+      "description": "National approvals and medicines information",
+      "repositoryCandidateKey": "europe-romania-anmdmr",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S039",
+      "scope": "BG",
+      "publisher": "BDA",
+      "url": "https://www.bda.bg/en/",
+      "mode": "Discovery",
+      "description": "National authorisations and safety",
+      "repositoryCandidateKey": "europe-bulgaria-bda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S040",
+      "scope": "HR",
+      "publisher": "HALMED",
+      "url": "https://www.halmed.hr/en/",
+      "mode": "Discovery",
+      "description": "Approved medicines and shortages",
+      "repositoryCandidateKey": "europe-croatia-halmed",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S041",
+      "scope": "SI",
+      "publisher": "JAZMP",
+      "url": "https://www.jazmp.si/en/",
+      "mode": "Discovery",
+      "description": "Medicine authorisations and regulatory decisions",
+      "repositoryCandidateKey": "europe-slovenia-jazmp",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S042",
+      "scope": "SK",
+      "publisher": "SÚKL",
+      "url": "https://www.sukl.sk/",
+      "mode": "Discovery",
+      "description": "Registered medicines and safety notices",
+      "repositoryCandidateKey": "europe-slovakia-sukl",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S043",
+      "scope": "EE",
+      "publisher": "State Agency of Medicines",
+      "url": "https://www.ravimiamet.ee/en",
+      "mode": "Discovery",
+      "description": "Medicines register and statistics",
+      "repositoryCandidateKey": "europe-estonia-state-agency-of-medicines",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S044",
+      "scope": "LV",
+      "publisher": "State Agency of Medicines",
+      "url": "https://www.zva.gov.lv/en",
+      "mode": "Discovery",
+      "description": "Medicines register and prices",
+      "repositoryCandidateKey": "europe-latvia-state-agency-of-medicines",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S045",
+      "scope": "LT",
+      "publisher": "State Medicines Control Agency",
+      "url": "https://vvkt.lrv.lt/en/",
+      "mode": "Discovery",
+      "description": "Medicines register, regulation",
+      "repositoryCandidateKey": "europe-lithuania-state-medicines-control-agency",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S046",
+      "scope": "RS",
+      "publisher": "ALIMS",
+      "url": "https://www.alims.gov.rs/english/",
+      "mode": "Discovery",
+      "description": "National medicine licences and safety",
+      "repositoryCandidateKey": "europe-serbia-alims",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S047",
+      "scope": "TR",
+      "publisher": "TİTCK",
+      "url": "https://www.titck.gov.tr/",
+      "mode": "Portal",
+      "description": "Registered drugs, reference prices, regulatory notices",
+      "repositoryCandidateKey": "europe-turkiye-titck",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S048",
+      "scope": "US",
+      "publisher": "FDA openFDA",
+      "url": "https://open.fda.gov/apis/drug/",
+      "mode": "API",
+      "description": "Authorised products, drug labels, NDCs, adverse events, recalls",
+      "repositoryCandidateKey": "north-america-united-states-fda-openfda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S049",
+      "scope": "US",
+      "publisher": "CMS data",
+      "url": "https://data.cms.gov/api-docs",
+      "mode": "API",
+      "description": "Medicare drug spending and prescriber activity",
+      "repositoryCandidateKey": "north-america-united-states-cms-data",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S050",
+      "scope": "CA",
+      "publisher": "Health Canada Drug Product Database",
+      "url": "https://health-products.canada.ca/api/drug/",
+      "mode": "API",
+      "description": "DINs, approved drug products, status, ingredients",
+      "repositoryCandidateKey": "north-america-canada-health-canada-drug-product-database",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S051",
+      "scope": "CA",
+      "publisher": "Canada Vigilance",
+      "url": "https://health-products.canada.ca/api/canada-vigilance/",
+      "mode": "API",
+      "description": "Spontaneous adverse reaction reports",
+      "repositoryCandidateKey": "north-america-canada-canada-vigilance",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S052",
+      "scope": "MX",
+      "publisher": "COFEPRIS",
+      "url": "https://registros.cofepris.gob.mx/BRSDM/default.aspx",
+      "mode": "Portal/Download",
+      "description": "National medicine registration records",
+      "repositoryCandidateKey": "north-america-mexico-cofepris",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S053",
+      "scope": "BR",
+      "publisher": "ANVISA and CMED",
+      "url": "https://dados.anvisa.gov.br/dados/",
+      "mode": "Download",
+      "description": "Marketing authorisations and regulated medicine prices",
+      "repositoryCandidateKey": "latin-america-brazil-anvisa-and-cmed",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S054",
+      "scope": "AR",
+      "publisher": "ANMAT",
+      "url": "https://www.argentina.gob.ar/anmat/regulados/medicamentos/registro-y-autorizacion-de-comercializacion",
+      "mode": "Portal/Download",
+      "description": "Medicines register and status",
+      "repositoryCandidateKey": "latin-america-argentina-anmat",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S055",
+      "scope": "CL",
+      "publisher": "ISP and ChileCompra",
+      "url": "https://www.chilecompra.cl/api/",
+      "mode": "API/Portal",
+      "description": "Tender notices, purchase orders and awards; separate medicine register",
+      "repositoryCandidateKey": "latin-america-chile-isp-and-chilecompra",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S056",
+      "scope": "CO",
+      "publisher": "INVIMA and SISMED",
+      "url": "https://www.datos.gov.co/Salud-y-Protecci-n-Social/Consulta-p-blica-de-Precios-de-Medicamentos/3he6-m866",
+      "mode": "API/Portal",
+      "description": "CUM medicine records, reported medicine prices",
+      "repositoryCandidateKey": "latin-america-colombia-invima-and-sismed",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S057",
+      "scope": "PE",
+      "publisher": "DIGEMID",
+      "url": "https://www.digemid.minsa.gob.pe/",
+      "mode": "Portal/Download",
+      "description": "Registered medicines, price observatory, regulatory alerts",
+      "repositoryCandidateKey": "latin-america-peru-digemid",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S058",
+      "scope": "EC",
+      "publisher": "ARCSA",
+      "url": "https://www.controlsanitario.gob.ec/base-de-datos/",
+      "mode": "Portal",
+      "description": "Registered health products and permits",
+      "repositoryCandidateKey": "latin-america-ecuador-arcsa",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S059",
+      "scope": "UY",
+      "publisher": "Ministry of Public Health",
+      "url": "https://www.gub.uy/ministerio-salud-publica/",
+      "mode": "Discovery",
+      "description": "Registered medicines and supply notices",
+      "repositoryCandidateKey": "latin-america-uruguay-ministry-of-public-health",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S060",
+      "scope": "IN",
+      "publisher": "CDSCO / SUGAM",
+      "url": "https://cdscoonline.gov.in/CDSCO/cdscoDrugs",
+      "mode": "Portal",
+      "description": "Approved medicines, licences, approval pathways",
+      "repositoryCandidateKey": "asia-pacific-india-cdsco-sugam",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S061",
+      "scope": "IN",
+      "publisher": "NPPA Pharma Sahi Daam",
+      "url": "https://nppaipdms.gov.in/NPPA/PharmaSahiDaam/searchMedicine",
+      "mode": "Portal",
+      "description": "Ceiling and retail price references",
+      "repositoryCandidateKey": "asia-pacific-india-nppa-pharma-sahi-daam",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S062",
+      "scope": "IN",
+      "publisher": "ABDM Drug Registry",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2278991",
+      "mode": "Access-review",
+      "description": "National standardized drug registry initiative",
+      "repositoryCandidateKey": "asia-pacific-india-abdm-drug-registry",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S063",
+      "scope": "IN",
+      "publisher": "CTRI",
+      "url": "https://www.ctri.nic.in/Clinicaltrials/pubview.php",
+      "mode": "Portal",
+      "description": "Indian clinical trial registrations",
+      "repositoryCandidateKey": "asia-pacific-india-ctri",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S064",
+      "scope": "CN",
+      "publisher": "NMPA",
+      "url": "https://english.nmpa.gov.cn/database.html",
+      "mode": "Portal",
+      "description": "National drug licences and regulatory records",
+      "repositoryCandidateKey": "asia-pacific-china-nmpa",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S065",
+      "scope": "JP",
+      "publisher": "PMDA / MHLW",
+      "url": "https://www.pmda.go.jp/english/",
+      "mode": "Portal/Download",
+      "description": "Medicine approvals, labels, safety; NDB aggregate utilization",
+      "repositoryCandidateKey": "asia-pacific-japan-pmda-mhlw",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S066",
+      "scope": "KR",
+      "publisher": "MFDS OpenAPI",
+      "url": "https://www.data.go.kr/data/15095677/openapi.do",
+      "mode": "API",
+      "description": "Drug permits, product registrations",
+      "repositoryCandidateKey": "asia-pacific-south-korea-mfds-openapi",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S067",
+      "scope": "KR",
+      "publisher": "HIRA",
+      "url": "https://www.data.go.kr/data/15047819/openapi.do",
+      "mode": "API",
+      "description": "Reimbursement and prescribing utilization",
+      "repositoryCandidateKey": "asia-pacific-south-korea-hira",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S068",
+      "scope": "TW",
+      "publisher": "TFDA and NHI",
+      "url": "https://data.nhi.gov.tw/",
+      "mode": "API/Download",
+      "description": "Drug licences, reimbursed medicines and price schedules",
+      "repositoryCandidateKey": "asia-pacific-taiwan-tfda-and-nhi",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S069",
+      "scope": "SG",
+      "publisher": "HSA / data.gov.sg",
+      "url": "https://developers.data.gov.sg/datasets?agencies=Health+Sciences+Authority+%28HSA%29&resultId=d_767279312753558cbf19d48344577084",
+      "mode": "API/Download",
+      "description": "Registered therapeutic products, suppliers and licensed pharmacies",
+      "repositoryCandidateKey": "asia-pacific-singapore-hsa-data-gov-sg",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S070",
+      "scope": "MY",
+      "publisher": "NPRA / KKMNOW",
+      "url": "https://data.moh.gov.my/data-catalogue/pharmaceutical_products",
+      "mode": "Download",
+      "description": "Approved medicines and manufacturers, importers, wholesalers",
+      "repositoryCandidateKey": "asia-pacific-malaysia-npra-kkmnow",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S071",
+      "scope": "ID",
+      "publisher": "BPOM Satu Data",
+      "url": "https://satudata.pom.go.id/datasets/364-app---product-master-drug-commodity",
+      "mode": "API-review",
+      "description": "Registered products, drug commodity data",
+      "repositoryCandidateKey": "asia-pacific-indonesia-bpom-satu-data",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S072",
+      "scope": "TH",
+      "publisher": "Thai FDA / data.go.th",
+      "url": "https://data.go.th/th/dataset/web-service-drug-reg",
+      "mode": "API-review",
+      "description": "Registered drugs and medicine reference data",
+      "repositoryCandidateKey": "asia-pacific-thailand-thai-fda-data-go-th",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S073",
+      "scope": "VN",
+      "publisher": "Drug Administration of Vietnam",
+      "url": "https://dichvucong.dav.gov.vn/",
+      "mode": "Portal",
+      "description": "Medicine registrations, prices and GxP details",
+      "repositoryCandidateKey": "asia-pacific-vietnam-drug-administration-of-vietnam",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S074",
+      "scope": "PH",
+      "publisher": "FDA Philippines",
+      "url": "https://verification.fda.gov.ph/Home.php",
+      "mode": "Portal",
+      "description": "Registered health products and licences",
+      "repositoryCandidateKey": "asia-pacific-philippines-fda-philippines",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S075",
+      "scope": "PK",
+      "publisher": "DRAP",
+      "url": "https://e.dra.gov.pk/",
+      "mode": "Portal",
+      "description": "Registered medicines, manufacturers and price notices",
+      "repositoryCandidateKey": "asia-pacific-pakistan-drap",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S076",
+      "scope": "BD",
+      "publisher": "DGDA / DGHS FHIR",
+      "url": "https://fhir.dghs.gov.bd/",
+      "mode": "FHIR-review",
+      "description": "Registered drug terminology and medicine entries",
+      "repositoryCandidateKey": "asia-pacific-bangladesh-dgda-dghs-fhir",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S077",
+      "scope": "NP",
+      "publisher": "DDA",
+      "url": "https://dams.dda.gov.np/manLogin/publicInfo1",
+      "mode": "Portal",
+      "description": "Registered medicines",
+      "repositoryCandidateKey": "asia-pacific-nepal-dda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S078",
+      "scope": "LK",
+      "publisher": "NMRA",
+      "url": "https://nmra.gov.lk/",
+      "mode": "Portal",
+      "description": "Medicine registrations and recalls",
+      "repositoryCandidateKey": "asia-pacific-sri-lanka-nmra",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S079",
+      "scope": "AU",
+      "publisher": "TGA ARTG",
+      "url": "https://www.tga.gov.au/resources/datasets",
+      "mode": "Download",
+      "description": "Authorised medicines, safety, shortages, recalls",
+      "repositoryCandidateKey": "oceania-australia-tga-artg",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S080",
+      "scope": "AU",
+      "publisher": "PBS",
+      "url": "https://data.pbs.gov.au/document/91327.html",
+      "mode": "API",
+      "description": "Subsidy items, dispensing statistics, reimbursement",
+      "repositoryCandidateKey": "oceania-australia-pbs",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S081",
+      "scope": "NZ",
+      "publisher": "Medsafe / NZULM",
+      "url": "https://info.nzulm.org.nz/data-access",
+      "mode": "Download/Restricted",
+      "description": "Medicine approvals, terminology and subsidy data",
+      "repositoryCandidateKey": "oceania-new-zealand-medsafe-nzulm",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S082",
+      "scope": "SA",
+      "publisher": "SFDA",
+      "url": "https://www.sfda.gov.sa/en/open-data",
+      "mode": "Download/Portal",
+      "description": "Medicines register, recalls, open data and pricing",
+      "repositoryCandidateKey": "middle-east-saudi-arabia-sfda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S083",
+      "scope": "AE",
+      "publisher": "MOHAP / EDE",
+      "url": "https://mohap.gov.ae/en/open-data/open-data-api",
+      "mode": "API/Access-review",
+      "description": "Registered medicinal products and licences",
+      "repositoryCandidateKey": "middle-east-united-arab-emirates-mohap-ede",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S084",
+      "scope": "IL",
+      "publisher": "Ministry of Health medicines register",
+      "url": "https://israeldrugs.health.gov.il/",
+      "mode": "Portal/Download",
+      "description": "Registered medicines, product information, prices",
+      "repositoryCandidateKey": "middle-east-israel-ministry-of-health-medicines-register",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S085",
+      "scope": "JO",
+      "publisher": "JFDA open data",
+      "url": "https://opendata.gov.jo/en/dataset/api_guide/drug-prices-838-2021",
+      "mode": "Download/API-review",
+      "description": "Published drug price lists",
+      "repositoryCandidateKey": "middle-east-jordan-jfda-open-data",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S086",
+      "scope": "OM",
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.om/",
+      "mode": "Portal/Download",
+      "description": "Medicine prices, registration and safety",
+      "repositoryCandidateKey": "middle-east-oman-ministry-of-health",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S087",
+      "scope": "QA",
+      "publisher": "Ministry of Public Health",
+      "url": "https://www.moph.gov.qa/",
+      "mode": "Portal",
+      "description": "Medicine registrations, pharmacies and price services",
+      "repositoryCandidateKey": "middle-east-qatar-ministry-of-public-health",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S088",
+      "scope": "BH",
+      "publisher": "NHRA",
+      "url": "https://www.nhra.bh/",
+      "mode": "Discovery",
+      "description": "Medicine registrations, licensed institutions",
+      "repositoryCandidateKey": "middle-east-bahrain-nhra",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S089",
+      "scope": "KW",
+      "publisher": "Ministry of Health",
+      "url": "https://www.moh.gov.kw/",
+      "mode": "Discovery",
+      "description": "Medicines approvals and procurement",
+      "repositoryCandidateKey": "middle-east-kuwait-ministry-of-health",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S090",
+      "scope": "ZA",
+      "publisher": "SAHPRA",
+      "url": "https://www.sahpra.org.za/databases-registers/",
+      "mode": "Portal/Download",
+      "description": "Registered medicines and product licences",
+      "repositoryCandidateKey": "africa-south-africa-sahpra",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S091",
+      "scope": "ZA",
+      "publisher": "Department of Health SEP",
+      "url": "https://www.health.gov.za/nhi-pee/",
+      "mode": "Download",
+      "description": "Single Exit Price medicine database",
+      "repositoryCandidateKey": "africa-south-africa-department-of-health-sep",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S092",
+      "scope": "NG",
+      "publisher": "NAFDAC Greenbook",
+      "url": "https://greenbook.nafdac.gov.ng/",
+      "mode": "Portal",
+      "description": "Registered medicines and product licence details",
+      "repositoryCandidateKey": "africa-nigeria-nafdac-greenbook",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S093",
+      "scope": "KE",
+      "publisher": "PPB",
+      "url": "https://ppb.go.ke/products",
+      "mode": "Portal",
+      "description": "Registered medicines and licences",
+      "repositoryCandidateKey": "africa-kenya-ppb",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S094",
+      "scope": "GH",
+      "publisher": "FDA Ghana",
+      "url": "https://fdaghana.gov.gh/",
+      "mode": "Discovery",
+      "description": "Registered products and authorization",
+      "repositoryCandidateKey": "africa-ghana-fda-ghana",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S095",
+      "scope": "TZ",
+      "publisher": "TMDA",
+      "url": "https://www.tmda.go.tz/pages/registered-medicinal-products",
+      "mode": "Portal",
+      "description": "Registered medicines and licensing notices",
+      "repositoryCandidateKey": "africa-tanzania-tmda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S096",
+      "scope": "RW",
+      "publisher": "Rwanda FDA",
+      "url": "https://monitoring.rwandafda.gov.rw/register/hmdr/",
+      "mode": "Portal",
+      "description": "Medicines product register",
+      "repositoryCandidateKey": "africa-rwanda-rwanda-fda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S097",
+      "scope": "MA",
+      "publisher": "Open Data / AMMPS",
+      "url": "https://www.data.gov.ma/data/fr/dataset/referentiel-des-medicaments",
+      "mode": "Download",
+      "description": "Medicine reference list, retail and hospital prices",
+      "repositoryCandidateKey": "africa-morocco-open-data-ammps",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S098",
+      "scope": "EG",
+      "publisher": "Egyptian Drug Authority",
+      "url": "https://edaegypt.gov.eg/en/services/databases/",
+      "mode": "Portal",
+      "description": "Registered drugs, pricing and safety reference data",
+      "repositoryCandidateKey": "africa-egypt-egyptian-drug-authority",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S099",
+      "scope": "DZ",
+      "publisher": "Ministry of Pharmaceutical Industry",
+      "url": "https://www.miph.gov.dz/",
+      "mode": "Discovery",
+      "description": "Medicine registrations and manufacture",
+      "repositoryCandidateKey": "africa-algeria-ministry-of-pharmaceutical-industry",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S100",
+      "scope": "ET",
+      "publisher": "EFDA",
+      "url": "https://www.efda.gov.et/",
+      "mode": "Discovery",
+      "description": "Medicines registry, safety and licence notices",
+      "repositoryCandidateKey": "africa-ethiopia-efda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S101",
+      "scope": "UG",
+      "publisher": "NDA",
+      "url": "https://www.nda.or.ug/",
+      "mode": "Discovery",
+      "description": "Registered medicines and pharmacovigilance",
+      "repositoryCandidateKey": "africa-uganda-nda",
+      "provenance": "docs/intelligence/global-pharma-sources-20261117.json",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S102",
+      "scope": "BJ",
+      "publisher": "Agence Béninoise de Régulation Pharmaceutique",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S103",
+      "scope": "BT",
+      "publisher": "Drug Regulatory Authority (verify current successor)",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S104",
+      "scope": "IR",
+      "publisher": "Food and Drug Administration",
+      "url": "https://fda.gov.ir/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S105",
+      "scope": "IQ",
+      "publisher": "Ministry of Health / pharmaceutical establishment",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S106",
+      "scope": "LA",
+      "publisher": "Food and Drug Department, Ministry of Health",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S107",
+      "scope": "LS",
+      "publisher": "Medicines and Medical Devices Control Authority",
+      "url": "https://health.gov.ls/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S108",
+      "scope": "LR",
+      "publisher": "Liberia Medicines and Health Products Regulatory Authority",
+      "url": "https://lmhra.gov.lr/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S109",
+      "scope": "LU",
+      "publisher": "Ministry of Health",
+      "url": "https://www.sante.lu/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S110",
+      "scope": "MG",
+      "publisher": "Ministry of Health, pharmacy directorate",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S111",
+      "scope": "MW",
+      "publisher": "Pharmacy and Medicines Regulatory Authority",
+      "url": "https://www.pmra.mw/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S112",
+      "scope": "MV",
+      "publisher": "Maldives Food and Drug Authority",
+      "url": "https://health.gov.mv/en/departments/maldives-food-and-drug-authority",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S113",
+      "scope": "MM",
+      "publisher": "Department of Food and Drug Administration",
+      "url": "https://www.fda.gov.mm/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S114",
+      "scope": "NA",
+      "publisher": "Namibian Medicines Regulatory Council",
+      "url": "https://nmrc.gov.na/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S115",
+      "scope": "NI",
+      "publisher": "Ministry of Health, medical supplies directorate",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S116",
+      "scope": "SB",
+      "publisher": "Ministry of Health and Medical Services",
+      "url": "https://solomons.gov.sb/ministry-of-health-medical-services/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S117",
+      "scope": "SD",
+      "publisher": "National Medicines and Poisons Board",
+      "url": "https://www.nmpb.gov.sd/en/",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S118",
+      "scope": "SR",
+      "publisher": "Ministry of Health",
+      "url": "https://www.gov.sr/ministeries/ministerie-van-volksgezondheid",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S119",
+      "scope": "SY",
+      "publisher": "Ministry of Health, Directorate of Pharmaceutical Affairs",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S120",
+      "scope": "TG",
+      "publisher": "Health ministry pharmacy directorate",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "WHO directory",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S121",
+      "scope": "TT",
+      "publisher": "Chemistry, Food and Drugs Division",
+      "url": "https://www.health.gov.tt/services/chemistry-food-and-drugs-division",
+      "mode": "Authority portal",
+      "description": "Regulatory discovery; no feed verified",
+      "provenance": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S122",
+      "scope": "GLOBAL",
+      "publisher": "World Bank Indicators",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "mode": "API docs",
+      "description": "Population, macro, expenditure, workforce",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S123",
+      "scope": "GLOBAL",
+      "publisher": "UN DESA population",
+      "url": "https://population.un.org/dataportalapi/index.html",
+      "mode": "API docs",
+      "description": "Demographics and projections",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S124",
+      "scope": "GLOBAL",
+      "publisher": "UN M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "mode": "Download/portal",
+      "description": "Statistical geography",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S125",
+      "scope": "GLOBAL",
+      "publisher": "geoBoundaries",
+      "url": "https://www.geoboundaries.org/",
+      "mode": "API/download",
+      "description": "Administrative polygons",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S126",
+      "scope": "GLOBAL",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/",
+      "mode": "Download",
+      "description": "Base map; small territories need supplements",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S127",
+      "scope": "GLOBAL",
+      "publisher": "Overture Maps",
+      "url": "https://docs.overturemaps.org/",
+      "mode": "Download",
+      "description": "Places and roads; coverage varies",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S128",
+      "scope": "GLOBAL",
+      "publisher": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "mode": "Download/licence",
+      "description": "Facilities, roads, geography",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S129",
+      "scope": "GLOBAL",
+      "publisher": "Healthsites",
+      "url": "https://healthsites.io/",
+      "mode": "Download/portal",
+      "description": "Health facility candidates",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S130",
+      "scope": "GLOBAL",
+      "publisher": "WHO GHFD",
+      "url": "https://www.who.int/data/GIS/GHFD",
+      "mode": "Initiative/portal",
+      "description": "Official facility list discovery",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S131",
+      "scope": "GLOBAL",
+      "publisher": "WHO regulatory directory",
+      "url": "https://www.who.int/teams/regulation-prequalification/regulation-and-safety/regulatory-convergence-networks/certification-scheme/contacts",
+      "mode": "Directory",
+      "description": "National authorities; not a product API",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S132",
+      "scope": "GLOBAL",
+      "publisher": "WHO prequalification",
+      "url": "https://extranet.who.int/prequal/",
+      "mode": "Portal/download review",
+      "description": "Prequalified products, not national authorisation",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S133",
+      "scope": "GLOBAL",
+      "publisher": "IARC Global Cancer Observatory",
+      "url": "https://gco.iarc.who.int/",
+      "mode": "Portal/download review",
+      "description": "Cancer burden estimates",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S134",
+      "scope": "GLOBAL",
+      "publisher": "IHME GBD",
+      "url": "https://www.healthdata.org/research-analysis/gbd",
+      "mode": "Portal/licence review",
+      "description": "Disease burden",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S135",
+      "scope": "GLOBAL",
+      "publisher": "WHO GHED",
+      "url": "https://apps.who.int/nha/database",
+      "mode": "Portal/download review",
+      "description": "Health expenditure",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S136",
+      "scope": "GLOBAL",
+      "publisher": "Open Contracting Data Registry",
+      "url": "https://data.open-contracting.org/en/",
+      "mode": "Download",
+      "description": "Tender/award datasets",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S137",
+      "scope": "GLOBAL",
+      "publisher": "UNGM",
+      "url": "https://developer.ungm.org/",
+      "mode": "API docs; access review",
+      "description": "UN tenders and awards",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S138",
+      "scope": "GLOBAL",
+      "publisher": "World Bank procurement",
+      "url": "https://financesone.worldbank.org/d/DS00979",
+      "mode": "API/download review",
+      "description": "Development procurement",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S139",
+      "scope": "GLOBAL",
+      "publisher": "IATI Datastore",
+      "url": "https://reference.iatistandard.org/en/iati-tools-and-resources/iati-datastore/",
+      "mode": "API/download",
+      "description": "Development project finance",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S140",
+      "scope": "GLOBAL",
+      "publisher": "WHO ICTRP",
+      "url": "https://www.who.int/clinical-trials-registry-platform",
+      "mode": "Portal/access review",
+      "description": "Trial registry discovery",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S141",
+      "scope": "GLOBAL",
+      "publisher": "RxNorm",
+      "url": "https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html",
+      "mode": "API docs",
+      "description": "US medicine identity",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S142",
+      "scope": "GLOBAL",
+      "publisher": "ATC/DDD",
+      "url": "https://orders.atcddd.fhi.no/",
+      "mode": "Licence/API",
+      "description": "Therapeutic classifications",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S143",
+      "scope": "GLOBAL",
+      "publisher": "SNOMED CT",
+      "url": "https://www.snomed.org/licensing",
+      "mode": "Licence",
+      "description": "Clinical terminology",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S144",
+      "scope": "GLOBAL",
+      "publisher": "GS1",
+      "url": "https://www.gs1.org/standards",
+      "mode": "Standards/licence",
+      "description": "GTIN and supply identifiers",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S145",
+      "scope": "GLOBAL",
+      "publisher": "FDA AccessGUDID",
+      "url": "https://accessgudid.nlm.nih.gov/resources/developers",
+      "mode": "API docs",
+      "description": "US device identification",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S146",
+      "scope": "GLOBAL",
+      "publisher": "EMA EUDAMED",
+      "url": "https://ec.europa.eu/tools/eudamed/",
+      "mode": "Portal/access review",
+      "description": "EU devices; module availability varies",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S147",
+      "scope": "GLOBAL",
+      "publisher": "GLEIF",
+      "url": "https://www.gleif.org/en/lei-data/gleif-api",
+      "mode": "API docs",
+      "description": "Legal entity identity; incomplete company universe",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S148",
+      "scope": "GLOBAL",
+      "publisher": "SEC EDGAR",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "mode": "API docs",
+      "description": "SEC filer financial disclosures",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S149",
+      "scope": "GLOBAL",
+      "publisher": "IMF",
+      "url": "https://data.imf.org/",
+      "mode": "API/download review",
+      "description": "Macroeconomic and risk series",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S150",
+      "scope": "GLOBAL",
+      "publisher": "WIPO Patentscope",
+      "url": "https://patentscope.wipo.int/",
+      "mode": "Portal/access review",
+      "description": "Patent discovery",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S151",
+      "scope": "GLOBAL",
+      "publisher": "UN Comtrade docs",
+      "url": "https://comtrade.un.org/en/api-docs",
+      "mode": "API docs",
+      "description": "Trade; key/quota/terms review",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S152",
+      "scope": "GLOBAL",
+      "publisher": "WorldPop",
+      "url": "https://www.worldpop.org/",
+      "mode": "Download/licence review",
+      "description": "Population grid",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S153",
+      "scope": "GLOBAL",
+      "publisher": "HDX",
+      "url": "https://data.humdata.org/",
+      "mode": "CKAN API/download",
+      "description": "Humanitarian and facility data; publisher-specific rights",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S154",
+      "scope": "GLOBAL",
+      "publisher": "Copernicus",
+      "url": "https://dataspace.copernicus.eu/",
+      "mode": "API/download review",
+      "description": "Satellite and environmental exposure",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S155",
+      "scope": "GLOBAL",
+      "publisher": "IQVIA",
+      "url": "https://www.iqvia.com/",
+      "mode": "Commercial licence required",
+      "description": "Sales, market share, channel intelligence",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S156",
+      "scope": "GLOBAL",
+      "publisher": "Clarivate",
+      "url": "https://clarivate.com/",
+      "mode": "Commercial licence required",
+      "description": "Pipeline, patents, regulatory research",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S157",
+      "scope": "GLOBAL",
+      "publisher": "GlobalData",
+      "url": "https://www.globaldata.com/",
+      "mode": "Commercial licence required",
+      "description": "Market, company and clinical intelligence",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S158",
+      "scope": "GLOBAL",
+      "publisher": "Orbis / Moody's",
+      "url": "https://www.moodys.com/",
+      "mode": "Commercial licence required",
+      "description": "Corporate financials and ownership",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S159",
+      "scope": "GLOBAL",
+      "publisher": "National authority and official statistical office",
+      "url": "https://unstats.un.org/home/nso_sites/",
+      "mode": "Directory / request",
+      "description": "National data discovery, not API",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    },
+    {
+      "id": "S160",
+      "scope": "GLOBAL",
+      "publisher": "Internal approved enterprise data",
+      "url": "",
+      "mode": "Private tenant-only",
+      "description": "Actual spend, cost, stock, customer, KPI and PANDORA outcomes",
+      "provenance": "Uploaded master register; publisher documentation and rights require review",
+      "rights": "not-reviewed",
+      "admission": "not-admitted",
+      "ingestion": "not-tested",
+      "allowedUses": []
+    }
+  ],
+  "domains": [
+    {
+      "id": "D01",
+      "name": "Geography",
+      "requiredFields": "Country and subnational boundaries; cities, coordinates",
+      "globalSourceIds": [
+        "S124",
+        "S125",
+        "S126",
+        "S127",
+        "S128"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D02",
+      "name": "Demographics",
+      "requiredFields": "Population, age, density, projections",
+      "globalSourceIds": [
+        "S122",
+        "S123",
+        "S152"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D03",
+      "name": "Macroeconomics",
+      "requiredFields": "GDP, PPP, inflation, FX, income",
+      "globalSourceIds": [
+        "S122",
+        "S149"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D04",
+      "name": "Epidemiology",
+      "requiredFields": "Incidence, prevalence, mortality by age/sex",
+      "globalSourceIds": [
+        "S008",
+        "S134"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D05",
+      "name": "Oncology",
+      "requiredFields": "Cancer incidence, mortality, stage where available",
+      "globalSourceIds": [
+        "S133",
+        "S008"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D06",
+      "name": "Healthcare expenditure",
+      "requiredFields": "Public, private, out-of-pocket spending",
+      "globalSourceIds": [
+        "S135",
+        "S122"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D07",
+      "name": "Healthcare infrastructure",
+      "requiredFields": "Facilities, services, beds, geocodes",
+      "globalSourceIds": [
+        "S130",
+        "S129",
+        "S128"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D08",
+      "name": "Pharmacy networks",
+      "requiredFields": "Licensed pharmacies and retail sites",
+      "globalSourceIds": [
+        "S129",
+        "S128",
+        "S131"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D09",
+      "name": "Healthcare workforce",
+      "requiredFields": "Practitioner counts and specialty",
+      "globalSourceIds": [
+        "S008",
+        "S122"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D10",
+      "name": "Medicine identity",
+      "requiredFields": "INN, strength, formulation, pack, national identifier",
+      "globalSourceIds": [
+        "S131",
+        "S141",
+        "S142",
+        "S143",
+        "S144"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D11",
+      "name": "Medical devices",
+      "requiredFields": "UDI, class, status, manufacturer",
+      "globalSourceIds": [
+        "S145",
+        "S146",
+        "S131"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D12",
+      "name": "Regulatory intelligence",
+      "requiredFields": "Authorisations, licences, indication, expiry",
+      "globalSourceIds": [
+        "S131",
+        "S132"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D13",
+      "name": "Pricing intelligence",
+      "requiredFields": "Price type, currency, pack, effective date",
+      "globalSourceIds": [
+        "S131",
+        "S160",
+        "S155"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D14",
+      "name": "Reimbursement",
+      "requiredFields": "Payer, formulary, tariffs and coverage",
+      "globalSourceIds": [
+        "S135",
+        "S159"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D15",
+      "name": "Prescribing",
+      "requiredFields": "Aggregate counts, indication if reported, period",
+      "globalSourceIds": [
+        "S159",
+        "S155"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D16",
+      "name": "Dispensing and utilisation",
+      "requiredFields": "Dispensed units, DDD, period, channel",
+      "globalSourceIds": [
+        "S142",
+        "S159",
+        "S155"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D17",
+      "name": "Market sales",
+      "requiredFields": "Actual revenue, volume, share, channel",
+      "globalSourceIds": [
+        "S155",
+        "S160"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D18",
+      "name": "Procurement",
+      "requiredFields": "Tender, award, buyer, supplier, quantity, currency",
+      "globalSourceIds": [
+        "S136",
+        "S137",
+        "S138"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D19",
+      "name": "Manufacturing",
+      "requiredFields": "Facility, GMP, scope, capacity",
+      "globalSourceIds": [
+        "S132",
+        "S131",
+        "S160"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D20",
+      "name": "Supply chain",
+      "requiredFields": "API, distributors, transport, stock lanes",
+      "globalSourceIds": [
+        "S006",
+        "S127",
+        "S160"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D21",
+      "name": "International trade",
+      "requiredFields": "HS, reporter, partner, value, quantity",
+      "globalSourceIds": [
+        "S006",
+        "S151"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D22",
+      "name": "Medicine availability",
+      "requiredFields": "Shortages, discontinuation, verified stock",
+      "globalSourceIds": [
+        "S131",
+        "S160"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D23",
+      "name": "Pharmacovigilance",
+      "requiredFields": "Safety reports, recalls, signals; not incidence",
+      "globalSourceIds": [
+        "S009",
+        "S131"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D24",
+      "name": "Clinical research",
+      "requiredFields": "Trial, phase, sponsor, status, site",
+      "globalSourceIds": [
+        "S001",
+        "S140"
+      ],
+      "assessNational": true
+    },
+    {
+      "id": "D25",
+      "name": "Scientific intelligence",
+      "requiredFields": "Articles, targets, molecules, references",
+      "globalSourceIds": [
+        "S002",
+        "S003",
+        "S004",
+        "S005"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D26",
+      "name": "Patents and IP",
+      "requiredFields": "Patent families, legal status, expiry",
+      "globalSourceIds": [
+        "S007",
+        "S150",
+        "S156"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D27",
+      "name": "Corporate intelligence",
+      "requiredFields": "Legal entity, ownership, locations",
+      "globalSourceIds": [
+        "S147",
+        "S158",
+        "S159"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D28",
+      "name": "Capital intelligence",
+      "requiredFields": "Funding, filings, M&A, valuations",
+      "globalSourceIds": [
+        "S148",
+        "S157",
+        "S158"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D29",
+      "name": "Risk intelligence",
+      "requiredFields": "Macro, supply, climate, conflict, legal risk",
+      "globalSourceIds": [
+        "S149",
+        "S122",
+        "S153",
+        "S154"
+      ],
+      "assessNational": false
+    },
+    {
+      "id": "D30",
+      "name": "Operational intelligence",
+      "requiredFields": "Costs, procurement spend, capacity, performance, CO2e",
+      "globalSourceIds": [
+        "S160",
+        "S139"
+      ],
+      "assessNational": false
+    }
+  ]
+}
