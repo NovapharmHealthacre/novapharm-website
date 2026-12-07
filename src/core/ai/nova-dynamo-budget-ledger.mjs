@@ -58,15 +58,15 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
       const reservationId = request.id;
       await client.send(new TransactWriteItemsCommand({ TransactItems: [
         { Update: { TableName: tableName, Key: { pk: S(budgetPk) },
-          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires > :now AND #remaining >= :amount",
+          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires = :expiry AND #expires > :now AND #remaining >= :amount AND #model = :model AND #maxIn = :maxIn AND #maxOut = :maxOut AND #inRate = :inRate AND #outRate = :outRate",
           UpdateExpression: "SET #remaining = #remaining - :amount",
-          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros" },
-          ExpressionAttributeValues: { ":rev": S(revision), ":yes": { BOOL: true }, ":now": N(t), ":amount": N(amount) } } },
+          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros", "#model": "modelId", "#maxIn": "maxInputTokens", "#maxOut": "maxOutputTokens", "#inRate": "inputMicrosPerToken", "#outRate": "outputMicrosPerToken" },
+          ExpressionAttributeValues: { ":rev": S(revision), ":yes": { BOOL: true }, ":now": N(t), ":amount": N(amount), ":expiry": N(expires), ":model": S(request.modelId), ":maxIn": N(maxInput), ":maxOut": N(maxOutput), ":inRate": N(inputRate), ":outRate": N(outputRate) } } },
         { Put: { TableName: tableName, ConditionExpression: "attribute_not_exists(pk)",
           Item: { pk: S("reservation:" + reservationId), budgetPk: S(budgetPk), revision: S(revision),
             modelId: S(request.modelId), state: S("held"), amount: N(amount), maxInput: N(maxInput),
             maxOutput: N(request.maxOutputTokens), inputRate: N(inputRate), outputRate: N(outputRate),
-            createdAt: N(t) } } }
+            policyExpiresAt: N(expires), policyMaxOutput: N(maxOutput), createdAt: N(t) } } }
       ] }));
       return { committed: true, requestId: request.id, reservationId };
     },
@@ -80,9 +80,15 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
       const held = readN(row, "amount");
       const maxInput = readN(row, "maxInput");
       const maxOutput = readN(row, "maxOutput");
-      const actual = price(event.inputTokens, event.outputTokens, readN(row, "inputRate"), readN(row, "outputRate"));
-      if (![held, maxInput, maxOutput].every(integer) || event.inputTokens > maxInput ||
-          event.outputTokens > maxOutput || actual > held) throw fail("nova_ledger_usage_exceeds_hold");
+      const inputRate = readN(row, "inputRate");
+      const outputRate = readN(row, "outputRate");
+      // A recorded reservation must match the amount computed at placement.
+      // Do not refund or attest a settlement against an inconsistent hold.
+      if (!integer(held) || held !== price(maxInput, maxOutput, inputRate, outputRate))
+        throw fail("nova_ledger_hold_amount_mismatch");
+      const actual = price(event.inputTokens, event.outputTokens, inputRate, outputRate);
+      if (event.inputTokens > maxInput || event.outputTokens > maxOutput || actual > held)
+        throw fail("nova_ledger_usage_exceeds_hold");
       if (row.state?.S === "settled") {
         if (readN(row, "inputTokens") !== event.inputTokens || readN(row, "outputTokens") !== event.outputTokens ||
             readN(row, "actual") !== actual) throw fail("nova_ledger_settlement_conflict");
@@ -90,20 +96,26 @@ export function createNovaDynamoBudgetLedger({ enabled = false, client, tableNam
       }
       if (row.state?.S !== "held") throw fail("nova_ledger_state");
       const t = timestamp();
+      const policyExpiresAt = readN(row, "policyExpiresAt");
+      const policyMaxOutput = readN(row, "policyMaxOutput");
+      if (![policyExpiresAt, policyMaxOutput].every(integer) || policyMaxOutput < maxOutput)
+        throw fail("nova_ledger_policy_snapshot_missing");
       // Refund only into the original, still-current policy. A changed/expired policy
       // retains the full hold for independent reconciliation instead of crediting it twice.
       await client.send(new TransactWriteItemsCommand({ TransactItems: [
         { Update: { TableName: tableName, Key: { pk: S(budgetPk) },
-          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires > :now",
+          ConditionExpression: "#rev = :rev AND #ok = :yes AND #expires = :expiry AND #expires > :now AND #model = :model AND #maxIn = :maxIn AND #maxOut = :policyMaxOut AND #inRate = :inRate AND #outRate = :outRate",
           UpdateExpression: "SET #remaining = #remaining + :refund",
-          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros" },
-          ExpressionAttributeValues: { ":rev": row.revision, ":yes": { BOOL: true }, ":now": N(t), ":refund": N(held - actual) } } },
+          ExpressionAttributeNames: { "#rev": "revision", "#ok": "approved", "#expires": "expiresAt", "#remaining": "remainingMicros", "#model": "modelId", "#maxIn": "maxInputTokens", "#maxOut": "maxOutputTokens", "#inRate": "inputMicrosPerToken", "#outRate": "outputMicrosPerToken" },
+          ExpressionAttributeValues: { ":rev": row.revision, ":yes": { BOOL: true }, ":now": N(t), ":refund": N(held - actual), ":expiry": N(policyExpiresAt), ":model": S(event.modelId), ":maxIn": N(maxInput), ":policyMaxOut": N(policyMaxOutput), ":inRate": row.inputRate, ":outRate": row.outputRate } } },
         { Update: { TableName: tableName, Key: { pk: S(pk) },
-          ConditionExpression: "#state = :held AND #amount = :amount AND #rev = :rev",
+          ConditionExpression: "#state = :held AND #amount = :amount AND #rev = :rev AND #budgetPk = :budgetPk AND #model = :model AND #maxIn = :maxIn AND #maxOut = :maxOut AND #inRate = :inRate AND #outRate = :outRate AND policyExpiresAt = :expiry AND policyMaxOutput = :policyMaxOut",
           UpdateExpression: "SET #state = :settled, actual = :actual, inputTokens = :input, outputTokens = :output, settledAt = :now",
-          ExpressionAttributeNames: { "#state": "state", "#amount": "amount", "#rev": "revision" },
+          ExpressionAttributeNames: { "#state": "state", "#amount": "amount", "#rev": "revision", "#budgetPk": "budgetPk", "#model": "modelId", "#maxIn": "maxInput", "#maxOut": "maxOutput", "#inRate": "inputRate", "#outRate": "outputRate" },
           ExpressionAttributeValues: { ":held": S("held"), ":settled": S("settled"), ":amount": N(held), ":rev": row.revision,
-            ":actual": N(actual), ":input": N(event.inputTokens), ":output": N(event.outputTokens), ":now": N(t) } } }
+            ":actual": N(actual), ":input": N(event.inputTokens), ":output": N(event.outputTokens), ":now": N(t),
+            ":budgetPk": S(budgetPk), ":model": S(event.modelId), ":maxIn": N(maxInput), ":maxOut": N(maxOutput),
+            ":inRate": row.inputRate, ":outRate": row.outputRate, ":expiry": N(policyExpiresAt), ":policyMaxOut": N(policyMaxOutput) } } }
       ] }));
       return { committed: true };
     }

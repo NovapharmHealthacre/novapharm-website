@@ -26,6 +26,10 @@ function harness(overrides = {}) {
       policy.remainingMicros = N(Number(policy.remainingMicros.N) - Number(values[":amount"].N));
     } else {
       if (row.state.S !== "held") throw Error("conditional denial");
+      for (const [, name, parameter] of budget.Update.ConditionExpression.matchAll(/(#[A-Za-z]+) = (:[A-Za-z]+)/g)) {
+        const attribute = budget.Update.ExpressionAttributeNames[name];
+        if (!attribute || JSON.stringify(values[parameter]) !== JSON.stringify(policy[attribute])) throw Error("conditional denial");
+      }
       const v = reservation.Update.ExpressionAttributeValues;
       row = { ...row, state: S("settled"), actual: v[":actual"], inputTokens: v[":input"], outputTokens: v[":output"] };
       policy.remainingMicros = N(Number(policy.remainingMicros.N) + Number(values[":refund"].N));
@@ -33,7 +37,7 @@ function harness(overrides = {}) {
     return {};
   } };
   const ledger = createNovaDynamoBudgetLedger({ enabled: true, client, tableName: "test-ledger", budgetKey: "approved-scope", now: () => 1000 });
-  return { ledger, calls, policy };
+  return { ledger, calls, policy, changeHeldAmount(amount) { row = { ...row, amount }; } };
 }
 test("ledger default-off", () => assert.throws(() => createNovaDynamoBudgetLedger(), /disabled/));
 test("atomic hold and settlement use integer micros and duplicate settlement cannot refund twice", async () => {
@@ -76,5 +80,65 @@ test("missing or excessive verified input bounds deny before reservation", async
     const { ledger, calls } = harness();
     await assert.rejects(ledger.reserve({ ...request, verifiedInputTokenUpperBound: value }), /input_bound_denied/);
     assert.equal(calls.length, 1);
+  }
+});
+
+
+test("reservation binds the exact priced policy snapshot, even if revision is reused", async () => {
+  const { ledger, calls } = harness();
+  await ledger.reserve(request);
+  const update = calls[1].input.TransactItems[0].Update;
+  for (const [key, val, expected] of [
+    ["#expires", ":expiry", N(2000)], ["#model", ":model", S(model)],
+    ["#maxIn", ":maxIn", N(1000)], ["#maxOut", ":maxOut", N(380)],
+    ["#inRate", ":inRate", N(2)], ["#outRate", ":outRate", N(4)]
+  ]) {
+    assert.ok(update.ConditionExpression.includes(key + " = " + val));
+    assert.deepEqual(update.ExpressionAttributeValues[val], expected);
+  }
+});
+test("settlement binds original reservation ownership and token-price envelope", async () => {
+  const { ledger, calls } = harness();
+  await ledger.reserve(request);
+  await ledger.settle(event);
+  const update = calls[3].input.TransactItems[1].Update;
+  for (const [key, val, expected] of [
+    ["#budgetPk", ":budgetPk", S("budget:approved-scope")], ["#model", ":model", S(model)],
+    ["#maxIn", ":maxIn", N(1000)], ["#maxOut", ":maxOut", N(380)],
+    ["#inRate", ":inRate", N(2)], ["#outRate", ":outRate", N(4)]
+  ]) {
+    assert.ok(update.ConditionExpression.includes(key + " = " + val));
+    assert.deepEqual(update.ExpressionAttributeValues[val], expected);
+  }
+});
+
+test("same policy revision cannot refund into a changed budget envelope", async () => {
+  for (const [attribute, changed] of [
+    ["modelId", S("different")], ["expiresAt", N(2100)], ["maxInputTokens", N(1001)],
+    ["maxOutputTokens", N(450)], ["inputMicrosPerToken", N(3)], ["outputMicrosPerToken", N(5)]
+  ]) {
+    const { ledger, policy, calls } = harness();
+    await ledger.reserve(request);
+    policy[attribute] = changed;
+    await assert.rejects(ledger.settle(event), /conditional denial/, attribute);
+    assert.equal(policy.remainingMicros.N, "96480", attribute);
+    assert.equal(calls[3].input.TransactItems[1].Update.ConditionExpression.includes("policyExpiresAt = :expiry"), true);
+  }
+});
+test("settlement uses the original policy output ceiling, not the request's smaller reservation", async () => {
+  const { ledger, policy } = harness({ maxOutputTokens: N(500) });
+  await ledger.reserve(request);
+  assert.deepEqual(await ledger.settle(event), { committed: true });
+  assert.equal(policy.remainingMicros.N, "99600");
+});
+
+test("inconsistent recorded hold requires reconciliation before any refund", async () => {
+  for (const amount of [N(3521), N(3519), N(0), { N: "9007199254740992" }]) {
+    const { ledger, calls, policy, changeHeldAmount } = harness();
+    await ledger.reserve(request);
+    changeHeldAmount(amount);
+    await assert.rejects(ledger.settle(event), /nova_ledger_hold_amount_mismatch/);
+    assert.equal(policy.remainingMicros.N, "96480");
+    assert.equal(calls.filter(cmd => cmd instanceof TransactWriteItemsCommand).length, 1);
   }
 });
