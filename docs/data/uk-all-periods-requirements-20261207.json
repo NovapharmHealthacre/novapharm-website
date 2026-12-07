@@ -282,14 +282,16 @@
       "publisher": "NHSBSA SCMD",
       "priority": "P0",
       "historyDiscoverySourceIds": [
-        "nhsbsa.scmd-final"
+        "nhsbsa.scmd-final",
+        "nhsbsa.scmd-legacy"
       ],
       "historicalCoverage": "not-verified",
       "publicationCadence": "publisher-specific-review-required",
       "rights": "independent-review-required",
       "productionAccepted": false,
       "externalAIApproved": false,
-      "trainingApproved": false
+      "trainingApproved": false,
+      "historyDiscoveryNote": "Legacy SCMD Jan 2019–Dec 2022 is a distinct historical source; finalised SCMD starts Apr 2019. Do not assume comparable measures or sum overlapping periods."
     },
     {
       "id": "UK17",
@@ -1200,7 +1202,7 @@
   ],
   "notes": [
     "UK14 monthly PCA candidate does not replace annual statistics.",
-    "All ten CKAN sources remain metadata-only. Welsh page/workbook adapters and other requirements remain to qualify. Historical coverage and source rights must be assessed independently.",
+    "All eleven CKAN sources remain metadata-only. Welsh page/workbook adapters and other requirements remain to qualify. Historical coverage and source rights must be assessed independently.",
     "No automated admission or customer publication."
   ]
 }
