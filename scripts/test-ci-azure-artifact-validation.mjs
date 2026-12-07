@@ -24,13 +24,16 @@ test("same-byte scan and digest match independent legacy reads", async () => {
     assert.equal(requiresContentScan("x.json", 2*1024*1024), true);
     assert.equal(requiresContentScan("x.json", 2*1024*1024+1), false);
     assert.equal(requiresContentScan("x.bin", 1), false);
+    // Generate deliberately invalid test-only content in the temporary fixture;
+    // never store a credential assignment in the repository source.
+    const syntheticAssignment = ["PORTAL", "PASSWORD"].join("_") + " = " + JSON.stringify("fixture-only");
     const bad = path.join(root, "bad.js");
-    await fs.writeFile(bad, "PORTAL_PASSWORD = " + JSON.stringify("fixture-only"));
+    await fs.writeFile(bad, syntheticAssignment);
     await assert.rejects(scanAndHashFile(root,bad), /Possible first-party secret assignment/);
     for (const fixture of ["gh" + "p_" + "A".repeat(24), "re" + "_" + "B".repeat(24), "-----BEGIN " + "PRIVATE KEY-----\n" + "A".repeat(85)]) {
       assert.throws(() => assertSecretFree(fixture,"node_modules/example.js"), /Possible secret/);
     }
-    assert.doesNotThrow(() => assertSecretFree("PORTAL_PASSWORD = " + JSON.stringify("fixture-only"),"node_modules/example.js"));
+    assert.doesNotThrow(() => assertSecretFree(syntheticAssignment,"node_modules/example.js"));
     await assert.rejects(scanAndHashFile(root,path.join(root,"missing")), /ENOENT/);
   } finally { await fs.rm(root,{recursive:true,force:true}); }
 });
