@@ -11,9 +11,11 @@ test("owner programme counts, priorities, identities and source mappings remain 
  assert.deepEqual(register.requirements.map(x=>x.id),Array.from({length:80},(_,i)=>"UK"+String(i+1).padStart(2,"0")));
  assert.deepEqual([register.requirements.filter(x=>x.priority==="P0").length,register.requirements.filter(x=>x.priority==="P1").length,register.requirements.filter(x=>x.priority==="P2").length],[55,24,1]);
  const ids=new Set(UK_HISTORY_SOURCES.map(s=>s.sourceId));
- assert.equal(ids.size,11);
+ assert.equal(ids.size,13);
  for(const r of register.requirements){assert.equal(r.productionAccepted,false);assert.equal(r.externalAIApproved,false);assert.equal(r.trainingApproved,false);for(const id of r.historyDiscoverySourceIds)assert.ok(ids.has(id));}
  assert.ok(register.requirements.find(x=>x.id==="UK16").historyDiscoverySourceIds.includes("nhsbsa.scmd-legacy"));
+ assert.deepEqual(register.requirements.find(x=>x.id==="UK18").historyDiscoverySourceIds,["nhsbsa.practice-dispensing"]);
+ assert.deepEqual(register.requirements.find(x=>x.id==="UK19").historyDiscoverySourceIds,["nhsbsa.hospital-community"]);
 });
 test("schedule, database and execution policy cannot assert activation",()=>{
  assert.equal(plan.activation,false);
