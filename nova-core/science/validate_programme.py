@@ -54,3 +54,19 @@ assert v32["priorEvidence"] == "nova-core/science/evidence-v31.json"
 assert len({x["id"] for x in v32["observations"]}) == len(v32["observations"])
 assert all(x["id"] in ids and isinstance(x["evidence"], str) and x["evidence"] for x in v32["observations"])
 print("V3.1/V3.2 evidence: 120 parent, 20 department and 20 quantum records preserved; additive observations only.")
+
+v33 = json.loads((root / "nova-core/science/evidence-v33.json").read_text())
+assert v33["productionAccepted"] is False
+assert v33["priorEvidence"] == "nova-core/science/evidence-v31.json"
+assert len({x["id"] for x in v33["observations"]}) == len(v33["observations"])
+assert all(x["id"] in ids and type(x["job"]) is int and x["job"] > 0
+           and isinstance(x["evidence"], str) and x["evidence"]
+           and isinstance(x["remaining"], str) and x["remaining"] for x in v33["observations"])
+covered = {x["id"] for x in v31["milestones"] if x["evidence"]} | {x["id"] for x in v33["observations"]}
+assert v33["coverage"] == {
+    "parent": 120, "withBoundedObservations": len(covered),
+    "withoutBoundedObservations": 120-len(covered),
+    "authoritativeSourceCandidates": sum(x["state"]=="source-candidate" for x in parent["milestones"]),
+    "unreconciled": sum(x["state"]=="unreconciled" for x in parent["milestones"]),
+}
+print("V3.3: evidence coverage recomputed without promoting acceptance.")
