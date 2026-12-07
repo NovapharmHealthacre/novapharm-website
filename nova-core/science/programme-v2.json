@@ -240,7 +240,7 @@
         "NPI-045",
         "NPI-046"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -252,7 +252,7 @@
         "NPI-046",
         "NPI-049"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -306,7 +306,7 @@
         "NPI-057",
         "NPI-060"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -534,14 +534,14 @@
       "id": "Q10",
       "name": "Grover's algorithm",
       "parent": "NPI-052",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
       "id": "Q11",
       "name": "Quantum phase estimation",
       "parent": "NPI-052",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
