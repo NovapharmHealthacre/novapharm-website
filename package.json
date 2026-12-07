@@ -61,7 +61,7 @@
     "validate:domain": "node scripts/validate-domain.mjs",
     "audit:claims": "node scripts/audit-public-claims.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "syntax": "node scripts/check-syntax.mjs && node scripts/check-css.mjs",
+    "syntax": "node --test scripts/test-check-syntax-parallel.mjs && node scripts/check-syntax.mjs && node scripts/check-css.mjs",
     "security:scan": "node scripts/scan-secrets.mjs",
     "supply-chain:validate": "node scripts/validate-supply-chain.mjs",
     "leadership:validate": "node scripts/programme/validate-leadership-titles.mjs && node scripts/programme/validate-leadership-media.mjs",
