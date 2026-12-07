@@ -1,0 +1,2173 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-07",
+  "main": "224e1b98200e0c6f2936b33273fed57ff37134d0",
+  "stack": "e769b74536eb03df802c226f22243f3bef5ebb20",
+  "consolidation": "f1d91dfe973740f3475cd9dd804ae87e38658931",
+  "parentBlob": "e5d3cbb3e0df9d8206092b94846c2eb742e0cb1a",
+  "supplementalBlob": "a96196065ac042a44453aa3f22c419a5afc4f255",
+  "scope": "Evidence inventory, not promotion. Historic source-candidate states retained; related PRs alone do not establish implementation or acceptance.",
+  "milestones": [
+    {
+      "id": "NPI-001",
+      "title": "Consolidated architecture decision record",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-002",
+      "title": "Canonical 22-module mapping",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-003",
+      "title": "Five Nova ML workspace mapping",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-004",
+      "title": "28 analytical capability mapping",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-005",
+      "title": "Research programme dependency mapping",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-006",
+      "title": "Technology adoption and licence policy",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-007",
+      "title": "Repository and service boundary design",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-008",
+      "title": "Data authority reconciliation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "#1274 15/15, still unmerged in preceding connected audit; no live rights acceptance",
+      "remaining": "resource-scoped rights and current authoritative approval"
+    },
+    {
+      "id": "NPI-009",
+      "title": "Owner financial constraint validation",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-010",
+      "title": "Protected implementation register",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "workPackage": 1493,
+      "evidence": "Original architecture register and #1492 exact-head 8/8 workflows; register-level source evidence only",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-011",
+      "title": "Cargo workspace",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-012",
+      "title": "Pinned stable toolchain",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-013",
+      "title": "Domain types",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-014",
+      "title": "Evidence core",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-015",
+      "title": "Analytics core",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-016",
+      "title": "Geospatial core",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-017",
+      "title": "Agent execution boundary",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [],
+      "workPackage": 1494,
+      "evidence": "#1642 bounded synthetic worker runtime CI 12/12; not general agent execution",
+      "remaining": "agent-specific execution, cancellation and authority qualification"
+    },
+    {
+      "id": "NPI-018",
+      "title": "Event processing core",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-019",
+      "title": "Policy validation core",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [],
+      "workPackage": 1494,
+      "evidence": "Existing compute-admission policy is review-only; #1642 source checks passed",
+      "remaining": "Rust policy implementation and independent acceptance"
+    },
+    {
+      "id": "NPI-020",
+      "title": "Rust tests and dependency assurance",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492
+      ],
+      "workPackage": 1494,
+      "evidence": "#1492 Rust source foundation, exact-head 8/8 workflows; original source-candidate status preserved",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-021",
+      "title": "Swift bindings",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1630 native Swift source/unsigned simulator build passed; not a Rust FFI binding",
+      "remaining": "actual Rust-Swift bindings and platform execution"
+    },
+    {
+      "id": "NPI-022",
+      "title": "Kotlin bindings",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1630 Kotlin/Android research source build passed; not a Rust FFI binding",
+      "remaining": "actual Rust-Kotlin bindings and platform execution"
+    },
+    {
+      "id": "NPI-023",
+      "title": "Python bindings",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1642 real Python worker execution; subprocess boundary, not PyO3",
+      "remaining": "direct binding and ABI qualification if required"
+    },
+    {
+      "id": "NPI-024",
+      "title": "TypeScript API integration",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1642 Node server-owned adapter executed; no authenticated HTTP route",
+      "remaining": "reviewed server composition and authenticated client acceptance"
+    },
+    {
+      "id": "NPI-025",
+      "title": "WebAssembly feasibility benchmark",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-026",
+      "title": "C++ ABI boundary",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-027",
+      "title": "Shared schema generation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "V2.5 fixed schema 1 computation contract; no cross-language schema generator verified",
+      "remaining": "generated schemas and compatibility fixtures"
+    },
+    {
+      "id": "NPI-028",
+      "title": "Cross-language mathematical fixtures",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1492,
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1642 exact-head 13 signed and 5 float parity fixtures passed",
+      "remaining": "independent milestone-specific evidence and applicable runtime/rights approval"
+    },
+    {
+      "id": "NPI-029",
+      "title": "FFI fuzz testing",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-030",
+      "title": "Binary packaging and provenance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "workPackage": 1495,
+      "evidence": "#1642 compiled Rust worker executed; no signing or binary distribution evidence",
+      "remaining": "immutable packaging and provenance"
+    },
+    {
+      "id": "NPI-031",
+      "title": "Governed retrieval",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "#1541 normalized retrieval and private bindings source; 8/8 workflows; unmerged",
+      "remaining": "approved rights, durable storage and authenticated retrieval"
+    },
+    {
+      "id": "NPI-032",
+      "title": "Model provider abstraction",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "#1541 governed Bedrock provider candidate 8/8; no live calls",
+      "remaining": "approved provider contract and actual egress qualification"
+    },
+    {
+      "id": "NPI-033",
+      "title": "Evidence-grounded reasoning",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "Main governed medicine-answer source includes citation and numeric claim checks; not semantic entailment",
+      "remaining": "independent evaluation against accepted evidence"
+    },
+    {
+      "id": "NPI-034",
+      "title": "Investigation planning",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-035",
+      "title": "Agent permission checks",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "#1632 shared server source review failed; source requires independently resolved MFA",
+      "remaining": "fresh independent source approval and runtime authority"
+    },
+    {
+      "id": "NPI-036",
+      "title": "Bounded tool execution",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "#1642 actual bounded subprocess execution 12/12",
+      "remaining": "governed agent tool authorization and production isolation"
+    },
+    {
+      "id": "NPI-037",
+      "title": "Prompt-injection defence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-038",
+      "title": "Cancellation and resource limits",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "#1642 timeout and concurrency tests passed; underlying authority callback not cancelled",
+      "remaining": "process-tree isolation and bounded/cancellable host callbacks"
+    },
+    {
+      "id": "NPI-039",
+      "title": "Citation and abstention evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "Main governed medicine-answer citation validation source; no independent evaluation result",
+      "remaining": "human-adjudicated citation precision and abstention evaluation"
+    },
+    {
+      "id": "NPI-040",
+      "title": "Human approval workflow",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "workPackage": 1496,
+      "evidence": "All ten independent review registers empty",
+      "remaining": "independent approval and protected release evidence"
+    },
+    {
+      "id": "NPI-041",
+      "title": "PyTorch research baseline",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-042",
+      "title": "JAX research baseline",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-043",
+      "title": "Model registry",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-044",
+      "title": "Dataset rights and evaluation splits",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": "V2.5 fixed disjoint synthetic training/holdout observations; no real dataset rights",
+      "remaining": "approved datasets and leakage-controlled evaluation"
+    },
+    {
+      "id": "NPI-045",
+      "title": "Nova ML Studio",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-046",
+      "title": "Nova Core Runtime",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": "#1642 real local asynchronous computational runtime; not deployed",
+      "remaining": "reviewed product runtime integration"
+    },
+    {
+      "id": "NPI-047",
+      "title": "Nova Device Intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-048",
+      "title": "Nova Generative Assist",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-049",
+      "title": "Nova Model Microscope",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-050",
+      "title": "Independent AGI-oriented evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "workPackage": 1497,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-051",
+      "title": "Scientific research workflows",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": "Parent register defines six science workflows; no end-to-end workflow acceptance",
+      "remaining": "functional workflow evidence and independent review"
+    },
+    {
+      "id": "NPI-052",
+      "title": "Scientific numerical baseline",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": "#1640 scientific integration CI; #1642 actual worker test and 18 parity fixtures",
+      "remaining": "broader scientific validation and independent acceptance"
+    },
+    {
+      "id": "NPI-053",
+      "title": "Cirq integration",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-054",
+      "title": "Qiskit interoperability",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": "Version-gated Qiskit importer runner committed; actual execution unavailable",
+      "remaining": "pinned independent Qiskit import/state-vector evidence"
+    },
+    {
+      "id": "NPI-055",
+      "title": "OpenQASM representation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": "OpenQASM reference generator and local analytic reference tests in stack",
+      "remaining": "independent parser/simulator qualification"
+    },
+    {
+      "id": "NPI-056",
+      "title": "qsim benchmark",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-057",
+      "title": "OpenFermion chemistry research",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-058",
+      "title": "Qualtran resource estimation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-059",
+      "title": "PennyLane evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-060",
+      "title": "Scientific reproducibility acceptance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "workPackage": 1498,
+      "evidence": "#1642 exact-head CI validates fixed scientific references and register; no general reproducibility claim",
+      "remaining": "toolchain provenance and independent reproducibility"
+    },
+    {
+      "id": "NPI-061",
+      "title": "C++ benchmark workload",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-062",
+      "title": "CPU reference kernels",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": "V2.5 tiled CPU fixture; #1642 real compiled Rust worker",
+      "remaining": "representative performance and numerical scope acceptance"
+    },
+    {
+      "id": "NPI-063",
+      "title": "CUDA feasibility",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-064",
+      "title": "Triton kernel evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-065",
+      "title": "Gluon kernel evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-066",
+      "title": "JAX Pallas evaluation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-067",
+      "title": "LLVM/MLIR/XLA compatibility",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-068",
+      "title": "Metal and device acceleration",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-069",
+      "title": "Lean proof candidate",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": "Dot.lean source candidate in stack; no Lean compilation",
+      "remaining": "approved Lean version and checked proof execution"
+    },
+    {
+      "id": "NPI-070",
+      "title": "Performance and numerical equivalence acceptance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1489
+      ],
+      "workPackage": 1499,
+      "evidence": "#1642 13 signed and 5 floating-point fixtures passed; different worker workloads",
+      "remaining": "same-workload benchmarks and broader numerical equivalence"
+    },
+    {
+      "id": "NPI-071",
+      "title": "250-scope geography reconciliation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": "#1445 merged global scope register; 250 registered geographies",
+      "remaining": "actual data/coverage and geography acceptance"
+    },
+    {
+      "id": "NPI-072",
+      "title": "51 therapeutic scope reconciliation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": "Master register includes 51 therapeutic scopes; no live coverage measured",
+      "remaining": "verified therapeutic coverage"
+    },
+    {
+      "id": "NPI-073",
+      "title": "Eight intelligence layer coverage",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": "Master register includes eight Atlas layers; no live layer coverage measured",
+      "remaining": "verified per-layer data and functional coverage"
+    },
+    {
+      "id": "NPI-074",
+      "title": "Global source register",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": "#1445 merged global source master register, not live publisher completeness",
+      "remaining": "publisher rights, historical coverage and freshness"
+    },
+    {
+      "id": "NPI-075",
+      "title": "Regional and institutional entity resolution",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-076",
+      "title": "Source rights qualification",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": "#1274 rights/migration candidate not merged in preceding audit; #1541 external inference rights separate",
+      "remaining": "actual signed current source/resource rights"
+    },
+    {
+      "id": "NPI-077",
+      "title": "Rust ingestion adapters",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-078",
+      "title": "Arrow and Parquet interchange",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-079",
+      "title": "DataFusion feasibility",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-080",
+      "title": "Cross-platform geographical acceptance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "workPackage": 1500,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-081",
+      "title": "Medicine search and identity",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-082",
+      "title": "Evidence and medicine overview",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-083",
+      "title": "Observed market and geography",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-084",
+      "title": "Market structure",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-085",
+      "title": "Forecasting",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-086",
+      "title": "Signals and medicine tape",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-087",
+      "title": "Supply intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-088",
+      "title": "Regulatory intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-089",
+      "title": "Pricing and reimbursement",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-090",
+      "title": "Tender intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "workPackage": 1501,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-091",
+      "title": "Portfolio intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-092",
+      "title": "Biotech intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-093",
+      "title": "Capital intelligence",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-094",
+      "title": "PANDORA decision workspace",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-095",
+      "title": "Watchlists",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-096",
+      "title": "Alerts",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-097",
+      "title": "Reports",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-098",
+      "title": "Private commercial",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-099",
+      "title": "28 analytical capability functional mapping",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-100",
+      "title": "Independent analytical validation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "workPackage": 1502,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-101",
+      "title": "Web module parity",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": "#1630 cross-platform source candidate 16/16 in preceding audit; no live route",
+      "remaining": "authenticated web module parity"
+    },
+    {
+      "id": "NPI-102",
+      "title": "iOS module parity",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": "#1630 Swift unsigned simulator build in preceding audit",
+      "remaining": "authenticated iOS module parity and runtime"
+    },
+    {
+      "id": "NPI-103",
+      "title": "Android module parity",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": "#1630 Kotlin/Android source build in preceding audit",
+      "remaining": "authenticated Android module parity and runtime"
+    },
+    {
+      "id": "NPI-104",
+      "title": "Native map integration",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-105",
+      "title": "Native analytical charts",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-106",
+      "title": "Authenticated native sessions",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": "#1632 private server source gate failed; native bearer integration not authorised",
+      "remaining": "reviewed native session contracts and real authentication"
+    },
+    {
+      "id": "NPI-107",
+      "title": "On-device inference eligibility",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-108",
+      "title": "Accessibility acceptance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": "#1630 HIG traceability source checks in preceding audit",
+      "remaining": "actual device accessibility acceptance"
+    },
+    {
+      "id": "NPI-109",
+      "title": "Physical-device performance and privacy",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-110",
+      "title": "Signed distribution readiness",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "workPackage": 1503,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-111",
+      "title": "Authoritative backend binding",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "#1632 and #1541 unmerged; authoritative live binding absent",
+      "remaining": "approved backend host, rights and resource configuration"
+    },
+    {
+      "id": "NPI-112",
+      "title": "Two-tenant runtime isolation",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "#1642 W12 source-check job passed; no authenticated production tenant test established",
+      "remaining": "authoritative two-tenant runtime evidence"
+    },
+    {
+      "id": "NPI-113",
+      "title": "Source revocation and retention",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "#1541 source revocation checks in private binding; no live authority",
+      "remaining": "current signed rights, retention and revocation tests"
+    },
+    {
+      "id": "NPI-114",
+      "title": "Dependency and security audit",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "All 62 stack workflows passed including supply-chain checks; root CodeQL passed",
+      "remaining": "current-main exact-head security and independent approval"
+    },
+    {
+      "id": "NPI-115",
+      "title": "Observability and incident response",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "#1642 local counters and measured wall times; durable answer sinks in unmerged #1541 are medicine-specific",
+      "remaining": "approved computational audit schema, durable sink and incident-response evidence"
+    },
+    {
+      "id": "NPI-116",
+      "title": "Backup and recovery",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": null,
+      "remaining": "No milestone-specific evidence newly verified in this audit; inspect related source, exact-head tests and applicable independent acceptance."
+    },
+    {
+      "id": "NPI-117",
+      "title": "Infrastructure and cost verification",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "$30 ceiling registered; no new AWS provisioning or invoice audit",
+      "remaining": "actual billing, credits, infrastructure and approved cost evidence"
+    },
+    {
+      "id": "NPI-118",
+      "title": "Exact-head CI and protected merges",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "Ten stack exact-head PRs 62/62; all ten reviews empty; #1645 isolated consolidation",
+      "remaining": "current-main candidate CI and independent approvals"
+    },
+    {
+      "id": "NPI-119",
+      "title": "Immutable production runtime verification",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "No production activation or immutable production runtime verification performed",
+      "remaining": "approved deployment and immutable runtime acceptance"
+    },
+    {
+      "id": "NPI-120",
+      "title": "Independent owner release acceptance",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "workPackage": 1504,
+      "evidence": "No independent release approval recorded",
+      "remaining": "independent owner release acceptance"
+    }
+  ],
+  "departments": [
+    {
+      "id": "D01",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-001",
+        "NPI-006",
+        "NPI-007",
+        "NPI-010"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D02",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-011",
+        "NPI-012",
+        "NPI-013",
+        "NPI-014",
+        "NPI-015",
+        "NPI-016",
+        "NPI-017",
+        "NPI-018",
+        "NPI-019",
+        "NPI-020"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D03",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-023",
+        "NPI-028",
+        "NPI-052"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D04",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-062",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D05",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D06",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D07",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-052",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D08",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-045",
+        "NPI-046"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D09",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-046",
+        "NPI-049"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D10",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-031",
+        "NPI-032",
+        "NPI-033",
+        "NPI-037",
+        "NPI-039",
+        "NPI-048"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D11",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-069",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D12",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-053",
+        "NPI-054",
+        "NPI-055",
+        "NPI-056",
+        "NPI-057",
+        "NPI-058",
+        "NPI-059",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D13",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-057",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D14",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D15",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060",
+        "NPI-081",
+        "NPI-082",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D16",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-015",
+        "NPI-016",
+        "NPI-052",
+        "NPI-071",
+        "NPI-080"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D17",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-061",
+        "NPI-062",
+        "NPI-063",
+        "NPI-064",
+        "NPI-065",
+        "NPI-066",
+        "NPI-067",
+        "NPI-068",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D18",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-021",
+        "NPI-022",
+        "NPI-023",
+        "NPI-024",
+        "NPI-025",
+        "NPI-026",
+        "NPI-027",
+        "NPI-028",
+        "NPI-029",
+        "NPI-030",
+        "NPI-067"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D19",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-032",
+        "NPI-039",
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-046",
+        "NPI-047",
+        "NPI-049",
+        "NPI-050",
+        "NPI-107"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D20",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-009",
+        "NPI-020",
+        "NPI-038",
+        "NPI-060",
+        "NPI-070",
+        "NPI-109",
+        "NPI-114",
+        "NPI-115",
+        "NPI-117",
+        "NPI-118",
+        "NPI-119",
+        "NPI-120"
+      ],
+      "productionAccepted": false
+    }
+  ],
+  "quantum": [
+    {
+      "id": "Q01",
+      "state": "source-candidate",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q02",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q03",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q04",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q05",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q06",
+      "state": "blocked-toolchain",
+      "parent": "NPI-060",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q07",
+      "state": "source-candidate",
+      "parent": "NPI-055",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q08",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q09",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q10",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q11",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q12",
+      "state": "source-candidate",
+      "parent": "NPI-057",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q13",
+      "state": "existing-candidate",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q14",
+      "state": "source-candidate",
+      "parent": "NPI-059",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q15",
+      "state": "source-candidate",
+      "parent": "NPI-057",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q16",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q17",
+      "state": "source-candidate",
+      "parent": "NPI-058",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q18",
+      "state": "source-candidate",
+      "parent": "NPI-056",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q19",
+      "state": "approval-gated",
+      "parent": "NPI-117",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q20",
+      "state": "approval-gated",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    }
+  ],
+  "constraints": {
+    "monthlyAwsCeilingUsd": 30,
+    "hardwareQuantum": false,
+    "paidInference": false,
+    "productionDeployment": false,
+    "protectedReferences": [
+      1467,
+      495
+    ],
+    "independentReviewRequired": true
+  }
+}
