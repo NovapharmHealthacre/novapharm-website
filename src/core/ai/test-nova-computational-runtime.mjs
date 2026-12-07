@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,writeFileSync,rmSync,openSync,writeSync,fsyncSync,closeSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {createComputationalRuntime,createAuthenticatedComputationalRuntime} from './nova-computational-runtime.mjs';
+import {createComputationalRuntime,createAuthenticatedComputationalRuntime,createComputationalAuditSink} from './nova-computational-runtime.mjs';
 const authority={verified:true,principalId:'p1',workspaceId:'w1',authorityRevision:'r1',accessScopes:['intelligence:research']};
 const op='cpu.matrix.reference';
 function fixture(t,behavior='normal') {
@@ -102,4 +102,50 @@ test('authenticated composition uses actual Python and compiled Rust workers',{s
   const a=await r.execute({operation:op},trustedSession),b=await r.execute({operation:'rust.spend.reference'},trustedSession);
   assert.equal(a.result.operations,210);assert.equal(b.result.total_minor,360);
   assert.deepEqual(events.map(e=>e.stage),['preflight','completed','preflight','completed']);
+});
+
+const auditId='12345678-1234-4234-8234-123456789abc';
+const auditBase=Object.freeze({eventId:auditId,stage:'preflight',operation:op,principalId:'p1',workspaceId:'w1',authorityRevision:'r1',mode:'synthetic-reference',resultBodyStored:false,productionAccepted:false});
+const completion={...auditBase,stage:'completed',telemetry:{childElapsedMs:1,elapsedMs:2,backend:'python_cpu'}};
+const atomicFixture=()=>{
+  const rows=new Map();
+  return {rows,insertIfAbsent:async entry=>{
+    if(rows.has(entry.key))return {committed:false,key:entry.key,digest:entry.digest};
+    rows.set(entry.key,entry);return {committed:true,key:entry.key,digest:entry.digest};
+  }};
+};
+test('atomic audit sink defaults off',()=>assert.throws(()=>createComputationalAuditSink(),{code:'audit_sink_disabled'}));
+test('audit sink rejects bodies, mismatched backend, invalid durations and extra fields',async()=>{
+  const a=atomicFixture(),sink=createComputationalAuditSink({enabled:true,insertIfAbsent:a.insertIfAbsent});
+  for(const event of [{...auditBase,result:'private'}, {...completion,telemetry:{...completion.telemetry,backend:'rust_cpu'}},
+    {...completion,telemetry:{...completion.telemetry,childElapsedMs:3}}, {...completion,telemetry:{...completion.telemetry,elapsedMs:Infinity}},
+    {...auditBase,eventId:'invalid'}, {...auditBase,productionAccepted:true}]) await assert.rejects(sink(event),{code:'audit_event_invalid'});
+  assert.equal(a.rows.size,0);
+});
+test('atomic insert acknowledgement binds exact event key and digest',async()=>{
+  const a=atomicFixture(),sink=createComputationalAuditSink({enabled:true,insertIfAbsent:a.insertIfAbsent,clock:()=>123});
+  const pre=await sink(auditBase),end=await sink(completion);
+  assert.deepEqual(pre,{committed:true,eventId:auditId,stage:'preflight'});
+  assert.equal(end.stage,'completed');assert.equal(a.rows.size,2);
+  const entry=a.rows.get('compute:'+auditId+':completed');
+  assert.match(entry.digest,/^[a-f0-9]{64}$/);assert.equal(entry.record.recordedAt,123);
+  await assert.rejects(sink(completion),{code:'audit_unavailable'});
+  assert.equal(a.rows.size,2);
+});
+test('wrong digest or cancelled audit never acknowledges',async()=>{
+  const sink=createComputationalAuditSink({enabled:true,insertIfAbsent:async e=>({committed:true,key:e.key,digest:'wrong'})});
+  await assert.rejects(sink(auditBase),{code:'audit_unavailable'});
+  const c=new AbortController();c.abort();
+  await assert.rejects(sink(auditBase,c.signal),{code:'audit_unavailable'});
+});
+test('existing authenticated host composes atomic sink and tracks released results',async t=>{
+  const a=atomicFixture(),r=makeHost(fixture(t),{recordAudit:createComputationalAuditSink({enabled:true,insertIfAbsent:a.insertIfAbsent})});
+  const result=await r.execute({operation:op},trustedSession);
+  assert.equal(result.result,360);assert.equal(a.rows.size,2);assert.equal(r.metrics().completed,1);
+  assert.equal(r.metrics().released,1);assert.equal(r.metrics().hostFailed,0);
+});
+test('worker success does not count as released if completion acknowledgement fails',async t=>{
+  const r=makeHost(fixture(t),{recordAudit:async e=>({committed:e.stage==='preflight',eventId:e.eventId,stage:e.stage})});
+  await assert.rejects(r.execute({operation:op},trustedSession),{code:'audit_unavailable'});
+  assert.equal(r.metrics().completed,1);assert.equal(r.metrics().released,0);assert.equal(r.metrics().hostFailed,1);
 });
