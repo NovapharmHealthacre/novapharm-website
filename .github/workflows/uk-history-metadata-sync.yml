@@ -35,7 +35,7 @@ jobs:
           node-version: '24'
       - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs scripts/test-uk-infrastructure-policy.mjs scripts/test-uk-history-review-checkpoint.mjs
   metadata-only:
-    if: github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true')
     needs: offline-contract
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
-      - name: Inventory official metadata only; no application writes
+      - name: Exercise 11 fixed official CKAN metadata endpoints; no archive or application writes
         run: |
           mkdir -p artifacts/uk-history
           node --experimental-transform-types scripts/run-uk-history-metadata-sync.mjs artifacts/uk-history/state > artifacts/uk-history/summary.json
