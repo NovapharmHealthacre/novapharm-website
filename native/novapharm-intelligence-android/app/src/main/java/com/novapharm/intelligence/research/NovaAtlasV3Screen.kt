@@ -135,6 +135,18 @@ object NovaAtlasV3Screen {
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val brief = text("", 18f)
         val evidence = text("")
+        text("Analytical readiness", 20f).apply {
+            if (android.os.Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
+        }
+        val analyticalRequirement = text("", 13f)
+        text("Source & rights", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Exact publisher, version and permitted purpose · Not verified", 13f)
+        text("Comparable observations", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Canonical identity, geography, period and unit · Not verified", 13f)
+        text("Reproducible measure", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Approved calculation, denominator and provenance · Not verified", 13f)
+        text("Forecast validation", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Accepted time series, backtest and uncertainty · Not verified", 13f)
         text("PANDORA / DECISION WORKSPACE", 13f)
         text("From insight to conviction.", 23f)
         text("01 / Frame", 17f)
@@ -186,6 +198,7 @@ object NovaAtlasV3Screen {
             map.invalidate()
             brief.text = selectedCountry.getString("name") + " · " + selectedTherapy + "\n" +
                 selectedLayer.getString("heading") + "\n" + selectedLayer.getString("question")
+            analyticalRequirement.text = "Requirements for " + selectedLayer.getString("metric") + "; this offline view cannot certify any stage."
             evidence.text = selectedLayer.getString("metric") + ": Not available. Accepted comparable observations required.\n\n" +
                 strings(selectedLayer.getJSONArray("drivers")).joinToString("\n") { it + " · evidence required" }
         }

@@ -304,6 +304,14 @@ export function AtlasV3Workspace() {
           <span style={caption}>Local research workflow only · Market observations unavailable</span>
         </div>
         <p style={caption}>Review counts describe workflow progress only, not verified data coverage. Analytical charts appear only when compatible admitted observations exist.</p>
+        <h3>Analytical readiness</h3>
+        <p style={caption}>Requirements for {layer.metric}; this offline view cannot certify any stage.</p>
+        <dl style={{ margin: 0, borderTop: "1px solid #dedcd5" }}>
+          {[["Source & rights","Exact publisher, version and permitted purpose"],["Comparable observations","Canonical identity, geography, period and unit"],["Reproducible measure","Approved calculation, denominator and provenance"],["Forecast validation","Accepted time series, backtest and uncertainty"]].map(([name, detail]) => <div key={name} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "start", gap: 12, paddingBlock: 12, borderBottom: "1px solid #dedcd5" }}>
+            <div><dt style={{ fontWeight: 600 }}>{name}</dt><dd style={{ ...caption, margin: "4px 0 0" }}>{detail}</dd></div>
+            <dd style={{ ...caption, margin: 0, textAlign: "right" }}>Not verified</dd>
+          </div>)}
+        </dl>
         <h3>Evidence &amp; lineage</h3><p>Country → regulator → authorisation → medicine → manufacturer → procurement → supply risk.</p><p style={caption}>Proposed relationships; not an ingested knowledge graph.</p>
       </article>
       <article ref={decisionRef} style={{ ...panel, background: "#fff" }}>
