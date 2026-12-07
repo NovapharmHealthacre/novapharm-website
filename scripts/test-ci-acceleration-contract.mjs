@@ -29,7 +29,6 @@ test("both independently required protected-main contexts remain unconditional",
 test("protected-main CI and read-only Apple suites only cancel superseded pull-request runs", () => {
   const expected = [
     ".github/workflows/novapharm-unified-ci-gate.yml",
-    ".github/workflows/apple-debugging-dna.yml",
     ".github/workflows/apple-hig-writing.yml",
   ];
   for (const path of expected) {
@@ -63,4 +62,20 @@ test("timing diagnostics do not trigger another wave on every PR", () => {
   assert.match(body, /actions: read/);
   assert.doesNotMatch(body, /^\s+(?:id-token|pages|deployments|contents): write\s*$/m);
   assert.match(body, /node --test scripts\/test-ci-latency-audit\.mjs/);
+});
+
+test("debugging inventory is consolidated into unconditional production readiness and retains manual evidence", () => {
+  const core = file(".github/workflows/ci.yml");
+  const manual = file(".github/workflows/apple-debugging-dna.yml");
+  assert.match(core, /^  pull_request:/m);
+  assert.match(core, /^  push:/m);
+  for (const command of ["python3 -m unittest discover -s scripts -p test_audit_debugging_dna.py", "python3 scripts/audit_debugging_dna.py --strict"]) {
+    assert.ok(core.includes(command));
+    assert.ok(manual.includes(command));
+  }
+  assert.match(core, /name: Preserve minimal debugging inventory\n\s+if: always\(\)/);
+  assert.match(core, /path: artifacts\/debugging\/site-audit.json/);
+  assert.match(manual, /^  workflow_dispatch:/m);
+  assert.doesNotMatch(manual, /^  (?:pull_request|push):/m);
+  assert.match(manual, /cancel-in-progress: false/);
 });
