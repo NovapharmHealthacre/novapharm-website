@@ -1,0 +1,8 @@
+# NOVA V2.2 scientific qualification
+Parent #1631 at 93fd2301c5ef747d6a4dd748befef069eeb45c50. Its architecture job 146564602325 passed on Rust 1.100.1; logs show signed numerical parity invocation and fixture results, including overflow. Independent approval remains absent.
+- advanced.py: matrix multiplication, trapezoid quadrature, bounded scalar exponential decay RK4, sample mean/variance, Wilson 95% binomial interval, and bounded scalar quadratic minimisation. Twelve local unit tests passed; synthetic reference only. No patient, dosing, investment, or operational advice.
+- Advanced.qs: teleportation candidate for four known input states (0, 1, +, +i) with inverse preparation, two-qubit positive QFT phase-sensitive check and adjoint round trip. Existing local QDK runner now calls six additional cases, 256 shots each (2,560 total across ten cases). QDK is unavailable locally; neither compilation nor actual simulation is accepted.
+- Dot.lean: natural-number two-term dot product symmetry and zero-right identity proof candidates. These do not prove signed overflow safety or floating-point behaviour. Lean unavailable locally; run lean science/formal/Dot.lean with an independently approved version before proof acceptance.
+- Qiskit local version-gated qualification remains pending; no package installation or hardware calls.
+- All 120 parent IDs, 20 departments and 20 quantum IDs retained; D05/D07/D11/D18 and Q08/Q09 updated to partial source/candidate only. No production status promoted.
+- Existing architecture CI adds advanced.py, no new workflow. Preserve #1467/#495, $30 ceiling, independent review, and parent order. No deployment, cloud resources, permission changes, unauthorized spend or email.
