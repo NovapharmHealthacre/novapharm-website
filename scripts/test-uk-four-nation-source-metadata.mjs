@@ -124,3 +124,58 @@ test("five separate Welsh source pages are metadata-only with no published presc
   assert.ok(rows.every(x => x.jurisdiction === "GB-WLS" && x.latestReportingPeriod === null &&
     x.rawMedicineRowsRead === 0 && x.publisherRowsRead === 0 && x.canPublish === false));
 });
+
+import { UK_HISTORICAL_CKAN_SOURCES, planUkHistoricalReleaseDelta } from "../src/core/uk-four-nation-source-metadata.mjs";
+
+const id3="e7f6cd10-d813-4e10-8d2b-ffdbd2657504";
+const id4="aa9a08d9-1f91-4df6-9ff4-9c1c2e43bb88";
+const resource=(id,name,hash)=>({id,format:"CSV",name,hash});
+async function inventory(sourceId,resources,day) {
+  const source=[...FOUR_NATION_SOURCES,...UK_HISTORICAL_CKAN_SOURCES].find(s=>s.sourceId===sourceId);
+  return probeUkNationPublisherMetadata(sourceId,{
+    includeInventory:true,now:()=>new Date(day),
+    fetchImplementation:async(url,opts)=>{
+      assert.equal(url,source.url);assert.equal(opts.method,"GET");
+      return new Response(JSON.stringify({success:true,result:{name:source.packageName,resources}}),{headers:{"content-type":"application/json"}});
+    }
+  });
+}
+test("legacy EPD metadata discovers earliest and latest published month without reading records",async()=>{
+  const result=await inventory("nhsbsa.epd-legacy",[
+    resource(id2,"EPD_202506","b"),resource(id1,"EPD_201401","a")
+  ],"2026-12-07T00:00:00Z");
+  assert.equal(result.earliestReportingPeriod,"2014-01");
+  assert.equal(result.latestReportingPeriod,"2025-06");
+  assert.deepEqual(result.resourceInventory.map(x=>x.period),["2014-01","2025-06"]);
+  assert.equal(result.rawMedicineRowsRead,0);
+  assert.equal(result.canPublish,false);
+  assert.equal(planUkHistoricalReleaseDelta(null,result).newResources.length,2);
+});
+test("delta retains same-period resources, revised versions and absent review separately",async()=>{
+  const old=await inventory("nhsbsa.epd",[
+    resource(id1,"EPD_202608","a"),resource(id2,"EPD_202608","b"),resource(id3,"EPD_202607","c")
+  ],"2026-12-06T00:00:00Z");
+  const current=await inventory("nhsbsa.epd",[
+    resource(id1,"EPD_202608","a"),resource(id2,"EPD_202608","changed"),resource(id4,"EPD_202609","d")
+  ],"2026-12-07T00:00:00Z");
+  const plan=planUkHistoricalReleaseDelta(old,current);
+  assert.deepEqual(plan.unchanged.map(x=>x.id),[id1]);
+  assert.deepEqual(plan.revisedResources.map(x=>x.id),[id2]);
+  assert.deepEqual(plan.newResources.map(x=>x.id),[id4]);
+  assert.deepEqual(plan.absentReview.map(x=>x.id),[id3]);
+  assert.equal(plan.canIngest,false);assert.equal(plan.admittedMedicineRows,0);
+});
+test("duplicate resources, mismatched source and stale observations cannot plan a delta",async()=>{
+  const old=await inventory("nhsbsa.epd",[resource(id1,"EPD_202608","a")],"2026-12-06T00:00:00Z");
+  await assert.rejects(()=>inventory("nhsbsa.epd",[resource(id1,"EPD_202608","a"),resource(id1,"EPD_202609","b")],"2026-12-07T00:00:00Z"),/duplicate resource identity/);
+  const legacy=await inventory("nhsbsa.epd-legacy",[resource(id1,"EPD_201401","a")],"2026-12-07T00:00:00Z");
+  assert.throws(()=>planUkHistoricalReleaseDelta(old,legacy),/source mismatch/);
+  assert.throws(()=>planUkHistoricalReleaseDelta(old,old),/non-increasing/);
+  assert.throws(()=>planUkHistoricalReleaseDelta(old,{...old,resourceInventory:[]}),/invalid inventory/);
+});
+test("unclassified publisher resources are counted, not treated as accepted historical periods",async()=>{
+  const result=await inventory("nhsbsa.epd",[resource(id1,"EPD_202608","a"),resource(id2,"unclassified resource","b")],"2026-12-07T00:00:00Z");
+  assert.equal(result.unclassifiedResourceCount,1);
+  assert.equal(result.resourceInventory.length,1);
+  assert.equal(result.canPublish,false);
+});
