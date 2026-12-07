@@ -273,3 +273,13 @@ test("normalized persistence denies absent index, wrong namespace and revoked au
   let current=true;
   await assert.rejects(persistencePreparation({verifySession:async()=>current,verifyPersistenceAuthority:async()=>{current=false;return true;}}).prepare(normalizedFixture()),/denied/);
 });
+
+
+test("persistence preparation denies resource rights revoked during separate authorization",async()=>{
+  let current=true;
+  const preparation=persistencePreparation({
+    verifyResourceExternalAiRight:async()=>current,
+    verifyPersistenceAuthority:async()=>{current=false;return true;}
+  });
+  await assert.rejects(preparation.prepare(normalizedFixture()),/denied/);
+});

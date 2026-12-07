@@ -35,6 +35,7 @@ delete process.env.RESEND_API_KEY;
 delete process.env.EMAIL_FROM;
 delete process.env.CONTACT_NOTIFICATION_TO;
 
+delete process.env.NPI_NOVA_PRIVATE_ROUTE_ENABLED;
 const { handleRequest } = await import("../server.mjs");
 const { one, run } = await import("../src/data/database.mjs");
 const { hashPassword, isKnownCompromisedPassword, provisionAuthUsers, provisionBootstrapAdmin, verifyCredentials } = await import("../src/core/auth-service.mjs");
@@ -494,6 +495,19 @@ const customerEmployeeApi = await request({ url: "/api/customers", headers: { co
 assert.equal(customerEmployeeApi.statusCode, 403);
 const employeeCustomers = await request({ url: "/api/customers", headers: { cookie: `np_session=${employeeLogin.sessionCookie}` }, address: "127.0.0.19" });
 assert.equal(employeeCustomers.statusCode, 200);
+// Actual host route cannot activate inference using a normal portal login.
+const novaPath = "/api/v1/intelligence/nova/question";
+const novaBody = JSON.stringify({ medicineId: "medicine-1", question: "Review evidence" });
+const novaOrigin = "https://novapharm.test";
+assert.equal((await request({ url: novaPath })).statusCode, 405);
+assert.equal((await request({ method: "POST", url: novaPath, body: novaBody })).statusCode, 401);
+assert.equal((await request({ method: "POST", url: novaPath, headers: { ...authHeaders(csrfCookie, customerLogin.sessionCookie), origin: novaOrigin }, body: novaBody })).statusCode, 403);
+assert.equal((await request({ method: "POST", url: novaPath, headers: authHeaders(csrfCookie, boardLogin.sessionCookie), body: novaBody })).statusCode, 403);
+assert.equal((await request({ method: "POST", url: novaPath, headers: { ...authHeaders(csrfCookie, boardLogin.sessionCookie), origin: novaOrigin }, body: novaBody })).statusCode, 503);
+process.env.NPI_NOVA_PRIVATE_ROUTE_ENABLED = "true";
+assert.equal((await request({ method: "POST", url: novaPath, headers: { ...authHeaders(csrfCookie, boardLogin.sessionCookie), origin: novaOrigin }, body: novaBody })).statusCode, 503);
+delete process.env.NPI_NOVA_PRIVATE_ROUTE_ENABLED;
+
 const boardAdminApi = await request({ url: "/api/admin/summary", headers: { cookie: `np_session=${boardLogin.sessionCookie}` }, address: "127.0.0.20" });
 assert.equal(boardAdminApi.statusCode, 403);
 const adminSummary = await request({ url: "/api/admin/summary", headers: { cookie: `np_session=${adminLogin.sessionCookie}` }, address: "127.0.0.21" });

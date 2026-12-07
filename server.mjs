@@ -610,7 +610,7 @@ async function scopedAuthentication(request, response, scopes, roles = []) {
   return session;
 }
 
-export async function handleRequest(request, response) {
+export async function handleRequest(request, response, { novaPrivateHost } = {}) {
   try {
     if (!hasAllowedHost(request)) return json(response, 421, { error: "The requested host is not available." });
     const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
@@ -837,6 +837,65 @@ export async function handleRequest(request, response) {
       if (!session) return;
       json(response, 200, await portalData(session));
       return;
+    }
+
+    // Candidate private route. The ordinary server supplies no NOVA host.
+    // A reviewed server bootstrap must inject a trusted MFA/session binding
+    // and runtime configuration; environment flags alone cannot activate it.
+    if (pathname === "/api/v1/intelligence/nova/question") {
+      const headers = { "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex, nofollow, noarchive" };
+      const unavailable = () => json(response, 503, { error: "Private NOVA is not activated." }, headers);
+      if (request.method !== "POST") return json(response, 405, { error: "POST required." }, { ...headers, Allow: "POST" });
+      const session = await scopedAuthentication(request, response, ["board"]);
+      if (!session) return;
+      if (session.accessType !== "board" || !request.headers.origin || !hasAllowedOrigin(request) || !requireCsrf(request))
+        return json(response, 403, { error: "Private NOVA request denied." }, headers);
+      if (process.env.NPI_NOVA_PRIVATE_ROUTE_ENABLED !== "true" ||
+          novaPrivateHost?.enabled !== true || typeof novaPrivateHost.resolveMfaIdentity !== "function" ||
+          !novaPrivateHost.runtimeConfig) return unavailable();
+      if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/iu.test(request.headers["content-type"] || "") ||
+          !["", "identity"].includes(request.headers["content-encoding"] || ""))
+        return json(response, 415, { error: "JSON required." }, headers);
+      if (!await rateLimit(request, "private-nova-question", 3, 60 * 1000))
+        return json(response, 429, { error: "Private NOVA rate limit reached." }, headers);
+      const currentSession = async () => {
+        const live = await getSession(request);
+        if (!live || live.id !== session.id || live.username !== session.username ||
+            live.credentialVersion !== session.credentialVersion || live.mustChangePassword ||
+            live.accessType !== "board" || !hasScope(live, ["board"])) return null;
+        return live;
+      };
+      try {
+        const raw = await readRawBody(request, 4096);
+        const { createNovaExternallyBoundQuestionHandler } = await import("./src/core/ai/nova-external-authority.mjs");
+        const handler = createNovaExternallyBoundQuestionHandler({
+          enabled: true, runtimeConfig: novaPrivateHost.runtimeConfig,
+          authorizeRequest: async () => !response.destroyed && Boolean(await currentSession()),
+          resolveSession: async () => {
+            const live = await currentSession();
+            if (!live) return null;
+            const claim = await novaPrivateHost.resolveMfaIdentity(Object.freeze({
+              portalSessionId: live.id, username: live.username, credentialVersion: live.credentialVersion
+            }));
+            if (claim?.portalSessionId !== live.id || claim?.username !== live.username ||
+                claim?.credentialVersion !== live.credentialVersion || claim?.verified !== true ||
+                claim?.mfaVerified !== true || !await currentSession()) return null;
+            // The independent identity service, not the local login or client,
+            // supplies the canonical principal, workspace and session revision.
+            return { verified: claim.verified, mfaVerified: claim.mfaVerified,
+              principalId: claim.principalId, workspaceId: claim.workspaceId,
+              sessionRevision: claim.sessionRevision, accessScopes: live.accessScopes };
+          }
+        });
+        const result = await handler(new Request("https://private.novapharm.invalid/api/v1/intelligence/nova/question", {
+          method: "POST", headers: { "content-type": request.headers["content-type"] },
+          body: raw
+        }));
+        return json(response, result.status, await result.json(), headers);
+      } catch (error) {
+        if (error?.statusCode === 413) return json(response, 413, { error: "Request body is too large." }, headers);
+        return json(response, 403, { error: "Private NOVA request denied." }, headers);
+      }
     }
 
     if (pathname === "/api/ai/internal/status" && request.method === "GET") {
