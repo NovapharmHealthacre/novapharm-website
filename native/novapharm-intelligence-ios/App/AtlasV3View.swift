@@ -297,6 +297,16 @@ private struct AtlasAppleImagerySheet: View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 12) {
                 if active {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("ATLAS / REFERENCE GEOGRAPHY")
+                            .font(.caption2.weight(.semibold)).tracking(1.1)
+                            .foregroundStyle(.secondary)
+                        Text(name).font(.title2.weight(.semibold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text(isImagery ? "Apple Maps · Satellite imagery" : "Apple Maps · Road map")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Group {
                         if isImagery {
                             mapSurface.mapStyle(.imagery(elevation: .realistic))
@@ -313,6 +323,7 @@ private struct AtlasAppleImagerySheet: View {
                             Button("Local terrain") { focus(distance: 2_000, pitch: 50) }
                             Button(isImagery ? "Road map" : "Satellite") { isImagery.toggle() }
                         }.buttonStyle(.bordered)
+                            .controlSize(.large)
                     }
                     Text("Apple Maps imagery and terrain availability vary by location. The marker is a public country reference coordinate, not a verified facility or analytical value.")
                         .font(.footnote).foregroundStyle(.secondary)
