@@ -27,3 +27,4 @@ jobs:
           node scripts/audit-global-data-coverage.mjs "$register" --self-test > /tmp/global-coverage-audit.json
           node scripts/test-global-publisher-discovery.mjs "$register"
           node scripts/test-global-publisher-expansion.mjs "$register"
+          node scripts/test-global-publisher-batch-three.mjs "$register"
