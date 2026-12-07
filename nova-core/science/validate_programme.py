@@ -70,3 +70,18 @@ assert v33["coverage"] == {
     "unreconciled": sum(x["state"]=="unreconciled" for x in parent["milestones"]),
 }
 print("V3.3: evidence coverage recomputed without promoting acceptance.")
+
+v36 = json.loads((root / "nova-core/science/evidence-v36.json").read_text())
+assert v36["productionAccepted"] is False
+assert v36["priorEvidence"] == "nova-core/science/evidence-v33.json"
+assert len({x["id"] for x in v36["observations"]}) == len(v36["observations"])
+assert all(x["id"] in ids and x["type"] == "dependency-readiness-only"
+           and type(x["job"]) is int and x["job"] > 0
+           and x["slugs"] and set(x["slugs"]) <= set(parent["modules"])
+           and x["evidence"] and x["remaining"] for x in v36["observations"])
+readiness_ids = {x["id"] for x in v36["observations"]}
+assert v36["coverage"] == {"parent":120, "priorBoundedObservations":len(covered),
+    "additionalReadinessOnly":len(readiness_ids-covered),
+    "withAnyObservation":len(covered|readiness_ids),
+    "withoutObservation":120-len(covered|readiness_ids)}
+print("V3.6: dependency-readiness observations validated; original acceptance states unchanged.")
