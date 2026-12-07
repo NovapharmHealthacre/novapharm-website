@@ -7,7 +7,7 @@ const sha = v => typeof v === "string" && SHA.test(v);
 const hash = v => createHash("sha256").update(JSON.stringify(v)).digest("hex");
 const time = v => Number.isSafeInteger(v) && v >= 0;
 const claims = ["purpose","subjectSha256","principalId","workspaceId","sessionRevision","decisionId","issuedAt","expiresAt","approved"];
-const purposes = new Set(["nova-inference","nova-evidence-admission","nova-source-right","nova-atlas-session","nova-medicine-authority"]);
+const purposes = new Set(["nova-inference","nova-evidence-admission","nova-source-right","nova-atlas-session","nova-medicine-authority","nova-normalized-lineage","nova-normalized-resource-right","nova-normalized-snapshot"]);
 export function novaAuthoritySubject(value) { return hash(value); }
 export function novaAuthoritySigningBytes(payload) {
   if (!payload || Object.keys(payload).length !== claims.length || claims.some(k => !Object.hasOwn(payload,k)))

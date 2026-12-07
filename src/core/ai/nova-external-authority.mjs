@@ -5,7 +5,7 @@ import { createNovaPrivateBindings } from "./nova-private-bindings.mjs";
 const deny=()=>Object.assign(new Error("NOVA external authority unavailable or denied"),{code:"nova_external_authority_denied"});
 const ID=/^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$/u;
 const SHA=/^[a-f0-9]{64}$/u;
-const purposes=new Set(["nova-inference","nova-evidence-admission","nova-source-right","nova-atlas-session","nova-medicine-authority"]);
+const purposes=new Set(["nova-inference","nova-evidence-admission","nova-source-right","nova-atlas-session","nova-medicine-authority","nova-normalized-lineage","nova-normalized-resource-right","nova-normalized-snapshot"]);
 const exact=(v,keys)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const scopeKeys=["principalId","workspaceId","sessionRevision","purpose","subjectSha256"];
 const validScope=x=>[x.principalId,x.workspaceId,x.sessionRevision].every(v=>typeof v==="string"&&ID.test(v))&&
