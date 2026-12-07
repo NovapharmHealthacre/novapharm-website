@@ -18,15 +18,14 @@ test("owner-scoped routine acceptance and explicit full acceptance remain separa
     assert.ok(browser.includes("  " + job + ":"), "Missing full manual browser job: " + job);
   }
   assert.match(browser, /application:\n          - corporate\n          - technology\n          - founder\n          - status/);
-  assert.match(routine, /application:\n          - technology\n          - status/);
-  assert.doesNotMatch(routine, /\n          - (?:corporate|founder)\b|^  secure-portal:|needs\.secure-portal|portal:test:browser/m);
-  for (const job of ["public-applications", "portal-lighthouse", "backend-workflows"]) {
-    assert.ok(routine.includes("  " + job + ":"), "Missing routine browser job: " + job);
-    assert.ok(routine.includes('test "${{ needs.' + job + '.result }}" = success'));
-  }
-  assert.match(routine, /npm run portal:test:lighthouse/);
+  assert.doesNotMatch(routine, /^\s+(?:public-applications|secure-portal|portal-lighthouse):/m);
+  assert.doesNotMatch(routine, /needs\.(?:public-applications|secure-portal|portal-lighthouse)/);
+  assert.doesNotMatch(routine, /portal:test:(?:browser|lighthouse)/);
+  assert.match(routine, /^  backend-workflows:/m);
+  assert.match(routine, /test "\$\{\{ needs\.backend-workflows\.result \}\}" = success/);
   assert.match(routine, /npm run test:browser-workflows/);
-  assert.match(routine, /github\.event\.repository\.private/);
+  assert.match(browser, /npm run portal:test:lighthouse/);
+  assert.match(browser, /github\.event\.repository\.private/);
   assert.doesNotMatch(routine, /(?:pages|deployments|id-token|contents): write/);
   const gate = source(".github/workflows/novapharm-unified-ci-gate.yml");
   assert.match(gate, /^  pull_request:\s*$/m);
@@ -102,8 +101,36 @@ test("duplicate manual Apple URL job removed; separate source health and impleme
   const health = source(".github/workflows/apple-hig-210-link-health.yml");
   assert.doesNotMatch(hig, /remote-apple-link-audit|remote_check|HIG_VERIFY_LIVE_LINKS/);
   assert.match(hig, /^  source-contracts:/m);
-  assert.match(hig, /^  public-html-sample:/m);
+  assert.doesNotMatch(hig, /^  public-html-sample:/m);
+  const monitor = source(".github/workflows/apple-hig-public-post-deployment.yml");
+  assert.match(monitor, /^  public-html-sample:/m);
+  assert.match(monitor, /^  workflow_run:/m);
+  assert.match(monitor, /^  workflow_dispatch:/m);
+  assert.doesNotMatch(monitor, /^  pull_request:/m);
+  assert.match(monitor, /github\.event\.workflow_run\.conclusion == 'success'/);
+  assert.match(monitor, /github\.event\.workflow_run\.head_repository\.full_name == github\.repository/);
+  assert.match(monitor, /ref: main\n\s+persist-credentials: false/);
+  assert.match(monitor, /HIG_SAMPLE_PUBLIC_ORIGIN: '1'/);
+  assert.match(monitor, /HIG_RENDER_PUBLIC_ORIGIN: '1'/);
+  assert.doesNotMatch(monitor, /(?:pages|deployments|id-token|contents): write/);
   assert.match(health, /HIG_VERIFY_LIVE_LINKS: '1'/);
   assert.match(health, /^  schedule:/m);
   assert.match(health, /^  workflow_dispatch:/m);
+});
+
+test("consolidated medicine PR coverage preserves the unique analytics and both shared commands", () => {
+  const primary = source(".github/workflows/intelligence-accepted-facts-sort.yml");
+  const secondary = source(".github/workflows/intelligence-chart-evidence-acceptance.yml");
+  for (const path of ["src/**", "apps/portal/**", "packages/**", "config/**", "scripts/**", "package.json", "package-lock.json", "pnpm-lock.yaml"]) {
+    assert.ok(primary.includes("'" + path + "'"), "Missing conservative medicines scope: " + path);
+  }
+  assert.match(primary, /^  pull_request:/m);
+  assert.match(primary, /^  workflow_dispatch:/m);
+  assert.match(primary, /npm run test:medicines-intelligence/);
+  for (const command of ["npm run portal:check", "npm run intelligence:requirements:validate"]) {
+    assert.ok(primary.includes(command));
+    assert.ok(secondary.includes(command));
+  }
+  assert.match(secondary, /^  workflow_dispatch:/m);
+  assert.doesNotMatch(secondary, /^  pull_request:/m);
 });
