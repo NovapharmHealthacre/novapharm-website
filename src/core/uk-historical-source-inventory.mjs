@@ -39,7 +39,7 @@ export function buildHistoryInventory(sourceId,envelope,{checkedAt,metadataSha25
   const format=String(r.format??"").toUpperCase(),period=readPeriod(r,s);
   const state=r.state==="deleted"?"publisher-deleted":(!r.state||r.state==="active")?"listed":"state-unresolved";
   const fingerprint=hash(JSON.stringify([r.id.toLowerCase(),r.name??null,r.title??null,format,r.url??null,r.zip_url??null,r.size??null,r.sha256??r.hash??null,r.last_modified??null,r.metadata_modified??null,r.created??null,r.schema??null]));
-  resources.push({resourceId:r.id.toLowerCase(),period,format,publicationState:state,metadataFingerprint:fingerprint,publisherAdvertisedSha256:SHA.test(r.sha256??"")?r.sha256:null,classification:state!=="listed"?state:!formats.has(format)||!period?"unclassified":qualityHold(sourceId,period)?"quality-hold":"dated-candidate"});
+  resources.push({resourceId:r.id.toLowerCase(),period,format,publicationState:state,metadataFingerprint:fingerprint,publisherAdvertisedSha256:SHA.test(r.sha256??"")?r.sha256:SHA.test(r.hash??"")?r.hash:null,publisherAdvertisedBytes:((typeof r.size==="number"||typeof r.size==="string"&&/^[0-9]+$/.test(r.size))&&Number.isSafeInteger(Number(r.size))&&Number(r.size)>0)?Number(r.size):null,classification:state!=="listed"?state:!formats.has(format)||!period?"unclassified":qualityHold(sourceId,period)?"quality-hold":"dated-candidate"});
  }
  resources.sort((a,b)=>a.resourceId.localeCompare(b.resourceId));
  if(!resources.some(r=>["dated-candidate","quality-hold"].includes(r.classification)))fail("no dated resources; not a complete usable snapshot");
