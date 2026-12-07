@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createNovaBedrockRuntime, loadNovaBedrockRuntime } from "../src/core/ai/nova-bedrock-runtime.mjs";
-import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel } from "../src/data/nova-atlas-retrieval.mjs";
+import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel, createNovaNormalizedQuestionRetrieval } from "../src/data/nova-atlas-retrieval.mjs";
 const workspaceId = "nova-internal";
 const medicineId = "medicine-1";
 const row = { workspaceId, medicineId, id:"record-1", acceptanceStatus:"accepted",isSample:false,evidenceType:"observed_fact" };
@@ -193,4 +193,49 @@ test("normalized projection denies a right expiring during independent verificat
   let now=Date.parse("2026-12-01T00:00:00Z");
   const model=projectionModel({clock:()=>now,verifyResourceExternalAiRight:async()=>{now=Date.parse("2027-01-01T00:00:00Z");return true;}});
   await assert.rejects(model.project(normalizedFixture()),/denied/);
+});
+
+
+function questionRetrieval(rows, overrides={}){
+  const calls=[];
+  const adapter=createNovaNormalizedQuestionRetrieval({enabled:true,workspaceId,medicineId,
+    packetCollection:{collectionName:"npi_nova_normalized_evidence",...collection(rows,calls)},
+    clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifySession:async()=>true,
+    verifyLineageAdmission:async()=>true,verifyResourceExternalAiRight:async()=>true,
+    verifyCurrentSnapshot:async()=>true,...overrides});
+  return {adapter,calls};
+}
+const query={workspaceId,medicineId,limit:8};
+const authoritySnapshot={workspaceId,principalId:"reviewer-1",authorityRevision:"revision-1"};
+test("normalized question retrieval binds exact resource packets and rechecks coherent authority",async()=>{
+  const rows=[normalizedFixture()];let snapshots=0;
+  const {adapter,calls}=questionRetrieval(rows,{verifyCurrentSnapshot:async subject=>{
+    snapshots++;assert.equal(subject.packets[0].resourceApproval.resourceId,"resource-1");
+    assert.equal(subject.medicineId,medicineId);return true;
+  }});
+  assert.equal((await adapter.loadAcceptedEvidence(query)).length,1);
+  assert.deepEqual(calls[0].filter,{"lineage.workspaceId":workspaceId,"lineage.medicineId":medicineId});
+  assert.equal(calls[1],9);
+  assert.equal((await adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"})).rightsRevision,"external-1");
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),true);
+  assert.equal(snapshots,1);
+  rows[0].resourceApproval.resourceId="revoked-resource";
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),false);
+  assert.equal(snapshots,1);
+  await assert.rejects(adapter.loadAcceptedEvidence(query),/denied/);
+});
+test("normalized retrieval denies raw handles, cross-medicine data, duplicate rows and revoked batch",async()=>{
+  assert.throws(()=>questionRetrieval([],{packetCollection:{collectionName:"npi_medicine_evidence",find(){}}}),/denied/);
+  const other=normalizedFixture();other.lineage.medicineId="other";
+  for(const rows of [[],[other],[normalizedFixture(),normalizedFixture()]]){
+    await assert.rejects(questionRetrieval(rows).adapter.loadAcceptedEvidence(query),/denied/);
+  }
+  let permitted=true;
+  const {adapter}=questionRetrieval([normalizedFixture()],{verifyResourceExternalAiRight:async()=>permitted});
+  await adapter.loadAcceptedEvidence(query);
+  permitted=false;
+  assert.equal(await adapter.verifyCurrentAuthority(authoritySnapshot),false);
+  const denied=questionRetrieval([normalizedFixture()],{verifyCurrentSnapshot:async()=>false}).adapter;
+  await denied.loadAcceptedEvidence(query);
+  assert.equal(await denied.verifyCurrentAuthority(authoritySnapshot),false);
 });

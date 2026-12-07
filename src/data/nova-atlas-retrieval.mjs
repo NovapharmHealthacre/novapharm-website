@@ -148,3 +148,75 @@ export function createNovaNormalizedEvidenceReadModel({enabled=false,workspaceId
     }
   });
 }
+
+
+// Dedicated normalized packet store; no fallback to raw admission or to a
+// source-wide grant. Each instance is scoped to exactly one question.
+export function createNovaNormalizedQuestionRetrieval({enabled=false,workspaceId,medicineId,
+  packetCollection,verifySession,verifyLineageAdmission,verifyResourceExternalAiRight,
+  verifyCurrentSnapshot,clock=Date.now}={}) {
+  if(enabled!==true||!scalar(workspaceId,WORKSPACE)||!scalar(medicineId,ID)||
+     packetCollection?.collectionName!=="npi_nova_normalized_evidence"||
+     typeof packetCollection.find!=="function"||
+     [verifySession,verifyCurrentSnapshot].some(f=>typeof f!=="function"))throw deny();
+  const model=createNovaNormalizedEvidenceReadModel({enabled:true,workspaceId,
+    verifyLineageAdmission,verifyResourceExternalAiRight,clock});
+  let admitted=null,requestedLimit=0,started=false;
+  const session=async()=>{if(await verifySession({workspaceId})!==true)throw deny();};
+  async function readPackets(limit) {
+    await session();
+    const cursor=packetCollection.find({"lineage.workspaceId":workspaceId,"lineage.medicineId":medicineId},
+      {projection:{_id:0,lineage:1,evidence:1,right:1,resourceApproval:1},maxTimeMS:3000});
+    const bounded=cursor?.limit?.(limit+1);
+    if(typeof bounded?.toArray!=="function")throw deny();
+    const rows=await bounded.toArray();
+    if(!Array.isArray(rows)||!rows.length||rows.length>limit)throw deny();
+    // Detach the entire batch before awaiting any external authority.
+    const batch=structuredClone(rows), packets=[], ids=new Set(), grants=new Map();
+    for(const raw of batch){
+      const packet=await model.project(raw);
+      if(packet.lineage.medicineId!==medicineId||ids.has(packet.evidence.id))throw deny();
+      ids.add(packet.evidence.id);
+      const key=JSON.stringify([packet.evidence.sourceId,packet.evidence.sourceVersion]);
+      const previous=grants.get(key);
+      // The existing answer contract resolves by source/version; ambiguous
+      // grants deny rather than widening a resource-specific permission.
+      if(previous&&JSON.stringify(previous)!==JSON.stringify(packet.right))throw deny();
+      grants.set(key,packet.right);
+      packets.push(packet);
+    }
+    packets.sort((a,b)=>a.evidence.id.localeCompare(b.evidence.id));
+    await session();
+    return Object.freeze(packets);
+  }
+  async function loadAcceptedEvidence(query={}) {
+    if(started||query.workspaceId!==workspaceId||query.medicineId!==medicineId||
+       !Number.isInteger(query.limit)||query.limit<1||query.limit>8)throw deny();
+    started=true;requestedLimit=query.limit;
+    admitted=await readPackets(requestedLimit);
+    return admitted.map(p=>p.evidence);
+  }
+  async function resolveSourceRight(query={}) {
+    if(!admitted||query.workspaceId!==workspaceId||query.purpose!==PURPOSE||
+       !scalar(query.sourceId,ID)||!scalar(query.sourceVersion,ID))throw deny();
+    await session();
+    return admitted.find(p=>p.evidence.sourceId===query.sourceId&&p.evidence.sourceVersion===query.sourceVersion)?.right??null;
+  }
+  async function verifyCurrentAuthority(authoritySnapshot) {
+    try {
+      if(!admitted||authoritySnapshot?.workspaceId!==workspaceId)return false;
+      const current=await readPackets(requestedLimit);
+      if(JSON.stringify(current)!==JSON.stringify(admitted))return false;
+      // Require one coherent signed decision over the complete exact batch,
+      // not just independent checks on individual source versions.
+      const subject=Object.freeze({authority:structuredClone(authoritySnapshot),
+        medicineId,packets:admitted});
+      if(await verifyCurrentSnapshot(subject)!==true)return false;
+      await session();
+      const now=clock();
+      return admitted.every(p=>validateNovaNormalizedEvidencePair({row:p.evidence,grant:p.right,
+        workspaceId,medicineId,now}));
+    }catch{return false;}
+  }
+  return Object.freeze({loadAcceptedEvidence,resolveSourceRight,verifyCurrentAuthority});
+}
