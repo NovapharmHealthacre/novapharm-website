@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { withinTwoBits, memoizeCanonicalUsage } from "./programme/image-inventory-acceleration.mjs";
+import { withinTwoBits, memoizeCanonicalUsage, createDirectorySourceLookup } from "./programme/image-inventory-acceleration.mjs";
 
 function reference(left,right){let v=left^right,n=0;while(v){n+=Number(v&1n);v>>=1n;}return n<=2}
 
@@ -32,4 +32,20 @@ test("canonical lookup reuses only identical paths within one corpus; failures a
   assert.equal(calls, 5);
   const second = memoizeCanonicalUsage(() => ({ referenceCount: 0 }));
   assert.deepEqual(second("A"), { referenceCount: 0 });
+});
+
+test("literal directory prefilter retains exact case-sensitive matches, overlap and source order", () => {
+  const corpus = [
+    { file: "one", content: "a/b/c.webp a/b/c.webp a/b/c.webp.extra" },
+    { file: "two", content: "prefix/a/b/c.webp and a/b/other.webp" },
+    { file: "three", content: "A/b/c.webp b/c.webp" },
+    { file: "four", content: "x/y/z.svg bare.png a/[b]/c.webp" },
+    { file: "five", content: "" }
+  ];
+  const lookup = createDirectorySourceLookup(corpus);
+  for (const needle of ["a/b/c.webp", "a/b/other.webp", "A/b/c.webp", "b/c.webp", "x/y/z.svg", "bare.png", "a/[b]/c.webp", "missing/file.png", ""]) {
+    const exact = sources => sources.filter(source => source.content.includes(needle));
+    assert.deepEqual(exact(lookup(needle)), exact(corpus));
+  }
+  assert.equal(lookup("a/b/c.webp"), lookup("a/b/other.webp"));
 });
