@@ -45,9 +45,10 @@ class AtlasGoogleMapsActivity : Activity() {
         val point = LatLng(lat, lon)
         val toolbar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(pad / 2, 0, pad / 2, 0) }
         fun move(zoom: Float, tilt: Float = 0f) {
+            val map = googleMap ?: return
             val camera = CameraPosition.Builder().target(point).zoom(zoom).tilt(tilt).bearing(0f).build()
             val update = CameraUpdateFactory.newCameraPosition(camera)
-            googleMap?.let { if (ValueAnimator.areAnimatorsEnabled()) it.animateCamera(update) else it.moveCamera(update) }
+            if (ValueAnimator.areAnimatorsEnabled()) map.animateCamera(update) else map.moveCamera(update)
         }
         fun control(label: String, action: () -> Unit) = Button(this).apply {
             text = label
