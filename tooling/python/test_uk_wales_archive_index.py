@@ -45,5 +45,16 @@ class ArchiveIndexTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             inventory(SOURCE,fetch=lambda _:b"<html>Unavailable</html>",pause=lambda _:None)
 
+    def test_historic_pharmacist_extract_labels(self):
+        source = "nwssp.independent-pharmacist-prescribing"
+        family = ROOT + SOURCES[source][0] + "/"
+        page = BASE + family + "?startRow=61"
+        rows, starts = parse_index(source,html(
+            (family+"june-2021/","Independent Prescriber Pharmacy Extract - June 2021"),
+            (family+"dec-2024/","Independent Prescriber Pharmacist - December 2024"),
+            (family+"jul-2026/","Independent Prescriber Pharmacy - July 2026")),page)
+        self.assertEqual([x["period"] for x in rows],["2021-06","2024-12","2026-07"])
+        self.assertTrue(all(x["can_ingest"] is False for x in rows))
+
 if __name__ == "__main__":
     unittest.main()
