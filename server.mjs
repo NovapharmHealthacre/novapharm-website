@@ -60,6 +60,7 @@ import { probeOfficialPublicPharmaSource, OFFICIAL_LIVE_PROBE_PLANS } from "./sr
 import { CA_DPD_SOURCE, probeCanadianDpdPublicSource } from "./src/core/intelligence-canada-dpd-public-live-probe.mjs";
 import { ES_CIMA_PROBE, probeCimaPublicMedicine } from "./src/core/intelligence-es-cima-public-live-probe.mjs";
 import { intelligenceReleaseReadiness } from "./src/core/intelligence-release-readiness.mjs";
+import { dispatchGlobalResearchMetadata } from "./src/core/intelligence-global-metadata-routing.mjs";
 import { discoverUkTenderNotices } from "./src/core/intelligence-uk-tender-discovery.mjs";
 import { searchOpenFdaLabels } from "./src/core/regulatory/openfda-labels.mjs";
 import { searchFdaEvidence } from "./src/core/regulatory/openfda-evidence.mjs";
@@ -1092,6 +1093,17 @@ export async function handleRequest(request, response) {
       }
       return json(response, 200, await searchApprovedVisualCatalogue(body));
     }
+
+    if (await dispatchGlobalResearchMetadata({
+      request, pathname,
+      enabled: isApiOnly && process.env.NPI_GLOBAL_RESEARCH_METADATA_ENABLED === "true",
+      authorizeBoard: async () => {
+        const session = await scopedAuthentication(request, response, ["board"]);
+        return Boolean(session && hasScope(session, ["board"]));
+      },
+      allowRate: () => rateLimit(request, "intelligence-global-research-metadata", 30, 60 * 1000),
+      send: (status, body, headers) => json(response, status, body, headers),
+    })) return;
 
     if (pathname === "/api/v1/intelligence/readiness" && request.method === "GET") {
       if (!await rateLimit(request, "intelligence-readiness", 30, 60 * 1000)) return json(response, 429, { error: "Too many readiness requests. Try again shortly." });

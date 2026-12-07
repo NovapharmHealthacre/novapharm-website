@@ -13,6 +13,15 @@ if (benchmarkValidation && !(process.env.GITHUB_ACTIONS === "true" && process.en
 const nextApplications = apiOnly ? [] : ["corporate", "technology", "founder", "portal", "status"];
 const releaseVersion = String(process.env.GITHUB_SHA || process.env.RELEASE_VERSION || "local-uncommitted").trim();
 
+// Exact static research assets imported by the API. No generic docs or portal
+// directory copying: every path is enumerated and must match the source bytes.
+const apiResearchReferences = Object.freeze([
+  "docs/intelligence/openai-science-methods-20261118.json",
+  "docs/intelligence/global-data-masterplan-20261202.json",
+  "docs/intelligence/global-api-masterplan-20261202.json",
+  "apps/portal/data/atlas-v3-catalog.json",
+]);
+
 async function exists(target) {
   try {
     await fs.access(target);
@@ -137,14 +146,13 @@ async function packageApi() {
     copyTree(path.join(root, "packages", "portal-contracts", "src"), path.join(destination, "packages", "portal-contracts", "src")),
     fs.copyFile(path.join(root, "server.mjs"), path.join(destination, "server.mjs")),
   ]);
-  // The API Science readiness module imports this exact static reference.
-  // Copy only this reviewed catalogue; never include arbitrary docs or private data.
-  const scienceReference = "openai-science-methods-20261118.json";
-  await fs.mkdir(path.join(destination, "docs", "intelligence"), { recursive: true });
-  await fs.copyFile(
-    path.join(root, "docs", "intelligence", scienceReference),
-    path.join(destination, "docs", "intelligence", scienceReference),
-  );
+  for (const relative of apiResearchReferences) {
+    const source = path.join(root, relative);
+    const target = path.join(destination, relative);
+    assert.ok((await fs.lstat(source)).isFile(), `Required research reference must be a regular file: ${relative}`);
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    await fs.copyFile(source, target);
+  }
   await fs.mkdir(path.join(destination, "_secure"), { recursive: true });
   await fs.writeFile(path.join(destination, "package.json"), `${JSON.stringify({ name: "novapharm-api-release", private: true, type: "module", engines: { node: "24.x" } }, null, 2)}\n`);
   return copyProductionDependencyClosure(destination);
@@ -183,9 +191,9 @@ async function validateArtifact(name) {
   const forbidden = files.filter((file) => {
     const relative = path.relative(directory, file);
     const firstPartyPath = !relative.startsWith("node_modules/");
-    const approvedScienceReference = name === "api" &&
-      relative === "docs/intelligence/openai-science-methods-20261118.json";
-    return (firstPartyPath && !approvedScienceReference &&
+    const approvedResearchReference = name === "api" && apiResearchReferences.includes(relative);
+    const unexpectedPortalFile = name === "api" && relative.startsWith("apps/portal/") && !approvedResearchReference;
+    return unexpectedPortalFile || (firstPartyPath && !approvedResearchReference &&
       /(?:^|\/)(?:\.git|\.github|test|tests|docs|artifacts|private-content|tmp)(?:\/|$)/.test(relative))
       || /(?:^|\/)(?:\.env|\.DS_Store)$/.test(relative)
       || /\.(?:map|sqlite|sqlite-shm|sqlite-wal)$/i.test(relative);
