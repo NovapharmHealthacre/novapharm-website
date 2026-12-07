@@ -1,6 +1,6 @@
 // Server-owned, default-off synthetic runtime. No route or production authority.
 import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { realpathSync, statSync } from 'node:fs';
 import { isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -101,7 +101,7 @@ export function createAuthenticatedComputationalRuntime({
   }
   const current=(identity,operation)=>call(verifyCurrentAuthority,Object.freeze({...identity,operation}),'authority_timeout');
   const runtime=createComputationalRuntime({enabled:true,pythonExecutable,rustExecutable,verifyCurrentAuthority:current});
-  let admitted=0;
+  let admitted=0, released=0, hostFailed=0;
   async function execute(request,serverContext) {
     if(!request||typeof request!=='object'||Array.isArray(request)||Object.keys(request).length!==1||
        !Object.hasOwn(request,'operation')||typeof request.operation!=='string'||
@@ -129,8 +129,50 @@ export function createAuthenticatedComputationalRuntime({
       // No result or request body is written; only bounded runtime metadata.
       await audit('completed',result.telemetry);
       if(await current(identity,operation)!==true) throw deny('authority_revoked');
+      released++;
       return result;
-    } finally {admitted--;}
+    } catch(error) {hostFailed++;throw error;}
+    finally {admitted--;}
   }
-  return Object.freeze({execute,metrics:()=>Object.freeze({...runtime.metrics(),admitted})});
+  return Object.freeze({execute,metrics:()=>Object.freeze({...runtime.metrics(),admitted,released,hostFailed})});
+}
+
+/**
+ * Candidate adapter for a separately approved atomic, append-only audit store.
+ * No cloud SDK, storage creation or write at construction. Store must enforce
+ * insert-if-absent and acknowledge only after durable commit.
+ */
+export function createComputationalAuditSink({enabled=false,insertIfAbsent,clock=Date.now}={}) {
+  if(enabled!==true||typeof insertIfAbsent!=='function'||typeof clock!=='function') throw deny('audit_sink_disabled');
+  const id=/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/u;
+  const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/u;
+  const exact=(value,keys)=>value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+    Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+  const duration=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=60000;
+  return async function recordAudit(event,signal) {
+    const common=['eventId','stage','operation','principalId','workspaceId','authorityRevision','mode','resultBodyStored','productionAccepted'];
+    const stage=event?.stage;
+    if(!['preflight','completed'].includes(stage)||!exact(event,stage==='completed'?[...common,'telemetry']:common)||
+      typeof event.eventId!=='string'||!uuid.test(event.eventId)||
+      ![event.principalId,event.workspaceId,event.authorityRevision].every(x=>typeof x==='string'&&id.test(x))||
+      !(operations.has(event.operation)||event.operation===rustOp)||event.mode!=='synthetic-reference'||
+      event.resultBodyStored!==false||event.productionAccepted!==false) throw deny('audit_event_invalid');
+    const at=clock();
+    if(!Number.isSafeInteger(at)||at<0||signal?.aborted) throw deny('audit_unavailable');
+    let telemetry;
+    if(stage==='completed') {
+      const t=event.telemetry;
+      if(!exact(t,['childElapsedMs','elapsedMs','backend'])||!duration(t.childElapsedMs)||!duration(t.elapsedMs)||
+        t.childElapsedMs>t.elapsedMs||t.backend!==(event.operation===rustOp?'rust_cpu':'python_cpu')) throw deny('audit_event_invalid');
+      telemetry=Object.freeze({childElapsedMs:t.childElapsedMs,elapsedMs:t.elapsedMs,backend:t.backend});
+    }
+    const record=Object.freeze({eventId:event.eventId,stage,operation:event.operation,principalId:event.principalId,
+      workspaceId:event.workspaceId,authorityRevision:event.authorityRevision,mode:event.mode,
+      resultBodyStored:false,productionAccepted:false,recordedAt:at,...(telemetry?{telemetry}:{})});
+    const key='compute:'+event.eventId+':'+stage;
+    const digest=createHash('sha256').update(JSON.stringify(record)).digest('hex');
+    const ack=await insertIfAbsent(Object.freeze({key,digest,record}),signal);
+    if(signal?.aborted||!exact(ack,['committed','key','digest'])||ack.committed!==true||ack.key!==key||ack.digest!==digest) throw deny('audit_unavailable');
+    return Object.freeze({committed:true,eventId:event.eventId,stage});
+  };
 }
