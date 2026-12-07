@@ -1,0 +1,202 @@
+{
+  "schema": "novapharm.intelligence.publisher-discovery.v1",
+  "asOf": "2026-12-07",
+  "baseline": {
+    "pr": 1445,
+    "head": "bbf41b43487addb38c591b668ec48df8d46c0996",
+    "markets": 250,
+    "sources": 160,
+    "nationalCandidateMarkets": 97
+  },
+  "status": "discovery-only",
+  "productionAccepted": false,
+  "candidates": [
+    {
+      "candidateId": "B001-HK",
+      "marketCode": "HK",
+      "publisher": "Hong Kong Drug Office",
+      "url": "https://www.drugoffice.gov.hk/eps/do/en/healthcare_providers/search_drug_database.html",
+      "description": "Registered pharmaceutical product search",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-search",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-MT",
+      "marketCode": "MT",
+      "publisher": "Malta Medicines Authority",
+      "url": "https://medicinesauthority.gov.mt/medicinesdatabase",
+      "description": "Authorised medicine information",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-search",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-CY",
+      "marketCode": "CY",
+      "publisher": "Cyprus Pharmaceutical Services",
+      "url": "https://www.phs.moh.gov.cy/index_en.html",
+      "description": "Public product search service; access requirements to verify",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "service-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-IS",
+      "marketCode": "IS",
+      "publisher": "Icelandic Medicines Agency",
+      "url": "https://www.lyfjastofnun.is/frettir/lyf-is-itarlegar-lyfjaupplysingar-fyrir-notendur-og-heilbrigdisstarfsfolk/",
+      "description": "Official announcement linking marketed medicines lookup; current site migration to verify",
+      "domainCandidates": [
+        "D10"
+      ],
+      "deliveryHint": "resource-discovery",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-SN",
+      "marketCode": "SN",
+      "publisher": "Agence sénégalaise de Réglementation pharmaceutique",
+      "url": "https://arp.sn/bases-de-donnees",
+      "description": "Authorised medicines database directory",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "database-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-ZM",
+      "marketCode": "ZM",
+      "publisher": "Zambia Medicines Regulatory Authority",
+      "url": "https://www.zamra.co.zm/services/marketing-authorization/",
+      "description": "Registered product database listed by regulator",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "service-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-ZW",
+      "marketCode": "ZW",
+      "publisher": "Medicines Control Authority of Zimbabwe",
+      "url": "https://onlineservices.mcaz.co.zw/onlineregister/Medicines?category=1",
+      "description": "Approved human medicines register",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-MU",
+      "marketCode": "MU",
+      "publisher": "Mauritius Ministry of Health and Wellness",
+      "url": "https://health.govmu.org/health/%3Fpage_id%3D5707",
+      "description": "Publication directory listing Pharmacy Board approvals",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-CR",
+      "marketCode": "CR",
+      "publisher": "Costa Rica Ministry of Health",
+      "url": "https://www.ministeriodesalud.go.cr/index.php?id=98",
+      "description": "Medicine registration guidance; not a product register",
+      "domainCandidates": [
+        "D12"
+      ],
+      "deliveryHint": "regulatory-guidance",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-PA",
+      "marketCode": "PA",
+      "publisher": "Panama Ministry of Health",
+      "url": "https://www.minsa.gob.pa/direcciones/departamento-de-registros-sanitarios",
+      "description": "Medicine registration department; dataset access not verified",
+      "domainCandidates": [
+        "D12"
+      ],
+      "deliveryHint": "service-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "schema": "novapharm.intelligence.publisher-discovery.v1",
+  "asOf": "2026-12-07",
+  "baseline": {
+    "pr": 1445,
+    "head": "bbf41b43487addb38c591b668ec48df8d46c0996",
+    "markets": 250,
+    "sources": 160,
+    "nationalCandidateMarkets": 97
+  },
+  "status": "discovery-only",
+  "productionAccepted": false,
+  "candidates": [
+    {
+      "candidateId": "B002-AM",
+      "marketCode": "AM",
+      "publisher": "Armenia medicines regulatory register",
+      "url": "https://www.pharm.am/index.php/en/register-of-medicines",
+      "description": "Registered medicine list and described product fields",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-AL",
+      "marketCode": "AL",
+      "publisher": "Albania National Agency for Medicines and Medical Devices",
+      "url": "https://akbpm.gov.al/publikime/",
+      "description": "Medicine register listed under public-sector open data publications; exact reuse terms pending",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-KZ",
+      "marketCode": "KZ",
+      "publisher": "Kazakhstan National Center for Expertise of Medicines and Medical Devices",
+      "url": "https://register.ndda.kz/",
+      "description": "State medicine register with Excel export control; actual export untested",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-MD",
+      "marketCode": "MD",
+      "publisher": "Moldova Medicines and Medical Devices Agency",
+      "url": "https://nomenclator.amdm.gov.md/",
+      "description": "National medicines nomenclature",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-ME",
+      "marketCode": "ME",
+      "publisher": "Montenegro CInMED",
+      "url": "https://cinmed.me/en/register-of-medicines-for-human-use/",
+      "description": "Human medicine database",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-BA",
+      "marketCode": "BA",
+      "publisher": "Bosnia and Herzegovina Agency for Medicines and Medical Devices",
+      "url": "https://lijekovi.almbih.gov.ba/Lijek.aspx",
+      "description": "Medicine register navigation and related lists",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-MK",
+      "marketCode": "MK",
+      "publisher": "North Macedonia MALMED",
+      "url": "https://malmed.gov.mk/%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D1%80-%D0%BD%D0%B0-%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8-%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0/",
+      "description": "Medical device register, not a medicine register",
+      "domainCandidates": [
+        "D11",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-LB",
+      "marketCode": "LB",
+      "publisher": "Lebanon Ministry of Public Health",
+      "url": "https://moph.gov.lb/en/DynamicPages/index/3/3974/lebanon-national-drugs-database",
+      "description": "Registered and marketed drug information",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "interactive-register",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-BW",
+      "marketCode": "BW",
+      "publisher": "Botswana Medicines Regulatory Authority",
+      "url": "https://www.bomra.co.bw/wpfd_file/human-medicines-registered-medicines-and-b-listed-products/",
+      "description": "Registered human medicines and B-listed products; categories must remain distinct",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B002-TN",
+      "marketCode": "TN",
+      "publisher": "Tunisia Direction de la Pharmacie et du Médicament",
+      "url": "https://dpm.tn/medicament/humain/liste-des-medicaments",
+      "description": "List of current human medicine marketing authorisations",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "publication-directory",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    }
+  ],
+  "priorBatchPageReview": [
+    {
+      "candidateId": "B001-HK",
+      "marketCode": "HK",
+      "url": "https://www.drugoffice.gov.hk/eps/do/en/healthcare_providers/search_drug_database.html",
+      "observation": "Registered drug search",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-MT",
+      "marketCode": "MT",
+      "url": "https://medicinesauthority.gov.mt/medicinesdatabase",
+      "observation": "Authorised medicinal product database",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-CY",
+      "marketCode": "CY",
+      "url": "https://www.phs.moh.gov.cy/human-search/home.xhtml?lang=en",
+      "observation": "Direct public human-product search",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-IS",
+      "marketCode": "IS",
+      "url": "https://island.is/en/o/ima/medicinal-products",
+      "observation": "Current agency page links searchable marketed medicine data",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-SN",
+      "marketCode": "SN",
+      "url": "https://arp.sn/bases-de-donnees/medicaments-autorises",
+      "observation": "Direct list of authorised medicines",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-ZM",
+      "marketCode": "ZM",
+      "url": "https://www.zamra.co.zm/services/marketing-authorization/",
+      "observation": "Regulatory service page; product data resource not verified",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-ZW",
+      "marketCode": "ZW",
+      "url": "https://onlineservices.mcaz.co.zw/onlineregister/Medicines?category=1",
+      "observation": "Human medicines register",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-MU",
+      "marketCode": "MU",
+      "url": "https://health.govmu.org/health/%3Fpage_id%3D5707",
+      "observation": "Publication index lists Pharmacy Board approvals",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-CR",
+      "marketCode": "CR",
+      "url": "https://www.ministeriodesalud.go.cr/index.php?id=98",
+      "observation": "Registration guidance only; not medicine record access",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B001-PA",
+      "marketCode": "PA",
+      "url": "https://faddi.minsa.gob.pa/consultar_tramites/control_principal/",
+      "observation": "Public registration consultation; export not verified",
+      "review": "public-documentation-only",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    }
+  ]
+}
