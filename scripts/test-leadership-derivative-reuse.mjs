@@ -45,7 +45,21 @@ test("readiness job reuse verifies bytes and never crosses job attempts or produ
       assert.equal(result.status, 0, result.stderr);
       assert.match(result.stdout, new RegExp(`Leadership derivatives: ${encoded} encoded, ${reused} reused`));
     }
-    expectCounts(9, 0);
+    const derivativeFiles = [8, 16, 32].flatMap(width => ["avif", "webp", "jpg"].map(format => path.join(cwd, `generated/portrait-${width}.${format}`)));
+    const serial = run({ NOVAPHARM_LEADERSHIP_ENCODERS: "1" });
+    assert.equal(serial.status, 0, serial.stderr);
+    assert.match(serial.stdout, /Leadership encoding workers: 1/);
+    const serialBytes = await Promise.all(derivativeFiles.map(file => readFile(file)));
+    const parallel = run({ NOVAPHARM_LEADERSHIP_ENCODERS: "2", GITHUB_RUN_ATTEMPT: "parallel-fixture" });
+    assert.equal(parallel.status, 0, parallel.stderr);
+    assert.match(parallel.stdout, /Leadership encoding workers: 2/);
+    assert.match(parallel.stdout, /Leadership derivatives: 9 encoded, 0 reused/);
+    assert.deepEqual(await Promise.all(derivativeFiles.map(file => readFile(file))), serialBytes);
+    // Existing serial receipt remains valid only if all parallel bytes match.
+    expectCounts(0, 9);
+    const invalidWorkers = run({ NOVAPHARM_LEADERSHIP_ENCODERS: "3" });
+    assert.notEqual(invalidWorkers.status, 0);
+    assert.match(invalidWorkers.stderr, /Leadership encoders must be 1 or 2/);
     const output = path.join(cwd, "generated/portrait-8.jpg");
     const original = await readFile(output);
     expectCounts(0, 9);
@@ -58,9 +72,21 @@ test("readiness job reuse verifies bytes and never crosses job attempts or produ
     expectCounts(1, 8);
     assert.deepEqual(await readFile(output), original);
     expectCounts(9, 0, { GITHUB_RUN_ATTEMPT: "2" });
-    expectCounts(9, 0, { GITHUB_EVENT_NAME: "push" });
+    const push = run({ GITHUB_EVENT_NAME: "push", NOVAPHARM_LEADERSHIP_ENCODERS: "2" });
+    assert.equal(push.status, 0, push.stderr);
+    assert.match(push.stdout, /Leadership derivatives: 9 encoded, 0 reused/);
+    assert.match(push.stdout, /Leadership encoding workers: 1/);
     expectCounts(9, 0, { GITHUB_WORKFLOW: "Other workflow" });
     expectCounts(9, 0, { RUNNER_ENVIRONMENT: "self-hosted" });
+    // A failing derivative must not publish a new receipt. A subsequent run of
+    // that exact attempt must regenerate every output, not trust partial bytes.
+    const configPath = path.join(cwd, "config/leadership-media.json");
+    const config = JSON.parse(await readFile(configPath, "utf8"));
+    await writeFile(configPath, JSON.stringify({ ...config, deliveryCeilingBytes: 1 }));
+    const failed = run({ GITHUB_RUN_ATTEMPT: "failure-fixture" });
+    assert.notEqual(failed.status, 0);
+    assert.match(failed.stderr, /exceeds 1 bytes/);
+    await writeFile(configPath, JSON.stringify(config));
     await writeFile(path.join(cwd, "master.png"), Buffer.from("invalid master"));
     const rejected = run();
     assert.notEqual(rejected.status, 0);
