@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { generateKeyPairSync,sign } from "node:crypto";
-import { createNovaExternalAuthority,createNovaAuthorityHttpsTransport,createNovaExternallyBoundPrivateRuntime,
+import { createNovaExternalAuthority,createNovaAuthorityHttpsTransport,createNovaExternallyBoundPrivateRuntime,createNovaPrivateQuestionHandler,createNovaExternallyBoundQuestionHandler,
   novaRevocationSigningBytes } from "../src/core/ai/nova-external-authority.mjs";
 const a=generateKeyPairSync("ed25519"),r=generateKeyPairSync("ed25519");
 const pem=k=>k.export({type:"spki",format:"pem"});
@@ -56,4 +56,38 @@ test("external revocation stays bound to the original scope across asynchronous 
     return signed(q);
   }});
   assert.equal(await good.checkCurrent(originalScope),true);
+});
+
+
+const privateRequest=(body,headers={"content-type":"application/json"})=>new Request("https://private.example.org/nova/question",{method:"POST",headers,body});
+function privateHandler(overrides={}){
+  let created=0,closed=0;
+  const identity={principalId:"reviewer-1",workspaceId:"nova-internal",sessionRevision:"revision-1",
+    verified:true,mfaVerified:true,accessScopes:["board"]};
+  const handler=createNovaPrivateQuestionHandler({enabled:true,authorizeRequest:async()=>true,
+    resolveSession:async()=>identity,createRuntime:async()=>{created++;return {productionCertified:false,
+      answerMedicineQuestion:async()=>({status:"draft_requires_human_review",productionCertified:false,controls:{productionWriteAllowed:false}}),
+      close(){closed++;}};},...overrides});
+  return {handler,identity,counts:()=>({created,closed})};
+}
+test("private question handler is default off, bounded, no-store and requires server admission",async()=>{
+  assert.throws(()=>createNovaPrivateQuestionHandler(),/denied/);
+  assert.throws(()=>createNovaExternallyBoundQuestionHandler(),/denied/);
+  const {handler,counts}=privateHandler();
+  assert.equal((await handler(new Request("https://private.example.org/nova/question"))).status,405);
+  assert.equal((await handler(privateRequest("{}",{"content-type":"text/plain"}))).status,415);
+  assert.equal((await handler(privateRequest("x".repeat(4097)))).status,413);
+  assert.equal((await handler(privateRequest("{"))).status,400);
+  assert.equal((await handler(privateRequest(JSON.stringify({medicineId:"medicine-1",question:"Review",identity:{}})))).status,403);
+  assert.equal(counts().created,0);
+  const result=await handler(privateRequest(JSON.stringify({medicineId:"medicine-1",question:"Review"})));
+  assert.equal(result.status,200);assert.equal(result.headers.get("cache-control"),"no-store, private");
+  assert.deepEqual(counts(),{created:1,closed:1});
+});
+test("private question handler denies revoked request admission before draft release",async()=>{
+  let checks=0;
+  const {handler,counts}=privateHandler({authorizeRequest:async()=>++checks<4});
+  const result=await handler(privateRequest(JSON.stringify({medicineId:"medicine-1",question:"Review"})));
+  assert.equal(result.status,403);assert.deepEqual(counts(),{created:1,closed:1});
+  assert.equal((await result.json()).error,"NOVA private request unavailable");
 });

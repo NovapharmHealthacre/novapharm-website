@@ -273,3 +273,13 @@ export function answerGovernedBedrockMedicineQuestion(options) {
   if (options?.authority?.mfaVerified !== true) return Promise.reject(blocked("nova_request_denied"));
   return answerWithProvider(options, "bedrock-candidate");
 }
+
+// Shared validation for an independently reviewed normalized read-model candidate.
+// This validates shape, content and rights dates; it does not confer authority.
+export function validateNovaNormalizedEvidencePair({row,grant,workspaceId,medicineId,now}={}) {
+  try {
+    return typeof workspaceId==="string"&&WORKSPACE.test(workspaceId)&&
+      typeof medicineId==="string"&&ID.test(medicineId)&&Number.isSafeInteger(now)&&now>=0&&
+      Boolean(validEvidence(row,workspaceId,medicineId)&&validRight(grant,row,workspaceId,now));
+  } catch { return false; }
+}
