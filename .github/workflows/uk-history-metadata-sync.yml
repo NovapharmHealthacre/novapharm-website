@@ -7,6 +7,8 @@ on:
       - 'packages/medicines-intelligence/src/resource-discovery.ts'
       - 'scripts/test-uk-historical-source-inventory.mjs'
       - 'src/core/uk-history-review-checkpoint.mjs'
+      - 'src/core/uk-history-checkpoint-reader.mjs'
+      - 'scripts/test-uk-history-checkpoint-reader.mjs'
       - 'scripts/test-uk-history-review-checkpoint.mjs'
       - 'src/core/uk-existing-archive-reuse-review.mjs'
       - 'scripts/test-uk-existing-archive-reuse-review.mjs'
@@ -35,7 +37,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
-      - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs scripts/test-uk-infrastructure-policy.mjs scripts/test-uk-history-review-checkpoint.mjs scripts/test-uk-existing-archive-reuse-review.mjs
+      - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs scripts/test-uk-infrastructure-policy.mjs scripts/test-uk-history-review-checkpoint.mjs scripts/test-uk-existing-archive-reuse-review.mjs scripts/test-uk-history-checkpoint-reader.mjs
   metadata-only:
     if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true')
     needs: offline-contract
