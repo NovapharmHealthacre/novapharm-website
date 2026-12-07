@@ -137,12 +137,33 @@ on:
         type: boolean
         required: false
         default: false
+      original_design:
+        description: Publish only independently accepted original V10/V13 canonical overlay
+        type: boolean
+        required: false
+        default: false
+      original_design_sole_owner:
+        description: Explicit scoped sole-owner governance (authenticated owner, complete rights dossier, exact-main CI)
+        type: boolean
+        required: false
+        default: false
+      original_design_approval_pr:
+        description: Merged exact-main PR carrying the selected authorization
+        type: string
+        required: false
+      original_design_digest:
+        description: Exact 64-character approved production-shaped receipt digest
+        type: string
+        required: false
 
 permissions:
   contents: read
   pages: write
   id-token: write
   deployments: read
+  pull-requests: read
+  issues: read
+  actions: read
 
 # Builds may be queued from a reviewed ancestor, but production publication
 # requires exact current main and forward ancestry from the last live release.
@@ -173,6 +194,11 @@ jobs:
         env:
           RELEASE_EVENT: ${{ github.event_name }}
           BRANDING_ONLY_REQUESTED: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
@@ -180,7 +206,16 @@ jobs:
           # Never let a branding-only dispatch inherit a broader customer release.
           # This branch must pass the separate exact-SHA, pinned-Contact, denied-
           # customer-permissions contract even if general customer signoff changes.
-          if [ "$BRANDING_ONLY_REQUESTED" = "true" ]; then
+          if [ "${ORIGINAL_DESIGN:-false}" = "true" ]; then
+            if [ "$RELEASE_EVENT" = "workflow_dispatch" ] && [ "$BRANDING_ONLY_REQUESTED" = "true" ] && \
+                 BRANDING_ONLY=true node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"; then
+              echo "hold=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "hold=true" >> "$GITHUB_OUTPUT"
+              echo "::error::Original design exact-artifact authorization is absent or invalid."
+              exit 1
+            fi
+          elif [ "$BRANDING_ONLY_REQUESTED" = "true" ]; then
             if [ "$RELEASE_EVENT" = "workflow_dispatch" ] && \
                  BRANDING_ONLY=true node scripts/verify-public-branding-only-release.mjs; then
               echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -533,6 +568,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       bundle_css_sha256: ${{ steps.public_css.outputs.bundle_css_sha256 }}
+      original_design_receipt: ${{ steps.original_design.outputs.receipt }}
     steps:
       - name: Checkout exactly approved main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -801,11 +837,36 @@ jobs:
           ! grep -Fq 'This public information release does not collect or transmit enquiry details' _site/contact/index.html
           grep -Fq 'This public website never asks for a portal username, password or confidential company record' _site/portal/index.html
           ! grep -Fq 'type="password"' _site/portal/index.html
+      - name: Promote the independently approved original canonical pages inside the verified artifact
+        id: original_design
+        if: inputs.original_design == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
+        run: |
+          set -euo pipefail
+          node scripts/verify-original-design-oncology-unchanged.mjs _site
+          receipt_dir="$(mktemp -d)"
+          ORIGINAL_DESIGN_RECEIPT_PATH="$receipt_dir/receipt.json" node scripts/prepare-original-v10-v13-release.mjs --publish _site "$EXPECTED_SHA"
+          node scripts/lib/original-v10-v13-production-contract.mjs --artifact _site "$EXPECTED_SHA"
+          printf 'receipt=%s\n' "$(cat "$receipt_dir/receipt.json")" >> "$GITHUB_OUTPUT"
+          rm -rf "$receipt_dir"
       - name: Require complete sitewide design before any public artifact is uploaded
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           node scripts/verify-sitewide-published-design.mjs --artifact _site "$(git rev-parse HEAD)"
       - name: Bind staged shared stylesheet to deployment receipt
         id: public_css
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           distribution_logo="assets/brand/novapharm-distribution-logo.svg"
@@ -820,6 +881,7 @@ jobs:
           bundle_css_sha256="${bundle_css_sha256%% *}"
           [[ "$bundle_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
           for page in index.html capabilities/index.html oncology/index.html products/index.html; do
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$page" = index.html ]; then continue; fi
             test -s "_site/$page"
             grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "_site/$page"
           done
@@ -876,6 +938,30 @@ jobs:
           current_main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
           [[ "$current_main" =~ ^[0-9a-f]{40}$ ]] || exit 1
           test "$current_main" = "$EXPECTED_SHA" || { echo '::error::Main advanced after verification; discard stale artifact and rebuild latest main.'; exit 1; }
+      - name: Recheck scoped authorization and prevent rollback to old canonical designs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
+        run: |
+          set -euo pipefail
+          if [ "${ORIGINAL_DESIGN:-false}" = true ]; then
+            node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
+          else
+            for route in "" "technology/"; do
+              live="$(curl --fail --silent --show-error --max-time 20 -H 'Cache-Control: no-cache, no-store' "https://novapharmhealthcare.com/${route}?rollback-guard=$EXPECTED_SHA")"
+              if grep -Fq 'data-original-design-release=' <<< "$live"; then
+                echo "::error::Original design is already canonical; a legacy artifact cannot replace it."
+                exit 1
+              fi
+            done
+          fi
       - name: Publish verified Pages artifact
         id: ship
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
@@ -887,7 +973,15 @@ jobs:
       - name: Verify all public design routes at exact deployed SHA
         env:
           EXPECTED_SITEWIDE_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: node scripts/verify-sitewide-published-design.mjs
+      - name: Verify exact published original canonical HTML and delivery bytes
+        if: inputs.original_design == true
+        env:
+          ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: node scripts/lib/original-v10-v13-production-contract.mjs --live "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
       - name: Verify 19 live Product Offers and Google Shopping TSV
         env:
           GITHUB_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
@@ -1182,6 +1276,7 @@ jobs:
           exit 1
 
       - name: Verify approved morning Earth homepage image on the live domain
+        if: inputs.original_design != true
         run: |
           set -euo pipefail
           for attempt in $(seq 1 18); do
@@ -1302,6 +1397,7 @@ jobs:
       - name: Verify supplied official logo and secure header on four live pages
         env:
           EXPECTED_BUNDLE_CSS_SHA256: ${{ needs.build-and-verify.outputs.bundle_css_sha256 }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           bundle_css_sha256="$EXPECTED_BUNDLE_CSS_SHA256"
@@ -1310,6 +1406,7 @@ jobs:
           for attempt in $(seq 1 18); do
             verified=true
             for route in home capabilities oncology products; do
+              if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
               target="/tmp/owner-final-${route}.html"
               url="https://novapharmhealthcare.com/${path}?owner-final-${GITHUB_SHA}-${attempt}-$(date +%s)"
@@ -1375,12 +1472,20 @@ jobs:
           exit 1
 
       - name: Independently verify every approved consumer product and commerce sitemap
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: |
           set -euo pipefail
           node --test scripts/test-verified-commerce-sitemap.mjs
+          node --test scripts/test-original-v10-v13-production-contract.mjs
           node scripts/verify-restored-commerce-392-live.mjs
 
       - name: Verify live Global Distribution, Market Access and Markets pages
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           distribution_css_sha256="$(sha256sum assets/css/global-distribution-editorial.css)"
@@ -1431,6 +1536,7 @@ jobs:
           # Prove Distribution exists in the actual visible primary navigation on
           # both the homepage and all three commercial routes (not only footers).
           for route in home distribution market-access markets; do
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
             verified=false
             for attempt in $(seq 1 18); do
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
@@ -1456,6 +1562,7 @@ jobs:
       - name: Verify live official Intelligence research with AWS contact preserved
         env:
           LIVE_ORIGIN: https://novapharmhealthcare.com
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1486,7 +1593,7 @@ jobs:
           grep -Fq 'US regulatory and trial searches send the medicine term' /tmp/npi-live-technology.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' /tmp/npi-live-intelligence.js
           grep -Fq 'data-live-b2b-enquiry-form' /tmp/npi-live-contact.html
-          node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"
+          if [ "${ORIGINAL_DESIGN:-false}" != true ]; then node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"; fi
           echo 'Live Intelligence official research and existing AWS-backed contact verified.'
       - name: Verify exact published brand/source receipts and retained managed Contact
         env:

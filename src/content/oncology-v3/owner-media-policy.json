@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "scope": "oncology-v3-public-editorial-media",
+  "enabled": true,
+  "owner": "NovapharmHealthacre",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiWPFj70andBs6oCyZ/XN4O7oBhBDCuRy1ZXHPE82/S4=\n-----END PUBLIC KEY-----\n",
+  "note": "Owner-scoped editorial media only. GitHub admin checked by local provisioning script; reviewed merge required. No science, other-rights or production approval inferred."
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "original-v10-v13-owner-media-v1",
+  "reviewOnly": true,
+  "remoteByteEquivalenceEstablished": false,
+  "independentRightsApproved": false,
+  "records": [
+    {
+      "url": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=2800&q=90",
+      "path": "src/content/original-v10-v13-owner-media/clinical-hero.jpg",
+      "sha256": "d642f06deaa5efc21ac2bc7a0c0c597bc4e78c04bf590fdbddee4307b27a6d0c",
+      "bytes": 319958,
+      "width": 2048,
+      "height": 1365,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=2200&q=85",
+      "path": "src/content/original-v10-v13-owner-media/healthcare.jpg",
+      "sha256": "d7874b38e5c1ee464026b611f461c34620969d870ba21ce39d1096700078c453",
+      "bytes": 401275,
+      "width": 2048,
+      "height": 1365,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fit=crop&fm=jpg&w=2400&q=85",
+      "path": "src/content/original-v10-v13-owner-media/port.jpg",
+      "sha256": "6713e85ec7fb0c3fad80b8e3bb27f46d8d30dc2cf3ef5874ac57179561192176",
+      "bytes": 1004520,
+      "width": 2048,
+      "height": 1610,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=2400&q=85",
+      "path": "src/content/original-v10-v13-owner-media/laboratory.jpg",
+      "sha256": "a24a270b4fa58a41e754ad8f98e290396df88f9291e0e21ac0abfec02aa5861b",
+      "bytes": 323263,
+      "width": 2048,
+      "height": 1367,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1721355007794-16b3591c8d8d?auto=format&fm=jpg&w=1800&q=85",
+      "path": "src/content/original-v10-v13-owner-media/laboratory.jpg",
+      "sha256": "a24a270b4fa58a41e754ad8f98e290396df88f9291e0e21ac0abfec02aa5861b",
+      "bytes": 323263,
+      "width": 2048,
+      "height": 1367,
+      "reusedRendition": true
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fm=jpg&w=1800&q=85",
+      "path": "src/content/original-v10-v13-owner-media/healthcare-editorial.jpg",
+      "sha256": "f0478456bc253c1c9313faa36a011075327c253f94b56e26f2dc32df0aa4d614",
+      "bytes": 273474,
+      "width": 1800,
+      "height": 1200,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1759272840712-c7e5ea852367?auto=format&fm=jpg&w=1800&q=85",
+      "path": "src/content/original-v10-v13-owner-media/port-editorial.jpg",
+      "sha256": "0dcf568859c09aac8099654b911c9b2259d49f28b586f0049c396323d97823b4",
+      "bytes": 679205,
+      "width": 1800,
+      "height": 1415,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dilution_Refrigerator_%2839016294284%29.jpg/960px-Dilution_Refrigerator_%2839016294284%29.jpg",
+      "path": "src/content/original-v10-v13-owner-media/quantum-refrigerator.jpg",
+      "sha256": "df94eccf7fd90c1ee88ad09325158a92c6c1250828b27ae73425064f8da0d670",
+      "bytes": 396281,
+      "width": 960,
+      "height": 1280,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/HeLa-II.jpg/1280px-HeLa-II.jpg",
+      "path": "src/content/original-v10-v13-owner-media/hela.jpg",
+      "sha256": "6d9bf04597b7576bddd226a0a1592b123c7c1f0c92092418b40e6781e5c11f20",
+      "bytes": 636622,
+      "width": 1280,
+      "height": 960,
+      "reusedRendition": false
+    },
+    {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?crop=faces%2Cfocalpoint&fit=clip&h=1800&w=1040",
+      "path": "src/content/original-v10-v13-owner-media/pillars.png",
+      "sha256": "3fd3d48657fe4b451ad627dfac09f76a6aa55170e9aa9afb11da15e0b1a93f07",
+      "bytes": 4601523,
+      "width": 1039,
+      "height": 1800,
+      "reusedRendition": false
+    }
+  ]
+}

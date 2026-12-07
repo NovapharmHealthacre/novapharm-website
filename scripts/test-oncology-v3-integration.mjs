@@ -1,3 +1,6 @@
+import "./test-oncology-v3-scoped-release.mjs";
+import "./test-oncology-v100-replacements.mjs";
+import "./test-oncology-v3-owner-media.mjs";
 import assert from "node:assert/strict";
 import {writeFileSync,mkdirSync} from "node:fs";
 import {Script} from "node:vm";
@@ -12,6 +15,15 @@ assert.equal((candidate.body.match(/<button\b[^>]*data-tab=/g)||[]).length,4);
 assert.doesNotMatch(candidate.body,/\s(?:src|data-fallback)="https?:\/\/|\sstyle="|<script\b/i);
 assert.match(candidate.body,/novapharm-intelligence-logo-reverse.svg/);
 assert.match(candidate.body,/id="scope-boundary"/);
+// Preserve published legacy fragments and the archived top target in both renderers.
+const ids=[...candidate.body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+for(const id of ["top","oncology-focus","scope-boundary","approach","evidence","programmes","governance","oncology-faqs","oncology-enquiry","continuity-architecture","product-readiness","formulation-navigator"])assert.equal(ids.filter(value=>value===id).length,1,"Missing or duplicate migration target: "+id);
+assert.equal(new Set(ids).size,ids.length,"Duplicate candidate IDs");
+for(const [,target] of candidate.body.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(target),"Unresolved candidate fragment: "+target);
+assert.match(candidate.body,/href="\/contact\/\?enquiry=Oncology%20%26%20specialist%20medicines"/);
+assert.ok(candidate.js.includes("['Stomach',4.7]"));
+assert.ok(!candidate.js.includes("['Stomach',4.8]"));
+assert.ok(candidate.js.includes("https://doi.org/10.3322/caac.70090"));
 new Script(candidate.js);
 mkdirSync("artifacts/oncology-v3",{recursive:true});
 writeFileSync("artifacts/oncology-v3/integrated.html",'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oncology V3 integration candidate</title><link rel="stylesheet" href="integrated.css"></head><body><main class="npoc-v3">'+candidate.body+'</main><script src="integrated.js"></script></body></html>');

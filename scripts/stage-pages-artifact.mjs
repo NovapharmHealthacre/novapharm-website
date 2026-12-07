@@ -17,9 +17,14 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+
+import { oncologyReviewMediaExclusions } from "./lib/oncology-review-media-exclusions.mjs";
 
 const root = resolve(process.cwd());
 const output = resolve(process.argv[2] || "_site");
+const originalDesignReview = process.argv.includes("--original-design-review");
+if (originalDesignReview && !output.startsWith(resolve(tmpdir()) + "/")) throw new Error("Original-design review is temporary and nonpublishable");
 
 const allowedTopLevelDirectories = new Set([
   ".well-known",
@@ -147,6 +152,11 @@ const forbiddenPublicMarkers = [
   "data-enterprise-module"
 ];
 
+const oncologyReviewPaths = oncologyReviewMediaExclusions(
+  JSON.parse(readFileSync(join(root, "src/content/oncology-v3/media-register.json"), "utf8")),
+  readdirSync(join(root, "assets/media/oncology"))
+);
+
 function copyDirectory(source, destination) {
   cpSync(source, destination, {
     recursive: true,
@@ -155,7 +165,8 @@ function copyDirectory(source, destination) {
     force: true,
     filter(path) {
       const name = basename(path);
-      return name !== ".DS_Store" && name !== "Thumbs.db";
+      const publicPath = relative(root, path).replaceAll("\\", "/");
+      return name !== ".DS_Store" && name !== "Thumbs.db" && !oncologyReviewPaths.has(publicPath);
     }
   });
 }
@@ -378,17 +389,16 @@ for (const approvedMarker of [
   "/assets/media/home/earth-reference-1400.jpg",
   '<h1 id="home-title">Medicine. Beyond borders.</h1>',
   'class="npx-hero npd-apple-hero nph-earth-hero"',
-  "/assets/css/approved-home-intelligence.css",
-  "Better access begins with better decisions.",
-  "Specialist medicines.",
-  "Thoughtfully selected.",
-  "Understand the medicine.",
-  "Built for trust."
+  "/assets/css/approved-home-intelligence.css"
 ]) {
   if (!restoredHomeHtml.includes(approvedMarker)) {
     throw new Error("Refusing pre-restoration corporate homepage publishing: " + approvedMarker);
   }
 }
+// Check exact, ordered candidate headings for both staged routes against
+// the byte-pinned owner-approved design; stale copy fragments cannot certify them.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
 const reviewedGtinRegister = JSON.parse(readFileSync(join(root, "assets/data/nutraxin-gtin-uk.json"), "utf8"));
 if (!Array.isArray(reviewedGtinRegister.products) || reviewedGtinRegister.products.length !== 19) {
   throw new Error("Reviewed Nutraxin GTIN register must contain exactly 19 products");
@@ -487,6 +497,13 @@ if (cname !== "novapharmhealthcare.com") {
 // Promote only the staged public copy, after the legacy generator has passed its existing checks.
 const { promoteIntelligenceV7 } = await import("./promote-intelligence-v7.mjs");
 promoteIntelligenceV7(output, execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim());
+ // Confirm the actual staged canonical and retained routes contain the original
+ // six synthetic interactions; heading-only parity must not hide their loss.
+ for(const [file,rootMarker,expected] of [["index.html","data-v10-labs",["allocation","interval","evidence"]],["technology/index.html","data-v13-labs",["inventory","models","quality"]],["technology/legacy/index.html","data-v13-labs",["inventory","models","quality"]]]){
+  const html=readFileSync(join(output,file),"utf8");
+  if(!html.includes(rootMarker)||!html.includes("/assets/js/approved-intelligence-scope.js")||expected.some(id=>html.split('data-lab="'+id+'"').length!==2))throw Error("Missing staged PANDORA interaction: "+file);
+ }
+
 const { validatePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 const rtlValidation = validatePublicRtlArtifacts(output);
 console.log("Validated RTL bootstrap on " + rtlValidation.valid + " staged public HTML pages.");
@@ -524,7 +541,23 @@ const chatGptStatus = stageChatGptFeed(root, output);
 console.log("ChatGPT UK discovery feed:", chatGptStatus.published
   ? chatGptStatus.rows + " verified retail product(s)" : "withheld — no verified eligible offers");
 
-const stagedFiles = walk(output);
+// Exact owner review masters are retained outside the public allowlist.
+ // The physical delivery ceiling still applies to all original-design raster derivatives.
+ if (existsSync(join(output, "src", "content", "original-v10-v13-owner-media"))) {
+   throw new Error("Nonpublic original design source masters entered the Pages artifact");
+ }
+ const originalDesignDelivery = join(output, "assets", "original-design");
+ if (existsSync(originalDesignDelivery)) {
+   for (const file of walk(originalDesignDelivery)) {
+     if ((relative(originalDesignDelivery, file).replaceAll("\\", "/").startsWith("photos/") || /\.(?:avif|jpe?g|png|webp)$/i.test(file)) && statSync(file).size > 800_000) {
+       throw new Error("Original design public delivery image exceeds 800 KB: " + relative(output, file));
+     }
+   }
+ }
+ for (const file of oncologyReviewPaths) {
+   if (existsSync(join(output, file))) throw new Error("Review-only Oncology photo entered the Pages artifact");
+ }
+ const stagedFiles = walk(output);
 if (!stagedFiles.length) throw new Error("Pages artifact contains no files.");
 
 for (const file of stagedFiles) {
@@ -578,6 +611,16 @@ if (!quantumCandidate.includes('name="robots" content="noindex, nofollow"') ||
     (quantumCandidate.match(/<meta name="novapharm-source-sha" content="([0-9a-f]{40})">/g) ?? []).length !== 1 ||
     !quantumCandidate.includes('<meta name="novapharm-source-sha" content="' + releaseSha + '">')) {
   throw new Error("Quantum public candidate provenance mismatch");
+}
+
+// Verify the final canonical pages after V7 promotion and every later rewrite.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
+
+if (originalDesignReview) {
+  const { composeOriginalDesignStagingReview } = await import("./compose-original-v10-v13-staging-review.mjs");
+  const review = await composeOriginalDesignStagingReview(output, releaseSha);
+  console.log("Original-design staging review only:", JSON.stringify(review));
 }
 
 const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);

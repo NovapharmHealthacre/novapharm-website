@@ -5,8 +5,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
-import { type Browser, type BrowserContext, type BrowserType, chromium, type Page, webkit } from "playwright";
-import { runViewportBatches, viewportConcurrency } from "./viewport-batches";
+import { type Browser, type BrowserContext, type BrowserType, type ConsoleMessage, chromium, type Page, type Response, webkit } from "playwright";
+import { createOperationProfile, verifyNavigationSnapshot } from "./browser-operation-profile";
+import { canReuseModulePage, pageReuseMode, runModulePageSequence } from "./browser-page-lifecycle";
+import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 type StoredBrowserState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type AcceptanceViewport = Readonly<{ name: string; width: number; height: number }>;
@@ -64,6 +66,7 @@ if ((statSync(credentialPath).mode & 0o077) !== 0) throw new Error("Synthetic po
 
 let portalProcess: ChildProcess | undefined;
 let portalOutput = "";
+const operationProfile = createOperationProfile();
 let screenshots = 0;
 let axeRuns = 0;
 const findings: Finding[] = [];
@@ -207,7 +210,7 @@ async function capture(page: Page, engine: string, viewport: string, name: strin
   // matrix. Keep exact screenshot coverage and fail if a bounded retry fails.
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      await page.screenshot({ path: screenshotPath, animations: "disabled", fullPage });
+      await operationProfile.measure("screenshot", () => page.screenshot({ path: screenshotPath, animations: "disabled", fullPage }));
       screenshots += 1;
       return;
     } catch (error) {
@@ -232,7 +235,7 @@ function axeDetail(violation: Readonly<{ help: string; nodes: readonly Readonly<
 }
 
 async function inspectLayout(page: Page, label: string): Promise<void> {
-  const layout = await page.evaluate(() => {
+  const layout = await operationProfile.measure("layout", () => page.evaluate(() => {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
     probe.style.backgroundColor = "var(--np-color-canvas, rgb(1, 2, 3))";
@@ -268,7 +271,7 @@ async function inspectLayout(page: Page, label: string): Promise<void> {
       document.body.innerText.includes("Secure portal backend is not active on this static host yet") ||
       document.body.innerText.includes("Internal Server Error"),
     });
-  });
+  }));
   visualEvidence.push({label, fontFamily:layout.fontFamily, canvas:layout.canvas, ink:layout.ink, reducedMotion:layout.reducedMotion, images:layout.images, missingAlt:layout.missingAlt});
   assert.equal(layout.canvas, "rgb(255, 255, 255)", `${label}: approved canvas colour`);
   assert.equal(layout.ink, "rgb(11, 11, 14)", `${label}: approved ink colour`);
@@ -292,7 +295,7 @@ async function captureInteractionState(
 ): Promise<void> {
   await inspectLayout(page, `${engine} ${viewport.name} ${name}`);
   await capture(page, engine, viewport.name, name, true);
-  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
   axeRuns += 1;
   for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
     findings.push({ engine, viewport: viewport.name, route: page.url(), type: `axe:${violation.id}`, detail: axeDetail(violation) });
@@ -300,22 +303,25 @@ async function captureInteractionState(
 }
 
 async function inspectModule(
-  context: BrowserContext,
+  page: Page,
   engine: string,
   viewport: (typeof viewports)[number],
   module: PortalModule,
 ): Promise<void> {
-  const page = await context.newPage();
   const consoleErrors: string[] = [];
   const failedResources: string[] = [];
-  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
-  page.on("pageerror", (error) => consoleErrors.push(error.message));
-  page.on("response", (response) => {
+  const onConsole = (message: ConsoleMessage) => { if (message.type() === "error") consoleErrors.push(message.text()); };
+  const onError = (error: Error) => consoleErrors.push(error.message);
+  const onResponse = (response: Response) => {
     if (response.status() >= 400 && !response.request().isNavigationRequest()) failedResources.push(`${response.status()} ${response.url()}`);
-  });
+  };
+  page.on("console", onConsole);
+  page.on("pageerror", onError);
+  page.on("response", onResponse);
   try {
-    const response = await page.goto(`${portalOrigin}${module.route}`, { waitUntil: "domcontentloaded", timeout: 30_000 });
+    const response = await operationProfile.measure("navigation", () => page.goto(`${portalOrigin}${module.route}`, { waitUntil: "domcontentloaded", timeout: 30_000 }));
     assert.equal(response?.status(), 200, `${engine} ${module.route}: navigation failed`);
+    assert.equal(page.url(), new URL(module.route, portalOrigin).href, `${engine} ${module.route}: unexpected document URL`);
     assert.match(response?.headers()["content-security-policy"] ?? "", /frame-ancestors 'none'/);
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
     // Retain the original strict visibility gate; report the failing scope without
@@ -335,9 +341,14 @@ async function inspectModule(
       await page.locator(".icon-command:not(:disabled)").waitFor({ state: "visible", timeout: 20_000 });
     }
     const expectedHeading = module.code === "executive.nhs-data" ? "Search a medicine" : module.code === "customer.dashboard" ? "Everything for your NovaPharm business." : module.code === "employee.dashboard" ? "One network. Clear decisions." : module.code === "employee.orders" ? "Telesales, without friction." : module.title;
-    assert.equal(await page.locator("h1").textContent(), expectedHeading);
-    assert.equal(await page.locator(".workflow-status").textContent(), "");
-    assert.match(await page.locator('meta[name="robots"]').getAttribute("content") ?? "", /noindex/);
+    const [heading, workflowStatus, robots] = await Promise.all([
+      page.locator("h1").textContent(),
+      page.locator(".workflow-status").textContent(),
+      page.locator('meta[name="robots"]').getAttribute("content"),
+    ]);
+    assert.equal(heading, expectedHeading);
+    assert.equal(workflowStatus, "");
+    assert.match(robots ?? "", /noindex/);
     if (module.code === "executive.nhs-data") {
       assert.equal(await page.locator('img[alt="PharmaScope"]').count(), 1);
       assert.match(await page.locator('img[alt="PharmaScope"]').getAttribute("src") ?? "", /pharmascope-logo-reverse\.svg/);
@@ -372,13 +383,14 @@ async function inspectModule(
         assert.equal(await related.count(), 1, `${module.code}: related tasks missing`);
         assert.ok(await related.locator("a").count() >= 2, `${module.code}: missing related destinations`);
       }
-      for (const code of ["customer.dashboard", "customer.products", "customer.orders", "customer.documents", "customer.account", "customer.support"]) {
+      const destinations = ["customer.dashboard", "customer.products", "customer.orders", "customer.documents", "customer.account", "customer.support"].map((code) => {
         const entry = visiblePortalModules.find((candidate) => candidate.code === code);
         assert.ok(entry, `Missing canonical destination ${code}`);
-        const link = primary.locator(`a[href="${entry.route}"]`);
-        assert.equal(await link.count(), 1, `${module.code}: missing ${code}`);
-        assert.equal(await link.getAttribute("aria-current"), module.code === code ? "page" : null);
-      }
+        return { route: entry.route, current: module.code === code ? "page" : null };
+      });
+      const links = await operationProfile.measure("customer-navigation", () => primary.locator("a").evaluateAll((anchors) =>
+        anchors.map((anchor) => ({ href: anchor.getAttribute("href"), current: anchor.getAttribute("aria-current") }))));
+      verifyNavigationSnapshot(links, destinations, module.code);
     }
     // Authenticated account/help routes must allow the optional first-run
     // guidance to be replayed without granting a new role or loading records.
@@ -430,14 +442,19 @@ async function inspectModule(
     const keyViewport = viewport.name === "desktop-1440" || viewport.name === "mobile-390";
     await capture(page, engine, viewport.name, module.code, keyViewport);
     if (keyViewport) {
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
       axeRuns += 1;
       for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
         findings.push({ engine, viewport: viewport.name, route: module.route, type: `axe:${violation.id}`, detail: axeDetail(violation) });
       }
     }
+    // Also observe late resource/console failures during screenshot and Axe.
+    assert.deepEqual(failedResources, [], `${engine} ${module.route}: failed subresources after evidence capture`);
+    assert.deepEqual(consoleErrors, [], `${engine} ${module.route}: console errors after evidence capture`);
   } finally {
-    await page.close();
+    page.off("console", onConsole);
+    page.off("pageerror", onError);
+    page.off("response", onResponse);
   }
 }
 
@@ -450,9 +467,9 @@ async function inspectSystemPage(
   expectedH1: string,
   name: string,
 ): Promise<void> {
-  const page = await context.newPage();
+  const page = await operationProfile.measure("page-open", () => context.newPage());
   try {
-    const response = await page.goto(`${portalOrigin}${route}`, { waitUntil: "domcontentloaded" });
+    const response = await operationProfile.measure("navigation", () => page.goto(`${portalOrigin}${route}`, { waitUntil: "domcontentloaded" }));
     assert.equal(response?.status(), expectedStatus);
     await page.getByRole("heading", { level: 1, name: expectedH1 }).waitFor();
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
@@ -460,14 +477,14 @@ async function inspectSystemPage(
     const keyViewport = viewport.name === "desktop-1440" || viewport.name === "mobile-390";
     await capture(page, engine, viewport.name, name, keyViewport);
     if (keyViewport) {
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
       axeRuns += 1;
       for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
         findings.push({ engine, viewport: viewport.name, route, type: `axe:${violation.id}`, detail: axeDetail(violation) });
       }
     }
   } finally {
-    await page.close();
+    await operationProfile.measure("page-close", () => page.close());
   }
 }
 
@@ -922,14 +939,15 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
   const states = new Map<PortalArea, StoredBrowserState>();
   const browser = await browserType.launch({ headless: true });
   try {
-    await verifyAuthenticationBoundaries(browser, engine);
-    for (const area of areas) states.set(area, await login(browser, area));
+    await operationProfile.measure("authentication", () => verifyAuthenticationBoundaries(browser, engine));
+    for (const area of areas) states.set(area, await operationProfile.measure("authentication", () => login(browser, area)));
 
     // Ordinary viewports use isolated browser contexts with at most two in flight.
     // Keep keyboard-focus and Axe evidence viewports serial, and interactions
     // strictly after all matrix work. Local runs retain the serial default.
     const concurrency = viewportConcurrency(process.env);
-    console.log(`${engine}: viewport matrix concurrency ${concurrency}`);
+    const scheduling = viewportScheduling(process.env);
+    console.log(`${engine}: viewport matrix concurrency ${concurrency}, scheduler ${scheduling}, page reuse ${pageReuseMode(process.env)}`);
     await runViewportBatches(interactionOnly ? [] : viewports, concurrency,
       (viewport) => viewport.name === "desktop-1440" || viewport.name === "mobile-390",
       async (viewport) => {
@@ -944,9 +962,16 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
       for (const area of areas) {
         const context = await browser.newContext(contextOptions(viewport, states.get(area)));
         try {
-          for (const module of visiblePortalModules.filter((entry) => entry.area === area)) {
-            await inspectModule(context, engine, viewport, module);
-          }
+          const modules = visiblePortalModules.filter((entry) => entry.area === area);
+          const reuseMode = pageReuseMode(process.env);
+          await runModulePageSequence(modules, {
+            eligible: (module) => canReuseModulePage(reuseMode, engine, viewport.name, area, module),
+            open: () => operationProfile.measure("page-open", () => context.newPage()),
+            inspect: (page, module) => inspectModule(page, engine, viewport, module),
+            clean: async (page) => !page.isClosed() && context.pages().length === 1 &&
+              await page.evaluate(() => sessionStorage.length === 0 && window.name === "" && window.opener === null),
+            close: (page) => operationProfile.measure("page-close", () => page.close()),
+          });
           if (area === "customer") {
             await inspectSystemPage(context, engine, viewport, "/portal/change-password/", 200, "Replace your temporary password", "password-change");
           }
@@ -958,7 +983,7 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
         }
       }
       console.log(`${engine}: completed ${viewport.name} in ${Math.round(performance.now() - viewportStartedAt)} ms`);
-    });
+    }, scheduling);
   } finally {
     await browser.close();
   }
@@ -969,7 +994,7 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
   const interactionStartedAt = performance.now();
   const interactionBrowser = await browserType.launch({ headless: true });
   try {
-    await verifyInteractions(interactionBrowser, engine, states);
+    await operationProfile.measure("interactions", () => verifyInteractions(interactionBrowser, engine, states));
     console.log(`${engine}: completed all authenticated interaction assertions in ${Math.round(performance.now() - interactionStartedAt)} ms`);
   } finally {
     await interactionBrowser.close();
@@ -997,6 +1022,7 @@ try {
     screenshots,
     axeRuns,
     visualEvidence,
+    operationProfile: operationProfile.summary(),
     visualEvidenceScope: "Rendered synthetic module checks; not independent live deployment or human image approval",
     seriousOrCriticalAccessibilityFindings: findings,
     data: "synthetic and non-confidential only",
@@ -1011,6 +1037,7 @@ try {
   assert.deepEqual(findings, [], `Serious or critical accessibility findings:\n${JSON.stringify(findings, null, 2)}`);
   console.log(`Portal browser acceptance passed: ${screenshots} screenshots, ${axeRuns} Axe runs, ${portalModules.length} governed modules (${visiblePortalModules.length} visible), ${selectedEngines.length} engine(s).`);
 } finally {
+  console.log("Portal browser operation profile (aggregate milliseconds, overlapping operations are not wall time): " + JSON.stringify(operationProfile.summary()));
   if (portalProcess && portalProcess.exitCode === null) {
     portalProcess.kill("SIGTERM");
     await Promise.race([
