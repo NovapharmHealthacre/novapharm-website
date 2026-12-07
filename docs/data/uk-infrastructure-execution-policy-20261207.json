@@ -1,0 +1,364 @@
+{
+  "schema": "novapharm.uk.infrastructure.execution-policy.v1",
+  "priority": "UK-first",
+  "asOf": "2026-12-07",
+  "provenance": "Owner-approved UK Data Infrastructure V2.0 attachment and UK01–UK80 baseline",
+  "activation": false,
+  "awsMonthlyCeilingUSD": 30,
+  "existingBudgetConfigurationUSD": 10,
+  "schedules": [
+    {
+      "id": "S01",
+      "name": "MHRA safety alerts and recalls",
+      "intervalHours": 1,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S02",
+      "name": "Medicine shortages",
+      "intervalHours": 4,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S03",
+      "name": "NHS procurement tenders",
+      "intervalHours": 4,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S04",
+      "name": "Drug Tariff and concession prices",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S05",
+      "name": "NHSBSA prescribing and dispensing",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S06",
+      "name": "Secondary care medicines",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S07",
+      "name": "Scottish NHS datasets",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S08",
+      "name": "Welsh NHS datasets",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S09",
+      "name": "Northern Ireland NHS datasets",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S10",
+      "name": "NHS organisation directory",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S11",
+      "name": "Companies House",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S12",
+      "name": "dm+d terminology",
+      "intervalHours": 168,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S13",
+      "name": "BNF and SNOMED mapping",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S14",
+      "name": "NICE and SMC decisions",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S15",
+      "name": "Clinical trials",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S16",
+      "name": "ONS statistics",
+      "intervalHours": 24,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S17",
+      "name": "Historical dataset revision audit",
+      "intervalHours": 168,
+      "calendarCadence": null,
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    },
+    {
+      "id": "S18",
+      "name": "Complete historical coverage audit",
+      "intervalHours": null,
+      "calendarCadence": "calendar-month",
+      "enabled": false,
+      "sourceSpecificRateLimitReviewRequired": true
+    }
+  ],
+  "logicalSchemas": [
+    {
+      "name": "uk_medicines",
+      "purpose": "Medicine master records",
+      "provisioned": false
+    },
+    {
+      "name": "uk_prescribing",
+      "purpose": "Historical prescribing",
+      "provisioned": false
+    },
+    {
+      "name": "uk_dispensing",
+      "purpose": "Dispensing activity",
+      "provisioned": false
+    },
+    {
+      "name": "uk_secondary_care",
+      "purpose": "Hospital medicines",
+      "provisioned": false
+    },
+    {
+      "name": "uk_pricing",
+      "purpose": "Reimbursement and historical prices",
+      "provisioned": false
+    },
+    {
+      "name": "uk_regulatory",
+      "purpose": "MHRA licences and safety",
+      "provisioned": false
+    },
+    {
+      "name": "uk_institutions",
+      "purpose": "Hospitals, pharmacies and GP practices",
+      "provisioned": false
+    },
+    {
+      "name": "uk_procurement",
+      "purpose": "Tenders and contract awards",
+      "provisioned": false
+    },
+    {
+      "name": "uk_epidemiology",
+      "purpose": "Disease and population data",
+      "provisioned": false
+    },
+    {
+      "name": "uk_clinical_research",
+      "purpose": "Trials and research",
+      "provisioned": false
+    },
+    {
+      "name": "uk_supply_chain",
+      "purpose": "Shortages and suppliers",
+      "provisioned": false
+    },
+    {
+      "name": "uk_commercial",
+      "purpose": "Commercial market intelligence",
+      "provisioned": false
+    },
+    {
+      "name": "uk_source_registry",
+      "purpose": "Publisher and API catalogue",
+      "provisioned": false
+    },
+    {
+      "name": "uk_ingestion_history",
+      "purpose": "Synchronisation and audit history",
+      "provisioned": false
+    },
+    {
+      "name": "uk_data_versions",
+      "purpose": "Historical revisions and rollback",
+      "provisioned": false
+    }
+  ],
+  "executionPhases": [
+    {
+      "id": "01",
+      "name": "Complete UK source register",
+      "productionAccepted": false
+    },
+    {
+      "id": "02",
+      "name": "Historical API discovery",
+      "productionAccepted": false
+    },
+    {
+      "id": "03",
+      "name": "Complete period-by-period inventory",
+      "productionAccepted": false
+    },
+    {
+      "id": "04",
+      "name": "Historical gap detection",
+      "productionAccepted": false
+    },
+    {
+      "id": "05",
+      "name": "Independent source rights",
+      "productionAccepted": false
+    },
+    {
+      "id": "06",
+      "name": "Full historical archive acquisition",
+      "productionAccepted": false
+    },
+    {
+      "id": "07",
+      "name": "Python extraction and transformation",
+      "productionAccepted": false
+    },
+    {
+      "id": "08",
+      "name": "SQL and Parquet historical storage",
+      "productionAccepted": false
+    },
+    {
+      "id": "09",
+      "name": "MongoDB Atlas migration",
+      "productionAccepted": false
+    },
+    {
+      "id": "10",
+      "name": "Automatic incremental ingestion",
+      "productionAccepted": false
+    },
+    {
+      "id": "11",
+      "name": "Automatic correction and revision processing",
+      "productionAccepted": false
+    },
+    {
+      "id": "12",
+      "name": "AWS scheduling",
+      "productionAccepted": false
+    },
+    {
+      "id": "13",
+      "name": "Unified authenticated API",
+      "productionAccepted": false
+    },
+    {
+      "id": "14",
+      "name": "Web application integration",
+      "productionAccepted": false
+    },
+    {
+      "id": "15",
+      "name": "iOS application integration",
+      "productionAccepted": false
+    },
+    {
+      "id": "16",
+      "name": "Android application integration",
+      "productionAccepted": false
+    },
+    {
+      "id": "17",
+      "name": "NOVA AI evidence retrieval",
+      "productionAccepted": false
+    },
+    {
+      "id": "18",
+      "name": "Historical statistical analysis",
+      "productionAccepted": false
+    },
+    {
+      "id": "19",
+      "name": "Predictive pharmaceutical intelligence",
+      "productionAccepted": false
+    },
+    {
+      "id": "20",
+      "name": "UK production acceptance",
+      "productionAccepted": false
+    }
+  ],
+  "historicalAcceptance": {
+    "denominator": "all publisher-confirmed required available reporting periods",
+    "numerator": "periods with every required partition independently accepted and retrievable through authenticated application",
+    "unknownDenominator": "coverage-not-verifiable",
+    "missingIsZero": false,
+    "retainSupersededVersions": true,
+    "doNotSumOverlappingSeries": true,
+    "automaticPublicationRequiresIndependentRightsAndQuality": true,
+    "applicationClients": [
+      "web",
+      "ios",
+      "android",
+      "nova",
+      "medicines-terminal",
+      "distribution"
+    ]
+  },
+  "protectedPullRequests": [
+    1467,
+    495
+  ],
+  "relatedPullRequests": [
+    1636,
+    1638,
+    1030,
+    1059,
+    1111,
+    1274,
+    1632
+  ]
+}
