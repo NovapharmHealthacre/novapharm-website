@@ -4,7 +4,7 @@ Advances #1027, #1034, #1082 and #454. Complements #1030, #1059, #1111 and #1274
 
 ## Scope and historical boundary
 
-The owner baseline is UK01–UK80 (55 P0, 24 P1, 1 P2) in 12 workstreams; see uk-all-periods-requirements-20261207.json. Ten fixed CKAN metadata sources link to nine requirements, not ten approved feeds. Wales page/workbook discovery, ODS and terminology access, remaining source contracts, commercial feeds and non-CKAN sources remain separate work. No data rows are requested.
+The owner baseline is UK01–UK80 (55 P0, 24 P1, 1 P2) in 12 workstreams; see uk-all-periods-requirements-20261207.json. Eleven fixed CKAN metadata sources link to nine requirements, not eleven approved feeds. Wales page/workbook discovery, ODS and terminology access, remaining source contracts, commercial feeds and non-CKAN sources remain separate work. No data rows are requested.
 
 Official NHSBSA documentation reviewed 7 December 2026:
 - Legacy EPD: https://opendata.nhsbsa.net/dataset/english-prescribing-data-epd (Jan 2014–Jun 2025 per successor dataset).
@@ -13,6 +13,8 @@ Official NHSBSA documentation reviewed 7 December 2026:
 - Provisional SCMD: https://opendata.nhsbsa.net/dataset/secondary-care-medicines-data-indicative-price (Apr 2021 onward, monthly). Both are indicative prices, not actual acquisition costs. Preserve both releases, select accepted finalised values when available for comparable scopes; never add them.
 - CKAN API: https://opendata.nhsbsa.net/pages/api. Source-specific third-party rights remain independent.
 - Aug 2026 pharmacy contractor dispensing remains on conservative review hold per owner-supplied programme; confirm publisher notice and release before lifting.
+
+- Legacy SCMD: https://opendata.nhsbsa.net/dataset/secondary-care-medicines-data (Jan 2019–Dec 2022). Preserve independently from finalised and provisional releases. Never infer equivalent measures or add overlapping observations.
 
 ## Candidate implementation
 
@@ -34,3 +36,7 @@ Use a private owner-controlled directory on a persistent host. Runner retains im
 6. Acceptance: prove historical inventory against publisher, zero unexplained gaps within declared available range, reconciliation of overlaps/revisions, first rights-approved real data admission, durable schedule checkpoint, failed-run recovery, exact-head CI and independent production acceptance. No automatic customer publishing merely because a new source file exists.
 
 Budget: retain existing AWS $30 programme ceiling and $10 budget configuration; new spending not authorized. Protect independent review, regulatory gates, #1467 and #495.
+
+## V2.1 owner-approved execution baseline
+
+See `uk-infrastructure-execution-policy-20261207.json` for the 18 polling/audit targets, 15 logical schemas and 20 execution phases. Schedules are policy only, not active jobs. Do not run multiple competing pollers: #1636 remains an independently reviewed compatibility probe; #1638 is the persistent snapshot candidate, and their common contracts require parity review before production. Coverage is undefined until the complete publisher-confirmed denominator is known, and a period counts only when every required partition has passed independent acceptance and authenticated retrieval. No new database or cloud resource is provisioned.
