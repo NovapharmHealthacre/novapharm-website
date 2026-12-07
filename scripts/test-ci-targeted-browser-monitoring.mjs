@@ -18,7 +18,9 @@ test("owner-scoped routine acceptance and explicit full acceptance remain separa
     assert.ok(browser.includes("  " + job + ":"), "Missing full manual browser job: " + job);
   }
   assert.match(browser, /application:\n          - corporate\n          - technology\n          - founder\n          - status/);
-  assert.doesNotMatch(routine, /^\s+(?:public-applications|secure-portal|portal-lighthouse):|needs\.(?:public-applications|secure-portal|portal-lighthouse)|portal:test:browser|portal:test:lighthouse/m);
+  assert.doesNotMatch(routine, /^\s+(?:public-applications|secure-portal|portal-lighthouse):/m);
+  assert.doesNotMatch(routine, /needs\.(?:public-applications|secure-portal|portal-lighthouse)/);
+  assert.doesNotMatch(routine, /portal:test:(?:browser|lighthouse)/);
   assert.match(routine, /^  backend-workflows:/m);
   assert.match(routine, /test "\$\{\{ needs\.backend-workflows\.result \}\}" = success/);
   assert.match(routine, /npm run test:browser-workflows/);
