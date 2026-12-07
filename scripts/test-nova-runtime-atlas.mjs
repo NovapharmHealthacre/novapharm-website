@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createNovaBedrockRuntime, loadNovaBedrockRuntime } from "../src/core/ai/nova-bedrock-runtime.mjs";
-import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel, createNovaNormalizedQuestionRetrieval } from "../src/data/nova-atlas-retrieval.mjs";
+import { createNovaAtlasRetrieval, createNovaNormalizedEvidenceReadModel, createNovaNormalizedQuestionRetrieval, createNovaNormalizedPersistencePreparation, novaNormalizedPersistenceSpec } from "../src/data/nova-atlas-retrieval.mjs";
 const workspaceId = "nova-internal";
 const medicineId = "medicine-1";
 const row = { workspaceId, medicineId, id:"record-1", acceptanceStatus:"accepted",isSample:false,evidenceType:"observed_fact" };
@@ -238,4 +238,38 @@ test("normalized retrieval denies raw handles, cross-medicine data, duplicate ro
   const denied=questionRetrieval([normalizedFixture()],{verifyCurrentSnapshot:async()=>false}).adapter;
   await denied.loadAcceptedEvidence(query);
   assert.equal(await denied.verifyCurrentAuthority(authoritySnapshot),false);
+});
+
+
+function persistencePreparation(overrides={}){
+  const spec=novaNormalizedPersistenceSpec;
+  const index={name:spec.indexName,key:spec.keys,unique:true};
+  return createNovaNormalizedPersistencePreparation({enabled:true,workspaceId,
+    packetCollection:{dbName:spec.databaseName,collectionName:spec.collectionName,
+      listIndexes(){return {async toArray(){return [index];}};},
+      insertOne(){throw Error("preparation must never write");}},
+    clock:()=>Date.parse("2026-12-01T00:00:00Z"),verifySession:async()=>true,
+    verifyLineageAdmission:async()=>true,verifyResourceExternalAiRight:async()=>true,
+    verifyPersistenceAuthority:async()=>true,...overrides});
+}
+test("normalized persistence prepares an exact insert-only intent without writing",async()=>{
+  assert.throws(()=>createNovaNormalizedPersistencePreparation(),/denied/);
+  const input=normalizedFixture();
+  const {intent,committed,requiresIndependentTransactionApproval}=await persistencePreparation({
+    verifyPersistenceAuthority:async v=>{assert.ok(Object.isFrozen(v.document.evidence));return true;}
+  }).prepare(input);
+  assert.equal(committed,false);assert.equal(requiresIndependentTransactionApproval,true);
+  assert.equal(intent.operation,"insert_only");
+  assert.deepEqual(intent.document,input);
+  assert.equal(intent.documentSha256,createHash("sha256").update(JSON.stringify(input)).digest("hex"));
+  assert.equal(intent.customerPublishApproved,false);
+});
+test("normalized persistence denies absent index, wrong namespace and revoked authorization",async()=>{
+  const spec=novaNormalizedPersistenceSpec;
+  assert.throws(()=>persistencePreparation({packetCollection:{dbName:"wrong",collectionName:spec.collectionName}}),/denied/);
+  await assert.rejects(persistencePreparation({packetCollection:{dbName:spec.databaseName,collectionName:spec.collectionName,
+    listIndexes(){return {async toArray(){return [];}};}}}).prepare(normalizedFixture()),/denied/);
+  await assert.rejects(persistencePreparation({verifyPersistenceAuthority:async()=>false}).prepare(normalizedFixture()),/denied/);
+  let current=true;
+  await assert.rejects(persistencePreparation({verifySession:async()=>current,verifyPersistenceAuthority:async()=>{current=false;return true;}}).prepare(normalizedFixture()),/denied/);
 });

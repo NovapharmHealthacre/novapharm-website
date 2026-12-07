@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { validateNovaNormalizedEvidencePair } from "../core/ai/nova-governed-medicine-answer.mjs";
 // Private read-only candidate for the existing governed medicine-answer contract.
 // Handles are bound by an independently reviewed server identity. No connection,
@@ -219,4 +220,57 @@ export function createNovaNormalizedQuestionRetrieval({enabled=false,workspaceId
     }catch{return false;}
   }
   return Object.freeze({loadAcceptedEvidence,resolveSourceRight,verifyCurrentAuthority});
+}
+
+
+// Proposed private collection/index contract. Never install indexes here.
+const normalizedIndexKeys=Object.freeze({"lineage.workspaceId":1,"lineage.medicineId":1,"evidence.id":1});
+const normalizedIndexName="nova_normalized_workspace_medicine_record_unique";
+export const novaNormalizedPersistenceSpec=Object.freeze({
+  databaseName:"novapharm_intelligence_production",collectionName:"npi_nova_normalized_evidence",
+  indexName:normalizedIndexName,keys:normalizedIndexKeys,unique:true
+});
+const matchingKeys=key=>key&&JSON.stringify(Object.entries(key))===JSON.stringify(Object.entries(normalizedIndexKeys));
+// Prepare an immutable write intent only. A separately approved transaction
+// executor must verify the intent, independently recheck authority and rights,
+// commit the insert and audit atomically, and read back. No write method here.
+export function createNovaNormalizedPersistencePreparation({enabled=false,workspaceId,packetCollection,
+  verifySession,verifyLineageAdmission,verifyResourceExternalAiRight,verifyPersistenceAuthority,clock=Date.now}={}) {
+  if(enabled!==true||packetCollection?.dbName!==novaNormalizedPersistenceSpec.databaseName||
+     packetCollection?.collectionName!==novaNormalizedPersistenceSpec.collectionName||
+     typeof packetCollection.listIndexes!=="function"||
+     [verifySession,verifyPersistenceAuthority].some(f=>typeof f!=="function"))throw deny();
+  const model=createNovaNormalizedEvidenceReadModel({enabled:true,workspaceId,
+    verifyLineageAdmission,verifyResourceExternalAiRight,clock});
+  async function preflight(){
+    const indexes=await packetCollection.listIndexes().toArray();
+    if(!Array.isArray(indexes)||indexes.length>32)throw deny();
+    const related=indexes.filter(i=>i?.name===normalizedIndexName||matchingKeys(i?.key));
+    if(related.length!==1)throw deny();
+    const i=related[0];
+    if(i.name!==normalizedIndexName||!matchingKeys(i.key)||i.unique!==true||i.sparse===true||
+       i.hidden===true||i.partialFilterExpression!=null||i.expireAfterSeconds!=null||
+       (i.collation!=null&&i.collation.locale!=="simple"))throw deny();
+  }
+  return Object.freeze({async prepare(input){
+    if(await verifySession({workspaceId})!==true)throw deny();
+    await preflight();
+    const packet=await model.project(input);
+    const document=Object.freeze({lineage:packet.lineage,evidence:packet.evidence,
+      right:packet.right,resourceApproval:packet.resourceApproval});
+    const documentSha256=createHash("sha256").update(JSON.stringify(document)).digest("hex");
+    const intent=Object.freeze({contract:"nova.normalized-insert-intent.v1",
+      namespace:Object.freeze({databaseName:novaNormalizedPersistenceSpec.databaseName,
+        collectionName:novaNormalizedPersistenceSpec.collectionName}),
+      operation:"insert_only",documentSha256,document,
+      selector:Object.freeze({"lineage.workspaceId":workspaceId,"lineage.medicineId":packet.lineage.medicineId,
+        "evidence.id":packet.evidence.id}),indexName:normalizedIndexName,
+      customerPublishApproved:false,productionCertified:false});
+    if(await verifyPersistenceAuthority(intent)!==true)throw deny();
+    await preflight();
+    if(await verifySession({workspaceId})!==true||
+       !validateNovaNormalizedEvidencePair({row:document.evidence,grant:document.right,
+         workspaceId,medicineId:packet.lineage.medicineId,now:clock()}))throw deny();
+    return Object.freeze({intent,committed:false,requiresIndependentTransactionApproval:true});
+  }});
 }

@@ -1,6 +1,6 @@
 import { createPublicKey, randomUUID, verify } from "node:crypto";
 import { request } from "node:https";
-import { createNovaPrivateBindings } from "./nova-private-bindings.mjs";
+import { createNovaPrivateBindings, createNovaAuthenticatedQuestionBoundary } from "./nova-private-bindings.mjs";
 
 const deny=()=>Object.assign(new Error("NOVA external authority unavailable or denied"),{code:"nova_external_authority_denied"});
 const ID=/^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$/u;
@@ -88,4 +88,62 @@ export function createNovaExternallyBoundPrivateRuntime({enabled=false,authority
   const authority=createNovaExternalAuthority({...authorityConfig,enabled:true,transport});
   return createNovaPrivateBindings({...bindings,enabled:true,publicKeyPem:authorityConfig.approvalPublicKeyPem,
     fetchReceipt:authority.fetchReceipt,checkCurrent:authority.checkCurrent});
+}
+
+
+// Private Fetch Request handler candidate. Host must install independent
+// request admission (CSRF/origin or native bearer policy), live session
+// verification, rate limiting and trusted runtime bindings. Never mount by default.
+export function createNovaPrivateQuestionHandler({enabled=false,authorizeRequest,resolveSession,createRuntime}={}){
+  if(enabled!==true||[authorizeRequest,resolveSession,createRuntime].some(f=>typeof f!=="function"))throw deny();
+  const json=(status,body)=>new Response(JSON.stringify(body),{status,headers:{
+    "content-type":"application/json; charset=utf-8","cache-control":"no-store, private",
+    "x-content-type-options":"nosniff","vary":"Authorization, Cookie"}});
+  const fail=(status)=>json(status,{error:"NOVA private request unavailable"});
+  return async function handle(req){
+    if(!(req instanceof Request))return fail(400);
+    if(req.method!=="POST")return new Response(null,{status:405,headers:{allow:"POST","cache-control":"no-store"}});
+    if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/iu.test(req.headers.get("content-type")??"")||
+       !["","identity"].includes(req.headers.get("content-encoding")??""))return fail(415);
+    const declared=req.headers.get("content-length");
+    if(declared!==null&&(!/^\d+$/u.test(declared)||Number(declared)>4096))return fail(413);
+    let reader;
+    try{
+      if(req.signal.aborted||await authorizeRequest(req)!==true)return fail(403);
+      if(!req.body)return fail(400);
+      reader=req.body.getReader();
+      const chunks=[];let total=0;
+      while(true){
+        if(req.signal.aborted)throw deny();
+        const {done,value}=await reader.read();
+        if(done)break;
+        total+=value.byteLength;
+        if(total>4096){await reader.cancel();return fail(413);}
+        chunks.push(Buffer.from(value));
+      }
+      let body;
+      try{body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)));}
+      catch{return fail(400);}
+      // Recheck admission and session before composing the runtime and before
+      // releasing the draft. Only the existing governed runtime may answer.
+      const boundary=createNovaAuthenticatedQuestionBoundary({enabled:true,
+        resolveSession:async()=>{
+          if(req.signal.aborted||await authorizeRequest(req)!==true)throw deny();
+          return resolveSession(req);
+        },createRuntime});
+      const result=await boundary(body);
+      if(req.signal.aborted)return fail(403);
+      return json(200,result);
+    }catch{return fail(403);}
+    finally{if(reader){try{reader.releaseLock();}catch{}}}
+  };
+}
+
+// Concrete server composition: no request-provided configuration or grants.
+// Still a factory, not a registered route or activation.
+export function createNovaExternallyBoundQuestionHandler({enabled=false,authorizeRequest,resolveSession,runtimeConfig}={}){
+  if(enabled!==true||!runtimeConfig||typeof runtimeConfig!=="object"||Array.isArray(runtimeConfig))throw deny();
+  const config=Object.freeze({...runtimeConfig});
+  return createNovaPrivateQuestionHandler({enabled:true,authorizeRequest,resolveSession,
+    createRuntime:identity=>createNovaExternallyBoundPrivateRuntime({...config,identity,enabled:true})});
 }
