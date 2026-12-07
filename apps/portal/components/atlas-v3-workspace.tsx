@@ -255,8 +255,12 @@ export function AtlasV3Workspace() {
       </div>
     </fieldset>
     <div className="atlas-v4-mapbody">
-      <p style={caption}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
-      <p style={caption}>{layer.name} · {therapy}</p>
+      <div style={{ display: "grid", gap: 6, padding: "12px 4px 16px", borderBottom: "1px solid #dedcd5" }}>
+        <p style={{ ...caption, margin: 0 }}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
+        <h2 style={{ margin: 0, fontSize: "clamp(22px, 2.4vw, 32px)", lineHeight: 1.15, letterSpacing: "-0.035em", overflowWrap: "anywhere" }}>{focus.name}</h2>
+        <p style={{ margin: 0, fontSize: 14, overflowWrap: "anywhere" }}>{layer.name} · {therapy}</p>
+        <p style={{ ...caption, margin: 0 }}>Reference geography · Analytical evidence assessed separately</p>
+      </div>
       {geoLevel !== "global" && <label style={{ display: "grid", gap: 6 }}>Regional directory ({cities.length} reference cities)<select value={city?.id ?? ""} onChange={(event) => setCityID(event.target.value)}>{!cities.length && <option value="">No regional directory records</option>}{cities.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}</select></label>}
       {geoLevel === "facility" && <><label style={{ display: "grid", gap: 6 }}>Institution type<select value={facilityType} onChange={(event) => setFacilityType(event.target.value)}>{["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map((item) => <option key={item}>{item}</option>)}</select></label><label style={{ display: "grid", gap: 6 }}>Institution<select value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>{!facilities.length && <option value="">No source-linked records</option>}{facilities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></>}
       <fieldset aria-label="Geographical imagery provider" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(145px, 100%), 1fr))", gap: 8, margin: "12px 0", padding: 0, border: 0, minWidth: 0 }}>
