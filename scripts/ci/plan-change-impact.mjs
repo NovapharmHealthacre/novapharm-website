@@ -11,6 +11,32 @@ const safePath = path => typeof path === "string" && path.length > 0 &&
   !path.startsWith("/") && !path.includes("\\") && !path.split("/").some(part => !part || part === "." || part === "..") &&
   !/[\x00-\x1f\x7f]/.test(path);
 
+// Conservative overlap graph of registered evidence scopes; deliberately
+// advisory, not a resolved import graph or permission to omit validation.
+export function registeredDependencyClosure(direct, domains) {
+  const reached = new Set(direct);
+  const overlap = (a, b) => prefix(a, b) || prefix(b, a);
+  const scopes = new Map(domains.map(([name, item]) => [name, [...item.sources, ...item.tests]]));
+  const edges = [];
+  for (let i = 0; i < domains.length; i += 1) {
+    for (let j = i + 1; j < domains.length; j += 1) {
+      const a = domains[i][0], b = domains[j][0];
+      if (scopes.get(a).some(left => scopes.get(b).some(right => overlap(left, right)))) edges.push([a, b]);
+    }
+  }
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [a, b] of edges) {
+      if (reached.has(a) === reached.has(b)) continue;
+      reached.add(a);
+      reached.add(b);
+      changed = true;
+    }
+  }
+  return { domains: [...reached].sort(), edges };
+}
+
 // Advisory only. Registered paths are coverage evidence, not a proven
 // transitive dependency graph. Nothing in this module can skip a test.
 export function planImpact(paths, policy) {
@@ -29,12 +55,15 @@ export function planImpact(paths, policy) {
     if (!matches.length) fallback.add("unregistered-path");
     for (const [name] of matches) direct.add(name);
   }
+  const closure = registeredDependencyClosure([...direct], domains);
   return {
     mode: "shadow-only",
     decision: fallback.size ? "full-estate" : "direct-impact-candidate",
     fallbackReasons: [...fallback].sort(),
     directDomains: [...direct].sort(),
-    candidateDomains: fallback.size ? all : [...direct].sort(),
+    candidateDomains: fallback.size ? all : closure.domains,
+    registeredScopeOverlapEdges: closure.edges,
+    dependencyModel: "registered-scope overlap only; import/runtime dependency proof pending",
     actualRequiredDomains: all,
     actualRequiredWorkflows: [...policy.criticalWorkflows].sort(),
     testsSkipped: 0,
@@ -89,6 +118,7 @@ export async function fetchExactPRPaths(event, request = fetch) {
   await assertHeadStable();
   const fileCount = pr.changed_files;
   const names = [];
+  const entryNames = new Set();
   let entries = 0;
   for (let page = 1; page <= Math.ceil(fileCount / 100); page += 1) {
     const items = await get(apiRoot + "/pulls/" + event.number + "/files?per_page=100&page=" + page);
@@ -96,6 +126,9 @@ export async function fetchExactPRPaths(event, request = fetch) {
     entries += items.length;
     for (const entry of items) {
       assert.ok(safePath(entry.filename), "Unsafe PR path");
+      assert.ok(!entryNames.has(entry.filename), "Duplicate changed-file entry; diff cannot be certified");
+      entryNames.add(entry.filename);
+      assert.ok(["added", "removed", "modified", "renamed", "copied", "changed", "unchanged"].includes(entry.status), "Unknown PR file status");
       names.push(entry.filename);
       if (entry.status === "renamed") {
         assert.ok(safePath(entry.previous_filename), "Rename previous path unavailable");
@@ -108,6 +141,7 @@ export async function fetchExactPRPaths(event, request = fetch) {
   // Renames produce two names, but one API entry; check total entries separately.
   // GitHub caps this endpoint at 3000 changed files. Exceeding the cap fails closed.
   assert.equal(entries, fileCount, "Changed-file count mismatch; do not infer impacted domains");
+  assert.equal(entryNames.size, fileCount, "Distinct changed-file count mismatch");
   return paths;
 }
 

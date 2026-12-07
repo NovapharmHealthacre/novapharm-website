@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {resolve,dirname} from "node:path";
+import {createHash,generateKeyPairSync,sign} from "node:crypto";
+import {approvedOncologyMedia,ownerMediaPayload} from "./lib/oncology-media-approval.mjs";
+const root=mkdtempSync(resolve(tmpdir(),"oncology-owner-test-"));
+try{
+ const path="assets/media/oncology/fixture.webp",bytes=Buffer.from("synthetic fixture, not a real photograph");
+ mkdirSync(dirname(resolve(root,path)),{recursive:true});writeFileSync(resolve(root,path),bytes);
+ const sha256=createHash("sha256").update(bytes).digest("hex");
+ const source="https://commons.wikimedia.org/wiki/File:Fixture.jpg";
+ const a={source:"https://example.com/original.jpg",reviewStatus:"pending",candidateEvidence:{repositoryBinaryCandidate:{path,sha256,source}}};
+ const {publicKey,privateKey}=generateKeyPairSync("ed25519");
+ const p={enabled:true,scope:"oncology-v3-public-editorial-media",owner:"fixture-owner",publicKeyPem:publicKey.export({type:"spki",format:"pem"})};
+ const d={owner:p.owner,localPath:path,sha256,replacementSource:source,licence:"cc0",licenceUrl:"https://creativecommons.org/publicdomain/zero/1.0/",sourceEvidence:source,territory:"worldwide-including-uk",redistribution:"commercial-web-and-public-repository",otherRights:"no-identifiable-subjects-or-unresolved-third-party-rights",otherRightsEvidence:"Synthetic inspection fixture only",credit:"Fixture",alt:"Test image",caption:"Illustrative test fixture",changes:"Resized",derivativeLicence:"cc0",approvedAt:"2026-12-06T00:00:00Z"};
+ const signed=(v,slot=12)=>({...a,ownerMediaDecision:{...v,signature:sign(null,Buffer.from(ownerMediaPayload(a,slot,v)),privateKey).toString("base64")}});
+ const good=signed(d);
+ assert.equal(approvedOncologyMedia(root,good,12,p).approvalMode,"owner-licensed-editorial");
+ assert.equal(approvedOncologyMedia(root,good,12,{...p,enabled:false}),null);
+ assert.equal(approvedOncologyMedia(root,good,12,{...p,publicKeyPem:null}),null);
+ assert.equal(approvedOncologyMedia(root,{...good,ownerMediaDecision:{...good.ownerMediaDecision,caption:"tampered"}},12,p),null);
+ assert.equal(approvedOncologyMedia(root,signed(d,2),2,p),null);
+ assert.equal(approvedOncologyMedia(root,signed({...d,otherRights:"unknown"}),12,p),null);
+ assert.equal(approvedOncologyMedia(root,signed({...d,licence:"cc-by-sa-4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}),12,p),null);
+ assert.equal(approvedOncologyMedia(root,signed({...d,territory:"us-only"}),12,p),null);
+ assert.equal(approvedOncologyMedia(root,signed({...d,licenceUrl:"https://example.com"}),12,p),null);
+ assert.equal(approvedOncologyMedia(root,{...a,reviewStatus:"independently-approved",rightsEvidence:"fixture",localPath:path,sha256},2,p).reviewStatus,"independently-approved");
+ writeFileSync(resolve(root,path),"changed bytes");
+ assert.equal(approvedOncologyMedia(root,good,12,p),null);
+ console.log("Oncology owner-media synthetic acceptance tests passed; no real media or owner rights inferred.");
+}finally{rmSync(root,{recursive:true,force:true});}

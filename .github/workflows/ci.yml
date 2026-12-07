@@ -28,6 +28,14 @@ jobs:
         run: node --test scripts/test-no-email-release-guard.mjs
       - name: Enforce cross-estate Apple debugging inventory and regression tests
         run: python3 -m unittest discover -s scripts -p test_audit_debugging_dna.py && python3 scripts/audit_debugging_dna.py --strict
+      - name: Preserve minimal debugging inventory
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: novapharm-debugging-dna-${{ github.sha }}
+          path: artifacts/debugging/site-audit.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Install exact dependencies
         run: npm ci --ignore-scripts --prefer-offline
       - name: Audit production dependencies and preserve evidence
@@ -54,6 +62,14 @@ jobs:
           path: /tmp/production-audit/
           if-no-files-found: warn
           retention-days: 7
+      - name: Verify image inventory acceleration differential contracts
+        run: node --test scripts/test-ci-image-inventory-acceleration.mjs
+      - name: Compare real-corpus image reference scanning on this runner
+        if: github.event_name == 'pull_request' && github.head_ref == 'ci/architecture-v64-image-inventory-20261207'
+        run: node scripts/programme/generate-image-inventory.mjs --check --benchmark-usage
+      - name: Compare actual leadership serial and parallel encoding
+        if: github.event_name == 'pull_request' && github.head_ref == 'ci/architecture-v66-bounded-leadership-20261207'
+        run: node scripts/ci/benchmark-leadership-encoding.mjs
       - name: Run production readiness suite
         id: readiness
         continue-on-error: true
@@ -71,5 +87,13 @@ jobs:
       - name: Enforce readiness result
         if: steps.readiness.outcome != 'success'
         run: exit 1
+      - name: Verify Azure artifact validation regression contracts
+        run: node --test scripts/test-ci-azure-artifact-validation.mjs
       - name: Build and boot-test six isolated Azure artifacts
-        run: npm run azure:package && npm run azure:test-artifacts
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "${GITHUB_HEAD_REF:-}" = "ci/architecture-v69-azure-validation-20261207" ]; then
+            npm run azure:package -- --benchmark-validation
+          else
+            npm run azure:package
+          fi
+          npm run azure:test-artifacts

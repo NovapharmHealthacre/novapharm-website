@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, symlinkSync, renameSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { captureBuildIdentity, assertSameBuild, requireCheckedBuild } from "./portal-ci-build-reuse.mjs";
+import { captureBuildIdentity, assertSameBuild, requireCheckedBuild, hashStaticTree, checkedBuildExecutionIdentity } from "./portal-ci-build-reuse.mjs";
 
 test("same-job build receipt rejects changed server, lock, build ID, and run identity", () => {
   const root = mkdtempSync(join(tmpdir(), "novapharm-portal-build-test-"));
@@ -26,6 +26,10 @@ test("same-job build receipt rejects changed server, lock, build ID, and run ide
     writeFileSync(server, "server-two");
     assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
     writeFileSync(server, "server-one");
+    const staticFile = join(standalone, ".next", "static", "example.js");
+    writeFileSync(staticFile, "changed asset");
+    assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
+    writeFileSync(staticFile, "asset");
     writeFileSync(lock, "changed");
     assert.throws(() => assertSameBuild(receipt, captureBuildIdentity(root, identity)), /identity changed/);
     writeFileSync(standaloneId, "build-two");
@@ -80,4 +84,62 @@ test("independent Lighthouse stays mandatory and protected artifacts stay privat
   assert.ok(gate.includes("needs.secure-portal.result"));
   assert.ok(gate.includes("needs.portal-lighthouse.result"));
   assert.ok(gate.includes("= success"));
+});
+
+test("descriptor-based static tree binds nested paths and bytes and rejects symlink substitution", () => {
+  const root = mkdtempSync(join(tmpdir(), "novapharm-static-integrity-"));
+  try {
+    const payload = join(root, "static"), nested = join(payload, "chunks");
+    mkdirSync(nested, { recursive: true });
+    const asset = join(nested, "a.js"), moved = join(nested, "b.js");
+    writeFileSync(asset, "asset");
+    const before = hashStaticTree(payload);
+    assert.equal(before.files, 1);
+    assert.deepEqual(hashStaticTree(payload), before);
+    renameSync(asset, moved);
+    assert.notDeepEqual(hashStaticTree(payload), before, "File names must be bound");
+    renameSync(moved, asset);
+    writeFileSync(join(nested, "extra.js"), "asset");
+    assert.equal(hashStaticTree(payload).files, 2);
+    rmSync(join(nested, "extra.js"));
+    assert.deepEqual(hashStaticTree(payload), before);
+    const outside = join(root, "outside.js");
+    writeFileSync(outside, "asset");
+    rmSync(asset);
+    symlinkSync(outside, asset);
+    assert.throws(() => hashStaticTree(payload), /ELOOP|symbolic link|no-follow/i);
+    rmSync(asset);
+    writeFileSync(asset, "asset");
+    symlinkSync(nested, join(payload, "linked-directory"), "dir");
+    assert.throws(() => hashStaticTree(payload), /ELOOP|symbolic link|no-follow/i);
+    rmSync(join(payload, "linked-directory"));
+    symlinkSync(payload, join(root, "linked-root"), "dir");
+    assert.throws(() => hashStaticTree(join(root, "linked-root")), /ELOOP|ENOTDIR|symbolic link|no-follow/i);
+    assert.deepEqual(hashStaticTree(payload), before);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("build receipt reads the checked descriptor and does not reopen a checked file path", () => {
+  const source = readFileSync(new URL("./portal-ci-build-reuse.mjs", import.meta.url), "utf8");
+  assert.match(source, /openSync\(path, flags\)/);
+  assert.match(source, /fstatSync\(fd, \{ bigint: true \}\)/);
+  assert.match(source, /readFileSync\(childFd\)/);
+  assert.match(source, /constants\.O_NOFOLLOW/);
+  assert.match(source, /constants\.O_NONBLOCK/);
+  assert.match(source, /closeSync\(fd\)/);
+  assert.doesNotMatch(source, /lstatSync\(|readFileSync\(absolute\)/);
+});
+
+test("receipt identity is bound to the Actions job and Node runtime as well as run and attempt", () => {
+  const env = { GITHUB_RUN_ID: "1", GITHUB_RUN_ATTEMPT: "1", GITHUB_JOB: "secure-portal" };
+  const identity = checkedBuildExecutionIdentity(env);
+  assert.equal(identity.job, "secure-portal");
+  assert.equal(identity.runtime.node, process.version);
+  assert.equal(identity.runtime.abi, process.versions.modules);
+  assert.equal(identity.runtime.platform, process.platform);
+  assert.equal(identity.runtime.arch, process.arch);
+  assert.throws(() => checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "" }), /job identity/);
+  assert.throws(() => checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "../other" }), /job identity/);
+  assert.throws(() => assertSameBuild(identity, checkedBuildExecutionIdentity({ ...env, GITHUB_JOB: "portal-lighthouse" })), /identity changed/);
+  assert.throws(() => assertSameBuild(identity, { ...identity, runtime: { ...identity.runtime, node: "other" } }), /identity changed/);
 });
