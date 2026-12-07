@@ -1,0 +1,3 @@
+# Architecture 6.9: bounded Azure artifact validation
+
+Candidate from bb536d86aa671b9af158b88ee578b9cd9d0f6815. Retain all six packaging operations, dependency closure, path exclusions, forbidden files, secret regexes, text-size eligibility, SHA-256 records, manifest ordering, and original artifact runtime tests. Combine eligible text scan and hashing over one immutable read buffer; cap concurrent reads at 16, fail closed and drain in-flight tasks on error. Candidate-only same-run comparison verifies all file records against the original two-read scan/hash implementation before the manifest is written. No production dispatch, new runner or shared cache. Fresh CI and measured evidence required. Preserve #1467/#495 and all release safeguards.
