@@ -204,7 +204,7 @@
         "NPI-052",
         "NPI-060"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -226,7 +226,7 @@
         "NPI-085",
         "NPI-100"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -276,7 +276,7 @@
         "NPI-069",
         "NPI-070"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -381,7 +381,7 @@
         "NPI-030",
         "NPI-067"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -520,14 +520,14 @@
       "id": "Q08",
       "name": "Quantum teleportation",
       "parent": "NPI-052",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
       "id": "Q09",
       "name": "Quantum Fourier transform",
       "parent": "NPI-052",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
