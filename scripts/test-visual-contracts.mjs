@@ -51,8 +51,13 @@ assert.ok(contrastOnWhite(focusColor) >= 3, "keyboard-focus outline must have at
 assert.ok(contrastOnWhite(highContrastDivider) >= 3, "high-contrast nontext divider must have at least 3:1 contrast on white");
 
 assert.match(bundleCss, /--corporate-product-discipline-contract:\s*1/);
-assert.match(tokenCss, /--brand:\s*#E3120B;/, "the canonical identity red must remain Economist Red");
-assert.match(tokenCss, /--brand-text:\s*#B30E09;/, "small red foreground text needs the contrast-safe derivative");
+const identity = JSON.parse(text("config/brand-identities.json"));
+assert.equal(identity.approvedOn, "2026-11-22", "brand approval date must remain governed");
+assert.equal(identity.brands.healthcare.hex, "#9D1B32", "Healthcare uses owner-approved Royal Cochineal Crimson");
+assert.equal(identity.brands.healthcare.strongAccent, "#68101F", "small foregrounds use approved contrast-safe crimson");
+assert.ok(tokenCss.includes(`--brand: ${identity.brands.healthcare.hex};`), "corporate identity must match approved Healthcare crimson");
+assert.ok(tokenCss.includes(`--brand-text: ${identity.brands.healthcare.strongAccent};`), "small red foreground text must use the approved contrast-safe derivative");
+assert.doesNotMatch(tokenCss, /#E3120B|#B30E09/i, "retired Economist Red must not reappear in canonical tokens");
 
 const homepageCss = text("assets/css/homepage-editorial.css");
 assert.match(homepageCss, /\.npd-apple-hero/);
@@ -62,20 +67,22 @@ assert.match(bundleCss, /Source: homepage-editorial.css/, "homepage styles must 
 
 const home = text("index.html");
 assert.match(home, /<main id="main" class="npd-main npd-home npd-apple-home" lang="en-GB" data-np-untranslated>/, "Published homepage must retain the approved main landmark with an explicit English-language boundary");
-assert.match(home, /<h1(?:\s+[^>]*)?>Medicine\. Where it needs to be\.<\/h1>/, "homepage preserves the approved semantic hero headline");
-assert.match(home, /class="npd-apple-hero nph-earth-hero"/, "approved Earth-horizon hero layout");
+assert.match(home, /<h1 id="home-title">Medicine\. Beyond borders\.<\/h1>/, "homepage preserves the exact approved V10 semantic hero headline");
+assert.equal((home.match(/<h1\b/g) ?? []).length, 1, "homepage must expose exactly one semantic H1");
+assert.match(home, /class="npx-hero npd-apple-hero nph-earth-hero"/, "approved V10 continuous photographic hero retains the existing layout contract");
 assert.match(home, /class="nph-earth-hero-landscape"/, "approved morning-Earth image placement");
 assert.match(home, /earth-reference-1400\.jpg/, "approved high-resolution morning Earth image remains present");
-assert.match(home, /Three routes\.<br>One evidence standard\./);
+assert.match(home, /<h2 id="sourcing-title" aria-label="The world\. Within reach\.">The world\.<br>Within reach\.<\/h2>/,
+  "homepage sourcing must preserve the approved V10 visible and accessible heading");
 assert.equal((home.match(/<div class="npd-apple-sourcing-grid">[\s\S]*?<\/div>/)?.[0].match(/<article>/g) ?? []).length, 3, "homepage must present three evidence-gated sourcing routes");
 assert.equal((home.match(/<div class="npd-apple-product-grid">[\s\S]*?<\/div>/)?.[0].match(/class="npd-apple-product"/g) ?? []).length, 3, "homepage must stage three authentic catalogue product references");
-assert.match(home, /Specialist medicines\.<br>Uncompromising standards\./, "oncology must have its own editorial chapter");
+assert.match(home, /<section class="npd-apple-oncology" aria-labelledby="oncology-title">[\s\S]*?<h2 id="oncology-title">Behind every medicine, a life\.<\/h2>/, "the proposed Oncology chapter must preserve the approved V10 heading");
 assert.match(home, /NOVA<span>\.<\/span>/, "NOVA concept should have an authored product-identity treatment");
 assert.match(home, /In development\. The adjacent graphic is an artistic concept/, "NOVA must not be presented as live");
 assert.match(home, /class="npd-apple-regulatory-notice"/, "regulated-state boundary must remain visible");
 assert.match(home, /Regulated wholesale supply has not commenced/);
 assert.match(home, /PLPI activity requires the relevant licence/);
-assert.match(home, /Let's build something meaningful\./);
+assert.match(home, /<h2 id="contact-title">Science\. Access\. Human possibility\.<\/h2>/, "homepage closing chapter must preserve the approved V10 heading");
 assert.doesNotMatch(home, /<svg|lucide|<video|hero-cinematic-layer|data-motion-toggle|data-ai-search-open|nav-search|ai-search-dialog/);
 
 const approvedHeaderCss = text("assets/css/homepage-editorial.css");
@@ -87,7 +94,7 @@ const expectedHomeNavigation = [
   ["Capabilities", "/capabilities/"],
   ["Distribution", "/distribution/"],
   ["Oncology", "/oncology/"],
-  ["Products", "/products/"],
+  ["NovaBeauty", "/products/"],
   ["Intelligence", "/technology/"],
   ["Contact", "/contact/"],
   ["Secure Portal", "https://portal.novapharmhealthcare.com/"],
@@ -131,7 +138,8 @@ const contact = text("contact/index.html");
 assert.match(contact, /class="npd-main np-contact np-contact-reference"/, "Contact retains the approved standalone presentation");
 assert.match(contact, /Let&#39;s talk\./, "Contact has the reference's direct headline");
 assert.match(contact, /How can we help\?/, "Contact has the reference form heading");
-assert.match(contact, /class="np-contact-reference-footer"/, "Contact has a restrained legal footer");
+assert.equal((contact.match(/<footer class="site-footer npd-footer"/g) || []).length, 1, "Contact retains exactly one shared corporate footer");
+assert.doesNotMatch(contact, /class="np-contact-reference-footer"/, "Contact must not restore its independent footer");
 assert.match(contact, /Business enquiries only\./, "Contact retains regulated-business scope");
 assert.match(contact, /yellowcard\.mhra\.gov\.uk/, "Contact preserves MHRA safety routing");
 assert.match(contact, /legal\/privacy\//);
@@ -160,16 +168,21 @@ assert.match(contactCss, /np-contact-reference-submit/);
 assert.match(contactCss, /@media \(max-width: 700px\)/);
 
 const products = text("products/index.html");
-const approvedCollections = ["np-products-panel-nutraxin", "np-products-panel-esco", "np-products-panel-pharma"];
-const collectionPositions = approvedCollections.map((marker) => products.indexOf(marker));
+const approvedCollections = ['href="/products/nutraxin/"','href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const collectionPositions = approvedCollections.map((marker) => products.slice(products.indexOf('id="np-products-collections"')).indexOf(marker));
 assert.ok(collectionPositions.every((pos) => pos >= 0) &&
   collectionPositions.every((pos, i) => i === 0 || pos > collectionPositions[i - 1]),
   "approved Products experience must present Nutraxin, ESCO and pharmaceutical portfolio as one ordered story");
-assert.match(products, /<h1 id="np-products-title">Different products\.<br>One purpose\.<\/h1>/);
-assert.match(products, /Food Supplement Portfolio Review/, "genuine Nutraxin catalogue provenance remains present");
+assert.match(products, /<h1 id="np-products-title">Beautifully considered\.<br>Essentially yours\.<\/h1>/);
+assert.match(products, /data-photo-mode="original-packshot"/, "genuine product photography remains present");
 assert.match(products, /href="\/products\/nutraxin\/"/);
 assert.match(products, /href="\/products\/strategic-portfolio\/"/);
-assert.doesNotMatch(products, /£|\bGBP\b|Add to basket|Buy now|In stock/);
+const deliveryApproval = JSON.parse(text("config/retail/approved-nutraxin-reprice-release-20261127.json"));
+assert.equal(deliveryApproval.approval,"granted");
+assert.ok(Number.isSafeInteger(deliveryApproval.deliveryGrossPence) && deliveryApproval.deliveryGrossPence > 0);
+const deliveryLink = '<a href="/legal/returns/" data-nutraxin-delivery-disclosure>Standard UK delivery for Nutraxin is £' + (deliveryApproval.deliveryGrossPence/100).toFixed(2) + ' per eligible order.</a>';
+assert.equal(products.split(deliveryLink).length,2,"Exactly one approved delivery disclosure");
+assert.doesNotMatch(products.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,"").replace(deliveryLink,""), /£|\bGBP\b|Add to basket|Buy now|In stock/);
 
 const register = JSON.parse(text("apps/corporate/data/nutraxin-product-register.json"));
 const retail = JSON.parse(text("assets/data/nutraxin-retail-catalogue.json"));

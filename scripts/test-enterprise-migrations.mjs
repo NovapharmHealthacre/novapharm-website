@@ -16,6 +16,7 @@ const migrationFiles = [
   "009_authoritative_bulk_observations.sql",
   "010_source_scoped_medicine_marts.sql",
   "011_distribution_pilot_feedback.sql",
+  "012_wms_commerce_drafts.sql",
 ];
 const expectedMigrations = new Map(migrationFiles.map((file) => {
   const source = readFileSync(resolve("database", "sqlite", file), "utf8");
@@ -45,7 +46,7 @@ const requiredTables = [
   "population_age_sex_history", "practice_monthly_mapping", "medicine_mart_build_runs",
   "mart_medicine_source_month", "mart_medicine_source_geography_month", "mart_medicine_source_practice_month",
   "mart_medicine_source_presentation_month", "mart_medicine_source_supplier_month",
-  "wms_pilot_feedback",
+  "wms_pilot_feedback", "wms_commerce_drafts",
 ];
 
 async function validate(provider) {
@@ -85,18 +86,63 @@ async function validate(provider) {
   assert.match(pcaCostBoundary, /dataset_scope = 'epd' OR actual_cost IS NULL/i, "PCA marts must never invent actual-cost evidence.");
 }
 
+// Synthetic records only: verify durable security state across a provider restart.
+// This is a local relational acceptance check, not proof of cloud persistence or MFA.
+const fixtureTime = "2026-12-01T00:00:00.000Z";
+const fixtureExpiry = "2026-12-02T00:00:00.000Z";
+const fixtureUser = "workforce-persistence@example.invalid";
+const fixtureHash = createHash("sha256").update("synthetic-replay-fixture").digest("hex");
+
+async function writePersistenceFixtures(provider) {
+  await provider.transaction(async (tx) => {
+    await tx.run("INSERT INTO users(id, username, display_name, role, status, created_at, updated_at) VALUES(?, ?, ?, ?, ?, ?, ?)",
+      ["test-workforce-persistence", fixtureUser, "TEST Workforce Persistence", "employee", "active", fixtureTime, fixtureTime]);
+    for (const [id, revokedAt] of [["test-active-session", null], ["test-revoked-session", fixtureTime]]) {
+      await tx.run("INSERT INTO auth_sessions(id, username, access_type, credential_version, created_at, expires_at, last_seen_at, revoked_at) VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+        [id, fixtureUser, "employee", 1, fixtureTime, fixtureExpiry, fixtureTime, revokedAt]);
+    }
+    await tx.run("INSERT INTO security_replay_tokens(token_hash, purpose, expires_at, consumed_at) VALUES(?, ?, ?, ?)",
+      [fixtureHash, "test-workforce-persistence", fixtureExpiry, fixtureTime]);
+    await tx.run("INSERT INTO audit_logs(id, actor, action, entity_type, entity_id, correlation_id, occurred_at) VALUES(?, ?, ?, ?, ?, ?, ?)",
+      ["test-persistence-audit", fixtureUser, "test-session-revocation", "session", "test-revoked-session", "test-persistence-correlation", fixtureTime]);
+  });
+  await assert.rejects(provider.transaction(async (tx) => {
+    await tx.run("UPDATE auth_sessions SET revoked_at = NULL WHERE id = ?", ["test-revoked-session"]);
+    throw new Error("synthetic rollback");
+  }), /synthetic rollback/);
+}
+
+async function verifyPersistenceFixtures(provider) {
+  const sessions = await provider.all("SELECT id, access_type, revoked_at, credential_version FROM auth_sessions WHERE username = ? ORDER BY id", [fixtureUser]);
+  assert.deepEqual(sessions.map((row) => ({ ...row })), [
+    { id: "test-active-session", access_type: "employee", revoked_at: null, credential_version: 1 },
+    { id: "test-revoked-session", access_type: "employee", revoked_at: fixtureTime, credential_version: 1 },
+  ]);
+  const replay = await provider.one("SELECT consumed_at FROM security_replay_tokens WHERE token_hash = ?", [fixtureHash]);
+  assert.equal(replay?.consumed_at, fixtureTime);
+  const repeated = await provider.insertIgnore("security_replay_tokens", {
+    token_hash: fixtureHash, purpose: "test-workforce-persistence", expires_at: fixtureExpiry, consumed_at: fixtureExpiry,
+  }, ["token_hash"]);
+  assert.equal(Number(repeated.changes), 0, "Consumed replay token must remain unique after restart.");
+  assert.equal((await provider.one("SELECT consumed_at FROM security_replay_tokens WHERE token_hash = ?", [fixtureHash]))?.consumed_at, fixtureTime);
+  assert.equal((await provider.one("SELECT entity_id FROM audit_logs WHERE id = ?", ["test-persistence-audit"]))?.entity_id, "test-revoked-session");
+  assert.deepEqual(await provider.all("PRAGMA foreign_key_check", []), []);
+}
+
 try {
   const first = new SqliteProvider({ DATABASE_PATH: databasePath });
   await first.initialize();
   await validate(first);
+  await writePersistenceFixtures(first);
   await first.close();
 
   const second = new SqliteProvider({ DATABASE_PATH: databasePath });
   await second.initialize();
   await validate(second);
+  await verifyPersistenceFixtures(second);
   assert.equal(Number((await second.one("SELECT COUNT(*) AS value FROM schema_migrations", []))?.value || 0), migrationFiles.length);
   await second.close();
-  console.log(`Enterprise SQLite migrations validated twice: ${migrationFiles.length} ordered migrations, ${requiredTables.length} domain tables, checksum lock, constraints and foreign keys.`);
+  console.log(`Enterprise SQLite migrations validated twice: ${migrationFiles.length} ordered migrations, ${requiredTables.length} domain tables, checksum lock, constraints, foreign keys and synthetic session/replay/audit persistence.`);
 } finally {
   rmSync(temporaryRoot, { recursive: true, force: true });
 }

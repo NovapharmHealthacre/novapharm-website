@@ -1,0 +1,133 @@
+{
+  "schema": "novapharm.intelligence.publisher-discovery.v1",
+  "asOf": "2026-12-07",
+  "status": "discovery-only",
+  "productionAccepted": false,
+  "baseline": {
+    "pr": 1445,
+    "head": "bbf41b43487addb38c591b668ec48df8d46c0996",
+    "markets": 250,
+    "sources": 160,
+    "nationalCandidateMarkets": 97
+  },
+  "candidates": [
+    {
+      "candidateId": "B003-UZ",
+      "marketCode": "UZ",
+      "publisher": "Uzbekistan Centre for Pharmaceutical Products Safety",
+      "url": "https://old.uzpharm-control.uz/en/pages/state-register-of-medicines-and-medical-products",
+      "description": "State register publication, release 28 (2024); latest release not confirmed",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "public-register-or-publication",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B003-SV",
+      "marketCode": "SV",
+      "publisher": "El Salvador medicines regulator",
+      "url": "https://expedientes.medicamentos.gob.sv/productos/buscarProducto",
+      "description": "Public product search showing registration, holder and status",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "public-register-or-publication",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B003-BO",
+      "marketCode": "BO",
+      "publisher": "Bolivia AGEMED",
+      "url": "https://apiwww.agemed.gob.bo/api/listautcom",
+      "description": "Official daily list of approved registrations; page is not a verified JSON API",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "public-register-or-publication",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B003-DO",
+      "marketCode": "DO",
+      "publisher": "Dominican Republic DIGEMAPS",
+      "url": "https://consultas.digemaps.gob.do/registrosanitario",
+      "description": "Public sanitary registration consultation",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "public-register-or-publication",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    },
+    {
+      "candidateId": "B003-GT",
+      "marketCode": "GT",
+      "publisher": "Guatemala MSPAS",
+      "url": "https://medicamentos.mspas.gob.gt/servicios/consultas/registros/sanitarios-y-reconocimiento-mutuo",
+      "description": "Public sanitary registration consultation",
+      "domainCandidates": [
+        "D10",
+        "D12"
+      ],
+      "deliveryHint": "public-register-or-publication",
+      "documentation": "public-page-discovered",
+      "rights": "not-reviewed",
+      "transport": "not-tested",
+      "admission": "not-admitted",
+      "allowedUses": [],
+      "externalAI": false,
+      "training": false
+    }
+  ],
+  "publisherTermsPreScreen": [
+    {
+      "sourceId": "S122",
+      "documentation": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api",
+      "terms": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "finding": "Default CC BY 4.0 with additional attribution terms and third-party exceptions; individual indicator/resource provenance and approved uses must be verified.",
+      "rights": "not-approved"
+    },
+    {
+      "sourceId": "S008",
+      "documentation": "https://www.who.int/data/gho/info/gho-odata-api",
+      "terms": "https://data.who.int/about/data/terms-and-conditions",
+      "finding": "Commercial promotion and other restrictions require resource-specific assessment; no commercial or AI grant inferred.",
+      "rights": "not-approved"
+    },
+    {
+      "sourceId": "S123",
+      "documentation": "https://population.un.org/dataportalapi/index.html",
+      "terms": null,
+      "finding": "UN WPP site documents open API and CSV bulk download; exact resource licence, geography codes and release still require review.",
+      "rights": "not-approved"
+    }
+  ]
+}

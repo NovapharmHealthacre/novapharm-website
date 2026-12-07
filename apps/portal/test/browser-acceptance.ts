@@ -5,7 +5,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { type PortalArea, type PortalModule, portalModules, visiblePortalModules } from "@novapharm/portal-contracts";
-import { type Browser, type BrowserContext, type BrowserType, chromium, type Page, webkit } from "playwright";
+import { type Browser, type BrowserContext, type BrowserType, type ConsoleMessage, chromium, type Page, type Response, webkit } from "playwright";
+import { createOperationProfile, verifyNavigationSnapshot } from "./browser-operation-profile";
+import { canReuseModulePage, pageReuseMode, runModulePageSequence } from "./browser-page-lifecycle";
+import { runViewportBatches, viewportConcurrency, viewportScheduling } from "./viewport-batches";
 
 type StoredBrowserState = Awaited<ReturnType<BrowserContext["storageState"]>>;
 type AcceptanceViewport = Readonly<{ name: string; width: number; height: number }>;
@@ -63,9 +66,11 @@ if ((statSync(credentialPath).mode & 0o077) !== 0) throw new Error("Synthetic po
 
 let portalProcess: ChildProcess | undefined;
 let portalOutput = "";
+const operationProfile = createOperationProfile();
 let screenshots = 0;
 let axeRuns = 0;
 const findings: Finding[] = [];
+const visualEvidence: Array<{ label: string; fontFamily: string; canvas: string; ink: string; reducedMotion: boolean; images: number; missingAlt: number }> = [];
 
 async function waitForResponse(url: string, expectedStatus = 200): Promise<void> {
   const deadline = Date.now() + 30_000;
@@ -205,7 +210,7 @@ async function capture(page: Page, engine: string, viewport: string, name: strin
   // matrix. Keep exact screenshot coverage and fail if a bounded retry fails.
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      await page.screenshot({ path: screenshotPath, animations: "disabled", fullPage });
+      await operationProfile.measure("screenshot", () => page.screenshot({ path: screenshotPath, animations: "disabled", fullPage }));
       screenshots += 1;
       return;
     } catch (error) {
@@ -230,7 +235,21 @@ function axeDetail(violation: Readonly<{ help: string; nodes: readonly Readonly<
 }
 
 async function inspectLayout(page: Page, label: string): Promise<void> {
-  const layout = await page.evaluate(() => ({
+  const layout = await operationProfile.measure("layout", () => page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+    probe.style.backgroundColor = "var(--np-color-canvas, rgb(1, 2, 3))";
+    probe.style.color = "var(--np-color-label, rgb(1, 2, 3))";
+    document.body.append(probe);
+    const canvas = getComputedStyle(probe).backgroundColor;
+    const ink = getComputedStyle(probe).color;
+    probe.remove();
+    return ({
+    canvas, ink,
+    fontFamily: getComputedStyle(document.body).fontFamily,
+    reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    images: document.images.length,
+    missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).length,
     viewportWidth: document.documentElement.clientWidth,
     documentWidth: document.documentElement.scrollWidth,
     layoutVersion: getComputedStyle(document.documentElement).getPropertyValue("--np-layout-contract").trim(),
@@ -251,7 +270,14 @@ async function inspectLayout(page: Page, label: string): Promise<void> {
       document.body.innerText.includes("The string did not match the expected pattern") ||
       document.body.innerText.includes("Secure portal backend is not active on this static host yet") ||
       document.body.innerText.includes("Internal Server Error"),
+    });
   }));
+  visualEvidence.push({label, fontFamily:layout.fontFamily, canvas:layout.canvas, ink:layout.ink, reducedMotion:layout.reducedMotion, images:layout.images, missingAlt:layout.missingAlt});
+  assert.equal(layout.canvas, "rgb(255, 255, 255)", `${label}: approved canvas colour`);
+  assert.equal(layout.ink, "rgb(11, 11, 14)", `${label}: approved ink colour`);
+  assert.match(layout.fontFamily, /apple-system|system-ui/i, `${label}: platform typography`);
+  assert.equal(layout.reducedMotion, true, `${label}: reduced-motion preference`);
+  assert.equal(layout.missingAlt, 0, `${label}: images without alt attributes`);
   assert.equal(layout.layoutVersion, "1", `${label}: shared Apple HIG layout CSS was not loaded`);
   assert.equal(layout.unboundedGrids, 0, `${label}: metrics grid extends outside the viewport`);
   assert.equal(layout.unboundedTables, 0, `${label}: data table is not bounded to its own scrolling region`);
@@ -269,7 +295,7 @@ async function captureInteractionState(
 ): Promise<void> {
   await inspectLayout(page, `${engine} ${viewport.name} ${name}`);
   await capture(page, engine, viewport.name, name, true);
-  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
   axeRuns += 1;
   for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
     findings.push({ engine, viewport: viewport.name, route: page.url(), type: `axe:${violation.id}`, detail: axeDetail(violation) });
@@ -277,34 +303,52 @@ async function captureInteractionState(
 }
 
 async function inspectModule(
-  context: BrowserContext,
+  page: Page,
   engine: string,
   viewport: (typeof viewports)[number],
   module: PortalModule,
 ): Promise<void> {
-  const page = await context.newPage();
   const consoleErrors: string[] = [];
   const failedResources: string[] = [];
-  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text()); });
-  page.on("pageerror", (error) => consoleErrors.push(error.message));
-  page.on("response", (response) => {
+  const onConsole = (message: ConsoleMessage) => { if (message.type() === "error") consoleErrors.push(message.text()); };
+  const onError = (error: Error) => consoleErrors.push(error.message);
+  const onResponse = (response: Response) => {
     if (response.status() >= 400 && !response.request().isNavigationRequest()) failedResources.push(`${response.status()} ${response.url()}`);
-  });
+  };
+  page.on("console", onConsole);
+  page.on("pageerror", onError);
+  page.on("response", onResponse);
   try {
-    const response = await page.goto(`${portalOrigin}${module.route}`, { waitUntil: "domcontentloaded", timeout: 30_000 });
+    const response = await operationProfile.measure("navigation", () => page.goto(`${portalOrigin}${module.route}`, { waitUntil: "domcontentloaded", timeout: 30_000 }));
     assert.equal(response?.status(), 200, `${engine} ${module.route}: navigation failed`);
+    assert.equal(page.url(), new URL(module.route, portalOrigin).href, `${engine} ${module.route}: unexpected document URL`);
     assert.match(response?.headers()["content-security-policy"] ?? "", /frame-ancestors 'none'/);
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
-    await page.locator(".data-context").waitFor({ state: "visible", timeout: 20_000 });
+    // Retain the original strict visibility gate; report the failing scope without
+    // logging rendered protected content, session details, query strings or screenshots.
+    try {
+      await page.locator(".data-context").waitFor({ state: "visible", timeout: 20_000 });
+    } catch (error) {
+      const actualPath = new URL(page.url()).pathname;
+      throw new Error(
+        `${engine} ${viewport.name} ${module.code} ${module.route}: data-context visibility failed (actual path: ${actualPath})`,
+        { cause: error },
+      );
+    }
     if (module.code === "executive.nhs-data") {
       await page.getByRole("button", { name: "Filters", exact: true }).waitFor({ state: "visible", timeout: 20_000 });
     } else {
       await page.locator(".icon-command:not(:disabled)").waitFor({ state: "visible", timeout: 20_000 });
     }
     const expectedHeading = module.code === "executive.nhs-data" ? "Search a medicine" : module.code === "customer.dashboard" ? "Everything for your NovaPharm business." : module.code === "employee.dashboard" ? "One network. Clear decisions." : module.code === "employee.orders" ? "Telesales, without friction." : module.title;
-    assert.equal(await page.locator("h1").textContent(), expectedHeading);
-    assert.equal(await page.locator(".workflow-status").textContent(), "");
-    assert.match(await page.locator('meta[name="robots"]').getAttribute("content") ?? "", /noindex/);
+    const [heading, workflowStatus, robots] = await Promise.all([
+      page.locator("h1").textContent(),
+      page.locator(".workflow-status").textContent(),
+      page.locator('meta[name="robots"]').getAttribute("content"),
+    ]);
+    assert.equal(heading, expectedHeading);
+    assert.equal(workflowStatus, "");
+    assert.match(robots ?? "", /noindex/);
     if (module.code === "executive.nhs-data") {
       assert.equal(await page.locator('img[alt="PharmaScope"]').count(), 1);
       assert.match(await page.locator('img[alt="PharmaScope"]').getAttribute("src") ?? "", /pharmascope-logo-reverse\.svg/);
@@ -325,9 +369,28 @@ async function inspectModule(
       }
       if (module.code === "customer.dashboard") {
         assert.equal(await page.locator(".customer-editorial-packshots img").count(), 3);
-        assert.equal(await page.locator(".customer-primary-nav a").count(), 5);
+        assert.equal(await page.locator(".customer-primary-nav a").count(), 6);
+        assert.equal(await page.getByRole("navigation", { name: "Common customer tasks" }).count(), 1);
         await page.locator(".customer-editorial-hero h1").waitFor({ state: "visible" });
       }
+    }
+    if (module.area === "customer") {
+      const primary = page.getByRole("navigation", { name: "Customer workspace primary navigation" });
+      assert.equal(await primary.count(), 1, `${module.code}: primary navigation missing`);
+      assert.equal(await primary.locator("a").count(), 6, `${module.code}: primary destinations missing`);
+      if (module.code !== "customer.dashboard") {
+        const related = page.getByRole("navigation", { name: "Related customer tasks" });
+        assert.equal(await related.count(), 1, `${module.code}: related tasks missing`);
+        assert.ok(await related.locator("a").count() >= 2, `${module.code}: missing related destinations`);
+      }
+      const destinations = ["customer.dashboard", "customer.products", "customer.orders", "customer.documents", "customer.account", "customer.support"].map((code) => {
+        const entry = visiblePortalModules.find((candidate) => candidate.code === code);
+        assert.ok(entry, `Missing canonical destination ${code}`);
+        return { route: entry.route, current: module.code === code ? "page" : null };
+      });
+      const links = await operationProfile.measure("customer-navigation", () => primary.locator("a").evaluateAll((anchors) =>
+        anchors.map((anchor) => ({ href: anchor.getAttribute("href"), current: anchor.getAttribute("aria-current") }))));
+      verifyNavigationSnapshot(links, destinations, module.code);
     }
     // Authenticated account/help routes must allow the optional first-run
     // guidance to be replayed without granting a new role or loading records.
@@ -352,20 +415,46 @@ async function inspectModule(
     const expectedDataState = module.code === "executive.nhs-data" ? "No governed intelligence data loaded" : "Synthetic validation data";
     assert.equal(await page.getByText(expectedDataState, { exact: true }).count(), 1);
     await inspectLayout(page, `${engine} ${viewport.name} ${module.route}`);
+    if (viewport.name === "desktop-1440") {
+      // Inspect only CSS values, never account data, DOM contents or credentials.
+      // This catches stylesheet extraction/cascade regressions before Axe's
+      // final all-routes report, without weakening accessibility acceptance.
+      const selected = page.locator(".workspace-sidebar nav a[aria-current='page']");
+      if (await selected.count()) {
+        const inkAndSurface = await selected.evaluate((link) => {
+          const status = link.querySelector("small");
+          return {
+            background: getComputedStyle(link).backgroundColor,
+            title: getComputedStyle(link).color,
+            status: status ? getComputedStyle(status).color : null,
+          };
+        });
+        assert.deepEqual(inkAndSurface, {
+          background: "rgb(248, 247, 243)",
+          title: "rgb(11, 11, 14)",
+          status: "rgb(11, 11, 14)",
+        }, `${module.route}: accessible active sidebar palette changed`);
+      }
+    }
     assert.deepEqual(failedResources, [], `${engine} ${module.route}: failed subresources`);
     assert.deepEqual(consoleErrors, [], `${engine} ${module.route}: console errors`);
 
     const keyViewport = viewport.name === "desktop-1440" || viewport.name === "mobile-390";
     await capture(page, engine, viewport.name, module.code, keyViewport);
     if (keyViewport) {
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
       axeRuns += 1;
       for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
         findings.push({ engine, viewport: viewport.name, route: module.route, type: `axe:${violation.id}`, detail: axeDetail(violation) });
       }
     }
+    // Also observe late resource/console failures during screenshot and Axe.
+    assert.deepEqual(failedResources, [], `${engine} ${module.route}: failed subresources after evidence capture`);
+    assert.deepEqual(consoleErrors, [], `${engine} ${module.route}: console errors after evidence capture`);
   } finally {
-    await page.close();
+    page.off("console", onConsole);
+    page.off("pageerror", onError);
+    page.off("response", onResponse);
   }
 }
 
@@ -378,9 +467,9 @@ async function inspectSystemPage(
   expectedH1: string,
   name: string,
 ): Promise<void> {
-  const page = await context.newPage();
+  const page = await operationProfile.measure("page-open", () => context.newPage());
   try {
-    const response = await page.goto(`${portalOrigin}${route}`, { waitUntil: "domcontentloaded" });
+    const response = await operationProfile.measure("navigation", () => page.goto(`${portalOrigin}${route}`, { waitUntil: "domcontentloaded" }));
     assert.equal(response?.status(), expectedStatus);
     await page.getByRole("heading", { level: 1, name: expectedH1 }).waitFor();
     assert.match(response?.headers()["x-robots-tag"] ?? "", /noindex/);
@@ -388,14 +477,14 @@ async function inspectSystemPage(
     const keyViewport = viewport.name === "desktop-1440" || viewport.name === "mobile-390";
     await capture(page, engine, viewport.name, name, keyViewport);
     if (keyViewport) {
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      const result = await operationProfile.measure("axe", () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze());
       axeRuns += 1;
       for (const violation of result.violations.filter((item) => item.impact === "serious" || item.impact === "critical")) {
         findings.push({ engine, viewport: viewport.name, route, type: `axe:${violation.id}`, detail: axeDetail(violation) });
       }
     }
   } finally {
-    await page.close();
+    await operationProfile.measure("page-close", () => page.close());
   }
 }
 
@@ -850,20 +939,39 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
   const states = new Map<PortalArea, StoredBrowserState>();
   const browser = await browserType.launch({ headless: true });
   try {
-    await verifyAuthenticationBoundaries(browser, engine);
-    for (const area of areas) states.set(area, await login(browser, area));
+    await operationProfile.measure("authentication", () => verifyAuthenticationBoundaries(browser, engine));
+    for (const area of areas) states.set(area, await operationProfile.measure("authentication", () => login(browser, area)));
 
-    for (const viewport of interactionOnly ? [] : viewports) {
+    // Ordinary viewports use isolated browser contexts with at most two in flight.
+    // Keep keyboard-focus and Axe evidence viewports serial, and interactions
+    // strictly after all matrix work. Local runs retain the serial default.
+    const concurrency = viewportConcurrency(process.env);
+    const scheduling = viewportScheduling(process.env);
+    console.log(`${engine}: viewport matrix concurrency ${concurrency}, scheduler ${scheduling}, page reuse ${pageReuseMode(process.env)}`);
+    await runViewportBatches(interactionOnly ? [] : viewports, concurrency,
+      (viewport) => viewport.name === "desktop-1440" || viewport.name === "mobile-390",
+      async (viewport) => {
+      const viewportStartedAt = performance.now();
       const anonymous = await browser.newContext(contextOptions(viewport));
-      await inspectSystemPage(anonymous, engine, viewport, "/", 200, "Sign in to the right workspace", "login");
-      await anonymous.close();
+      try {
+        await inspectSystemPage(anonymous, engine, viewport, "/", 200, "Welcome to NovaPharm.", "login");
+      } finally {
+        await anonymous.close();
+      }
 
       for (const area of areas) {
         const context = await browser.newContext(contextOptions(viewport, states.get(area)));
         try {
-          for (const module of visiblePortalModules.filter((entry) => entry.area === area)) {
-            await inspectModule(context, engine, viewport, module);
-          }
+          const modules = visiblePortalModules.filter((entry) => entry.area === area);
+          const reuseMode = pageReuseMode(process.env);
+          await runModulePageSequence(modules, {
+            eligible: (module) => canReuseModulePage(reuseMode, engine, viewport.name, area, module),
+            open: () => operationProfile.measure("page-open", () => context.newPage()),
+            inspect: (page, module) => inspectModule(page, engine, viewport, module),
+            clean: async (page) => !page.isClosed() && context.pages().length === 1 &&
+              await page.evaluate(() => sessionStorage.length === 0 && window.name === "" && window.opener === null),
+            close: (page) => operationProfile.measure("page-close", () => page.close()),
+          });
           if (area === "customer") {
             await inspectSystemPage(context, engine, viewport, "/portal/change-password/", 200, "Replace your temporary password", "password-change");
           }
@@ -874,8 +982,8 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
           await context.close();
         }
       }
-      console.log(`${engine}: completed ${viewport.name}`);
-    }
+      console.log(`${engine}: completed ${viewport.name} in ${Math.round(performance.now() - viewportStartedAt)} ms`);
+    }, scheduling);
   } finally {
     await browser.close();
   }
@@ -883,9 +991,11 @@ async function runEngine(engine: string, browserType: BrowserType): Promise<void
   // Start a fresh process for interaction acceptance without skipping any
   // viewport, role, route or interaction assertion. Reuse only the scoped
   // synthetic cookies captured by the login fixtures.
+  const interactionStartedAt = performance.now();
   const interactionBrowser = await browserType.launch({ headless: true });
   try {
-    await verifyInteractions(interactionBrowser, engine, states);
+    await operationProfile.measure("interactions", () => verifyInteractions(interactionBrowser, engine, states));
+    console.log(`${engine}: completed all authenticated interaction assertions in ${Math.round(performance.now() - interactionStartedAt)} ms`);
   } finally {
     await interactionBrowser.close();
   }
@@ -911,6 +1021,9 @@ try {
     visibleInformationalModuleCount: visiblePortalModules.length,
     screenshots,
     axeRuns,
+    visualEvidence,
+    operationProfile: operationProfile.summary(),
+    visualEvidenceScope: "Rendered synthetic module checks; not independent live deployment or human image approval",
     seriousOrCriticalAccessibilityFindings: findings,
     data: "synthetic and non-confidential only",
     indexing: "disabled",
@@ -924,6 +1037,7 @@ try {
   assert.deepEqual(findings, [], `Serious or critical accessibility findings:\n${JSON.stringify(findings, null, 2)}`);
   console.log(`Portal browser acceptance passed: ${screenshots} screenshots, ${axeRuns} Axe runs, ${portalModules.length} governed modules (${visiblePortalModules.length} visible), ${selectedEngines.length} engine(s).`);
 } finally {
+  console.log("Portal browser operation profile (aggregate milliseconds, overlapping operations are not wall time): " + JSON.stringify(operationProfile.summary()));
   if (portalProcess && portalProcess.exitCode === null) {
     portalProcess.kill("SIGTERM");
     await Promise.race([

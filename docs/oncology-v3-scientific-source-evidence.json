@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-04",
+  "status": "source-check-completed-independent-scientific-review-pending",
+  "baseline": "1f7724adcd1847a8162e29b54fe13bd154299c2d",
+  "approvedArchiveGitBlob": "6a32c0009b9d3bb716edb7894d580136b784cd92",
+  "checks": [
+    {
+      "topic": "Global burden",
+      "source": "https://doi.org/10.3322/caac.70090",
+      "casesMillions": 20.6,
+      "deathsMillions": 9.8,
+      "incidence": [
+        [
+          "Lung",
+          12.8
+        ],
+        [
+          "Female breast",
+          11.8
+        ],
+        [
+          "Colorectal",
+          9.9
+        ],
+        [
+          "Prostate",
+          7.5
+        ],
+        [
+          "Stomach",
+          4.7
+        ]
+      ],
+      "mortality": [
+        [
+          "Lung",
+          19.1
+        ],
+        [
+          "Colorectal",
+          9.4
+        ],
+        [
+          "Liver",
+          7.5
+        ],
+        [
+          "Female breast",
+          7.1
+        ],
+        [
+          "Stomach",
+          6.6
+        ]
+      ],
+      "note": "Primary paper preferred to IARC press-summary rounding discrepancy. Percentages are shares of worldwide cases or deaths, not survival rates."
+    },
+    {
+      "topic": "Molecular foundations",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35022204/",
+      "note": "Six editorial lenses, not the complete published hallmarks taxonomy."
+    },
+    {
+      "topic": "Therapeutic science",
+      "source": "https://www.cancer.gov/about-cancer/treatment/types",
+      "note": "Educational categories, not product authorisation or patient advice; modality-specific review remains required."
+    },
+    {
+      "topic": "Clinical evidence",
+      "source": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics",
+      "note": "US guidance supports endpoint terminology; no UK authorisation inferred."
+    },
+    {
+      "topic": "Responsible access",
+      "source": "https://www.gov.uk/guidance/good-manufacturing-practice-and-good-distribution-practice",
+      "note": "Qualification and lawful supply boundaries retained; no operational authorisation inferred."
+    }
+  ],
+  "independentAcceptance": null,
+  "mediaClearance": "0/25",
+  "productionEnabled": false,
+  "ownerScientificReview": {
+    "date": "2026-12-05",
+    "status": "approved-by-owner-in-chat",
+    "scope": "Owner states all scientific content has been reviewed and approved; covers five registered domains. This is owner acceptance, not an independently authenticated scientific reviewer submission.",
+    "domains": [
+      "Global burden",
+      "Molecular foundations",
+      "Therapeutic science",
+      "Clinical evidence",
+      "Responsible access"
+    ],
+    "deploymentIntent": "Owner states they can perform deployment and live verification; guarded release and independent production acceptance remain required."
+  }
+}

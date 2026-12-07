@@ -18,9 +18,11 @@ const content=`<main id="main" class="np-order-track" data-np-order-lookup>
 <form class="np-order-track-form"><label for="np-order-reference">Order reference</label>
 <div class="np-order-track-controls"><input id="np-order-reference" name="order_ref" placeholder="NUT-… or ESCO-…" type="text" autocomplete="off" spellcheck="false" maxlength="52" required>
 <button type="submit">Check status</button></div></form>
-<p class="np-order-track-result" data-np-order-status role="status" aria-live="polite" hidden></p></section>
+<p class="np-order-track-result" data-np-order-status role="status" aria-live="polite" hidden></p>
+<p class="np-order-track-next" data-np-order-next role="status" aria-live="polite" hidden></p>
+<p class="np-order-track-help"><a href="mailto:support@novapharmhealthcare.com">Need help? Contact customer support</a>. Keep your reference private; never send card details or passwords.</p></section>
 <section class="np-order-track-wrap np-order-track-note"><h2>Payment is not delivery.</h2><p>A paid order means payment has been confirmed by the checkout service. Picking, dispatch, carrier tracking and delivery require separate verified events. An ESCO order request does not mean payment has been taken.</p>
-<a href="/products/nutraxin/">Nutraxin collection</a><a href="/products/esco/">ESCO collection</a></section></main>`;
+<a href="/products/nutraxin/account/">Personal Nutraxin account</a><a href="mailto:support@novapharmhealthcare.com">Need help with your order?</a><a href="/products/nutraxin/">Nutraxin collection</a><a href="/products/esco/">ESCO collection</a></section></main>`;
 
 // A derived route must not inherit product-portfolio photography or Products-only
 // JSON-LD/social identity. The Products artwork is approved for that route alone.
@@ -54,6 +56,7 @@ html=removeInheritedProductMedia(html);
 const target=join(root,'products/track/index.html');mkdirSync(dirname(target),{recursive:true});writeFileSync(target,html,'utf8');
 assert(market.includes('<a href="/products/esco/">Shop ESCO</a>'));
 writeFileSync(marketPath,market.replace('<a href="/products/esco/">Shop ESCO</a>','<a href="/products/esco/">Shop ESCO</a><a href="/products/track/">Track an order</a>'),'utf8');
-assert(template.includes('class="npd-commerce-link"'));
-writeFileSync(productsPath,template.replace('href="/products/marketplace/">Search all 392 products</a>','href="/products/marketplace/">Search all 392 products</a><a href="/products/track/">Track an order</a>'),'utf8');
+if(template.includes('data-nps-quick')) assert(template.includes('href="/products/track/"'));
+else { assert(template.includes('class="npd-commerce-link"'));
+writeFileSync(productsPath,template.replace('href="/products/marketplace/">Search all 392 products</a>','href="/products/marketplace/">Search all 392 products</a><a href="/products/track/">Track an order</a>'),'utf8'); }
 console.log('Generated privacy-safe, unified Nutraxin and ESCO order-status lookup.');

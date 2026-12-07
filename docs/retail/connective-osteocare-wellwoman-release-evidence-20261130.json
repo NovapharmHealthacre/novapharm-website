@@ -1,0 +1,36 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-11-30",
+  "status": "MANUFACTURER_REVIEWED_PENDING_PUBLICATION_AND_PAYMENT",
+  "physicalCurrentUKPackInspected": false,
+  "scope": "Robbie final GTIN and pack; manufacturer online complete ingredients, nutrients, directions and warnings compared with exact UK GTIN references. Owner-authorised front images match product family; counts established by supplier/UK reference, not visible on the front. No physical pack inspection asserted.",
+  "products": [
+    {
+      "gtin": "5021265227471",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/osteocare-glucosamine-and-chondroitin-tablets",
+      "independentGtinPackSourceUrl": "https://perdose.co.uk/p/vitabiotics-osteocare-glucosamine-and-chondroitin-60-tablets/",
+      "compositionCrossReference": "https://perdose.co.uk/p/vitabiotics-osteocare-glucosamine-and-chondroitin-60-tablets/",
+      "pack": "60 Tablets",
+      "imageBlob": "2a55c42d5d1f144400b2ca855433a04b59f2ec7c",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    },
+    {
+      "gtin": "5021265243792",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellwoman-plus-omega-3-6-9-tablets-and-capsules",
+      "independentGtinPackSourceUrl": "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-omega-3-6-9-56-tablets/p/296360",
+      "compositionCrossReference": "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-omega-3-6-9-56-tablets/p/296360",
+      "pack": "56 Tablets/Capsules",
+      "imageBlob": "43388ff51c05476fcbc150cfafa034f0b25ae48f",
+      "imageFrontMatch": true,
+      "ingredientsDirectionsWarningsReviewed": true,
+      "vatBasisPoints": 2000,
+      "sourceImageOwnerAuthorized": true,
+      "customerPaymentOfferAdmitted": false
+    }
+  ],
+  "vatAuthority": "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960"
+}

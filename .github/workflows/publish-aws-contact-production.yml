@@ -48,7 +48,11 @@ on:
       - 'scripts/apply-products-editorial.mjs'
       - 'assets/media/about/**'
       - 'scripts/apply-about-editorial.mjs'
+      - 'scripts/generate-connective-source-directory.mjs'
+      - 'assets/data/connective-owner-price-guide.json'
       - 'scripts/build-site.mjs'
+      - 'scripts/verify-public-brand-source-live.mjs'
+      - 'scripts/test-public-brand-source-live.mjs'
       - 'scripts/version-public-visual-assets.mjs'
       - 'assets/css/homepage-editorial.css'
       # The Apple-27-informed web foundation is part of the shipped public CSS.
@@ -98,6 +102,8 @@ on:
       - 'assets/js/marketing-attribution.js'
       - 'legal/cookies/index.html'
       - 'legal/privacy/index.html'
+      # Reissue exactly-approved consumer retail releases when their scope manifest changes.
+      - 'config/retail/approved-connective-checkout-release-20261126.json'
       - '.github/workflows/publish-aws-contact-production.yml'
       # Dispatch deduplication changes must trigger one independently verified publication.
       - '.github/workflows/dispatch-approved-aws-contact-release.yml'
@@ -107,6 +113,15 @@ on:
       - 'scripts/test-intelligence-technology-page.mjs'
       - 'docs/strategy/global-distribution-execution.md'
       - 'package.json'
+      # Carry forward only explicitly scoped locked dependency updates.
+      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
+      - 'apps/corporate/package.json'
+      - 'apps/founder/package.json'
+      - 'apps/portal/package.json'
+      - 'apps/status/package.json'
+      - 'apps/technology/package.json'
+      - 'packages/design-system/package.json'
   workflow_dispatch:
     inputs:
       expected_sha:
@@ -117,15 +132,41 @@ on:
         description: Verified eu-north-1 AWS HTTP API origin, HTTPS without a path
         type: string
         required: true
+      branding_only:
+        description: Manually authorize only a separately signed public branding release; no customer activation
+        type: boolean
+        required: false
+        default: false
+      original_design:
+        description: Publish only independently accepted original V10/V13 canonical overlay
+        type: boolean
+        required: false
+        default: false
+      original_design_sole_owner:
+        description: Explicit scoped sole-owner governance (authenticated owner, complete rights dossier, exact-main CI)
+        type: boolean
+        required: false
+        default: false
+      original_design_approval_pr:
+        description: Merged exact-main PR carrying the selected authorization
+        type: string
+        required: false
+      original_design_digest:
+        description: Exact 64-character approved production-shaped receipt digest
+        type: string
+        required: false
 
 permissions:
   contents: read
   pages: write
   id-token: write
   deployments: read
+  pull-requests: read
+  issues: read
+  actions: read
 
-# Exact-main verification precedes build; a verified artifact may publish later
-# only when last successful Pages deployment and current main prove forward ancestry.
+# Builds may be queued from a reviewed ancestor, but production publication
+# requires exact current main and forward ancestry from the last live release.
 concurrency:
   # v3 isolates the guarded AWS-backed publisher from stale v2 Pages recovery locks.
   # Preserve one active/one pending publisher, independent forward-only ancestry
@@ -145,17 +186,282 @@ jobs:
         with:
           fetch-depth: 2
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha || github.sha }}
-      - name: Enforce owner-approved contact-production permission
+      - name: Enforce separately approved customer-production or public-branding-only permissions
         id: owner_hold
         shell: bash
+        # Dispatch inputs must enter the shell as environment variables, never
+        # via raw GitHub expression interpolation inside executable Bash.
+        env:
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY_REQUESTED: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
-          # Fail closed: no approved owner sign-off, no AWS health, dispatch or Pages publish.
-          if jq -e '.productionSignoff == "granted" and .productionPermissions.activatePublicCustomerAccess == true' config/intelligence/owner-production-constraints.json >/dev/null 2>&1; then
+          # Never let a branding-only dispatch inherit a broader customer release.
+          # This branch must pass the separate exact-SHA, pinned-Contact, denied-
+          # customer-permissions contract even if general customer signoff changes.
+          if [ "${ORIGINAL_DESIGN:-false}" = "true" ]; then
+            if [ "$RELEASE_EVENT" = "workflow_dispatch" ] && [ "$BRANDING_ONLY_REQUESTED" = "true" ] && \
+                 BRANDING_ONLY=true node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"; then
+              echo "hold=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "hold=true" >> "$GITHUB_OUTPUT"
+              echo "::error::Original design exact-artifact authorization is absent or invalid."
+              exit 1
+            fi
+          elif [ "$BRANDING_ONLY_REQUESTED" = "true" ]; then
+            if [ "$RELEASE_EVENT" = "workflow_dispatch" ] && \
+                 BRANDING_ONLY=true node scripts/verify-public-branding-only-release.mjs; then
+              echo "hold=false" >> "$GITHUB_OUTPUT"
+              echo "Scoped static branding publishing approved; protected customer services remain disabled."
+            else
+              echo "hold=true" >> "$GITHUB_OUTPUT"
+              echo "Branding-only publishing denied; general customer signoff cannot authorize this scope."
+            fi
+          elif jq -e '.productionSignoff == "granted" and .productionPermissions.activatePublicCustomerAccess == true' config/intelligence/owner-production-constraints.json >/dev/null 2>&1; then
+            # Preserve the existing ordinary customer-production gate verbatim.
             echo "hold=false" >> "$GITHUB_OUTPUT"
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               node scripts/verify-consumer-receipt-release.mjs; then
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact merged consumer receipt repair publication approved; general customer-production permissions remain denied."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               node scripts/verify-nutraxin-reprice-release.mjs; then
+            # Owner-approved existing retail price revision only; no wider customer access.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact nineteen-product Nutraxin pricing publication approved."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "9f3cb6a6b2464b4f87e879c3bdaae8cf0cfda900" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "eighty-seven-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222513","5021265222551","5021265222605","5021265222902","5021265223305","5021265223350","5021265223510","5021265223534","5021265223855","5021265224081","5021265227396","5021265227471","5021265242337","5021265243341","5021265243372","5021265243389","5021265243518","5021265243792","5021265244072","5021265244157","5021265244423","5021265244447","5021265244843","5021265245611","5021265246342","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5021265251858","5060062999488","5060062999518","5060149820094","5060216560151","5060216560724","5060216560779","5060216561295","5060216561318","5060216564081","5060216564098","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                  config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201\.json|audit/generated/image-inventory\.json|scripts/reconcile-connective-archived-delta\.mjs|scripts/reconcile-connective-archived-delta\.test\.mjs|\.github/workflows/publish-aws-contact-production\.yml)$'; then
+            # Exact 87-product owner-authorised release. Customer auth, medicines, email and infrastructure remain denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact eighty-seven-product storefront publication approved; AWS admission independent."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "b92d676e8af0795204a048b354d0ac4c4f04175a" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "eighty-six-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222513","5021265222551","5021265222605","5021265222902","5021265223305","5021265223350","5021265223510","5021265223534","5021265223855","5021265224081","5021265227396","5021265227471","5021265242337","5021265243341","5021265243372","5021265243389","5021265243518","5021265243792","5021265244072","5021265244157","5021265244423","5021265244447","5021265244843","5021265245611","5021265246342","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5060062999488","5060062999518","5060149820094","5060216560151","5060216560724","5060216560779","5060216561295","5060216561318","5060216564081","5060216564098","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                  config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|docs/retail/connective-seven-consumer-release-evidence-20261201\.json|audit/generated/image-inventory\.json|scripts/reconcile-connective-archived-delta\.mjs|scripts/reconcile-connective-archived-delta\.test\.mjs|\.github/workflows/publish-aws-contact-production\.yml)$'; then
+            # Exact 86-product owner-authorised release. Customer auth, medicines, email and infrastructure remain denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact eighty-six-product storefront publication approved; AWS admission independent."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "57193af0c749c7f2c0e1da1b3a856970ddc852af" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "seventy-nine-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222513","5021265222551","5021265222605","5021265222902","5021265223305","5021265223350","5021265223510","5021265223534","5021265224081","5021265227396","5021265227471","5021265242337","5021265243341","5021265243372","5021265243389","5021265243792","5021265244072","5021265244157","5021265244447","5021265245611","5021265246342","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5060062999488","5060062999518","5060149820094","5060216560151","5060216560724","5060216560779","5060216561318","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                  config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|docs/retail/connective-six-consumer-release-evidence-20261201\.json|audit/generated/image-inventory\.json|scripts/reconcile-connective-archived-delta\.mjs|scripts/reconcile-connective-archived-delta\.test\.mjs|\.github/workflows/publish-aws-contact-production\.yml)$'; then
+            # Exact 79-product owner-authorised release. Customer auth, medicines, email and infrastructure remain denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact seventy-nine-product storefront publication approved; AWS admission independent."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "13c4d82e85b804808850bb7635f862ba217190dc" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "seventy-three-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222513","5021265222551","5021265222605","5021265222902","5021265223305","5021265223350","5021265223510","5021265223534","5021265224081","5021265227396","5021265227471","5021265242337","5021265243341","5021265243372","5021265243389","5021265243792","5021265244072","5021265244157","5021265244447","5021265245611","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5060062999488","5060062999518","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                 config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|audit/generated/image-inventory\.json|\.github/workflows/publish-aws-contact-production\.yml|docs/retail/connective-rosehip-perfectil-release-evidence-20261201\.json|scripts/test-multibrand-retail\.mjs|scripts/generate-retail-expansion\.mjs|scripts/lib/verified-commerce-sitemap\.mjs|scripts/test-verified-commerce-sitemap\.mjs|scripts/verify-restored-commerce-392-live\.mjs|scripts/audit-public-navigation-assets-live\.mjs)$'; then
+            # Exact owner-approved 73-product public content only; the existing
+            # AWS offer admission gate remains independent and all other permissions denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact seventy-three-product storefront publication approved; no new payment or customer permissions."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "6be8d30561494129c5861d0914ce30d0e6fbd0a2" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "seventy-one-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222551","5021265222605","5021265222902","5021265223305","5021265223510","5021265223534","5021265224081","5021265227396","5021265227471","5021265242337","5021265243341","5021265243372","5021265243389","5021265243792","5021265244072","5021265244157","5021265244447","5021265245611","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5060062999488","5060062999518","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                 config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|audit/generated/image-inventory\.json|\.github/workflows/publish-aws-contact-production\.yml|docs/retail/connective-osteocare-wellwoman-release-evidence-20261130\.json|scripts/test-multibrand-retail\.mjs|scripts/generate-retail-expansion\.mjs|scripts/lib/verified-commerce-sitemap\.mjs|scripts/test-verified-commerce-sitemap\.mjs|scripts/verify-restored-commerce-392-live\.mjs|scripts/audit-public-navigation-assets-live\.mjs)$'; then
+            # Exact owner-approved 71-product public content only; the existing
+            # AWS offer admission gate remains independent and all other permissions denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact seventy-one-product storefront publication approved; no new payment or customer permissions."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "8a6c1fafe90238c2e956d6b0f2fa41e02b473fda" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "sixty-nine-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222551","5021265222605","5021265222902","5021265223305","5021265223510","5021265223534","5021265224081","5021265227396","5021265242337","5021265243341","5021265243372","5021265243389","5021265244072","5021265244157","5021265244447","5021265245611","5021265247400","5021265248223","5021265249282","5021265249305","5021265250592","5021265251025","5021265251124","5060062999488","5060062999518","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                 config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(src/content/approved-consumer-catalogue\.json|config/retail/approved-connective-checkout-release-20261126\.json|assets/data/connective-owner-price-guide\.json|docs/retail/connective-395-release-readiness-20261129\.json|audit/generated/image-inventory\.json|\.github/workflows/publish-aws-contact-production\.yml|docs/retail/connective-two-vitabiotics-release-evidence-20261130\.json|scripts/test-multibrand-retail\.mjs|scripts/generate-retail-expansion\.mjs|scripts/lib/verified-commerce-sitemap\.mjs|scripts/test-verified-commerce-sitemap\.mjs|scripts/verify-restored-commerce-392-live\.mjs|scripts/audit-public-navigation-assets-live\.mjs)$'; then
+            # Exact owner-approved 69-product public content only; the existing
+            # AWS offer admission gate remains independent and all other permissions denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact sixty-nine-product storefront publication approved; no new payment or customer permissions."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               [ "$(git hash-object src/content/approved-consumer-catalogue.json)" = "be09d066455bb5686cec639e6dda134773b16b60" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json --slurpfile supplier src/content/connective-source-references.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "sixty-seven-reviewed-supplier-backed-consumer-offer-candidates" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | sort) == ["4004148013010","4004148013041","4004148013058","4004148013072","4004148013102","4004148013119","4004148013140","4004148013164","4004148013171","4004148013188","4004148013195","4004148013201","4004148013270","4004148013294","4004148043116","4030300022736","4030300022743","4030300022750","4030300023108","4030300573016","4030300573313","4103040003188","4103040004932","4103040036308","5010058089785","5010058089792","5021265220076","5021265220175","5021265220403","5021265221004","5021265221202","5021265221226","5021265221301","5021265221424","5021265221509","5021265221608","5021265221806","5021265222407","5021265222476","5021265222506","5021265222551","5021265222605","5021265222902","5021265223305","5021265223510","5021265223534","5021265224081","5021265227396","5021265243341","5021265243372","5021265243389","5021265244072","5021265244157","5021265244447","5021265245611","5021265247400","5021265248223","5021265249282","5021265249305","5021265251025","5021265251124","5060062999488","5060062999518","5060216565309","8001090507747","8700216455107","8700216455152"] and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort)) and
+                  ((.approvedGtins - ($supplier[0].products | map(select(.classificationReview != "medicine_class_review") | .ean))) | length) == 0' \
+                 config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^1 HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev \
+                 '^(scripts/test-multibrand-retail\.mjs|scripts/generate-retail-expansion\.mjs|scripts/lib/verified-commerce-sitemap\.mjs|scripts/test-verified-commerce-sitemap\.mjs|scripts/verify-restored-commerce-392-live\.mjs|scripts/audit-public-navigation-assets-live\.mjs|\.github/workflows/publish-aws-contact-production\.yml|config/retail/approved-connective-checkout-release-20261126\.json)$'; then
+            # Exact already-approved 67-product public content only; the existing
+            # AWS offer admission gate remains independent and all other permissions denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact sixty-seven-product storefront publication approved; no new payment or customer permissions."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "sixty-five-reviewed-supplier-backed-consumer-offers" and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select((.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true) | .ean) | sort)) and
+                  (.approvedGtins | length) == 65' config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                  config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               git diff --name-only HEAD^ HEAD | grep -Fxq 'config/retail/approved-connective-checkout-release-20261126.json' && \
+               ! git diff --name-only HEAD^ HEAD | grep -Ev \
+                 '^(config/retail/approved-connective-checkout-release-20261126\.json|\.github/workflows/publish-aws-contact-production\.yml|src/content/approved-consumer-catalogue\.json|docs/retail/connective-next-three-consumer-source-evidence-20261127\.json|docs/retail/connective-next-eleven-salus-source-evidence-20261127\.json|docs/retail/connective-next-four-official-source-evidence-20261127\.json|docs/retail/connective-next-four-ultra-source-evidence-20261127\.json|docs/retail/connective-next-four-manufacturer-source-evidence-20261127\.json|docs/retail/connective-next-two-verified-source-evidence-20261127\.json|docs/retail/connective-next-four-vitamins-reviewed-20261127\.json|docs/retail/connective-next-four-supplements-source-evidence-20261127\.json|docs/retail/connective-next-four-verified-vitamins-20261127\.json|scripts/generate-connective-source-directory\.mjs|scripts/generate-retail-expansion\.mjs|scripts/test-connective-source-directory\.mjs|assets/data/connective-owner-price-guide\.json|docs/retail/vicks-nine-owner-uk-retail-review-20261128\.json|audit/generated/image-inventory\.json)$'; then
+            # Single approved retail site release; all unrelated customer, email,
+            # portal, medicine and new-infrastructure permissions remain denied.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Exact sixty-five-product retail storefront release approved independently of private Intelligence and portal production."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               jq -e --slurpfile catalogue src/content/approved-consumer-catalogue.json \
+                 '.schema == "novapharm.retail-owner-release.v1" and .approval == "granted" and
+                  .scope == "sixty-five-reviewed-supplier-backed-consumer-offers" and
+                  .publicationAttempt >= 21 and
+                  .checkoutApiOrigin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com" and
+                  .allowExistingRetailPaymentCollection == true and
+                  .allowPortalCustomerAccess == false and .allowMedicinesCheckout == false and
+                  .allowExternalEmail == false and .allowNewInfrastructure == false and
+                  (.approvedGtins | length) == 65 and
+                  ((.approvedGtins | sort) == ($catalogue[0] | map(select(
+                    (.productClass == "food_supplement" or .productClass == "consumer_non_medicinal" or .productClass == "cosmetic") and
+                    .publicListingApproved == true and .imageRightsConfirmed == true and .identityConfirmed == true
+                  ) | .ean) | sort))' \
+                 config/retail/approved-connective-checkout-release-20261126.json >/dev/null 2>&1 && \
+               jq -e '.productionSignoff == "not_granted" and
+                 (.productionPermissions | to_entries | all(.value == false))' \
+                 config/intelligence/owner-production-constraints.json >/dev/null 2>&1 && \
+               grep -Fq 'const vicksSpotlight=' scripts/generate-connective-source-directory.mjs && \
+               git diff --name-only HEAD^1 HEAD | grep -Eq '^(package\.json|package-lock\.json|pnpm-lock\.yaml|apps/(corporate|founder|portal|status|technology)/package\.json|packages/design-system/package\.json)$' && \
+               ! git diff --name-only HEAD^1 HEAD | grep -Ev '^(package\.json|package-lock\.json|pnpm-lock\.yaml|apps/(corporate|founder|portal|status|technology)/package\.json|packages/design-system/package\.json)$'; then
+            # Rebuild the same reviewed retail release; no new access or checkout admission.
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "Dependency-only follow-on of approved Vicks 65-offer publication; full exact-main acceptance required."
           else
             echo "hold=true" >> "$GITHUB_OUTPUT"
-            echo "Contact production is on hold: explicit owner sign-off and public access permission are absent."
+            echo "Production on hold: no scoped storefront, branding-only or general customer release authorization is present."
           fi
       - name: Exclude Nova ML-only changes from unrelated public AWS contact publication
         id: classify
@@ -181,7 +487,7 @@ jobs:
             [ -n "$changed" ] || continue
             found_change=true
             case "$changed" in
-              apps/portal/*|.github/workflows/intelligence-country-release-gates.yml|docs/intelligence/77-country-101-source-complete-register-20261118.md|docs/intelligence/country-101-release-gates-20261118.md|scripts/render-intelligence-country-release-ledger.mjs|scripts/test-intelligence-country-release-ledger.mjs|src/core/intelligence-country-iso-identifiers.mjs|src/core/intelligence-country-markdown-cell.mjs|src/core/intelligence-country-release-ledger.mjs|src/core/intelligence-country-source-baseline.mjs|src/core/intelligence-enterprise-readiness.mjs|scripts/audit-intelligence-enterprise-readiness.mjs|scripts/test-intelligence-enterprise-readiness.mjs|docs/intelligence/ENTERPRISE_RELEASE_READINESS_20261118.md|.github/workflows/intelligence-enterprise-readiness.yml|docs/design/apple-hig-attachment-evidence-20261118.json|docs/design/apple-hig-source-and-attachment-audit-20261118.md|scripts/test-apple-hig-attachment-audit.mjs|native/novapharm-intelligence-mobile/MapsResearchScreen.tsx|native/novapharm-intelligence-mobile/appearance.ts|native/novapharm-intelligence-mobile/app.json|native/novapharm-intelligence-mobile/package.json|native/novapharm-intelligence-mobile/tests/mobile-system-appearance.test.mjs|docs/design/apple-hig-172-topic-acceptance-register.json|docs/design/apple-hig-172-topic-adoption-20261118.md|docs/design/apple-hig-three-platform-adoption-20261118.md|native/novapharm-intelligence-mobile/MultimodalReviewScreen.tsx|native/novapharm-intelligence-mobile/tests/apple-hig-navigation.test.mjs|scripts/test-apple-hig-full-catalogue-and-cross-platform.mjs|.github/workflows/apple-hig-cross-platform-detail.yml|.github/workflows/browser-acceptance.yml|.github/workflows/corporate-live-full-acceptance.yml|scripts/test-corporate-live-publication-gate.mjs|.github/workflows/intelligence-global-101-onboarding.yml|docs/intelligence/global-101-source-integration-matrix-20261118.md|scripts/test-intelligence-global-intake-workflow.mjs|scripts/test-intelligence-global-source-gateway.mjs|scripts/test-intelligence-global-source-onboarding.mjs|src/core/intelligence-global-evidence-contract.mjs|src/core/intelligence-global-intake-quality.mjs|src/core/intelligence-global-intake-workflow.mjs|src/core/intelligence-global-source-gateway.mjs|src/core/intelligence-global-source-onboarding.mjs|native/novapharm-intelligence-apple/*|src/ai/compute-admission.mjs|scripts/test-nova-compute-admission.mjs|scripts/test-nova-infrastructure-integration.mjs|native/novapharm-intelligence-android/*|docs/architecture/deep-learning-infrastructure-20261118.md|docs/ai-system-card.md|docs/ai-risk-register.md|.github/workflows/nova-ml-infrastructure-contract.yml|docs/design/novapharm-apple-machine-learning-adaptation-20261116.md|scripts/test-nova-ml-apple-adaptation.mjs|scripts/nova-ml-private-ingress.mjs|scripts/test-nova-ml-private-ingress.mjs|.github/workflows/apple-hig-machine-learning.yml|.github/workflows/intelligence-global-mobile-contracts.yml|.github/workflows/nova-ml-alignment-research.yml|.github/workflows/nova-ml-l0-sparsity.yml|docs/ai-dependency-and-model-sbom.json|docs/ai-model-register.json|docs/ai-use-case-register.json|docs/intelligence/L0_SPARSE_ML_CROSS_PLATFORM_20261118.md|docs/intelligence/NOVA_AI_ALIGNMENT_RESEARCH_20261118.md|native/novapharm-intelligence-mobile/tests/mobile-nova-ml-contract.test.mjs|native/novapharm-intelligence-mobile/tsconfig.json|packages/medicines-intelligence/src/l0-sparsity.ts|packages/medicines-intelligence/test/l0-sparsity.test.ts|scripts/test-nova-alignment-governance.mjs|scripts/test-nova-alignment-research.mjs|scripts/test-nova-l0-governance.mjs|src/core/ai/nova-alignment-research.mjs|tooling/python/nova_l0_sparsity.py|tooling/python/test_nova_l0_sparsity.py|.github/workflows/nova-ml-native-apple.yml|.github/workflows/nova-ml-private-ingress-acceptance.yml|.github/workflows/intelligence-sparse-circuit-assurance.yml|.github/workflows/intelligence-sparse-transformer-experiment.yml|.github/workflows/nova-sparse-circuit-android.yml|docs/architecture/nova-scientific-intelligence-programme.md|docs/intelligence/SPARSE_CIRCUIT_RESEARCH_INTEGRATION_20261118.md|docs/intelligence/SPARSE_CIRCUIT_UPSTREAM_SOURCE_REVIEW_20261118.md|docs/intelligence/npi-sparse-circuit-summary-v1.schema.json|native/novapharm-intelligence-mobile/App.tsx|native/novapharm-intelligence-mobile/README.md|native/novapharm-intelligence-mobile/tests/sparse-circuit-research-contract.test.mjs|scripts/research/fixtures/trained-sparse-transformer-observed-local-run.json|scripts/research/tiny-sparse-transformer-experiment.py|scripts/research/toy-sparse-circuit-intervention.mjs|scripts/research/validate-trained-sparse-transformer-report.mjs|scripts/test-intelligence-sparse-circuit-assurance.mjs|scripts/test-intelligence-sparse-circuit-cross-platform.mjs|scripts/test-intelligence-sparse-circuit-toy-intervention.mjs|scripts/test-intelligence-sparse-circuit-upstream-governance.mjs|scripts/test-intelligence-trained-sparse-transformer-report.mjs|src/ai/model-registry.mjs|src/core/ai/model-registry.mjs|src/core/intelligence-sparse-circuit-assurance.mjs|.github/workflows/intelligence-global-secondary-source-contracts.yml|docs/intelligence/global-secondary-source-api-contracts-20261118.md|scripts/test-intelligence-global-secondary-source-gateway.mjs|scripts/test-intelligence-singapore-hsa-bulk-candidate.mjs|src/core/intelligence-global-secondary-source-gateway.mjs|src/core/intelligence-singapore-hsa-bulk-candidate.mjs|.github/workflows/intelligence-official-live-pharma-probes.yml|docs/intelligence/official-live-pharma-probes-20261118.md|.github/workflows/intelligence-uk-nhsbsa-epd-snomed-resource-probe.yml|docs/intelligence/uk-nhsbsa-epd-snomed-resource-probe-20261120.md|scripts/run-intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|scripts/test-intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|src/core/intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|scripts/run-intelligence-official-live-pharma-probes.mjs|scripts/test-intelligence-official-live-pharma-probes.mjs|scripts/test-intelligence-official-live-pharma-quarantine.mjs|scripts/test-intelligence-official-live-pharma-server-gate.mjs|src/core/intelligence-official-live-pharma-probes.mjs|.github/workflows/intelligence-es-cima-public-live-probe.yml|docs/intelligence/spain-cima-official-live-probe-20261118.md|scripts/run-intelligence-es-cima-public-live-probe.mjs|scripts/test-intelligence-es-cima-live-quarantine.mjs|scripts/test-intelligence-es-cima-public-live-probe.mjs|src/core/intelligence-es-cima-public-live-probe.mjs|.github/workflows/intelligence-canada-dpd-public-live-source.yml|docs/intelligence/canada-dpd-public-live-source-20261118.md|scripts/run-intelligence-canada-dpd-public-live-probe.mjs|scripts/test-intelligence-canada-dpd-public-live-probe.mjs|src/core/intelligence-canada-dpd-public-live-probe.mjs|.github/workflows/intelligence-clip-research-contract.yml|docs/intelligence/OPENAI_CLIP_CROSS_PLATFORM_RESEARCH_20261118.md|docs/intelligence/visual-search-cross-platform-contract.json|scripts/test-intelligence-visual-search.mjs|services/clip/*|src/core/intelligence-visual-search.mjs|.github/workflows/imdf-venue-evidence-preflight.yml|docs/maps/imdf-venue-preflight-20261119.md|scripts/imdf/venue-preflight.mjs|scripts/imdf/venue-preflight.test.mjs|native/novapharm-intelligence-mobile/clip-research.ts|native/novapharm-intelligence-mobile/tests/clip-contract.test.mjs|native/novapharm-intelligence-mobile/tests/mobile-contract.test.mjs|docs/intelligence/country-101-new-24-publisher-research-20261118.json|scripts/test-intelligence-24-publisher-research.mjs|.github/workflows/intelligence-country-web-mobile-parity.yml|docs/intelligence/country-101-client-catalog-20261118.json|scripts/generate-intelligence-country-client-catalog.mjs|scripts/test-intelligence-country-client-catalog.mjs|native/novapharm-intelligence-mobile/CountryDirectoryScreen.tsx|src/core/intelligence-country-101-proposed-ledger.mjs|scripts/test-intelligence-country-101-proposed-ledger.mjs|scripts/render-intelligence-country-101-proposed-ledger.mjs|.github/workflows/intelligence-country-101-scope-audit.yml|docs/intelligence/country-101-scope-proposal-20261118.json|docs/intelligence/country-101-scope-proposal-20261118.md|scripts/test-intelligence-country-101-scope-proposal.mjs|.github/workflows/intelligence-science-research-contracts.yml|docs/intelligence/openai-science-integration-20261118.md|docs/intelligence/openai-science-methods-20261118.json|docs/intelligence/science-research-capabilities-20261118.json|native/novapharm-intelligence-mobile/ScienceResearchMobile.tsx|scripts/package-unified-estate.mjs|scripts/test-intelligence-22-workspace-readiness.mjs|scripts/test-intelligence-readiness.mjs|scripts/test-intelligence-science-evidence-dossier.mjs|scripts/test-intelligence-science-methodology.mjs|scripts/test-intelligence-science-research.mjs|scripts/test-unified-release-artifacts.mjs|src/core/intelligence-22-workspace-readiness.mjs|src/core/intelligence-release-readiness.mjs|src/core/intelligence-science-evidence-dossier.mjs|src/core/intelligence-science-methodology.mjs|src/core/intelligence-science-research-contract.mjs|src/core/intelligence-science-research-principles.mjs|.github/workflows/intelligence-model-microscope.yml|docs/ai-model-licence-review.md|docs/intelligence/model-microscope-inspection-v1.schema.json|docs/intelligence/model-microscope-research-to-product-20261118.md|native/novapharm-intelligence-mobile/metro.config.cjs|scripts/test-nova-model-microscope-end-to-end.mjs|scripts/test-nova-model-microscope-signed-evidence.mjs|scripts/test-nova-model-microscope-synthetic-reference.mjs|scripts/test-nova-model-microscope.mjs|src/core/ai/model-microscope-signed-evidence.mjs|src/core/ai/model-microscope-synthetic-reference.d.mts|src/core/ai/model-microscope-synthetic-reference.mjs|src/core/ai/model-microscope.mjs|native/novapharm-intelligence-mobile/package-lock.json|native/novapharm-intelligence-mobile/android-map-url.ts|native/novapharm-intelligence-mobile/tests/mobile-android-maps.test.mjs|native/novapharm-intelligence-storekit/*|docs/intelligence/four-country-board-source-receipt-gateway-20261120.md|.github/workflows/intelligence-openfda-extended-evidence.yml|src/core/regulatory/openfda-evidence.mjs|scripts/test-openfda-evidence.mjs|scripts/run-openfda-four-source-smoke.mjs|scripts/test-openfda-evidence-wiring.mjs|docs/intelligence/us-openfda-extended-evidence-20261121.md|apps/portal/components/us-fda-evidence.tsx|apps/portal/components/us-fda-evidence.module.css|apps/portal/components/us-fda-evidence.module.css.d.ts|apps/portal/components/medicines-intelligence.tsx|.github/workflows/native-fda-offline-contracts.yml|native/novapharm-intelligence-ios/App/NovaRootView.swift|native/novapharm-intelligence-ios/App/USFdaSourceCatalog.swift|native/novapharm-intelligence-ios/App/USFdaSourcePreviewView.swift|native/novapharm-intelligence-ios/CoreTests/NovaFDASourceContractTests.swift|native/novapharm-intelligence-ios/Package.swift|native/novapharm-intelligence-mobile/USFdaSourcePreviewScreen.tsx|scripts/test-native-fda-source-parity.mjs|src/core/regulatory/fda-private-http-handler.mjs|scripts/test-fda-private-http-handler.mjs|config/intelligence/us-fda-governance-source-manifest.json|src/core/regulatory/fda-data-admission.mjs|scripts/test-fda-governance-admission.mjs|native/novapharm-intelligence-mobile/ProtectedFdaGateway.ts|scripts/test-fda-native-gateway.mjs|native/novapharm-intelligence-ios/App/ProtectedFdaGateway.swift|native/novapharm-intelligence-ios/App/CognitoFDAAuthSession.swift|native/novapharm-intelligence-ios/CoreTests/NovaFDAProtectedGatewayContractTests.swift|infra/aws/fda-private-api-release-plan-20261121.json|scripts/test-fda-private-release-plan.mjs|.github/workflows/intelligence-fda-cross-platform-contracts.yml|docs/intelligence/fda-six-gate-production-acceptance-20261121.md|infra/aws/fda-private-jwt-route.cfn.json|native/novapharm-intelligence-mobile/NativeFdaOidcCore.ts|scripts/test-fda-native-oidc-core.mjs|.github/workflows/uk-four-nation-source-metadata.yml|.github/workflows/uk-national-source-archive-preflight.yml|.github/workflows/uk-nhsbsa-mapping-metadata-only.yml|.github/workflows/uk-preview-source-identity-rights.yml|docs/data/nhsbsa-source-registry.md|docs/data/uk-devolved-csv-quality-gate.md|docs/data/uk-four-nation-source-acceptance-20261121.md|docs/data/uk-national-source-archive-preflight.md|docs/data/uk-preview-source-identity-rights-gate.md|docs/data/uk-source-only-publication-routing-20261122.md|packages/medicines-intelligence/src/resource-discovery.ts|packages/medicines-intelligence/src/source-registry.ts|packages/medicines-intelligence/test/source-contracts.test.ts|scripts/data/discover-medicines-sources.ts|scripts/data/verify-uk-national-source-archive.mjs|scripts/data/verify-uk-private-backfill-file-batch.mjs|scripts/run-intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|scripts/run-uk-four-nation-source-metadata.mjs|scripts/test-intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|scripts/test-uk-bnf-snomed-reference-quality.mjs|scripts/test-uk-devolved-csv-quality.mjs|scripts/test-uk-four-nation-backfill-candidate.mjs|scripts/test-uk-four-nation-source-metadata.mjs|scripts/test-uk-medicine-metric-comparability.mjs|scripts/test-uk-national-source-archive-preflight.mjs|scripts/test-uk-preview-source-identity-rights-gate.mjs|scripts/test-uk-private-backfill-file-batch.mjs|scripts/test-uk-wales-gp-zip-inventory.mjs|src/core/intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|src/core/uk-bnf-snomed-reference-quality.mjs|src/core/uk-devolved-csv-quality.mjs|src/core/uk-four-nation-backfill-candidate.mjs|src/core/uk-four-nation-source-metadata.mjs|src/core/uk-medicine-metric-comparability.mjs|src/core/uk-national-source-archive-preflight.mjs|src/core/uk-preview-source-identity-rights-gate.mjs|src/core/uk-private-backfill-file-batch.mjs|src/core/uk-wales-gp-zip-inventory.mjs|.github/workflows/uk-wales-cross-border-dispensing-scope.yml|docs/data/uk-wales-cross-border-dispensing-scope.md|scripts/test-uk-wales-dispensing-cross-border-scope.mjs|src/core/uk-wales-dispensing-cross-border-scope.mjs)
+              apps/portal/*|.github/workflows/finance-market-intelligence.yml|docs/finance/market-intelligence-foundation-2026-11-27.md|scripts/ingest-finance-treasury.mjs|scripts/test-finance-market-intelligence.mjs|src/core/finance-market-intelligence.mjs|.github/workflows/finance-sec-corporate-intelligence.yml|docs/finance/sec-corporate-intelligence.md|scripts/test-finance-sec-corporate-intelligence.mjs|src/core/finance-sec-corporate-intelligence.mjs|.github/workflows/intelligence-country-release-gates.yml|docs/intelligence/77-country-101-source-complete-register-20261118.md|docs/intelligence/country-101-release-gates-20261118.md|scripts/render-intelligence-country-release-ledger.mjs|scripts/test-intelligence-country-release-ledger.mjs|src/core/intelligence-country-iso-identifiers.mjs|src/core/intelligence-country-markdown-cell.mjs|src/core/intelligence-country-release-ledger.mjs|src/core/intelligence-country-source-baseline.mjs|src/core/intelligence-enterprise-readiness.mjs|scripts/audit-intelligence-enterprise-readiness.mjs|scripts/test-intelligence-enterprise-readiness.mjs|docs/intelligence/ENTERPRISE_RELEASE_READINESS_20261118.md|.github/workflows/intelligence-enterprise-readiness.yml|docs/design/apple-hig-attachment-evidence-20261118.json|docs/design/apple-hig-source-and-attachment-audit-20261118.md|scripts/test-apple-hig-attachment-audit.mjs|native/novapharm-intelligence-mobile/MapsResearchScreen.tsx|native/novapharm-intelligence-mobile/appearance.ts|native/novapharm-intelligence-mobile/app.json|native/novapharm-intelligence-mobile/package.json|native/novapharm-intelligence-mobile/tests/mobile-system-appearance.test.mjs|docs/design/apple-hig-172-topic-acceptance-register.json|docs/design/apple-hig-172-topic-adoption-20261118.md|docs/design/apple-hig-three-platform-adoption-20261118.md|native/novapharm-intelligence-mobile/MultimodalReviewScreen.tsx|native/novapharm-intelligence-mobile/tests/apple-hig-navigation.test.mjs|scripts/test-apple-hig-full-catalogue-and-cross-platform.mjs|.github/workflows/apple-hig-cross-platform-detail.yml|.github/workflows/browser-acceptance.yml|.github/workflows/corporate-live-full-acceptance.yml|scripts/test-corporate-live-publication-gate.mjs|.github/workflows/intelligence-global-101-onboarding.yml|docs/intelligence/global-101-source-integration-matrix-20261118.md|scripts/test-intelligence-global-intake-workflow.mjs|scripts/test-intelligence-global-source-gateway.mjs|scripts/test-intelligence-global-source-onboarding.mjs|src/core/intelligence-global-evidence-contract.mjs|src/core/intelligence-global-intake-quality.mjs|src/core/intelligence-global-intake-workflow.mjs|src/core/intelligence-global-source-gateway.mjs|src/core/intelligence-global-source-onboarding.mjs|native/novapharm-intelligence-apple/*|src/ai/compute-admission.mjs|scripts/test-nova-compute-admission.mjs|scripts/test-nova-infrastructure-integration.mjs|native/novapharm-intelligence-android/*|docs/architecture/deep-learning-infrastructure-20261118.md|docs/ai-system-card.md|docs/ai-risk-register.md|.github/workflows/nova-ml-infrastructure-contract.yml|docs/design/novapharm-apple-machine-learning-adaptation-20261116.md|scripts/test-nova-ml-apple-adaptation.mjs|scripts/nova-ml-private-ingress.mjs|scripts/test-nova-ml-private-ingress.mjs|.github/workflows/apple-hig-machine-learning.yml|.github/workflows/intelligence-global-mobile-contracts.yml|.github/workflows/nova-ml-alignment-research.yml|.github/workflows/nova-ml-l0-sparsity.yml|docs/ai-dependency-and-model-sbom.json|docs/ai-model-register.json|docs/ai-use-case-register.json|docs/intelligence/L0_SPARSE_ML_CROSS_PLATFORM_20261118.md|docs/intelligence/NOVA_AI_ALIGNMENT_RESEARCH_20261118.md|native/novapharm-intelligence-mobile/tests/mobile-nova-ml-contract.test.mjs|native/novapharm-intelligence-mobile/tsconfig.json|packages/medicines-intelligence/src/l0-sparsity.ts|packages/medicines-intelligence/test/l0-sparsity.test.ts|scripts/test-nova-alignment-governance.mjs|scripts/test-nova-alignment-research.mjs|scripts/test-nova-l0-governance.mjs|src/core/ai/nova-alignment-research.mjs|tooling/python/nova_l0_sparsity.py|tooling/python/test_nova_l0_sparsity.py|.github/workflows/nova-ml-native-apple.yml|.github/workflows/nova-ml-private-ingress-acceptance.yml|.github/workflows/intelligence-sparse-circuit-assurance.yml|.github/workflows/intelligence-sparse-transformer-experiment.yml|.github/workflows/nova-sparse-circuit-android.yml|docs/architecture/nova-scientific-intelligence-programme.md|docs/intelligence/SPARSE_CIRCUIT_RESEARCH_INTEGRATION_20261118.md|docs/intelligence/SPARSE_CIRCUIT_UPSTREAM_SOURCE_REVIEW_20261118.md|docs/intelligence/npi-sparse-circuit-summary-v1.schema.json|native/novapharm-intelligence-mobile/App.tsx|native/novapharm-intelligence-mobile/README.md|native/novapharm-intelligence-mobile/tests/sparse-circuit-research-contract.test.mjs|scripts/research/fixtures/trained-sparse-transformer-observed-local-run.json|scripts/research/tiny-sparse-transformer-experiment.py|scripts/research/toy-sparse-circuit-intervention.mjs|scripts/research/validate-trained-sparse-transformer-report.mjs|scripts/test-intelligence-sparse-circuit-assurance.mjs|scripts/test-intelligence-sparse-circuit-cross-platform.mjs|scripts/test-intelligence-sparse-circuit-toy-intervention.mjs|scripts/test-intelligence-sparse-circuit-upstream-governance.mjs|scripts/test-intelligence-trained-sparse-transformer-report.mjs|src/ai/model-registry.mjs|src/core/ai/model-registry.mjs|src/core/intelligence-sparse-circuit-assurance.mjs|.github/workflows/intelligence-global-secondary-source-contracts.yml|docs/intelligence/global-secondary-source-api-contracts-20261118.md|scripts/test-intelligence-global-secondary-source-gateway.mjs|scripts/test-intelligence-singapore-hsa-bulk-candidate.mjs|src/core/intelligence-global-secondary-source-gateway.mjs|src/core/intelligence-singapore-hsa-bulk-candidate.mjs|.github/workflows/intelligence-official-live-pharma-probes.yml|docs/intelligence/official-live-pharma-probes-20261118.md|.github/workflows/intelligence-uk-nhsbsa-epd-snomed-resource-probe.yml|docs/intelligence/uk-nhsbsa-epd-snomed-resource-probe-20261120.md|scripts/run-intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|scripts/test-intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|src/core/intelligence-uk-nhsbsa-epd-snomed-resource-probe.mjs|scripts/run-intelligence-official-live-pharma-probes.mjs|scripts/test-intelligence-official-live-pharma-probes.mjs|scripts/test-intelligence-official-live-pharma-quarantine.mjs|scripts/test-intelligence-official-live-pharma-server-gate.mjs|src/core/intelligence-official-live-pharma-probes.mjs|.github/workflows/intelligence-es-cima-public-live-probe.yml|docs/intelligence/spain-cima-official-live-probe-20261118.md|scripts/run-intelligence-es-cima-public-live-probe.mjs|scripts/test-intelligence-es-cima-live-quarantine.mjs|scripts/test-intelligence-es-cima-public-live-probe.mjs|src/core/intelligence-es-cima-public-live-probe.mjs|.github/workflows/intelligence-canada-dpd-public-live-source.yml|docs/intelligence/canada-dpd-public-live-source-20261118.md|scripts/run-intelligence-canada-dpd-public-live-probe.mjs|scripts/test-intelligence-canada-dpd-public-live-probe.mjs|src/core/intelligence-canada-dpd-public-live-probe.mjs|.github/workflows/intelligence-clip-research-contract.yml|docs/intelligence/OPENAI_CLIP_CROSS_PLATFORM_RESEARCH_20261118.md|docs/intelligence/visual-search-cross-platform-contract.json|scripts/test-intelligence-visual-search.mjs|services/clip/*|src/core/intelligence-visual-search.mjs|.github/workflows/imdf-venue-evidence-preflight.yml|docs/maps/imdf-venue-preflight-20261119.md|scripts/imdf/venue-preflight.mjs|scripts/imdf/venue-preflight.test.mjs|native/novapharm-intelligence-mobile/clip-research.ts|native/novapharm-intelligence-mobile/tests/clip-contract.test.mjs|native/novapharm-intelligence-mobile/tests/mobile-contract.test.mjs|docs/intelligence/country-101-new-24-publisher-research-20261118.json|scripts/test-intelligence-24-publisher-research.mjs|.github/workflows/intelligence-country-web-mobile-parity.yml|docs/intelligence/country-101-client-catalog-20261118.json|scripts/generate-intelligence-country-client-catalog.mjs|scripts/test-intelligence-country-client-catalog.mjs|native/novapharm-intelligence-mobile/CountryDirectoryScreen.tsx|src/core/intelligence-country-101-proposed-ledger.mjs|scripts/test-intelligence-country-101-proposed-ledger.mjs|scripts/render-intelligence-country-101-proposed-ledger.mjs|.github/workflows/intelligence-country-101-scope-audit.yml|docs/intelligence/country-101-scope-proposal-20261118.json|docs/intelligence/country-101-scope-proposal-20261118.md|scripts/test-intelligence-country-101-scope-proposal.mjs|.github/workflows/intelligence-science-research-contracts.yml|docs/intelligence/openai-science-integration-20261118.md|docs/intelligence/openai-science-methods-20261118.json|docs/intelligence/science-research-capabilities-20261118.json|native/novapharm-intelligence-mobile/ScienceResearchMobile.tsx|scripts/package-unified-estate.mjs|scripts/test-intelligence-22-workspace-readiness.mjs|scripts/test-intelligence-readiness.mjs|scripts/test-intelligence-science-evidence-dossier.mjs|scripts/test-intelligence-science-methodology.mjs|scripts/test-intelligence-science-research.mjs|scripts/test-unified-release-artifacts.mjs|src/core/intelligence-22-workspace-readiness.mjs|src/core/intelligence-release-readiness.mjs|src/core/intelligence-science-evidence-dossier.mjs|src/core/intelligence-science-methodology.mjs|src/core/intelligence-science-research-contract.mjs|src/core/intelligence-science-research-principles.mjs|.github/workflows/intelligence-model-microscope.yml|docs/ai-model-licence-review.md|docs/intelligence/model-microscope-inspection-v1.schema.json|docs/intelligence/model-microscope-research-to-product-20261118.md|native/novapharm-intelligence-mobile/metro.config.cjs|scripts/test-nova-model-microscope-end-to-end.mjs|scripts/test-nova-model-microscope-signed-evidence.mjs|scripts/test-nova-model-microscope-synthetic-reference.mjs|scripts/test-nova-model-microscope.mjs|src/core/ai/model-microscope-signed-evidence.mjs|src/core/ai/model-microscope-synthetic-reference.d.mts|src/core/ai/model-microscope-synthetic-reference.mjs|src/core/ai/model-microscope.mjs|native/novapharm-intelligence-mobile/package-lock.json|native/novapharm-intelligence-mobile/android-map-url.ts|native/novapharm-intelligence-mobile/tests/mobile-android-maps.test.mjs|native/novapharm-intelligence-storekit/*|docs/intelligence/four-country-board-source-receipt-gateway-20261120.md|.github/workflows/intelligence-openfda-extended-evidence.yml|src/core/regulatory/openfda-evidence.mjs|scripts/test-openfda-evidence.mjs|scripts/run-openfda-four-source-smoke.mjs|scripts/test-openfda-evidence-wiring.mjs|docs/intelligence/us-openfda-extended-evidence-20261121.md|apps/portal/components/us-fda-evidence.tsx|apps/portal/components/us-fda-evidence.module.css|apps/portal/components/us-fda-evidence.module.css.d.ts|apps/portal/components/medicines-intelligence.tsx|.github/workflows/native-fda-offline-contracts.yml|native/novapharm-intelligence-ios/App/NovaRootView.swift|native/novapharm-intelligence-ios/App/USFdaSourceCatalog.swift|native/novapharm-intelligence-ios/App/USFdaSourcePreviewView.swift|native/novapharm-intelligence-ios/CoreTests/NovaFDASourceContractTests.swift|native/novapharm-intelligence-ios/Package.swift|native/novapharm-intelligence-mobile/USFdaSourcePreviewScreen.tsx|scripts/test-native-fda-source-parity.mjs|src/core/regulatory/fda-private-http-handler.mjs|scripts/test-fda-private-http-handler.mjs|config/intelligence/us-fda-governance-source-manifest.json|src/core/regulatory/fda-data-admission.mjs|scripts/test-fda-governance-admission.mjs|native/novapharm-intelligence-mobile/ProtectedFdaGateway.ts|scripts/test-fda-native-gateway.mjs|native/novapharm-intelligence-ios/App/ProtectedFdaGateway.swift|native/novapharm-intelligence-ios/App/CognitoFDAAuthSession.swift|native/novapharm-intelligence-ios/CoreTests/NovaFDAProtectedGatewayContractTests.swift|infra/aws/fda-private-api-release-plan-20261121.json|scripts/test-fda-private-release-plan.mjs|.github/workflows/intelligence-fda-cross-platform-contracts.yml|docs/intelligence/fda-six-gate-production-acceptance-20261121.md|infra/aws/fda-private-jwt-route.cfn.json|native/novapharm-intelligence-mobile/NativeFdaOidcCore.ts|scripts/test-fda-native-oidc-core.mjs|.github/workflows/uk-four-nation-source-metadata.yml|.github/workflows/uk-national-source-archive-preflight.yml|.github/workflows/uk-nhsbsa-mapping-metadata-only.yml|.github/workflows/uk-preview-source-identity-rights.yml|docs/data/nhsbsa-source-registry.md|docs/data/uk-devolved-csv-quality-gate.md|docs/data/uk-four-nation-source-acceptance-20261121.md|docs/data/uk-national-source-archive-preflight.md|docs/data/uk-preview-source-identity-rights-gate.md|docs/data/uk-source-only-publication-routing-20261122.md|packages/medicines-intelligence/src/resource-discovery.ts|packages/medicines-intelligence/src/source-registry.ts|packages/medicines-intelligence/test/source-contracts.test.ts|scripts/data/discover-medicines-sources.ts|scripts/data/verify-uk-national-source-archive.mjs|scripts/data/verify-uk-private-backfill-file-batch.mjs|scripts/run-intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|scripts/run-uk-four-nation-source-metadata.mjs|scripts/test-intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|scripts/test-uk-bnf-snomed-reference-quality.mjs|scripts/test-uk-devolved-csv-quality.mjs|scripts/test-uk-four-nation-backfill-candidate.mjs|scripts/test-uk-four-nation-source-metadata.mjs|scripts/test-uk-medicine-metric-comparability.mjs|scripts/test-uk-national-source-archive-preflight.mjs|scripts/test-uk-preview-source-identity-rights-gate.mjs|scripts/test-uk-private-backfill-file-batch.mjs|scripts/test-uk-wales-gp-zip-inventory.mjs|src/core/intelligence-uk-nhsbsa-bnf-snomed-metadata-probe.mjs|src/core/uk-bnf-snomed-reference-quality.mjs|src/core/uk-devolved-csv-quality.mjs|src/core/uk-four-nation-backfill-candidate.mjs|src/core/uk-four-nation-source-metadata.mjs|src/core/uk-medicine-metric-comparability.mjs|src/core/uk-national-source-archive-preflight.mjs|src/core/uk-preview-source-identity-rights-gate.mjs|src/core/uk-private-backfill-file-batch.mjs|src/core/uk-wales-gp-zip-inventory.mjs|.github/workflows/uk-wales-cross-border-dispensing-scope.yml|docs/data/uk-wales-cross-border-dispensing-scope.md|scripts/test-uk-wales-dispensing-cross-border-scope.mjs|src/core/uk-wales-dispensing-cross-border-scope.mjs|.github/workflows/all-published-images-parity.yml|scripts/audit-public-image-alt-presence.mjs|scripts/audit-published-images-parity.mjs|scripts/test-public-image-alt-presence.mjs|scripts/test-published-images-parity.mjs)
                 found_ml=true
                 ;;
               server.mjs)
@@ -262,6 +568,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       bundle_css_sha256: ${{ steps.public_css.outputs.bundle_css_sha256 }}
+      original_design_receipt: ${{ steps.original_design.outputs.receipt }}
     steps:
       - name: Checkout exactly approved main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -290,12 +597,16 @@ jobs:
           cache: npm
       - name: Prove default public website is noncollecting
         run: |
+          set -Eeo pipefail
+          trap 'echo "::error::Public artifact verification failed at shell line $LINENO" >&2' ERR
           node scripts/test-static-public-source-safety.mjs
           node --test scripts/test-pages-monotonic-release.mjs
           node --test scripts/test-account-request-intake.mjs
+          node --test scripts/test-public-brand-source-live.mjs
           npm ci --ignore-scripts
           PUBLIC_ANALYTICS_PRIVACY_APPROVED=true PUBLIC_GA4_MEASUREMENT_ID=G-897L1VS8BX npm run build:public-only
           npm run validate
+          node scripts/verify-live-official-brand.mjs --source-only
           python3 scripts/validate-public-sitemaps.py
           node scripts/test-native-organic-marketing.mjs
           npm run test:owner-corrections:public-only
@@ -315,19 +626,20 @@ jobs:
           # or its CSP-safe native runtime is missing from the staged public artifact.
           test -s _site/assets/css/intelligence-workspace-embedded.css
           test -s _site/assets/js/intelligence-workspace-embedded.js
-          grep -Fq 'id="npi-exp-shell"' _site/technology/index.html
-          grep -Fq 'src="/assets/js/intelligence-workspace-embedded.js"' _site/technology/index.html
+          grep -Fq 'id="npi-exp-shell"' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-workspace-embedded.js"' _site/technology/legacy/index.html
           technology_css_sha256="$(sha256sum _site/assets/css/intelligence-workspace-embedded.css)"
           technology_css_sha256="${technology_css_sha256%% *}"
-          grep -Fq "href=\"/assets/css/intelligence-workspace-embedded.css?v=20261111-forensic-design-v3&amp;sha256=${technology_css_sha256}\"" _site/technology/index.html
+          grep -Fq "href=\"/assets/css/intelligence-workspace-embedded.css?v=20261111-forensic-design-v3&amp;sha256=${technology_css_sha256}\"" _site/technology/legacy/index.html
           grep -Fq 'function renderSupplyMode(mode)' _site/assets/js/intelligence-workspace-embedded.js
           grep -Fq 'ILLUSTRATIVE PRODUCT EXPERIENCE' _site/assets/js/intelligence-workspace-embedded.js
           grep -Fq 'npi-workspace-live-experience' _site/assets/css/intelligence-workspace-embedded.css
           test -s _site/assets/js/intelligence-live-research.js
-          grep -Fq 'data-npi-research' _site/technology/index.html
-          grep -Fq 'src="/assets/js/intelligence-live-research.js"' _site/technology/index.html
-          grep -Fq 'US regulatory and trial searches send the medicine term' _site/technology/index.html
+          grep -Fq 'data-npi-research' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-live-research.js"' _site/technology/legacy/index.html
+          grep -Fq 'US regulatory and trial searches send the medicine term' _site/technology/legacy/index.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' _site/assets/js/intelligence-live-research.js
+          node scripts/verify-intelligence-v7-publication.mjs --artifact _site "$(git rev-parse HEAD)"
           # Three commercial routes must be included in the same verified release.
           distribution_css_sha256="$(sha256sum _site/assets/css/global-distribution-editorial.css)"
           distribution_css_sha256="${distribution_css_sha256%% *}"
@@ -377,7 +689,8 @@ jobs:
           test -s _site/assets/css/capabilities-editorial.css
           grep -Fq '@media print' _site/assets/css/capabilities-editorial.css
           # Exact approved homepage image and styling must be in the artifact.
-          grep -Fq 'class="npd-apple-hero nph-earth-hero"' _site/index.html
+          grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' _site/index.html
+          grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' _site/index.html
           grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' _site/index.html
           test -s _site/assets/media/home/earth-reference-1400.jpg
           grep -Fq 'nph-earth-hero' _site/assets/css/novapharm.bundle.css
@@ -393,12 +706,13 @@ jobs:
           grep -Fq 'aspect-ratio:890/550' _site/assets/css/oncology-hope-v2.css
           grep -Fq 'transparent 8%,rgba(0,0,0,.5) 10%,#000 14%' _site/assets/css/oncology-hope-v2.css
           grep -Fq 'padding:22px 0 54px' _site/assets/css/oncology-hope-v2.css
-          node scripts/verify-nutraxin-merchant-live.mjs --local
+          node scripts/verify-nutraxin-merchant-live.mjs --local --artifact=_site
           test -s _site/shopping/nutraxin-uk.tsv
           cmp _site/shopping/nutraxin-uk.tsv shopping/nutraxin-uk.tsv
           jq -e '.enabled == true and .pool_id == "eu-north-1_SLNUKZypt" and .account_url == "https://novapharmhealthcare.com/products/nutraxin/account/" and .api_origin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com"' _site/assets/data/nutraxin-consumer-auth.json
           test -s _site/products/nutraxin/account/index.html
           test -s _site/assets/js/nutraxin-consumer-account.js
+          grep -Fq 'Itemised payment receipt' _site/assets/js/nutraxin-consumer-account.js
           test -s _site/assets/css/nutraxin-consumer-account.css
           grep -Fq 'data-nx-account-signup' _site/products/nutraxin/account/index.html
           grep -Fq 'data-nx-account-orders' _site/products/nutraxin/account/index.html
@@ -419,10 +733,17 @@ jobs:
           test -s _site/assets/media/esco/previews/esco-cat-0373.svg
           node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync('_site/assets/data/esco-uk-guide-prices.json','utf8'));if(x.entriesTotal!==373||x.checkoutEnabled||x.paymentCollectionEnabled||!x.requestQuoteOnly||Object.keys(x.guidePrices).length!==373||Object.keys(x.visualPreviews).length!==373)process.exit(1)"
 
-          # The Products hero is one uninterrupted, three-family photographic story.
-          grep -Fq 'Different products.' _site/products/index.html
-          grep -Fq 'np-products-stage-esco' _site/products/index.html
-          grep -Fq 'np-products-stage-pharma' _site/products/index.html
+          # Require the owner-approved luxury storefront and governed shopping journey.
+          grep -Fq 'Beautifully considered.<br>Essentially yours.' _site/products/index.html
+          grep -Fq 'data-novabeauty-signature="2026-11-29"' _site/products/index.html
+          grep -Fq 'class="nb-wordmark"' _site/products/index.html
+          grep -Fq '>NovaBeauty</a>' _site/products/index.html
+          grep -Fq 'nps-shelf-hero' _site/products/index.html
+          grep -Fq 'nps-packshot' _site/products/index.html
+          grep -Fq 'data-nps-quick' _site/products/index.html
+          grep -Fq 'data-nps-bag-items' _site/products/index.html
+          grep -Fq 'href="/products/health-and-wellbeing/"' _site/products/index.html
+          grep -Fq 'nutraxin-retail-store.js' _site/products/index.html
           grep -Fq 'href="/products/nutraxin/"' _site/products/index.html
           grep -Fq 'href="/products/esco/"' _site/products/index.html
           grep -Fq 'href="/products/strategic-portfolio/"' _site/products/index.html
@@ -430,7 +751,8 @@ jobs:
           products_css_sha256="${products_css_sha256%% *}"
           grep -Fq "href=\"/assets/css/products-editorial.css?v=20261111-products-layout-v4&amp;sha256=${products_css_sha256}\"" _site/products/index.html
           test -s _site/assets/css/products-editorial.css
-          grep -Fq 'PRODUCTS UNIFIED HERO 2026-11-10' _site/assets/css/products-editorial.css
+          grep -Fq '.np-store .nps-shelf img,.np-store .nps-packshot img' _site/assets/css/products-editorial.css
+          grep -Fq 'object-fit:contain' _site/assets/css/products-editorial.css
           grep -Fq 'ESCO Anand' _site/products/index.html
           test -s _site/assets/css/esco-catalogue.css
           test -s _site/assets/js/esco-catalogue.js
@@ -438,7 +760,7 @@ jobs:
           test "$(tr -d '\r\n' < _site/da125ceca8032e01fc98782c388f894f.txt)" = 'da125ceca8032e01fc98782c388f894f'
           grep -Fq 'Simple from start to finish.' _site/products/nutraxin/bag/index.html
           grep -Fq 'Guest checkout available' _site/products/nutraxin/bag/index.html
-          grep -Fq 'Nutraxin UK Supplements | Explore 19 Products | NovaPharm' _site/products/nutraxin/index.html
+          grep -Fq 'Nutraxin Vitamins &amp; Supplements UK | NovaPharm' _site/products/nutraxin/index.html
           grep -Fq 'name="novapharm-ga4-id" content="G-897L1VS8BX"' _site/products/nutraxin/index.html
           grep -Fq '/assets/js/consent-analytics.js' _site/products/nutraxin/index.html
           ! grep -Fq 'www.googletagmanager.com' _site/products/nutraxin/index.html
@@ -484,6 +806,16 @@ jobs:
           NOVAPHARM_CONTACT_API_ORIGIN: ${{ github.event_name == 'push' && 'https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com' || inputs.contact_api_origin }}
         run: |
           node scripts/activate-contact-intake.mjs
+          # Validate the actual composed artifact before upload, not only fixtures or source metadata.
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import { readFileSync } from "node:fs";
+            import { execFileSync } from "node:child_process";
+            import { verifyPublishedHtml } from "./scripts/verify-public-brand-source-live.mjs";
+            const sha = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+            const html = readFileSync("_site/contact/index.html", "utf8");
+            assert.deepEqual(verifyPublishedHtml(html, "/contact/", sha), [], "Staged managed Contact colour, shared chrome or safety verification failed");
+          '
           grep -Fq 'data-live-b2b-enquiry-form' _site/contact/index.html
           grep -Fq 'data-live-contact-status' _site/contact/index.html
           grep -Fq 'name="privacyAcknowledgement"' _site/contact/index.html
@@ -505,8 +837,36 @@ jobs:
           ! grep -Fq 'This public information release does not collect or transmit enquiry details' _site/contact/index.html
           grep -Fq 'This public website never asks for a portal username, password or confidential company record' _site/portal/index.html
           ! grep -Fq 'type="password"' _site/portal/index.html
+      - name: Promote the independently approved original canonical pages inside the verified artifact
+        id: original_design
+        if: inputs.original_design == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
+        run: |
+          set -euo pipefail
+          node scripts/verify-original-design-oncology-unchanged.mjs _site
+          receipt_dir="$(mktemp -d)"
+          ORIGINAL_DESIGN_RECEIPT_PATH="$receipt_dir/receipt.json" node scripts/prepare-original-v10-v13-release.mjs --publish _site "$EXPECTED_SHA"
+          node scripts/lib/original-v10-v13-production-contract.mjs --artifact _site "$EXPECTED_SHA"
+          printf 'receipt=%s\n' "$(cat "$receipt_dir/receipt.json")" >> "$GITHUB_OUTPUT"
+          rm -rf "$receipt_dir"
+      - name: Require complete sitewide design before any public artifact is uploaded
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+        run: |
+          node scripts/verify-sitewide-published-design.mjs --artifact _site "$(git rev-parse HEAD)"
       - name: Bind staged shared stylesheet to deployment receipt
         id: public_css
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           distribution_logo="assets/brand/novapharm-distribution-logo.svg"
@@ -521,6 +881,7 @@ jobs:
           bundle_css_sha256="${bundle_css_sha256%% *}"
           [[ "$bundle_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
           for page in index.html capabilities/index.html oncology/index.html products/index.html; do
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$page" = index.html ]; then continue; fi
             test -s "_site/$page"
             grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "_site/$page"
           done
@@ -549,10 +910,58 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
           EXPECTED_BUNDLE_CSS_SHA256: ${{ needs.build-and-verify.outputs.bundle_css_sha256 }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY: ${{ inputs.branding_only }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_BUNDLE_CSS_SHA256" =~ ^[0-9a-f]{64}$ ]] || exit 1
           node scripts/check-pages-monotonic-release.mjs
+      - name: Require Actions-only Pages source before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [ "$mode" != workflow ]; then
+            echo "::error::Unsafe branch-based Pages publication. In Settings > Pages choose GitHub Actions as Source before releasing."
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.cname' | grep -Fxq novapharmhealthcare.com
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.https_enforced' | grep -Fxq true
+      - name: Recheck exact current main immediately before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          current_main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          [[ "$current_main" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          test "$current_main" = "$EXPECTED_SHA" || { echo '::error::Main advanced after verification; discard stale artifact and rebuild latest main.'; exit 1; }
+      - name: Recheck scoped authorization and prevent rollback to old canonical designs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          BRANDING_ONLY: ${{ inputs.branding_only }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
+          ORIGINAL_DESIGN_APPROVAL_PR: ${{ inputs.original_design_approval_pr }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+          CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
+        run: |
+          set -euo pipefail
+          if [ "${ORIGINAL_DESIGN:-false}" = true ]; then
+            node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
+          else
+            for route in "" "technology/"; do
+              live="$(curl --fail --silent --show-error --max-time 20 -H 'Cache-Control: no-cache, no-store' "https://novapharmhealthcare.com/${route}?rollback-guard=$EXPECTED_SHA")"
+              if grep -Fq 'data-original-design-release=' <<< "$live"; then
+                echo "::error::Original design is already canonical; a legacy artifact cannot replace it."
+                exit 1
+              fi
+            done
+          fi
       - name: Publish verified Pages artifact
         id: ship
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
@@ -561,6 +970,18 @@ jobs:
         with:
           ref: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
           persist-credentials: false
+      - name: Verify all public design routes at exact deployed SHA
+        env:
+          EXPECTED_SITEWIDE_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+        run: node scripts/verify-sitewide-published-design.mjs
+      - name: Verify exact published original canonical HTML and delivery bytes
+        if: inputs.original_design == true
+        env:
+          ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: node scripts/lib/original-v10-v13-production-contract.mjs --live "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
       - name: Verify 19 live Product Offers and Google Shopping TSV
         env:
           GITHUB_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
@@ -647,6 +1068,7 @@ jobs:
                 && curl --fail --silent --show-error --max-time 15 "https://novapharmhealthcare.com/assets/js/nutraxin-consumer-account.js?${cache}" -o /tmp/novapharm-account.js \
                 && grep -Fq 'code_challenge_method' /tmp/novapharm-account.js \
                 && grep -Fq '/forgotPassword' /tmp/novapharm-account.js \
+                && grep -Fq 'Itemised payment receipt' /tmp/novapharm-account.js \
                 && curl --fail --silent --show-error --max-time 15 "https://novapharmhealthcare.com/assets/css/nutraxin-consumer-account.css?${cache}" -o /tmp/novapharm-account.css; then
                 passed=true
                 break
@@ -740,7 +1162,7 @@ jobs:
             if curl --fail --silent --show-error --location --max-time 15 -H "Cache-Control: no-cache, no-store" \
               "https://novapharmhealthcare.com/products/nutraxin/?marketing-$GITHUB_SHA-$attempt-$(date +%s)" \
               -o /tmp/novapharm-live-organic.html; then
-              if grep -Fq 'Nutraxin UK Supplements | Explore 19 Products | NovaPharm' /tmp/novapharm-live-organic.html \
+              if grep -Fq 'Nutraxin Vitamins &amp; Supplements UK | NovaPharm' /tmp/novapharm-live-organic.html \
                  && grep -Fq 'name="novapharm-ga4-id" content="G-897L1VS8BX"' /tmp/novapharm-live-organic.html \
                  && grep -Fq '/assets/js/consent-analytics.js' /tmp/novapharm-live-organic.html \
                  && ! grep -Fq 'www.googletagmanager.com' /tmp/novapharm-live-organic.html; then
@@ -854,6 +1276,7 @@ jobs:
           exit 1
 
       - name: Verify approved morning Earth homepage image on the live domain
+        if: inputs.original_design != true
         run: |
           set -euo pipefail
           for attempt in $(seq 1 18); do
@@ -861,7 +1284,8 @@ jobs:
             if curl --fail --silent --show-error --location --max-time 20 \
               -H 'Cache-Control: no-cache, no-store' \
               "https://novapharmhealthcare.com/?${cache}" -o /tmp/live-earth-home.html \
-              && grep -Fq 'class="npd-apple-hero nph-earth-hero"' /tmp/live-earth-home.html \
+              && grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' /tmp/live-earth-home.html \
+              && grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' /tmp/live-earth-home.html \
               && grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' /tmp/live-earth-home.html \
               && curl --fail --silent --show-error --location --max-time 20 \
                 "https://novapharmhealthcare.com/assets/media/home/earth-reference-1400.jpg?${cache}" -o /tmp/live-earth-1400.jpg \
@@ -882,7 +1306,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
-          for route in "" "capabilities/" "oncology/" "products/" "contact/" "markets/"; do
+          for route in "" "capabilities/" "oncology/" "products/" "contact/" "markets/" "legal/accessibility/"; do
             verified=false
             for attempt in $(seq 1 10); do
               curl --fail --silent --show-error --location --max-time 15 \
@@ -897,7 +1321,15 @@ jobs:
             done
             test "$verified" = true || { echo "::error::Customer-facing ${route:-home} does not match the approved source SHA"; exit 1; }
           done
-          echo 'The public origin serves the exact reviewed Git commit on all six critical routes, including Markets.'
+          echo 'The public origin serves the exact reviewed Git commit on all seven critical routes, including Markets and Accessibility.'
+
+      - name: Verify exact official brand vectors, raster checksums, manifest and CSS on public origin
+        run: node scripts/verify-live-official-brand.mjs
+
+      - name: Independently verify six live source SHAs, approved browser colours and AWS Contact
+        env:
+          GITHUB_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+        run: node scripts/verify-public-brand-source-live.mjs
 
       - name: Verify full-scene Oncology hero and un-cropped mobile styling on live domain
         run: |
@@ -965,6 +1397,7 @@ jobs:
       - name: Verify supplied official logo and secure header on four live pages
         env:
           EXPECTED_BUNDLE_CSS_SHA256: ${{ needs.build-and-verify.outputs.bundle_css_sha256 }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           bundle_css_sha256="$EXPECTED_BUNDLE_CSS_SHA256"
@@ -973,6 +1406,7 @@ jobs:
           for attempt in $(seq 1 18); do
             verified=true
             for route in home capabilities oncology products; do
+              if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
               target="/tmp/owner-final-${route}.html"
               url="https://novapharmhealthcare.com/${path}?owner-final-${GITHUB_SHA}-${attempt}-$(date +%s)"
@@ -1007,7 +1441,7 @@ jobs:
             exit 1
           }
 
-      - name: Verify unified Products hero and source photography on live custom domain
+      - name: Verify approved luxury Products hero, shopping controls and exact stylesheet on live custom domain
         run: |
           set -euo pipefail
           for attempt in $(seq 1 18); do
@@ -1015,26 +1449,43 @@ jobs:
             if curl --fail --silent --show-error --location --max-time 20 \
               -H 'Cache-Control: no-cache, no-store' "$url" \
               -o /tmp/novapharm-live-products.html \
-              && grep -Fq 'Different products.' /tmp/novapharm-live-products.html \
-              && grep -Fq 'np-products-stage-nutraxin' /tmp/novapharm-live-products.html \
-              && grep -Fq 'np-products-stage-esco' /tmp/novapharm-live-products.html \
-              && grep -Fq 'np-products-stage-pharma' /tmp/novapharm-live-products.html \
+              && grep -Fq 'Beautifully considered.<br>Essentially yours.' /tmp/novapharm-live-products.html \
+              && grep -Fq 'data-novabeauty-signature="2026-11-29"' /tmp/novapharm-live-products.html \
+              && grep -Fq 'class="nb-wordmark"' /tmp/novapharm-live-products.html \
+              && grep -Fq '>NovaBeauty</a>' /tmp/novapharm-live-products.html \
+              && grep -Fq 'nps-shelf-hero' /tmp/novapharm-live-products.html \
+              && grep -Fq 'data-nps-quick' /tmp/novapharm-live-products.html \
+              && grep -Fq 'data-nps-bag-items' /tmp/novapharm-live-products.html \
               && grep -Fq 'href="/products/esco/"' /tmp/novapharm-live-products.html; then
               curl --fail --silent --show-error --max-time 20 \
                 "https://novapharmhealthcare.com/assets/css/products-editorial.css?products-$GITHUB_SHA" \
                 -o /tmp/novapharm-live-products.css
-              if grep -Fq 'PRODUCTS UNIFIED HERO 2026-11-10' /tmp/novapharm-live-products.css \
-                && grep -Fq 'mask-image:radial-gradient' /tmp/novapharm-live-products.css; then
-                echo 'Approved Nutraxin, ESCO and pharmaceutical hero design and edge blending verified on live custom domain.'
+              if grep -Fq '.np-store .nps-shelf img,.np-store .nps-packshot img' /tmp/novapharm-live-products.css \
+                && test "$(sha256sum /tmp/novapharm-live-products.css | cut -d' ' -f1)" = "$(sha256sum assets/css/products-editorial.css | cut -d' ' -f1)"; then
+                echo 'Approved luxury Products layout, shopping controls and exact stylesheet verified on live custom domain.'
                 exit 0
               fi
             fi
             sleep 5
           done
-          echo '::error::Unified Products hero or unframed supplier photography CSS is not live.'
+          echo '::error::Approved luxury Products layout or exact stylesheet is not live.'
           exit 1
 
+      - name: Independently verify every approved consumer product and commerce sitemap
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
+          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          node --test scripts/test-verified-commerce-sitemap.mjs
+          node --test scripts/test-original-v10-v13-production-contract.mjs
+          node scripts/verify-restored-commerce-392-live.mjs
+
       - name: Verify live Global Distribution, Market Access and Markets pages
+        env:
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         run: |
           set -euo pipefail
           distribution_css_sha256="$(sha256sum assets/css/global-distribution-editorial.css)"
@@ -1085,6 +1536,7 @@ jobs:
           # Prove Distribution exists in the actual visible primary navigation on
           # both the homepage and all three commercial routes (not only footers).
           for route in home distribution market-access markets; do
+            if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$route" = home ]; then continue; fi
             verified=false
             for attempt in $(seq 1 18); do
               if [ "$route" = home ]; then path=""; else path="$route/"; fi
@@ -1110,13 +1562,14 @@ jobs:
       - name: Verify live official Intelligence research with AWS contact preserved
         env:
           LIVE_ORIGIN: https://novapharmhealthcare.com
+          ORIGINAL_DESIGN: ${{ inputs.original_design }}
         shell: bash
         run: |
           set -euo pipefail
           technology_css_sha256="$(sha256sum assets/css/intelligence-workspace-embedded.css)"
           technology_css_sha256="${technology_css_sha256%% *}"
           key="npi-intel-$GITHUB_SHA-$(date +%s)"
-          curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/technology/?$key" -o /tmp/npi-live-technology.html
+          curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/technology/legacy/?$key" -o /tmp/npi-live-technology.html
           curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/assets/js/intelligence-live-research.js?$key" -o /tmp/npi-live-intelligence.js
           curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "$LIVE_ORIGIN/contact/?$key" -o /tmp/npi-live-contact.html
           grep -Fq 'data-npi-research' /tmp/npi-live-technology.html
@@ -1140,7 +1593,12 @@ jobs:
           grep -Fq 'US regulatory and trial searches send the medicine term' /tmp/npi-live-technology.html
           grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' /tmp/npi-live-intelligence.js
           grep -Fq 'data-live-b2b-enquiry-form' /tmp/npi-live-contact.html
+          if [ "${ORIGINAL_DESIGN:-false}" != true ]; then node scripts/verify-intelligence-v7-publication.mjs --live "$GITHUB_SHA"; fi
           echo 'Live Intelligence official research and existing AWS-backed contact verified.'
+      - name: Verify exact published brand/source receipts and retained managed Contact
+        env:
+          GITHUB_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
+        run: node scripts/verify-public-brand-source-live.mjs
       - name: Check out verified main source for IndexNow
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

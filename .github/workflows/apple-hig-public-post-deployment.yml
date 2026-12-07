@@ -1,0 +1,60 @@
+name: Public HIG rendered post-deployment evidence
+
+on:
+  workflow_run:
+    workflows: [pages build and deployment, Publish verified AWS-backed contact form]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: novapharm-public-hig-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  public-html-sample:
+    name: Read-only public HTML and rendered sampling (not HIG compliance)
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'gh-pages')) }}
+    # Read-only diagnostic; never equate live observations with a PR or grant deployment.
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 24
+      - name: Sample six fixed public routes via read-only HTML GET
+        env:
+          HIG_SAMPLE_PUBLIC_ORIGIN: '1'
+        run: node --test scripts/test-apple-hig-full-catalogue-and-cross-platform.mjs
+      - name: Install locked browser-audit tools, no cloud accounts
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium webkit
+      - name: Inspect six fixed public routes in Chromium/WebKit; no form submission
+        env:
+          HIG_RENDER_PUBLIC_ORIGIN: '1'
+        run: node --test scripts/test-apple-hig-full-catalogue-and-cross-platform.mjs
+      - name: Preserve observed origin/provenance gaps, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apple-hig-public-html-sample-${{ github.sha }}
+          path: artifacts/apple-hig-production-audit/public-origin-sample.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve public rendered keyboard/axe receipts and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apple-hig-public-rendered-${{ github.sha }}
+          path: artifacts/apple-hig-production-audit/rendered-public/
+          if-no-files-found: warn
+          retention-days: 30
+
