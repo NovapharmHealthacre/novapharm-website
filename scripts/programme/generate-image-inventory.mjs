@@ -4,6 +4,9 @@ import { existsSync } from "node:fs";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { withinTwoBits, memoizeCanonicalUsage } from "./image-inventory-acceleration.mjs";
+
+const inventoryStarted = performance.now();
 
 const root = process.cwd();
 const outputPath = path.join(root, "audit/generated/image-inventory.json");
@@ -95,16 +98,6 @@ async function perceptualHash(absolutePath) {
     }
   }
   return BigInt(`0b${bits}`).toString(16).padStart(16, "0");
-}
-
-function hammingDistance(left, right) {
-  let value = BigInt(`0x${left}`) ^ BigInt(`0x${right}`);
-  let distance = 0;
-  while (value) {
-    distance += Number(value & 1n);
-    value >>= 1n;
-  }
-  return distance;
 }
 
 function crossPlatformComparable(report) {
@@ -592,22 +585,9 @@ for (const module of modulePageRegister.modules ?? []) {
   }
 }
 
-const inventory = [];
-for (const relativePath of mediaFiles) {
-  const absolutePath = path.join(root, relativePath);
-  const canonicalPath = canonicalDeliveryPath(relativePath);
-  const fileBuffer = await readFile(absolutePath);
-  const info = await stat(absolutePath);
-  const record = registry.get(canonicalPath) ?? {};
-  let metadata = {};
-  let visualHash = null;
-  if (rasterPattern.test(relativePath)) {
-    metadata = await sharp(fileBuffer, { failOn: "none" }).metadata();
-    visualHash = await perceptualHash(absolutePath);
-  } else if (/\.svg$/iu.test(relativePath)) {
-    metadata = await sharp(fileBuffer, { failOn: "none" }).metadata().catch(() => ({}));
-  }
-
+// Reuse only textual usage facts for identical canonical paths in this fixed corpus.
+// Every physical file still receives its own read, metadata, SHA-256 and provenance checks.
+const lookupUsage = memoizeCanonicalUsage((canonicalPath) => {
   const usageFiles = [];
   let referenceCount = 0;
   const observedAltText = new Set();
@@ -627,6 +607,26 @@ for (const relativePath of mediaFiles) {
       facts.fetchPriority.forEach((value) => observedPriority.add(value));
     }
   }
+  return { usageFiles, referenceCount, observedAltText, observedCaptions, observedLoading, observedPriority };
+});
+
+const inventory = [];
+for (const relativePath of mediaFiles) {
+  const absolutePath = path.join(root, relativePath);
+  const canonicalPath = canonicalDeliveryPath(relativePath);
+  const fileBuffer = await readFile(absolutePath);
+  const info = await stat(absolutePath);
+  const record = registry.get(canonicalPath) ?? {};
+  let metadata = {};
+  let visualHash = null;
+  if (rasterPattern.test(relativePath)) {
+    metadata = await sharp(fileBuffer, { failOn: "none" }).metadata();
+    visualHash = await perceptualHash(absolutePath);
+  } else if (/\.svg$/iu.test(relativePath)) {
+    metadata = await sharp(fileBuffer, { failOn: "none" }).metadata().catch(() => ({}));
+  }
+
+  const { usageFiles, referenceCount, observedAltText, observedCaptions, observedLoading, observedPriority } = lookupUsage(canonicalPath);
 
   const provenanceStatus = record.source
     ? "registered"
@@ -674,7 +674,7 @@ for (const relativePath of mediaFiles) {
     lcpRelevance,
     usageCount: usageFiles.length,
     referenceCount,
-    usageFiles: usageFiles.sort(),
+    usageFiles: [...usageFiles].sort(),
     exactDuplicateGroup: null,
     perceptualDuplicateCandidateGroup: null,
     budgetReview: relativePath.startsWith("audit/evidence/")
@@ -710,6 +710,7 @@ for (const assets of exactGroups.values()) {
 }
 
 const hashable = inventory.filter((asset) => asset.perceptualHash);
+const decodedHashes = new Map(hashable.map((asset) => [asset.path, BigInt(`0x${asset.perceptualHash}`)]));
 const assigned = new Set();
 let perceptualIndex = 0;
 for (let index = 0; index < hashable.length; index += 1) {
@@ -719,7 +720,7 @@ for (let index = 0; index < hashable.length; index += 1) {
   for (let candidateIndex = index + 1; candidateIndex < hashable.length; candidateIndex += 1) {
     const candidate = hashable[candidateIndex];
     if (assigned.has(candidate.path)) continue;
-    if (hammingDistance(anchor.perceptualHash, candidate.perceptualHash) <= 2) candidates.push(candidate);
+    if (withinTwoBits(decodedHashes.get(anchor.path), decodedHashes.get(candidate.path))) candidates.push(candidate);
   }
   if (candidates.length < 2) continue;
   perceptualIndex += 1;
@@ -811,3 +812,5 @@ if (process.argv.includes("--check")) {
   await writeFile(outputPath, serialised);
   console.log(`Generated image inventory for ${inventory.length} tracked assets at audit/generated/image-inventory.json.`);
 }
+
+console.log("Image inventory elapsed milliseconds: " + Math.round(performance.now() - inventoryStarted));
