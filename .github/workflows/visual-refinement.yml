@@ -3,8 +3,14 @@ name: Premium visual refinement validation
 on:
   pull_request:
     paths:
-      - "assets/css/**"
-      - "assets/js/**"
+      # Conservative shared dependencies and public route assets remain covered.
+      - "assets/**"
+      - "apps/**"
+      - "packages/**"
+      - "config/**"
+      - "package-lock.json"
+      - "pnpm-lock.yaml"
+      - "**/*.html"
       - "scripts/**"
       - "services/**"
       - "regulatory-services/**"
@@ -28,8 +34,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: novapharm-visual-validation-${{ github.ref }}
-  cancel-in-progress: true
+  group: novapharm-visual-validation-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   visual-acceptance:

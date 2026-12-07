@@ -188,30 +188,6 @@
         "scripts/test-nova-research-evaluation.mjs"
       ]
     },
-    "nova-bedrock-runtime-offline-boundaries": {
-      "sources": [
-        "integrations/nova-bedrock-runtime/package.json",
-        "integrations/nova-bedrock-runtime/package-lock.json",
-        "integrations/nova-bedrock-runtime/package-lock.json.sha256",
-        "src/core/ai/nova-bedrock-runtime.mjs",
-        "src/core/ai/nova-durable-audit.mjs",
-        "src/core/ai/nova-dynamo-budget-ledger.mjs",
-        "src/core/ai/nova-private-bindings.mjs",
-        "src/core/ai/nova-signed-authority.mjs",
-        "src/core/ai/provider-bedrock-candidate.mjs",
-        "src/data/nova-atlas-retrieval.mjs",
-        "integrations/nova-bedrock-runtime/sdk.mjs",
-        "src/core/ai/nova-governed-medicine-answer.mjs",
-        "src/core/ai/nova-external-authority.mjs"
-      ],
-      "tests": [
-        "scripts/test-nova-bedrock-candidate.mjs",
-        "scripts/test-nova-dynamo-budget-ledger.mjs",
-        "scripts/test-nova-private-bindings.mjs",
-        "scripts/test-nova-runtime-atlas.mjs",
-        "scripts/test-nova-external-authority.mjs"
-      ]
-    },
     "agi-alignment-ml-and-quantum-research": {
       "sources": [
         "docs/intelligence/NOVA_AI_ALIGNMENT_RESEARCH_20261118.md",
@@ -278,11 +254,37 @@
         "scripts/test-sharepoint-sync-error-policy.mjs",
         "scripts/test-ci-repository-ruleset-proposals.mjs"
       ]
+    },
+    "nova-bedrock-runtime-offline-boundaries": {
+      "sources": [
+        "integrations/nova-bedrock-runtime/package.json",
+        "integrations/nova-bedrock-runtime/package-lock.json",
+        "integrations/nova-bedrock-runtime/package-lock.json.sha256",
+        "src/core/ai/nova-bedrock-runtime.mjs",
+        "src/core/ai/nova-durable-audit.mjs",
+        "src/core/ai/nova-dynamo-budget-ledger.mjs",
+        "src/core/ai/nova-private-bindings.mjs",
+        "src/core/ai/nova-signed-authority.mjs",
+        "src/core/ai/provider-bedrock-candidate.mjs",
+        "src/data/nova-atlas-retrieval.mjs",
+        "integrations/nova-bedrock-runtime/sdk.mjs",
+        "src/core/ai/nova-governed-medicine-answer.mjs",
+        "src/core/ai/nova-external-authority.mjs"
+      ],
+      "tests": [
+        "scripts/test-nova-bedrock-candidate.mjs",
+        "scripts/test-nova-dynamo-budget-ledger.mjs",
+        "scripts/test-nova-private-bindings.mjs",
+        "scripts/test-nova-runtime-atlas.mjs",
+        "scripts/test-nova-external-authority.mjs"
+      ]
     }
   },
   "criticalWorkflows": [
     "audit-restored-public-routes.yml",
     "browser-acceptance.yml",
+    "routine-browser-acceptance.yml",
+    "apple-hig-public-post-deployment.yml",
     "ci.yml",
     "codeql.yml",
     "intelligence-owner-production-constraints.yml",
