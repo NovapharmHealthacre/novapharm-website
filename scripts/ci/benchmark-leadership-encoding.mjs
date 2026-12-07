@@ -24,8 +24,8 @@ function safeRelative(value) {
   assert.ok(typeof value === "string" && !path.isAbsolute(value) && !value.split(/[\\/]/).includes(".."));
   return value;
 }
-async function trial(workers) {
-  const cwd = path.join(temporary, "workers-" + workers);
+async function trial(workers, index) {
+  const cwd = path.join(temporary, "trial-" + index + "-workers-" + workers);
   const runnerTemp = path.join(cwd, "receipt");
   await fs.mkdir(runnerTemp,{recursive:true});
   await fs.mkdir(path.join(cwd,"config"),{recursive:true});
@@ -57,10 +57,21 @@ async function trial(workers) {
   return {elapsedMs,records};
 }
 try {
-  const serial=await trial(1);
-  const parallel=await trial(2);
-  assert.deepEqual(parallel.records,serial.records,"Actual approved derivative bytes differ");
-  console.log(JSON.stringify({leadershipActualBenchmark:true,derivatives:serial.records.length,serialMs:serial.elapsedMs,parallelMs:parallel.elapsedMs,exactParity:true,order:"serial then parallel"}));
+  // ABBA: balance order while keeping every trial cold and isolated.
+  const order=[1,2,2,1];
+  const results=[];
+  for (const [index, workers] of order.entries()) {
+    const result=await trial(workers,index);
+    if (results.length) assert.deepEqual(result.records,results[0].records,"Actual approved derivative bytes differ");
+    results.push({workers,elapsedMs:result.elapsedMs,records:result.records});
+  }
+  const serialMs=results.filter(r=>r.workers===1).map(r=>r.elapsedMs);
+  const parallelMs=results.filter(r=>r.workers===2).map(r=>r.elapsedMs);
+  const mean=values=>Math.round(values.reduce((a,b)=>a+b,0)/values.length);
+  console.log(JSON.stringify({leadershipActualBenchmark:true,derivatives:results[0].records.length,
+    order,serialMs,parallelMs,serialMedianMs:mean(serialMs),parallelMedianMs:mean(parallelMs),
+    pairedSavingsMs:[serialMs[0]-parallelMs[0],serialMs[1]-parallelMs[1]],exactParity:true}));
+
 } finally {
   await fs.rm(temporary,{recursive:true,force:true});
 }

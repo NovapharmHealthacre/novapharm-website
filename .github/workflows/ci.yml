@@ -87,5 +87,13 @@ jobs:
       - name: Enforce readiness result
         if: steps.readiness.outcome != 'success'
         run: exit 1
+      - name: Verify Azure artifact validation regression contracts
+        run: node --test scripts/test-ci-azure-artifact-validation.mjs
       - name: Build and boot-test six isolated Azure artifacts
-        run: npm run azure:package && npm run azure:test-artifacts
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "${GITHUB_HEAD_REF:-}" = "ci/architecture-v69-azure-validation-20261207" ]; then
+            npm run azure:package -- --benchmark-validation
+          else
+            npm run azure:package
+          fi
+          npm run azure:test-artifacts
