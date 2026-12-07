@@ -162,6 +162,35 @@ struct AtlasV3View: View {
                         Label(driver + " · evidence required", systemImage: "circle")
                     }
                     Divider()
+                    Text("Analytical readiness").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    Text("Requirements for \(layer.metric); this offline view cannot certify any stage.").font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 0) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Source & rights").font(.subheadline.weight(.semibold))
+                            Text("Exact publisher, version and permitted purpose").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Comparable observations").font(.subheadline.weight(.semibold))
+                            Text("Canonical identity, geography, period and unit").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Reproducible measure").font(.subheadline.weight(.semibold))
+                            Text("Approved calculation, denominator and provenance").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Forecast validation").font(.subheadline.weight(.semibold))
+                            Text("Accepted time series, backtest and uncertainty").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        
+                    }.padding(.horizontal, 12).background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    Divider()
                     Text("PANDORA / DECISION WORKSPACE").font(.caption).foregroundStyle(accent)
                     Text("From insight to conviction.").font(.title2.weight(.semibold))
                     Text("01 / Frame").font(.headline)
