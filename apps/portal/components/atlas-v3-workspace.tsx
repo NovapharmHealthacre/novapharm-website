@@ -297,7 +297,12 @@ export function AtlasV3Workspace() {
         <h3>What drives the outcome?</h3>
         {layer.drivers.map((driver) => <div key={driver} style={{ paddingBlock: 8, borderBottom: "1px solid #dedcd5" }}>{driver} <span style={caption}>· evidence required</span></div>)}
         <h3>Evidence review coverage</h3>
-        <div style={{ display: "grid", gap: 8 }}>{[{ label: "Self-reviewed topics", count: notes.reviewed.length }, { label: "Topics requiring evidence", count: layer.drivers.length }].map((item) => <div key={item.label}><div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{item.label}</span><strong>{item.count}</strong></div><div style={{ height: 8, background: "#ebe9e2", borderRadius: 4 }}><div style={{ height: 8, width: `${item.count / Math.max(1, layer.drivers.length) * 100}%`, background: "#2546d8", borderRadius: 4 }} /></div></div>)}</div>
+        <div style={{ display: "grid", gap: 12, paddingBlock: 12, borderBlock: "1px solid #dedcd5" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}><strong style={{ fontSize: 32, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.04em" }}>{layer.drivers.filter(driver => notes.reviewed.includes(driver)).length}</strong><span>of {layer.drivers.length} topics self-reviewed</span></div>
+          <progress aria-label="Local research review progress" value={layer.drivers.filter(driver => notes.reviewed.includes(driver)).length} max={Math.max(1, layer.drivers.length)} style={{ width: "100%", height: 12, accentColor: "#2546d8" }} />
+          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}><span>{layer.drivers.filter(driver => !notes.reviewed.includes(driver)).length} not yet self-reviewed</span><strong>{layer.drivers.length} still require accepted evidence</strong></div>
+          <span style={caption}>Local research workflow only · Market observations unavailable</span>
+        </div>
         <p style={caption}>Review counts describe workflow progress only, not verified data coverage. Analytical charts appear only when compatible admitted observations exist.</p>
         <h3>Evidence &amp; lineage</h3><p>Country → regulator → authorisation → medicine → manufacturer → procurement → supply risk.</p><p style={caption}>Proposed relationships; not an ingested knowledge graph.</p>
       </article>
