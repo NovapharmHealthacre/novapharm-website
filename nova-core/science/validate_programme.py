@@ -23,3 +23,14 @@ assert data["constraints"]["protectedReferences"] == [1467, 495]
 assert data["constraints"]["independentReviewRequired"] is True
 assert all(data["constraints"][k] is False for k in ("hardwareQuantum", "paidInference", "productionDeployment"))
 print("Programme register: 20 departments, 20 quantum submilestones, valid parent mapping; no acceptance promoted.")
+
+audit = json.loads((root / "nova-core/science/evidence-v3.json").read_text())
+assert [m["id"] for m in audit["parent"]] == [m["id"] for m in parent["milestones"]]
+for old, new in zip(parent["milestones"], audit["parent"]):
+    assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", "workPackage", "relatedPrs"))
+for category, mapping in (("departments", "parents"), ("quantum", "parent")):
+    assert len(audit[category]) == len(data[category])
+    for old, new in zip(data[category], audit[category]):
+        assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", mapping))
+assert audit["constraints"] == data["constraints"]
+print("V3 evidence snapshot: parent, department and quantum states preserved.")
