@@ -62,6 +62,11 @@ jobs:
           path: /tmp/production-audit/
           if-no-files-found: warn
           retention-days: 7
+      - name: Verify image inventory acceleration differential contracts
+        run: node --test scripts/test-ci-image-inventory-acceleration.mjs
+      - name: Compare real-corpus image reference scanning on this runner
+        if: github.event_name == 'pull_request' && github.head_ref == 'ci/architecture-v64-image-inventory-20261207'
+        run: node scripts/programme/generate-image-inventory.mjs --check --benchmark-usage
       - name: Run production readiness suite
         id: readiness
         continue-on-error: true

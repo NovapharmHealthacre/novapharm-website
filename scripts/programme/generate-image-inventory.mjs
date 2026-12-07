@@ -4,6 +4,9 @@ import { existsSync } from "node:fs";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { withinTwoBits, memoizeCanonicalUsage, createDirectorySourceLookup } from "./image-inventory-acceleration.mjs";
+
+const inventoryStarted = performance.now();
 
 const root = process.cwd();
 const outputPath = path.join(root, "audit/generated/image-inventory.json");
@@ -95,16 +98,6 @@ async function perceptualHash(absolutePath) {
     }
   }
   return BigInt(`0b${bits}`).toString(16).padStart(16, "0");
-}
-
-function hammingDistance(left, right) {
-  let value = BigInt(`0x${left}`) ^ BigInt(`0x${right}`);
-  let distance = 0;
-  while (value) {
-    distance += Number(value & 1n);
-    value >>= 1n;
-  }
-  return distance;
 }
 
 function crossPlatformComparable(report) {
@@ -592,6 +585,57 @@ for (const module of modulePageRegister.modules ?? []) {
   }
 }
 
+// Reuse only textual usage facts for identical canonical paths in this fixed corpus.
+// Every physical file still receives its own read, metadata, SHA-256 and provenance checks.
+const directorySources = createDirectorySourceLookup(textCorpus);
+function scanUsage(canonicalPath, sources) {
+  const usageFiles = [];
+  let referenceCount = 0;
+  const observedAltText = new Set();
+  const observedCaptions = new Set();
+  const observedLoading = new Set();
+  const observedPriority = new Set();
+  for (const source of sources) {
+    const occurrences = countOccurrences(source.content, canonicalPath);
+    if (!occurrences) continue;
+    usageFiles.push(source.file);
+    referenceCount += occurrences;
+    if (/\.(?:html|tsx|jsx)$/iu.test(source.file) || source.file === oncologyReviewArchive) {
+      const facts = markupFacts(source.content, canonicalPath);
+      facts.altText.forEach((value) => observedAltText.add(value));
+      facts.captions.forEach((value) => observedCaptions.add(value));
+      facts.loading.forEach((value) => observedLoading.add(value));
+      facts.fetchPriority.forEach((value) => observedPriority.add(value));
+    }
+  }
+  return { usageFiles, referenceCount, observedAltText, observedCaptions, observedLoading, observedPriority };
+}
+const lookupUsage = memoizeCanonicalUsage(canonicalPath => scanUsage(canonicalPath, directorySources(canonicalPath)));
+
+// An explicitly requested diagnostic compares the complete real-corpus usage
+// facts before the normal strict inventory check. Never alters stored data.
+if (process.argv.includes("--benchmark-usage")) {
+  if (!process.argv.includes("--check")) throw Error("Usage benchmark requires --check");
+  const paths = [...new Set(mediaFiles.map(canonicalDeliveryPath))];
+  const fingerprint = facts => JSON.stringify({
+    usageFiles: facts.usageFiles, referenceCount: facts.referenceCount,
+    observedAltText: [...facts.observedAltText], observedCaptions: [...facts.observedCaptions],
+    observedLoading: [...facts.observedLoading], observedPriority: [...facts.observedPriority]
+  });
+  const baselineStarted = performance.now();
+  const baseline = new Map(paths.map(p => [p, fingerprint(scanUsage(p, textCorpus))]));
+  const baselineMs = performance.now() - baselineStarted;
+  const candidateStarted = performance.now();
+  const candidate = new Map(paths.map(p => [p, fingerprint(lookupUsage(p))]));
+  const candidateMs = performance.now() - candidateStarted;
+  for (const p of paths) {
+    if (baseline.get(p) !== candidate.get(p)) throw Error("Directory usage parity failed: " + p);
+  }
+  console.log(JSON.stringify({ inventoryUsageBenchmark: true, paths: paths.length,
+    sources: textCorpus.length, baselineMs: Math.round(baselineMs),
+    candidateMs: Math.round(candidateMs), exactParity: true }));
+}
+
 const inventory = [];
 for (const relativePath of mediaFiles) {
   const absolutePath = path.join(root, relativePath);
@@ -608,25 +652,7 @@ for (const relativePath of mediaFiles) {
     metadata = await sharp(fileBuffer, { failOn: "none" }).metadata().catch(() => ({}));
   }
 
-  const usageFiles = [];
-  let referenceCount = 0;
-  const observedAltText = new Set();
-  const observedCaptions = new Set();
-  const observedLoading = new Set();
-  const observedPriority = new Set();
-  for (const source of textCorpus) {
-    const occurrences = countOccurrences(source.content, canonicalPath);
-    if (!occurrences) continue;
-    usageFiles.push(source.file);
-    referenceCount += occurrences;
-    if (/\.(?:html|tsx|jsx)$/iu.test(source.file) || source.file === oncologyReviewArchive) {
-      const facts = markupFacts(source.content, canonicalPath);
-      facts.altText.forEach((value) => observedAltText.add(value));
-      facts.captions.forEach((value) => observedCaptions.add(value));
-      facts.loading.forEach((value) => observedLoading.add(value));
-      facts.fetchPriority.forEach((value) => observedPriority.add(value));
-    }
-  }
+  const { usageFiles, referenceCount, observedAltText, observedCaptions, observedLoading, observedPriority } = lookupUsage(canonicalPath);
 
   const provenanceStatus = record.source
     ? "registered"
@@ -674,7 +700,7 @@ for (const relativePath of mediaFiles) {
     lcpRelevance,
     usageCount: usageFiles.length,
     referenceCount,
-    usageFiles: usageFiles.sort(),
+    usageFiles: [...usageFiles].sort(),
     exactDuplicateGroup: null,
     perceptualDuplicateCandidateGroup: null,
     budgetReview: relativePath.startsWith("audit/evidence/")
@@ -710,6 +736,7 @@ for (const assets of exactGroups.values()) {
 }
 
 const hashable = inventory.filter((asset) => asset.perceptualHash);
+const decodedHashes = new Map(hashable.map((asset) => [asset.path, BigInt(`0x${asset.perceptualHash}`)]));
 const assigned = new Set();
 let perceptualIndex = 0;
 for (let index = 0; index < hashable.length; index += 1) {
@@ -719,7 +746,7 @@ for (let index = 0; index < hashable.length; index += 1) {
   for (let candidateIndex = index + 1; candidateIndex < hashable.length; candidateIndex += 1) {
     const candidate = hashable[candidateIndex];
     if (assigned.has(candidate.path)) continue;
-    if (hammingDistance(anchor.perceptualHash, candidate.perceptualHash) <= 2) candidates.push(candidate);
+    if (withinTwoBits(decodedHashes.get(anchor.path), decodedHashes.get(candidate.path))) candidates.push(candidate);
   }
   if (candidates.length < 2) continue;
   perceptualIndex += 1;
@@ -811,3 +838,5 @@ if (process.argv.includes("--check")) {
   await writeFile(outputPath, serialised);
   console.log(`Generated image inventory for ${inventory.length} tracked assets at audit/generated/image-inventory.json.`);
 }
+
+console.log("Image inventory elapsed milliseconds: " + Math.round(performance.now() - inventoryStarted));
