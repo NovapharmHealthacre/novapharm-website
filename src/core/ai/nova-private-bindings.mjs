@@ -53,3 +53,38 @@ export function createNovaPrivateBindings({enabled=false,identity,publicKeyPem,c
   });
   return Object.freeze({answerMedicineQuestion,close:bedrock.close,productionCertified:false});
 }
+
+// Request-local authenticated composition contract. The identity resolver and
+// runtime factory are server-owned dependencies; request bodies cannot carry
+// sessions, provider configuration, source grants or collection handles.
+export function createNovaAuthenticatedQuestionBoundary({enabled=false,resolveSession,createRuntime}={}) {
+  if(enabled!==true||typeof resolveSession!=="function"||typeof createRuntime!=="function")throw deny();
+  const id=v=>typeof v==="string"&&/^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$/u.test(v);
+  const permitted=new Set(["board","admin","intelligence:research"]);
+  const snapshot=s=>{
+    if(s?.verified!==true||s.mfaVerified!==true||![s.principalId,s.sessionRevision].every(id)||
+       typeof s.workspaceId!=="string"||!/^[a-z0-9][a-z0-9_-]{2,63}$/u.test(s.workspaceId)||
+       !Array.isArray(s.accessScopes)||!s.accessScopes.every(v=>typeof v==="string")||
+       !s.accessScopes.some(v=>permitted.has(v)))throw deny();
+    return Object.freeze({verified:true,mfaVerified:true,principalId:s.principalId,workspaceId:s.workspaceId,
+      sessionRevision:s.sessionRevision,accessScopes:Object.freeze([...new Set(s.accessScopes)].sort())});
+  };
+  return async function answer(request) {
+    if(!request||typeof request!=="object"||Array.isArray(request)||
+       Object.keys(request).length!==2||!Object.hasOwn(request,"medicineId")||!Object.hasOwn(request,"question")||
+       !id(request.medicineId)||typeof request.question!=="string"||!request.question.trim()||request.question.length>800)throw deny();
+    const question=Object.freeze({medicineId:request.medicineId,question:request.question});
+    const identity=snapshot(await resolveSession());
+    const runtime=await createRuntime(identity);
+    try {
+      if(runtime?.productionCertified!==false||typeof runtime.answerMedicineQuestion!=="function"||
+         typeof runtime.close!=="function")throw deny();
+      if(JSON.stringify(snapshot(await resolveSession()))!==JSON.stringify(identity))throw deny();
+      const result=await runtime.answerMedicineQuestion(question);
+      if(JSON.stringify(snapshot(await resolveSession()))!==JSON.stringify(identity)||
+         result?.productionCertified!==false||result?.status!=="draft_requires_human_review"||
+         result?.controls?.productionWriteAllowed!==false)throw deny();
+      return result;
+    } finally { if(typeof runtime?.close==="function")await runtime.close(); }
+  };
+}
