@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "prior": "nova-core/science/evidence-v36.json",
+  "qualifiedBase": "37eb6055cdb6bd08db6caf1279210c985a0de680",
+  "runtimeJob": 146645239651,
+  "runtimeTests": 36,
+  "localFrameworkObservations": [
+    {
+      "id": "NPI-041",
+      "engine": "torch",
+      "version": "2.10.0+cpu",
+      "cases": 3,
+      "sourceBlob": "378162b5ec828e517b11ab11c24fad19ce253244",
+      "referenceBlob": "6c8401ddacfeb56cc07b71e83fe34a7ea46cc3f4",
+      "evidence": "Local installed CPU execution, three fixed scalar loss/gradient fixtures against exact extracted check/backprop functions from existing learning.py; runner blob matches committed file. No full-file execution, independent review, model training or production claim.",
+      "productionAccepted": false
+    },
+    {
+      "id": "NPI-042",
+      "engine": "jax",
+      "version": "0.9.0.1",
+      "cases": 3,
+      "sourceBlob": "378162b5ec828e517b11ab11c24fad19ce253244",
+      "referenceBlob": "6c8401ddacfeb56cc07b71e83fe34a7ea46cc3f4",
+      "evidence": "Local installed CPU execution, three fixed scalar loss/gradient fixtures against exact extracted check/backprop functions from existing learning.py; runner blob matches committed file. No full-file execution, independent review, model training or production claim.",
+      "productionAccepted": false
+    }
+  ],
+  "coverage": {
+    "parent": 120,
+    "previousBounded": 75,
+    "readinessOnly": 18,
+    "additionalLocalFramework": 2,
+    "anyObservation": 95,
+    "withoutObservation": 25
+  },
+  "gaps": [
+    {
+      "id": "NPI-025",
+      "title": "WebAssembly feasibility benchmark",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "requiredEvidence": "Compile existing Rust reference to pinned Wasm target and compare same-workload latency/parity.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-026",
+      "title": "C++ ABI boundary",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "requiredEvidence": "Versioned C ABI boundary with ownership/error semantics and compiled cross-language test.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-029",
+      "title": "FFI fuzz testing",
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "requiredEvidence": "Bounded invalid-input and memory-safety fuzz corpus against actual FFI.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-037",
+      "title": "Prompt-injection defence",
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "requiredEvidence": "Adversarial prompt-injection evaluation of actual governed retrieval/tool boundary.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-050",
+      "title": "Independent AGI-oriented evaluation",
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "requiredEvidence": "Independently reviewed evaluation suite, held-out data and reproducibility.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-053",
+      "title": "Cirq integration",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "requiredEvidence": "Installed approved Cirq simulator parity against fixed reference circuits.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-056",
+      "title": "qsim benchmark",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "requiredEvidence": "Pinned qsim same-circuit timing, statevector parity and resource limits.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-057",
+      "title": "OpenFermion chemistry research",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "requiredEvidence": "Pinned OpenFermion molecular Hamiltonian and reproducible independent energy reference.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-058",
+      "title": "Qualtran resource estimation",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "requiredEvidence": "Qualtran logical resource count comparison, not physical hardware claim.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-059",
+      "title": "PennyLane evaluation",
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "requiredEvidence": "PennyLane pinned simulator/gradient parity.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-061",
+      "title": "C++ benchmark workload",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Compiled C++ workload parity and reproducible same-workload benchmark.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-063",
+      "title": "CUDA feasibility",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Approved compatible CUDA compiler/device execution and budget evidence.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-064",
+      "title": "Triton kernel evaluation",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Pinned Triton kernel numerical parity on approved hardware.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-065",
+      "title": "Gluon kernel evaluation",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Pinned Gluon kernel parity on approved hardware.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-066",
+      "title": "JAX Pallas evaluation",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Pallas actual supported backend and numerical parity.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-067",
+      "title": "LLVM/MLIR/XLA compatibility",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Pinned LLVM/MLIR/XLA build and ABI/toolchain compatibility evidence.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-068",
+      "title": "Metal and device acceleration",
+      "relatedPrs": [
+        1489
+      ],
+      "requiredEvidence": "Actual supported Apple device/Metal kernel parity and performance.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-077",
+      "title": "Rust ingestion adapters",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "requiredEvidence": "Real authorized ingestion data through Rust adapter and provenance.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-078",
+      "title": "Arrow and Parquet interchange",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "requiredEvidence": "Arrow/Parquet round-trip with typed schema and row-count/hash parity.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-079",
+      "title": "DataFusion feasibility",
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "requiredEvidence": "DataFusion query equivalence and bounded execution evidence.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-099",
+      "title": "28 analytical capability functional mapping",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "requiredEvidence": "Functional mapping for all 28 analytical capabilities, not catalogue alone.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-100",
+      "title": "Independent analytical validation",
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "requiredEvidence": "Independent analytical validation with held-out accepted evidence.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-109",
+      "title": "Physical-device performance and privacy",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "requiredEvidence": "Actual physical-device performance and privacy test receipts.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-110",
+      "title": "Signed distribution readiness",
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "requiredEvidence": "Signed distribution and independent release provenance.",
+      "state": "not-observed"
+    },
+    {
+      "id": "NPI-116",
+      "title": "Backup and recovery",
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "requiredEvidence": "Approved isolated restore, integrity comparison and recovery time evidence.",
+      "state": "not-observed"
+    }
+  ],
+  "productionAccepted": false
+}

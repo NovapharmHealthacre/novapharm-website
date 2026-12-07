@@ -85,3 +85,20 @@ assert v36["coverage"] == {"parent":120, "priorBoundedObservations":len(covered)
     "withAnyObservation":len(covered|readiness_ids),
     "withoutObservation":120-len(covered|readiness_ids)}
 print("V3.6: dependency-readiness observations validated; original acceptance states unchanged.")
+
+v37 = json.loads((root / "nova-core/science/evidence-v37.json").read_text())
+assert v37["productionAccepted"] is False
+assert v37["prior"] == "nova-core/science/evidence-v36.json"
+local_ids = {x["id"] for x in v37["localFrameworkObservations"]}
+assert local_ids == {"NPI-041", "NPI-042"}
+assert all(x["productionAccepted"] is False and x["cases"] == 3
+           for x in v37["localFrameworkObservations"])
+assert not local_ids & (covered | readiness_ids)
+all_observed = covered | readiness_ids | local_ids
+assert {x["id"] for x in v37["gaps"]} == ids - all_observed
+assert len(v37["gaps"]) == len(ids - all_observed)
+assert all(x["state"] == "not-observed" and x["requiredEvidence"] for x in v37["gaps"])
+assert v37["coverage"] == {"parent":120, "previousBounded":len(covered),
+    "readinessOnly":len(readiness_ids-covered), "additionalLocalFramework":len(local_ids),
+    "anyObservation":len(all_observed), "withoutObservation":120-len(all_observed)}
+print("V3.7: local framework observations and outstanding gap register validated; no acceptance promoted.")
