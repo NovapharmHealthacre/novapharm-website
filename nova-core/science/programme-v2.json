@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "parent": "docs/intelligence/unified-architecture-register-v1.json",
+  "tracker": 1491,
+  "productionAccepted": false,
+  "workloadAllocation": {
+    "unit": "proposed ownership weight, not measured compute",
+    "Python": 35,
+    "Rust": 30,
+    "SQL": 10,
+    "C++": 8,
+    "CUDA / Triton": 7,
+    "TypeScript / JavaScript / Go": 5,
+    "Julia / R": 3,
+    "Lean / OpenQASM / Q#": 2
+  },
+  "technology": {
+    "foundation": [
+      "Python",
+      "Rust",
+      "TypeScript",
+      "JavaScript",
+      "Swift",
+      "Kotlin",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Shell"
+    ],
+    "conditional": [
+      "C++",
+      "CUDA",
+      "Triton",
+      "Lean",
+      "OpenQASM",
+      "Go",
+      "LLVM",
+      "MLIR",
+      "XLA",
+      "Pallas",
+      "Gluon",
+      "Julia",
+      "R",
+      "C",
+      "Metal",
+      "WebAssembly",
+      "WAT",
+      "WGSL",
+      "WebGPU",
+      "OpenCL",
+      "Vulkan",
+      "Q#",
+      "Objective-C++",
+      "Cython",
+      "Starlark",
+      "Bazel",
+      "Nix",
+      "Zig",
+      "Mojo",
+      "Java",
+      "C#",
+      "Ruby",
+      "PHP",
+      "Kubernetes",
+      "Ray",
+      "PostgreSQL",
+      "T-SQL",
+      "CUDA C++",
+      "Lean 4",
+      "Metal Shading Language",
+      "OpenCL C",
+      "GLSL",
+      "Vulkan compute",
+      "Rocq (Coq)",
+      "Isabelle/HOL"
+    ],
+    "frameworks": [
+      "PyTorch",
+      "JAX",
+      "Transformers",
+      "Candle",
+      "ONNX Runtime",
+      "vLLM",
+      "llama.cpp",
+      "NumPy",
+      "SciPy",
+      "scikit-learn",
+      "XGBoost",
+      "Biopython",
+      "MLX",
+      "Cirq",
+      "Qiskit",
+      "qsim",
+      "OpenFermion",
+      "Qualtran",
+      "PennyLane",
+      "Arrow",
+      "Parquet",
+      "DataFusion",
+      "Polars",
+      "Tokio",
+      "Axum",
+      "Serde",
+      "H3",
+      "GeoRust",
+      "Tantivy",
+      "UniFFI",
+      "PyO3",
+      "maturin",
+      "wasm-bindgen",
+      "Core ML",
+      "LiteRT",
+      "MCP",
+      "Microsoft QDK",
+      "SymPy",
+      "Mathlib",
+      "statsmodels",
+      "pandas",
+      "PyArrow",
+      "QuTiP",
+      "PySCF",
+      "RDKit",
+      "Lean 4",
+      "Rocq",
+      "Isabelle/HOL",
+      "Z3",
+      "LLVM",
+      "MLIR",
+      "XLA",
+      "Pallas",
+      "CUDA",
+      "Triton",
+      "Gluon",
+      "Metal",
+      "WebAssembly",
+      "FFI",
+      "Amazon Bedrock",
+      "SageMaker",
+      "MongoDB Atlas",
+      "S3",
+      "Model Registry"
+    ],
+    "admission": "Candidate catalogue only; no installation or activation authority."
+  },
+  "departments": [
+    {
+      "id": "D01",
+      "name": "Programming language architecture",
+      "parents": [
+        "NPI-001",
+        "NPI-006",
+        "NPI-007",
+        "NPI-010"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D02",
+      "name": "Rust shared computational core",
+      "parents": [
+        "NPI-011",
+        "NPI-012",
+        "NPI-013",
+        "NPI-014",
+        "NPI-015",
+        "NPI-016",
+        "NPI-017",
+        "NPI-018",
+        "NPI-019",
+        "NPI-020"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D03",
+      "name": "Python scientific foundation",
+      "parents": [
+        "NPI-023",
+        "NPI-028",
+        "NPI-052"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D04",
+      "name": "Linear algebra and tensor engines",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-062",
+        "NPI-070"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D05",
+      "name": "Calculus and differential equations",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D06",
+      "name": "Probability and Bayesian intelligence",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D07",
+      "name": "Statistical and econometric engines",
+      "parents": [
+        "NPI-052",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D08",
+      "name": "Machine learning and deep learning",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-045",
+        "NPI-046"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D09",
+      "name": "Neural network architecture",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-046",
+        "NPI-049"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D10",
+      "name": "Natural language and reasoning",
+      "parents": [
+        "NPI-031",
+        "NPI-032",
+        "NPI-033",
+        "NPI-037",
+        "NPI-039",
+        "NPI-048"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D11",
+      "name": "Formal mathematics and theorem proving",
+      "parents": [
+        "NPI-069",
+        "NPI-070"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D12",
+      "name": "Quantum computing and simulation",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-053",
+        "NPI-054",
+        "NPI-055",
+        "NPI-056",
+        "NPI-057",
+        "NPI-058",
+        "NPI-059",
+        "NPI-060"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D13",
+      "name": "Computational chemistry",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-057",
+        "NPI-060"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D14",
+      "name": "Computational biology and genomics",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D15",
+      "name": "Pharmaceutical and clinical modelling",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060",
+        "NPI-081",
+        "NPI-082",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D16",
+      "name": "Geospatial and numerical computation",
+      "parents": [
+        "NPI-015",
+        "NPI-016",
+        "NPI-052",
+        "NPI-071",
+        "NPI-080"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    },
+    {
+      "id": "D17",
+      "name": "GPU acceleration and parallel computing",
+      "parents": [
+        "NPI-061",
+        "NPI-062",
+        "NPI-063",
+        "NPI-064",
+        "NPI-065",
+        "NPI-066",
+        "NPI-067",
+        "NPI-068",
+        "NPI-070"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D18",
+      "name": "Compilers and cross-language interoperability",
+      "parents": [
+        "NPI-021",
+        "NPI-022",
+        "NPI-023",
+        "NPI-024",
+        "NPI-025",
+        "NPI-026",
+        "NPI-027",
+        "NPI-028",
+        "NPI-029",
+        "NPI-030",
+        "NPI-067"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D19",
+      "name": "Model training, inference and evaluation",
+      "parents": [
+        "NPI-032",
+        "NPI-039",
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-046",
+        "NPI-047",
+        "NPI-049",
+        "NPI-050",
+        "NPI-107"
+      ],
+      "state": "reconcile",
+      "productionAccepted": false
+    },
+    {
+      "id": "D20",
+      "name": "Computational performance and resource governance",
+      "parents": [
+        "NPI-009",
+        "NPI-020",
+        "NPI-038",
+        "NPI-060",
+        "NPI-070",
+        "NPI-109",
+        "NPI-114",
+        "NPI-115",
+        "NPI-117",
+        "NPI-118",
+        "NPI-119",
+        "NPI-120"
+      ],
+      "state": "partial-source-evidence",
+      "productionAccepted": false
+    }
+  ],
+  "engines": [
+    {
+      "name": "Mathematical",
+      "stack": "Python / Rust / Lean",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Scientific",
+      "stack": "Python / Julia / C++",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Quantum",
+      "stack": "Q# / OpenQASM / Python / Rust",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Biomedical",
+      "stack": "Python / R / C++",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Geospatial",
+      "stack": "Rust / Python / SQL",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Economic",
+      "stack": "Python / Rust / R",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Agent",
+      "stack": "Rust / Python / TypeScript",
+      "state": "architecture-target"
+    },
+    {
+      "name": "Predictive",
+      "stack": "Python / JAX / PyTorch",
+      "state": "architecture-target"
+    }
+  ],
+  "quantum": [
+    {
+      "id": "Q01",
+      "name": "Q# project foundation",
+      "parent": "NPI-051",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q02",
+      "name": "Quantum gate operations",
+      "parent": "NPI-052",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q03",
+      "name": "Superposition",
+      "parent": "NPI-052",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q04",
+      "name": "Entanglement circuits",
+      "parent": "NPI-052",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q05",
+      "name": "Python interoperability",
+      "parent": "NPI-052",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q06",
+      "name": "Local QDK qualification",
+      "parent": "NPI-060",
+      "state": "blocked-toolchain",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q07",
+      "name": "OpenQASM interoperability",
+      "parent": "NPI-055",
+      "state": "source-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q08",
+      "name": "Quantum teleportation",
+      "parent": "NPI-052",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q09",
+      "name": "Quantum Fourier transform",
+      "parent": "NPI-052",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q10",
+      "name": "Grover's algorithm",
+      "parent": "NPI-052",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q11",
+      "name": "Quantum phase estimation",
+      "parent": "NPI-052",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q12",
+      "name": "Variational quantum eigensolver",
+      "parent": "NPI-057",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q13",
+      "name": "Quantum optimisation",
+      "parent": "NPI-051",
+      "state": "existing-candidate",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q14",
+      "name": "Quantum machine learning",
+      "parent": "NPI-059",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q15",
+      "name": "Quantum chemistry",
+      "parent": "NPI-057",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q16",
+      "name": "Quantum error correction",
+      "parent": "NPI-052",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q17",
+      "name": "Quantum resource estimation",
+      "parent": "NPI-058",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q18",
+      "name": "Quantum-classical benchmarking",
+      "parent": "NPI-056",
+      "state": "planned",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q19",
+      "name": "Governed cloud quantum adapter",
+      "parent": "NPI-117",
+      "state": "approval-gated",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q20",
+      "name": "NOVA Quantum research workspace",
+      "parent": "NPI-051",
+      "state": "approval-gated",
+      "productionAccepted": false
+    }
+  ],
+  "quantumApplications": [
+    {
+      "name": "Quantum mathematics",
+      "state": "research-objective"
+    },
+    {
+      "name": "Quantum chemistry",
+      "state": "research-objective"
+    },
+    {
+      "name": "Pharmaceutical research",
+      "state": "research-objective"
+    },
+    {
+      "name": "Oncology research",
+      "state": "research-objective"
+    },
+    {
+      "name": "Quantum optimisation",
+      "state": "research-objective"
+    },
+    {
+      "name": "Quantum machine learning",
+      "state": "research-objective"
+    },
+    {
+      "name": "Quantum information",
+      "state": "research-objective"
+    },
+    {
+      "name": "Quantum error correction",
+      "state": "research-objective"
+    },
+    {
+      "name": "Resource estimation",
+      "state": "research-objective"
+    }
+  ],
+  "interoperability": [
+    "PyO3",
+    "WASM / API",
+    "UniFFI / API"
+  ],
+  "governedInfrastructure": [
+    "AWS",
+    "Amazon Bedrock",
+    "MongoDB Atlas",
+    "S3",
+    "Model Registry"
+  ],
+  "researchInspiration": [
+    "OpenAI",
+    "Anthropic",
+    "Google DeepMind",
+    "xAI",
+    "IBM Quantum",
+    "Microsoft Quantum",
+    "Apple"
+  ],
+  "phases": [
+    "Rust and Python foundations",
+    "25 foundational mathematical and analytical engines (exact historical inventory requires reconciliation)",
+    "Python/Rust/TypeScript/Swift/Kotlin interoperability",
+    "Scientific reasoning and quantum simulation",
+    "Governed model inference and evaluation",
+    "Qualified acceleration and optimisation"
+  ],
+  "constraints": {
+    "monthlyAwsCeilingUsd": 30,
+    "hardwareQuantum": false,
+    "paidInference": false,
+    "productionDeployment": false,
+    "protectedReferences": [
+      1467,
+      495
+    ],
+    "independentReviewRequired": true
+  }
+}
