@@ -60,7 +60,11 @@ def run_qsharp():
     check_deterministic(qsharp.run("NovaQuantum.HadamardRoundTrip()", shots=SHOTS), False)
     z = check_bell(qsharp.run("NovaQuantum.BellZ()", shots=SHOTS))
     x = check_bell(qsharp.run("NovaQuantum.BellX()", shots=SHOTS))
-    print(json.dumps({"schema": 1, "backend": "local_qdk_simulator", "qdk_version": version("qdk"), "shots_per_circuit": SHOTS, "bit_flip": "pass", "hadamard_round_trip": "pass", "bell_z": z, "bell_x": x}, sort_keys=True))
+    for mode in range(4):
+        check_deterministic(qsharp.run(f"NovaQuantum.TeleportCheck({mode})", shots=SHOTS), True)
+    check_deterministic(qsharp.run("NovaQuantum.QftPhaseCheck()", shots=SHOTS), True)
+    check_deterministic(qsharp.run("NovaQuantum.QftRoundTrip()", shots=SHOTS), True)
+    print(json.dumps({"schema": 2, "backend": "local_qdk_simulator", "qdk_version": version("qdk"), "shots_per_circuit": SHOTS, "bit_flip": "pass", "hadamard_round_trip": "pass", "bell_z": z, "bell_x": x, "teleport_states": 4, "qft_checks": 2}, sort_keys=True))
 
 
 if __name__ == "__main__":
