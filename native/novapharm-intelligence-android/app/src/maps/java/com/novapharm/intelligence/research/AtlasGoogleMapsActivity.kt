@@ -56,11 +56,13 @@ class AtlasGoogleMapsActivity : Activity() {
             setPadding(pad, pad / 2, pad, 0)
             if (android.os.Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
         })
-        layout.addView(TextView(this).apply {
-            text = "ATLAS / REFERENCE GEOGRAPHY"
+        val modeLabel = TextView(this).apply {
+            text = if (hybrid) "ATLAS / SATELLITE AND ROADS" else "ATLAS / ROAD MAP"
             textSize = 12f
             setPadding(pad, pad / 4, pad, pad / 2)
-        })
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        layout.addView(modeLabel)
         val toolbar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(pad / 2, 0, pad / 2, 0) }
         fun move(zoom: Float, tilt: Float = 0f) {
             val map = googleMap ?: return
@@ -84,6 +86,7 @@ class AtlasGoogleMapsActivity : Activity() {
             setOnClickListener {
                 hybrid = !hybrid
                 text = if (hybrid) "Road map" else "Satellite"
+                modeLabel.text = if (hybrid) "ATLAS / SATELLITE AND ROADS" else "ATLAS / ROAD MAP"
                 googleMap?.mapType = if (hybrid) GoogleMap.MAP_TYPE_HYBRID else GoogleMap.MAP_TYPE_NORMAL
             }
         })
@@ -102,7 +105,9 @@ class AtlasGoogleMapsActivity : Activity() {
             map.uiSettings.isCompassEnabled = true
             map.mapType = if (hybrid) GoogleMap.MAP_TYPE_HYBRID else GoogleMap.MAP_TYPE_NORMAL
             map.addMarker(MarkerOptions().position(point).title(label).snippet("Public reference coordinate, not an observed value"))
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(point, 5f))
+            if (savedInstanceState?.getBundle("atlas_map") == null) {
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(point, 5f))
+            }
             map.setOnMapLoadedCallback { status.text = "Google Maps imagery loaded. Independent reference marker only." }
         }
     }
