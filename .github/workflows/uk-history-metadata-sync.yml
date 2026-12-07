@@ -15,6 +15,8 @@ on:
       - 'scripts/test-uk-infrastructure-policy.mjs'
       - 'docs/data/uk-all-periods-requirements-20261207.json'
       - 'docs/data/uk-infrastructure-execution-policy-20261207.json'
+      - 'docs/intelligence/sql/uk-historical-resource-reconciliation.sql'
+      - 'tooling/python/test_uk_historical_resource_reconciliation.py'
       - 'scripts/run-uk-history-metadata-sync.mjs'
       - '.github/workflows/uk-history-metadata-sync.yml'
   workflow_dispatch:
@@ -38,6 +40,8 @@ jobs:
         with:
           node-version: '24'
       - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs scripts/test-uk-infrastructure-policy.mjs scripts/test-uk-history-review-checkpoint.mjs scripts/test-uk-existing-archive-reuse-review.mjs scripts/test-uk-history-checkpoint-reader.mjs
+      - name: Validate UK SQL review grain using synthetic SQLite fixtures
+        run: python3 -m unittest discover -s tooling/python -p test_uk_historical_resource_reconciliation.py -v
   metadata-only:
     if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true')
     needs: offline-contract
