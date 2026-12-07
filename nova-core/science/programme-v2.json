@@ -266,7 +266,7 @@
         "NPI-039",
         "NPI-048"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -317,7 +317,7 @@
         "NPI-052",
         "NPI-060"
       ],
-      "state": "reconcile",
+      "state": "partial-source-evidence",
       "productionAccepted": false
     },
     {
@@ -548,7 +548,7 @@
       "id": "Q12",
       "name": "Variational quantum eigensolver",
       "parent": "NPI-057",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
@@ -576,14 +576,14 @@
       "id": "Q16",
       "name": "Quantum error correction",
       "parent": "NPI-052",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
       "id": "Q17",
       "name": "Quantum resource estimation",
       "parent": "NPI-058",
-      "state": "planned",
+      "state": "source-candidate",
       "productionAccepted": false
     },
     {
