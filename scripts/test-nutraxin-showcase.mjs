@@ -28,10 +28,11 @@ assert.match(master, /collagen-gold-30-tablets\.png"[^>]*width="980" height="654
 assert.match(page, /collagen-gold-30-tablets\.png"[^>]*width="980" height="654"/,
   "Published Collagen Gold 30 tablets pack must preserve real raster ratio");
 assert.ok(master.includes("Wellness, without the noise.") && page.includes("Wellness, without the noise."), "The Nutraxin product-led message must be published");
-const organicTitle = "Nutraxin UK Supplements | Explore 19 Products | NovaPharm";
-assert.ok(page.includes(`<title>${organicTitle}</title>`), "Nutraxin must have accurate consumer-facing organic search title");
+const organicTitle = "Nutraxin Vitamins & Supplements UK | NovaPharm";
+const organicDescription = "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm.";
+assert.ok(page.includes(`<title>${organicTitle.replaceAll("&", "&amp;")}</title>`), "Nutraxin must have accurate consumer-facing organic search title");
 assert.ok(page.includes(`"name":"${organicTitle}"`), "Nutraxin structured WebPage name must agree with its search title");
-assert.ok(page.includes("Discover 19 Nutraxin food supplements across six ranges."), "Nutraxin must publish its accurate consumer collection meta description");
+assert.ok(page.includes(`<meta name="description" content="${organicDescription}">`) && page.includes(`"description":"${organicDescription}"`), "Nutraxin must publish its accurate consumer collection meta description");
 assert.ok(!page.includes("qualified B2B catalogue evaluation"), "Nutraxin retail collection metadata must not describe catalogue-only B2B evaluation");
 assert.ok(master.includes('href="#nx-range-overview">Shop the collection</a>'), "Nutraxin shopping must remain within Products");
 assert.ok(master.includes('href="/products/nutraxin/bag/">Your Bag</a>'), "Nutraxin on-site Bag must remain accessible");
@@ -51,7 +52,18 @@ assert.equal((page.match(/class="nx-product-card-shell"/g) || []).length, 19, "E
 assert.equal((page.match(/class="nx-product-publisher"/g) || []).length, 19, "Exactly one publisher evidence reference per product");
 // The approved Nutraxin master remains byte-identical apart from the
 // explicit English-language boundary needed by the Arabic/Hebrew layout preview.
-const masterIntro = master.slice(0, master.indexOf('<a class="nx-product-card"'));
+const categoryIntents = JSON.parse(read("assets/data/nutraxin-uk-category-intents.json"));
+const escHtml = value => String(value).replace(/[&<>"]/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const categoryLinks = categoryIntents.categories.map(({slug,heading})=>'<li><a href="/products/nutraxin/'+escHtml(slug)+'/">'+escHtml(heading)+'</a></li>').join("");
+const categoryNavigation = '<section class="npd-section" data-nutraxin-category-navigation="true"><div class="container"><h2>Shop by supplement type</h2><ul>'+categoryLinks+
+ '<li><a href="/products/nutraxin/artoflex-90-tablets/">Glucosamine, chondroitin and MSM</a></li>'+
+ '<li><a href="/products/nutraxin/l-carnitine-60-tablets/">L-carnitine</a></li>'+
+ '<li><a href="/products/nutraxin/vitamin-b12-60-sublingual-tablets/">Vitamin B12</a></li></ul></div></section>';
+const rangeIntro='<section id="nx-range-overview"';
+const originalIntro=master.slice(0,master.indexOf('<a class="nx-product-card"'));
+assert.ok(originalIntro.includes(rangeIntro),"Approved master must retain range overview");
+assert.equal(page.split(categoryNavigation).length,2,"Publish exactly one complete governed category navigation");
+const masterIntro=originalIntro.replace(rangeIntro,categoryNavigation+rangeIntro);
 const publishedIntro = /<main\b[^>]*\blang="en-GB" data-np-untranslated>/.test(page)
   ? masterIntro.replace(/<main\b[^>]*>/, (main) =>
       main.slice(0, -1) + ' lang="en-GB" data-np-untranslated>')
@@ -72,7 +84,12 @@ assert.ok(checkoutRuntime.includes("checkout.disabled = !ready"), "Checkout must
 assert.ok(checkoutRuntime.includes("v?.checkout_ready === true && v?.payment_collection_active === true"), "Checkout must require server-confirmed active payment collection");
 assert.ok(master.includes("The final customer total is calculated by NovaPharm"), "The storefront must describe server-authorised totals");
 assert.ok(!master.includes("https://portal.novapharmhealthcare.com/"),"The Products shopping journey must never redirect customers to the business portal");
-assert.ok(!/<button\b|<form\b|\bAdd to basket\b|\bBuy now\b|\bIn stock\b|\b£\d+/i.test(master),"Do not fake a commercial storefront");
+const release=JSON.parse(read("config/retail/approved-nutraxin-reprice-release-20261127.json"));
+assert.equal(release.approval,"granted");
+assert.ok(Number.isSafeInteger(release.deliveryGrossPence)&&release.deliveryGrossPence>0);
+const approvedDeliverySentence="Standard UK delivery is £"+(release.deliveryGrossPence/100).toFixed(2)+" per eligible order.";
+assert.equal(master.split(approvedDeliverySentence).length,2,"Exactly one approved delivery disclosure in master");
+assert.ok(!/<button\b|<form\b|\bAdd to basket\b|\bBuy now\b|\bIn stock\b|£\s*\d/i.test(master.replace(approvedDeliverySentence,"")),"Do not fake a commercial storefront or expose unapproved prices");
 assert.ok(!/lucide|<svg\b|<i\b|emoji/gi.test(master),"Use typography rather than generic UI icons");
 const slugs = [...master.matchAll(/data-nx-product-slug="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(slugs.length,new Set(slugs).size,"Duplicate Nutraxin product cards are prohibited");

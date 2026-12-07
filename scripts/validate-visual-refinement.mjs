@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 
 const root = resolve(process.cwd());
 const failures = [];
@@ -47,7 +48,7 @@ const build = read("scripts/build-site.mjs");
 
 for (const [name, html] of Object.entries(pages)) {
   requireText(html, 'class="npd-main', `${name} authored layout`);
-  requireText(html, name === "contact" ? 'class="np-contact-reference-hero"' : name === "home" ? 'class="npd-apple-hero nph-earth-hero"' : name === "oncology" ? 'class="npoc-hero npoc-hope-hero"' : name === "technology" ? 'class="npi-hero npi-hero--editorial"' : name === "nutraxin" ? 'class="nx-hero"' : name === "capabilities" ? 'class="npd-hero ncap-hero"' : name === "products" ? 'class="np-products-hero"' : 'class="npd-hero', `${name} deliberate hero`);
+  requireText(html, name === "contact" ? 'class="np-contact-reference-hero"' : name === "home" ? 'class="npx-hero npd-apple-hero nph-earth-hero"' : name === "oncology" ? 'class="npoc-hero npoc-hope-hero"' : name === "technology" ? 'class="npi-hero npi-hero--editorial"' : name === "nutraxin" ? 'class="nx-hero"' : name === "capabilities" ? 'class="npd-hero ncap-hero"' : name === "products" ? 'class="nps-wrap nps-hero"' : 'class="npd-hero', `${name} deliberate hero`);
   requireText(html, "Regulated wholesale supply has not commenced", `${name} operating-status boundary`);
   requireText(html, 'class="npd-footer', `${name} institutional footer`);
   forbidText(html, "lucide", `${name} icon-free corporate presentation`);
@@ -57,9 +58,9 @@ for (const [name, html] of Object.entries(pages)) {
 }
 
 [
-  [pages.home, "Medicine. Where it needs to be.", "Homepage single proposition"],
-  [pages.home, "Three routes. One evidence standard.", "Homepage sourcing hierarchy"],
-  [pages.home, 'class="npd-apple-hero nph-earth-hero"', "Homepage premium editorial hero"],
+  [pages.home, "Medicine. Beyond borders.", "Homepage V10 single proposition"],
+  [pages.home, '<h2 id="sourcing-title" aria-label="The world. Within reach.">The world.<br>Within reach.</h2>', "Homepage approved sourcing heading and accessible name"],
+  [pages.home, 'class="npx-hero npd-apple-hero nph-earth-hero"', "Homepage premium editorial hero"],
   [pages.home, 'class="npd-apple-oncology"', "Homepage specialist-medicine visual chapter"],
   [pages.home, 'class="npd-apple-product-grid"', "Homepage evidence-governed real-product gallery"],
   [pages.home, 'class="npd-apple-nova-art"', "Homepage NOVA explicitly conceptual showcase"],
@@ -70,7 +71,7 @@ for (const [name, html] of Object.entries(pages)) {
   [pages.partners, 'class="npd-horizontal-steps"', "Partner qualification sequence"],
   [pages.technology, 'class="npi-roadmap-grid"', "Intelligence product development roadmap"],
   [pages.technology, 'class="npi-provenance-list"', "Intelligence evidence provenance taxonomy"],
-  [pages.products, "Different products.", "Approved three-collection Products hero"],
+  [pages.products, "Beautifully considered.", "Approved NovaBeauty hero"],
   [pages.products, 'href="/products/esco/"', "Products canonical ESCO route"],
   [pages.products, 'href="/products/nutraxin/"', "Products canonical Nutraxin route"],
   [pages.products, 'href="/products/strategic-portfolio/"', "Products strategic route"],
@@ -130,16 +131,21 @@ if (regulatoryStages !== 7) failures.push(`Regulatory page: expected 7 governanc
 const nutraxinProducts = (pages.nutraxin.match(/class="nx-product-card"/g) ?? []).length;
 if (nutraxinProducts !== 19) failures.push(`Nutraxin catalogue: expected 19 product cards, found ${nutraxinProducts}.`);
 
-const collectionPanels = [
-  '<section class="np-products-panel np-products-panel-nutraxin"',
-  '<section class="np-products-panel np-products-panel-esco"',
-  '<section class="np-products-panel np-products-panel-pharma"'
-];
-const panelPositions = collectionPanels.map((marker) => pages.products.indexOf(marker));
+const collectionPanels = ['href="/products/nutraxin/"','href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const collections = pages.products.slice(pages.products.indexOf('id="np-products-collections"'));
+const panelPositions = collectionPanels.map((marker) => collections.indexOf(marker));
 if (panelPositions.some((position) => position < 0) ||
     panelPositions.some((position, index) => index > 0 && position <= panelPositions[index - 1])) {
-  failures.push("Products hierarchy: approved Nutraxin, ESCO and pharmaceutical collections must appear in order.");
+  failures.push("Products hierarchy: approved consumer and professional collections must appear in order.");
 }
+
+// The sole inline-vector exception is the byte-exact, owner-approved NovaBeauty wordmark.
+// Preserve the icon-free corporate policy and reject any other inline SVG.
+const approvedRetailLogoHash = "92ff373fba5e5e02e2160d88f7387ac47e25d37345cab95d9eeaabf3c6c7fb8b";
+const retailLogoPattern = /<a\b[^>]*class="nb-wordmark"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/a>/;
+const retailLogo = pages.products.match(retailLogoPattern)?.[1];
+const retailLogoVerified = Boolean(retailLogo && createHash("sha256").update(retailLogo, "utf8").digest("hex") === approvedRetailLogoHash);
+if (!retailLogoVerified) failures.push("Products: missing or modified owner-approved NovaBeauty vector.");
 
 for (const prohibited of [
   "<svg",
@@ -148,7 +154,10 @@ for (const prohibited of [
   ">NovaPharm is an MHRA-authorised pharmaceutical wholesaler<",
   "currently supplying NHS",
 ]) {
-  for (const [name, html] of Object.entries(pages)) forbidText(html, prohibited, `${name} production surface`);
+  for (const [name, html] of Object.entries(pages)) {
+    const inspected = prohibited === "<svg" && name === "products" && retailLogoVerified ? html.replace(retailLogo, "") : html;
+    forbidText(inspected, prohibited, `${name} production surface`);
+  }
 }
 
 if (pages.home.includes("<video")) failures.push("Homepage hero: video is not authorised until a measured, accessible production asset justifies its cost.");

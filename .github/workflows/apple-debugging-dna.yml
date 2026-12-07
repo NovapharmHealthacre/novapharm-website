@@ -1,17 +1,14 @@
 name: Apple debugging DNA and complete tracked-file inventory
 
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: novapharm-debugging-dna-${{ github.ref }}
-  cancel-in-progress: true
+  group: novapharm-debugging-manual-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   source-debugging-audit:

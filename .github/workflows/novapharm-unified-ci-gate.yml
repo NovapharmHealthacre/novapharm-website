@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: novapharm-unified-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   policy:
@@ -35,10 +35,15 @@ jobs:
           node-version: "24"
       - name: Validate every registered project and release invariant
         run: node --test scripts/test-unified-ci-policy.mjs && node scripts/ci/verify-unified-ci-contract.mjs
+      - name: Guard optimized CI against skipped or weakened required checks
+        run: node --test scripts/test-ci-acceleration-contract.mjs scripts/test-ci-latency-audit.mjs
+      - name: Read-only change-impact shadow report (no test selection)
+        run: node --test scripts/ci/test-change-impact.mjs && node scripts/ci/plan-change-impact.mjs --github-event
 
+  # These TWO exact-head contexts are independently required by protected main.
+  # Parallel execution only removes scheduling latency; either failed check blocks merge.
   contracts:
     name: Cross-estate regulated, AI, Google, Apple and native contracts
-    needs: policy
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -53,8 +58,16 @@ jobs:
           node-version: "24"
           cache: npm
       - name: Install reproducible checked-in dependencies without lifecycle scripts
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --prefer-offline
       - name: Generate full and public-only local build fixtures without publishing
         run: npm run build && npm run build:public-only
+      - name: Verify inventory preflight synthetic acceptance (offline)
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/test-project-912-inventory-preflight.py -v
+          node scripts/commerce-fulfilment-preflight.mjs --self-test
       - name: Run all registered cross-estate regression contracts
         run: node scripts/ci/verify-unified-ci-contract.mjs --run

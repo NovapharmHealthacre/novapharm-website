@@ -17,13 +17,19 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+
+import { oncologyReviewMediaExclusions } from "./lib/oncology-review-media-exclusions.mjs";
 
 const root = resolve(process.cwd());
 const output = resolve(process.argv[2] || "_site");
+const originalDesignReview = process.argv.includes("--original-design-review");
+if (originalDesignReview && !output.startsWith(resolve(tmpdir()) + "/")) throw new Error("Original-design review is temporary and nonpublishable");
 
 const allowedTopLevelDirectories = new Set([
   ".well-known",
   "about",
+  "our-story",
   "account-application",
   "assets",
   "capabilities",
@@ -77,7 +83,11 @@ const allowedRootFiles = new Set([
   "web-app-manifest-512x512.png"
 ]);
 
+const allowedPublicPharmacyFiles = new Set(["pharmacy-partners/index.html"]);
+const allowedPublicGiftFiles = new Set(["corporate-gifts/index.html"]);
 const allowedPublicShoppingFiles = new Set(["shopping/nutraxin-uk.tsv"]);
+// Only this exact, policy-gated ChatGPT discovery feed may be staged.
+const allowedPublicChatGptFiles = new Set(["feeds/chatgpt-products.csv"]);
 const allowedPublicPortalFiles = new Set(["portal/index.html"]);
 // Public research content is exactly one reviewed HTML file, never an entire directory.
 const allowedPublicQuantumFiles = new Set(["quantum-research/index.html"]);
@@ -91,6 +101,7 @@ const requiredPublicPaths = [
   "llms.txt",
   "assets",
   "capabilities/index.html",
+  "our-story/index.html",
   "cro/index.html",
   "distribution/index.html",
   "market-access/index.html",
@@ -101,7 +112,12 @@ const requiredPublicPaths = [
   "products/index.html",
   "products/marketplace/index.html",
   "products/track/index.html",
+  "corporate-gifts/index.html",
+  "pharmacy-partners/index.html",
+  "assets/css/pharmacy-partners.css",
+  "assets/js/pharmacy-partners.js",
   "assets/data/commerce-marketplace.json",
+  "assets/data/products-discovery-references.json",
   "assets/js/commerce-marketplace.js",
   "assets/css/commerce-marketplace.css",
   "assets/js/commerce-order-track.js",
@@ -115,6 +131,11 @@ const requiredPublicPaths = [
   "assets/css/esco-catalogue.css",
   "assets/js/esco-catalogue.js",
   "products/nutraxin/index.html",
+  "products/nutraxin/magnesium/index.html",
+  "products/nutraxin/vitamin-c/index.html",
+  "products/nutraxin/vitamin-d/index.html",
+  "products/nutraxin/multivitamins/index.html",
+  "products/nutraxin/collagen/index.html",
   "shopping/nutraxin-uk.tsv",
   "products/strategic-portfolio/index.html",
   "quantum-research/index.html",
@@ -131,6 +152,11 @@ const forbiddenPublicMarkers = [
   "data-enterprise-module"
 ];
 
+const oncologyReviewPaths = oncologyReviewMediaExclusions(
+  JSON.parse(readFileSync(join(root, "src/content/oncology-v3/media-register.json"), "utf8")),
+  readdirSync(join(root, "assets/media/oncology"))
+);
+
 function copyDirectory(source, destination) {
   cpSync(source, destination, {
     recursive: true,
@@ -139,7 +165,8 @@ function copyDirectory(source, destination) {
     force: true,
     filter(path) {
       const name = basename(path);
-      return name !== ".DS_Store" && name !== "Thumbs.db";
+      const publicPath = relative(root, path).replaceAll("\\", "/");
+      return name !== ".DS_Store" && name !== "Thumbs.db" && !oncologyReviewPaths.has(publicPath);
     }
   });
 }
@@ -188,6 +215,26 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
       const reviewedDestination = join(output, reviewedPath);
       mkdirSync(dirname(reviewedDestination), { recursive: true });
       cpSync(reviewedSource, reviewedDestination, { force: true });
+    }
+    continue;
+  }
+  if (entry.isDirectory() && entry.name === "pharmacy-partners") {
+    const contents = readdirSync(source, { withFileTypes: true });
+    if (contents.length !== 1 || contents[0].name !== "index.html" || !contents[0].isFile()) throw new Error("Unreviewed pharmacy campaign file");
+    for (const publicPath of allowedPublicPharmacyFiles) {
+      const target = join(output, publicPath);
+      mkdirSync(dirname(target), { recursive: true });
+      cpSync(join(root, publicPath), target, { force: true });
+    }
+    continue;
+  }
+  if (entry.isDirectory() && entry.name === "corporate-gifts") {
+    const contents = readdirSync(source, { withFileTypes: true });
+    if (contents.length !== 1 || contents[0].name !== "index.html" || !contents[0].isFile()) throw new Error("Unreviewed corporate gifting file");
+    for (const publicPath of allowedPublicGiftFiles) {
+      const target = join(output, publicPath);
+      mkdirSync(dirname(target), { recursive: true });
+      cpSync(join(root, publicPath), target, { force: true });
     }
     continue;
   }
@@ -335,22 +382,23 @@ try {
 }
 
 // Fail closed if an older Next.js or root-static build would overwrite the
-// owner-approved Earth homepage and the 19 restored, sellable-by-policy-only
+// owner-approved V10 homepage candidate and the 19 restored, sellable-by-policy-only
 // Nutraxin public pages. A git merge alone is not proof of an approved Pages build.
 const restoredHomeHtml = readFileSync(join(output, "index.html"), "utf8");
 for (const approvedMarker of [
   "/assets/media/home/earth-reference-1400.jpg",
-  "Medicine. Where it needs to be.",
-  "Better access begins with better decisions.",
-  "Specialist medicines.",
-  "Thoughtfully selected.",
-  "Understand the medicine.",
-  "Built for trust."
+  '<h1 id="home-title">Medicine. Beyond borders.</h1>',
+  'class="npx-hero npd-apple-hero nph-earth-hero"',
+  "/assets/css/approved-home-intelligence.css"
 ]) {
   if (!restoredHomeHtml.includes(approvedMarker)) {
     throw new Error("Refusing pre-restoration corporate homepage publishing: " + approvedMarker);
   }
 }
+// Check exact, ordered candidate headings for both staged routes against
+// the byte-pinned owner-approved design; stale copy fragments cannot certify them.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
 const reviewedGtinRegister = JSON.parse(readFileSync(join(root, "assets/data/nutraxin-gtin-uk.json"), "utf8"));
 if (!Array.isArray(reviewedGtinRegister.products) || reviewedGtinRegister.products.length !== 19) {
   throw new Error("Reviewed Nutraxin GTIN register must contain exactly 19 products");
@@ -446,6 +494,16 @@ if (cname !== "novapharmhealthcare.com") {
 }
 
 // A GitHub Pages upload must never silently publish stale LTR-only markup.
+// Promote only the staged public copy, after the legacy generator has passed its existing checks.
+const { promoteIntelligenceV7 } = await import("./promote-intelligence-v7.mjs");
+promoteIntelligenceV7(output, execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim());
+ // Confirm the actual staged canonical and retained routes contain the original
+ // six synthetic interactions; heading-only parity must not hide their loss.
+ for(const [file,rootMarker,expected] of [["index.html","data-v10-labs",["allocation","interval","evidence"]],["technology/index.html","data-v13-labs",["inventory","models","quality"]],["technology/legacy/index.html","data-v13-labs",["inventory","models","quality"]]]){
+  const html=readFileSync(join(output,file),"utf8");
+  if(!html.includes(rootMarker)||!html.includes("/assets/js/approved-intelligence-scope.js")||expected.some(id=>html.split('data-lab="'+id+'"').length!==2))throw Error("Missing staged PANDORA interaction: "+file);
+ }
+
 const { validatePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 const rtlValidation = validatePublicRtlArtifacts(output);
 console.log("Validated RTL bootstrap on " + rtlValidation.valid + " staged public HTML pages.");
@@ -476,7 +534,30 @@ if (localeVersionedPages !== rtlValidation.valid) {
 }
 console.log("Pinned exact locale JavaScript fingerprint in " + localeVersionedPages + " staged Pages HTML files.");
 
-const stagedFiles = walk(output);
+// Build only from live-verified, policy-approved consumer offers. When none
+// qualify, do not create a header-only or misleading public feed.
+const { stageChatGptFeed } = await import("./build-chatgpt-uk-feed.mjs");
+const chatGptStatus = stageChatGptFeed(root, output);
+console.log("ChatGPT UK discovery feed:", chatGptStatus.published
+  ? chatGptStatus.rows + " verified retail product(s)" : "withheld — no verified eligible offers");
+
+// Exact owner review masters are retained outside the public allowlist.
+ // The physical delivery ceiling still applies to all original-design raster derivatives.
+ if (existsSync(join(output, "src", "content", "original-v10-v13-owner-media"))) {
+   throw new Error("Nonpublic original design source masters entered the Pages artifact");
+ }
+ const originalDesignDelivery = join(output, "assets", "original-design");
+ if (existsSync(originalDesignDelivery)) {
+   for (const file of walk(originalDesignDelivery)) {
+     if ((relative(originalDesignDelivery, file).replaceAll("\\", "/").startsWith("photos/") || /\.(?:avif|jpe?g|png|webp)$/i.test(file)) && statSync(file).size > 800_000) {
+       throw new Error("Original design public delivery image exceeds 800 KB: " + relative(output, file));
+     }
+   }
+ }
+ for (const file of oncologyReviewPaths) {
+   if (existsSync(join(output, file))) throw new Error("Review-only Oncology photo entered the Pages artifact");
+ }
+ const stagedFiles = walk(output);
 if (!stagedFiles.length) throw new Error("Pages artifact contains no files.");
 
 for (const file of stagedFiles) {
@@ -484,7 +565,7 @@ for (const file of stagedFiles) {
   const topLevel = stagedPath.split("/")[0];
   const isAllowedRootFile = !stagedPath.includes("/") && allowedRootFiles.has(stagedPath);
   const isAllowedDirectory = allowedTopLevelDirectories.has(topLevel);
-  if (!isAllowedRootFile && !isAllowedDirectory && !allowedPublicShoppingFiles.has(stagedPath) && !allowedPublicPortalFiles.has(stagedPath) && !allowedPublicQuantumFiles.has(stagedPath) && stagedPath !== ".nojekyll") {
+  if (!isAllowedRootFile && !isAllowedDirectory && !allowedPublicShoppingFiles.has(stagedPath) && !allowedPublicChatGptFiles.has(stagedPath) && !allowedPublicPortalFiles.has(stagedPath) && !allowedPublicQuantumFiles.has(stagedPath) && !allowedPublicGiftFiles.has(stagedPath) && !allowedPublicPharmacyFiles.has(stagedPath) && stagedPath !== ".nojekyll") {
     throw new Error(`Unexpected path entered the Pages artifact: ${stagedPath}`);
   }
   if (/\.(?:env|pem|key|sqlite|db|bak)$/i.test(stagedPath)) {
@@ -514,6 +595,15 @@ for (const page of canonicalPages) {
   }
 }
 
+// Check the actual staged canonical HTML, not just source templates or screenshots.
+// This is still source-only: it never asserts that live customer pages were deployed.
+const { officialPublicBrandPalette, assertOfficialPublicBrandMetadata } =
+  await import("./normalise-official-public-brand-metadata.mjs");
+const officialPalette = officialPublicBrandPalette(root);
+for (const page of canonicalPages) {
+  assertOfficialPublicBrandMetadata(readFileSync(join(output, page.file), "utf8"), officialPalette);
+}
+
 // Keep non-indexable quantum reference traceable to the exact released source.
 const quantumCandidate = readFileSync(join(output, "quantum-research/index.html"), "utf8");
 if (!quantumCandidate.includes('name="robots" content="noindex, nofollow"') ||
@@ -521,6 +611,16 @@ if (!quantumCandidate.includes('name="robots" content="noindex, nofollow"') ||
     (quantumCandidate.match(/<meta name="novapharm-source-sha" content="([0-9a-f]{40})">/g) ?? []).length !== 1 ||
     !quantumCandidate.includes('<meta name="novapharm-source-sha" content="' + releaseSha + '">')) {
   throw new Error("Quantum public candidate provenance mismatch");
+}
+
+// Verify the final canonical pages after V7 promotion and every later rewrite.
+execFileSync(process.execPath, [join(root, "scripts/verify-approved-v10-v13-parity.mjs"), output],
+  { cwd: root, stdio: "inherit" });
+
+if (originalDesignReview) {
+  const { composeOriginalDesignStagingReview } = await import("./compose-original-v10-v13-staging-review.mjs");
+  const review = await composeOriginalDesignStagingReview(output, releaseSha);
+  console.log("Original-design staging review only:", JSON.stringify(review));
 }
 
 const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);

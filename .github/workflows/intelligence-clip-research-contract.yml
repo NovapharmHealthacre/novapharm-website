@@ -21,6 +21,10 @@ on:
       - "package.json"
       - ".github/workflows/intelligence-clip-research-contract.yml"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
@@ -66,6 +70,25 @@ jobs:
         with:
           gradle-version: "8.14.3"
       - name: Compile Kotlin adapter and run fail-closed tests
-        run: gradle -p native/novapharm-intelligence-android/clipResearch test --no-daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if gradle -p native/novapharm-intelligence-android/clipResearch test --no-daemon 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            # Retry only the observed Maven dependency throttling before tests.
+            # Never retry or mask compilation errors or failed test assertions.
+            if ! grep -Fq "Could not resolve all artifacts for configuration 'classpath'" "$log" ||
+               ! grep -Eiq "Could not GET 'https://repo\.maven\.apache\.org/[^']+'.*status code 429" "$log" ||
+               grep -Eq '^> Task .*FAILED|^e: |[0-9]+ tests completed, [1-9][0-9]* failed' "$log"; then
+              exit 1
+            fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep "$((attempt * 30))"
+          done
+          exit 1
       - name: Record Android boundary
         run: echo "JVM adapter tests do not certify Android packaging, network-security configuration, signing, authentication or physical devices."

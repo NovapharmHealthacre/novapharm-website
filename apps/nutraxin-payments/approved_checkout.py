@@ -122,10 +122,13 @@ def details(order, order_id, subject):
         name = line.get("name")
         amount = line.get("grossMinor")
         if sku == "DELIVERY-APPROVED":
-            if has_delivery or qty != 1 or shipping <= 0 or name != "Approved delivery and handling":
+            if has_delivery or qty != 1 or shipping <= 0 or amount != shipping or name != "Approved delivery and handling":
                 raise NotReady("Delivery line not approved")
             has_delivery = True
-        elif not isinstance(sku, str) or not SKU.fullmatch(sku) or sku in seen or type(qty) is not int or not 1 <= qty <= 10000:
+        elif not isinstance(sku, str) or not (SKU.fullmatch(sku) or (
+            order.get("ownerCommercialPolicy")==s("multibrand_uk_direct_v1") and
+            re.fullmatch(r"NP-CP-(?:[0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14})",sku)
+        )) or sku in seen or type(qty) is not int or not 1 <= qty <= 10000:
             raise NotReady("Invalid or repeated SKU/quantity")
         if (not isinstance(name, str) or len(name) < 3 or len(name) > 120 or
             any(ord(c) < 32 for c in name) or type(amount) is not int or amount <= 0 or amount > MAX_PENCE):
@@ -138,7 +141,7 @@ def details(order, order_id, subject):
     if channel is not None and channel != s("PORTAL_RETAIL"):
         raise NotReady("Unknown checkout return channel")
     return {"orderId": order_id, "customerSub": subject, "customerId": subject,
-            "quoteVersion": quote, "totalGrossMinor": total, "lines": lines,
+            "quoteVersion": quote, "totalGrossMinor": total, "shippingGrossMinor": shipping, "lines": lines,
             "checkoutChannel": "PORTAL_RETAIL" if channel else "PUBLIC_STORE"}
 
 
@@ -168,7 +171,7 @@ def stripe_session(order, attempt):
         "billing_address_collection": "required",
         "shipping_address_collection[allowed_countries][0]": "GB",
         "phone_number_collection[enabled]": "true",
-        "metadata[delivery_charge_minor]": "0",
+        "metadata[delivery_charge_minor]": str(order["shippingGrossMinor"]),
         "success_url": success_url,
         "cancel_url": cancel_url,
         "automatic_tax[enabled]": "false",

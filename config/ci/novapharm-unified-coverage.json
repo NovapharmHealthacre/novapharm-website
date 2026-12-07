@@ -14,7 +14,9 @@
       "nutraxin-products-checkout",
       "portal",
       "status",
-      "technology"
+      "technology",
+      "workforce-identity-proof",
+      "wms-price-publisher"
     ],
     "packages": [
       "accessibility",
@@ -72,11 +74,22 @@
         "packages/forms",
         "packages/platform-mode",
         "packages/portal-contracts",
-        "packages/security"
+        "packages/security",
+        "apps/workforce-identity-proof",
+        "src/core/cognito-workforce-id-proof.mjs",
+        "infra/aws/workforce-identity-proof-staging.json",
+        "src/data/providers/azure-sql.mjs",
+        "database/azure"
       ],
       "tests": [
         "scripts/test-intelligence-customer-governance.mjs",
-        "scripts/test-production-security.mjs"
+        "scripts/test-production-security.mjs",
+        "scripts/test-workforce-entra-id-proof.mjs",
+        "scripts/test-workforce-https-proof.mjs",
+        "scripts/test-workforce-https-deployment.mjs",
+        "scripts/test-enterprise-sqlserver-engine.mjs",
+        "scripts/test-enterprise-migrations.mjs",
+        "scripts/test-intelligence-backend-binding.mjs"
       ]
     },
     "pharma-data-and-regulatory": {
@@ -97,14 +110,28 @@
         "apps/portal/components/wms-prototype-workspace-map.tsx",
         "integrations/polar-speed",
         "src/core/wms-control-tower.mjs",
-        "src/core/wms-five-layer-readiness.mjs"
+        "src/core/wms-five-layer-readiness.mjs",
+        "apps/wms-price-publisher",
+        "infra/aws/wms-private-price-publisher.json",
+        "src/core/wms-commerce-product-master.mjs",
+        "src/core/wms-commerce-draft-contract.mjs",
+        "src/core/wms-commerce-editor.mjs",
+        "apps/portal/components/wms-commerce-editor.tsx",
+        "src/core/wms-price-bridge.mjs",
+        "src/core/wms-price-invoke.mjs",
+        "src/core/wms-price-bridge-contract.mjs"
       ],
       "tests": [
         "scripts/test-wms-execution-review.mjs",
         "scripts/test-wms-fefo-wave-review.mjs",
         "scripts/test-wms-five-layer-control-plane.mjs",
         "scripts/test-wms-quality-workflows.mjs",
-        "scripts/test-wms-signed-provider-feed.mjs"
+        "scripts/test-wms-signed-provider-feed.mjs",
+        "scripts/test-wms-commerce-product-master.mjs",
+        "scripts/test-wms-commerce-drafts.mjs",
+        "scripts/test-wms-price-publisher.mjs",
+        "scripts/test-wms-price-bridge.mjs",
+        "scripts/test-wms-commerce-persistence.mjs"
       ]
     },
     "native-ios-swiftui": {
@@ -114,7 +141,8 @@
         "native/novapharm-intelligence-storekit"
       ],
       "tests": [
-        "scripts/test-novapharm-native-ios-source-parity.mjs"
+        "scripts/test-novapharm-native-ios-source-parity.mjs",
+        "scripts/test-atlas-v3-parity.mjs"
       ]
     },
     "android-and-expo": {
@@ -211,7 +239,9 @@
         "integrations/sharepoint",
         "config/ci/ruleset-proposals/website-main.json",
         "config/ci/ruleset-proposals/website-gh-pages-phase1.json",
-        "docs/release/github-ruleset-import-runbook.md"
+        "docs/release/github-ruleset-import-runbook.md",
+        "scripts/verify-sitewide-published-design.mjs",
+        ".github/workflows/verify-sitewide-published-design.yml"
       ],
       "tests": [
         "scripts/test-ci-workflow-security-inventory.mjs",
@@ -228,6 +258,8 @@
   "criticalWorkflows": [
     "audit-restored-public-routes.yml",
     "browser-acceptance.yml",
+    "routine-browser-acceptance.yml",
+    "apple-hig-public-post-deployment.yml",
     "ci.yml",
     "codeql.yml",
     "intelligence-owner-production-constraints.yml",
@@ -239,6 +271,11 @@
     "pages-live-publish.yml",
     "public-pages-browser-acceptance.yml",
     "publish-aws-contact-production.yml",
-    "supply-chain.yml"
+    "supply-chain.yml",
+    "verify-sitewide-published-design.yml",
+    "workforce-entra-proof.yml",
+    "workforce-https-proof.yml",
+    "enterprise-sqlserver-engine.yml",
+    "wms-commerce-product-master.yml"
   ]
 }

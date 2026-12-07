@@ -1,0 +1,740 @@
+{
+  "schema": "novapharm.connective.candidate-nutrient-panels.v1",
+  "reviewedOn": "2026-12-01",
+  "status": "RESEARCH_ONLY_NOT_FOR_PUBLICATION",
+  "purpose": "Preserve factual numeric manufacturer panel data, paraphrased directions, risk/allergen notes and independent GTIN evidence; not a complete online label. All five remain unreleased.",
+  "nutrientRowColumns": [
+    "nutrient",
+    "amount",
+    "unit",
+    "NRVPercent (if stated)"
+  ],
+  "commonWarning": "Food supplements do not replace a varied balanced diet and healthy lifestyle. Final exact-pack warning wording must be reconciled before sale.",
+  "records": [
+    {
+      "gtin": "5021265223527",
+      "source": "https://www.vitabiotics.com/products/wellman-sport-tablets",
+      "gtinReference": "https://www.superdrug.com/health/vitamins-supplements/vitamins-for-men/vitabiotics-wellman-sport-tablets-30s/p/601829",
+      "serving": "1 tablet",
+      "nutrients": [
+        [
+          "Siberian ginseng extract equivalent",
+          50,
+          "mg"
+        ],
+        [
+          "Coenzyme Q10",
+          10,
+          "mg"
+        ],
+        [
+          "L-carnitine",
+          50,
+          "mg"
+        ],
+        [
+          "Citrus bioflavonoids",
+          10,
+          "mg"
+        ],
+        [
+          "L-arginine",
+          20,
+          "mg"
+        ],
+        [
+          "L-tyrosine",
+          50,
+          "mg"
+        ],
+        [
+          "L-lysine",
+          20,
+          "mg"
+        ],
+        [
+          "Octacosanol",
+          3,
+          "mg"
+        ],
+        [
+          "Beta-carotene",
+          2,
+          "mg"
+        ],
+        [
+          "Vitamin A",
+          750,
+          "µg RE",
+          94
+        ],
+        [
+          "Vitamin D3",
+          15,
+          "µg",
+          300
+        ],
+        [
+          "Vitamin E",
+          30,
+          "mg α-TE",
+          250
+        ],
+        [
+          "Vitamin C",
+          60,
+          "mg",
+          75
+        ],
+        [
+          "B1",
+          12,
+          "mg",
+          1091
+        ],
+        [
+          "B2",
+          5,
+          "mg",
+          357
+        ],
+        [
+          "Niacin",
+          24,
+          "mg NE",
+          150
+        ],
+        [
+          "B6",
+          10,
+          "mg",
+          714
+        ],
+        [
+          "Folic acid",
+          400,
+          "µg",
+          200
+        ],
+        [
+          "B12",
+          15,
+          "µg",
+          600
+        ],
+        [
+          "Biotin",
+          75,
+          "µg",
+          150
+        ],
+        [
+          "Pantothenic acid",
+          10,
+          "mg",
+          167
+        ],
+        [
+          "Magnesium",
+          60,
+          "mg",
+          16
+        ],
+        [
+          "Iron",
+          6,
+          "mg",
+          43
+        ],
+        [
+          "Zinc",
+          15,
+          "mg",
+          150
+        ],
+        [
+          "Copper",
+          1000,
+          "µg",
+          100
+        ],
+        [
+          "Manganese",
+          0.5,
+          "mg",
+          25
+        ],
+        [
+          "Iodine",
+          150,
+          "µg",
+          100
+        ]
+      ],
+      "directionsSummary": "Adults: swallow one tablet with liquid during the main meal, without chewing; do not exceed daily intake or combine with another Wellman multivitamin.",
+      "allergenNotes": [
+        "Soya-derived vitamin E",
+        "Manufacturing site may handle nuts"
+      ],
+      "warningNotes": [
+        "Not for children",
+        "Seek professional advice with medical supervision, epilepsy, thyroid disorders, haemochromatosis or allergies",
+        "Do not use on an empty stomach",
+        "Store dry below 25°C away from children"
+      ],
+      "name": "Wellman Sport",
+      "pack": "30 Tablets",
+      "guideGrossMinorGBP": 760,
+      "ownerImageUseAttested": true,
+      "sourcePageIngredientListLocated": true,
+      "exactCurrentUKBackLabelVerified": false,
+      "fullIngredientTranscriptionComplete": false,
+      "ukResponsibleFoodBusinessLabelVerified": false,
+      "vatTreatmentFinal": false,
+      "publicListingApproved": false,
+      "paymentAdmissionEligible": false,
+      "remainingChecks": [
+        "Transcribe and reconcile full ingredient list including compound ingredients, allergen emphasis and mandatory warnings",
+        "Verify food business name/address and current supplier UK back label or equivalent authoritative exact-pack evidence",
+        "Complete per-product classification and VAT signoff before publication",
+        "Confirm current supplier fulfilment and independently verify published routes before guarded AWS admission"
+      ]
+    },
+    {
+      "gtin": "5021265246441",
+      "source": "https://www.vitabiotics.com/products/wellkid-immune-chewable",
+      "gtinReference": "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-wellkid-immune-chewable-orange-lemon-30-tabs/",
+      "serving": "1 chewable tablet",
+      "nutrients": [
+        [
+          "Flaxseed oil powder",
+          114,
+          "mg"
+        ],
+        [
+          "Citrus bioflavonoids",
+          10,
+          "mg"
+        ],
+        [
+          "Beta-carotene",
+          2,
+          "mg"
+        ],
+        [
+          "Grapeseed extract equivalent",
+          100,
+          "mg"
+        ],
+        [
+          "Vitamin A",
+          400,
+          "µg",
+          50
+        ],
+        [
+          "Vitamin D3",
+          12.5,
+          "µg",
+          250
+        ],
+        [
+          "Vitamin E",
+          10,
+          "mg",
+          83
+        ],
+        [
+          "Vitamin C",
+          60,
+          "mg",
+          75
+        ],
+        [
+          "B1",
+          0.9,
+          "mg",
+          82
+        ],
+        [
+          "B2",
+          0.8,
+          "mg",
+          57
+        ],
+        [
+          "Niacin",
+          9,
+          "mg",
+          56
+        ],
+        [
+          "B6",
+          0.7,
+          "mg",
+          50
+        ],
+        [
+          "Folic acid",
+          150,
+          "µg",
+          75
+        ],
+        [
+          "B12",
+          3,
+          "µg",
+          120
+        ],
+        [
+          "Biotin",
+          25,
+          "µg",
+          50
+        ],
+        [
+          "Pantothenic acid",
+          4,
+          "mg",
+          67
+        ],
+        [
+          "Magnesium",
+          75,
+          "mg",
+          20
+        ],
+        [
+          "Iron",
+          7,
+          "mg",
+          50
+        ],
+        [
+          "Zinc",
+          7.5,
+          "mg",
+          75
+        ],
+        [
+          "Copper",
+          250,
+          "µg",
+          25
+        ],
+        [
+          "Manganese",
+          0.3,
+          "mg",
+          15
+        ],
+        [
+          "Selenium",
+          30,
+          "µg",
+          55
+        ],
+        [
+          "Chromium",
+          10,
+          "µg",
+          25
+        ],
+        [
+          "Iodine",
+          110,
+          "µg",
+          73
+        ]
+      ],
+      "directionsSummary": "Ages 4–12: chew one tablet daily, preferably with food; never swallow whole or give to under-fours. No additional multivitamin.",
+      "allergenNotes": [
+        "Soya-derived vitamin E",
+        "Manufacturing site may handle nuts"
+      ],
+      "warningNotes": [
+        "Contains sweeteners; excess intake may have laxative effects",
+        "Iron excess can harm young children",
+        "Medical supervision, epilepsy, thyroid disorder, haemochromatosis or allergies require professional advice",
+        "Keep dry below 25°C, away from children"
+      ],
+      "name": "Wellkid Immune Chewable",
+      "pack": "30 Chewable Tablets",
+      "guideGrossMinorGBP": 644,
+      "ownerImageUseAttested": true,
+      "sourcePageIngredientListLocated": true,
+      "exactCurrentUKBackLabelVerified": false,
+      "fullIngredientTranscriptionComplete": false,
+      "ukResponsibleFoodBusinessLabelVerified": false,
+      "vatTreatmentFinal": false,
+      "publicListingApproved": false,
+      "paymentAdmissionEligible": false,
+      "remainingChecks": [
+        "Transcribe and reconcile full ingredient list including compound ingredients, allergen emphasis and mandatory warnings",
+        "Verify food business name/address and current supplier UK back label or equivalent authoritative exact-pack evidence",
+        "Complete per-product classification and VAT signoff before publication",
+        "Confirm current supplier fulfilment and independently verify published routes before guarded AWS admission"
+      ]
+    },
+    {
+      "gtin": "5021265242252",
+      "source": "https://www.vitabiotics.com/products/diabetone-original",
+      "gtinReference": "https://www.superdrug.com/health/vitamins-supplements/minerals/vitabiotics-diabetone-orignal-30-tablets/p/366801",
+      "serving": "1 tablet",
+      "nutrients": [
+        [
+          "L-carnitine",
+          50,
+          "mg"
+        ],
+        [
+          "Vitamin A",
+          700,
+          "µg RE",
+          88
+        ],
+        [
+          "Vitamin D3",
+          15,
+          "µg",
+          300
+        ],
+        [
+          "Vitamin E",
+          20,
+          "mg α-TE",
+          167
+        ],
+        [
+          "Vitamin C",
+          120,
+          "mg",
+          150
+        ],
+        [
+          "B1",
+          30,
+          "mg",
+          2727
+        ],
+        [
+          "B2",
+          5,
+          "mg",
+          357
+        ],
+        [
+          "Niacin",
+          45,
+          "mg NE",
+          281
+        ],
+        [
+          "B6",
+          10,
+          "mg",
+          714
+        ],
+        [
+          "Folic acid",
+          400,
+          "µg",
+          200
+        ],
+        [
+          "B12",
+          9,
+          "µg",
+          360
+        ],
+        [
+          "Biotin",
+          200,
+          "µg",
+          400
+        ],
+        [
+          "Pantothenic acid",
+          10,
+          "mg",
+          167
+        ],
+        [
+          "Magnesium",
+          100,
+          "mg",
+          27
+        ],
+        [
+          "Iron",
+          8,
+          "mg",
+          57
+        ],
+        [
+          "Zinc",
+          15,
+          "mg",
+          150
+        ],
+        [
+          "Copper",
+          1000,
+          "µg",
+          100
+        ],
+        [
+          "Manganese",
+          2,
+          "mg",
+          100
+        ],
+        [
+          "Selenium",
+          100,
+          "µg",
+          182
+        ],
+        [
+          "Chromium",
+          160,
+          "µg",
+          400
+        ],
+        [
+          "Iodine",
+          100,
+          "µg",
+          67
+        ]
+      ],
+      "directionsSummary": "Take one tablet daily with the main meal and a cold drink or water; swallow without chewing. Do not exceed the stated intake or double up with other Diabetone multivitamins.",
+      "allergenNotes": [
+        "Soya allergy excludes use",
+        "Manufacturing site may handle nuts"
+      ],
+      "warningNotes": [
+        "Food supplement, not treatment for diabetes or metabolic control; healthcare professional guidance",
+        "Not for children",
+        "Medical supervision, pregnancy, breastfeeding, epilepsy, thyroid disorder, haemochromatosis and allergies require professional advice",
+        "Iron excess dangerous for young children",
+        "Store dry below 25°C away from children"
+      ],
+      "name": "Diabetone Original",
+      "pack": "30 Tablets",
+      "guideGrossMinorGBP": 756,
+      "ownerImageUseAttested": true,
+      "sourcePageIngredientListLocated": true,
+      "exactCurrentUKBackLabelVerified": false,
+      "fullIngredientTranscriptionComplete": false,
+      "ukResponsibleFoodBusinessLabelVerified": false,
+      "vatTreatmentFinal": false,
+      "publicListingApproved": false,
+      "paymentAdmissionEligible": false,
+      "remainingChecks": [
+        "Transcribe and reconcile full ingredient list including compound ingredients, allergen emphasis and mandatory warnings",
+        "Verify food business name/address and current supplier UK back label or equivalent authoritative exact-pack evidence",
+        "Complete per-product classification and VAT signoff before publication",
+        "Confirm current supplier fulfilment and independently verify published routes before guarded AWS admission"
+      ]
+    },
+    {
+      "gtin": "5021265246694",
+      "source": "https://www.vitabiotics.com/products/pregnacare-liquid",
+      "gtinReference": "https://sianwholesale.com/vitabiotics-pregnacare-liquid-200ml.html",
+      "serving": "10 ml",
+      "nutrients": [
+        [
+          "Vitamin D3",
+          10,
+          "µg",
+          200
+        ],
+        [
+          "Vitamin E",
+          4,
+          "mg α-TE",
+          33
+        ],
+        [
+          "Vitamin K",
+          70,
+          "µg",
+          93
+        ],
+        [
+          "Vitamin C",
+          70,
+          "mg",
+          88
+        ],
+        [
+          "B1",
+          3,
+          "mg",
+          273
+        ],
+        [
+          "B2",
+          2,
+          "mg",
+          143
+        ],
+        [
+          "Niacin",
+          20,
+          "mg NE",
+          125
+        ],
+        [
+          "B6",
+          10,
+          "mg",
+          714
+        ],
+        [
+          "Folic acid",
+          400,
+          "µg",
+          200
+        ],
+        [
+          "B12",
+          6,
+          "µg",
+          240
+        ],
+        [
+          "Biotin",
+          150,
+          "µg",
+          300
+        ],
+        [
+          "Pantothenic acid",
+          6,
+          "mg",
+          100
+        ],
+        [
+          "Iron",
+          17,
+          "mg",
+          121
+        ],
+        [
+          "Zinc",
+          7.5,
+          "mg",
+          75
+        ],
+        [
+          "Copper",
+          1000,
+          "µg",
+          100
+        ],
+        [
+          "Selenium",
+          30,
+          "µg",
+          55
+        ],
+        [
+          "Iodine",
+          150,
+          "µg",
+          100
+        ],
+        [
+          "Beta-carotene",
+          1,
+          "mg"
+        ]
+      ],
+      "directionsSummary": "Before and during pregnancy, 10 ml daily using the included 5 ml spoon, ideally with a main meal; do not exceed or combine with another Pregnacare multivitamin.",
+      "allergenNotes": [
+        "Manufacturing site may handle nuts",
+        "Exact pack allergen emphasis remains to be checked"
+      ],
+      "warningNotes": [
+        "Vitamin K: seek doctor advice if using oral anticoagulants",
+        "Iron excess can harm young children",
+        "Maltitol sweetener: excess consumption may cause laxative effects",
+        "Medical supervision, epilepsy, thyroid disorder, haemochromatosis and allergies require professional advice",
+        "Store below 25°C before opening; refrigerate after opening and use within six weeks"
+      ],
+      "name": "Pregnacare Liquid",
+      "pack": "200ml",
+      "guideGrossMinorGBP": 594,
+      "ownerImageUseAttested": true,
+      "sourcePageIngredientListLocated": true,
+      "exactCurrentUKBackLabelVerified": false,
+      "fullIngredientTranscriptionComplete": false,
+      "ukResponsibleFoodBusinessLabelVerified": false,
+      "vatTreatmentFinal": false,
+      "publicListingApproved": false,
+      "paymentAdmissionEligible": false,
+      "remainingChecks": [
+        "Transcribe and reconcile full ingredient list including compound ingredients, allergen emphasis and mandatory warnings",
+        "Verify food business name/address and current supplier UK back label or equivalent authoritative exact-pack evidence",
+        "Complete per-product classification and VAT signoff before publication",
+        "Confirm current supplier fulfilment and independently verify published routes before guarded AWS admission"
+      ]
+    },
+    {
+      "gtin": "5021265251858",
+      "source": "https://www.vitabiotics.com/products/feroglobin-baby-drops",
+      "gtinReference": "https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops",
+      "serving": "1 ml daily",
+      "nutrients": [
+        [
+          "Vitamin C",
+          12,
+          "mg",
+          15
+        ],
+        [
+          "Iron",
+          6,
+          "mg",
+          43
+        ],
+        [
+          "Zinc",
+          1.5,
+          "mg",
+          15
+        ]
+      ],
+      "directionsSummary": "For ages 4–24 months: measure 0.5 ml with the supplied syringe twice daily. For infants up to six months, manufacturer advises dropwise delivery using nipple or bottle teat; clean and dry syringe after use and avoid steam sterilisation.",
+      "allergenNotes": [
+        "Manufacturing site may handle nuts",
+        "Exact pack allergen emphasis remains to be checked"
+      ],
+      "warningNotes": [
+        "Do not exceed dose or combine with another iron-containing supplement",
+        "Excess iron may harm young children",
+        "Consult clinician or pharmacist with medical supervision, epilepsy, haemochromatosis or allergies",
+        "Do not use if seal broken; keep capped, avoid fabrics, refrigerate once opened and discard after three months; store below 25°C before opening and away from children"
+      ],
+      "name": "Feroglobin Baby Drops",
+      "pack": "30ml",
+      "guideGrossMinorGBP": 464,
+      "ownerImageUseAttested": true,
+      "sourcePageIngredientListLocated": true,
+      "exactCurrentUKBackLabelVerified": false,
+      "fullIngredientTranscriptionComplete": false,
+      "ukResponsibleFoodBusinessLabelVerified": false,
+      "vatTreatmentFinal": false,
+      "publicListingApproved": false,
+      "paymentAdmissionEligible": false,
+      "remainingChecks": [
+        "Transcribe and reconcile full ingredient list including compound ingredients, allergen emphasis and mandatory warnings",
+        "Verify food business name/address and current supplier UK back label or equivalent authoritative exact-pack evidence",
+        "Complete per-product classification and VAT signoff before publication",
+        "Confirm current supplier fulfilment and independently verify published routes before guarded AWS admission"
+      ]
+    }
+  ]
+}

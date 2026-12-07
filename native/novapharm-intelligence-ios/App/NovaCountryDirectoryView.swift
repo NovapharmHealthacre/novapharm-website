@@ -10,6 +10,7 @@ struct NovaCountryDirectoryView: View {
 
     @State private var searchText = ""
     @State private var filter: CoverageFilter = .all
+    @FocusState private var searchFocused: Bool
 
     private var visibleCountries: [NovaCountryReference] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -48,6 +49,11 @@ struct NovaCountryDirectoryView: View {
                 .accessibilityIdentifier("novapharm.countries.readonly-notice")
             }
             Section {
+                TextField("Country, ISO code or region", text: $searchText)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .onSubmit { searchFocused = false }
+                    .accessibilityIdentifier("novapharm.countries.search")
                 Picker("Reference coverage", selection: $filter) {
                     ForEach(CoverageFilter.allCases, id: \.self) { value in
                         Text(value.rawValue).tag(value)
@@ -86,7 +92,6 @@ struct NovaCountryDirectoryView: View {
                 ContentUnavailableView.search(text: searchText)
             }
         }
-        .searchable(text: $searchText, prompt: "Country, ISO code or region")
         .navigationTitle("Countries")
     }
 }

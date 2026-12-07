@@ -73,9 +73,13 @@ GO
 
 CREATE OR ALTER TRIGGER dbo.TR_application_status_history_immutable
 ON dbo.application_status_history
-INSTEAD OF UPDATE, DELETE
+AFTER UPDATE, DELETE
 AS
-  THROW 51000, 'Application status history is immutable.', 1;
+BEGIN
+  SET NOCOUNT ON;
+  IF EXISTS (SELECT 1 FROM deleted)
+    THROW 51000, 'Application status history is immutable.', 1;
+END;
 GO
 
 IF OBJECT_ID(N'dbo.application_upload_grants', N'U') IS NULL
