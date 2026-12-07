@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,openSync,writeSync,fsyncSync,closeSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {createComputationalRuntime} from './nova-computational-runtime.mjs';
+import {createComputationalRuntime,createAuthenticatedComputationalRuntime} from './nova-computational-runtime.mjs';
 const authority={verified:true,principalId:'p1',workspaceId:'w1',authorityRevision:'r1',accessScopes:['intelligence:research']};
 const op='cpu.matrix.reference';
 function fixture(t,behavior='normal') {
@@ -30,4 +30,76 @@ test('real parent Python service and Rust library', {skip:!process.env.NOVA_TEST
   const a=await r.execute(op,authority), b=await r.execute('rust.spend.reference',authority);
   assert.equal(a.result.operations,210);assert.equal(b.result.total_minor,360);assert.equal(r.metrics().completed,2);
   console.log(JSON.stringify({qualification:'real_workers',pythonChildMs:a.telemetry.childElapsedMs,rustChildMs:b.telemetry.childElapsedMs}));
+});
+
+const trustedSession=Object.freeze({hostSession:'fixture'});
+const authenticatedIdentity=Object.freeze({verified:true,mfaVerified:true,principalId:'p1',workspaceId:'w1',sessionRevision:'r1',accessScopes:['intelligence:research']});
+const makeHost=(file,extra={})=>createAuthenticatedComputationalRuntime({
+  enabled:true,pythonExecutable:file,
+  resolveIdentity:async ctx=>ctx===trustedSession?authenticatedIdentity:null,
+  verifyCurrentAuthority:async id=>id.principalId==='p1'&&id.workspaceId==='w1'&&id.authorityRevision==='r1'&&typeof id.operation==='string',
+  recordAudit:async e=>({committed:true,eventId:e.eventId,stage:e.stage}),...extra
+});
+test('authenticated host disabled and missing sink denied',async()=>{
+  await assert.rejects(createAuthenticatedComputationalRuntime().execute({operation:op},trustedSession),{code:'runtime_disabled'});
+  assert.throws(()=>createAuthenticatedComputationalRuntime({enabled:true}),{code:'host_dependencies_required'});
+});
+test('host denies client identity injection and absent MFA',async t=>{
+  const r=makeHost(fixture(t),{resolveIdentity:async()=>({...authenticatedIdentity,mfaVerified:false})});
+  await assert.rejects(r.execute({operation:op,authority:authenticatedIdentity},trustedSession),{code:'unsupported_operation'});
+  await assert.rejects(r.execute({operation:op},trustedSession),{code:'authority_denied'});
+  assert.equal(r.metrics().completed,0);
+});
+test('host denies invalid or unrecognised session',async t=>{
+  const r=makeHost(fixture(t));
+  await assert.rejects(r.execute({operation:op},{}),{code:'authority_denied'});
+  assert.equal(r.metrics().admitted,0);
+});
+test('preflight audit acknowledgement required before execution',async t=>{
+  const r=makeHost(fixture(t),{recordAudit:async e=>({committed:true,eventId:'wrong-id',stage:e.stage})});
+  await assert.rejects(r.execute({operation:op},trustedSession),{code:'audit_unavailable'});
+  assert.equal(r.metrics().completed,0);
+});
+test('completion audit failure prevents result release',async t=>{
+  const r=makeHost(fixture(t),{recordAudit:async e=>({committed:e.stage==='preflight',eventId:e.eventId,stage:e.stage})});
+  await assert.rejects(r.execute({operation:op},trustedSession),{code:'audit_unavailable'});
+  assert.equal(r.metrics().admitted,0);
+});
+test('revocation during completion audit prevents result release',async t=>{
+  let allowed=true;
+  const r=makeHost(fixture(t),{verifyCurrentAuthority:async()=>allowed,
+    recordAudit:async e=>{if(e.stage==='completed')allowed=false;return {committed:true,eventId:e.eventId,stage:e.stage};}});
+  await assert.rejects(r.execute({operation:op},trustedSession),{code:'authority_revoked'});
+});
+test('metadata-only audit survives close and reopen of fsync fixture',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'nova-audit-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const ledger=join(dir,'events.jsonl');
+  const r=makeHost(fixture(t),{recordAudit:async e=>{
+    const fd=openSync(ledger,'a',0o600);
+    try {writeSync(fd,JSON.stringify(e)+'\n');fsyncSync(fd);} finally {closeSync(fd);}
+    return {committed:true,eventId:e.eventId,stage:e.stage};
+  }});
+  const result=await r.execute({operation:op},trustedSession);
+  assert.equal(result.result,360);
+  const [pre,end]=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(pre.stage,'preflight');assert.equal(end.stage,'completed');assert.equal(pre.eventId,end.eventId);
+  assert.equal(end.resultBodyStored,false);assert.equal(end.productionAccepted,false);
+  assert.equal(end.workspaceId,'w1');assert.ok(end.telemetry.childElapsedMs>0);
+  assert.equal(Object.hasOwn(end,'result'),false);assert.equal(Object.hasOwn(end,'request'),false);
+});
+test('host admission limits include pending audit',async t=>{
+  let release;const blocked=new Promise(resolve=>{release=resolve;});
+  const r=makeHost(fixture(t),{recordAudit:async e=>{if(e.stage==='preflight')await blocked;return {committed:true,eventId:e.eventId,stage:e.stage};}});
+  const a=r.execute({operation:op},trustedSession),b=r.execute({operation:op},trustedSession);
+  try {await assert.rejects(r.execute({operation:op},trustedSession),{code:'runtime_busy'});} finally {release();}
+  await Promise.all([a,b]);assert.equal(r.metrics().admitted,0);
+});
+test('authenticated composition uses actual Python and compiled Rust workers',{skip:!process.env.NOVA_TEST_PYTHON||!process.env.NOVA_TEST_RUST},async()=>{
+  const events=[];
+  const r=makeHost(process.env.NOVA_TEST_PYTHON,{rustExecutable:process.env.NOVA_TEST_RUST,
+    recordAudit:async e=>{events.push(e);return {committed:true,eventId:e.eventId,stage:e.stage};}});
+  const a=await r.execute({operation:op},trustedSession),b=await r.execute({operation:'rust.spend.reference'},trustedSession);
+  assert.equal(a.result.operations,210);assert.equal(b.result.total_minor,360);
+  assert.deepEqual(events.map(e=>e.stage),['preflight','completed','preflight','completed']);
 });
