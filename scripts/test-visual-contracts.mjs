@@ -67,20 +67,22 @@ assert.match(bundleCss, /Source: homepage-editorial.css/, "homepage styles must 
 
 const home = text("index.html");
 assert.match(home, /<main id="main" class="npd-main npd-home npd-apple-home" lang="en-GB" data-np-untranslated>/, "Published homepage must retain the approved main landmark with an explicit English-language boundary");
-assert.match(home, /<h1(?:\s+[^>]*)?>Medicine\. Where it needs to be\.<\/h1>/, "homepage preserves the approved semantic hero headline");
-assert.match(home, /class="npd-apple-hero nph-earth-hero"/, "approved Earth-horizon hero layout");
+assert.match(home, /<h1 id="home-title">Medicine\. Beyond borders\.<\/h1>/, "homepage preserves the exact approved V10 semantic hero headline");
+assert.equal((home.match(/<h1\b/g) ?? []).length, 1, "homepage must expose exactly one semantic H1");
+assert.match(home, /class="npx-hero npd-apple-hero nph-earth-hero"/, "approved V10 continuous photographic hero retains the existing layout contract");
 assert.match(home, /class="nph-earth-hero-landscape"/, "approved morning-Earth image placement");
 assert.match(home, /earth-reference-1400\.jpg/, "approved high-resolution morning Earth image remains present");
-assert.match(home, /Three routes\.<br>One evidence standard\./);
+assert.match(home, /<h2 id="sourcing-title" aria-label="The world\. Within reach\.">The world\.<br>Within reach\.<\/h2>/,
+  "homepage sourcing must preserve the approved V10 visible and accessible heading");
 assert.equal((home.match(/<div class="npd-apple-sourcing-grid">[\s\S]*?<\/div>/)?.[0].match(/<article>/g) ?? []).length, 3, "homepage must present three evidence-gated sourcing routes");
 assert.equal((home.match(/<div class="npd-apple-product-grid">[\s\S]*?<\/div>/)?.[0].match(/class="npd-apple-product"/g) ?? []).length, 3, "homepage must stage three authentic catalogue product references");
-assert.match(home, /Specialist medicines\.<br>Uncompromising standards\./, "oncology must have its own editorial chapter");
+assert.match(home, /<section class="npd-apple-oncology" aria-labelledby="oncology-title">[\s\S]*?<h2 id="oncology-title">Behind every medicine, a life\.<\/h2>/, "the proposed Oncology chapter must preserve the approved V10 heading");
 assert.match(home, /NOVA<span>\.<\/span>/, "NOVA concept should have an authored product-identity treatment");
 assert.match(home, /In development\. The adjacent graphic is an artistic concept/, "NOVA must not be presented as live");
 assert.match(home, /class="npd-apple-regulatory-notice"/, "regulated-state boundary must remain visible");
 assert.match(home, /Regulated wholesale supply has not commenced/);
 assert.match(home, /PLPI activity requires the relevant licence/);
-assert.match(home, /Let's build something meaningful\./);
+assert.match(home, /<h2 id="contact-title">Science\. Access\. Human possibility\.<\/h2>/, "homepage closing chapter must preserve the approved V10 heading");
 assert.doesNotMatch(home, /<svg|lucide|<video|hero-cinematic-layer|data-motion-toggle|data-ai-search-open|nav-search|ai-search-dialog/);
 
 const approvedHeaderCss = text("assets/css/homepage-editorial.css");

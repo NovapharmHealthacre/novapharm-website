@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, webkit } from "playwright";
@@ -7,7 +7,7 @@ import { chromium, webkit } from "playwright";
 const baseUrl = process.env.PUBLIC_PAGES_BASE_URL ?? "http://127.0.0.1:4310";
 const artifactRoot = path.resolve(process.env.PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT ?? "artifacts/public-pages-browser");
 const routes = [
-  { path: "/", name: "home", required: "Medicine. Where it needs to be" },
+  { path: "/", name: "home", required: "Medicine. Beyond borders." },
   { path: "/capabilities/", name: "capabilities", required: "From evidence to access." },
   { path: "/contact/", name: "contact", required: "How can we help?" },
   { path: "/our-story/", name: "our-story", required: "Different perspectives. A shared purpose." },
@@ -18,7 +18,7 @@ const routes = [
   { path: "/distribution/", name: "distribution", required: "Global distribution" },
   { path: "/oncology/", name: "oncology", required: "Oncology" },
   { path: "/cro/", name: "cro", required: "Clinical" },
-  { path: "/technology/", name: "technology", required: "Medicine is complex." },
+  { path: "/technology/", name: "technology", required: "Understand what comes next." },
   { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
@@ -297,6 +297,50 @@ for (const [engineName, browserType] of engines) {
             await page.locator("main").waitFor({ state: "visible", timeout: 15_000 });
             await dismissConsent(page);
             await materialiseLazyMedia(page);
+
+            if (route.name === "home") {
+              assert.equal(await page.locator("[data-v10-labs] [data-lab]").count(),3);
+              const lab=page.locator('[data-v10-labs] [data-lab="allocation"]');
+              assert.equal(await lab.locator("[data-value]").textContent(),"£660");
+              await lab.locator('[data-field="budget"]').fill("100");
+              assert.equal(await lab.locator("[data-state]").textContent(),"Infeasible");
+              await lab.locator('[data-field="budget"]').fill("900");
+              const interval=page.locator('[data-v10-labs] [data-lab="interval"]'),before=await interval.locator("[data-detail]").textContent();
+              await interval.locator("select").selectOption("80");
+              assert.notEqual(await interval.locator("[data-detail]").textContent(),before);
+              assert.equal(await interval.locator("canvas").getAttribute("data-series-count"),"2");
+              assert.ok(await interval.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
+              await interval.locator("select").selectOption("95");
+              const evidence=page.locator('[data-v10-labs] [data-lab="evidence"]');
+              await evidence.locator("select").selectOption("missing");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"—");
+              await evidence.locator("select").selectOption("observed");
+              assert.equal(await evidence.locator("[data-value]").textContent(),"0 packs");
+            }
+            if (route.name === "technology") {
+              assert.equal(await page.locator("[data-v13-labs] [data-lab]").count(),3);
+              const inventory=page.locator('[data-v13-labs] [data-lab="inventory"]');
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              await inventory.locator('[data-field="budget"]').fill("0");
+              assert.equal(await inventory.locator("[data-state]").textContent(),"No solution");
+              await inventory.locator("[data-reset]").click();
+              assert.equal(await inventory.locator("[data-state]").textContent(),"Optimal synthetic order");
+              assert.equal(await inventory.locator("canvas").getAttribute("data-series-count"),"1");
+              assert.ok(await inventory.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
+              const models=page.locator('[data-v13-labs] [data-lab="models"]'),previous=await models.locator("[data-detail]").textContent();
+              await models.locator("select").selectOption("ses");
+              assert.notEqual(await models.locator("[data-detail]").textContent(),previous);
+              assert.equal(await models.locator("canvas").getAttribute("data-series-count"),"2");
+              assert.ok(await models.locator("canvas").evaluate(canvas=>{const data=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i]<120&&data[i+1]<120&&data[i+2]<120)return true;return false;}),"Chart must contain rendered pixels");
+              await models.locator("select").selectOption("last");
+              const quality=page.locator('[data-v13-labs] [data-lab="quality"]');
+              await quality.locator("[data-run]").click();
+              assert.equal(await quality.locator("[data-value]").textContent(),"155 packs");
+              assert.equal(await quality.locator("tbody tr").count(),8);
+              assert.equal(await quality.getByText("Accepted fixture · zero",{exact:true}).count(),1);
+              assert.match(await quality.locator("[data-detail]").textContent(),/1 duplicate · 3 quarantined · 1 missing/);
+              await quality.locator("[data-reset]").click();
+            }
             if (route.path === "/products/nutraxin/") {
               const label = engineName + " " + viewport.name + " Nutraxin catalogue";
               await page.waitForFunction(() => {
@@ -435,6 +479,27 @@ for (const [engineName, browserType] of engines) {
             }
             const bodyText = (await page.locator("body").innerText()).replace(/\s+/g, " ");
             assert.ok(bodyText.includes(route.required), `${engineName} ${viewport.name} ${route.path}: required page marker missing`);
+
+            if (route.name === "home") {
+              const hero = page.locator(".npx-hero.npd-apple-hero.nph-earth-hero");
+              const label = `${engineName} ${viewport.name}: V10 hero`;
+              assert.equal(await hero.count(), 1, `${label}: one canonical hero required`);
+              const heading = hero.getByRole("heading", { level: 1, name: "Medicine. Beyond borders.", exact: true });
+              assert.equal(await heading.count(), 1, `${label}: exact approved heading required`);
+              assert.ok(await heading.isVisible(), `${label}: approved heading must render`);
+              const purpose = page.locator("[data-npx-purpose]");
+              assert.equal(await purpose.count(), 1, `${label}: approved purpose must appear once`);
+              assert.equal(await purpose.locator(".npx-divisions a").count(), 4, `${label}: all four divisions required`);
+              assert.match(await purpose.innerText(), /Healthcare is a human need/);
+              assert.equal(await page.locator("[data-npx-assurance]").count(), 1);
+              const state = await hero.evaluate((el) => {
+                const r = el.getBoundingClientRect();
+                const css = getComputedStyle(el);
+                return { width: r.width, viewport: document.documentElement.clientWidth, height: r.height, background: css.backgroundImage, size: css.backgroundSize };
+              });
+              assert.ok(state.width >= state.viewport - 2 && state.width <= state.viewport + 2 && state.height >= 300, `${label}: full-width hero must render without horizontal overflow`);
+              assert.ok(state.background !== "none" && state.size.includes("cover"), `${label}: continuous photographic background required`);
+            }
 
             if (route.name === "privacy") {
               const label = `${engineName} ${viewport.name}: privacy consent`;
@@ -930,6 +995,23 @@ for (const [engineName, browserType] of engines) {
               fullPage: false,
               animations: "disabled"
             });
+            // Source originals are review-only. Render offline, without requests to third parties,
+            // and retain clearly labelled comparison evidence; never claim pixel parity from capture.
+            if (["home","technology"].includes(route.name) && viewport.name !== "tablet-768") {
+              const labRoot=page.locator(route.name==="home"?"[data-v10-labs]":"[data-v13-labs]");
+              await labRoot.locator("article").first().scrollIntoViewIfNeeded();
+              await page.screenshot({path:path.join(directory,route.name+"-candidate-pandora.png"),animations:"disabled"});
+              const referenceContext=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},locale:"en-GB",colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});
+              try {
+                await referenceContext.route("**/*",request=>request.abort());
+                const referencePage=await referenceContext.newPage();
+                const refFile=route.name==="home"?"src/content/homepage-v10/approved-review.html.txt":"src/content/intelligence-v13/approved-review.html.txt";
+                await referencePage.setContent(await readFile(refFile,"utf8"),{waitUntil:"load",timeout:20000});
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-offline.png"),animations:"disabled"});
+                await referencePage.locator("#pandora").scrollIntoViewIfNeeded();
+                await referencePage.screenshot({path:path.join(directory,route.name+"-original-pandora-offline.png"),animations:"disabled"});
+              } finally {await referenceContext.close();}
+            }
             screenshots += 1;
           } finally {
             await page.close();

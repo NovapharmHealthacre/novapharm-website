@@ -1,13 +1,19 @@
 name: Medicines accepted-facts sorting contract
 on:
   pull_request:
+    # Shared source, lock, scripts and config changes can affect both medicines suites.
     paths:
-      - 'src/core/medicines-query-contract.mjs'
-      - 'src/core/medicines-intelligence-service.mjs'
-      - 'apps/portal/components/medicines-intelligence.tsx'
-      - 'apps/portal/test/browser-acceptance.ts'
-      - 'scripts/test-medicines-intelligence-service.mjs'
+      - 'src/**'
+      - 'apps/portal/**'
+      - 'packages/**'
+      - 'config/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/intelligence-accepted-facts-sort.yml'
+      - '.github/workflows/intelligence-chart-evidence-acceptance.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

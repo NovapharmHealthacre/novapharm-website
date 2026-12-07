@@ -1,6 +1,7 @@
 import SwiftUI
 import Foundation
 import UIKit
+import MapKit
 
 private struct AtlasCountry: Decodable, Identifiable {
     let id: String
@@ -88,6 +89,7 @@ struct AtlasV3View: View {
     @State private var reviewed = Set<String>()
     @State private var night = false
     @State private var overlay = true
+    @State private var appleMapsOpen = false
     #if canImport(GoogleMaps)
     @State private var embeddedMaps = false
     #endif
@@ -131,6 +133,12 @@ struct AtlasV3View: View {
                         Toggle("Overlay", isOn: $overlay)
                     }.toggleStyle(.button)
                     Button("Market detail") { zoom = 4 }.buttonStyle(.bordered)
+                    Button("Explore in Apple Maps · Satellite & 3D") { appleMapsOpen = true }
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("novapharm.atlas.apple-imagery")
+                        .sheet(isPresented: $appleMapsOpen) {
+                            AtlasAppleImagerySheet(name: country.name, latitude: country.lat, longitude: country.lon)
+                        }
                     Button("Explore in Google Maps") {
                         var target = URLComponents(string: "https://www.google.com/maps/search/")
                         target?.queryItems = [URLQueryItem(name: "api", value: "1"), URLQueryItem(name: "query", value: "\(country.lat),\(country.lon)")]
@@ -259,5 +267,81 @@ struct AtlasV3View: View {
         default: ring(r/2)
         }
         return marker
+    }
+}
+
+
+/// Native, opt-in MapKit imagery. The offline research map remains independent.
+private struct AtlasAppleImagerySheet: View {
+    let name: String
+    let latitude: Double
+    let longitude: Double
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var active = false
+    @State private var position: MapCameraPosition = .automatic
+    @State private var isImagery = true
+
+    private var coordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
+
+    private func focus(distance: CLLocationDistance, pitch: CGFloat = 0) {
+        let camera = MapCameraPosition.camera(MapCamera(centerCoordinate: coordinate,
+            distance: distance, heading: 0, pitch: pitch))
+        if reduceMotion { position = camera }
+        else { withAnimation(.easeInOut(duration: 0.8)) { position = camera } }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                if active {
+                    Group {
+                        if isImagery {
+                            mapSurface.mapStyle(.imagery(elevation: .realistic))
+                        } else {
+                            mapSurface.mapStyle(.standard(elevation: .realistic))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            Button("World") { focus(distance: 14_000_000) }
+                            Button("Market") { focus(distance: 750_000) }
+                            Button("Local terrain") { focus(distance: 2_000, pitch: 50) }
+                            Button(isImagery ? "Road map" : "Satellite") { isImagery.toggle() }
+                        }.buttonStyle(.bordered)
+                    }
+                    Text("Apple Maps imagery and terrain availability vary by location. The marker is a public country reference coordinate, not a verified facility or analytical value.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    Text("Geography, in perspective.").font(.largeTitle.weight(.semibold))
+                    Text("Explore native satellite imagery, terrain and local geography. Loading imagery contacts Apple using the public reference coordinate and ordinary connection information. No device location, patient data or private research notes are requested.")
+                        .foregroundStyle(.secondary)
+                    Button("Load Apple Maps imagery") {
+                        focus(distance: 750_000)
+                        active = true
+                    }.buttonStyle(.borderedProminent)
+                    Spacer()
+                }
+            }
+            .padding()
+            .navigationTitle(name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private var mapSurface: some View {
+        Map(position: $position) {
+            Marker(name, coordinate: coordinate)
+        }
+        .mapControls {
+            MapCompass()
+            MapScaleView()
+        }
+        .accessibilityLabel("Apple Maps public reference imagery for " + name)
     }
 }

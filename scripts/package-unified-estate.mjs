@@ -3,10 +3,13 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { assertSecretFree, scanAndHashFile, boundedRecords } from "./ci/azure-artifact-validation.mjs";
 
 const root = process.cwd();
 const outputRoot = path.join(root, "artifacts", "azure-release");
 const apiOnly = process.argv.includes("--api-only");
+const benchmarkValidation = process.argv.includes("--benchmark-validation");
+if (benchmarkValidation && !(process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_EVENT_NAME === "pull_request" && process.env.GITHUB_WORKFLOW === "Production readiness" && process.env.GITHUB_JOB === "verify")) throw Error("Artifact benchmark requires hosted PR readiness");
 const nextApplications = apiOnly ? [] : ["corporate", "technology", "founder", "portal", "status"];
 const releaseVersion = String(process.env.GITHUB_SHA || process.env.RELEASE_VERSION || "local-uncommitted").trim();
 
@@ -151,6 +154,29 @@ function sha256(content) {
   return createHash("sha256").update(content).digest("hex");
 }
 
+async function referenceRecords(directory, files) {
+  for (const file of files) {
+    const relative = path.relative(directory, file);
+    if (!/[.](?:css|html|js|json|mjs|mts|ts|txt|xml)$/i.test(file)) continue;
+    const handle = await fs.open(file, "r");
+    try {
+      const stat = await handle.stat();
+      if (stat.size > 2 * 1024 * 1024) continue;
+      const content = await handle.readFile({ encoding: "utf8" });
+      assertSecretFree(content, relative);
+    } finally {
+      await handle.close();
+    }
+  }
+
+
+  return await Promise.all(files.map(async (file) => {
+    const content = await fs.readFile(file);
+    return { path: path.relative(directory, file), bytes: content.length, sha256: sha256(content) };
+  }));
+
+}
+
 async function validateArtifact(name) {
   const directory = path.join(outputRoot, name);
   const files = await walk(directory);
@@ -166,36 +192,17 @@ async function validateArtifact(name) {
   });
   assert.deepEqual(forbidden, [], `${name} contains forbidden files: ${forbidden.map((file) => path.relative(directory, file)).join(", ")}`);
 
-  const secretPatterns = [
-    /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\s+[A-Za-z0-9+/=\r\n]{80,}/,
-    /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
-    /\bre_[A-Za-z0-9_-]{20,}\b/,
-  ];
-  for (const file of files) {
-    const relative = path.relative(directory, file);
-    if (!/[.](?:css|html|js|json|mjs|mts|ts|txt|xml)$/i.test(file)) continue;
-    const handle = await fs.open(file, "r");
-    try {
-      const stat = await handle.stat();
-      if (stat.size > 2 * 1024 * 1024) continue;
-      const content = await handle.readFile({ encoding: "utf8" });
-      assert.ok(secretPatterns.every((pattern) => !pattern.test(content)), `Possible secret in ${path.relative(directory, file)}`);
-      if (!relative.startsWith("node_modules/")) {
-        assert.doesNotMatch(
-          content,
-          /\b(?:PORTAL_PASSWORD|BOOTSTRAP_ADMIN_PASSWORD|SESSION_SECRET|PORTAL_GATEWAY_SECRET)\s*=\s*["'][^"']{6,}["']/,
-          `Possible first-party secret assignment in ${relative}`,
-        );
-      }
-    } finally {
-      await handle.close();
-    }
+  const scanStarted = performance.now();
+  const records = await boundedRecords(files, file => scanAndHashFile(directory, file));
+  const candidateMs = Math.round(performance.now() - scanStarted);
+  if (benchmarkValidation) {
+    const referenceStarted = performance.now();
+    const reference = await referenceRecords(directory, files);
+    const referenceMs = Math.round(performance.now() - referenceStarted);
+    assert.deepEqual(records, reference, "Artifact validation record parity failed: " + name);
+    console.log(JSON.stringify({ azureArtifactValidationBenchmark: true, application: name,
+      files: files.length, candidateMs, referenceMs, exactParity: true }));
   }
-
-  const records = await Promise.all(files.map(async (file) => {
-    const content = await fs.readFile(file);
-    return { path: path.relative(directory, file), bytes: content.length, sha256: sha256(content) };
-  }));
   records.sort((left, right) => left.path.localeCompare(right.path));
   return {
     application: name,
