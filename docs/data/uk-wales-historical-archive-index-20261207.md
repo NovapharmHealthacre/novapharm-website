@@ -1,0 +1,11 @@
+# Welsh historical archive index discovery (UK22–UK24)
+
+Extends the existing UK history workflow from #1638 and #1643. Official publisher index URLs are pinned in tooling/python/uk_wales_archive_index.py. GP, hospital and dental indexes describe monthly archives with three members; pharmacist index describes four. GP and hospital scope is Wales-origin prescriptions dispensed in Wales or England; dental and pharmacist have separate scopes. Never sum these with dispensing or secondary-care consumption without independently accepted comparisons.
+
+Official documentation reviewed 7 December 2026:
+- https://nwssp.nhs.wales/ourservices/primary-care-services/general-information/data-and-publications/prescribing-data-extracts/general-practice-prescribing-data-extract/
+- https://nwssp.nhs.wales/ourservices/primary-care-services/general-information/data-and-publications/prescribing-data-extracts/hospital-prescribing-data-extract/
+- https://nwssp.nhs.wales/ourservices/primary-care-services/general-information/data-and-publications/prescribing-data-extracts/dental-prescribing-data-extract/
+- https://nwssp.nhs.wales/ourservices/primary-care-services/general-information/data-and-publications/prescribing-data-extracts/independent-prescribing-pharmacist/
+
+The observed GP archive index contains an August 2024 amended listing alongside the original, and older pages beyond the described rolling availability window. GP and hospital first pages list September 2026. Index dates are publication dates, not reporting periods. The adapter follows only bounded, same-family numerical index pagination; archive hrefs are never followed. The output records listing identity, title, month, page response digest and multiple-listing periods. A listing is not an independent byte checksum, proof of archive availability, or proof of complete history. Missing entries are not zero activity; older periods may require a publisher archive request. Current code is a read-only observation, not a durable Welsh revision checkpoint or a scheduled job. Wales cross-border dispensing scope remains independent under #1111. No source rights or third-party terminology rights are granted by the OGL page label; no Parquet writes, Athena queries, Atlas migration or NOVA inference. Preserve #1467, #495 and the $30 ceiling.

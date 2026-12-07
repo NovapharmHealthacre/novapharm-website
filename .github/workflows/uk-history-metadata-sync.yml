@@ -17,6 +17,8 @@ on:
       - 'docs/data/uk-infrastructure-execution-policy-20261207.json'
       - 'docs/intelligence/sql/uk-historical-resource-reconciliation.sql'
       - 'tooling/python/test_uk_historical_resource_reconciliation.py'
+      - 'tooling/python/uk_wales_archive_index.py'
+      - 'tooling/python/test_uk_wales_archive_index.py'
       - 'scripts/run-uk-history-metadata-sync.mjs'
       - '.github/workflows/uk-history-metadata-sync.yml'
   workflow_dispatch:
@@ -42,6 +44,8 @@ jobs:
       - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs scripts/test-uk-infrastructure-policy.mjs scripts/test-uk-history-review-checkpoint.mjs scripts/test-uk-existing-archive-reuse-review.mjs scripts/test-uk-history-checkpoint-reader.mjs
       - name: Validate UK SQL review grain using synthetic SQLite fixtures
         run: python3 -m unittest discover -s tooling/python -p test_uk_historical_resource_reconciliation.py -v
+      - name: Validate Welsh archive index discovery
+        run: python3 -m unittest discover -s tooling/python -p test_uk_wales_archive_index.py -v
   metadata-only:
     if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true')
     needs: offline-contract
@@ -65,4 +69,24 @@ jobs:
         with:
           name: uk-history-metadata-review
           path: artifacts/uk-history/summary.json
+          retention-days: 7
+
+  wales-index-only:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: offline-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Observe official Welsh index pages, never archives
+        run: |
+          mkdir -p artifacts/uk-wales-index
+          python3 tooling/python/uk_wales_archive_index.py > artifacts/uk-wales-index/summary.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: uk-wales-index-review
+          path: artifacts/uk-wales-index/summary.json
           retention-days: 7
