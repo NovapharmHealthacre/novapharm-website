@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
+import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, connectiveCatalogueAvailability, retailDeliveryLabel, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
 
 const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
 const canonical=JSON.parse(readFileSync("apps/corporate/data/nutraxin-product-register.json","utf8"));
@@ -404,11 +404,23 @@ test("Klarna retail identification is readiness-gated and contains no credit cla
 
 test("verified multi-brand offers share the bag and stale offers remain removable",()=>{
  const sku="NP-CP-4006381333931";const p={sku,gtin:"4006381333931",name:"Fixture",pack:"30 tablets",brand:"Fixture",category:"Supplements",image:"/assets/media/products/fixture.webp",vatBasisPoints:2000,netMinor:1000,grossMinor:1200,availableQuantity:3};
- const mixed=mergeRetailOffers(catalogue,{schema:"novapharm-retail-offers-v1",currency:"GBP",products:[p]});
+ const feed={schema:"novapharm-retail-offers-v1",currency:"GBP",products:[p]};
+ const mixed=mergeRetailOffers(catalogue,feed);
  assert.ok(catalogueIsSafe(mixed));assert.ok(merchantSaleReady(mixed.products.at(-1),mixed));
  const lines=[{sku:catalogue.products[0].sku,quantity:1},{sku,quantity:2}];
  assert.deepEqual(safeBasket(lines,mixed.products),lines);assert.equal(basketSubtotal(lines,mixed),3349);
  const unavailable=mergeRetailOffers(catalogue,null,lines);assert.deepEqual(safeBasket(lines,unavailable.products),lines);assert.equal(basketSubtotal(lines,unavailable),null);assert.equal(merchantSaleReady(unavailable.products.at(-1),unavailable),false);
+ const products=new Map(mixed.products.map(product=>[product.sku,product]));
+ const unavailableProducts=new Map(unavailable.products.map(product=>[product.sku,product]));
+ assert.equal(retailDeliveryLabel([lines[1]],products,mixed,0),"Standard UK delivery included");
+ assert.equal(retailDeliveryLabel(lines,products,mixed,449),"£4.49 · Nutraxin delivery; Connective delivery included");
+ assert.equal(retailDeliveryLabel([lines[0]],products,mixed,449),"£4.49 · UK");
+ assert.equal(retailDeliveryLabel(lines,unavailableProducts,unavailable,449),"Not confirmed");
+ assert.equal(retailDeliveryLabel([],products,mixed,0),"—");
+ assert.match(connectiveCatalogueAvailability(feed,mixed,[sku,sku]),/^1 product /);
+ assert.match(connectiveCatalogueAvailability(feed,mixed,[]),/^No products /);
+ assert.match(connectiveCatalogueAvailability({...feed,products:[]},unavailable,[sku]),/^No products /);
+ assert.match(connectiveCatalogueAvailability(null,unavailable,[sku]),/could not be confirmed/);
 });
 
 test("retail offer retry is bounded and fails closed",async()=>{
