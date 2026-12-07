@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildHistoryInventory,UK_HISTORY_SOURCES} from "../src/core/uk-historical-source-inventory.mjs";
+import {assessExistingAugustArchive} from "../src/core/uk-existing-archive-reuse-review.mjs";
+const csv="1a3ee72477c8e999cabd3284544bf370f78eb3045529191c0062bf74c9a1017b",zip="6b0b99e22968ac2f7eb730511fd3c3b9d59a1e47acd814053c573a8976ca5551";
+const packageName=UK_HISTORY_SOURCES.find(x=>x.sourceId==="nhsbsa.epd").packageName;
+const row={id:"30b74257-9912-4b54-8990-8eec2a4b7f14",name:"EPD_SNOMED_202608",format:"CSV",state:"active",hash:csv,size:"7432815985",url:"https://example.invalid/data"};
+const make=(rows=[row])=>buildHistoryInventory("nhsbsa.epd",{success:true,result:{name:packageName,resources:rows}},{checkedAt:"2026-12-07T06:00:00.000Z",metadataSha256:"a".repeat(64)});
+const head={VersionId:"NvYYWOLeozSJLO72pYHk1Z5EVbHz6YTG",ContentLength:644232845,ServerSideEncryption:"AES256",Metadata:{"source-sha256":zip,"data-stage":"quarantine-unapproved"}};
+const qa={schema_version:"npi-private-nhsbsa-epd-full-row-quality-v1",period:"2026-08",zip_sha256:zip,zip_bytes:644232845,csv_sha256:csv,csv_bytes:7432815985,accepted_observations:0,source_rights_approved:false,third_party_terminology_rights_approved:false,customer_publish_approved:false,production_promoted:false,ai_processing_approved:false,quality:{records:17754211},matches_independent_private_drive_audit:true};
+test("exact existing archive and publisher metadata match remains a non-admission reuse candidate",()=>{const x=assessExistingAugustArchive(make(),{head,qa});assert.equal(x.reuseCandidate,true);assert.equal(x.acceptedObservations,0);assert.equal(x.canIngest,false);assert.equal(x.fullByteHashRecomputed,false);});
+test("changed publisher size or duplicate period does not authorize archive reuse",()=>{assert.equal(assessExistingAugustArchive(make([{...row,size:"7432815986"}]),{head,qa}).reuseCandidate,false);assert.equal(assessExistingAugustArchive(make([row,{...row,id:"00000000-0000-4000-8000-000000000002"}]),{head,qa}).reuseCandidate,false);});
+test("untrusted archive version or rights claim is denied",()=>{assert.throws(()=>assessExistingAugustArchive(make(),{head:{...head,VersionId:"other"},qa}));assert.throws(()=>assessExistingAugustArchive(make(),{head,qa:{...qa,source_rights_approved:true}}));assert.throws(()=>assessExistingAugustArchive(make(),{head,qa:{...qa,accepted_observations:1}}));});
