@@ -56,5 +56,31 @@ class ArchiveIndexTest(unittest.TestCase):
         self.assertEqual([x["period"] for x in rows],["2021-06","2024-12","2026-07"])
         self.assertTrue(all(x["can_ingest"] is False for x in rows))
 
+    def test_observed_dental_title_variants_and_short_years(self):
+        source = "nwssp.dental-prescribing"
+        family = ROOT + SOURCES[source][0] + "/"
+        page = BASE + family
+        rows,_ = parse_index(source,html(
+            (family+"dec-2024/","Dental Prescribing Extract - December 2024"),
+            (family+"may-2023/","Dental Prescriber Extracts - May 2023"),
+            (family+"nov-2023/","Dental Prescriber Data - November 2023"),
+            (family+"jun-2022/","Dental Prescriber Extract - June 22"),
+            (family+"jan-2024/","Dental Prescribing Extract - January 24"),
+            (family+"aug-2024-amended/","Dental Prescribing Extract - August 2024 - AMENDED"),
+            (family+"ambiguous/","Dental Prescriber Extract - June 99")),page)
+        self.assertEqual([r["period"] for r in rows],["2024-12","2023-05","2023-11","2022-06","2024-01","2024-08"])
+        self.assertTrue(rows[-1]["amended_label"])
+        self.assertTrue(all(r["can_ingest"] is False for r in rows))
+
+    def test_short_pharmacist_year_and_explicit_calendar_gap(self):
+        source = "nwssp.independent-pharmacist-prescribing"
+        family = ROOT + SOURCES[source][0] + "/"
+        result = inventory(source, fetch=lambda _:html(
+            (family+"jan-2024/","Independent Prescriber Pharmacist - January 24"),
+            (family+"mar-2024/","Independent Prescriber Pharmacist - March 2024")),pause=lambda _:None)
+        self.assertEqual(result["observed_calendar_months"],3)
+        self.assertEqual(result["unresolved_calendar_months"],["2024-02"])
+        self.assertFalse(result["historical_denominator_verified"])
+
 if __name__ == "__main__":
     unittest.main()
