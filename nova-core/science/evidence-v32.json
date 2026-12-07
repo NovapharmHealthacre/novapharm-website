@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "priorEvidence": "nova-core/science/evidence-v31.json",
+  "priorEvidenceBlob": "8043bb8ad5fc9851405f69494ea8485e040a9840",
+  "verifiedHead": "1afcb9e0e0245be06c2e2c6f72a3159d26672132",
+  "mainSnapshot": "804e5b846f7c016d686745b9822110d2162367f7",
+  "integrationCommit": "3e73c05db9d3a01699bbfece4b09c728fd259cd8",
+  "architectureRun": 47813391966,
+  "architectureJob": 146609275251,
+  "observations": [
+    {
+      "id": "NPI-028",
+      "evidence": "Consolidation exact-head architecture log: signed and floating parity invocations passed; five floating fixtures confirmed."
+    },
+    {
+      "id": "NPI-035",
+      "evidence": "New host composition source requires independently resolved verified MFA identity, research scope and current authority. Test execution pending; #1632 source review remains failed."
+    },
+    {
+      "id": "NPI-036",
+      "evidence": "Prior consolidated runtime CI 12/12, real workers passed; new trusted host source retains bounded synthetic operations."
+    },
+    {
+      "id": "NPI-038",
+      "evidence": "Host composition adds two admitted requests maximum including audit; bounded callback with AbortSignal, cancellation remains trusted dependency obligation. New tests pending."
+    },
+    {
+      "id": "NPI-052",
+      "evidence": "Consolidation job 146609275251 executed real Python and compiled Rust, 12/12 runtime tests, zero skipped."
+    },
+    {
+      "id": "NPI-070",
+      "evidence": "Consolidation job: 40.794093 ms Python and 1.981881 ms Rust subprocess wall times for different workloads; no speedup claim."
+    },
+    {
+      "id": "NPI-111",
+      "evidence": "New trusted-host source composition only, no server route change or production binding; #1632 remains independently gated."
+    },
+    {
+      "id": "NPI-115",
+      "evidence": "New metadata-only preflight/completion acknowledgement contract and fsync test fixture committed; no approved production durable sink, tests pending."
+    },
+    {
+      "id": "NPI-118",
+      "evidence": "Consolidation old head 6/8 workflows at inspection, 13/13 architecture jobs, zero failures; main refreshed without changing original 57-file additive diff; new CI required."
+    }
+  ],
+  "productionAccepted": false
+}
