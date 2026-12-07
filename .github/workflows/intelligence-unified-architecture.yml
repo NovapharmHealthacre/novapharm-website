@@ -44,6 +44,7 @@ jobs:
           test "$(rustc --version | cut -d' ' -f2)" = '1.100.1'
           cargo test --locked --offline
           cargo clippy --locked --offline --all-targets -- -D warnings
+          python3 science/numerical.py --parity
 
   parallel-workstreams:
     name: Workstream ${{ matrix.lane.id }} source checks
