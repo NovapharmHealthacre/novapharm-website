@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "verifiedHead": "6964ccc7988d1736ffe9820f9dcc6097b78b71f5",
+  "architectureRun": 47820798070,
+  "workstreamJob": 146634481624,
+  "priorEvidence": "nova-core/science/evidence-v33.json",
+  "productionAccepted": false,
+  "observations": [
+    {
+      "id": "NPI-081",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "medicine-search",
+        "identity"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-082",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "medicine-overview",
+        "evidence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-083",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "observed-market",
+        "geography"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-084",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "market-structure"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-085",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "forecasts"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-086",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "signals",
+        "medicine-tape"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-087",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "supply-intelligence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-088",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "regulatory-intelligence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-089",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "pricing-reimbursement"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-090",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "tender-intelligence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-091",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "portfolio"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-092",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "biotech-intelligence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-093",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "capital-intelligence"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-094",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "decision-workspace"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-095",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "watchlists"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-096",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "alerts"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-097",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "reports"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    },
+    {
+      "id": "NPI-098",
+      "type": "dependency-readiness-only",
+      "job": 146634481624,
+      "slugs": [
+        "private-commercial"
+      ],
+      "evidence": "Canonical dependency mapping and exact-head W09 readiness tests: catalogue/dependency parity; missing accepted records and synthetic receipts never grant release.",
+      "remaining": "Milestone-specific functional implementation, real accepted data, independent runtime acceptance and applicable rights remain unverified."
+    }
+  ],
+  "coverage": {
+    "parent": 120,
+    "priorBoundedObservations": 75,
+    "additionalReadinessOnly": 18,
+    "withAnyObservation": 93,
+    "withoutObservation": 27
+  },
+  "note": "Readiness/dependency evidence only for these 18 records; not functional evidence, source-state promotion or reduction of engineering requirements."
+}
