@@ -16,6 +16,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 BASE = "https://opendata.nhsbsa.net"
 SLUG = "pharmacy-and-appliance-contractor-dispensing-data"
@@ -35,12 +37,48 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError("publisher redirect refused")
 
+# Same exact storage origin already pinned by the merged NHSBSA EPD archive client.
+STORAGE_HOST = "83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com"
+
+def validate_bulk_redirect(target):
+    if not isinstance(target,str) or len(target)>8192 or any(ord(c)<33 or ord(c)==127 for c in target) or "\\" in target:
+        raise ValueError("unsafe bulk redirect")
+    u=urlsplit(target)
+    if u.scheme!="https" or u.netloc!=STORAGE_HOST or u.fragment or not u.path or u.path=="/":
+        raise ValueError("unapproved bulk storage origin")
+    return target
+
 def open_fixed(url):
     if url not in (PAGE, DOWNLOAD, BASE+"/api/3/action/package_show?id="+SLUG,
                    BASE+"/api/3/action/resource_show?id="+RESOURCE):
         raise ValueError("unexpected publisher endpoint")
     req = Request(url, headers={"User-Agent":"NovaPharm-open-data-pilot/1.0","Accept-Encoding":"identity"})
-    response = build_opener(NoRedirect()).open(req, timeout=30)
+    opener=build_opener(NoRedirect())
+    # Metadata never redirects. Follow at most one provider-selected bulk redirect
+    # to the pre-existing NHSBSA storage origin, with no cookies or authentication.
+    # Never log signed redirect URLs.
+    if url==DOWNLOAD:
+        class CaptureBulkRedirect(HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                raise HTTPError(req.full_url,code,"bulk redirect",headers,fp)
+        try:
+            response=build_opener(CaptureBulkRedirect()).open(req,timeout=30)
+        except HTTPError as exc:
+            try:
+                if exc.code not in (301,302,303,307,308):
+                    raise ValueError("publisher bulk request failed") from None
+                destination=validate_bulk_redirect(exc.headers.get("Location"))
+            finally:
+                exc.close()
+            req=Request(destination,headers={"User-Agent":"NovaPharm-open-data-pilot/1.0","Accept-Encoding":"identity"})
+            try:
+                response=opener.open(req,timeout=30)
+            except HTTPError as exc:
+                exc.close()
+                raise ValueError("publisher bulk storage request failed") from None
+            url=destination
+    else:
+        response=opener.open(req,timeout=30)
     if response.status != 200 or response.geturl() != url:
         response.close()
         raise ValueError("unexpected publisher response")
