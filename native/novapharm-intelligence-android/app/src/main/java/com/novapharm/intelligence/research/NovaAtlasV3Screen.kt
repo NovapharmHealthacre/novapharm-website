@@ -123,7 +123,12 @@ object NovaAtlasV3Screen {
                     .putExtra("atlas_lat", selectedCountry.getDouble("lat"))
                     .putExtra("atlas_lon", selectedCountry.getDouble("lon"))
                     .putExtra("atlas_name", selectedCountry.getString("name"))
-                context.startActivity(target)
+                android.app.AlertDialog.Builder(context)
+                    .setTitle("Load Google Maps imagery?")
+                    .setMessage("This provider session may incur map charges and shares the selected public reference coordinate and ordinary connection information with Google. No device location, patient information or private research notes are sent.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Load imagery") { _, _ -> context.startActivity(target) }
+                    .show()
             }
         }
         text("External Maps opens only the public country reference coordinate. No device location requested.", 13f)

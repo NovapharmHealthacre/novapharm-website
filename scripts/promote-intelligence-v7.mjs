@@ -45,6 +45,31 @@ export function verifyV7Canonical(html, sourceSha, cssDigest) {
   assert.doesNotMatch(html, /\son\w+=["']|\sstyle=["']|data-action=|type=["']password["']/i);
   if (cssDigest) must(html, 'href="/' + cssPath + '?v=20261130-v7-final&amp;sha256=' + cssDigest + '"');
 }
+function applyApprovedV13CanonicalOrder(html){
+ // Apply the approved editorial headings to the actual promoted canonical
+ // template, not only to the retained legacy page. Preserve controls and ids.
+ const edits=[
+  ["research","Start with a question. Follow the evidence."],
+  ["terminal","See the whole system."],
+  ["pandora","See the decision before you make it."],
+  ["architecture","From raw information to reproducible intelligence."],
+  ["platform","Knowledge is a beginning. Discovery is the work."],
+  ["trust","Every conclusion should be accountable."],
+  ["pricing","Choose the depth of your research."],
+  ["contact","Beyond information. Towards understanding."]
+ ];
+ for(const [id,title] of edits){
+  const rx=new RegExp('(<section\\b[^>]*\\bid="'+id+'"[^>]*>(?:(?!<\\/section>)[\\s\\S])*?<h2\\b[^>]*>)[\\s\\S]*?(</h2>)','g');
+  if([...html.matchAll(rx)].length!==1)throw Error("Missing unique V13 section "+id);
+  html=html.replace(rx,(_,open,close)=>open+title+close);
+ }
+ const scope=/<!-- npx-approved-integration-start -->[\s\S]*?<!-- npx-approved-integration-end -->/g;
+ if([...html.matchAll(scope)].length!==1)throw Error("Missing governed workspace directory");
+ html=html.replace(scope,block=>block.replace("<h2>One medicine. Many perspectives.</h2>","<h2>Four perspectives. One connected intelligence.</h2>").replace('<h3 class="npx-ecosystem-title">Four perspectives. One connected intelligence.</h3>','<h3 class="npx-ecosystem-title">Research perspectives</h3>').replace("<h2>Every conclusion should be accountable.</h2>","<h3>Evidence before authority.</h3>"));
+ // Retain the named initiative and the original governance message.
+ html=html.replace('<div class="eyebrow">03 / Internal initiative</div>','<div class="eyebrow">03 / Project PANDORA · Internal initiative</div>');
+ return html;
+}
 export function composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }) {
   assert.match(sourceSha, /^[0-9a-f]{40}$/);
   assert.match(cssDigest, /^[0-9a-f]{64}$/);
@@ -61,7 +86,7 @@ export function composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }) 
   const title = legacyHead.match(/<title>[\s\S]*?<\/title>/i)?.[0];
   const description = legacyHead.match(/<meta name="description" content="[^"]*">/i)?.[0];
   assert.ok(title && description);
-  let html = candidate;
+  let html = applyApprovedV13CanonicalOrder(candidate);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, title);
   html = html.replace(/<meta name="description" content="[^"]*">/i, description);
   html = replaceOnce(html, '<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">');
@@ -118,11 +143,16 @@ export function promoteIntelligenceV7(root, sourceSha) {
   const candidate = read(candidatePath);
   const cssDigest = sha256(read(cssPath));
   must(legacy, '<meta name="novapharm-source-sha" content="' + sourceSha + '">');
-  const html = composeV7Canonical({ legacy, candidate, sourceSha, cssDigest });
-  const retained = legacy.replace(/<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex, follow">');
+  // Resolve generated directory links after the canonical/legacy route swap, without touching other navigation.
+  const promotedLinks = value => value.replace(/<!-- npx-approved-integration-start -->[\s\S]*?<!-- npx-approved-integration-end -->/g, block => block.replaceAll('href="/technology/v7/#', 'href="/technology/#').replaceAll('href="/technology/#workspace-', 'href="/technology/legacy/#workspace-'));
+  const html = promotedLinks(composeV7Canonical({ legacy, candidate, sourceSha, cssDigest }));
+  const retained = promotedLinks(legacy).replace(/<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex, follow">');
   must(retained, 'id="npi-exp-shell"');
   mkdirSync(resolve(root, "technology/legacy"), { recursive: true });
   writeFileSync(resolve(root, legacyPath), retained, "utf8");
   writeFileSync(resolve(root, livePath), html, "utf8");
+  writeFileSync(resolve(root, candidatePath), promotedLinks(candidate), "utf8");
+  const home = read("index.html");
+  writeFileSync(resolve(root, "index.html"), promotedLinks(home), "utf8");
   console.log("Promoted approved V7 into staged canonical route; retained full legacy workspace on separate noindex route.");
 }
