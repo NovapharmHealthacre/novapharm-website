@@ -89,6 +89,16 @@ try{
        else assert.ok(await page.locator('[data-original-services] a[href="/technology/legacy/#intelligence-workspace-directory"]').isVisible());
       }
       if(id==="intelligence-v13"){
+       for(const label of ["Evidence comparison table","Research plans comparison table"]){
+        const region=page.getByRole("region",{name:label,exact:true});
+        await region.focus();
+        assert.ok(await region.evaluate(e=>e===document.activeElement));
+        if(await region.evaluate(e=>e.scrollWidth>e.clientWidth)){
+         await region.evaluate(e=>e.scrollLeft=0);
+         await page.keyboard.press("ArrowRight");
+         assert.ok(await region.evaluate(e=>e.scrollLeft>0),name+" keyboard scrolling: "+label);
+        }
+       }
        for(const i of [0,1,2,3]){await page.locator('[data-plan12="'+i+'"]').click();assert.equal(await page.locator("#plandetail12 a.under").getAttribute("href"),"#original-plan-"+i);}
        assert.equal(await page.locator("#original-plan-1 a").getAttribute("href"),"https://buy.stripe.com/00waEQ1gQ1Lr2x87aIdby00");
       }

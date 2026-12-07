@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { LIVE_ORIGIN, verifyPublishedHtml, PUBLIC_ROUTES } from "./verify-public-brand-source-live.mjs";
 import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
 import { verifyOriginalHtml } from "./lib/original-v10-v13-production-contract.mjs";
+import { scopedOncologySource, verifyScopedOncologyBytes } from "./lib/sitewide-scoped-publication.mjs";
 
 const products = [
   "artoflex-90-tablets", "collagen-complex-90-tablets", "collagen-gold-30-sachets",
@@ -60,16 +61,19 @@ if (artifactMode) {
   assert.ok(readFileSync(resolve(artifactRoot, "assets/css/novapharm.bundle.css"), "utf8").includes("--np-color-canvas: #FFFFFF"), "Approved white canvas is missing");
 }
 const nonce = Date.now();
-async function get(route) {
-  if (artifactMode) return readFileSync(resolve(artifactRoot, "." + route, "index.html"), "utf8");
+async function getLiveBytes(route, type) {
   const response = await fetch(LIVE_ORIGIN + route + "?sitewide_verification=" + nonce + "-" + Date.now(),
     { redirect: "manual", headers: { "Cache-Control": "no-cache, no-store, max-age=0" },
       signal: AbortSignal.timeout(20000) });
   assert.equal(response.status, 200, route + " HTTP status");
-  assert.ok((response.headers.get("content-type") || "").includes("text/html"), route + " content type");
-  const html = await response.text();
-  assert.ok(html.length < 1600000, route + " response budget");
-  return html;
+  assert.ok((response.headers.get("content-type") || "").includes(type), route + " content type");
+  const bytes = Buffer.from(await response.arrayBuffer());
+  assert.ok(bytes.length < 1600000, route + " response budget");
+  return bytes;
+}
+async function get(route) {
+  if (artifactMode) return readFileSync(resolve(artifactRoot, "." + route, "index.html"), "utf8");
+  return (await getLiveBytes(route, "text/html")).toString("utf8");
 }
 const receipt = html => html.match(/<meta name="novapharm-source-sha" content="([a-f0-9]{40})">/)?.[1];
 let home;
@@ -90,12 +94,26 @@ if (!artifactMode && expected) {
 const source = receipt(home);
 assert.ok(source, "Homepage missing exact source receipt: possible rollback");
 if (expected) assert.equal(source, expected, "Homepage does not match exact approved release");
+const oncologyReceipt = JSON.parse(readFileSync(new URL("../config/oncology-scoped-publication-readback.json", import.meta.url), "utf8"));
+const scopedOncology = scopedOncologySource(oncologyReceipt, source, { artifactMode, expectedSha: expected });
+let oncologyHtml;
+if (scopedOncology) {
+  // Use only the source-controlled reviewed baseline and exact delivery bytes,
+  // not a revision advertised by the page being checked.
+  await verifyScopedOncologyBytes(oncologyReceipt, async (route, type) => {
+    const bytes = await getLiveBytes(route, type);
+    if (route === "/oncology/") oncologyHtml = bytes.toString("utf8");
+    return bytes;
+  });
+  console.log("Verified scoped Oncology delivery from approved workflow " + oncologyReceipt.workflowRunId);
+}
 let failures = 0;
 for (let i = 0; i < routes.length; i += 5) {
   await Promise.all(routes.slice(i, i + 5).map(async route => {
     try {
-      const html = route === "/" ? home : await get(route);
-      const errors = verifyPublishedHtml(html, route, source);
+      const html = route === "/" ? home : route === "/oncology/" && scopedOncology ? oncologyHtml : await get(route);
+      const expectedRouteSource = route === "/oncology/" && scopedOncology ? scopedOncology : source;
+      const errors = verifyPublishedHtml(html, route, expectedRouteSource);
       if (process.env.ORIGINAL_DESIGN === "true" && ["/","/technology/"].includes(route)) {
         verifyOriginalHtml(html, route === "/" ? "homepage-v10" : "intelligence-v13", source);
       } else if (route === "/technology/" && html.includes('data-intelligence-design="v7-final"')) {

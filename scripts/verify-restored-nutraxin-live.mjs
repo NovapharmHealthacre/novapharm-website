@@ -1,4 +1,5 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { verifyCommerceHomepageLiveStructure } from "./lib/original-v10-v13-production-contract.mjs";
 const origin = "https://novapharmhealthcare.com";
 const products = JSON.parse(readFileSync("assets/data/nutraxin-gtin-uk.json", "utf8")).products;
 const expectedRelease = "268d5bd7641cd4117924aef00432fc2afca4b43a";
@@ -29,10 +30,7 @@ async function validate(path, predicate) {
   catch(error) { row.issues.push(String(error).slice(0,200)); }
   checks.push(row);
 }
-await validate("/", (html, errors) => {
-  assert(html.includes("Better access begins with better decisions."),errors,"Approved homepage not present");
-  assert(html.includes("Built for trust."),errors,"Approved editorial section missing");
-});
+await validate("/", verifyCommerceHomepageLiveStructure);
 await validate("/products/nutraxin/", (html,errors) => {
   assert(html.includes("Nutraxin"),errors,"Nutraxin collection absent");
   assert(html.includes("nutraxin-retail-store.js"),errors,"Latest storefront script missing");

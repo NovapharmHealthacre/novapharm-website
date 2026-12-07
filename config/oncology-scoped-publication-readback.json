@@ -1,0 +1,25 @@
+{
+  "workflowRunId": "47656809534",
+  "reviewArtifactId": "15990448814",
+  "approvedReceiptSha256": "8b382a13cb3bd12a7aa59af26505e6f98ab95cd1ac2dcaf118b8e1719b00d624",
+  "baselineSourceSha": "5aada1dd6a4f6cb49af96e84e11d260f3a19b21f",
+  "oncologySourceSha": "8595ab6796af6dafa7d8022a06324bbdcc640bce",
+  "files": {
+    "/": {
+      "bytes": 238726,
+      "sha256": "63384d12f6981d23b1d978c46597188535c7638c9f7028aa0c69560b509b828e"
+    },
+    "/oncology/": {
+      "bytes": 60488,
+      "sha256": "d0c0c04e7620731cb8a7bb29c7ce2ab6ab3486faa387654c35815314f86345ee"
+    },
+    "/assets/css/oncology-v3.css": {
+      "bytes": 48809,
+      "sha256": "a1202e73ac956023fa378c8217646b348115bce87698999a55246c661404e6b2"
+    },
+    "/assets/js/oncology-v3.js": {
+      "bytes": 18992,
+      "sha256": "8d5b552faa0bd39a4f0fc011ac487979fe272d3241f0c2db6e7cb06d76457201"
+    }
+  }
+}

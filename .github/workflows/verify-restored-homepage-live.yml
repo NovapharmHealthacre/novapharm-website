@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - .github/workflows/verify-restored-homepage-live.yml
+      - scripts/verify-restored-homepage-live.mjs
   push:
     branches: [main]
     paths:
       - .github/workflows/verify-restored-homepage-live.yml
+      - scripts/verify-restored-homepage-live.mjs
   workflow_dispatch:
   # Read-only rollback checks after successful GitHub Pages publications.
   deployment_status:
@@ -34,14 +36,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Confirm proposed Pure White source and current Medicine hero
+      - name: Confirm the read-only verifier and Pure White source
         shell: bash
         run: |
           set -euo pipefail
           grep -Fq '<meta name="theme-color" content="#FFFFFF">' index.html
-          grep -Fq 'Medicine. Where it needs to be' apps/corporate/components/concise-home.tsx
-          grep -Fq 'className="npd-apple-hero nph-earth-hero"' apps/corporate/components/concise-home.tsx
-          grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' apps/corporate/components/concise-home.tsx
+          node --check scripts/verify-restored-homepage-live.mjs
           grep -Fq -- '--np-color-canvas: #FFFFFF' assets/css/novapharm.bundle.css
 
   live-origin-acceptance:
@@ -49,49 +49,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
-      - name: Confirm updated Earth homepage and protected existing routes on independent origin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A Pages deployment event may point at a rendered artifact commit.
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Confirm released V10 homepage and protected existing routes on independent origin
         shell: bash
-        env:
-          LIVE_ORIGIN: https://novapharmhealthcare.com
         run: |
           set -euo pipefail
-          cache="earth-home-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$(date +%s)"
-          successful=false
-          for attempt in $(seq 1 24); do
-            if curl --fail --silent --show-error --location --retry 1 --max-time 20 \
-              -H 'Cache-Control: no-cache, no-store, max-age=0' \
-              -H 'Pragma: no-cache' \
-              "$LIVE_ORIGIN/?${cache}-${attempt}" -o /tmp/novapharm-restored-home.html; then
-              # The source-approved 2026-11-23 release replaced the retired
-              # editorial-home copy. Verify its new headline, actual Earth
-              # artwork, source receipt and exact browser theme instead.
-              if grep -Fq 'Medicine. Where it needs to be' /tmp/novapharm-restored-home.html \
-                && grep -Fq 'class="npd-apple-hero nph-earth-hero"' /tmp/novapharm-restored-home.html \
-                && grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' /tmp/novapharm-restored-home.html \
-                && grep -Fq '<meta name="theme-color" content="#FFFFFF">' /tmp/novapharm-restored-home.html \
-                && grep -Fq 'name="novapharm-source-sha" content="' /tmp/novapharm-restored-home.html \
-                && ! grep -Fq 'class="npd-hero npd-hero-media"' /tmp/novapharm-restored-home.html; then
-                successful=true
-                break
-              fi
-            fi
+          for attempt in $(seq 1 6); do
+            if node scripts/verify-restored-homepage-live.mjs; then exit 0; fi
             sleep 8
           done
-          if [ "$successful" != true ]; then
-            echo "::error::Live homepage is missing the verified source receipt, Pure White browser metadata, approved Medicine headline or Earth hero."
-            exit 1
-          fi
-          curl --fail --silent --show-error --location --max-time 20 \
-            "$LIVE_ORIGIN/assets/css/novapharm.bundle.css?${cache}" -o /tmp/novapharm-restored-style.css
-          grep -Fq 'nph-earth-hero-landscape' /tmp/novapharm-restored-style.css
-          grep -Fq -- '--apple-pharma-public-contract: 3' /tmp/novapharm-restored-style.css
-          curl --fail --silent --show-error --location --max-time 20 \
-            "$LIVE_ORIGIN/assets/media/home/earth-reference-1400.jpg?${cache}" -o /tmp/novapharm-restored-earth.jpg
-          test "$(wc -c < /tmp/novapharm-restored-earth.jpg)" -ge 60000
-          for route in contact products/nutraxin; do
-            curl --fail --silent --show-error --location --max-time 20 \
-              "$LIVE_ORIGIN/$route/?${cache}" -o "/tmp/novapharm-preserved-${route//\//-}.html"
-          done
-          grep -Fq 'Contact NovaPharm' /tmp/novapharm-preserved-contact.html
-          grep -Fq 'Nutraxin' /tmp/novapharm-preserved-products-nutraxin.html
-          echo "PASSED: released Medicine homepage, Pure White, source receipt, Earth media, CSS, Contact and Nutraxin routes verified live."
+          echo "::error::Unable to read back the canonical V10 homepage and its retained public routes."
+          exit 1
