@@ -2,18 +2,25 @@
 
 import { CreditCard, FlaskConical, Package, Pill, ShieldCheck, Stethoscope, TrendingUp, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
+import globalRegister from "../../../docs/intelligence/global-data-masterplan-20261202.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
 import { AtlasInstitution, AtlasPhotorealisticMap, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 import { AtlasGoogleMap } from "./atlas-google-map";
+import { GlobalDataCoverage } from "./global-data-coverage";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
 const geography = rawGeography as unknown as readonly Shape[];
 const countries = catalog.countries;
 const byId = new Map(countries.map((country) => [country.id, country]));
-const sourceByCode = new Map(sourceDirectory.countries.map((country) => [country.iso2, country]));
+const sourceByCode = new Map(globalRegister.markets.map(market => {
+  const nationalIds: readonly string[] = market.nationalSourceIds;
+  return [market.iso2, {
+    candidateSourceCount: nationalIds.length,
+    candidateSources: globalRegister.sources.filter(source => nationalIds.includes(source.id)).map(source => ({ candidateKey: source.id, provider: source.publisher })),
+  }] as const;
+}));
 const blue = "#2546D8";
 const panel = { border: "1px solid #dedcd5", borderRadius: 16, padding: 18, minWidth: 0 } as const;
 const caption = { color: "#565b66", fontSize: 12, letterSpacing: "0.04em" } as const;
@@ -314,5 +321,6 @@ export function AtlasV3Workspace() {
       </article>
     </div>
     <article style={{ ...panel, background: "#fff" }}><p style={caption}>MARKET UNIVERSE / COMPARATIVE INTELLIGENCE</p><h2>Market in context.</h2><p>Selected and comparison markets · click a market to investigate it. Comparable pharmaceutical observations are not yet available.</p><div style={{ overflowX: "auto" }}><table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}><thead><tr>{["Market", "Region", "Publisher candidates", "Analytical evidence"].map((item) => <th key={item} scope="col" style={{ padding: 8, borderBottom: "1px solid #dedcd5" }}>{item}</th>)}</tr></thead><tbody>{(mode === "Compare" && other && other.id !== country.id ? [country, other] : [country]).map((item) => <tr key={item.id}><td><button type="button" onClick={() => setSelected(item.id)}>{item.name}</button></td><td>{item.region}</td><td>{sourceByCode.get(item.iso2)?.candidateSourceCount ?? "Discovery required"}</td><td>Not available</td></tr>)}</tbody></table></div></article>
+    <GlobalDataCoverage iso2={country.iso2} />
   </section>;
 }
