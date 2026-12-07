@@ -1,25 +1,38 @@
 // Run on a private persistent operator host, not in the public web server.
-import {mkdir,readFile,writeFile,rename,open,unlink} from "node:fs/promises";
+import {mkdir,readFile,rename,open,unlink,stat} from "node:fs/promises";
 import {resolve,join} from "node:path";
 import {randomUUID} from "node:crypto";
-import {UK_HISTORY_SOURCES,fetchHistoryInventory,compareHistoryInventories,reconcileEnglandEpd} from "../src/core/uk-historical-source-inventory.mjs";
+import {UK_HISTORY_SOURCES,fetchHistoryInventory,reconcileEnglandEpd} from "../src/core/uk-historical-source-inventory.mjs";
+import {advanceHistoryReviewCheckpoint} from "../src/core/uk-history-review-checkpoint.mjs";
 if(process.argv.length!==3)throw Error("Usage: node scripts/run-uk-history-metadata-sync.mjs <private-state-directory>");
 const root=resolve(process.argv[2]);await mkdir(root,{recursive:true,mode:0o700});
 const lockPath=join(root,".sync.lock"),lock=await open(lockPath,"wx",0o600);
-const readPrior=async path=>{try{return JSON.parse(await readFile(path,"utf8"));}catch(e){if(e.code==="ENOENT")return null;throw e;}};
+const readPrior=async path=>{try{const info=await stat(path);if(!info.isFile()||info.size>32*1024*1024)throw Error("Unsafe checkpoint size");return JSON.parse(await readFile(path,"utf8"));}catch(e){if(e.code==="ENOENT")return null;throw e;}};
+async function writeDurable(path,value){
+ const file=await open(path,"wx",0o600);
+ try{await file.writeFile(JSON.stringify(value,null,2)+"\n");await file.sync();}finally{await file.close();}
+}
 const summary=[],snapshots=new Map();
 try{
  for(const s of UK_HISTORY_SOURCES){
+  let stage="before-commit";
   try{
    const dir=join(root,s.sourceId);await mkdir(dir,{recursive:true,mode:0o700});
-   const pointer=join(dir,"latest.json"),previous=await readPrior(pointer);
+   const pointer=join(dir,"review-checkpoint.json"),previous=await readPrior(pointer);
+   if(previous===null&&await readPrior(join(dir,"latest.json"))!==null)throw Error("Legacy checkpoint requires reviewed migration; no history overwritten");
    const current=await fetchHistoryInventory(s.sourceId);
-   const diff=compareHistoryInventories(previous,current),version=current.checkedAt.replace(/[:.]/g,"-")+"-"+current.metadataSha256;
-   // Keep immutable audit history; only replace latest after successful full source response.
-   await writeFile(join(dir,version+".json"),JSON.stringify({snapshot:current,changes:diff},null,2)+"\n",{flag:"wx",mode:0o600});
-   const temp=join(dir,".latest-"+randomUUID()+".tmp");await writeFile(temp,JSON.stringify(current,null,2)+"\n",{flag:"wx",mode:0o600});await rename(temp,pointer);
-   snapshots.set(s.sourceId,current);summary.push({sourceId:s.sourceId,status:"metadata-observed",listedPeriods:current.periods.length,calendarGaps:current.missingCalendarPeriods.length,unclassified:current.unclassifiedResourceCount,changes:diff.changes.length,qualityHolds:current.qualityHoldPeriods});
-  }catch{summary.push({sourceId:s.sourceId,status:"failed-closed-prior-retained"});}
+   const next=advanceHistoryReviewCheckpoint(previous,current);
+   const version=current.checkedAt.replace(/[:.]/g,"-")+"-"+current.metadataSha256;
+   // Immutable metadata evidence is written first. Snapshot and unresolved review
+   // events share one authoritative checkpoint; no independent pointer can skip a backlog.
+   await writeDurable(join(dir,version+"-"+randomUUID()+".json"),{snapshot:current,newEvents:next.pending.slice((previous?.pending??[]).length)});
+   const temp=join(dir,".checkpoint-"+randomUUID()+".tmp");
+   await writeDurable(temp,next);
+   stage="commit-attempted";await rename(temp,pointer);
+   const dirHandle=await open(dir,"r");try{await dirHandle.sync();}finally{await dirHandle.close();}
+   stage="committed";
+   snapshots.set(s.sourceId,current);summary.push({sourceId:s.sourceId,status:"metadata-observed",listedPeriods:current.periods.length,calendarGaps:current.missingCalendarPeriods.length,unclassified:current.unclassifiedResourceCount,newReviewEvents:next.newEventCount,pendingReviewEvents:next.pending.length,qualityHolds:current.qualityHoldPeriods});
+  }catch{summary.push({sourceId:s.sourceId,status:stage==="before-commit"?"failed-closed-prior-retained":"checkpoint-commit-requires-review"});}
  }
  const legacy=snapshots.get("nhsbsa.epd-legacy"),current=snapshots.get("nhsbsa.epd");
  const epd=legacy&&current?reconcileEnglandEpd(legacy,current):null;
