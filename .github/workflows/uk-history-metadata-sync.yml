@@ -1,0 +1,55 @@
+name: UK all-periods historical metadata sync
+on:
+  pull_request:
+    paths:
+      - 'src/core/uk-historical-source-inventory.mjs'
+      - 'src/core/uk-four-nation-source-metadata.mjs'
+      - 'packages/medicines-intelligence/src/resource-discovery.ts'
+      - 'scripts/test-uk-historical-source-inventory.mjs'
+      - 'scripts/run-uk-history-metadata-sync.mjs'
+      - '.github/workflows/uk-history-metadata-sync.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: uk-history-metadata-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline-contract:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: node --experimental-transform-types --test scripts/test-uk-historical-source-inventory.mjs
+  metadata-only:
+    if: github.event_name != 'pull_request' && vars.NOVAPHARM_UK_METADATA_POLL_APPROVED == 'true'
+    needs: offline-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NODE_USE_ENV_PROXY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Inventory official metadata only; no application writes
+        run: |
+          mkdir -p artifacts/uk-history
+          node --experimental-transform-types scripts/run-uk-history-metadata-sync.mjs artifacts/uk-history/state > artifacts/uk-history/summary.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: uk-history-metadata-review
+          path: artifacts/uk-history/summary.json
+          retention-days: 7
