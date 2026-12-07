@@ -15,3 +15,6 @@ Advances programme #176 G0/G5/G7. Does not change existing OpenAI-only governed 
 
 ## Offline verification
 Run `node --test scripts/test-nova-bedrock-candidate.mjs`. Mock receipts do not demonstrate durable budget enforcement or external model availability. No change to the production default provider.
+
+## First-country Atlas compatibility boundary
+The private first-country atomic admission candidate (#1274) stores resource-scoped, snake_case evidence and rights. Its private admission status and internal purpose do not imply external AI answer permission. Do not directly bind `npi_medicine_evidence` or `npi_source_rights` to the NOVA retrieval adapter. A separately reviewed normalized read model must bind canonical medicine identity, exact resource and source version, original manifest and content fingerprints, current external-AI purpose approval, revocation and tenant scope. Do not synthesize missing fields, sign private admission as external permission, or silently widen rights. The adapter guard and synthetic regression tests are defensive source checks only; they are not a normalization service, runtime authorization, live Atlas migration or production acceptance.

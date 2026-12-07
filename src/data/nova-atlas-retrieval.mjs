@@ -5,6 +5,10 @@ const deny = () => Object.assign(new Error("NOVA Atlas read denied"), { code: "n
 const WORKSPACE = /^[a-z0-9][a-z0-9_-]{2,63}$/u;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}$/u;
 const PURPOSE = "external_ai_medicine_answer";
+// The first-country admission store and its rights collection have a different
+// schema and purpose. A normalized, independently approved read model is required.
+const rawPrivateCollections = new Set(["npi_medicine_evidence", "npi_source_rights"]);
+const rawPrivateHandle = collection => rawPrivateCollections.has(collection?.collectionName);
 const scalar = (x, re) => typeof x === "string" && re.test(x);
 const evidenceFields = ["workspaceId","medicineId","id","sourceId","sourceVersion","acceptanceStatus","isSample",
   "verifiedByEvidenceAuthority","acceptanceReceiptSha256","evidenceType","provenanceSha256","title","passage","sourceUrl","recordContentSha256"];
@@ -44,6 +48,7 @@ export function createNovaAtlasRetrieval({
 } = {}) {
   if (enabled !== true || !scalar(workspaceId, WORKSPACE) ||
       typeof evidenceCollection?.find !== "function" || typeof rightsCollection?.find !== "function" ||
+      rawPrivateHandle(evidenceCollection) || rawPrivateHandle(rightsCollection) ||
       [verifyEvidenceAdmission, verifySignedRight, verifySession].some(f => typeof f !== "function")) throw deny();
   async function session(requestedWorkspace) {
     if (requestedWorkspace !== workspaceId || await verifySession({ workspaceId }) !== true) throw deny();

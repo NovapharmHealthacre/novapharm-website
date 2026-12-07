@@ -121,3 +121,24 @@ test("Atlas admission and source-right verification use immutable detached snaps
   assert.deepEqual(right.approvedPublisherHosts,["approved.example"]);
   assert.deepEqual(right.allowedPurposes,["external_ai_medicine_answer"]);
 });
+
+
+test("first-country raw admission and rights handles cannot bind to NOVA retrieval", () => {
+  for (const name of ["npi_medicine_evidence", "npi_source_rights"]) {
+    let reads=0;
+    const raw={collectionName:name,find(){reads++;throw Error("must not query raw admission store");}};
+    for (const override of [{evidenceCollection:raw},{rightsCollection:raw}]) {
+      assert.throws(()=>atlas([row],[grant],override),/denied/);
+    }
+    assert.equal(reads,0);
+  }
+});
+test("raw private admission status and resource-scoped rights never imply external AI permission",async()=>{
+  const rawEvidence={workspace_id:workspaceId,medicine_identity:medicineId,source_id:"source-1",status:"privately_admitted_not_published"};
+  const rawRight={workspace_id:workspaceId,source_id:"source-1",source_version:"version-1",resource_id:"resource-1",rights_revision:"r1",allowed_purposes:["private_medicine_admission"]};
+  const {adapter}=atlas([rawEvidence],[rawRight]);
+  await assert.rejects(adapter.loadAcceptedEvidence({workspaceId,medicineId,limit:1}),/denied/);
+  await assert.rejects(adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
+  const privateOnly={...grant,allowedPurposes:["private_medicine_admission"]};
+  await assert.rejects(atlas([row],[privateOnly]).adapter.resolveSourceRight({workspaceId,sourceId:"source-1",sourceVersion:"version-1",purpose:"external_ai_medicine_answer"}),/denied/);
+});
