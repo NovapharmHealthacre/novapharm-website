@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'nova-core/**'
+      - 'src/core/ai/nova-database-computational-runtime.mjs'
+      - 'src/core/ai/test-nova-database-computational-runtime.mjs'
       - 'docs/intelligence/unified-architecture-register-v1.json'
       - 'docs/architecture/novapharm-intelligence-unified-v1.md'
       - 'scripts/*intelligence-architecture*'
@@ -54,7 +56,7 @@ jobs:
           python3 science/numerical.py --parity
           python3 science/parity_float.py --parity
           cargo build --locked --offline -p nova-analytics --example computational_worker
-          NOVA_TEST_PYTHON="$(command -v python3)" NOVA_TEST_RUST="$PWD/target/debug/examples/computational_worker" node --test ../src/core/ai/test-nova-computational-runtime.mjs
+          NOVA_TEST_PYTHON="$(command -v python3)" NOVA_TEST_RUST="$PWD/target/debug/examples/computational_worker" node --test ../src/core/ai/test-nova-computational-runtime.mjs ../src/core/ai/test-nova-database-computational-runtime.mjs
 
   parallel-workstreams:
     name: Workstream ${{ matrix.lane.id }} source checks
