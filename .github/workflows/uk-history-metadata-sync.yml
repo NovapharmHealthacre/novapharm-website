@@ -97,8 +97,8 @@ jobs:
           retention-days: 7
 
   open-data-bulk-pilot:
-    # No scheduled bulk download. Run only when the pilot is changed in a same-repository PR.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # No scheduled bulk download or download on unrelated history PRs.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'data/uk-ogl-dispensing-pilot-20261207'
     needs: offline-contract
     runs-on: ubuntu-24.04
     timeout-minutes: 8
