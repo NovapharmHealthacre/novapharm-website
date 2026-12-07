@@ -15,7 +15,7 @@ SOURCES = {
     "nwssp.gp-prescribing": ("general-practice-prescribing-data-extract-docs", "GP Data Extract", 3),
     "nwssp.hospital-prescribing": ("hospital-prescribing-data-extract-docs", "Hospital Data Extract", 3),
     "nwssp.dental-prescribing": ("dental-prescriber-extracts", "Dental Prescriber Extract", 3),
-    "nwssp.independent-pharmacist-prescribing": ("ip-pharmacist-data-extracts", "Independent Prescriber (?:Pharmacy|Pharmacist)", 4),
+    "nwssp.independent-pharmacist-prescribing": ("ip-pharmacist-data-extracts", "Independent Prescriber (?:Pharmacy|Pharmacist)(?: Extract)?", 4),
 }
 MONTHS = {m.lower(): i for i, m in enumerate(
     "January February March April May June July August September October November December".split(), 1)}
@@ -109,7 +109,10 @@ def inventory(source, fetch=fetch_page, pause=time.sleep):
         start = min(pending); pending.remove(start)
         page = base if start == 1 else base + "?startRow=" + str(start)
         payload = fetch(page)
-        listings, starts = parse_index(source, payload, page)
+        try:
+            listings, starts = parse_index(source, payload, page)
+        except ValueError as exc:
+            raise ValueError(f"{source} index startRow={start}: {exc}") from exc
         visited.add(start)
         pending.update(starts - visited)
         receipts.append({"start_row":start,"response_sha256":hashlib.sha256(payload).hexdigest()})
@@ -130,8 +133,13 @@ def inventory(source, fetch=fetch_page, pause=time.sleep):
             "archive_bytes_read":0,"accepted_observations":0,"can_publish":False}
 
 if __name__ == "__main__":
-    result = []
+    result, failures = [], []
     for source in SOURCES:
-        result.append(inventory(source))
-    json.dump({"status":"index-only","sources":result,"can_publish":False},sys.stdout,indent=2)
+        try:
+            result.append(inventory(source))
+        except (ValueError, OSError) as exc:
+            failures.append({"source_id":source,"error_type":type(exc).__name__})
+            print(f"{source}: {exc}", file=sys.stderr)
+    json.dump({"status":"partial-failed" if failures else "index-only","sources":result,"failures":failures,"can_publish":False},sys.stdout,indent=2)
     print()
+    sys.exit(1 if failures else 0)
