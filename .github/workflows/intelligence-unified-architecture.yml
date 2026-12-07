@@ -5,6 +5,7 @@ on:
       - 'nova-core/**'
       - 'src/core/ai/nova-database-computational-runtime.mjs'
       - 'src/core/ai/test-nova-database-computational-runtime.mjs'
+      - 'src/core/ai/test-nova-azure-computational-audit.mjs'
       - 'docs/intelligence/unified-architecture-register-v1.json'
       - 'docs/architecture/novapharm-intelligence-unified-v1.md'
       - 'scripts/*intelligence-architecture*'
@@ -36,6 +37,7 @@ jobs:
           python3 nova-core/fixtures/benchmark_spend.py --test
           python3 nova-core/quantum/qsharp/validate.py --reference-tests
           python3 nova-core/science/reference.py --test
+          python3 nova-core/science/qualify_quantum.py reference-tests
           python3 nova-core/science/advanced.py
           python3 nova-core/science/ml.py
           python3 nova-core/science/quantum_reference.py
@@ -56,7 +58,7 @@ jobs:
           python3 science/numerical.py --parity
           python3 science/parity_float.py --parity
           cargo build --locked --offline -p nova-analytics --example computational_worker
-          NOVA_TEST_PYTHON="$(command -v python3)" NOVA_TEST_RUST="$PWD/target/debug/examples/computational_worker" node --test ../src/core/ai/test-nova-computational-runtime.mjs ../src/core/ai/test-nova-database-computational-runtime.mjs
+          NOVA_TEST_PYTHON="$(command -v python3)" NOVA_TEST_RUST="$PWD/target/debug/examples/computational_worker" node --test ../src/core/ai/test-nova-computational-runtime.mjs ../src/core/ai/test-nova-database-computational-runtime.mjs ../src/core/ai/test-nova-azure-computational-audit.mjs
 
   parallel-workstreams:
     name: Workstream ${{ matrix.lane.id }} source checks
