@@ -1,0 +1,108 @@
+{
+  "schema": "novapharm.connective.product-label-evidence.v1",
+  "reviewedOn": "2026-12-01",
+  "status": "UK_MANUFACTURER_ONLINE_LABEL_REVIEWED_PENDING_PUBLICATION_AND_PAYMENT",
+  "supplierPackSource": "Robbie Connective 395 exact GTIN register",
+  "ownerImageRightsAttested": true,
+  "physicalCurrentUKPackInspected": false,
+  "scope": "Seven individually checked UK manufacturer formula/ingredients, nutrition, directions and cautions; exact supplier pack and owner-authorised local pack-front image; 20% VAT owner retail treatment, separate payment admission. Not confirmation of physical lot inventory.",
+  "products": [
+    {
+      "gtin": "5060216561295",
+      "name": "Sambucol Immuno Forte 20 Pastilles",
+      "pack": "20",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-immuno-forte-pastilles-20s",
+      "gtinCrossReference": "https://kiuki.com/p/sambucol-pastilles/",
+      "image": "/assets/media/products/connective/5060216561295/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5060216564081",
+      "name": "Sambucol Immune Forte Gummies - 30'S",
+      "pack": "30's",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-immuno-forte-gummies-30s",
+      "gtinCrossReference": "https://kiuki.com/p/sambucol-immuno-forte-gummies/",
+      "image": "/assets/media/products/connective/5060216564081/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5060216564098",
+      "name": "Sambucol Black Elderberry Gummies For Kids",
+      "pack": "30's",
+      "manufacturerUrl": "https://sambucol.co.uk/products/sambucol-kids-gummies-30s",
+      "gtinCrossReference": "https://kiuki.com/p/sambucol-kids-gummies/",
+      "image": "/assets/media/products/connective/5060216564098/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5021265244423",
+      "name": "Feroglobin Liquid Plus",
+      "pack": "200ml",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+      "gtinCrossReference": "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+      "image": "/assets/media/products/connective/5021265244423/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5021265243518",
+      "name": "Wellman Prostace",
+      "pack": "60 Tablets",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellman-prostace-tablets",
+      "gtinCrossReference": "https://www.vitabiotics.com/products/wellman-prostace-tablets",
+      "image": "/assets/media/products/connective/5021265243518/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5021265244843",
+      "name": "Pregnacare Max",
+      "pack": "84 Tablets/Capsules",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/pregnacare-max-tablets-and-capsules",
+      "gtinCrossReference": "https://www.vitabiotics.com/products/pregnacare-max-tablets-and-capsules",
+      "image": "/assets/media/products/connective/5021265244843/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    },
+    {
+      "gtin": "5021265223855",
+      "name": "Wellbaby Multi-vitamin Liquid",
+      "pack": "150ml",
+      "manufacturerUrl": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-liquid",
+      "gtinCrossReference": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-liquid",
+      "image": "/assets/media/products/connective/5021265223855/front-800.webp",
+      "manufacturerCurrentUKLabelReviewed": true,
+      "ownerImagePermissionConfirmed": true,
+      "publicCatalogueCandidateOnly": true,
+      "paymentOfferAdmitted": false,
+      "vatBasisPoints": 2000
+    }
+  ],
+  "excluded": [
+    {
+      "gtin": "5060216560458",
+      "reason": "Current manufacturer page gives daily use for ages 4–12, but cautions say not suitable for children under 12; do not sell on unresolved age guidance."
+    }
+  ]
+}

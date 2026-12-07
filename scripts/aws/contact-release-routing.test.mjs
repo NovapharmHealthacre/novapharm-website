@@ -1129,7 +1129,64 @@ test("four-country receipt router is an exact-blob private change, never blanket
   const server = readFileSync("server.mjs");
   const currentBlob = createHash("sha1")
     .update("blob " + server.length + "\0").update(server).digest("hex");
-  assert.equal(currentBlob, reviewedExtended, "Board-only server source review requires fresh sign-off on changes");
+  // PR #1408: owner-authorized public SEO cache-only change, 2026-12-01.
+  // Preserve historical board-only pins; this new blob is NOT a private
+  // publication exemption and must retain the normal public release gates.
+  const reviewedPublicSeo = "23b94e1724879a3bb8a1aa02eae8f12f6aae70e6";
+  // Owner approval recorded 2026-12-02, issue #1429: exact employee-only WMS
+  // editor and price bridge source. This is NOT a production publication exemption.
+  const reviewedWmsEditor = "43634a5d8a151adeca8025aba6528760ee14ea40";
+  const reviewedWmsBridge = "ec63172a39e3c055b763449deecf39a5b1f1255b";
+  const editorDelta = [
+    "import { listCommerceProducts, saveCommerceDraft } from \"./src/core/wms-commerce-editor.mjs\";\n",
+    "    if (pathname === \"/api/enterprise/wms/commerce-products\" && request.method === \"GET\") {\n      if (!await rateLimit(request, \"wms-commerce-products-read\", 120, 60 * 1000)) return json(response, 429, { error: \"Too many catalogue requests.\" });\n      const session = await scopedAuthentication(request, response, [\"employee\"]);\n      if (!session) return;\n      json(response, 200, await listCommerceProducts(enterpriseContext(session), url.searchParams));\n      return;\n    }\n    if (pathname === \"/api/enterprise/wms/commerce-products\" && request.method === \"POST\") {\n      if (!requireCsrf(request)) return json(response, 403, { error: \"Security token expired. Refresh and try again.\" });\n      if (!await rateLimit(request, \"wms-commerce-products-write\", 40, 60 * 1000)) return json(response, 429, { error: \"Too many draft updates.\" });\n      const session = await scopedAuthentication(request, response, [\"employee\"]);\n      if (!session) return;\n      json(response, 200, await saveCommerceDraft(enterpriseContext(session), await readBody(request)));\n      return;\n    }\n"
+  ];
+  const bridgeDelta = [
+    "import { inspectWmsPrice, publishWmsPrice } from \"./src/core/wms-price-bridge.mjs\";\n",
+    "    if ([\"/api/enterprise/wms/commerce-price-preview\", \"/api/enterprise/wms/commerce-price-publish\"].includes(pathname) && request.method === \"POST\") {\n      if (!requireCsrf(request)) return json(response, 403, { error: \"Security token expired. Refresh and try again.\" });\n      if (!await rateLimit(request, \"wms-commerce-price\", 20, 60 * 1000)) return json(response, 429, { error: \"Too many price requests.\" });\n      const session = await scopedAuthentication(request, response, [\"employee\"]);\n      if (!session) return;\n      const handler = pathname.endsWith(\"-preview\") ? inspectWmsPrice : publishWmsPrice;\n      json(response, 200, await handler(enterpriseContext(session), await readBody(request)));\n      return;\n    }\n"
+  ];
+  const gitBlob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+  const removeExact = (source, blocks) => {
+    for (const block of blocks) {
+      assert.equal(source.split(block).length, 2, "Exactly one approved WMS source block");
+      source = source.replace(block, "");
+    }
+    return source;
+  };
+  assert.ok([reviewedPublicSeo, reviewedWmsEditor, reviewedWmsBridge].includes(currentBlob),
+    "Shared server source review requires fresh sign-off on changes");
+  let normalizedServer = server.toString("utf8");
+  if (currentBlob === reviewedWmsBridge) {
+    normalizedServer = removeExact(normalizedServer, bridgeDelta);
+    assert.equal(gitBlob(Buffer.from(normalizedServer)), reviewedWmsEditor, "Bridge must reverse to exact reviewed editor");
+  }
+  if (currentBlob === reviewedWmsBridge || currentBlob === reviewedWmsEditor) {
+    normalizedServer = removeExact(normalizedServer, editorDelta);
+  }
+  assert.equal(gitBlob(Buffer.from(normalizedServer)), reviewedPublicSeo, "WMS changes must reverse to exact reviewed public server");
+  const seoCacheBlock = [
+    '    // Crawl-control files change with the approved public catalogue. Do not',
+    '    // retain them under the long-lived asset cache policy after a release.',
+    '    const crawlerControl = ["/robots.txt", "/sitemap.xml", "/sitemap-insights.xml", "/sitemap-images.xml"].includes(pathname);',
+    '    const cacheControl = privateContent',
+    '      ? "no-store"',
+    '      : crawlerControl',
+    '        ? "public, max-age=0, s-maxage=300, must-revalidate"',
+    '        : type.startsWith("text/html")',
+    '          ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"',
+    '          : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";'
+  ].join("\n");
+  const originalCacheBlock = [
+    '    const cacheControl = privateContent',
+    '      ? "no-store"',
+    '      : type.startsWith("text/html")',
+    '        ? "public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=86400"',
+    '        : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000";'
+  ].join("\n");
+  assert.equal(normalizedServer.split(seoCacheBlock).length, 2, "Exactly one reviewed public cache change");
+  const restored = Buffer.from(normalizedServer.replace(seoCacheBlock, originalCacheBlock));
+  assert.equal(createHash("sha1").update("blob " + restored.length + "\0").update(restored).digest("hex"), reviewedExtended,
+    "Reversing only the approved public cache delta must restore the reviewed private server exactly");
 
   const privateChanges = [
     "apps/portal/app/gateway/[...path]/route.ts",
@@ -1176,6 +1233,8 @@ test("four-country receipt router is an exact-blob private change, never blanket
     assert.match(serverCase, /original_blob/);
     assert.match(serverCase, /candidate_blob/);
     assert.match(serverCase, /private_only=false/);
+    assert.ok(!serverCase.includes(reviewedPublicSeo), file + " must not exempt the public SEO server blob");
+    for (const blob of [reviewedWmsEditor, reviewedWmsBridge]) assert.ok(!content.includes(blob), file + " must not exempt a WMS server blob from production gates");
 
     const consideredPrivate = files => files.some(classified) &&
       files.every(x => classified(x) || x === "server.mjs" ||
@@ -1309,4 +1368,151 @@ test("UK #1026, #1030 and #1059 source-only merges never dispatch AWS contact or
     assert.match(workflow, /private_only=true/);
     assert.match(workflow, /found_ml=true/);
   }
+});
+
+
+test("UK Wales cross-border source-only PR #1111 cannot trigger unrelated AWS Contact release", () => {
+  // Exact #1111 changed-file inventory: source guard, regression tests, docs,
+  // and dedicated CI; no public Contact, Nutraxin, or corporate route edit.
+  const walesSourceOnly = [
+    ".github/workflows/uk-wales-cross-border-dispensing-scope.yml",
+    "docs/data/uk-wales-cross-border-dispensing-scope.md",
+    "scripts/test-uk-wales-dispensing-cross-border-scope.mjs",
+    "src/core/uk-wales-dispensing-cross-border-scope.mjs",
+  ];
+  const releaseControlFiles = [
+    ".github/workflows/dispatch-approved-aws-contact-release.yml",
+    ".github/workflows/publish-aws-contact-production.yml",
+    "scripts/aws/contact-release-routing.test.mjs",
+  ];
+  const acceptedRoutingEvidence = "docs/data/uk-source-only-publication-routing-20261122.md";
+  const publicPaths = [
+    "contact/index.html",
+    "assets/js/contact-production.js",
+    "products/nutraxin/index.html",
+    "scripts/build-site.mjs",
+    "assets/css/novapharm.bundle.css",
+  ];
+  const cases = [];
+  for (const filename of [
+    "dispatch-approved-aws-contact-release.yml",
+    "publish-aws-contact-production.yml",
+  ]) {
+    const workflow = get(filename);
+    const classificationLine = workflow.match(/case "\$changed" in\s*\n\s*([^\n]+)/)?.[1];
+    assert.ok(classificationLine, filename + " must have exact source classifier");
+    const patterns = classificationLine.trim().replace(/\)$/, "").split("|");
+    const isPrivate = path => patterns.some(p =>
+      p === path || (p.endsWith("/*") && path.startsWith(p.slice(0, -1))));
+    // New UK source files must have exact-path coverage, not a wildcard over
+    // public/portal/web files. Both classifiers must agree on all four paths.
+    for (const path of walesSourceOnly) {
+      assert.ok(patterns.includes(path), filename + " missing exact protected source " + path);
+      assert.equal(isPrivate(path), true);
+    }
+    const neutral = new Set(releaseControlFiles);
+    const privateRelease = changed =>
+      changed.length > 0 && changed.some(isPrivate) &&
+      changed.every(path => isPrivate(path) || neutral.has(path));
+    assert.equal(privateRelease(walesSourceOnly), true, filename + " must skip AWS on PR #1111 source-only merge");
+    assert.equal(privateRelease([...releaseControlFiles,acceptedRoutingEvidence]), true,
+      filename + " must skip AWS during the guard-repair merge");
+    assert.equal(privateRelease(releaseControlFiles), false,
+      filename + " must not skip when only release controls change");
+    assert.equal(privateRelease([]), false,
+      filename + " cannot classify an empty change set as private");
+    for (const publicPath of publicPaths) {
+      assert.equal(isPrivate(publicPath), false, filename + " must not exempt public change " + publicPath);
+      assert.equal(privateRelease([...walesSourceOnly,publicPath]), false,
+        filename + " must not suppress mixed source and public Contact/site changes");
+    }
+    assert.match(workflow, /private_only=true/);
+    assert.match(workflow, /found_ml=true/);
+    cases.push(patterns);
+  }
+  assert.deepEqual([...cases[0]].sort(), [...cases[1]].sort(),
+    "public AWS dispatcher and publisher must agree on all exact-path exemptions regardless of order");
+});
+
+test("approved public image audit #1010 remains source-only, never a Contact release", () => {
+  const auditFiles = [
+    ".github/workflows/all-published-images-parity.yml",
+    "scripts/audit-public-image-alt-presence.mjs",
+    "scripts/audit-published-images-parity.mjs",
+    "scripts/test-public-image-alt-presence.mjs",
+    "scripts/test-published-images-parity.mjs",
+  ];
+  const neutralReleaseControls = [
+    ".github/workflows/dispatch-approved-aws-contact-release.yml",
+    ".github/workflows/publish-aws-contact-production.yml",
+    "scripts/aws/contact-release-routing.test.mjs",
+  ];
+  const supportingDocumentation = "docs/data/uk-source-only-publication-routing-20261122.md";
+  const publicChanges = [
+    "contact/index.html",
+    "assets/js/contact-production.js",
+    "products/nutraxin/index.html",
+    "scripts/build-site.mjs",
+    "assets/css/novapharm.bundle.css",
+  ];
+  const classifierSets = [];
+  for (const name of ["dispatch-approved-aws-contact-release.yml", "publish-aws-contact-production.yml"]) {
+    const workflow = get(name);
+    const start = workflow.indexOf('case "$changed" in');
+    assert.ok(start >= 0, name + ": missing changed-file classifier");
+    const rawPattern = workflow.slice(start).split("\n")[1].trim();
+    assert.ok(rawPattern.endsWith(")"), name + ": unbounded classifier");
+    const patterns = rawPattern.slice(0, -1).split("|");
+    const isSourceOnly = file => patterns.some(pattern =>
+      pattern === file || (pattern.endsWith("/*") && file.startsWith(pattern.slice(0, -1))));
+    for (const path of auditFiles) {
+      assert.ok(patterns.includes(path), name + ": missing exact audit path " + path);
+      assert.equal(isSourceOnly(path), true);
+    }
+    const shouldSkip = changed =>
+      changed.length > 0 && changed.some(isSourceOnly) &&
+      changed.every(path => isSourceOnly(path) || neutralReleaseControls.includes(path));
+    assert.equal(shouldSkip(auditFiles), true, name + ": audit-only commit must not publish AWS Contact");
+    assert.equal(shouldSkip([...auditFiles, ...neutralReleaseControls, supportingDocumentation]), true,
+      name + ": reviewed source-only routing repair must not publish Contact");
+    assert.equal(shouldSkip(neutralReleaseControls), false, name + ": control-only change is not exempt");
+    assert.equal(shouldSkip([]), false, name + ": empty changes must not be exempt");
+    for (const path of publicChanges) {
+      assert.equal(isSourceOnly(path), false, name + ": public path must retain publication gate " + path);
+      assert.equal(shouldSkip([...auditFiles, path]), false, name + ": mixed public changes must retain gate");
+    }
+    classifierSets.push(patterns);
+  }
+  assert.deepEqual([...classifierSets[0]].sort(), [...classifierSets[1]].sort(),
+    "AWS dispatcher and publisher must have matching exact source scopes");
+});
+
+test("financial intelligence source-only changes do not dispatch AWS Contact or public Pages", () => {
+  const financeSets = [[".github/workflows/finance-market-intelligence.yml","docs/finance/market-intelligence-foundation-2026-11-27.md","scripts/ingest-finance-treasury.mjs","scripts/test-finance-market-intelligence.mjs","src/core/finance-market-intelligence.mjs"],[".github/workflows/finance-sec-corporate-intelligence.yml","docs/finance/sec-corporate-intelligence.md","scripts/test-finance-sec-corporate-intelligence.mjs","src/core/finance-sec-corporate-intelligence.mjs"]];
+  const neutral = [".github/workflows/publish-aws-contact-production.yml",".github/workflows/dispatch-approved-aws-contact-release.yml","scripts/aws/contact-release-routing.test.mjs"];
+  const mixed = ["assets/js/contact-production.js", "products/index.html", "server.mjs", "package.json", "scripts/ingest-finance-unreviewed.mjs"];
+  const classifiers = [];
+  for (const name of ["publish-aws-contact-production.yml", "dispatch-approved-aws-contact-release.yml"]) {
+    const workflow = get(name);
+    const start = workflow.indexOf('case "$changed" in');
+    assert.ok(start >= 0);
+    const raw = workflow.slice(start).split("\n")[1].trim();
+    assert.ok(raw.endsWith(")"));
+    const patterns = raw.slice(0,-1).split("|");
+    for (const path of financeSets.flat()) assert.ok(patterns.includes(path), name+" missing "+path);
+    const sourceOnly = path => patterns.some(p=>p===path || (p.endsWith("/*") && path.startsWith(p.slice(0,-1))));
+    const skip = changed => changed.length>0 && changed.some(sourceOnly) && changed.every(p=>sourceOnly(p)||neutral.includes(p));
+    for (const files of [...financeSets, financeSets.flat()]) {
+      assert.equal(skip(files),true);
+      assert.equal(skip([...files,...neutral]),true);
+      for (const path of mixed) {
+        assert.equal(sourceOnly(path),false);
+        assert.equal(skip([...files,path]),false);
+      }
+    }
+    assert.equal(skip(neutral),false);
+    assert.equal(skip([]),false);
+    classifiers.push(patterns);
+  }
+  assert.deepEqual(classifiers[0].sort(), classifiers[1].sort());
 });

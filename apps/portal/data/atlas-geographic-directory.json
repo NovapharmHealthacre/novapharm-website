@@ -1,0 +1,185 @@
+{
+  "version": "2026-12-01",
+  "status": "Source-linked seed directory. City and facility coordinates are approximate reference points, not surveyed locations.",
+  "cities": [
+    {
+      "id": "GBR-london",
+      "country": "GBR",
+      "name": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "region": "England"
+    },
+    {
+      "id": "GBR-birmingham",
+      "country": "GBR",
+      "name": "Birmingham",
+      "lat": 52.4862,
+      "lon": -1.8904,
+      "region": "England"
+    },
+    {
+      "id": "GBR-manchester",
+      "country": "GBR",
+      "name": "Manchester",
+      "lat": 53.4808,
+      "lon": -2.2426,
+      "region": "England"
+    },
+    {
+      "id": "GBR-cardiff",
+      "country": "GBR",
+      "name": "Cardiff",
+      "lat": 51.4816,
+      "lon": -3.1791,
+      "region": "Wales"
+    },
+    {
+      "id": "GBR-edinburgh",
+      "country": "GBR",
+      "name": "Edinburgh",
+      "lat": 55.9533,
+      "lon": -3.1883,
+      "region": "Scotland"
+    },
+    {
+      "id": "GBR-belfast",
+      "country": "GBR",
+      "name": "Belfast",
+      "lat": 54.5973,
+      "lon": -5.9301,
+      "region": "Northern Ireland"
+    },
+    {
+      "id": "USA-new-york",
+      "country": "USA",
+      "name": "New York",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "region": "New York"
+    },
+    {
+      "id": "USA-boston",
+      "country": "USA",
+      "name": "Boston",
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "region": "Massachusetts"
+    },
+    {
+      "id": "USA-chicago",
+      "country": "USA",
+      "name": "Chicago",
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "region": "Illinois"
+    },
+    {
+      "id": "USA-san-francisco",
+      "country": "USA",
+      "name": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "region": "California"
+    },
+    {
+      "id": "IND-new-delhi",
+      "country": "IND",
+      "name": "New Delhi",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "region": "Delhi"
+    },
+    {
+      "id": "IND-mumbai",
+      "country": "IND",
+      "name": "Mumbai",
+      "lat": 19.076,
+      "lon": 72.8777,
+      "region": "Maharashtra"
+    },
+    {
+      "id": "IND-hyderabad",
+      "country": "IND",
+      "name": "Hyderabad",
+      "lat": 17.385,
+      "lon": 78.4867,
+      "region": "Telangana"
+    },
+    {
+      "id": "IND-ahmedabad",
+      "country": "IND",
+      "name": "Ahmedabad",
+      "lat": 23.0225,
+      "lon": 72.5714,
+      "region": "Gujarat"
+    },
+    {
+      "id": "IND-bengaluru",
+      "country": "IND",
+      "name": "Bengaluru",
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "region": "Karnataka"
+    },
+    {
+      "id": "DEU-berlin",
+      "country": "DEU",
+      "name": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405,
+      "region": "Berlin"
+    },
+    {
+      "id": "DEU-frankfurt",
+      "country": "DEU",
+      "name": "Frankfurt",
+      "lat": 50.1109,
+      "lon": 8.6821,
+      "region": "Hesse"
+    },
+    {
+      "id": "DEU-munich",
+      "country": "DEU",
+      "name": "Munich",
+      "lat": 48.1351,
+      "lon": 11.582,
+      "region": "Bavaria"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "uch",
+      "city": "GBR-london",
+      "name": "University College Hospital",
+      "type": "Hospital",
+      "lat": 51.5246,
+      "lon": -0.1371,
+      "address": "235 Euston Road, London NW1 2BU",
+      "source": "https://www.uclh.nhs.uk/our-services/our-hospitals/university-college-hospital",
+      "owner": "University College London Hospitals NHS Foundation Trust"
+    },
+    {
+      "id": "stt",
+      "city": "GBR-london",
+      "name": "St Thomas’ Hospital",
+      "type": "Hospital",
+      "lat": 51.4984,
+      "lon": -0.1187,
+      "address": "Westminster Bridge Road, London SE1 7EH",
+      "source": "https://www.guysandstthomas.nhs.uk/st-thomas-hospital",
+      "owner": "Guy’s and St Thomas’ NHS Foundation Trust"
+    },
+    {
+      "id": "crick",
+      "city": "GBR-london",
+      "name": "The Francis Crick Institute",
+      "type": "Research",
+      "lat": 51.5316,
+      "lon": -0.1287,
+      "address": "1 Midland Road, London NW1 1AT",
+      "source": "https://connect.crick.ac.uk/contact",
+      "owner": "The Francis Crick Institute"
+    }
+  ]
+}

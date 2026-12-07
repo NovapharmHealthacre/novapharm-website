@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "design": "owner-approved-oncology-v3",
+  "independentAcceptance": null,
+  "scienceReview": null,
+  "mediaReview": null,
+  "legacyContractMigration": null,
+  "exactHeadBrowserEvidence": null
+}

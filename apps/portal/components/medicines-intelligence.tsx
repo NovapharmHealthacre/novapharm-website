@@ -5,7 +5,9 @@ import { intelligenceWorkspaceBySlug, intelligenceWorkspaceCatalogue, intelligen
 import { isNovaMlWorkspaceSlug, novaMlWorkspaceCatalogue } from "../data/nova-ml-modules";
 import type { MedicinesIntelligenceSubview } from "../data/routes";
 import { gatewayJson, type PortalUser, professionalError } from "../lib/gateway";
+import { formatIntelligenceOverviewMetric } from "../lib/intelligence-overview-metric.mjs";
 import { observedTrendPoints } from "../lib/observed-chart-series";
+import { AtlasV3Workspace } from "./atlas-v3-workspace";
 import { ClinicalTrialsDiscovery } from "./clinical-trials-discovery";
 import { CountrySourceCoverage } from "./country-source-coverage";
 import { GovernedHealthcareMap } from "./governed-healthcare-map";
@@ -681,7 +683,7 @@ function MedicineInvestigationPassport({ passport }: Readonly<{ passport: NonNul
 function PlatformOverview({ analytics, detail, headingLevel = 1, snapshot }: Readonly<{ analytics: AnalyticsResponse | null; detail: MedicineDetail | null; headingLevel?: 1 | 2; snapshot: IntelligenceSnapshot }>) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return <>
-    {detail ? <MedicineIdentity detail={detail} headingLevel={headingLevel} /> : <header className={styles.emptySubject}><p className={styles.breadcrumb}>Medicines Intelligence / Governed workspace</p><Heading>Search a medicine</Heading><p>The industry doesn't lack data. It lacks connection. One medicine search connects identity, observed market evidence and the next decisions to investigate. Every claim must remain attributable, and every missing fact stays visible.</p><dl><div><dt>Medicine identities</dt><dd>{metricValue(snapshot, "medicines").toLocaleString("en-GB")}</dd></div><div><dt>Pharmacy records</dt><dd>{metricValue(snapshot, "pharmacies").toLocaleString("en-GB")}</dd></div><div><dt>Population-linked practices</dt><dd>{metricValue(snapshot, "population-linked-practices").toLocaleString("en-GB")}</dd></div></dl></header>}
+    {detail ? <MedicineIdentity detail={detail} headingLevel={headingLevel} /> : <header className={styles.emptySubject}><p className={styles.breadcrumb}>Medicines Intelligence / Governed workspace</p><Heading>Search a medicine</Heading><p>Explore medicine identity, observed markets and source-backed evidence in one governed workspace. Every claim remains attributable; unreported metrics are marked unavailable, not zero.</p><dl><div><dt>Medicine identities</dt><dd>{formatIntelligenceOverviewMetric(snapshot, "medicines")}</dd></div><div><dt>Pharmacy records</dt><dd>{formatIntelligenceOverviewMetric(snapshot, "pharmacies")}</dd></div><div><dt>Population-linked practices</dt><dd>{formatIntelligenceOverviewMetric(snapshot, "population-linked-practices")}</dd></div></dl></header>}
     {detail?.investigationPassport ? <MedicineInvestigationPassport passport={detail.investigationPassport} /> : null}
     <AnalyticsDashboard analytics={analytics} detail={detail} />
   </>;
@@ -1022,7 +1024,7 @@ export function MedicinesIntelligence({ loading, onLogout, onRefresh, parentStat
 
     let central: ReactNode;
   if (current === "overview" || current === "medicine-search" || current === "medicine-overview" || current === "identity") central = <PlatformOverview analytics={analytics} detail={detail} snapshot={snapshot} />;
-  else if (current === "geography") central = <><NearbyOrganisations /><EvidenceTable data={section(snapshot, "Practice population context")} /><EvidenceTable data={section(snapshot, "Pharmacy geography")} /></>;
+  else if (current === "geography") central = <><AtlasV3Workspace /><NearbyOrganisations /><EvidenceTable data={section(snapshot, "Practice population context")} /><EvidenceTable data={section(snapshot, "Pharmacy geography")} /></>;
   else if (current === "pharmacies") central = <section className={styles.routeWorkspace}><header><p className={styles.stateLabel}>Governed master</p><h1>All pharmacies</h1><p>Identity, geography and contact-evidence facts remain separate from medicine dispensing and marketing eligibility.</p></header><EvidenceTable data={section(snapshot, "Pharmacy geography")} /><EvidenceTable data={section(snapshot, "Pharmacy contact evidence")} /></section>;
   else if (current === "data-sources") central = <section className={styles.routeWorkspace}><header><p className={styles.stateLabel}>Source truth</p><h1>Source registry</h1><p>Discovered, schema-validated, sample-validated, ingested and production-operational remain distinct states.</p></header><CountrySourceCoverage /><EvidenceTable data={section(snapshot, "Data sources and quality")} /></section>;
   else if (current === "prescribers") central = <section className={styles.routeWorkspace}><header><p className={styles.stateLabel}>Source-separated analysis</p><h1>Prescriber intelligence</h1><p>Select a governed medicine identity through the global search, then query accepted EPD facts. An empty result remains empty.</p></header><PlatformOverview analytics={analytics} detail={detail} headingLevel={2} snapshot={snapshot} /></section>;

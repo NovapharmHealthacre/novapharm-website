@@ -1,0 +1,266 @@
+{
+  "schema": "novapharm.connective.remaining-314-source-resolution.v1",
+  "reviewedOn": "2026-11-30",
+  "scope": "23 additional official UK product-family references, reviewed from manufacturer websites. Product-family references are not GTIN, current-pack or label approval.",
+  "counts": {
+    "pendingConsumer": 314,
+    "newProductFamilyReferences": 23,
+    "exactBarcodeConfirmed": 0,
+    "productFamilyOnly": 23
+  },
+  "records": [
+    {
+      "gtin": "4006309024187",
+      "brand": "SALUS",
+      "name": "Floradix Stinging Nettle 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/stinging-nettle-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024231",
+      "brand": "SALUS",
+      "name": "Floradix ST Johns Wort 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/st-johns-wort-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "St John's wort requires separate interaction and classification review; do not infer consumer eligibility.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024279",
+      "brand": "SALUS",
+      "name": "Floradix Dandelion 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/dandelion-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024330",
+      "brand": "SALUS",
+      "name": "Floradix Black Radish 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/black-radish-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024347",
+      "brand": "SALUS",
+      "name": "Floradix Celery Root 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/celery-root-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Celery root is a declarable allergen; verify mandatory label emphasis.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024361",
+      "brand": "SALUS",
+      "name": "Floradix Plantain 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/plantain-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024378",
+      "brand": "SALUS",
+      "name": "Floradix Thyme 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/thyme-plant-extract/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024408",
+      "brand": "SALUS",
+      "name": "Floradix Hawthorn 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/hawthorn-plant-extract/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024439",
+      "brand": "SALUS",
+      "name": "Floradix Horsetail 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/horsetail-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024453",
+      "brand": "SALUS",
+      "name": "Artichoke",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/artichoke-plant-juice/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "4006309024576",
+      "brand": "SALUS",
+      "name": "Floradix Manna-Fig 200ml",
+      "supplierPack": "200ML",
+      "manufacturerUrl": "https://floradix.co.uk/product/manna-fig-syrup/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216564814",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Multivitamin Fruit Softies",
+      "supplierPack": "60",
+      "manufacturerUrl": "https://www.haliborange.com/product/multivitamin-softies-strawberry-x60/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Supplier does not specify flavour; strawberry presentation is a candidate only.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216564845",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Calcium And Vitamin D Softies",
+      "supplierPack": "30",
+      "manufacturerUrl": "https://www.haliborange.com/product/calcium-vitamin-d-x30/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565286",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Adult Immune Lime 30 Gummies",
+      "supplierPack": "30 Gummies",
+      "manufacturerUrl": "https://www.haliborange.com/product/immune-support-gummies-x30/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565316",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Adult Vitamin D3 Orange 45s",
+      "supplierPack": "45 Gummies",
+      "manufacturerUrl": "https://www.haliborange.com/product/high-strength-vitamin-d3-gummies-x30/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Page title states 45 gummies although slug contains x30; verify current GTIN and presentation.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565323",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Adult Calm Cherry 30s",
+      "supplierPack": "30 Gummies",
+      "manufacturerUrl": "https://www.haliborange.com/product/calm-gummies-x30/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565842",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Halibaby Oral Live Culture Drops 5ml",
+      "supplierPack": "5 ml",
+      "manufacturerUrl": "https://www.haliborange.com/product/halibaby-live-culture-drops/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216565989",
+      "brand": "HALIBORANGE",
+      "name": "Haliborange Iron+ Mixed Berry 30 Gummies",
+      "supplierPack": "30 Gummies",
+      "manufacturerUrl": "https://www.haliborange.com/product/iron-energy-gummies-x30/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216560496",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Biotic Balance 20 Billion 30 Capsules",
+      "supplierPack": "30 CAPS",
+      "manufacturerUrl": "https://bioglan.co.uk/product/biotic-balance-ultimate-flora/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "20 billion product family; current pack and strain composition need verification.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216560670",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Red Krill Oil 30 Capsules",
+      "supplierPack": "30 CAPS",
+      "manufacturerUrl": "https://bioglan.co.uk/product/red-krill-oil-500mg/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Supplier name lacks strength; 500mg candidate only.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216562582",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Adult Vitagummies Vitamin D3 60 Gummies",
+      "supplierPack": "60",
+      "manufacturerUrl": "https://bioglan.co.uk/product/vitamin-d3-1000iu-vitagummies/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216562605",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Adult Vitagummies Family Multi-Vitamin 60 Gummies",
+      "supplierPack": "60",
+      "manufacturerUrl": "https://bioglan.co.uk/product/family-multivitamin-vitagummies/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    },
+    {
+      "gtin": "5060216563442",
+      "brand": "BIOGLAN",
+      "name": "Bioglan Inulin Powder 250g",
+      "supplierPack": "250G",
+      "manufacturerUrl": "https://bioglan.co.uk/product/inulin/",
+      "identityReview": "MANUFACTURER_PRODUCT_FAMILY_ONLY",
+      "observation": "Manufacturer product-family page located; exact GTIN/current UK pack and mandatory label review pending.",
+      "publicationApproved": false,
+      "paymentAdmissionApproved": false
+    }
+  ]
+}

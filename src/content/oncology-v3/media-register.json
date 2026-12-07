@@ -1,0 +1,2427 @@
+{
+  "schemaVersion": 1,
+  "design": "owner-approved-oncology-v3",
+  "base": "e76181778d53cce6d562b2d68826239b894ad415",
+  "releaseStatus": "blocked-pending-media-and-independent-acceptance",
+  "assets": [
+    {
+      "source": "https://agenciapara.com.br/midias/2025/grandes/20250120153427-GC00063954-F00220343E.webp",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Pharmacist.jpg",
+          "creator": "Bill Branson / NCI Clinical Center",
+          "reportedRights": "Public domain as documented by Commons; NCI ID 2350",
+          "dimensions": "1600 × 1824",
+          "description": "Pharmacist examining liquid solution; alternative to pharmacy staff imagery, not the original person or facility. Verify UK scope and subject permissions.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Pharmacist.jpg",
+            "bytes": 401093,
+            "width": 1280,
+            "height": 1459,
+            "sha256": "48fa4f3c7e08c241277b0b30f985e7c25f20616b1d57f0b7e9b5eb79a5abd25f",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 456652,
+              "sha256": "b42288708df44b4d180b481a25da10954cacd801e8d63c1006749384c8e82dc8",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-01-v100-d8d0a9617bef.webp",
+          "sha256": "d8d0a9617bef480535070b0a94c7d1187352224c8ba712d508bde53982f08f94",
+          "gitBlob": "b5725f0091874ff8d5e104e431394826e54f82b7",
+          "bytes": 332728,
+          "width": 1920,
+          "height": 1440,
+          "source": "https://commons.wikimedia.org/wiki/File:Former_pharmacy%2C_shelves_with_medicines.jpg",
+          "credit": "Zalasem1",
+          "licenceEvidence": "CC BY 4.0; https://creativecommons.org/licenses/by/4.0/; Commons revision 1110585376. ",
+          "proposedAlt": "Pharmacy shelves with medicines",
+          "proposedCaption": "Historical pharmacy shelves; illustrative medicine-management context, not NovaPharm premises.",
+          "originalSha1": "777b5882d274712728aca48e380bf9462c54e9d8",
+          "originalSha256": "f8757dd615fe1411aac639c21111b6e41b5ebb2578f7808d0dea95636fecde71",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Former_pharmacy%2C_shelves_with_medicines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1110585376,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-01-v100-d8d0a9617bef.webp",
+        "sha256": "d8d0a9617bef480535070b0a94c7d1187352224c8ba712d508bde53982f08f94",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Former_pharmacy%2C_shelves_with_medicines.jpg",
+        "licence": "cc-by-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Former_pharmacy%2C_shelves_with_medicines.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Former_pharmacy%2C_shelves_with_medicines.jpg\",\"sourceRevision\":1110585376,\"originalSha1\":\"777b5882d274712728aca48e380bf9462c54e9d8\",\"originalSha256\":\"f8757dd615fe1411aac639c21111b6e41b5ebb2578f7808d0dea95636fecde71\",\"derivativeSha256\":\"d8d0a9617bef480535070b0a94c7d1187352224c8ba712d508bde53982f08f94\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Zalasem1",
+        "alt": "Pharmacy shelves with medicines",
+        "caption": "Historical pharmacy shelves; illustrative medicine-management context, not NovaPharm premises.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.777Z",
+        "signature": "LIRvTPiPl7BaMNnEd6ukSSDkbfr9XYzionufD/h7GQ/YDKy92c5cBfAskk5Bf4S80/j0VOUfBl/0AVHEOpQVCw=="
+      }
+    },
+    {
+      "source": "https://cdn.prod.website-files.com/641371e21643b94fed11b7ca/647e8ddec5092e1c43e3d088_Healthcare%20Visitation%20Services%2C%20volunteer%20holding%20hands%20with%20cancer%20patient.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Health_professional_consults_with_patient.jpg",
+          "creator": "NCI Clinical Center / Mathews Media Group",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 1847",
+          "dimensions": "2219 × 1800",
+          "description": "Clinical conversation; not a hand-holding scene. Actual patient likeness and commercial context need privacy/subject clearance.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Health_professional_consults_with_patient.jpg",
+            "bytes": 276683,
+            "width": 1920,
+            "height": 1557,
+            "sha256": "3b9c54158e3f1d961073a328a1dd4d68f2960fa5b498ec9f52d119c67f3c26e2",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 204960,
+              "sha256": "c8b6069f3124e3166aef023d73640224775a4b9c7e22f057efbd067941c0b93b",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-02-v100-9fcf1c379aee.webp",
+          "sha256": "9fcf1c379aee762c72e5eee5997ee25068ebcd96ac538a27bc3cdb7148b45907",
+          "gitBlob": "664fb36998c694820d7f229666314da96847b2b2",
+          "bytes": 98508,
+          "width": 1440,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Stethoscope.jpg",
+          "credit": "ICUnurses",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 1192799713. ",
+          "proposedAlt": "Stethoscope",
+          "proposedCaption": "Representative clinical care equipment, not an identifiable patient or a claim of clinical services.",
+          "originalSha1": "9c2c867619344c3f056ba1b8ab5ecba16c2f8cf7",
+          "originalSha256": "11d86f519f4d889985ee32c837ae5364ba6e433c9e79fd2d3b786cb9b07b0c0c",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Stethoscope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1192799713,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-02-v100-9fcf1c379aee.webp",
+        "sha256": "9fcf1c379aee762c72e5eee5997ee25068ebcd96ac538a27bc3cdb7148b45907",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Stethoscope.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Stethoscope.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Stethoscope.jpg\",\"sourceRevision\":1192799713,\"originalSha1\":\"9c2c867619344c3f056ba1b8ab5ecba16c2f8cf7\",\"originalSha256\":\"11d86f519f4d889985ee32c837ae5364ba6e433c9e79fd2d3b786cb9b07b0c0c\",\"derivativeSha256\":\"9fcf1c379aee762c72e5eee5997ee25068ebcd96ac538a27bc3cdb7148b45907\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "ICUnurses",
+        "alt": "Stethoscope",
+        "caption": "Representative clinical care equipment, not an identifiable patient or a claim of clinical services.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.782Z",
+        "signature": "OABKATddo3rsKRxzkRELsH9rjB/+IVFdmH6Md7EmXWWMSN/jLMZG/eHodP1mzDF6UUXfFiIBrIC+RSOzs1tXBA=="
+      }
+    },
+    {
+      "source": "https://d10p6pkj5na3og.cloudfront.net/oufoundation/Assets/Images/Oncology-doctors007-2-jpg/Oncology-doctors007-2x1500.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Oncology-doctors007-2x1500.jpg",
+          "width": 1500,
+          "height": 999,
+          "bytes": 320123,
+          "sha256": "67f331d38f897a73626a867a7399b6d7427ffcee588aeaea5a09c0764a698424",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-03.webp",
+            "width": 1500,
+            "height": 999,
+            "bytes": 207856,
+            "sha256": "05e26b1fc16080ce8f392304ac74dccd22cae20dec4eea384ff082813ab23cf3"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-03-v100-f3c5a8893362.webp",
+          "sha256": "f3c5a8893362cb8415d3c49df762a28fbbfc434b71684a939799ab68e1719a23",
+          "gitBlob": "4a3a33a58cf1506c8da59a0dfb5e7a52e7643145",
+          "bytes": 77266,
+          "width": 1182,
+          "height": 1577,
+          "source": "https://commons.wikimedia.org/wiki/File:Consultation_room.jpg",
+          "credit": "Beendy234",
+          "licenceEvidence": "CC BY 4.0; https://creativecommons.org/licenses/by/4.0/; Commons revision 1132476883. ",
+          "proposedAlt": "Clinical consultation room",
+          "proposedCaption": "Representative consultation setting, not a NovaPharm facility.",
+          "originalSha1": "4d81a4519c8c9a7db40d134eae421673362bb0c8",
+          "originalSha256": "51e74a4b77cf6f00171996f0eb48efc321cda0b0f99159417fa951f4b2e975fb",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Consultation_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1132476883,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-03-v100-f3c5a8893362.webp",
+        "sha256": "f3c5a8893362cb8415d3c49df762a28fbbfc434b71684a939799ab68e1719a23",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Consultation_room.jpg",
+        "licence": "cc-by-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Consultation_room.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Consultation_room.jpg\",\"sourceRevision\":1132476883,\"originalSha1\":\"4d81a4519c8c9a7db40d134eae421673362bb0c8\",\"originalSha256\":\"51e74a4b77cf6f00171996f0eb48efc321cda0b0f99159417fa951f4b2e975fb\",\"derivativeSha256\":\"f3c5a8893362cb8415d3c49df762a28fbbfc434b71684a939799ab68e1719a23\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Beendy234",
+        "alt": "Clinical consultation room",
+        "caption": "Representative consultation setting, not a NovaPharm facility.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.789Z",
+        "signature": "9rsKTSc2/cyHnQF6VZH/Tlu1d8X2IxOR2/CA/pdTqEbPtUi9Gvbnzhm8Gz+3QED8mAhQ2vuX7pS52NiljVb9Aw=="
+      }
+    },
+    {
+      "source": "https://fpajob.jp/recruit/images/scroll1.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "staff",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "scroll1.jpg",
+          "width": 640,
+          "height": 480,
+          "bytes": 195888,
+          "sha256": "415f282a6a522d4698fd5f46e3a57f76686e8802b85fa5358a1d4349d9bd6bf1",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-04.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 35888,
+            "sha256": "b885dbe8940e92cc6c79138f4627b4f98cf65127d7661c319e173c4a588c7c7b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-04-v100-7162dfe7b3f3.webp",
+          "sha256": "7162dfe7b3f3c7760ceda0a1ff94138f2306a7e3ddf7feece29c121a430ce0e4",
+          "gitBlob": "880d5e0dec5d256230cac3af27d5cbf4d1be935a",
+          "bytes": 228726,
+          "width": 1440,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Medical_Supplies_on_a_Tray.jpg",
+          "credit": "Ibrahim Achiri",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 1197001278. ",
+          "proposedAlt": "Medical supplies on a tray",
+          "proposedCaption": "Representative medical supplies; not a chemotherapy product or a NovaPharm supply claim.",
+          "originalSha1": "5402db5980a636698f31a0ac4b2343ebb5e3937c",
+          "originalSha256": "21c6ed7c5dfa13fccf9cf76f954ca0c7d72213d6f9ae9fd0ba5873ffe4680ca0",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Medical_Supplies_on_a_Tray.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1197001278,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-04-v100-7162dfe7b3f3.webp",
+        "sha256": "7162dfe7b3f3c7760ceda0a1ff94138f2306a7e3ddf7feece29c121a430ce0e4",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Medical_Supplies_on_a_Tray.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Medical_Supplies_on_a_Tray.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Medical_Supplies_on_a_Tray.jpg\",\"sourceRevision\":1197001278,\"originalSha1\":\"5402db5980a636698f31a0ac4b2343ebb5e3937c\",\"originalSha256\":\"21c6ed7c5dfa13fccf9cf76f954ca0c7d72213d6f9ae9fd0ba5873ffe4680ca0\",\"derivativeSha256\":\"7162dfe7b3f3c7760ceda0a1ff94138f2306a7e3ddf7feece29c121a430ce0e4\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Ibrahim Achiri",
+        "alt": "Medical supplies on a tray",
+        "caption": "Representative medical supplies; not a chemotherapy product or a NovaPharm supply claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.792Z",
+        "signature": "5AT5+NSUUfXYLmOp7GNywpnol9Jh530IEZgxvam7H87O6ffHROWMKmhPiyQaoQVoZvltsO6hHfbXdv+zMhTPBw=="
+      }
+    },
+    {
+      "source": "https://i.natgeofe.com/n/5691a965-84a4-4b90-9072-9ca5e9747558/M1320895-T_lymphocytes_and_cancer_cell_SEM.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "National Geographic directs reuse applicants to original creators; no exact commercial licence established.",
+      "policySource": "https://ngpdesk.my.site.com/s/article/where-can-i-get-permission-to-use-an-article-photograph-or-map-from-one-of-your-magazines-books-or-websites",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "M1320895-T_lymphocytes_and_cancer_cell_SEM.jpg",
+          "width": 2048,
+          "height": 1535,
+          "bytes": 736629,
+          "sha256": "2f353fd60d65d5f140097e95a2af34d609cfdfa03aac0687946819aa544dcab9",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-05.webp",
+            "width": 1920,
+            "height": 1439,
+            "bytes": 398010,
+            "sha256": "61f844e8fac9916390108c6bbe9a7e90ddb93d85fce204bad8e2701bb7cb99f6"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-05-v100-73bed690d665.webp",
+          "sha256": "73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09",
+          "gitBlob": "8a6d792d4529b6bf052dae9fa327a74566c45bc5",
+          "bytes": 538538,
+          "width": 1920,
+          "height": 1493,
+          "source": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+          "credit": "NIAID",
+          "licenceEvidence": "CC BY 2.0; https://creativecommons.org/licenses/by/2.0/; Commons revision 1103648772. ",
+          "proposedAlt": "Colourised scanning electron micrograph of a healthy T lymphocyte",
+          "proposedCaption": "Representative healthy T lymphocyte; not an engineered cell or treatment outcome.",
+          "originalSha1": "25ce72c8124a3edf4898b9c1e3a61682196bb220",
+          "originalSha256": "0f52f1af0c6a02fcafebb1aa86dde565b110b7490867f35010a4be52fc1e516a",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/T_Lymphocyte_-_NIAID.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1103648772,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-05-v100-73bed690d665.webp",
+        "sha256": "73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+        "licence": "cc-by-2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:T_Lymphocyte_-_NIAID.jpg\",\"sourceRevision\":1103648772,\"originalSha1\":\"25ce72c8124a3edf4898b9c1e3a61682196bb220\",\"originalSha256\":\"0f52f1af0c6a02fcafebb1aa86dde565b110b7490867f35010a4be52fc1e516a\",\"derivativeSha256\":\"73bed690d665f90cdc5294b980968b4e7cd14545ae8a9c474a89a3cd6e343e09\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "NIAID",
+        "alt": "Colourised scanning electron micrograph of a healthy T lymphocyte",
+        "caption": "Representative healthy T lymphocyte; not an engineered cell or treatment outcome.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-2.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.256Z",
+        "signature": "QvUWUA5tXqKkdSDdPG0nGDtuzWpH9VtwkJIyPNisUizGt1IQ6TAFcLE20Mvw0S4R6qARt+jrr++rK1cX1ZrsBA=="
+      }
+    },
+    {
+      "source": "https://i.natgeofe.com/n/efcf601f-304f-4396-b873-766c324a903c/further-cancer-treatment-t-cell.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "National Geographic directs reuse applicants to original creators; no exact commercial licence established.",
+      "policySource": "https://ngpdesk.my.site.com/s/article/where-can-i-get-permission-to-use-an-article-photograph-or-map-from-one-of-your-magazines-books-or-websites",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "scientific",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+          "originalSource": "https://www.flickr.com/photos/nihgov/20673870162/in/album-72157656657569008/",
+          "creator": "Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, National Institutes of Health (credit as listed by original NIH Flickr record)",
+          "description": "Superresolution microscopy of cytotoxic T cells surrounding a cancer cell",
+          "reportedRights": "Original NIH Image Gallery record https://www.flickr.com/photos/nihgov/20673870162/ displays a Public domain designation and names all three contributors; Commons identifies US federal public-domain status. UK commercial reuse scope and independent clearance remain to be verified.",
+          "evidenceLimit": "Original NIH record and credit confirmed 2026-12-05. Commons file is 601 x 401 pixels; may be insufficient for approved crop. Exact physical bytes, attribution implementation, no-endorsement, UK reuse scope and independent visual/scientific acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "directFileReview": {
+            "date": "2026-12-05",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Killer_T_cells_surround_a_cancer_cell.png",
+            "scope": "Exact linked image viewable; rendered preview is not physical-byte verification. No integration or clearance asserted."
+          }
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Killer_T_cells_surround_a_cancer_cell.png",
+          "width": 601,
+          "height": 401,
+          "bytes": 210281,
+          "sha256": "b401433434dd22acb56cea20850adadffbe0bb1190ea505dcae10de563cca72f",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered replacement filename and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-06.webp",
+            "width": 601,
+            "height": 401,
+            "bytes": 19494,
+            "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-06-v100-8e350d91be0e.webp",
+          "sha256": "8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e",
+          "gitBlob": "9f7e6aeecc29d821b026eb20961c60a4d4f9eda2",
+          "bytes": 10160,
+          "width": 300,
+          "height": 300,
+          "source": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+          "credit": "Evilonan",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 884457385. ",
+          "proposedAlt": "Static frame from label-free live-cell microscopy of T-cell and cancer-cell interaction",
+          "proposedCaption": "Static frame from experimental live-cell microscopy footage of cytotoxic T cells and cancer cells; not proof of clinical efficacy.",
+          "originalSha1": "d5b1907b1df167e64838d962998c21c93de368a9",
+          "originalSha256": "656528840e5504b98ef0d5cbdd31d0eee2b6cb66af23fa7787f0dbc20091a345",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/T-cell_killing_cancer_cell.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 884457385,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-06-killer-t-cells-candidate.webp",
+          "gitBlob": "4da5f9d6bd1475d5ebef402b454b8c0b4723e488",
+          "sha256": "2bdc66f2cc3bb4941dc11f4992ca5d9fe41a6ae2cb8b91af1a0f7423c1fd0961",
+          "bytes": 19494,
+          "width": 601,
+          "height": 401,
+          "source": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.png",
+          "credit": "Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH Image Gallery",
+          "licenceEvidence": "NIH gallery public-domain designation; Commons Public Domain Mark 1.0 and US federal-government public-domain basis. UK scope and independent clearance pending.",
+          "proposedAlt": "Super-resolution microscopy of cytotoxic T cells surrounding a cancer cell.",
+          "proposedCaption": "Representative microscopy; credit Alex Ritter, Jennifer Lippincott Schwartz and Gillian Griffiths, NIH. Owner-supplied image converted to WebP. Not evidence of treatment efficacy.",
+          "scope": "Actual owner-supplied WebP review bytes transferred and Git blob verified. Candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-06-v100-8e350d91be0e.webp",
+        "sha256": "8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:T-cell_killing_cancer_cell.gif\",\"sourceRevision\":884457385,\"originalSha1\":\"d5b1907b1df167e64838d962998c21c93de368a9\",\"originalSha256\":\"656528840e5504b98ef0d5cbdd31d0eee2b6cb66af23fa7787f0dbc20091a345\",\"derivativeSha256\":\"8e350d91be0e4ff0406063c82b9f36e7af12e14e49b6905be4ee3e80073dfb9e\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Evilonan",
+        "alt": "Static frame from label-free live-cell microscopy of T-cell and cancer-cell interaction",
+        "caption": "Static frame from experimental live-cell microscopy footage of cytotoxic T cells and cancer cells; not proof of clinical efficacy.",
+        "changes": "Extracted static frame 49 (zero-based), metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.259Z",
+        "signature": "90eSXv8I5K/qK4Omh290Mi8NB0dVcOeOD7+cw4JpvOyOr0epw7uTRuUxKNmK/8p1n0LOgz1ksqZ2ayooS+yYDQ=="
+      }
+    },
+    {
+      "source": "https://ilrorwxhkoprlo5p-static.micyjz.com/cloud/ljBpkKrklrSRolirooknjo/1-600-400.png",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "equipment",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "1-600-400.png",
+          "width": 600,
+          "height": 396,
+          "bytes": 635302,
+          "sha256": "d963f99fcc60782760663888a9dbdf640ac5cf9135a181f174bef44698cce18d",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-07.webp",
+            "width": 600,
+            "height": 396,
+            "bytes": 42880,
+            "sha256": "0eacabdc5b6c9d350668b6c28288ae6b09a40742c0a2b1b46bcf332ca3416209"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-07-v100-98ae4e8626f5.webp",
+          "sha256": "98ae4e8626f586d54065d3b8e3ca4f9c797be71fa3eab92826f4fb0f17d4af35",
+          "gitBlob": "12dd99ea80a5e12d51a694110c26233c6069186b",
+          "bytes": 162224,
+          "width": 1440,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Bottle_Filling_Machine.jpg",
+          "credit": "Иван",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 865069131. ",
+          "proposedAlt": "Bottle filling machine",
+          "proposedCaption": "Representative filling equipment; no pharmaceutical validation or NovaPharm manufacturing claim.",
+          "originalSha1": "a7e9760e0c41d4cc9f62dac75e86e70ea0d7ec16",
+          "originalSha256": "4723a8fee991fe9666e1cc16c46df1d6a163bb9cc63bcec43c651c6653edb524",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Bottle_Filling_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 865069131,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-07-v100-98ae4e8626f5.webp",
+        "sha256": "98ae4e8626f586d54065d3b8e3ca4f9c797be71fa3eab92826f4fb0f17d4af35",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Bottle_Filling_Machine.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Bottle_Filling_Machine.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Bottle_Filling_Machine.jpg\",\"sourceRevision\":865069131,\"originalSha1\":\"a7e9760e0c41d4cc9f62dac75e86e70ea0d7ec16\",\"originalSha256\":\"4723a8fee991fe9666e1cc16c46df1d6a163bb9cc63bcec43c651c6653edb524\",\"derivativeSha256\":\"98ae4e8626f586d54065d3b8e3ca4f9c797be71fa3eab92826f4fb0f17d4af35\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Иван",
+        "alt": "Bottle filling machine",
+        "caption": "Representative filling equipment; no pharmaceutical validation or NovaPharm manufacturing claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.809Z",
+        "signature": "fOgZoKsO92mgCilIwnD5c5dX1/TwDOzYXRYHqx42Jrnm68/bYF41H3WzHB/6TJMPdCXQbWJtf8cdOIAs9tV2AA=="
+      }
+    },
+    {
+      "source": "https://image.made-in-china.com/365f3j00IEThmjvfJyGa/Pharma-Syrup-Bottle-Filler-Packaging-Automatic-Liquid-Syrup-Filling-and-Capping-Machine.webp",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Terms V.2–3 retain supplier/platform intellectual property and restrict reuse absent written consent or applicable legal exception. No asset-specific commercial license or rights-holder authorization established.",
+      "policySource": "https://www.made-in-china.com/help/terms/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "equipment",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-04",
+          "section": "V. Intellectual Property, paragraphs 2–3",
+          "scope": "General platform terms, not an asset-specific license."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Pharma-Syrup-Bottle-Filler-Packaging-Automatic-Liquid-Syrup-Filling-and-Capping-Machine.webp",
+          "width": 750,
+          "height": 682,
+          "bytes": 79804,
+          "sha256": "b9ded83dd7927c03c64d9c8a0c7746986570142a85b7ed098d8864e9280ffe4d",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-08.webp",
+            "width": 750,
+            "height": 682,
+            "bytes": 92470,
+            "sha256": "8b7eeba8e4fc4868c087626a56913748e5ab0988606097adb5d6451e34917feb"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-08-v100-7a4497315857.webp",
+          "sha256": "7a4497315857f3be8a9494af22ed4169f0622b48efea96f71fbdb0771abf6ec4",
+          "gitBlob": "6f00319d43e59e4466a3027d7dde3561e5d00df4",
+          "bytes": 321428,
+          "width": 1290,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllautomat_1932_SCHOTT.jpg",
+          "credit": "Schott Pharma",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 1004529406. ",
+          "proposedAlt": "Historical ampoule filling equipment",
+          "proposedCaption": "Historical filling equipment, not a current production line or GMP claim.",
+          "originalSha1": "2b4146cab2c3dde9286c1a0000f8af491ad557fe",
+          "originalSha256": "9a1a2143f47f16a2b3e1ed167917d6dd0e9badd25a159e824314de70412cac97",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Abf%C3%BCllautomat_1932_SCHOTT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1004529406,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-08-v100-7a4497315857.webp",
+        "sha256": "7a4497315857f3be8a9494af22ed4169f0622b48efea96f71fbdb0771abf6ec4",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllautomat_1932_SCHOTT.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Abf%C3%BCllautomat_1932_SCHOTT.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Abf%C3%BCllautomat_1932_SCHOTT.jpg\",\"sourceRevision\":1004529406,\"originalSha1\":\"2b4146cab2c3dde9286c1a0000f8af491ad557fe\",\"originalSha256\":\"9a1a2143f47f16a2b3e1ed167917d6dd0e9badd25a159e824314de70412cac97\",\"derivativeSha256\":\"7a4497315857f3be8a9494af22ed4169f0622b48efea96f71fbdb0771abf6ec4\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Schott Pharma",
+        "alt": "Historical ampoule filling equipment",
+        "caption": "Historical filling equipment, not a current production line or GMP claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.810Z",
+        "signature": "btC9wWtrUV0Q6iIUm/JyuoPB6SSioI3JcmgxfjpFr74E7vmOh/4c/NkY02jTLiEgGqmQNN95n8AcY9HinV8aAA=="
+      }
+    },
+    {
+      "source": "https://img2.rtve.es/n/1744757?w=1600",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "RTVE provides a commercial licensing route through its commercial directorate. Exact still-image rights holder, licence scope and any third-party rights remain unverified.",
+      "policySource": "https://www.rtve.es/archivo-rtve/preguntas-frecuentes/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "editorial-science",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "commercial-licence-route",
+          "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "1744757.jpeg",
+          "width": 1600,
+          "height": 900,
+          "bytes": 317428,
+          "sha256": "e9965a15b359b6a268a7fab51e86262b393753120f798525c0b5faae454901cf",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-09.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 312270,
+            "sha256": "79140b9da4ea9ad6084132421871a4cc73b98d2c145887dd8d52e99d237edd24"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+          "gitBlob": "362fc1ee5fca2b866d36424fa0439c12a2f890a1",
+          "sha256": "4f254934d01afac5a002a0fe2943776c8a0278f58ac11127b2667b5f378d8a74",
+          "bytes": 264352,
+          "width": 1920,
+          "height": 1440,
+          "source": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+          "credit": "InfoSources / Wikimedia Commons",
+          "licenceEvidence": "Author worldwide public-domain dedication and unconditional fallback grant; Commons file page revision 1198063242.",
+          "proposedAlt": "Library shelves containing books",
+          "proposedCaption": "Representative library shelves; no claim of NovaPharm facilities or institutional affiliation.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/LibraryBooksandEmptyshelves.jpg",
+          "originalSha256": "6c7ce030a9a0f762fd9024b28ffc66054bd17ef11a28cbad3664516f0590a7a0"
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-09-v75-review-candidate.webp",
+        "sha256": "4f254934d01afac5a002a0fe2943776c8a0278f58ac11127b2667b5f378d8a74",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:LibraryBooksandEmptyshelves.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: Library shelves, no identifiable individuals; book titles are incidental, no endorsement claimed.. Exact source SHA256 6c7ce030a9a0f762fd9024b28ffc66054bd17ef11a28cbad3664516f0590a7a0, derivative MAE 1.878, RMSE 2.864. Author worldwide public-domain dedication and unconditional fallback grant; Commons file page revision 1198063242..",
+        "credit": "InfoSources / Wikimedia Commons",
+        "alt": "Library shelves containing books",
+        "caption": "Representative library shelves; no claim of NovaPharm facilities or institutional affiliation.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:48:01.605Z",
+        "signature": "pAQuZUB+xR6rz3YNZlFVW3JAfEK1KQAk/6xhyh6sn3PtDuQCb0kgyx+HAUD3aZRboTO58n4+TPYwqLqkUxFbAw=="
+      }
+    },
+    {
+      "source": "https://mma.prnasia.com/media2/1250213/merck_adc_expansion.jpg?p=medium600",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Original 2020 Merck press release and matching media identifier located; press distribution is not evidence of a commercial website reuse licence. Exact derivative and permissions remain outstanding.",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial-press",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "pressRelease": {
+          "date": "2020-09-09",
+          "sourcePage": "https://www.prnewswire.com/news-releases/merck-anuncia-una-expansion-en-la-fabricacion-de-conjugados-de-anticuerpos-831127209.html",
+          "originalImage": "https://mma.prnewswire.com/media/1250213/Merck_ADC_Expansion.jpg",
+          "sourceId": "1250213",
+          "officialAnnouncement": "https://www.emdgroup.com/en/news/antibody-drug-conjugate-manufacturing-expansion-09-09-2020.html",
+          "scope": "Original release references same numeric media identifier and image name; exact bytes, derivative and commercial reuse rights remain unverified."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "merck_adc_expansion.jpg",
+          "width": 600,
+          "height": 400,
+          "bytes": 45471,
+          "sha256": "d589e7a040faad916c26f485cb369d06d0bff2fc0ae8713113d70ced6897a94f",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-10.webp",
+            "width": 600,
+            "height": 400,
+            "bytes": 50200,
+            "sha256": "82ab50050b187a5f74c49933807c6f727d477a26226ec800825727ff79ab53bc"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-10-v100-9715e1ce3270.webp",
+          "sha256": "9715e1ce3270e5829197d8908e6f201e74d6ab86f2d6791fde4c055012079c0a",
+          "gitBlob": "07743d7d06f953f0543d0f9c2e2ad2d36bf21898",
+          "bytes": 267788,
+          "width": 1920,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Pharmaceutical_Factory.jpg",
+          "credit": "Habin Zhang",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 1135716963. ",
+          "proposedAlt": "Pharmaceutical factory equipment",
+          "proposedCaption": "Representative industrial setting; not a NovaPharm supplier, facility or GMP claim.",
+          "originalSha1": "53ba84c2554170a86a1f3e62b93d835be5660b1f",
+          "originalSha256": "d03840dff9d954d917f82af650b100aee93046ec004c3c2decc3838fad3e2588",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Pharmaceutical_Factory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1135716963,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-10-v100-9715e1ce3270.webp",
+        "sha256": "9715e1ce3270e5829197d8908e6f201e74d6ab86f2d6791fde4c055012079c0a",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Pharmaceutical_Factory.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Pharmaceutical_Factory.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Pharmaceutical_Factory.jpg\",\"sourceRevision\":1135716963,\"originalSha1\":\"53ba84c2554170a86a1f3e62b93d835be5660b1f\",\"originalSha256\":\"d03840dff9d954d917f82af650b100aee93046ec004c3c2decc3838fad3e2588\",\"derivativeSha256\":\"9715e1ce3270e5829197d8908e6f201e74d6ab86f2d6791fde4c055012079c0a\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Habin Zhang",
+        "alt": "Pharmaceutical factory equipment",
+        "caption": "Representative industrial setting; not a NovaPharm supplier, facility or GMP claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.816Z",
+        "signature": "6dj3fggMNTfHvUU6mZOFygzouyXhTlggUm89wXHLVQcrISRpu2kAQEIN7pVf9THSvbbZWK65VdEGHUBFMpefDg=="
+      }
+    },
+    {
+      "source": "https://novapharmhealthcare.com/assets/media/about/novapharm-warehouse-original.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Existing owner-supplied corporate photograph; inventory establishes corporate-use permission and About/Distribution/Our Story usage, but independent Oncology-specific route and crop acceptance remain required.",
+      "policySource": null,
+      "candidateEvidence": {
+        "assetInventory": "audit/generated/image-inventory.json",
+        "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+        "width": 1600,
+        "height": 580,
+        "status": "Existing repository photograph physical bytes verified; Oncology-specific independent rights and route acceptance outstanding.",
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "owner-warehouse",
+          "disposition": "verify-owner-supplied-bytes-and-route-approval",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "byteVerification": {
+          "verifiedDate": "2026-12-04",
+          "sourceCommit": "9f52a2e4efc3a1b420f9edd78234490cefe684fe",
+          "repositoryPath": "assets/media/about/novapharm-warehouse-original.jpg",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "bytes": 152189,
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "method": "Decoded exact GitHub repository file base64 and independently recomputed SHA-256; matched recorded inventory; JPEG SOI and EOI present.",
+          "scope": "Existing About image bytes only; does not establish Oncology-local copy, crop or independent publication acceptance."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "byteRecheck": {
+          "date": "2026-12-05",
+          "repositoryRef": "main",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "bytes": 152189,
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "method": "Decoded current repository base64, recomputed SHA-256 and validated JPEG SOI/EOI; matches prior inventory.",
+          "scope": "Existing corporate asset only; no Oncology-local publication or independent acceptance asserted.",
+          "repositoryPathRef": "#/assets/10/candidateEvidence/byteVerification/repositoryPath"
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-11-v100-90787e3d506d.webp",
+          "sha256": "90787e3d506d2c04c0ab5bfcc53cd12e7e31376c8086d1b0e013a13410e797a3",
+          "gitBlob": "97eb33e998dfc054f8ee7f3d7574efa3ffbab87d",
+          "bytes": 126876,
+          "width": 1200,
+          "height": 568,
+          "source": "https://commons.wikimedia.org/wiki/File:Manufacturing_warehouse.jpg",
+          "credit": "Venus Engineers",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 1176590860. ",
+          "proposedAlt": "Manufacturing warehouse",
+          "proposedCaption": "Representative industrial warehouse; not a NovaPharm facility or a licence claim.",
+          "originalSha1": "097f64432852bf8bf6dc50dc479916dcb64d35b0",
+          "originalSha256": "5236fe24968a776555012f98ceff158ff44498fef83765c97e291b1553c604fc",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Manufacturing_warehouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1176590860,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/novapharm-warehouse-original.jpg",
+          "gitBlob": "51fb9109032cb4538702b1e6e6775926f918375a",
+          "sha256": "4433296aff1341e9c461a23efa75aa2a569c63ab0c9d3040a961bb24d4139f91",
+          "bytes": 152189,
+          "scope": "Byte-identical copy of the existing owner-authorized, already public About warehouse photograph for independent Oncology crop/route acceptance. Candidate only: localPath, rightsEvidence, sha256 and reviewStatus publication gates remain unchanged."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-11-v100-90787e3d506d.webp",
+        "sha256": "90787e3d506d2c04c0ab5bfcc53cd12e7e31376c8086d1b0e013a13410e797a3",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Manufacturing_warehouse.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Manufacturing_warehouse.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Manufacturing_warehouse.jpg\",\"sourceRevision\":1176590860,\"originalSha1\":\"097f64432852bf8bf6dc50dc479916dcb64d35b0\",\"originalSha256\":\"5236fe24968a776555012f98ceff158ff44498fef83765c97e291b1553c604fc\",\"derivativeSha256\":\"90787e3d506d2c04c0ab5bfcc53cd12e7e31376c8086d1b0e013a13410e797a3\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Venus Engineers",
+        "alt": "Manufacturing warehouse",
+        "caption": "Representative industrial warehouse; not a NovaPharm facility or a licence claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.817Z",
+        "signature": "aJv5rsQEmZ3HVhZFLQ6WM9+S2104SF3gpU5JbXjSsmAu04Z9GFvf2W4Px50cm/tzvlXVsFuC3O2vDGfweCBeBQ=="
+      }
+    },
+    {
+      "source": "https://sonexopharmaceuticals.com/assets/biz-packaging-CtnCspmt.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "biz-packaging-CtnCspmt.jpg",
+          "width": 1280,
+          "height": 896,
+          "bytes": 125173,
+          "sha256": "6f0efbb2081c468d34b71b03882acb4642eace8871e0626f29f394f9bf0b55c7",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-12.webp",
+            "width": 1280,
+            "height": 896,
+            "bytes": 118346,
+            "sha256": "7606aa53a639bdcde44fafe7c2391ac809c42741d809ff1ca595727d14cb2e52"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-12-v75-review-candidate.webp",
+          "gitBlob": "7eb5b8cd9d4642af9949fe46c79eb4c18dce4352",
+          "sha256": "e45259084b741db19502f4d0b819b16e9bca63df4df2c36fce3ea83fb975f066",
+          "bytes": 16584,
+          "width": 660,
+          "height": 746,
+          "source": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+          "credit": "Sprinno / Wikimedia Commons",
+          "licenceEvidence": "Author CC0 1.0 worldwide dedication",
+          "proposedAlt": "Empty medication blister pack",
+          "proposedCaption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Medication_blister_pack.jpg",
+          "originalSha256": "c7acabebfe99909c758ab3a1dd2902f8e4bf1e5a0eed8ed52a73a45e1bc476e6"
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-12-v75-review-candidate.webp",
+        "sha256": "e45259084b741db19502f4d0b819b16e9bca63df4df2c36fce3ea83fb975f066",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+        "licence": "cc0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Medication_blister_pack.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: empty generic blister pack, no identifiable people or visible branding. Exact source SHA256 c7acabebfe99909c758ab3a1dd2902f8e4bf1e5a0eed8ed52a73a45e1bc476e6, derivative MAE 0.991, RMSE 1.852. Author CC0 1.0 worldwide dedication.",
+        "credit": "Sprinno / Wikimedia Commons",
+        "alt": "Empty medication blister pack",
+        "caption": "Generic packaging example, not a NovaPharm product or evidence of packaging operations.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "cc0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:01.967Z",
+        "signature": "Hh5QQCfBhg5iUNgPDw9d7JMWuhwVM/R4ueUBiT77eP4NyS8dVHGu/A/Flw3O5HgG4YmSsMQAHb4v4PyFOlxcAw=="
+      }
+    },
+    {
+      "source": "https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/bdc7f903b32d4434b33ec7ea4f9591d2?v=8993042a",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "unidentified-laboratory",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Researchers_in_laboratory.jpg",
+          "creator": "Rhoda Baer / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 7985",
+          "dimensions": "3000 × 2443",
+          "description": "Research team using a microscope; verify model rights and generic illustration caption.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Researchers_in_laboratory.jpg",
+            "bytes": 451419,
+            "width": 1920,
+            "height": 1564,
+            "sha256": "6ab21bcfc42a372c88f96fb81af73ce86e345e3f4d8b51c5089a33a2e93bd97a",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 397790,
+              "sha256": "285f0616e567afcb928fe205d4a2f327e734995efd131a53d6c904410c18384b",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-13-v100-d387de23b494.webp",
+          "sha256": "d387de23b4948f21d8be66a4dab1229e420d57c13ae40534a4df2e22417a48fd",
+          "gitBlob": "324f0a281036cb5b9179bbbc6908a970e99eef09",
+          "bytes": 611146,
+          "width": 1920,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Laboratory_Microscope.jpg",
+          "credit": "Asamoah Daniel Kwame Oware",
+          "licenceEvidence": "CC0; https://creativecommons.org/publicdomain/zero/1.0/; Commons revision 1180287007. ",
+          "proposedAlt": "Laboratory microscope",
+          "proposedCaption": "Representative laboratory equipment for pathology and research.",
+          "originalSha1": "461b723e19238f2533640e2902ad93f4926d000a",
+          "originalSha256": "30747eed3263bb067814409202fbd6b32385b51c849e648c80dd33ebe49bd17f",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Laboratory_Microscope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1180287007,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-13-laboratory-equipment-candidate.webp",
+          "gitBlob": "e1637359e76649405ca08dcfd0ba46da2cba840e",
+          "sha256": "88fc69a64e103f5b728a32ba52c30b9d77ca722878cbcfcfcbc85b82b6895c47",
+          "bytes": 209076,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://unsplash.com/photos/woman-standing-in-front-of-the-digital-machine-oCLuFi9GYNA",
+          "credit": "Daniel Sone / National Cancer Institute",
+          "licenceEvidence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+          "proposedAlt": "Researcher operating laboratory equipment",
+          "proposedCaption": "Technician working with genomic sequencing equipment at the NCI Cancer Genomics Research Laboratory. Representative research context only. No NovaPharm facility or ADC manufacturing claim.",
+          "scope": "Review candidate only; not approved for publication."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-13-v100-d387de23b494.webp",
+        "sha256": "d387de23b4948f21d8be66a4dab1229e420d57c13ae40534a4df2e22417a48fd",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Laboratory_Microscope.jpg",
+        "licence": "cc0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Laboratory_Microscope.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Laboratory_Microscope.jpg\",\"sourceRevision\":1180287007,\"originalSha1\":\"461b723e19238f2533640e2902ad93f4926d000a\",\"originalSha256\":\"30747eed3263bb067814409202fbd6b32385b51c849e648c80dd33ebe49bd17f\",\"derivativeSha256\":\"d387de23b4948f21d8be66a4dab1229e420d57c13ae40534a4df2e22417a48fd\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Asamoah Daniel Kwame Oware",
+        "alt": "Laboratory microscope",
+        "caption": "Representative laboratory equipment for pathology and research.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.822Z",
+        "signature": "/p44krJwWdwLfZSn5FZd7dw5Y6jEZSwRZBneDmoegX0HaGEi/Je3yEx8lc7m5zYDW01v1vO6fH/mn/L4y3CBAg=="
+      }
+    },
+    {
+      "source": "https://www.arrowheadcorp.com/images/solutions/barcode-scanning-carton.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+          "creator": "Dean Calma / IAEA Imagebank (Commons image metadata credits Dean Calma)",
+          "reportedRights": "CC BY-SA 2.0, Flickr licence review 2015-11-23",
+          "dimensions": "4018 × 2673 publisher original",
+          "description": "Radio-pharmaceutical package tracker at GE Healthcare Amersham in 2011; credit IAEA, link licence, indicate edits and apply compatible share-alike to adapted image. No affiliation or NovaPharm facility claim.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Package_tracking_barcode_scanner.jpg",
+            "bytes": 331118,
+            "width": 1920,
+            "height": 1277,
+            "sha256": "95d0fbfdb119bc7a997b4a64ca1ae311fb7418c2de37276dfd2f31aa58c14805",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 299116,
+              "sha256": "c5b128374247919536952aed00a4e9e70e267416929218ac8cdcd346c26627db",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "currentUploadVerification": {
+          "date": "2026-12-05",
+          "filename": "Package_tracking_barcode_scanner-3.jpg",
+          "bytes": 378439,
+          "width": 2048,
+          "height": 1362,
+          "format": "JPEG",
+          "sha256": "38b71f3337108c806680affe0068c02d075f12c55da3f8c4377f989ecae9bab4",
+          "gitBlob": "d64d907c225d00469c5448a4a1efe0044432619e",
+          "integrity": "Pillow verify and full decode passed; visual match to source, resized derivative not original publisher bytes."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-14-v100-09789efaae1c.webp",
+          "sha256": "09789efaae1c8c5ffd19db726c7a9ea282b7ea6e0114b3c79a83ddd9c6944e6c",
+          "gitBlob": "b50547888541adb38bfdbb7ecf0c5df621d32263",
+          "bytes": 130236,
+          "width": 1920,
+          "height": 1277,
+          "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+          "credit": "IAEA",
+          "licenceEvidence": "CC BY-SA 2.0; https://creativecommons.org/licenses/by-sa/2.0/; Commons revision 1211093958. ",
+          "proposedAlt": "Handheld barcode scanner for package tracking",
+          "proposedCaption": "Representative radiopharmaceutical tracking at GE Healthcare, Amersham, 2011; no endorsement or NovaPharm facility claim.",
+          "originalSha1": "9870dfc74e35fd4235f5b8d5a15161e388fccc25",
+          "originalSha256": "cb78d128678fa12c81fafa0e22003c96760b074c42988d74f3f32734d125467a",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Package_tracking_barcode_scanner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1211093958,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "bytes": 87954,
+          "width": 1920,
+          "height": 1277,
+          "sha256": "651f7eeca2bc19bcf4370e721559b1f0fe99d5c624ae72817be02b3c74485f38",
+          "gitBlob": "39ccd1a1bfa5236db2f46d71f4fbdd2dfb15839c",
+          "path": "assets/media/oncology/slot-14-package-tracking-candidate.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+          "credit": "Dean Calma / IAEA Imagebank",
+          "licenceEvidence": "CC BY-SA 2.0 Generic; Wikimedia Commons Flickr licence review 2015-11-23; credit Dean Calma / IAEA, link source and https://creativecommons.org/licenses/by-sa/2.0/, disclose resize and WebP conversion, distribute adapted image under CC BY-SA 2.0 or compatible licence. No endorsement or NovaPharm facility claim; independent media and route acceptance pending.",
+          "proposedAlt": "Handheld barcode scanner used to track packages of radioactive pharmaceuticals.",
+          "proposedCaption": "Representative radiopharmaceutical package tracking at GE Healthcare, Amersham, 2011. Photo: Dean Calma / IAEA Imagebank; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Owner-supplied resized derivative converted to WebP; adapted image licensed CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg. No NovaPharm facility or endorsement implied.",
+          "scope": "Exact candidate binary transferred; review only. No localPath, rightsEvidence, active sha256 or reviewStatus publication gate changes. Independent media, scientific/visual and production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-14-v100-09789efaae1c.webp",
+        "sha256": "09789efaae1c8c5ffd19db726c7a9ea282b7ea6e0114b3c79a83ddd9c6944e6c",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+        "licence": "cc-by-sa-2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner.jpg\",\"sourceRevision\":1211093958,\"originalSha1\":\"9870dfc74e35fd4235f5b8d5a15161e388fccc25\",\"originalSha256\":\"cb78d128678fa12c81fafa0e22003c96760b074c42988d74f3f32734d125467a\",\"derivativeSha256\":\"09789efaae1c8c5ffd19db726c7a9ea282b7ea6e0114b3c79a83ddd9c6944e6c\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "IAEA",
+        "alt": "Handheld barcode scanner for package tracking",
+        "caption": "Representative radiopharmaceutical tracking at GE Healthcare, Amersham, 2011; no endorsement or NovaPharm facility claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-2.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.829Z",
+        "signature": "GJOFPncgAzS4CpoL3xTdgapPEnwesv2OFuOvnowT7j6oyah3Ph6ohMRr4O4fNnfCh3oTlakh1pe7AZEo1F6MBw=="
+      }
+    },
+    {
+      "source": "https://www.axplora.com/content/uploads/2026/01/Axplora_ADC-manufacturing_%40DavidPiole-4-1-scaled.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "General site terms permit only personal noncommercial reuse, without modification and with notices retained. The selected filename includes a photographer-credit token; verify credit and obtain asset-specific commercial and crop permission or replace.",
+      "policySource": "https://www.axplora.com/legal-information/",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial-photographer",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "publisher-restriction",
+          "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Axplora_ADC-manufacturing_@DavidPiole-4-1-scaled.jpg",
+          "width": 2048,
+          "height": 1366,
+          "bytes": 404789,
+          "sha256": "38805618ccb6db8dc932a0f8491e041ee941e63e4e46ffcbc5fc3900cbbe9b8c",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-15.webp",
+            "width": 1920,
+            "height": 1281,
+            "bytes": 164368,
+            "sha256": "9be9c71678ca4aa4caeb3200b4d6150aece25f084f8d43867275a32417b9b78b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+          "gitBlob": "00d67da283e948795219140b0aa4f737c2399941",
+          "sha256": "a9b3ad2e34f3c262024ceafd1965faf57dbb8b372bc4e3fb4cb421530b8be9c9",
+          "bytes": 343300,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+          "credit": "Linda Bartlett / National Cancer Institute",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331.",
+          "proposedAlt": "Gloved hands holding covered research culture plates",
+          "proposedCaption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Monoclonal_antibodies_%285%29.jpg",
+          "originalSha256": "6079b7cc017fadb67099d8a7bfcbb85e1134412a161f52ef00cdda9000dc5d76"
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-15-v75-review-candidate.webp",
+        "sha256": "a9b3ad2e34f3c262024ceafd1965faf57dbb8b372bc4e3fb4cb421530b8be9c9",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Monoclonal_antibodies_(5).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: Culture plates and gloved hands, no identifiable individual or visible branding; no facility or endorsement claim.. Exact source SHA256 6079b7cc017fadb67099d8a7bfcbb85e1134412a161f52ef00cdda9000dc5d76, derivative MAE 1.961, RMSE 3.169. Author worldwide public-domain dedication and fallback grant; NCI Visuals Online 2011 unrestricted reuse with credit request; Commons file page revision 1175572331..",
+        "credit": "Linda Bartlett / National Cancer Institute",
+        "alt": "Gloved hands holding covered research culture plates",
+        "caption": "Historical monoclonal antibody research culture plates; not ADC conjugation, commercial manufacture or treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:42:11.327Z",
+        "signature": "onPfg/AJh5COn1BCk7dcN9u0sV1oz7HoMWQVvZUnU8r/XuoKbu/8PQ+kCnFE2j9a33RerEu8RfCpixOHrCLmDw=="
+      }
+    },
+    {
+      "source": "https://www.cancer.org/content/dam/cancer-org/images/photographs/news/woman-hugs-lady-wearing-hospital-gown.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "ACS requires prior written consent for reuse of website imagery unless otherwise indicated; no asset-specific exception or consent established.",
+      "policySource": "https://www.cancer.org/about-us/policies/content-usage.html",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "woman-hugs-lady-wearing-hospital-gown.jpg",
+          "width": 710,
+          "height": 396,
+          "bytes": 206557,
+          "sha256": "2776430065976e0373027e5cd0b07f8272473bd079f7b9b95ad98afdbdf95cd2",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-16.webp",
+            "width": 710,
+            "height": 396,
+            "bytes": 35804,
+            "sha256": "fca8fcaa2f662ab41f113539f60f97ad9e69e4e5a88c0f55ed8b2f1a3c5b147c"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-16-v100-12c41f8b1710.webp",
+          "sha256": "12c41f8b1710bc149817984b83363c39b56cdadd53dff1ef3d49ce7f6ac3045f",
+          "gitBlob": "3ef5b8b67c7a49a7ac7632a59fed033e40f45aa8",
+          "bytes": 248710,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Dating-a-couple-holding-hands.jpg",
+          "credit": "Daniel Andrew Szpunar",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 967970488. ",
+          "proposedAlt": "Hands held together",
+          "proposedCaption": "Symbolic editorial image of human connection; not a patient, cancer diagnosis or treatment outcome.",
+          "originalSha1": "859a27d9083958fa0980a24e5f85ba0aa130dfbc",
+          "originalSha256": "892c02061166e3e82d15877638628d9348e519ca81341020e7674ad683713e44",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Dating-a-couple-holding-hands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 967970488,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-16-v100-12c41f8b1710.webp",
+        "sha256": "12c41f8b1710bc149817984b83363c39b56cdadd53dff1ef3d49ce7f6ac3045f",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Dating-a-couple-holding-hands.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Dating-a-couple-holding-hands.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Dating-a-couple-holding-hands.jpg\",\"sourceRevision\":967970488,\"originalSha1\":\"859a27d9083958fa0980a24e5f85ba0aa130dfbc\",\"originalSha256\":\"892c02061166e3e82d15877638628d9348e519ca81341020e7674ad683713e44\",\"derivativeSha256\":\"12c41f8b1710bc149817984b83363c39b56cdadd53dff1ef3d49ce7f6ac3045f\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Daniel Andrew Szpunar",
+        "alt": "Hands held together",
+        "caption": "Symbolic editorial image of human connection; not a patient, cancer diagnosis or treatment outcome.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.831Z",
+        "signature": "A4gxXDZMoMLvPgW6k931JvBc1/oZ27wTKzdkh8LluWaGX23TwiQAnAQSVBjF/XRyfK2K3ERXu75BiLIyxPiZAA=="
+      }
+    },
+    {
+      "source": "https://www.emoryhealthcare.org/-/media/Project/EH/Emory/ui/images/blog/2023/01/winshipspecialtypharmacy2000x1333.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Emory states that Emory University and Emory Healthcare may lack authority to permit republication of some materials on their websites. Exact photographer, commercial permission and applicable subject consent remain unverified.",
+      "policySource": "https://communications.emory.edu/resources/web-guide/copyright.html",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-staff",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "policyReview": {
+          "date": "2026-12-05",
+          "type": "third-party-rights-warning",
+          "scope": "General policy only, not a licence for the selected image."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "winshipspecialtypharmacy2000x1333.jpg",
+          "width": 700,
+          "height": 467,
+          "bytes": 127015,
+          "sha256": "59ca13d0ce7e054329c06cfeedaa2adbd80f3471d5472deeedf005055e6a6599",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-17.webp",
+            "width": 700,
+            "height": 467,
+            "bytes": 46326,
+            "sha256": "8045eb4b251ed2b63593f06763bdd7939f6e6283d67063f1724c341f4353ccf5"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-17-v100-537f935ffd88.webp",
+          "sha256": "537f935ffd8847055654aa7e2df80534d96ee5c01d6438f7cc2df1bc9d785db4",
+          "gitBlob": "626e445689694a0898785835a41c30255894cd07",
+          "bytes": 3754,
+          "width": 500,
+          "height": 496,
+          "source": "https://commons.wikimedia.org/wiki/File:Vial_by_SCHOTT_Pharma.jpg",
+          "credit": "Schott Pharma",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 874703948. ",
+          "proposedAlt": "Glass vial",
+          "proposedCaption": "Representative vial packaging; not a NovaPharm product or supplier endorsement.",
+          "originalSha1": "241b6f86273a4833c1a85c89a76f91eb951889e4",
+          "originalSha256": "9bd020c1037a79feec6d98e4541a72b9c4fceb6af93e00fcf19439a1cdc5e8b6",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Vial_by_SCHOTT_Pharma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 874703948,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-17-v100-537f935ffd88.webp",
+        "sha256": "537f935ffd8847055654aa7e2df80534d96ee5c01d6438f7cc2df1bc9d785db4",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Vial_by_SCHOTT_Pharma.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Vial_by_SCHOTT_Pharma.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Vial_by_SCHOTT_Pharma.jpg\",\"sourceRevision\":874703948,\"originalSha1\":\"241b6f86273a4833c1a85c89a76f91eb951889e4\",\"originalSha256\":\"9bd020c1037a79feec6d98e4541a72b9c4fceb6af93e00fcf19439a1cdc5e8b6\",\"derivativeSha256\":\"537f935ffd8847055654aa7e2df80534d96ee5c01d6438f7cc2df1bc9d785db4\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Schott Pharma",
+        "alt": "Glass vial",
+        "caption": "Representative vial packaging; not a NovaPharm product or supplier endorsement.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.832Z",
+        "signature": "aWR10ZG/CpCClDyVi0Ii5oQdQfNQrHWchNo2YhIvOOmONZVvkjY/jNXfFTA1EQeZjw6LJyh9CjWb3VbSjmr/CQ=="
+      }
+    },
+    {
+      "source": "https://www.icr.ac.uk/images/default-source/appius-qa-test-images/breast-cancer-cells-%28stained-with-anti-cytokeratin---green%29-invading-through-a-layer-of-fibroblasts-%28stained-for-actin---red%29-nuclei-were-counterstained-with-dapi---blue.jpg?sfvrsn=1a303c1_1",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "ICR website terms limit site content to personal noncommercial use; obtain exact asset commercial licence or replacement.",
+      "policySource": "https://www.icr.ac.uk/legal/terms-and-conditions",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+          "originalSource": "https://visualsonline.cancer.gov/details.cfm?imageid=2289",
+          "creator": "Dr. Cecil Fox",
+          "description": "Histologic slide of breast cancer cells invading surrounding tissue",
+          "reportedRights": "Author public-domain dedication worldwide with fallback grant for any purpose; Commons record reproduces NCI unrestricted reuse statement.",
+          "evidenceLimit": "Primary NCI image record not accessible in this review (rechecked 2026-12-05). Commons lists 2700 x 1800 pixels, H&E histology at 200x and Dr. Cecil Fox attribution. Exact downloaded bytes, independent scientific caption verification, crop, visual equivalence, UK commercial rights and independent owner/media acceptance remain pending.",
+          "status": "candidate-only-not-approved",
+          "directFileReview": {
+            "date": "2026-12-05",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Breast_cancer_cells_(1).jpg",
+            "scope": "Exact linked image viewable; rendered preview is not physical-byte verification. No integration or clearance asserted."
+          }
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "Breast_cancer_cells_(1).jpg",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 797665,
+          "sha256": "89643671d7546bd6bdf469ce354790631434e4c99226a3f9b666158cb5a0b680",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered replacement filename and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-18.webp",
+            "width": 1920,
+            "height": 1280,
+            "bytes": 724172,
+            "sha256": "5fb698e7d07d58c8cd37ce8e8469203c35a0e3da9f6c6ecb7f063f195a8404d1"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-18-v94-source-verified.webp",
+          "gitBlob": "39d1192adaec5b8cbeeb3352b9b02c6ec47dcaff",
+          "sha256": "91ea28fe3221ece614c9b5b30d9fded541818ba88cab087b2496ac9479036cb8",
+          "bytes": 519436,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+          "credit": "Dr. Cecil Fox / NCI (2289)",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+          "proposedAlt": "H&E-stained histology of breast cancer cells invading surrounding tissue",
+          "proposedCaption": "Representative breast cancer histology, original microscopy at 200×; not fluorescence microscopy or treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Breast_cancer_cells_%281%29.jpg",
+          "originalSha256": "c1d5b2ae9deaaac1deb68dfe68d46450b9b4a8c6000ca166440264ff3174482f"
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-18-v94-source-verified.webp",
+        "sha256": "91ea28fe3221ece614c9b5b30d9fded541818ba88cab087b2496ac9479036cb8",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Breast_cancer_cells_(1).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: microscopy without identifiable individuals or branding. Exact source SHA256 c1d5b2ae9deaaac1deb68dfe68d46450b9b4a8c6000ca166440264ff3174482f, derivative MAE 4.863, RMSE 6.664. Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request.",
+        "credit": "Dr. Cecil Fox / NCI (2289)",
+        "alt": "H&E-stained histology of breast cancer cells invading surrounding tissue",
+        "caption": "Representative breast cancer histology, original microscopy at 200×; not fluorescence microscopy or treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:00.734Z",
+        "signature": "MtqLdVYTvGD4CT5iy6n3A/55ZlrxBUX9L9VxCIziSw/u7L/5tKjbtEKSDt97DJZXN0CW3mv1hje4LmtLMDiiBw=="
+      }
+    },
+    {
+      "source": "https://www.jeffersonhealth.org/content/dam/health2021/images/photos/stock/people/clinical/ethnic-elderly-cancer-patient-with-nurse.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-subject",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "subjectConsentPolicy": {
+          "source": "https://www.jeffersonhealth.org/your-health/patients-guests/patient-rights-responsibilities/patient-rights-statement",
+          "finding": "Patient rights statement requires permission for photography outside identification, care, diagnosis or therapy.",
+          "scope": "General patient consent policy; does not establish whether selected stock photograph depicts actual patients, nor grant consent or copyright rights for reuse."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "ethnic-elderly-cancer-patient-with-nurse.jpg",
+          "width": 1254,
+          "height": 836,
+          "bytes": 478220,
+          "sha256": "6e57b19852967d370dfc10d93735f4c79b0e1a6f62a9f466110fa5986249ee09",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-19.webp",
+            "width": 1254,
+            "height": 836,
+            "bytes": 96616,
+            "sha256": "3f1978eeb1d86085b5f8de79cf9f68f0222610cac2c9565b305df9d118a7103b"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-19-v100-e7ea723b741f.webp",
+          "sha256": "e7ea723b741f2c078158fd7ded1c55d291d9121695e814473101b15598acd97d",
+          "gitBlob": "e046e3ef24fe98fc8cb93078fc0710d91491aa6f",
+          "bytes": 271060,
+          "width": 1672,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Wheelchairs_in_a_hospital_corridor.jpg",
+          "credit": "Ibex73",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 676389153. ",
+          "proposedAlt": "Wheelchairs in a hospital corridor",
+          "proposedCaption": "Representative care setting; not a NovaPharm facility or patient photograph.",
+          "originalSha1": "9f7458b7a7369cc38fb387f461b23dafc342e729",
+          "originalSha256": "22a54c45c9a9bc6c6662b0a04e17cf6043e0f35a9b1c4e78fa1f7f9a072d0605",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Wheelchairs_in_a_hospital_corridor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 676389153,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-19-v100-e7ea723b741f.webp",
+        "sha256": "e7ea723b741f2c078158fd7ded1c55d291d9121695e814473101b15598acd97d",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Wheelchairs_in_a_hospital_corridor.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Wheelchairs_in_a_hospital_corridor.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Wheelchairs_in_a_hospital_corridor.jpg\",\"sourceRevision\":676389153,\"originalSha1\":\"9f7458b7a7369cc38fb387f461b23dafc342e729\",\"originalSha256\":\"22a54c45c9a9bc6c6662b0a04e17cf6043e0f35a9b1c4e78fa1f7f9a072d0605\",\"derivativeSha256\":\"e7ea723b741f2c078158fd7ded1c55d291d9121695e814473101b15598acd97d\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Ibex73",
+        "alt": "Wheelchairs in a hospital corridor",
+        "caption": "Representative care setting; not a NovaPharm facility or patient photograph.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.834Z",
+        "signature": "k8r2Yvcu/A76UtkTQNy3eY9RFLFWnsnQzb0PShpO3NIVtg5oVyIh5eR+Aqdk2fYDvBMTCHVzpsFhy/1kZgPLAg=="
+      }
+    },
+    {
+      "source": "https://www.nidcr.nih.gov/sites/default/files/styles/large_featured_item/public/colorized-scanning-electron%20micrograph_1.jpg?h=fb2d81bf&itok=zS2-dfay",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Related NIDCR article attributes its oral squamous carcinoma micrograph to Wellcome Collection. Exact review derivative identity and commercial-use rights are not verified. Do not clear by government-domain assumption.",
+      "policySource": "https://policymanual.nih.gov/1184",
+      "candidateEvidence": {
+        "relatedSourcePage": "https://www.nidcr.nih.gov/news-events/nidcr-news/2024/facing-cancer-head",
+        "credit": "Wellcome Collection",
+        "relatedRightsExample": "https://wellcomecollection.org/works/cywkmtct",
+        "status": "related image has noncommercial licence; exact match and commercial permission unverified",
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "colorized-scanning-electron micrograph_1.jpg",
+          "width": 850,
+          "height": 650,
+          "bytes": 231712,
+          "sha256": "2a604cb76115cfd54a4f1a592b447a1af5500010f58177975c8d074d3c97f6ea",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-20.webp",
+            "width": 850,
+            "height": 650,
+            "bytes": 194622,
+            "sha256": "41905eb3f89de0dca3085d1e7561f2ba4d7f34f53ae9e2e4288bc47dd41c3b91"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-20-v100-0dbbd4262efd.webp",
+          "sha256": "0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715",
+          "gitBlob": "f4df279d908089336acf30b38052912eecc3859c",
+          "bytes": 414054,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+          "credit": "CoRus13",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 865559141. ",
+          "proposedAlt": "High-magnification histopathology of colorectal adenocarcinoma",
+          "proposedCaption": "Representative colorectal adenocarcinoma histopathology; not a treatment response or a diagnostic result for a specific patient.",
+          "originalSha1": "7e98400b7bfc1795240f52dec4a0802474a21ab3",
+          "originalSha256": "6a4341c27195dd0a36a865443b4eab8ba14710332b3eb27fa0989b3f79f85b19",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 865559141,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-20-colorectal-cancer-candidate.webp",
+          "gitBlob": "3458c4f583aac12ecbce2df2870576c0441508c0",
+          "sha256": "83a1eefc4e42a460e016af1bb6576f2955da4d971658671c5422eddee499b2d7",
+          "bytes": 148704,
+          "width": 1920,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Purple_cells.jpg",
+          "credit": "Yves Pommier and Rozenn Josse / NCI",
+          "licenceEvidence": "NIH public-domain designation and Public Domain Mark 1.0; independent scientific and media acceptance pending.",
+          "proposedAlt": "Fluorescence micrograph of human colorectal cancer cells in a research experiment",
+          "proposedCaption": "Human colorectal cancer cells in experimental research. Credit: Yves Pommier and Rozenn Josse, National Cancer Institute, 2014. Resized and converted to WebP. No therapeutic efficacy claim.",
+          "scope": "Review candidate only; not approved for publication."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-20-v100-0dbbd4262efd.webp",
+        "sha256": "0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a%2C_high_mag.1.jpg\",\"sourceRevision\":865559141,\"originalSha1\":\"7e98400b7bfc1795240f52dec4a0802474a21ab3\",\"originalSha256\":\"6a4341c27195dd0a36a865443b4eab8ba14710332b3eb27fa0989b3f79f85b19\",\"derivativeSha256\":\"0dbbd4262efd55e2eab57fbcc2c9d9cf2a100a819657fd4d52e092f763a96715\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "CoRus13",
+        "alt": "High-magnification histopathology of colorectal adenocarcinoma",
+        "caption": "Representative colorectal adenocarcinoma histopathology; not a treatment response or a diagnostic result for a specific patient.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T10:37:57.264Z",
+        "signature": "9Gcge4U6xvALtwcyaDI6ILaCnXOEjzR5yFg0BcAw/GTqK39ssRTvm49PaRWViHmXB+j03B7nZIEi9tGAJeLNDw=="
+      }
+    },
+    {
+      "source": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Exact NIH article image and Rockefeller University researcher credits established; NIH hosting alone does not establish third-party commercial reuse or crop permission.",
+      "policySource": "https://policymanual.nih.gov/1184",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "microscopy",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "relatedSourcePage": "https://beta.nih.gov/news-events/nih-research-matters/genomic-analysis-33-cancer-types-completed",
+        "status": "Related 2018 NIH article describes a squamous cell carcinoma image; exact derivative, credit and reuse rights not established.",
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "exactSourceReview": {
+          "date": "2026-12-05",
+          "sourcePage": "https://www.nih.gov/news-events/nih-research-matters/genomic-analysis-33-cancer-types-completed",
+          "directImage": "https://www.nih.gov/sites/default/files/2025-02/20180410-cancer.jpg",
+          "credit": "Markus Schober and Elaine Fuchs, The Rockefeller University",
+          "finding": "NIH article links the exact registered image URL and credits university researchers; image depicts squamous cell carcinoma.",
+          "scope": "Exact linked asset identity and published attribution established; no commercial licence, crop permission, byte hash or independent clearance established."
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+          "creator": "Mikael Häggström, MD",
+          "reportedRights": "CC0 1.0; author records no identifiable patient features",
+          "dimensions": "2448 × 3264",
+          "description": "Cutaneous squamous cell carcinoma in situ on light microscopy, not equivalent to original microscopy technique. Requires updated scientific caption and independent equivalence review.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+            "bytes": 501411,
+            "width": 1280,
+            "height": 1707,
+            "sha256": "37db1d16dde32e117f75764c0954dcffe5ec5022fda2d7b424e6d380a3324219",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 507452,
+              "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "additionalPathologyDetail": {
+          "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+          "creator": "Mikael Häggström",
+          "reportedRights": "CC0 1.0",
+          "filename": "Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+          "width": 578,
+          "height": 458,
+          "bytes": 175069,
+          "sha1": "c78ce1af38826aa1cd292fceaf824a93e0af3d5f",
+          "sha256": "7a99c0d2e42405d9aeaae50f7f6b03f696329a7ff84acde9485cd30cc148b7dd",
+          "publisherChecksumMatch": true,
+          "stagingWebp": {
+            "bytes": 133172,
+            "sha256": "c587acf80412141ecfe36ee885792670e289d08e81233d76e554a783241d610f"
+          },
+          "scope": "Exact uploaded original SHA-1 matched published Commons checksum. Supplementary detail candidate for slot 21, not a new slot; independent caption/visual clearance and local integration pending.",
+          "repositoryBinaryCandidate": {
+            "date": "2026-12-05",
+            "path": "assets/media/oncology/slot-21-squamous-cell-detail-review.webp",
+            "gitBlob": "542a6296fc5d03609ae351f6dedf2a603514fe57",
+            "sha256": "c587acf80412141ecfe36ee885792670e289d08e81233d76e554a783241d610f",
+            "bytes": 133172,
+            "width": 578,
+            "height": 458,
+            "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_in_situ.jpg",
+            "credit": "Mikael Häggström, MD",
+            "licenceEvidence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+            "proposedAlt": "Detail of abnormal keratinocytes across the epidermis in cutaneous squamous cell carcinoma in situ.",
+            "proposedCaption": "Supplementary detail of cutaneous squamous cell carcinoma in situ; not a separate slot. Owner-supplied image converted to WebP. Credit Mikael Häggström, MD.",
+            "scope": "Actual owner-supplied WebP bytes transferred as review candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-21-squamous-cell-carcinoma-candidate.webp",
+          "gitBlob": "a95737cf067ddf67dfd2e83b624aa7f3488b2dbc",
+          "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+          "bytes": 507452,
+          "width": 1280,
+          "height": 1707,
+          "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+          "credit": "Mikael Häggström, MD",
+          "licenceEvidence": "Commons author-declared CC0 1.0 Universal worldwide public-domain dedication. Independent scientific equivalence and media review pending.",
+          "proposedAlt": "Light micrograph of cutaneous squamous cell carcinoma in situ.",
+          "proposedCaption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; owner-supplied resized derivative, converted to WebP. Not equivalent to the original microscopy technique. Credit Mikael Häggström, MD.",
+          "scope": "Actual owner-supplied WebP bytes transferred as review candidate only; not active or independently accepted. No localPath, rightsEvidence, sha256 or reviewStatus publication gate changes."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-21-squamous-cell-carcinoma-candidate.webp",
+        "sha256": "fc933d8e9c06427077c1c09b99aad4ca406639d53c85ec7ff998d91854df3f76",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+        "licence": "cc0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_(original).jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source visual reviewed 2026-12-06: microscopy only, no identifiable people or brands. Author CC0 worldwide dedication; source specifically states absence of identifiable features in image and case information. Local derivative byte hash verified; source pixel comparison MAE 1.696, RMSE 3.027; source SHA-256 f06aa418205681ca6539368eb8fd9e576a99e8f0b17148bd7084c0cf2c1ce0ef; no EXIF/IPTC/XMP in candidate.",
+        "credit": "Mikael Häggström, MD",
+        "alt": "Light micrograph of cutaneous squamous cell carcinoma in situ",
+        "caption": "Representative light microscopy of cutaneous squamous cell carcinoma in situ; not evidence of treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "cc0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:26:59.000Z",
+        "signature": "Nv/QAOdyo7MpbMtEpeSiaasiUXOn++ycZ4qQjUTvJaPUKA6Fj5ERgnPBBPBUi88t01zHT7Lq1q3n+L7qvwL+DQ=="
+      }
+    },
+    {
+      "source": "https://www.pfizer.com/sites/default/files/investors/financial_reports/annual_reports/2015/assets/images/innovation/oncology/page-intro.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "Pfizer FAQ requires written permission for use of Pfizer materials; no asset-specific permission established.",
+      "policySource": "https://www.pfizer.com/contact/faqs",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "corporate-research",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Scientist_working_in_laboratory_(1).jpg",
+          "creator": "Diane A. Reid / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 3891",
+          "dimensions": "2038 × 1929",
+          "description": "Scientist adding samples to centrifuge; not Pfizer or NovaPharm staff. Verify subject rights.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Scientist_working_in_laboratory_(1).jpg",
+            "bytes": 243928,
+            "width": 1280,
+            "height": 1212,
+            "sha256": "c54cf0ecc254ccfebd3c89d9853181154ea2d68dbbbcc4fa54b638d6de588b75",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 213918,
+              "sha256": "cd098c84d11a5c9e11662930a6f8418cfdcef5a4ec456b170b4a55966b88df8c",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "ownerIntakeV72": {
+          "date": "2026-12-05",
+          "source": "https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no",
+          "credit": "Louis Reed / Unsplash",
+          "licence": "https://unsplash.com/license",
+          "sourceDate": "2018-07-21",
+          "originalSha256": "8fab84c7d6aa2ffe9ce65466cdfed47de8d1a1cb0207bc33dd9dffead0255015",
+          "deliverySha256": "632550d459cfb9fd7f22d2b6ef7ace23380b36e696a41a6a90682853a7926688",
+          "gitBlob": "111a158ba392194ed3a99c05d72cc611dd1f6219",
+          "bytes": 254978,
+          "width": 1920,
+          "height": 1280,
+          "scope": "Generic laboratory sample preparation only. No Pfizer or NovaPharm facility, ADC manufacturing, oncology-specific efficacy or endorsement claim. Source copyright licence checked; independent media and science acceptance pending. Physical repository transfer outstanding."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-22-v100-9979e5ed039f.webp",
+          "sha256": "9979e5ed039f048cd4f311e5dbd15045beb7deae0a4127ea35f01335bb98c4c0",
+          "gitBlob": "1cfb92393581157cf71d00448463eba7026c0579",
+          "bytes": 94170,
+          "width": 1920,
+          "height": 1440,
+          "source": "https://commons.wikimedia.org/wiki/File:Fluorescence_microscopy_of_the_oral_cancer_cells.jpg",
+          "credit": "Korinna",
+          "licenceEvidence": "CC BY 4.0; https://creativecommons.org/licenses/by/4.0/; Commons revision 1255443712. ",
+          "proposedAlt": "Fluorescence microscopy of oral cancer cells",
+          "proposedCaption": "Representative oral cancer cell fluorescence microscopy; not scanning electron microscopy or treatment efficacy.",
+          "originalSha1": "56fe0c2dc9f8250a9f21aecc3a7b12a8200f10f1",
+          "originalSha256": "c0eb663cac0d2e5d9d8ce0724763dd1c52e667379f1a92900d795fe0e9d1b9aa",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Fluorescence_microscopy_of_the_oral_cancer_cells.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1255443712,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-22-sample-preparation-candidate.webp",
+          "gitBlob": "111a158ba392194ed3a99c05d72cc611dd1f6219",
+          "sha256": "632550d459cfb9fd7f22d2b6ef7ace23380b36e696a41a6a90682853a7926688",
+          "bytes": 254978,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no",
+          "credit": "Louis Reed / Unsplash",
+          "licenceEvidence": "Unsplash commercial copyright licence; independent media and scientific acceptance pending.",
+          "proposedAlt": "Pipette dispensing liquid into a rack of sample tubes",
+          "proposedCaption": "Representative laboratory sample preparation. Photo: Louis Reed / Unsplash; resized and converted to WebP. Not a NovaPharm or Pfizer facility or oncology-specific process.",
+          "scope": "Review candidate only; not approved for publication."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-22-v100-9979e5ed039f.webp",
+        "sha256": "9979e5ed039f048cd4f311e5dbd15045beb7deae0a4127ea35f01335bb98c4c0",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Fluorescence_microscopy_of_the_oral_cancer_cells.jpg",
+        "licence": "cc-by-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Fluorescence_microscopy_of_the_oral_cancer_cells.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Fluorescence_microscopy_of_the_oral_cancer_cells.jpg\",\"sourceRevision\":1255443712,\"originalSha1\":\"56fe0c2dc9f8250a9f21aecc3a7b12a8200f10f1\",\"originalSha256\":\"c0eb663cac0d2e5d9d8ce0724763dd1c52e667379f1a92900d795fe0e9d1b9aa\",\"derivativeSha256\":\"9979e5ed039f048cd4f311e5dbd15045beb7deae0a4127ea35f01335bb98c4c0\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Korinna",
+        "alt": "Fluorescence microscopy of oral cancer cells",
+        "caption": "Representative oral cancer cell fluorescence microscopy; not scanning electron microscopy or treatment efficacy.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.840Z",
+        "signature": "qNsqYBueiTeS4+YDcqBao20EqUrsA74qdBZgZYUw4ce5Z8Iwj+xZTZ79oUl+c2SN+lGnqBAfDUk2rKlpRnF3AQ=="
+      }
+    },
+    {
+      "source": "https://www.rcsi.com/online/-/media/feature/course-online/course-online-details/pgdip-cancer-nursing.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "clinical-staff",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance",
+            "applicable privacy, subject or model-release evidence"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "copyrightReviewRoute": {
+          "source": "https://www.rcsi.com/dublin/library/researchers",
+          "finding": "Library provides copyright advice and support.",
+          "scope": "Possible rights research route only; no licence for selected course image and no contact initiated."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "PgDip Cancer Nursing.jpg",
+          "width": 435,
+          "height": 388,
+          "bytes": 161498,
+          "sha256": "4165c86a456936cf13599bdbc8f844d081f68fbda57e31292b257814f4c581bb",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-23.webp",
+            "width": 435,
+            "height": 388,
+            "bytes": 29684,
+            "sha256": "beb83272abb5b9d991f9e8177713659c269ec0ab00a99b2f7747cd69c2342277"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-23-v100-cedc170d20b6.webp",
+          "sha256": "cedc170d20b60fd8c77020c702bf2f968cf829eff766f793d3ca45bfefc5458c",
+          "gitBlob": "5d140e82f2b325e84477fde101731d54138417d7",
+          "bytes": 189522,
+          "width": 1277,
+          "height": 1920,
+          "source": "https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg",
+          "credit": "Diane A. Reid (Photographer)",
+          "licenceEvidence": "Public domain; https://creativecommons.org/publicdomain/mark/1.0/; Commons revision 1276490016. https://commons.wikimedia.org/w/index.php?title=File:Patient_room_with_hospital_bed.jpg&oldid=1276490016 (Diane A. Reid worldwide public-domain dedication and unconditional fallback grant; NCI 3860 unrestricted reuse)",
+          "proposedAlt": "Empty hospital bed in a patient room",
+          "proposedCaption": "Representative empty patient room at the NIH Clinical Research Center; no NovaPharm facility or clinical services claim.",
+          "originalSha1": "cbe14cce0e9fdf77b30d89e5c6cb424f9e4e152f",
+          "originalSha256": "972c1aa5284dbed1798ec8efb7e5bb207cd99e47688eddd53948c2bac6e0d132",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Patient_room_with_hospital_bed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 1276490016,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-23-v100-cedc170d20b6.webp",
+        "sha256": "cedc170d20b60fd8c77020c702bf2f968cf829eff766f793d3ca45bfefc5458c",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg\",\"sourceRevision\":1276490016,\"originalSha1\":\"cbe14cce0e9fdf77b30d89e5c6cb424f9e4e152f\",\"originalSha256\":\"972c1aa5284dbed1798ec8efb7e5bb207cd99e47688eddd53948c2bac6e0d132\",\"derivativeSha256\":\"cedc170d20b60fd8c77020c702bf2f968cf829eff766f793d3ca45bfefc5458c\",\"worldwideGrantEvidence\":\"https://commons.wikimedia.org/w/index.php?title=File:Patient_room_with_hospital_bed.jpg&oldid=1276490016 (Diane A. Reid worldwide public-domain dedication and unconditional fallback grant; NCI 3860 unrestricted reuse)\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Diane A. Reid (Photographer)",
+        "alt": "Empty hospital bed in a patient room",
+        "caption": "Representative empty patient room at the NIH Clinical Research Center; no NovaPharm facility or clinical services claim.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.844Z",
+        "signature": "I2zWy4h5Hu675ACza5a6u2XC2Aezb9garMtjVrJnm/SBTHASxfqILlJKsea7WwDsiA2ri50bvXJEKCA2ylCYAg=="
+      }
+    },
+    {
+      "source": "https://www.ups.com/assets/resources/webcontent/healthcare/images/cold-chain-storage-03-940x540.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "UK UPS terms restrict copying and distribution absent express authorization or appropriate third-party permission; no asset-specific exception established.",
+      "policySource": "https://www.ups.com/gb/en/support/shipping-support/legal-terms-conditions/website-terms-of-use",
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "industrial",
+          "disposition": "publisher-restriction-permission-or-replacement",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "ownerUploadV52": {
+          "date": "2026-12-05",
+          "filename": "cold-chain-storage-03-940x540.jpg",
+          "width": 959,
+          "height": 540,
+          "bytes": 89280,
+          "sha256": "c1bbdd1c39a774ffb85a547fae760a0586b831a5f9a12e48bce79c059543a954",
+          "integrity": "Pillow verify and full decode passed",
+          "match": "Registered original filename or media identifier and visual match; exact publisher byte identity unverified",
+          "ownerApproval": "Owner approved all 17 supplied photos for implementation and eligible production publication in chat on 2026-12-05.",
+          "stagingWebp": {
+            "filename": "slot-24.webp",
+            "width": 959,
+            "height": 540,
+            "bytes": 67696,
+            "sha256": "8ce24da7800672a810674d2d5a09b0db9f4dd453c912c2ead8c091936ee7298e"
+          },
+          "scope": "Local review bytes only; not transferred to repository or deployed. Existing rights assessment, independent review, scientific caption, subject/privacy and publication gates unchanged."
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-06",
+          "path": "assets/media/oncology/slot-24-v100-e6b1b58e1b01.webp",
+          "sha256": "e6b1b58e1b01c5291a0fb2cda7587de699381f7f1a348f3e8ad66f8fec6cd0ac",
+          "gitBlob": "78cf9228aba220ab399acffc34ef11a276823bba",
+          "bytes": 652462,
+          "width": 1920,
+          "height": 1294,
+          "source": "https://commons.wikimedia.org/wiki/File:Industrial_warehouse.jpg",
+          "credit": "Castle Hills AS",
+          "licenceEvidence": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/; Commons revision 951758504. ",
+          "proposedAlt": "Industrial warehouse",
+          "proposedCaption": "Representative storage setting; not verified cold-chain storage, GDP compliance or a NovaPharm facility.",
+          "originalSha1": "41fc04c122150cfaf68a52002af62c6e0fc99008",
+          "originalSha256": "95bb1ae28c42dfd36717669e709a94a42bca9f6687b425fb17759bf1998b522b",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Industrial_warehouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sourceRevision": 951758504,
+          "scope": "Reviewed owner editorial replacement; separate production acceptance required."
+        },
+        "supersededRepositoryBinaryCandidateV100": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-24-warehouse-storage-candidate.webp",
+          "gitBlob": "06efbd34b19b54d0542b7967a47d946f611449a1",
+          "sha256": "a86922591c2550a62ed7c3f4d6eb8b8e90ae48a049468fcef00f540ff5a00d3d",
+          "bytes": 159566,
+          "width": 1920,
+          "height": 1280,
+          "source": "https://unsplash.com/photos/a-warehouse-filled-with-lots-of-boxes-and-pallets-VnMbc9Szs-E",
+          "credit": "Arum Visuals / Unsplash",
+          "licenceEvidence": "Unsplash copyright licence; independent subject, media, scientific and publication acceptance pending.",
+          "proposedAlt": "Palletized cartons on industrial warehouse shelving",
+          "proposedCaption": "Representative industrial warehouse storage. No NovaPharm facility, GDP compliance or temperature-controlled storage claim.",
+          "scope": "Review candidate only; not approved for publication."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-24-v100-e6b1b58e1b01.webp",
+        "sha256": "e6b1b58e1b01c5291a0fb2cda7587de699381f7f1a348f3e8ad66f8fec6cd0ac",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Industrial_warehouse.jpg",
+        "licence": "cc-by-sa-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Industrial_warehouse.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "{\"schema\":\"oncology-v100-reviewed-replacement\",\"reviewer\":\"NovapharmHealthacre\",\"noIdentifiablePeople\":true,\"noUnresolvedThirdPartyRights\":true,\"editorialFitReviewed\":true,\"licenceReviewed\":true,\"source\":\"https://commons.wikimedia.org/wiki/File:Industrial_warehouse.jpg\",\"sourceRevision\":951758504,\"originalSha1\":\"41fc04c122150cfaf68a52002af62c6e0fc99008\",\"originalSha256\":\"95bb1ae28c42dfd36717669e709a94a42bca9f6687b425fb17759bf1998b522b\",\"derivativeSha256\":\"e6b1b58e1b01c5291a0fb2cda7587de699381f7f1a348f3e8ad66f8fec6cd0ac\",\"worldwideGrantEvidence\":\"\",\"notes\":\"Authenticated owner selected this exact source and derivative after reviewing the batch contact sheet and applicable licence, other rights, and editorial fit. No claim of independent scientific or production acceptance.\"}",
+        "credit": "Castle Hills AS",
+        "alt": "Industrial warehouse",
+        "caption": "Representative storage setting; not verified cold-chain storage, GDP compliance or a NovaPharm facility.",
+        "changes": "Resized, metadata removed and converted to WebP",
+        "derivativeLicence": "cc-by-sa-4.0",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T06:57:31.857Z",
+        "signature": "8kFV8cJbMoBoNtq8TSNUQ7DgiO367gcnC/fBTeMUAlJhJolkEwq44oLejE0tlJ09OlOCLSYKuBqmISkcHf7RBw=="
+      }
+    },
+    {
+      "source": "https://www.vol.at/2026/01/newsimage416514-1536x1024.jpg",
+      "localPath": null,
+      "sha256": null,
+      "rightsEvidence": null,
+      "reviewStatus": "pending",
+      "rightsAssessment": "third-party commercial-use and subject-release evidence required",
+      "policySource": null,
+      "candidateEvidence": {
+        "triage": {
+          "reviewDate": "2026-12-04",
+          "category": "editorial-science",
+          "disposition": "exact-asset-rights-unverified",
+          "requiredEvidence": [
+            "exact asset identity and local SHA-256",
+            "commercial publication and crop permission",
+            "independent media acceptance"
+          ],
+          "scope": "Preliminary triage only; no permission, independent acceptance or physical byte verification asserted."
+        },
+        "ownerAuthorization": {
+          "date": "2026-12-05",
+          "scope": "Owner authorized use, preparation, optimization, attribution and eligible publication of all 25 Oncology slots in chat. Owner authorization only; does not establish third-party rights, subject permissions, independent review or release approval.",
+          "status": "owner-authorized-not-independent-clearance"
+        },
+        "replacementCandidate": {
+          "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+          "creator": "Dr. Cecil Fox / NCI",
+          "reportedRights": "Worldwide public-domain dedication and fallback permission reported by Commons; NCI ID 2305",
+          "dimensions": "2693 × 1800",
+          "description": "Darkfield tissue culture microscopy at 500x; verify fit to original editorial-science slot and scientific caption.",
+          "evidenceLimit": "Owner-uploaded derivative bytes and SHA-256 verified; full-resolution source equivalence, subject/privacy rights where applicable, scientific/visual fit, local delivery and independent acceptance remain outstanding.",
+          "status": "candidate-only-not-approved",
+          "uploadedCandidateVerification": {
+            "date": "2026-12-05",
+            "filename": "Cancer_cells.jpg",
+            "bytes": 729754,
+            "width": 1920,
+            "height": 1283,
+            "sha256": "ade9afa29598a26b196e9d4ed4eafbc164c7c07ca2f164f3ad8072b52fdf87e5",
+            "format": "JPEG",
+            "integrity": "Pillow verify and load passed",
+            "sourceMatch": "Filename and visual content consistent with Commons candidate; resized derivative, not byte-identical to publisher original.",
+            "stagingWebp": {
+              "bytes": 846206,
+              "sha256": "f63d44e63bebc94995a9300403d395fe221c3a4e57cbd278a5e5ec260cc1a060",
+              "scope": "Prepared outside repository; metadata stripped; not deployed."
+            },
+            "scope": "Actual owner-uploaded bytes verified in chat sandbox. No repository binary transfer or independent acceptance asserted."
+          }
+        },
+        "repositoryBinaryCandidate": {
+          "date": "2026-12-05",
+          "path": "assets/media/oncology/slot-25-v94-source-verified.webp",
+          "gitBlob": "ae63659d38cfa562f08ae271f2e4e6d6d4b9f94d",
+          "sha256": "35eb82aa7890c9936ef2e53ed92eb4bdbb026d1f39b569e22a39ae07d66936c9",
+          "bytes": 509490,
+          "width": 1920,
+          "height": 1283,
+          "source": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+          "credit": "Dr. Cecil Fox / NCI (2305)",
+          "licenceEvidence": "Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request",
+          "proposedAlt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture",
+          "proposedCaption": "Representative darkfield microscopy of cancer cells in culture, original magnification 500×; not evidence of treatment efficacy.",
+          "scope": "Source-verified owner editorial candidate; separate production and scientific acceptance still required",
+          "sourceFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Cancer_cells.jpg",
+          "originalSha256": "93bdb0eb380f1bef5bf1eaf7eab20af31ec9781de34d46f2ccc1bb94b66c8c67"
+        },
+        "previousReviewBinary": {
+          "date": "2026-12-05",
+          "sourceCommit": "ccd83d7acf158d4cb5cf861675ee4204b6539a48",
+          "gitBlob": "883f3947d350de669b56ebac441b409129bb5f57",
+          "sha256": "f63d44e63bebc94995a9300403d395fe221c3a4e57cbd278a5e5ec260cc1a060",
+          "bytes": 846206,
+          "width": 1920,
+          "height": 1283,
+          "scope": "Byte-exact previous candidate retained in Git history; exceeds delivery ceiling; superseded by re-encoded WebP for independent image-quality acceptance."
+        }
+      },
+      "ownerMediaDecision": {
+        "localPath": "assets/media/oncology/slot-25-v94-source-verified.webp",
+        "sha256": "35eb82aa7890c9936ef2e53ed92eb4bdbb026d1f39b569e22a39ae07d66936c9",
+        "replacementSource": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+        "licence": "public-domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sourceEvidence": "https://commons.wikimedia.org/wiki/File:Cancer_cells.jpg",
+        "territory": "worldwide-including-uk",
+        "redistribution": "commercial-web-and-public-repository",
+        "otherRights": "no-identifiable-subjects-or-unresolved-third-party-rights",
+        "otherRightsEvidence": "Source page and image inspected 2026-12-06: microscopy without identifiable individuals or branding. Exact source SHA256 93bdb0eb380f1bef5bf1eaf7eab20af31ec9781de34d46f2ccc1bb94b66c8c67, derivative MAE 3.593, RMSE 5.317. Author worldwide public-domain dedication and fallback grant; NCI unrestricted reuse and credit request.",
+        "credit": "Dr. Cecil Fox / NCI (2305)",
+        "alt": "Darkfield contrast micrograph of human connective-tissue cancer cells in culture",
+        "caption": "Representative darkfield microscopy of cancer cells in culture, original magnification 500×; not evidence of treatment efficacy.",
+        "changes": "Resized and converted to WebP",
+        "derivativeLicence": "public-domain",
+        "owner": "NovapharmHealthacre",
+        "approvedAt": "2026-12-06T05:34:01.951Z",
+        "signature": "t3oYkDf6X8HiBEhmpufhjXQtlBvqHI4ggYFEPvHnUByEcBa7FBq4/Jw5nzFXO0LVb86XRrKuPaGGk4EMSh/HCg=="
+      }
+    }
+  ]
+}

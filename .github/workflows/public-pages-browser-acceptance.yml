@@ -32,7 +32,20 @@ on:
       - scripts/programme/validate-leadership-titles.mjs
       - scripts/test-owner-corrections.mjs
       - scripts/test-public-pages-browser.mjs
+      - scripts/test-nutraxin-category-layout-browser.mjs
+      - scripts/apply-corporate-product-discipline.mjs
+      - products/nutraxin/**
+      - scripts/activate-contact-intake.mjs
+      - scripts/managed-contact-layout.mjs
+      - scripts/test-managed-contact-layout-browser.mjs
       - scripts/test-intelligence-accessibility-browser.mjs
+      - scripts/test-intelligence-v7-browser.mjs
+      - scripts/promote-intelligence-v7.mjs
+      - scripts/verify-intelligence-v7-publication.mjs
+      - technology/v7/**
+      - assets/css/intelligence-v7.css
+      - assets/js/intelligence-v7*.js
+      - assets/media/intelligence-v7/**
       - assets/js/intelligence-workspace-*.js
       - scripts/test-public-sitemap-geometry.mjs
       - package.json
@@ -69,7 +82,20 @@ on:
       - scripts/programme/validate-leadership-titles.mjs
       - scripts/test-owner-corrections.mjs
       - scripts/test-public-pages-browser.mjs
+      - scripts/test-nutraxin-category-layout-browser.mjs
+      - scripts/apply-corporate-product-discipline.mjs
+      - products/nutraxin/**
+      - scripts/activate-contact-intake.mjs
+      - scripts/managed-contact-layout.mjs
+      - scripts/test-managed-contact-layout-browser.mjs
       - scripts/test-intelligence-accessibility-browser.mjs
+      - scripts/test-intelligence-v7-browser.mjs
+      - scripts/promote-intelligence-v7.mjs
+      - scripts/verify-intelligence-v7-publication.mjs
+      - technology/v7/**
+      - assets/css/intelligence-v7.css
+      - assets/js/intelligence-v7*.js
+      - assets/media/intelligence-v7/**
       - assets/js/intelligence-workspace-*.js
       - scripts/test-public-sitemap-geometry.mjs
       - package.json
@@ -78,6 +104,12 @@ on:
 
 permissions:
   contents: read
+
+# PR-only supersession prevents stale commits competing for runner slots.
+# Each main push and manual dispatch has a unique group: no cancellation there.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   rendered-public-estate:
@@ -114,11 +146,26 @@ jobs:
         run: |
           node scripts/ci/public-pages-static-server.mjs --bind 127.0.0.1 > /tmp/novapharm-public-server.log 2>&1 &
           echo $! > /tmp/novapharm-public-server.pid
+      - name: Verify rendered managed Contact (isolated local fixture, Chromium and WebKit)
+        env:
+          PUBLIC_PAGES_BASE_URL: http://127.0.0.1:4310
+          PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT: artifacts/public-pages-browser
+        run: node scripts/test-managed-contact-layout-browser.mjs
       - name: Audit every public sitemap route and commerce shell geometry
         env:
           PUBLIC_PAGES_BASE_URL: http://127.0.0.1:4310
           PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT: artifacts/public-pages-browser
         run: node scripts/test-public-sitemap-geometry.mjs
+      - name: Verify all 19 Nutraxin detail pages on Chromium and WebKit (desktop, tablet, mobile, print)
+        env:
+          PUBLIC_PAGES_BASE_URL: http://127.0.0.1:4310
+          PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT: artifacts/public-pages-browser
+        run: node scripts/test-nutraxin-product-layout-browser.mjs
+      - name: Verify all five Nutraxin category pages on Chromium and WebKit (screen and print)
+        env:
+          PUBLIC_PAGES_BASE_URL: http://127.0.0.1:4310
+          PUBLIC_PAGES_BROWSER_ARTIFACT_ROOT: artifacts/public-pages-browser
+        run: node scripts/test-nutraxin-category-layout-browser.mjs
       - name: Verify unboxed footer language picker on Chromium and WebKit at 320px, 390px and desktop
         env:
           PUBLIC_PAGES_BASE_URL: http://127.0.0.1:4310

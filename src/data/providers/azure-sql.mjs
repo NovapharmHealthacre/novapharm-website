@@ -42,11 +42,12 @@ function isRetryable(error) {
 }
 
 export class AzureSqlProvider {
-  constructor(environment = process.env) {
+  constructor(environment = process.env, { connectionOptions = null } = {}) {
     this.environment = environment;
     this.server = String(environment.AZURE_SQL_SERVER || "").trim();
     this.database = String(environment.AZURE_SQL_DATABASE || "").trim();
     this.connectionString = String(environment.AZURE_SQL_CONNECTION_STRING || "").trim();
+    this.connectionOptions = connectionOptions;
     this.pool = null;
     this.poolTokenExpiresAt = 0;
     this.driver = null;
@@ -55,11 +56,11 @@ export class AzureSqlProvider {
   }
 
   async initialize() {
-    if (!this.connectionString && (!this.server || !this.database)) {
+    if (!this.connectionOptions && !this.connectionString && (!this.server || !this.database)) {
       throw new Error("AZURE_SQL_SERVER and AZURE_SQL_DATABASE are required when DATABASE_PROVIDER=azure-sql.");
     }
     this.driver = (await import("mssql")).default;
-    if (!this.connectionString) {
+    if (!this.connectionOptions && !this.connectionString) {
       const { DefaultAzureCredential } = await import("@azure/identity");
       this.credential = new DefaultAzureCredential();
     }
@@ -69,6 +70,7 @@ export class AzureSqlProvider {
   }
 
   async #configuration() {
+    if (this.connectionOptions) return this.connectionOptions;
     if (this.connectionString) return this.connectionString;
     const token = await this.credential.getToken(sqlScope);
     if (!token?.token) throw new Error("Azure managed identity did not return an Azure SQL access token.");
@@ -97,7 +99,8 @@ export class AzureSqlProvider {
   }
 
   async #ensurePool({ force = false } = {}) {
-    const tokenNeedsRefresh = !this.connectionString && this.poolTokenExpiresAt - Date.now() < refreshWindowMs;
+    const tokenNeedsRefresh = !this.connectionOptions && !this.connectionString &&
+      this.poolTokenExpiresAt - Date.now() < refreshWindowMs;
     if (!force && this.pool?.connected && !tokenNeedsRefresh) return this.pool;
     if (this.pool) {
       try { await this.pool.close(); } catch { /* A failed pool is replaced below. */ }

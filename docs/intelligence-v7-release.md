@@ -1,0 +1,7 @@
+# Intelligence V7 release candidate
+
+Owner-approved V7 Final design, transferred from the final HTML master. Preview route: /technology/v7/. The existing /technology/ route and build contracts remain unchanged pending browser/security checks and canonical materialiser migration. Do not treat this as a production cutover.
+
+Exact embedded logos, celestial art and historical satellite maps are extracted into seven local assets. Map and trend demonstrations are synthetic, not actual pharmaceutical data; NASA Blue Marble attribution is retained. Live account entry and checkout destinations copied from the current canonical page. The existing live public research enhancement is reused with the original supported country codes. Other countries do not imply validated local publisher coverage; only international source links may be returned. Third-party reference photographs still require network access and license/provenance review before public promotion.
+
+Acceptance: run repository build, image inventory/provenance checks, browser tests of all 15 sections, real sign-in and Stripe link navigation without making a purchase, US/global research via approved endpoint, unsupported market behavior, keyboard/mobile scroll and map controls, security/CSP and cookie controls. Then migrate canonical template and generated page together, revise obsolete design-specific checks without weakening research, payment, or security checks, and verify the deployed page before promoting.

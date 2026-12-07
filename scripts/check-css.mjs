@@ -71,13 +71,18 @@ for (const file of files) {
     // Both governed Intelligence workspace stylesheets use the same approved
     // optical tightening (<0.08em) for Apple-style editorial headings.
     // Only these exact files are added; no global bypass or threshold change.
+    // Owner-approved V7 editorial design uses the same capped optical tracking.
+    "assets/css/intelligence-v7.css",
     "assets/css/intelligence-workspace-embedded.css",
     "assets/css/intelligence-workspace-product.css",
     "assets/css/markets-editorial.css",
     "assets/css/novapharm.bundle.css",
     "assets/css/oncology-editorial.css",
     "assets/css/oncology-hope-v2.css",
-    "assets/css/products-editorial.css"
+    "assets/css/our-story.css",
+    "assets/css/products-editorial.css",
+    // Retail editorial price typography uses the same capped optical tracking.
+    "assets/css/retail-expansion.css"
   ]);
   for (const match of source.matchAll(/\bletter-spacing\s*:\s*(-(?:\d+(?:\.\d+)?|\.\d+))([a-z%]*)/giu)) {
     const amount = Number(match[1]);

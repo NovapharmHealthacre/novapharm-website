@@ -59,6 +59,15 @@ if (navToggle && siteNav) {
 /* Desktop category navigation: ordinary anchor links remain the no-JS fallback. */
 const megaHeader = document.querySelector("[data-site-header]");
 if (megaHeader) {
+  // Upgrade existing static public shells without altering link behaviour.
+  const retailTrigger=megaHeader.querySelector('[data-mega-trigger="products"]');
+  const retailPanel=megaHeader.querySelector('[data-mega-panel="products"]');
+  if (retailTrigger && retailTrigger.textContent.trim()==="Products") retailTrigger.textContent="NovaBeauty";
+  if (retailPanel && !retailPanel.textContent.includes("Explore NovaBeauty")) {
+    const template=document.createElement("template");
+    template.innerHTML="<nav class=\"container npd-mega-inner\" aria-label=\"NovaBeauty and Healthcare category navigation\"><div class=\"npd-mega-column\"><p>Explore NovaBeauty</p><a href=\"/products/\" class=\"npd-mega-feature\">NovaBeauty and Healthcare</a><a href=\"/products/#nps-all-products\">Shop all products</a><a href=\"/products/nutraxin/collagen/\">Beauty</a><a href=\"/products/health-and-wellbeing/\">Health &amp; wellbeing</a><a href=\"/corporate-gifts/\">Gifts &amp; collections</a></div><div class=\"npd-mega-column\"><p>Discover our brands</p><a href=\"/products/nutraxin/\" class=\"npd-mega-feature\">Nutraxin</a><a href=\"/products/health-and-wellbeing/?brand=vitabiotics\">Vitabiotics</a><a href=\"/products/health-and-wellbeing/?brand=centrum\">Centrum</a><a href=\"/products/#nb-brands\">View all brands</a></div><div class=\"npd-mega-column\"><p>Professional &amp; customer care</p><a href=\"/products/esco/\" class=\"npd-mega-feature\">ESCO Anand</a><a href=\"/products/strategic-portfolio/\">Strategic portfolio</a><a href=\"/products/nutraxin/account/\">My account</a><a href=\"/products/track/\">Track your order</a><a href=\"/contact/\">Customer care</a><a href=\"/account-application/\">Business account</a></div></nav>";
+    retailPanel.replaceChildren(template.content.cloneNode(true));
+  }
   const triggers = [...megaHeader.querySelectorAll("[data-mega-trigger]")];
   const panels = [...megaHeader.querySelectorAll("[data-mega-panel]")];
   const desktop = window.matchMedia("(min-width: 1181px)");
@@ -87,18 +96,9 @@ if (megaHeader) {
   triggers.forEach((trigger) => {
     trigger.addEventListener("pointerenter", () => openMega(trigger));
     trigger.addEventListener("focus", () => openMega(trigger));
-    // A top-level category click opens its choices like a menu. Each panel
-    // contains the category overview link; without JS, the anchor still works.
-    // Never intercept browser/system modified-click shortcuts.
-    trigger.addEventListener("click", (event) => {
-      if (!desktop.matches || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      const panel = panels.find((candidate) => candidate.dataset.megaPanel === trigger.dataset.megaTrigger);
-      if (!panel) return;
-      event.preventDefault();
-      openMega(trigger);
-      panel.querySelector("a")?.focus({ preventScroll: true });
-    });
+    // Category labels are real overview links: hover/focus previews choices,
+    // while click, Enter, modified clicks and touch retain native navigation.
+    // ArrowDown is the explicit keyboard path into the mega-menu.
     trigger.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowDown" || !desktop.matches) return;
       event.preventDefault();

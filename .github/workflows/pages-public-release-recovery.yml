@@ -26,6 +26,10 @@ on:
       - scripts/check-links.mjs
       - scripts/stage-pages-artifact.mjs
       - scripts/stamp-public-release-provenance.mjs
+      - scripts/normalise-official-public-brand-metadata.mjs
+      - scripts/test-official-public-brand-metadata.mjs
+      - scripts/verify-public-brand-source-live.mjs
+      - scripts/test-public-brand-source-live.mjs
       - scripts/test-quantum-static-public-candidate.mjs
       - quantum-research/index.html
       - assets/css/quantum-research.css
@@ -72,13 +76,15 @@ jobs:
 
       - name: Build and validate the public artifact
         run: |
+          node --test scripts/test-official-public-brand-metadata.mjs
+          node --test scripts/test-public-brand-source-live.mjs
           npm run build:public-only
           npm run test:owner-corrections:public-only
           npm run validate:domain
           node scripts/stage-pages-artifact.mjs _site
           node scripts/check-links.mjs _site
-          grep -Fq 'Medicine. Where it needs to be' _site/index.html
-          grep -Fq 'class="npd-apple-hero nph-earth-hero"' _site/index.html
+          grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' _site/index.html
+          grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' _site/index.html
           grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' _site/index.html
           grep -Fq '>NovaPharm Intelligence</a>' _site/index.html
           test -s _site/assets/media/home/earth-reference-1400.jpg
@@ -143,7 +149,10 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Build corrected public output
-        run: npm run build:public-only
+        run: |
+          node --test scripts/test-official-public-brand-metadata.mjs
+          node --test scripts/test-public-brand-source-live.mjs
+          npm run build:public-only
 
       - name: Validate owner corrections and public release artifact
         run: |
@@ -151,8 +160,8 @@ jobs:
           npm run validate:domain
           node scripts/stage-pages-artifact.mjs _site
           node scripts/check-links.mjs _site
-          grep -Fq 'Medicine. Where it needs to be' _site/index.html
-          grep -Fq 'class="npd-apple-hero nph-earth-hero"' _site/index.html
+          grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' _site/index.html
+          grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' _site/index.html
           grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' _site/index.html
           grep -Fq '>NovaPharm Intelligence</a>' _site/index.html
           test -s _site/assets/media/home/earth-reference-1400.jpg
@@ -247,8 +256,8 @@ jobs:
             curl --fail --silent --show-error --location -H 'Cache-Control: no-cache, no-store, max-age=0' "${DEPLOYED_URL%/}/regulatory-services/?${cache_key}-${attempt}" > /tmp/deployed-regulatory.html || true
             curl --fail --silent --show-error --location -H 'Cache-Control: no-cache, no-store, max-age=0' "${DEPLOYED_URL%/}/portal/?${cache_key}-${attempt}" > /tmp/deployed-portal.html || true
             curl --fail --silent --show-error --location -H 'Cache-Control: no-cache, no-store, max-age=0' "${DEPLOYED_URL%/}/markets/?${cache_key}-${attempt}" > /tmp/deployed-markets.html || true
-            if grep -Fq 'Medicine. Where it needs to be' /tmp/deployed-home.html \
-              && grep -Fq 'class="npd-apple-hero nph-earth-hero"' /tmp/deployed-home.html \
+            if grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' /tmp/deployed-home.html \
+              && grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' /tmp/deployed-home.html \
               && grep -Fq -- '--apple-pharma-public-contract: 3' /tmp/deployed-bundle.css \
               && grep -Fq 'regulatory-dossier-control' /tmp/deployed-regulatory.html \
               && grep -Fq 'data-markets-design="apple-photographic-approved-20261111"' /tmp/deployed-markets.html \
@@ -282,8 +291,8 @@ jobs:
             search_status=$(curl --silent --output /dev/null --write-out '%{http_code}' --location "$LIVE_ORIGIN/search/?${cache_key}-${attempt}" || true)
             ai_status=$(curl --silent --output /dev/null --write-out '%{http_code}' --location "$LIVE_ORIGIN/technology/ai-governance/?${cache_key}-${attempt}" || true)
 
-            if grep -Fq 'Medicine. Where it needs to be' /tmp/live-home.html \
-              && grep -Fq 'class="npd-apple-hero nph-earth-hero"' /tmp/live-home.html \
+            if grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' /tmp/live-home.html \
+              && grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' /tmp/live-home.html \
               && grep -Fq -- '--apple-pharma-public-contract: 3' /tmp/live-bundle.css \
               && grep -Fq 'regulatory-dossier-control' /tmp/live-regulatory.html \
               && grep -Fq '/assets/media/modules/regulatory-dossier-control.jpg' /tmp/live-regulatory.html \
@@ -359,6 +368,9 @@ jobs:
           done
           echo "::error::Quantum research route missing, stale, indexable, or unsafe on the custom domain." >&2
           exit 1
+
+      - name: Verify exact SHA, official browser colours and retained Contact B2B form on six live routes
+        run: node scripts/verify-public-brand-source-live.mjs
 
       - name: Mark publication successful
         if: success()

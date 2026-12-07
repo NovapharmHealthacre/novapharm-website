@@ -8,6 +8,9 @@ on:
       - 'scripts/stage-pages-artifact.mjs'
       - 'scripts/finalize-public-rtl.mjs'
       - 'scripts/stamp-public-release-provenance.mjs'
+      - 'scripts/lib/stamp-pinned-public-html.mjs'
+      - '.github/workflows/pages-live-publish.yml'
+      - '.github/workflows/pages-public-release-recovery.yml'
       - 'docs/intelligence/quantum-research-program-v1.json'
       - '.github/workflows/quantum-static-public-candidate.yml'
   workflow_dispatch:

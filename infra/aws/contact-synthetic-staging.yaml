@@ -63,7 +63,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: novapharm-staging-contact-test
-      Runtime: nodejs22.x
+      Runtime: nodejs24.x
       Handler: index.handler
       Role: !GetAtt ExecutionRole.Arn
       MemorySize: 128
