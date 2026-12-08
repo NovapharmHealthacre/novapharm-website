@@ -39,7 +39,16 @@
         "hold": "Published online label approved under #1414. Exact image bytes match registered SHA-256. Independent offer evidence review and non-charging checkout acceptance remain.",
         "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Public-source recheck 2026-12-08: manufacturer and UK pharmacy agree on the supplement ingredient order, daily nutrient quantities, age range, directions and principal cautions; pharmacy corroborates exact GTIN 5021265251858 and PIP 4204822. NovaPharm public page lists matching core information but includes a shake-before-use instruction not present on the two online source pages; verify against the current supplied carton. Static product page explicitly states not available to order online. HMRC VFOOD1960 and VAT Notice 701/14 support standard-rated vitamin/mineral supplement treatment; this is evidence for review, not independent tax or offer signoff. Proposed gross 464 pence remains candidate only. No current supplier pack inspection or independent admission approval established.",
+        "sources": [
+          "https://www.vitabiotics.com/products/feroglobin-baby-drops",
+          "https://www.chemist.net/vitabiotics-feroglobin-natural-flavour-strawberry-4-24-months-baby-drops",
+          "https://novapharmhealthcare.com/products/health-and-wellbeing/5021265251858/",
+          "https://www.gov.uk/hmrc-internal-manuals/vat-food/vfood1960",
+          "https://www.gov.uk/guidance/food-products-and-vat-notice-70114"
+        ]
+      },
       "nextAction": "Review exact GBP 4.64 gross candidate, VAT, owner attestation and private intake; independent signoff; guarded create-only AWS admission then live quote."
     },
     {
