@@ -1,0 +1,163 @@
+name: Oncology V3 scoped publication
+run-name: Oncology V12 ${{ inputs.mode }} ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [prepare, publish]
+        required: true
+      expected_sha:
+        type: string
+        required: true
+      migration_pr:
+        type: string
+        required: true
+      prepared_run:
+        type: string
+        required: false
+      request_id:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pull-requests: read
+  issues: read
+  pages: read
+concurrency:
+  group: novapharm-pages-verified-aws-customer-publication-v3
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      MIGRATION_PR: ${{ inputs.migration_pr }}
+      PREPARED_RUN: ${{ inputs.prepared_run }}
+    steps:
+      - name: Set isolated release directory
+        run: echo "V12_DIR=$RUNNER_TEMP/oncology-v12" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Validate source and complete signed media
+        run: |
+          set -euo pipefail
+          node scripts/test-oncology-v3-source.mjs
+          node scripts/test-oncology-v3-scoped-release.mjs
+          node scripts/test-oncology-v3-integration.mjs
+          node scripts/render-oncology-v3-candidate.mjs --verify
+          node scripts/test-oncology-schema.mjs
+      - name: Stage verified deployed baseline and Oncology-only delta
+        run: node scripts/oncology-v3-scoped-release.mjs build "$V12_DIR"
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test exact production-shaped artifact
+        env:
+          V12_BROWSER_MODE: candidate
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4310 --bind 127.0.0.1 --directory "$V12_DIR/site" > "$RUNNER_TEMP/oncology-v12-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4310/oncology/ >/dev/null && break; sleep 1; done
+          V12_SCREENSHOTS="$V12_DIR/review/screenshots" node scripts/test-oncology-v3-scoped-browser.mjs
+          node scripts/oncology-v3-scoped-release.mjs verify-candidate "$V12_DIR"
+      - name: Require independent exact-artifact authorization
+        if: inputs.mode == 'publish'
+        run: node scripts/oncology-v3-scoped-release.mjs authorize "$V12_DIR"
+      - name: Record evidence only after successful candidate checks
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: oncology-v12-review
+          path: ${{ runner.temp }}/oncology-v12/review
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save nonpublishable exact candidate for independent review
+        if: inputs.mode == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: oncology-v12-candidate
+          path: ${{ runner.temp }}/oncology-v12/site
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+      - name: Verify bytes before guarded upload
+        if: inputs.mode == 'publish'
+        run: node scripts/oncology-v3-scoped-release.mjs verify-candidate "$V12_DIR"
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+        if: inputs.mode == 'publish'
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        if: inputs.mode == 'publish'
+        with:
+          path: ${{ runner.temp }}/oncology-v12/site
+  publish:
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre'
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pull-requests: read
+      issues: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.ship.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      MIGRATION_PR: ${{ inputs.migration_pr }}
+      PREPARED_RUN: ${{ inputs.prepared_run }}
+    steps:
+      - name: Set isolated release directory
+        run: echo "V12_DIR=$RUNNER_TEMP/oncology-v12" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Recheck exact owner authorization and forward-only deployment
+        run: |
+          set -euo pipefail
+          mkdir -p "$V12_DIR/review"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n oncology-v12-review -D "$V12_DIR/review"
+          node scripts/oncology-v3-scoped-release.mjs authorize "$V12_DIR"
+          node scripts/check-pages-monotonic-release.mjs
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type | grep -Fxq workflow
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .cname | grep -Fxq novapharmhealthcare.com
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .https_enforced | grep -Fxq true
+      - name: Publish independently accepted Oncology-only artifact
+        id: ship
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Verify exact live route and all delivery bytes
+        run: node scripts/oncology-v3-scoped-release.mjs live "$V12_DIR"
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Verify live browser interactions
+        env:
+          V12_BROWSER_MODE: live
+        run: |
+          V12_SCREENSHOTS="$V12_DIR/review/live-screenshots" node scripts/test-oncology-v3-scoped-browser.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: oncology-v12-live-evidence
+          path: ${{ runner.temp }}/oncology-v12/review
+          if-no-files-found: error
+          retention-days: 14

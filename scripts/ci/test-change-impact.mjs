@@ -4,7 +4,7 @@ import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { planImpact, changedPaths, fetchExactPRPaths, planGitHubEvent } from "./plan-change-impact.mjs";
+import { planImpact, changedPaths, fetchExactPRPaths, planGitHubEvent, registeredDependencyClosure } from "./plan-change-impact.mjs";
 import { REPO_ROOT, POLICY_FILE } from "./verify-unified-ci-contract.mjs";
 const policy = JSON.parse(readFileSync(join(REPO_ROOT, POLICY_FILE), "utf8"));
 
@@ -82,4 +82,27 @@ test("API errors, unstable heads, unavailable count, unknown paths fail closed",
   const invalid = event(3001);
   assert.equal((await planGitHubEvent(invalid, mockAPI(entries))).decision, "full-estate");
   assert.equal((await planGitHubEvent({ repository: { full_name: "other/repo" } }, mockAPI(entries))).decision, "full-estate");
+});
+
+
+test("registered scope overlap expands transitively without declaring execution eligibility", () => {
+  const domains = [
+    ["a", { sources: ["apps/one"], tests: [] }],
+    ["b", { sources: ["apps/one/sub", "apps/two"], tests: [] }],
+    ["c", { sources: ["apps/two/sub"], tests: [] }],
+    ["d", { sources: ["unrelated"], tests: [] }],
+  ];
+  assert.deepEqual(registeredDependencyClosure(["a"], domains).domains, ["a", "b", "c"]);
+  assert.deepEqual(registeredDependencyClosure(["d"], domains).domains, ["d"]);
+  assert.equal(planImpact(["apps/portal/components/wms-prototype-workspace-map.tsx"], policy).testsSkipped, 0);
+});
+
+test("duplicate entries and unknown file status cannot certify a narrow shadow diff", async () => {
+  const first = { filename: "apps/portal/index.tsx", status: "modified" };
+  for (const entries of [[first, first], [first, { filename: "apps/corporate/index.tsx", status: "unrecognised" }]]) {
+    const result = await planGitHubEvent(event(), mockAPI(entries));
+    assert.equal(result.decision, "full-estate");
+    assert.equal(result.testsSkipped, 0);
+    assert.ok(result.fallbackReasons.includes("diff-unavailable-or-head-changed"));
+  }
 });

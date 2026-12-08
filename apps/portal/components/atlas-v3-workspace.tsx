@@ -2,18 +2,25 @@
 
 import { CreditCard, FlaskConical, Package, Pill, ShieldCheck, Stethoscope, TrendingUp, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import sourceDirectory from "../../../docs/intelligence/country-101-client-catalog-20261118.json";
+import globalRegister from "../../../docs/intelligence/global-data-masterplan-20261202.json";
 import catalog from "../data/atlas-v3-catalog.json";
 import rawGeography from "../data/atlas-v3-geography.json";
 import { AtlasInstitution, AtlasPhotorealisticMap, atlasCities, atlasFacilities, type GeoLevel } from "./atlas-geographic-intelligence";
 import { AtlasGoogleMap } from "./atlas-google-map";
+import { GlobalDataCoverage } from "./global-data-coverage";
 
 type Ring = readonly (readonly [number, number])[];
 type Shape = readonly [string, string, readonly (readonly Ring[])[]];
 const geography = rawGeography as unknown as readonly Shape[];
 const countries = catalog.countries;
 const byId = new Map(countries.map((country) => [country.id, country]));
-const sourceByCode = new Map(sourceDirectory.countries.map((country) => [country.iso2, country]));
+const sourceByCode = new Map(globalRegister.markets.map(market => {
+  const nationalIds: readonly string[] = market.nationalSourceIds;
+  return [market.iso2, {
+    candidateSourceCount: nationalIds.length,
+    candidateSources: globalRegister.sources.filter(source => nationalIds.includes(source.id)).map(source => ({ candidateKey: source.id, provider: source.publisher })),
+  }] as const;
+}));
 const blue = "#2546D8";
 const panel = { border: "1px solid #dedcd5", borderRadius: 16, padding: 18, minWidth: 0 } as const;
 const caption = { color: "#565b66", fontSize: 12, letterSpacing: "0.04em" } as const;
@@ -166,6 +173,13 @@ export function AtlasV3Workspace() {
   const [facilityID, setFacilityID] = useState("uch");
   const [facilityType, setFacilityType] = useState("All");
   const [threeDApproved, setThreeDApproved] = useState(false);
+  function selectBasemap(value: string) {
+    // A new provider session must be explicitly authorized; do not reload paid imagery on navigation.
+    if (value !== basemap) {
+      setThreeDApproved(false);
+      setBasemap(value);
+    }
+  }
   const [objective, setObjective] = useState("Evaluate market opportunity");
   const decisionRef = useRef<HTMLElement>(null);
   const evidenceRef = useRef<HTMLElement>(null);
@@ -252,9 +266,11 @@ export function AtlasV3Workspace() {
       <p style={caption}>{layer.name} · {therapy}</p>
       {geoLevel !== "global" && <label style={{ display: "grid", gap: 6 }}>Regional directory ({cities.length} reference cities)<select value={city?.id ?? ""} onChange={(event) => setCityID(event.target.value)}>{!cities.length && <option value="">No regional directory records</option>}{cities.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}</select></label>}
       {geoLevel === "facility" && <><label style={{ display: "grid", gap: 6 }}>Institution type<select value={facilityType} onChange={(event) => setFacilityType(event.target.value)}>{["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map((item) => <option key={item}>{item}</option>)}</select></label><label style={{ display: "grid", gap: 6 }}>Institution<select value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>{!facilities.length && <option value="">No source-linked records</option>}{facilities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></>}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}><button type="button" aria-pressed={basemap === "reference"} onClick={() => setBasemap("reference")}>Reference map</button><button type="button" aria-pressed={basemap === "google"} onClick={() => setBasemap("google")}>Google Maps 2D</button><button type="button" aria-pressed={basemap === "3d"} onClick={() => setBasemap("3d")}>Photorealistic 3D</button></div>
-      {basemap === "3d" && <>{!threeDApproved ? <div style={panel}><h3>Explore the world in 3D</h3><p>3D map loads may incur Google Maps charges. Building imagery varies by location. Open only when needed.</p><button type="button" onClick={() => setThreeDApproved(true)}>Load 3D map</button></div> : <AtlasPhotorealisticMap focus={focus} points={geoPoints} level={geoLevel} onPoint={chooseGeoPoint} enabled={true} />}</>}
-      <div hidden={basemap !== "google"}><AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} /></div>
+      <fieldset aria-label="Geographical imagery provider" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(145px, 100%), 1fr))", gap: 8, margin: "12px 0", padding: 0, border: 0, minWidth: 0 }}>
+        {([{ id: "reference", title: "Reference map", detail: "Offline · Natural Earth" }, { id: "google", title: "Google Maps 2D", detail: "Road and satellite imagery" }, { id: "3d", title: "Photorealistic 3D", detail: "Terrain and buildings where available" }] as const).map((item) => <button key={item.id} type="button" aria-pressed={basemap === item.id} onClick={() => selectBasemap(item.id)} style={{ textAlign: "left", minHeight: 62 }}><strong>{item.title}</strong><small style={{ display: "block", marginTop: 4 }}>{item.detail}</small></button>)}
+      </fieldset>
+      {basemap === "3d" && <>{!threeDApproved ? <div style={panel}><h3>Explore the world in 3D</h3><p>Google Maps imagery requires an explicitly initiated provider session and may incur charges. Terrain and building coverage vary by location. Only public reference coordinates are used. No device location or private research data is sent.</p><button type="button" onClick={() => setThreeDApproved(true)}>Load 3D map</button></div> : <AtlasPhotorealisticMap focus={focus} points={geoPoints} level={geoLevel} onPoint={chooseGeoPoint} enabled={true} />}</>}
+      {basemap === "google" && <AtlasGoogleMap market={country} color={layer.color} kind={layer.kind} />}
       <div hidden={basemap !== "reference"}><AtlasMap selected={selected} compare={mode === "Compare" ? comparison : null} color={layer.color} kind={layer.kind} onSelect={setSelected} /></div>
       <p style={caption}>250 markets · 51 therapeutic filters · 8 layers · No location permission requested</p>
     </div>
@@ -305,5 +321,6 @@ export function AtlasV3Workspace() {
       </article>
     </div>
     <article style={{ ...panel, background: "#fff" }}><p style={caption}>MARKET UNIVERSE / COMPARATIVE INTELLIGENCE</p><h2>Market in context.</h2><p>Selected and comparison markets · click a market to investigate it. Comparable pharmaceutical observations are not yet available.</p><div style={{ overflowX: "auto" }}><table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}><thead><tr>{["Market", "Region", "Publisher candidates", "Analytical evidence"].map((item) => <th key={item} scope="col" style={{ padding: 8, borderBottom: "1px solid #dedcd5" }}>{item}</th>)}</tr></thead><tbody>{(mode === "Compare" && other && other.id !== country.id ? [country, other] : [country]).map((item) => <tr key={item.id}><td><button type="button" onClick={() => setSelected(item.id)}>{item.name}</button></td><td>{item.region}</td><td>{sourceByCode.get(item.iso2)?.candidateSourceCount ?? "Discovery required"}</td><td>Not available</td></tr>)}</tbody></table></div></article>
+    <GlobalDataCoverage iso2={country.iso2} />
   </section>;
 }

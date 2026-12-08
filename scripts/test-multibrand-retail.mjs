@@ -78,6 +78,8 @@ test("approved catalogue emits crawlable product content and never fabricates an
    const collection=get("products/health-and-wellbeing/index.html");
    assert(collection.includes('data-npr-collection-query'));
    assert(collection.includes('data-npr-collection-section'));
+   assert(collection.includes('data-npr-live-offer-status role="status"'));
+   assert(collection.includes('Products without a current price cannot be ordered online.'));
    assert(collection.includes('data-npr-retail-sku="NP-CP-4006381333931"'));
    assert(collection.includes('connective-collection-search.js'));
    assert(collection.includes('data-nps-collection-ui hidden'));

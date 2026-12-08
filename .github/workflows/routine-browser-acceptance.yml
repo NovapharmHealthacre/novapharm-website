@@ -1,0 +1,78 @@
+name: Routine browser and backend acceptance
+
+on:
+  # Routine PR acceptance: backend workflows only; full rendered acceptance is manual.
+  pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'docs/ci/**'
+      - '.github/ISSUE_TEMPLATE/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novapharm-routine-browser-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend-workflows:
+    name: Contact, account, upload and authentication workflows
+    runs-on: ubuntu-24.04
+    # The official image matches the exact package-lock Playwright version.
+    # It includes Chromium/WebKit and OS libraries, avoiding slow Ubuntu APT mirrors.
+    container:
+      image: mcr.microsoft.com/playwright@sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48
+      options: --shm-size=1gb
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      # The official Playwright container runs as root while actions/checkout
+      # mounts the repository from the GitHub runner. Trust this exact checkout,
+      # not every path, so release-provenance git rev-parse can fail closed.
+      - name: Trust checked-out workspace for Git provenance
+        run: |
+          test -n "$GITHUB_WORKSPACE"
+          test -d "$GITHUB_WORKSPACE/.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --verify HEAD
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install exact dependencies
+        run: npm ci --ignore-scripts --prefer-offline
+      # Fail closed unless the locked test runner and both preinstalled browsers match.
+      # Retain the pinned browser checks for all routine suites.
+      - name: Verify pinned Playwright image and bundled browsers
+        run: |
+          node -e "const fs=require('node:fs'); const p=require('playwright/package.json'); const b=require('playwright'); if(p.version!=='1.61.1') process.exit(1); for(const engine of [b.chromium,b.webkit]) { const file=engine.executablePath(); if(!fs.existsSync(file)) {console.error('Missing browser '+file); process.exit(1);} }"
+      - name: Build legacy rollback shell used only by the isolated workflow harness
+        run: npm run build
+      - name: Start synthetic non-production runtime
+        run: node scripts/start-browser-validation.mjs "$RUNNER_TEMP/novapharm-browser-backend"
+      - name: Run browser workflow integration tests
+        env:
+          VISUAL_BASE_URL: http://127.0.0.1:4178
+          VISUAL_CREDENTIALS_PATH: ${{ runner.temp }}/novapharm-browser-backend/credentials.json
+        run: npm run test:browser-workflows
+      - name: Remove synthetic runtime and credentials
+        if: always()
+        run: |
+          node scripts/stop-browser-validation.mjs "$RUNNER_TEMP/novapharm-browser-backend" || true
+          rm -rf "$RUNNER_TEMP/novapharm-browser-backend"
+          test ! -e "$RUNNER_TEMP/novapharm-browser-backend"
+
+  acceptance-gate:
+    name: Routine browser acceptance gate
+    if: always()
+    needs:
+      - backend-workflows
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Enforce routine backend suite
+        run: |
+          test "${{ needs.backend-workflows.result }}" = success
