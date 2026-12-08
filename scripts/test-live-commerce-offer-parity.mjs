@@ -5,6 +5,20 @@ const site="https://novapharmhealthcare.com", retail="https://7cs8kxkj5d.execute
 const source=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
 const approved=JSON.parse(readFileSync("config/retail/approved-nutraxin-reprice-release-20261127.json","utf8"));
 const expected=JSON.parse(readFileSync("config/retail/approved-connective-checkout-release-20261126.json","utf8")).approvedGtins;
+// Explicit, optional post-admission verification for a small reviewed cohort.
+ // The default full-release assertion is unchanged. Scoped runs never certify
+ // omitted products or make missing target offers pass.
+const scopedInput=process.env.PRIORITY_CONNECTIVE_EXPECTED??"";
+const scopedExpected=new Map();
+if(scopedInput){
+ for(const pair of scopedInput.split(",")){
+  const m=/^(\d{13}):([1-9]\d{0,7})$/.exec(pair);
+  assert.ok(m&&expected.includes(m[1])&&!scopedExpected.has(m[1]),"Invalid or duplicate scoped GTIN/price");
+  scopedExpected.set(m[1],Number(m[2]));
+ }
+ assert.ok(scopedExpected.size>=1&&scopedExpected.size<=25,"Scoped acceptance requires 1–25 exact approved GTINs");
+}
+const scopeMode=scopedExpected.size?"SCOPED_PRIORITY":"FULL_RELEASE";
 const allowed=new Map([[retail,new Set(["/readiness","/retail/offers"])],[esco,new Set(["/readiness"])]]);
 const rows=[],errors=[];
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -44,9 +58,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   await page.close();
   await nextRequest;
   const check=async(id,fn)=>{try{await fn();rows.push({browser:name,id,passed:true});}catch(e){rows.push({browser:name,id,passed:false,error:String(e).slice(0,240)});errors.push(name+":"+id);}};
-  await check("runtime",async()=>{assert.equal(data.readiness.checkout_ready,true);assert.equal(data.readiness.multibrand_supported,true);assert.equal(data.readiness.retail_price_revision,approved.revision);assert.equal(data.readiness.nutraxin_shipping_gross_minor,approved.deliveryGrossPence);const actual=data.offers.products.map(p=>p.gtin).sort();const missing=expected.filter(gtin=>!actual.includes(gtin));const unexpected=actual.filter(gtin=>!expected.includes(gtin));assert.deepEqual({missing,unexpected,count:actual.length},{missing:[],unexpected:[],count:expected.length},"Exact runtime offer manifest reconciliation");assert.deepEqual([...data.e.approved_catalogue_ids].sort(),["ESCO-CAT-0003","ESCO-CAT-0048"]);});
+  await check("runtime",async()=>{assert.equal(data.readiness.checkout_ready,true);assert.equal(data.readiness.multibrand_supported,true);assert.equal(data.readiness.retail_price_revision,approved.revision);assert.equal(data.readiness.nutraxin_shipping_gross_minor,approved.deliveryGrossPence);const actual=data.offers.products.map(p=>p.gtin).sort();const unexpected=actual.filter(gtin=>!expected.includes(gtin));assert.equal(new Set(actual).size,actual.length,"Duplicate runtime GTIN");if(scopedExpected.size){assert.deepEqual(unexpected,[],"Unexpected runtime GTIN");for(const [gtin,gross] of scopedExpected){const offer=data.offers.products.find(p=>p.gtin===gtin);assert.ok(offer,"Missing required priority offer: "+gtin);assert.equal(offer.grossMinor,gross,"Reviewed gross price mismatch: "+gtin);}}else{const missing=expected.filter(gtin=>!actual.includes(gtin));assert.deepEqual({missing,unexpected,count:actual.length},{missing:[],unexpected:[],count:expected.length},"Exact runtime offer manifest reconciliation");}assert.deepEqual([...data.e.approved_catalogue_ids].sort(),["ESCO-CAT-0003","ESCO-CAT-0048"]);});
   await check("nutraxin-catalogue",async()=>{assert.equal(data.catalogue.retail_price_revision,approved.revision);assert.equal(data.catalogue.products.length,19);for(const p of data.catalogue.products)assert.equal(p.retail_price_pence,approved.pricesGrossPence[p.sku],p.sku);});
-  const tasks=[...source.products.map(p=>({id:p.sku,path:"/products/nutraxin/"+p.slug+"/",gross:approved.pricesGrossPence[p.sku],host:".npd-product-copy"})),...data.offers.products.map(p=>({id:p.sku,path:"/products/health-and-wellbeing/"+p.gtin+"/",gross:p.grossMinor,host:'[data-npr-retail-sku="'+p.sku+'"]'}))];
+  const tasks=[...source.products.map(p=>({id:p.sku,path:"/products/nutraxin/"+p.slug+"/",gross:approved.pricesGrossPence[p.sku],host:".npd-product-copy"})),...data.offers.products.filter(p=>!scopedExpected.size||scopedExpected.has(p.gtin)).map(p=>({id:p.sku,path:"/products/health-and-wellbeing/"+p.gtin+"/",gross:p.grossMinor,host:'[data-npr-retail-sku="'+p.sku+'"]'}))];
   // Serial product navigation avoids queueing multiple offer requests behind the browser\'s nine-second abort deadline. Every page still uses live transport.
   let cursor=0;
   await Promise.all(Array.from({length:1},async()=>{const tab=await ctx.newPage();let trace=[];tab.on("response",res=>{const u=new URL(res.url());if(u.origin===retail&&u.pathname==="/retail/offers")trace.push({status:res.status()});});tab.on("requestfailed",req=>{const u=new URL(req.url());if(u.origin===retail&&u.pathname==="/retail/offers")trace.push({failure:req.failure()?.errorText||"unknown"});});try{while(cursor<tasks.length){const p=tasks[cursor++];trace=[];await check(p.id,async()=>{await nextRequest;await wait(4000);const response=await tab.goto(site+p.path,{waitUntil:"domcontentloaded",timeout:30000});assert.equal(response.status(),200);const host=tab.locator(p.host).first();const price=host.locator(".nx-store-price").first();await price.waitFor({state:"visible"});assert.ok((await price.innerText()).includes(gbp(p.gross)),"rendered price mismatch");const add=host.getByRole("button",{name:"Add to Bag",exact:true}).first();await add.waitFor({state:"visible"});assert.ok(await add.isEnabled(),"Add to Bag disabled");});const row=rows.find(r=>r.browser===name&&r.id===p.id);if(row)row.offerTransport=trace.slice(0,5);if(trace.some(t=>t.status===429)){await nextRequest;await wait(15000);}}}finally{await tab.close();}}));
@@ -55,6 +69,6 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  }catch(e){errors.push(name+":setup");rows.push({browser:name,id:"setup",passed:false,error:String(e).slice(0,240)});}
  finally{await ctx.close();await browser.close();}
 }
-mkdirSync("artifacts/commerce-parity",{recursive:true});writeFileSync("artifacts/commerce-parity/live.json",JSON.stringify({checkedAt:new Date().toISOString(),mode:"GET_ONLY_NO_PAYMENT_NO_CUSTOMER_DATA",passed:errors.length===0,rows},null,2));
-console.log(JSON.stringify({passed:errors.length===0,checks:rows.length,failures:rows.filter(r=>!r.passed)}));
+mkdirSync("artifacts/commerce-parity",{recursive:true});writeFileSync("artifacts/commerce-parity/live.json",JSON.stringify({checkedAt:new Date().toISOString(),mode:"GET_ONLY_NO_PAYMENT_NO_CUSTOMER_DATA",scopeMode,requiredPriorityGtins:[...scopedExpected.keys()],passed:errors.length===0,rows},null,2));
+console.log(JSON.stringify({scopeMode,passed:errors.length===0,checks:rows.length,failures:rows.filter(r=>!r.passed)}));
 if(errors.length)process.exitCode=1;
