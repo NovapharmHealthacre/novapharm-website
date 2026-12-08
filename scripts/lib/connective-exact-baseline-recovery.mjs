@@ -3,6 +3,7 @@
 // determines every byte. This module never grants publication authority.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {constants} from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -32,7 +33,7 @@ export function checkManifest(receipt,records,authorization,baseline,anchor=appr
 }
 export function exactBytes(record,bytes){assert.equal(bytes.length,record.bytes,'Size mismatch: '+record.path);assert.equal(hash(bytes),record.sha256,'Digest mismatch: '+record.path);return bytes;}
 function sourceBytes(root,r){
- const p=path.join(root,r.path);try{if(!fs.lstatSync(p).isFile())return null;const b=fs.readFileSync(p);return b.length===r.bytes&&hash(b)===r.sha256?b:null;}catch(e){if(e.code==='ENOENT'||e.code==='ENOTDIR')return null;throw e;}
+ const p=path.join(root,r.path);let fd;try{fd=fs.openSync(p,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const stat=fs.fstatSync(fd);if(!stat.isFile()||stat.size!==r.bytes)return null;const b=fs.readFileSync(fd);return b.length===r.bytes&&hash(b)===r.sha256?b:null;}catch(e){if(['ENOENT','ENOTDIR','ELOOP'].includes(e.code))return null;throw e;}finally{if(fd!==undefined)fs.closeSync(fd);}
 }
 async function download(r){
  const p=r.path.split('/').map(encodeURIComponent).join('/');
@@ -48,13 +49,20 @@ async function download(r){
  throw Error('Cannot recover exact bytes: '+r.path+' ('+failure.message+')');
 }
 export async function recoverExact(records,root,out,fetchBytes=download){
- fs.mkdirSync(out,{recursive:false});
+ fs.mkdirSync(out,{recursive:false,mode:0o700});
  let local=0,remote=0;
  for(let i=0;i<records.length;i+=6)await Promise.all(records.slice(i,i+6).map(async r=>{
   let bytes=sourceBytes(root,r);
   if(bytes===null&&r.bytes===0&&r.sha256===hash(Buffer.alloc(0)))bytes=Buffer.alloc(0);
   if(bytes!==null)local++;else {bytes=await fetchBytes(r);remote++;}
-  exactBytes(r,bytes);const target=path.join(out,r.path);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes,{flag:'wx'});
+  // Only content authenticated by the independently pinned full artifact manifest
+  // may enter the candidate. No network-supplied filename, mode or executable is used.
+  assert.ok(Buffer.isBuffer(bytes));
+  if(bytes.length!==r.bytes||hash(bytes)!==r.sha256)throw Error('Unverified recovery content: '+r.path);
+  const target=path.resolve(out,r.path);assert.ok(target.startsWith(path.resolve(out)+path.sep));
+  fs.mkdirSync(path.dirname(target),{recursive:true,mode:0o700});
+  const fd=fs.openSync(target,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
+  try{fs.writeFileSync(fd,bytes);}finally{fs.closeSync(fd);}
  }));
  console.log('Recovered '+records.length+' manifest-verified files ('+local+' exact local/empty, '+remote+' exact public bytes)');
 }
