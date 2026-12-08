@@ -16,12 +16,18 @@ const stamp = s => {
 };
 const keys = ["retailAuthority", "retailPrice", "vat", "stock", "fulfilment", "sellerDelivery", "ordering"];
 const fresh = new Set(["stock", "fulfilment", "sellerDelivery", "ordering"]);
+const LEGACY = "independent_release_v1", OWNER = "sole_owner_release_v1";
+const OWNER_PRINCIPAL = "NovapharmHealthacre";
 
 function compute(input, now) {
   const { scope, snapshot, intake, catalogue, root } = input;
   assert(seconds(now) && scope?.region === REGION && scope.table === TABLE &&
     /^\d{12}$/.test(scope.account ?? "") && /^[a-f0-9]{40}$/.test(scope.sourceHead ?? "") &&
     uuid(scope.requestId), "Invalid replacement scope");
+  const approvalPolicy = scope.approvalPolicy ?? LEGACY;
+  assert([LEGACY, OWNER].includes(approvalPolicy), "Unknown commercial release policy");
+  assert(approvalPolicy === OWNER ? scope.ownerPrincipal === OWNER_PRINCIPAL : scope.ownerPrincipal === undefined,
+    "Invalid owner principal for approval policy");
   assert(snapshot?.account === scope.account && snapshot.region === REGION && snapshot.table === TABLE,
     "Snapshot scope mismatch");
   const records = intake?.records;
@@ -57,6 +63,10 @@ function compute(input, now) {
     region: REGION, table: TABLE, sourceHead: scope.sourceHead, requestId: scope.requestId,
     capturedAt: snapshot.capturedAt, evidenceHash: hash(json(intake)),
     changes: changes.map(({sku,beforeHash,afterHash}) => ({sku,beforeHash,afterHash})) };
+  if (approvalPolicy === OWNER) {
+    binding.approvalPolicy = OWNER;
+    binding.ownerPrincipal = OWNER_PRINCIPAL;
+  }
   const validUntil = Math.min(...deadline);
   assert(validUntil > now, "Replacement evidence window expired");
   return { binding, changes, validUntil };
@@ -77,19 +87,28 @@ export function compileExpiredReplacement(input, trust, approval, now = Math.flo
   assert(approval?.bindingHash === bindingHash && seconds(approval.issuedAt) && seconds(approval.expiresAt) &&
     approval.issuedAt <= now && now - approval.issuedAt <= 1800 && approval.expiresAt > now &&
     approval.expiresAt <= approval.issuedAt + 1800, "Stale or mismatched approval");
+  // Mode is pinned by trusted deployment configuration, not selected by the intake alone.
+  const mode = binding.approvalPolicy ?? LEGACY;
+  assert((trust.approvalPolicy ?? LEGACY) === mode, "Trusted release policy mismatch");
+  assert(mode === OWNER ? trust.ownerPrincipal === binding.ownerPrincipal : trust.ownerPrincipal === undefined,
+    "Trusted owner principal mismatch");
+  const roles = ["supplierFulfilment", mode === OWNER ? "ownerRelease" : "independentRelease"];
+  if (mode === OWNER) assert(approval.independentReleaseSignature === undefined, "Mixed release approval roles");
+  else assert(approval.ownerReleaseSignature === undefined, "Mixed release approval roles");
   const signers = new Set();
-  for (const role of ["supplierFulfilment", "independentRelease"]) {
+  for (const role of roles) {
     const key = createPublicKey(trust[role + "PublicKey"]), sig = approval[role + "Signature"];
     assert(key.asymmetricKeyType === "ed25519", "Ed25519 required");
     signers.add(hash(key.export({ type: "spki", format: "der" })));
-    const message = json({ schema: "novapharm.expired-offer-approval.v1", role, bindingHash,
+    const message = json({ schema: mode === OWNER ? "novapharm.expired-offer-owner-approval.v1" : "novapharm.expired-offer-approval.v1", role, bindingHash,
       issuedAt: approval.issuedAt, expiresAt: approval.expiresAt });
     assert(typeof sig === "string" && /^[A-Za-z0-9+/]{86}==$/.test(sig) &&
-      verify(null, Buffer.from(message), key, Buffer.from(sig, "base64")), "Independent signature denied");
+      verify(null, Buffer.from(message), key, Buffer.from(sig, "base64")), "Trusted supplier or release signature denied");
   }
   assert(signers.size === 2, "Distinct trusted signers required");
   const validUntil = Math.min(evidenceUntil, approval.expiresAt);
   const audit = { ...binding, bindingHash, executionValidUntil: validUntil, signerFingerprints: [...signers].sort() };
+  if (mode === OWNER) audit.approvalRoles = roles;
   const createOnly = "attribute_not_exists(pk) AND attribute_not_exists(sk)";
   const TransactItems = changes.flatMap(change => [
     { Update: { TableName: TABLE, Key: { pk:{S:"RETAIL#APPROVED"}, sk:{S:change.sku} },

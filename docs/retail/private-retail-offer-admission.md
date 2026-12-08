@@ -15,7 +15,7 @@ This importer is the **payment-offer** release gate, not permission to publish a
      --catalogue src/content/approved-consumer-catalogue.json \
      --input /private/novapharm/offers.json
    \`\`\`
-4. After independent review of each evidence record and checkout acceptance, commit a batch **of at most 25 products** atomically using an authorised CloudShell/account:
+4. After documented review of each evidence record, internal commercial release approval and checkout acceptance, commit a batch **of at most 25 products** atomically using an authorised CloudShell/account:
    \`\`\`
    node scripts/prepare-connective-retail-offers.mjs --root . \
      --catalogue src/content/approved-consumer-catalogue.json \
@@ -58,3 +58,7 @@ node scripts/prepare-connective-retail-offers.mjs --root . \
 ```
 
 The join rejects duplicates, unmatched identities, conflicting reviewed prices and invalid VAT arithmetic. Gross pence is calculated only from the record's confirmed VAT evidence, including valid zero-rated exceptions. Price evidence, approved listing/label and image, delivery, eligibility and supply commitment still must pass the existing admission checks. No private workbook prices, source paths, or supplier costs are inserted into public HTML or static offer schema. The existing live retail offer endpoint remains the single authority for customer price and purchasing controls. No separate shopping bag is created.
+
+## Sole-owner commercial release policy (proposed, restricted scope)
+
+The company owner requested one internal commercial decision point on 8 December 2026. For this Connective consumer retail process only, the authorised sole owner (Vishal Chakravarty, repository principal `NovapharmHealthacre`) may perform the internal commercial review instead of a second internal employee, where no law, contract or separate regulated approval requires independent review. This is not independent third-party review. Record the actual reviewer, role, reference, date and exact intake digest. The owner may approve only evidence that is genuinely supported. An owner statement about a supplier call is recorded as owner-reported information, not as a supplier-authenticated document. Unverified pack, VAT, class, label, image rights, supplier fulfilment, or checkout evidence remains blocked. No changes to the importer, its evidence validation, protected release process, or any regulated or external approval are made by this documentation. The offline replacement compiler requires the explicitly trusted sole-owner policy and an authenticated supplier signature. Production execution still requires a separately approved executor and real acceptance evidence.
