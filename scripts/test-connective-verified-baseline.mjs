@@ -22,7 +22,7 @@ test('dynamic Oncology publish run accepted only with exact workflow provenance'
 });
 
 import {createHash} from 'node:crypto';
-import {approvedRecovery,checkManifest,exactBytes} from './lib/connective-exact-baseline-recovery.mjs';
+import {approvedRecovery,checkManifest,exactBytes,recoverExact} from './lib/connective-exact-baseline-recovery.mjs';
 test('review recovery is restricted to exact approved run and artifact',()=>{
  const b=approvedRecovery,run={...api()('actions/runs/123'),id:b.runId,head_sha:b.sourceSha};
  const base='https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/';
@@ -41,4 +41,22 @@ test('manifest digest, scope, path and byte validation fail closed',()=>{
  assert.throws(()=>checkManifest(receipt,[{...record,path:'../index.html'}],authorization,anchor,anchor));
  assert.throws(()=>checkManifest(receipt,records,{...authorization,digest:'wrong'},anchor,anchor));
  assert.equal(exactBytes(record,Buffer.from('a')).toString(),'a');assert.throws(()=>exactBytes(record,Buffer.from('b')));
+});
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+test('recovery rejects mismatched remote bytes and never follows a local symlink',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'connective-recovery-'));
+ try{
+  const root=path.join(dir,'source');fs.mkdirSync(root);
+  const record={path:'index.html',bytes:1,sha256:createHash('sha256').update('a').digest('hex')};
+  const local=path.join(root,'index.html');const outside=path.join(dir,'outside');fs.writeFileSync(outside,'a');fs.symlinkSync(outside,local);
+  const bad=path.join(dir,'bad');let remote=0;
+  await assert.rejects(recoverExact([record],root,bad,async()=>{remote++;return Buffer.from('b');}),/Unverified recovery content/);
+  assert.equal(remote,1);assert.equal(fs.existsSync(path.join(bad,'index.html')),false);
+  const good=path.join(dir,'good');await recoverExact([record],root,good,async()=>Buffer.from('a'));
+  assert.equal(fs.readFileSync(path.join(good,'index.html'),'utf8'),'a');
+  assert.equal(fs.readFileSync(outside,'utf8'),'a');
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
