@@ -16,7 +16,10 @@
   "regulatoryGuidance": [
     "https://www.gov.uk/guidance/regulating-medical-devices-in-the-uk",
     "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market",
-    "https://www.legislation.gov.uk/uksi/2012/1916/part/12/chapter/2"
+    "https://www.legislation.gov.uk/uksi/2012/1916/part/12/chapter/2",
+    "https://pard.mhra.gov.uk/manufacturer-search/",
+    "https://www.gov.uk/guidance/medical-devices-conformity-assessment-and-the-ukca-mark",
+    "https://www.legislation.gov.uk/uksi/2012/1916/part/12/chapter/2?view=plain"
   ],
   "records": [
     {
@@ -687,7 +690,14 @@
         "secondary": "https://www.vicks.co.uk/products/early-cold-treatments/vicks-first-defence-nasal-spray",
         "hold": "Vicks explicitly calls this a medical device; verify current UK CE/UKCA pathway, manufacturer or UKRP/device registration, unit label and permitted claims."
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Manufacturer expressly identifies First Defence as a medical device. Exact 15ml EAN is independently corroborated by Savers and UK retail listing. Legal device conformity, applicable MHRA registration and exact shipped pack still unverified; no consumer-non-medicinal reclassification or admission.",
+        "sources": [
+          "https://www.vicks.co.uk/products/early-cold-treatments/vicks-first-defence-nasal-spray",
+          "https://www.savers.co.uk/health-wellbeing/cold-flu-remedies/nasal-sprays-decongestants/vicks-first-defence-nasal-spray-15ml/p/205710",
+          "https://pharmacysaver.co.uk/collections/cough-cold-flu/products/vicks-first-defence-nasal-spray-bottle-15ml"
+        ]
+      },
       "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
     },
     {
@@ -750,7 +760,14 @@
         "secondary": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-natura-nasal-spray",
         "hold": "Manufacturer explicitly states medical device and osmotic action. Check CE/UKCA compliance, UK registration and exact packaging."
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Manufacturer explicitly classifies Sinex Natura as a medical device. UK retailer corroborates exact EAN and 20ml variant. Require matching conformity documentation, applicable registration, current label/IFU, supply chain role and separate approved device checkout route before activation.",
+        "sources": [
+          "https://www.vicks.co.uk/products/decongestants/vicks-sinex-natura-nasal-spray",
+          "https://www.stockmymedicine.co.uk/products/vicks-sinex-natura-nasal-spray-20ml",
+          "https://www.iwonderwhatsnext.co.uk/health-beauty/healthcare/vicks-sinex-natura-decongestant-nasal-spray-20ml/"
+        ]
+      },
       "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
     },
     {
