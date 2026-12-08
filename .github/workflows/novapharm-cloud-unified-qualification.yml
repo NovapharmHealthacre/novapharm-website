@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - name: Reconcile pinned application, NOVA and Atlas source locally on cloud runner
         run: bash scripts/ci/prepare-cloud-unified-candidate.sh
-      - uses: actions/setup-node@820762626026740c76f36085b0efc47a31fe5020
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
       - name: Install locked web dependencies
