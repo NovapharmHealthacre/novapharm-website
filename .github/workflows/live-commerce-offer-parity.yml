@@ -5,6 +5,12 @@ on:
       - scripts/test-live-commerce-offer-parity.mjs
       - .github/workflows/live-commerce-offer-parity.yml
   workflow_dispatch:
+    inputs:
+      priority_connective_expected:
+        description: 'Optional reviewed GTIN:gross-pence pairs, comma-separated (1–25); blank requires full release parity'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -27,6 +33,7 @@ jobs:
       - name: Verify exact-head live read-only parity
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PRIORITY_CONNECTIVE_EXPECTED: ${{ github.event_name == 'workflow_dispatch' && inputs.priority_connective_expected || '' }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
