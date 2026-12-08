@@ -79,3 +79,48 @@ test("duplicate, incomplete, stale or future evidence snapshots are refused", ()
     assert.throws(() => preflightExpiredOffers(args));
   }
 });
+
+
+import { generateKeyPairSync, sign } from "node:crypto";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { prepareExpiredReplacementReview, compileExpiredReplacement } from "./compile-expired-connective-replacement.mjs";
+
+test("expired replacement requires distinct signers, pins exact prior bytes and preserves history", () => {
+  const {args, prior, priorRow, record} = fixture();
+  const root = mkdtempSync(join(tmpdir(), "np-expired-test-"));
+  try {
+    const path = join(root,record.image.slice(1)), image = Buffer.from("RIFF1234WEBPfixture");
+    mkdirSync(dirname(path), {recursive:true}); writeFileSync(path,image);
+    record.imageSha256 = createHash("sha256").update(image).digest("hex");
+    Object.assign(prior, Object.fromEntries(["identityConfirmed","imageRightsConfirmed","ukRetailApproved",
+      "vatTreatmentVerified","fulfilmentVerified","sellerDeliveryCommitment","labelInformationVerified","orderingCapacityOnly"].map(k=>[k,true])), {stockVerified:false});
+    priorRow.offerJson.S = JSON.stringify(prior,null,2);
+    const now = args.now/1000;
+    const scope = {account:"123456789012",region:"eu-north-1",table:"novapharm-production-nutraxin-payment-ledger",
+      sourceHead:"a".repeat(40),requestId:"12345678-1234-4123-8123-123456789012"};
+    const input = {scope,snapshot:{...args.snapshot,account:scope.account,region:scope.region,table:scope.table},
+      intake:{records:[record]},catalogue:args.catalogue,root};
+    const review = prepareExpiredReplacementReview(input,now);
+    assert.equal(review.writeAuthorized,false);
+    const pairs = ["supplierFulfilment","independentRelease"].map(role=>[role,generateKeyPairSync("ed25519")]);
+    const trust = {...scope}, approval = {bindingHash:review.bindingHash,issuedAt:now-1,expiresAt:now+600};
+    for(const [role,k] of pairs){
+      trust[role+"PublicKey"]=k.publicKey.export({type:"spki",format:"pem"});
+      approval[role+"Signature"]=sign(null,Buffer.from(JSON.stringify({schema:"novapharm.expired-offer-approval.v1",
+        role,bindingHash:approval.bindingHash,issuedAt:approval.issuedAt,expiresAt:approval.expiresAt})),k.privateKey).toString("base64");
+    }
+    const tx = compileExpiredReplacement(input,trust,approval,now);
+    assert.equal(tx.executed,false); assert.equal(tx.productionAuthorized,false); assert.equal(tx.TransactItems.length,3);
+    assert.equal(tx.validUntil,now+240);
+    assert.equal(tx.TransactItems[0].Update.ExpressionAttributeValues[":before"].S,priorRow.offerJson.S);
+    assert.equal(tx.TransactItems[1].Put.Item.offerJson.S,priorRow.offerJson.S);
+    assert.equal(tx.TransactItems[2].Put.Item.pk.S,"WMS#EXPIRED-OFFER-REVIEW");
+    assert.throws(()=>compileExpiredReplacement(input,trust,{...approval,independentReleaseSignature:approval.supplierFulfilmentSignature},now));
+    assert.throws(()=>compileExpiredReplacement(input,trust,approval,now+240));
+    assert.throws(()=>compileExpiredReplacement({...input,intake:{records:[{...record,availableQuantity:5}]}},trust,approval,now));
+    assert.throws(()=>compileExpiredReplacement(input,{...trust,account:"000000000000"},approval,now));
+    assert.throws(()=>compileExpiredReplacement({...input,snapshot:{...input.snapshot,account:"000000000000"}},trust,approval,now));
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
