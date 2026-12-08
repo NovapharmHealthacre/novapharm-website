@@ -226,10 +226,12 @@
         "scripts/compile-expired-connective-replacement.mjs",
         "scripts/execute-expired-connective-replacement.mjs",
         "scripts/preflight-expired-connective-offers.mjs",
-        "scripts/prepare-connective-retail-offers.mjs"
+        "scripts/prepare-connective-retail-offers.mjs",
+        "scripts/validate-connective-authenticated-catalogue.mjs"
       ],
       "tests": [
         "scripts/test-ci-media-materialization-safety.mjs",
+        "scripts/test-connective-authenticated-catalogue.mjs",
         "scripts/test-esco-catalogue.mjs",
         "scripts/test-nutraxin-retail-store.mjs",
         "scripts/test-preflight-expired-connective-offers.mjs",
