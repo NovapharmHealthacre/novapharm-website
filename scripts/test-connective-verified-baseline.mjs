@@ -20,3 +20,25 @@ test('dynamic Oncology publish run accepted only with exact workflow provenance'
  const run=api()('actions/runs/123');assert.equal(trustedPublisher(run),true);
  for(const patch of [{name:'Oncology V12 prepare candidate'},{workflow_id:1},{path:'.github/workflows/untrusted.yml'},{actor:{login:'another-user'}},{repository:{full_name:'other/repo'}}])assert.equal(trustedPublisher({...run,...patch}),false);
 });
+
+import {createHash} from 'node:crypto';
+import {approvedRecovery,checkManifest,exactBytes} from './lib/connective-exact-baseline-recovery.mjs';
+test('review recovery is restricted to exact approved run and artifact',()=>{
+ const b=approvedRecovery,run={...api()('actions/runs/123'),id:b.runId,head_sha:b.sourceSha};
+ const base='https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/';
+ const fixture={'deployments?environment=github-pages&per_page=100':[{id:1,sha:b.sourceSha}],'deployments/1/statuses?per_page=100':[{id:2,state:'success',log_url:base+b.runId}],['actions/runs/'+b.runId]:run,['actions/runs/'+b.runId+'/artifacts?per_page=100']:{total_count:1,artifacts:[{id:b.reviewArtifactId,name:'oncology-v12-review',expired:false}]}};
+ assert.equal(selectBaseline(api(fixture)).reviewArtifactId,b.reviewArtifactId);
+ assert.throws(()=>selectBaseline(api({...fixture,['actions/runs/'+b.runId+'/artifacts?per_page=100']:{total_count:1,artifacts:[{id:999,name:'oncology-v12-review',expired:false}]}})));
+});
+test('manifest digest, scope, path and byte validation fail closed',()=>{
+ const h=x=>createHash('sha256').update(x).digest('hex');
+ const record={path:'index.html',bytes:1,sha256:h('a')};
+ const records=[record],anchor={runId:123,sourceSha:sha};
+ const unsigned={schema:'novapharm.oncology.scoped-exact-artifact.v12',sourceSha:sha,scope:['/oncology/'],artifactDigest:h(JSON.stringify(records))};
+ const receipt={...unsigned,digest:h(JSON.stringify(unsigned))};anchor.receiptDigest=receipt.digest;
+ const authorization={sourceSha:sha,digest:receipt.digest,scope:['/oncology/'],owner:'NovapharmHealthacre',ownerAcceptance:{mode:'sole-owner-corporate-editorial-acceptance',independentReviewPerformed:false}};
+ assert.deepEqual(checkManifest(receipt,records,authorization,anchor,anchor),records);
+ assert.throws(()=>checkManifest(receipt,[{...record,path:'../index.html'}],authorization,anchor,anchor));
+ assert.throws(()=>checkManifest(receipt,records,{...authorization,digest:'wrong'},anchor,anchor));
+ assert.equal(exactBytes(record,Buffer.from('a')).toString(),'a');assert.throws(()=>exactBytes(record,Buffer.from('b')));
+});
