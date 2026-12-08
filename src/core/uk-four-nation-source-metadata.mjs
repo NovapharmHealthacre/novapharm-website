@@ -62,6 +62,13 @@ export const UK_WALES_EXTENDED_PUBLISHER_PAGES = Object.freeze([
   Object.freeze({sourceId:"nwssp.english-dispensing",nation:"Wales",jurisdiction:"GB-WLS",kind:"publisher_page",expectedPeriodPrecision:null,url:"https://nwssp.nhs.wales/ourservices/primary-care-services/general-information/data-and-publications/dispensing-data-extracts2/english-dispensing-data-extract/",packageName:null}),
 ]);
 
+// Historical publisher package is separate from the current EPD source identity.
+export const UK_HISTORICAL_CKAN_SOURCES = Object.freeze([
+  Object.freeze({sourceId:"nhsbsa.epd-legacy",nation:"England",jurisdiction:"GB-ENG",kind:"ckan",expectedPeriodPrecision:"month",url:"https://opendata.nhsbsa.net/api/3/action/package_show?id=english-prescribing-data-epd",packageName:"english-prescribing-data-epd"}),
+  Object.freeze({sourceId:"nhsbsa.scmd-legacy",nation:"England",jurisdiction:"GB-ENG",kind:"ckan",expectedPeriodPrecision:"month",url:"https://opendata.nhsbsa.net/api/3/action/package_show?id=secondary-care-medicines-data",packageName:"secondary-care-medicines-data"}),
+  Object.freeze({sourceId:"nhsbsa.scmd-provisional",nation:"England",jurisdiction:"GB-ENG",kind:"ckan",expectedPeriodPrecision:"month",url:"https://opendata.nhsbsa.net/api/3/action/package_show?id=secondary-care-medicines-data-indicative-price",packageName:"secondary-care-medicines-data-indicative-price"}),
+]);
+
 const MAX_METADATA_BYTES = 2 * 1024 * 1024;
 const MAX_RESOURCES = 256;
 const resourceIdPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -96,10 +103,11 @@ function receiptBase(source, checkedAt) {
 export async function probeUkNationPublisherMetadata(sourceId, {
   fetchImplementation = fetch,
   now = () => new Date(),
+  includeInventory = false,
 } = {}) {
-  const source = [...FOUR_NATION_SOURCES, ...UK_MEDICINE_PRESENTATION_SOURCES, ...UK_WALES_EXTENDED_PUBLISHER_PAGES].find(entry => entry.sourceId === sourceId);
+  const source = [...FOUR_NATION_SOURCES, ...UK_MEDICINE_PRESENTATION_SOURCES, ...UK_WALES_EXTENDED_PUBLISHER_PAGES, ...UK_HISTORICAL_CKAN_SOURCES].find(entry => entry.sourceId === sourceId);
   if (!source) deny("unrecognised source");
-  if (typeof fetchImplementation !== "function" || typeof now !== "function") deny("invalid dependencies");
+  if (typeof includeInventory !== "boolean" || typeof fetchImplementation !== "function" || typeof now !== "function") deny("invalid dependencies");
   const date = now();
   if (!(date instanceof Date) || !Number.isFinite(date.valueOf())) deny("invalid observation time");
   const response = await boundedOfficialGet(source.url, fetchImplementation);
@@ -152,15 +160,25 @@ export async function probeUkNationPublisherMetadata(sourceId, {
     const title = String(resource.title ?? "");
     const period = parseReportingPeriod(name + " " + title);
     if (!period || period.precision !== source.expectedPeriodPrecision) return [];
-    return [{ id: resource.id, period: period.key, sortKey: period.sortKey }];
+    const fingerprint = createHash("sha256").update(JSON.stringify([
+      resource.id, name, title, format, resource.url ?? null, resource.zip_url ?? null,
+      resource.size ?? null, resource.sha256 ?? resource.hash ?? null,
+      resource.last_modified ?? null, resource.metadata_modified ?? null,
+      resource.schema ?? null
+    ])).digest("hex");
+    return [{ id: resource.id, period: period.key, sortKey: period.sortKey, fingerprint }];
   }).sort((a,b) => a.sortKey - b.sortKey || a.id.localeCompare(b.id));
   if (!found.length) deny("no correctly dated publisher resources");
+  if (includeInventory && new Set(found.map(x=>x.id.toLowerCase())).size !== found.length) deny("duplicate resource identity");
   return Object.freeze({
     ...receiptBase(source, date.toISOString()),
     metadataStatus: "official_ckan_metadata_validated",
     latestReportingPeriod: found.at(-1).period,
     latestResourceId: found.at(-1).id,
     datedResources: found.length,
+    ...(includeInventory ? { earliestReportingPeriod: found[0].period,
+      unclassifiedResourceCount: resources.length - found.length,
+      resourceInventory: Object.freeze(found.map(x=>Object.freeze({id:x.id.toLowerCase(),period:x.period,fingerprint:x.fingerprint}))) } : {}),
     publisherMetadataSha256: createHash("sha256").update(raw).digest("hex"),
     publisherRowsRead: 0,
   });
@@ -197,4 +215,48 @@ export async function probeFiveWelshPublicationPages(options = {}) {
         x.canPublish !== false || x.latestReportingPeriod !== null || x.publisherRowsRead !== 0))
     deny("Welsh page-only candidate invariant");
   return Object.freeze(results);
+}
+
+// Compare successful metadata receipts only. Absence is a review candidate, NOT
+// evidence of withdrawal. A failed request never becomes an empty snapshot.
+// Metadata fingerprints are not publisher file checksums or admission authority.
+export function planUkHistoricalReleaseDelta(previous, current) {
+  function validate(receipt) {
+    if (receipt?.contract !== "novapharm.uk.four-nation.publisher-metadata.v1" ||
+        receipt.metadataStatus !== "official_ckan_metadata_validated" ||
+        receipt.canPublish !== false || receipt.rawMedicineRowsRead !== 0 ||
+        !Array.isArray(receipt.resourceInventory) || !receipt.resourceInventory.length ||
+        receipt.resourceInventory.length > MAX_RESOURCES ||
+        receipt.datedResources !== receipt.resourceInventory.length) deny("invalid inventory receipt");
+    const source = [...FOUR_NATION_SOURCES,...UK_MEDICINE_PRESENTATION_SOURCES,...UK_HISTORICAL_CKAN_SOURCES].find(s=>s.sourceId===receipt.sourceId && s.kind==="ckan");
+    if (!source || receipt.jurisdiction !== source.jurisdiction) deny("unknown inventory source");
+    const map = new Map();
+    for(const row of receipt.resourceInventory) {
+      if(!row || typeof row.id!=="string" || !resourceIdPattern.test(row.id) ||
+        typeof row.fingerprint!=="string" || !/^[a-f0-9]{64}$/.test(row.fingerprint) ||
+        typeof row.period!=="string" || (source.expectedPeriodPrecision==="month"
+          ? !/^(?:19|20)\d{2}-(?:0[1-9]|1[0-2])$/.test(row.period)
+          : !/^(?:19|20)\d{2}-Q[1-4]$/.test(row.period))) deny("invalid inventory resource");
+      const id=row.id.toLowerCase();
+      if(map.has(id)) deny("duplicate inventory resource");
+      map.set(id,Object.freeze({id,period:row.period,fingerprint:row.fingerprint}));
+    }
+    return map;
+  }
+  const next=validate(current);
+  if(previous!==null && (previous?.sourceId!==current.sourceId || previous?.jurisdiction!==current.jurisdiction)) deny("inventory source mismatch");
+  const prior=previous===null?new Map():validate(previous);
+  if(previous!==null && (!Number.isFinite(Date.parse(previous.checkedAt)) ||
+     !Number.isFinite(Date.parse(current.checkedAt)) || Date.parse(current.checkedAt)<=Date.parse(previous.checkedAt))) deny("non-increasing inventory observation time");
+  const newResources=[], revisedResources=[], absentReview=[], unchanged=[];
+  for(const [id,row] of next) {
+    const old=prior.get(id);
+    if(!old) newResources.push(row);
+    else if(old.fingerprint!==row.fingerprint || old.period!==row.period) revisedResources.push(row);
+    else unchanged.push(row);
+  }
+  for(const [id,row] of prior) if(!next.has(id)) absentReview.push(row);
+  return Object.freeze({sourceId:current.sourceId, newResources:Object.freeze(newResources),
+    revisedResources:Object.freeze(revisedResources), absentReview:Object.freeze(absentReview),
+    unchanged:Object.freeze(unchanged), canIngest:false, canPublish:false, admittedMedicineRows:0});
 }

@@ -12,6 +12,8 @@ export const UK_HISTORY_SOURCES=Object.freeze([
  nhs("nhsbsa.scmd-final","finalised-secondary-care-medicines-data-scmd-with-indicative-price","2019-04"),
  nhs("nhsbsa.pca","prescription-cost-analysis-pca-monthly-data"),
  nhs("nhsbsa.pharmacy-activity","pharmacy-and-appliance-contractor-dispensing-data"),
+ nhs("nhsbsa.practice-dispensing","dispensing-practices-dispensing-data"),
+ nhs("nhsbsa.hospital-community","hospital-prescribing-dispensed-in-the-community"),
  ...[...FOUR_NATION_SOURCES,...UK_MEDICINE_PRESENTATION_SOURCES].filter(x=>x.kind==="ckan"&&x.sourceId!=="nhsbsa.epd").map(x=>Object.freeze({...x,startPeriod:null,endPeriod:null}))
 ]);
 const ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
