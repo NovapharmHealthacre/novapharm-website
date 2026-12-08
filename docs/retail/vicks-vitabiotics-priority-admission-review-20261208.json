@@ -142,7 +142,14 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Exact EAN 5021265223398 is corroborated by UK wholesaler Sian and another UK retailer as a dual pack of 28 tablets plus 28 capsules. Manufacturer confirms dual formula including fish oil and soya-derived vitamin E. Check current supplier pack count, both component declarations, allergens and mandatory label before release.",
+        "sources": [
+          "https://sianwholesale.com/vitabiotics-perfectil-skin-plus-tabs-caps-56s.html",
+          "https://www.iwonderwhatsnext.co.uk/health-beauty/vitamins-supplements/vitabiotics-perfectil-plus-skin-28-tablets-28-capsules/",
+          "https://www.vitabiotics.com/collections/all-vitabiotics-products/products/perfectil-skin-tablets"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
@@ -402,7 +409,13 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Exact EAN 5021265247318 and 30 tablets corroborated by Superdrug. Current manufacturer and exact-EAN retailer list differing vitamin C carriers (manufacturer includes tartaric acid) and carotenoid ingredient declarations (beta-carotene versus mixed carotenoids). Do not combine formula versions; confirm exact currently supplied UK pack. Soya and iron precautions remain relevant.",
+        "sources": [
+          "https://www.vitabiotics.com/products/wellteen-her",
+          "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-her-30-tablets/p/762271"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
