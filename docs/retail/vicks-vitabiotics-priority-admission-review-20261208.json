@@ -229,7 +229,14 @@
         "hold": "Soya-extract and allergy warnings must be transcribed correctly after checking the exact UK pack and final supplier version.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Manufacturer current formula lists chamomile, hops and soya isoflavones but no 5-hydroxytryptophan or chromium. Boots lists 5-hydroxytryptophan and chromium chloride plus differing coating. Debenhams product SKU M5021265243396 corroborates 30-tablet identity but not current full formula. Exact supplier pack version required; hold, do not combine formulas.",
+        "sources": [
+          "https://www.vitabiotics.com/products/menopace-night-tablets",
+          "https://www.boots.com/health-events/menopace-night-tablets-30-10102193",
+          "https://www.debenhams.com/product/vitabiotics-menopace-night-tablets-x-30_p-12984d82-0d79-4656-bfe2-c63494c86b3d"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
@@ -329,7 +336,14 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official Wellwoman Max tablet includes soya-derived vitamin E; exact capsule/other pack allergens need review.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Superdrug exact EAN corroborates 84 tablets/capsules. Manufacturer and UK Committee on Toxicity annex corroborate three-component daily format: one multinutrient tablet, one oil capsule, one calcium tablet. This is not a regulatory endorsement or pack approval; complete component label, warnings, allergens and exact supplier pack still require review.",
+        "sources": [
+          "https://www.superdrug.com/health/vitamins-supplements/womens-vitamins/vitabiotics-wellwoman-max-84-tablets-capsules/p/471316",
+          "https://www.vitabiotics.com/products/wellwoman-max-tablets-and-capsules",
+          "https://www.gov.uk/government/publications/20th-october-2026-committee-on-toxicity-meeting/annex-b-to-tox202637"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
@@ -435,7 +449,13 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "Superdrug exact EAN corroborates 30 tablets and label precautions. Official manufacturer product page corroborates product family; reconcile complete current ingredient list, nutrient declaration, allergen, exact supplier pack and image rights before approval.",
+        "sources": [
+          "https://www.superdrug.com/health/vitamins-supplements/childrens-vitamins/vitabiotics-wellteen-him-30-tablets/p/762274",
+          "https://www.vitabiotics.com/collections/multivitamins/products/wellteen-him"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
