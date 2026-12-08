@@ -8,7 +8,7 @@
 import { addSharedHealthStorefront } from './shared-health-storefront.mjs';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
-import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const root = process.cwd();
@@ -408,6 +408,43 @@ if (!existsSync(path(sourceFile))) {
       labelDetails+valupakDetails+manufacturerInformation+`</main>`;
     const schema={'@context':'https://schema.org','@type':'Product','@id':baseUrl+route+'#product',name:p.name,gtin13:p.ean,brand:{'@type':'Brand',name:p.brand},url:baseUrl+route};
     metadataPage(shell, route, `${p.name} | NovaPharm Healthcare`, `${p.brand} ${p.name}. ${p.pack}. Source-backed UK product reference.`,main,{script:'/assets/js/nutraxin-retail-store.js',schema});
+  }
+  // Distinct non-transactional guide. Do not use these amounts as live offers.
+  const guideFile='assets/data/connective-owner-price-guide.json';
+  const guideRoute=collectionRoute+'price-guide/';
+  const collectionPath=collectionRoute.slice(1)+'index.html';
+  const guidePage=guideRoute.slice(1)+'index.html';
+  const cleanCollection=read(collectionPath).replace(/<!-- npr-price-reference-start -->[\s\S]*?<!-- npr-price-reference-end -->/g,'');
+  write(collectionPath,cleanCollection);
+  // A repeated build must not retain a stale guide when the input is withdrawn.
+  if(existsSync(path(guidePage))){
+    assert(read(guidePage).includes('data-npr-indicative-price-reference'),'Unexpected existing price reference page');
+    rmSync(path(guidePage));
+  }
+  if(existsSync(path(guideFile))){
+    const guide=JSON.parse(read(guideFile));
+    const sourceById=new Map(products.map(p=>[p.ean,p]));
+    const guideSeen=new Set();
+    const entries=Array.isArray(guide.entries)?guide.entries:[];
+    const valid=guide.schema==='novapharm.connective.owner-price-guide.v1'&&guide.currency==='GBP'&&
+      guide.status==='OWNER_AUTHORISED_GUIDE_NOT_LIVE_PAYMENT_OFFER'&&entries.length>0&&
+      entries.every(r=>{
+        const p=sourceById.get(r?.gtin);
+        if(!p||p.classificationReview==='medicine_class_review'||guideSeen.has(r.gtin)||
+          !Number.isSafeInteger(r.guideGrossMinor)||r.guideGrossMinor<1||r.guideGrossMinor>100000000)return false;
+        guideSeen.add(r.gtin);return true;
+      });
+    if(valid){
+      const rows=entries.map(r=>({product:sourceById.get(r.gtin),minor:r.guideGrossMinor}))
+        .sort((a,b)=>a.product.brand.localeCompare(b.product.brand,'en-GB')||a.product.name.localeCompare(b.product.name,'en-GB'));
+      const table=rows.map(({product:p,minor})=>'<tr><td>'+escapeHtml(p.brand)+'</td><td><a href="'+collectionRoute+p.ean+'/">'+
+        escapeHtml(p.name)+'</a></td><td>'+escapeHtml(p.pack)+'</td><td>'+escapeHtml(p.ean)+'</td><td>£'+(minor/100).toFixed(2)+'</td></tr>').join('');
+      const main='<main id="main" class="npr-main" data-npr-indicative-price-reference><section class="npr-wrap npr-section"><p class="npr-kicker">NOVAPHARM / HEALTH &amp; WELLBEING</p>'+
+        '<h1>Indicative retail prices.</h1><p>Explore '+rows.length+' proposed UK retail prices including estimated VAT. These are guide amounts, not current checkout prices, stock confirmations or offers for sale. Final price, VAT and ordering availability must be confirmed through a current verified offer.</p>'+
+        '<p><a href="'+collectionRoute+'">Return to the collection</a></p><div class="npr-indicative-price-table" tabindex="0" role="region" aria-label="Indicative prices"><table><caption>Non-transactional GBP price reference</caption><thead><tr><th scope="col">Brand</th><th scope="col">Product</th><th scope="col">Pack</th><th scope="col">GTIN</th><th scope="col">Indicative GBP</th></tr></thead><tbody>'+table+'</tbody></table></div></section></main>';
+      metadataPage(shell,guideRoute,'Indicative retail price reference | NovaPharm Healthcare','Non-transactional guide to proposed UK retail prices. Not an offer for sale.',main);
+      write(collectionPath,cleanCollection.replace('</main>','<!-- npr-price-reference-start --><section class="npr-wrap npr-section"><h2>Indicative retail price reference</h2><p>Browse proposed prices separately from current purchasing availability.</p><a class="npr-card-action" href="'+guideRoute+'">View indicative prices</a></section><!-- npr-price-reference-end --></main>'));
+    }
   }
   let overview = read('products/index.html');
   overview = overview.replace(/<section\b[^>]*data-npr-source-collection[^>]*>[\s\S]*?<\/section>/gi, '');

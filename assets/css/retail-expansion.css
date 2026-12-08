@@ -72,3 +72,6 @@
 
 /* Brand-filtered collection hides unrelated navigation and promotional content. */
 .npr-main .npr-categories[hidden],.npr-main [data-npr-vicks-spotlight][hidden]{display:none!important}
+
+/* Non-transactional price reference, responsive without inline styles. */
+.npr-indicative-price-table{overflow-x:auto;max-width:100%;margin-block:1.5rem}.npr-indicative-price-table table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.npr-indicative-price-table th,.npr-indicative-price-table td{padding:.85rem .7rem;border-bottom:1px solid #dedcd5;vertical-align:top}.npr-indicative-price-table th:last-child,.npr-indicative-price-table td:last-child{text-align:right;white-space:nowrap}.npr-indicative-price-table caption{text-align:left;padding-block:.7rem}.npr-indicative-price-table a{text-decoration:underline;text-underline-offset:.2em}
