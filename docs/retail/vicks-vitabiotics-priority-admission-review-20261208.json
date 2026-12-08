@@ -125,7 +125,14 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official tablets disclose crustacean-derived glucosamine, fish-derived chondroitin, and soya-derived vitamin E. Keep all allergen warnings when completing exact UK product listing.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "2026-12-08 public-source check: exact GTIN and 84-unit triple pack corroborated by Navera and Pestle & Mortar Pharmacy. Current manufacturer and Navera list calcium carbonate and copper chlorophyllin in glucosamine/chondroitin tablet coating, whereas Pestle & Mortar's exact-GTIN listing declares titanium dioxide and additional nutrient carriers. Supplier pack version must be confirmed. Manufacturer identifies crustacean, fish and soya ingredients and cautions for anticoagulant use and diabetes. Do not combine versions or clear label hold.",
+        "sources": [
+          "https://www.vitabiotics.com/collections/glucosamine-chondroitin-tablets-supplements/products/jointace-max-tablets-and-capsules",
+          "https://navera.co.uk/products/vitabiotics-jointace-max-84-capsules",
+          "https://pestlemortarpharmacy.co.uk/vitabiotics-jointace-max-84/"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
@@ -538,7 +545,14 @@
         "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack includes soya-derived phospholipids, fish oil capsule and anticoagulant warnings for omega-3/ginkgo. Full directions and warning text required.",
         "stagedEvidence": null
       },
-      "newSourceFinding": null,
+      "newSourceFinding": {
+        "finding": "2026-12-08 public-source check: Navera identifies exact GTIN and 56-unit pack; its detailed tablet and capsule ingredient declarations match the current manufacturer page in substance. Manufacturer and LloydsPharmacy corroborate a tablet plus omega-3 capsule daily. Navera's vegan metadata contradicts its own fish oil and bovine gelatin ingredient declarations. Do not reproduce that claim; ensure fish and soya allergens, anticoagulant and iron precautions, full UK supplied label and image permissions are reviewed. Candidate for exact-pack review, not payment admission.",
+        "sources": [
+          "https://www.vitabiotics.com/products/neuromind-plus",
+          "https://navera.co.uk/products/vitabiotics-neuromind-plus-56-tablets",
+          "https://lloydspharmacy.com/collections/memory-supplements/products/vitabiotics-neuromind-plus-56-tablets-capsules"
+        ]
+      },
       "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
     },
     {
