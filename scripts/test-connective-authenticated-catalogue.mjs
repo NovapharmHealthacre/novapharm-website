@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {generateKeyPairSync,sign,createHash} from "node:crypto";
+import {assessAuthenticatedCatalogue,assessOwnerRelease} from "./validate-connective-authenticated-catalogue.mjs";
+const now=1796724000,sha=b=>createHash("sha256").update(b).digest("hex");
+function fixture(method="B"){
+  const keys=Object.fromEntries(["feed","platform","owner"].map(k=>[k,generateKeyPairSync("ed25519")]));
+  const pub=k=>keys[k].publicKey.export({type:"spki",format:"pem"});
+  const signed=(k,b)=>sign(null,b,keys[k].privateKey).toString("base64");
+  const trust={agreementId:"NPH-CP-MSA-2026-001",agreementVersion:"1.1",agreementExecutionVerified:true,supplierAuthorityVerified:true,
+    agreementVerificationReference:"synthetic-only",revocationCheckedAt:now-10,revokedBatchIds:[],revokedCredentialIds:[],
+    supplierIssuer:"fixture-supplier",feedCredentialId:"feed1",feedPublicKey:pub("feed"),platformVerifierCredentialId:"platform1",
+    platformProvider:"fixture-platform",supplierCorporateEmail:"fixture@example.invalid",platformVerifierPublicKey:pub("platform"),
+    ownerPrincipal:"NovapharmHealthacre",ownerAuthorityVerified:true,ownerAuthorityReference:"synthetic-only",ownerReleasePublicKey:pub("owner")};
+  const r={rowId:"row1",supplierSku:"supplier1",gtin:"5021265251858",brand:"Fixture",name:"Fixture product",pack:"30ml",unit:"bottle",
+    wholesaleMinor:300,currency:"GBP",vatBasisPoints:2000,moq:1,chargesMinor:0,availability:"available_to_promise",confirmedUnits:30,
+    dispatchBusinessDays:3,fulfilmentRoute:"novapharm",territory:"UK",channels:["novapharm_owned_retail"],restrictions:[],
+    complianceReference:"fixture",rightsReference:"fixture",issuedAt:now-20,expiresAt:now+1000,revoked:false,supersedes:null,productClass:"food_supplement"};
+  const batch={schema:"novapharm.connective.supplier-catalogue.v1",agreementId:trust.agreementId,issuer:trust.supplierIssuer,batchId:"batch1",
+    catalogueVersion:"v1",issuedAt:now-20,expiresAt:now+1000,updateMode:"partial",rows:[r]};
+  const approvedCatalogue=[{ean:r.gtin,brand:r.brand,name:r.name,pack:r.pack,productClass:r.productClass,identityConfirmed:true,imageRightsConfirmed:true,publicListingApproved:true}];
+  function build(){
+    const payload=Buffer.from(JSON.stringify(batch));
+    let authentication={method,payloadSha256:sha(payload),issuer:trust.supplierIssuer,credentialId:method==="A"?"platform1":"feed1"};
+    if(method==="A"){
+      Object.assign(authentication,{provider:trust.platformProvider,signerEmail:trust.supplierCorporateEmail,envelopeId:"fixture-envelope",
+        auditSha256:"a".repeat(64),verifiedAt:now-10,completed:true,signerAuthorityVerified:true,contentBindingVerified:true,revocationChecked:true});
+      authentication.signature=signed("platform",Buffer.from(JSON.stringify({schema:"novapharm.connective.platform-verification.v1",receipt:authentication})));
+    }else authentication.signature=signed("feed",payload);
+    return {payload,authentication,trust,approvedCatalogue,now};
+  }
+  function owner(report){
+    const decision={ownerPrincipal:trust.ownerPrincipal,payloadSha256:report.payloadSha256,batchId:report.batchId,
+      scope:"internal_commercial_review_only",issuedAt:now-1,expiresAt:now+300,rows:report.rows.map(({rowId,rowSha256})=>({rowId,rowSha256}))};
+    return {...decision,signature:signed("owner",Buffer.from(JSON.stringify({schema:"novapharm.connective.owner-batch-review.v1",decision})))};
+  }
+  return {build,batch,trust,approvedCatalogue,owner};
+}
+test("both authenticated catalogue methods bind exact bytes; separate owner review never authorizes production",()=>{
+  for(const method of ["A","B"]){
+    const f=fixture(method),input=f.build(),report=assessAuthenticatedCatalogue(input);
+    assert.equal(report.candidates,1);assert.equal(report.productionAuthorized,false);
+    const owner=f.owner(report);assert.equal(assessOwnerRelease(input,owner,now).ownerReviewCount,1);
+    assert.throws(()=>assessOwnerRelease(input,{...owner,payloadSha256:"0".repeat(64)},now));
+    assert.throws(()=>assessAuthenticatedCatalogue({...input,payload:Buffer.concat([input.payload,Buffer.from(" ")])}));
+    assert.throws(()=>assessAuthenticatedCatalogue({...input,authentication:{...input.authentication,signature:""}}));
+    assert.throws(()=>assessAuthenticatedCatalogue({...input,trust:{...input.trust,revokedBatchIds:["batch1"]}}));
+    assert.throws(()=>assessAuthenticatedCatalogue({...input,trust:{...input.trust,agreementExecutionVerified:false}}));
+    assert.throws(()=>assessAuthenticatedCatalogue({...input,trust:{...input.trust,revocationCheckedAt:now-3601}}));
+    assert.throws(()=>assessOwnerRelease({...input,trust:{...input.trust,ownerReleasePublicKey:method==="A"?input.trust.platformVerifierPublicKey:input.trust.feedPublicKey}},owner,now));
+  }
+});
+test("row failures stay held, duplicate identity and missing authentication fail closed; omissions never renew",()=>{
+  const f=fixture();
+  f.batch.rows.push({...f.batch.rows[0],rowId:"row2",supplierSku:"supplier2",gtin:"1234567890123",confirmedUnits:0,productClass:"medicine"});
+  let input=f.build(),report=assessAuthenticatedCatalogue(input);
+  assert.equal(report.requested,2);assert.equal(report.candidates,1);assert.equal(report.rows[1].status,"held");
+  assert.throws(()=>assessOwnerRelease(input,f.owner(report),now));
+  f.batch.updateMode="full";assert.equal(assessAuthenticatedCatalogue(f.build()).requiresFullReconciliation,true);
+  f.batch.rows[1].gtin=f.batch.rows[0].gtin;assert.throws(()=>assessAuthenticatedCatalogue(f.build()));
+});
+test("entire catalogue is not constrained by brand or previous priority scope",()=>{
+  const f=fixture(),row=f.batch.rows[0],p=f.approvedCatalogue[0];
+  f.batch.rows=Array.from({length:395},(_,i)=>({...row,rowId:"r"+i,supplierSku:"s"+i,gtin:String(1000000000000+i),brand:"Brand "+i}));
+  f.approvedCatalogue.splice(0,1,...f.batch.rows.map(r=>({...p,ean:r.gtin,brand:r.brand})));
+  const input=f.build(),report=assessAuthenticatedCatalogue(input);
+  assert.equal(report.candidates,395);assert.equal(assessOwnerRelease(input,f.owner(report),now).ownerReviewCount,395);
+});
