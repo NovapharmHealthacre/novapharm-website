@@ -10,7 +10,12 @@ import {verifyOriginalHtml} from './lib/original-v10-v13-production-contract.mjs
 const repo='NovapharmHealthacre/novapharm-website';
 const origin='https://novapharmhealthcare.com';
 const sha40=/^[a-f0-9]{40}$/;
-const publishers=new Set(['Publish verified AWS-backed contact form','Oncology V3 scoped publication']);
+export function trustedPublisher(run){
+ if(run.repository?.full_name!==repo)return false;
+ if(run.workflow_id===410325381&&run.path==='.github/workflows/publish-aws-contact-production.yml')return run.name==='Publish verified AWS-backed contact form';
+ if(run.workflow_id===442964978&&run.path==='.github/workflows/oncology-v3-scoped-publication.yml')return run.event==='workflow_dispatch'&&run.actor?.login==='NovapharmHealthacre'&&(/^Oncology V12 publish [A-Za-z0-9._-]+$/.test(run.name)||run.name==='Oncology V3 scoped publication');
+ return false;
+}
 const critical=['index.html','technology/index.html','oncology/index.html','contact/index.html','account-application/index.html','products/index.html','products/health-and-wellbeing/index.html','products/marketplace/index.html','products/nutraxin/bag/index.html','portal/index.html','legal/privacy/index.html','shopping/nutraxin-uk.tsv','assets/js/nutraxin-retail-store.js'];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',timeout:15000}).trim();
@@ -32,11 +37,11 @@ export function selectBaseline(api){
   const run=api('actions/runs/'+runId);
   assert.equal(run.id,runId);assert.equal(run.head_sha,d.sha);assert.equal(run.head_branch,'main');
   assert.equal(run.status,'completed');assert.equal(run.conclusion,'success');
-  assert.ok(publishers.has(run.name),'Unrecognised deployment publisher');
+  assert.ok(trustedPublisher(run),'Unrecognised deployment publisher for run '+runId);
   const artifacts=api('actions/runs/'+runId+'/artifacts?per_page=100');
   assert.ok(artifacts.total_count<100,'Incomplete artifact listing');
   const exact=artifacts.artifacts.filter(a=>a.name==='github-pages'&&a.expired===false);
-  assert.equal(exact.length,1,'Exact latest deployed artifact unavailable or expired; no older substitute');
+  assert.equal(exact.length,1,'Exact latest deployed artifact unavailable or expired for run '+runId+'; no older substitute');
   return {deploymentId:d.id,statusId:id(ok.id),sourceSha:d.sha,runId,artifactId:id(exact[0].id)};
  }
  throw Error('No successful Pages deployment');
