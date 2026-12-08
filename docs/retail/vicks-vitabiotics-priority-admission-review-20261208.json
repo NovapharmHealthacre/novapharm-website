@@ -1,0 +1,778 @@
+{
+  "schema": "novapharm.priority-retail-admission-review.v1",
+  "status": "EVIDENCE_ONLY_NOT_PRODUCTION_AUTHORITY",
+  "observedAt": "2026-12-08T05:33:55.297679+00:00",
+  "sourceHead": "ab1fc14a3c77e5e3971cc05dc47dcaba4a558cf9",
+  "ownerCommercialAttestation": "https://github.com/NovapharmHealthacre/novapharm-website/issues/1311#issuecomment-7506539087",
+  "scope": {
+    "supplierReferences": 93,
+    "existingOffersExcludedFromThisWorkstream": 57,
+    "remaining": 36,
+    "publicListingAwaitingAdmission": 1,
+    "additionalVitabiotics": 25,
+    "vicksRegulatoryReview": 10,
+    "newPaymentAdmissions": 0
+  },
+  "regulatoryGuidance": [
+    "https://www.gov.uk/guidance/regulating-medical-devices-in-the-uk",
+    "https://www.gov.uk/guidance/register-medical-devices-to-place-on-the-market",
+    "https://www.legislation.gov.uk/uksi/2012/1916/part/12/chapter/2"
+  ],
+  "records": [
+    {
+      "gtin": "5021265251858",
+      "sku": "NP-CP-5021265251858",
+      "brand": "VITABIOTICS",
+      "name": "Feroglobin Baby Drops",
+      "pack": "30ml",
+      "publicCatalogueApproved": true,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 1,
+      "status": "INDEPENDENT_ADMISSION_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/feroglobin-baby-drops",
+        "hold": "Published online label approved under #1414. Exact image bytes match registered SHA-256. Independent offer evidence review and non-charging checkout acceptance remain.",
+        "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+      },
+      "newSourceFinding": null,
+      "nextAction": "Review exact GBP 4.64 gross candidate, VAT, owner attestation and private intake; independent signoff; guarded create-only AWS admission then live quote."
+    },
+    {
+      "gtin": "5021265220250",
+      "sku": "NP-CP-5021265220250",
+      "brand": "VITABIOTICS",
+      "name": "Osteocare Liquid",
+      "pack": "200ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/osteocare-liquid",
+        "hold": "Manufacturer directions include children aged 3–12 while warning text also states not suitable for children; hold until exact current UK pack resolves discrepancy.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": {
+        "finding": "Exact GTIN Superdrug listing supports child age directions, but manufacturer's own page continues to show conflicting warning. Hold until supplier confirms current UK pack.",
+        "sources": [
+          "https://www.superdrug.com/Health/c/health/vitamins-supplements/joint-care/vitabiotics-osteocare-liquid-200ml/p/232951/",
+          "https://www.vitabiotics.com/collections/liquid-vitamins/products/osteocare-liquid"
+        ]
+      },
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265221707",
+      "sku": "NP-CP-5021265221707",
+      "brand": "VITABIOTICS",
+      "name": "Jointace Gel",
+      "pack": "75 ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/jointace-gel",
+        "hold": "Topical joint massage gel with fish/shellfish sensitivity and pregnancy cautions. Confirm UK classification and, if cosmetic, labelled GB Responsible Person and safety/notification requirements.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265222391",
+      "sku": "NP-CP-5021265222391",
+      "brand": "VITABIOTICS",
+      "name": "Jointace Patch",
+      "pack": "8 Patches",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/jointace-patch",
+        "hold": "12-hour single-use topical patch with glucosamine/menthol and fish/shellfish precaution. Confirm legal UK device/cosmetic/other classification and applicable conformity/notification requirements.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265222544",
+      "sku": "NP-CP-5021265222544",
+      "brand": "VITABIOTICS",
+      "name": "Jointace Max",
+      "pack": "84 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/jointace-max-tablets-and-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official tablets disclose crustacean-derived glucosamine, fish-derived chondroitin, and soya-derived vitamin E. Keep all allergen warnings when completing exact UK product listing.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265223398",
+      "sku": "NP-CP-5021265223398",
+      "brand": "VITABIOTICS",
+      "name": "Perfectil Skin",
+      "pack": "56 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/perfectil-skin-tablets",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265223527",
+      "sku": "NP-CP-5021265223527",
+      "brand": "VITABIOTICS",
+      "name": "Wellman Sport",
+      "pack": "30 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellman-sport-tablets",
+        "hold": "Exact EAN listing reports alpha lipoic acid not listed on current manufacturer page. Do not blend formula versions; verify currently shipped pack.",
+        "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265232062",
+      "sku": "NP-CP-5021265232062",
+      "brand": "VITABIOTICS",
+      "name": "Pregnacare Breastfeeding",
+      "pack": "84 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/pregnacare-breast-feeding-tablets",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack includes omega-3 fish oil, soya-derived vitamin E, and anticoagulant/premature-infant breastfeeding medical-advice warnings. Must verify full tablet-plus-capsule information.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265242252",
+      "sku": "NP-CP-5021265242252",
+      "brand": "VITABIOTICS",
+      "name": "Diabetone Original",
+      "pack": "30 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/diabetone-original",
+        "hold": "Exact EAN pharmacy describes a titanium-dioxide and propylene-glycol coating whereas current manufacturer uses polydextrose, talc, calcium carbonate and iron oxides. Verify actual current UK pack.",
+        "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265243396",
+      "sku": "NP-CP-5021265243396",
+      "brand": "VITABIOTICS",
+      "name": "Menopace Night",
+      "pack": "30 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/menopace-night-tablets",
+        "hold": "Soya-extract and allergy warnings must be transcribed correctly after checking the exact UK pack and final supplier version.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265244164",
+      "sku": "NP-CP-5021265244164",
+      "brand": "VITABIOTICS",
+      "name": "Wellman Plus Omega 3-6-9",
+      "pack": "56 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellman-plus-omega-3-6-9-tablets-and-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265244850",
+      "sku": "NP-CP-5021265244850",
+      "brand": "VITABIOTICS",
+      "name": "Pregnacare New Mum",
+      "pack": "56 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/pregnacare-new-mum-tablets",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official formulation lists fish-derived marine collagen and soya-derived vitamin E; exact UK allergen declaration pending.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265245284",
+      "sku": "NP-CP-5021265245284",
+      "brand": "VITABIOTICS",
+      "name": "Perfectil Max",
+      "pack": "84 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/perfectil-max-tablets-and-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265245949",
+      "sku": "NP-CP-5021265245949",
+      "brand": "VITABIOTICS",
+      "name": "Menopace Max",
+      "pack": "84 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/menopace-max-tablets-and-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265246298",
+      "sku": "NP-CP-5021265246298",
+      "brand": "VITABIOTICS",
+      "name": "Wellwoman Max",
+      "pack": "84 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellwoman-max-tablets-and-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official Wellwoman Max tablet includes soya-derived vitamin E; exact capsule/other pack allergens need review.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265246359",
+      "sku": "NP-CP-5021265246359",
+      "brand": "VITABIOTICS",
+      "name": "Cardioace Max",
+      "pack": "84 Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/cardioace-max-capsules",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack includes fish oil, crustacean krill oil and soya; cholesterol-lowering drugs, anticoagulants, pregnancy and phytosterol-intake cautions need full UK-pack reconciliation.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265246441",
+      "sku": "NP-CP-5021265246441",
+      "brand": "VITABIOTICS",
+      "name": "Wellkid Immune Chewable",
+      "pack": "30 Chewable Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellkid-immune-chewable",
+        "hold": "Retailers report different compound-carrier ingredient declarations; Tesco matches current manufacturer, but Boots' expanded carrier version requires current pack clarification.",
+        "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265246694",
+      "sku": "NP-CP-5021265246694",
+      "brand": "VITABIOTICS",
+      "name": "Pregnacare Liquid",
+      "pack": "200ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/pregnacare-liquid",
+        "hold": "Ocado lists a different beta-carotene carrier and ingredient order; exact EAN wholesale source provides closely matching current formula but ordering differs. Verify shipped UK label before release.",
+        "stagedEvidence": "docs/retail/connective-vitabiotics-five-staged-catalogue-content-20261201.json"
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265247318",
+      "sku": "NP-CP-5021265247318",
+      "brand": "VITABIOTICS",
+      "name": "Wellteen Her",
+      "pack": "30 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellteen-her",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265247325",
+      "sku": "NP-CP-5021265247325",
+      "brand": "VITABIOTICS",
+      "name": "Wellteen Him",
+      "pack": "30 Tablets",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellteen-him",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265247332",
+      "sku": "NP-CP-5021265247332",
+      "brand": "VITABIOTICS",
+      "name": "Wellteen Her Plus",
+      "pack": "56 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellteen-her-plus",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack lists fish oil and soya; marketed ages 13–19 but generic ingredient-section warning says not suitable for children. Confirm precise under-13 exclusion wording on current UK pack.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265247349",
+      "sku": "NP-CP-5021265247349",
+      "brand": "VITABIOTICS",
+      "name": "Wellteen Him Plus",
+      "pack": "56 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellteen-him-plus",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack lists fish oil and soya; marketed to ages 13–19. Confirm the exact UK pack's underage caution and allergy declarations.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265247394",
+      "sku": "NP-CP-5021265247394",
+      "brand": "VITABIOTICS",
+      "name": "Wellkid Soft Jelly Pastilles",
+      "pack": "30 Jelly Pastilles / Orange",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/wellkid-soft-jelly-pastilles",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265251117",
+      "sku": "NP-CP-5021265251117",
+      "brand": "VITABIOTICS",
+      "name": "Neuromind Plus",
+      "pack": "56 Tablets/Capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/neuromind-plus",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT. Official dual pack includes soya-derived phospholipids, fish oil capsule and anticoagulant warnings for omega-3/ginkgo. Full directions and warning text required.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265251292",
+      "sku": "NP-CP-5021265251292",
+      "brand": "VITABIOTICS",
+      "name": "Pregnacare Conception Max",
+      "pack": "84 Tablets/capsules",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/pregnacare-conception-max",
+        "hold": "Reconcile ingredients, allergens, daily nutrient amounts where applicable, directions, mandatory cautions, pack photo, exact UK label, product classification and VAT.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5021265252480",
+      "sku": "NP-CP-5021265252480",
+      "brand": "VITABIOTICS",
+      "name": "Perfectil Biotherapy Body Oil",
+      "pack": "125ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 2,
+      "status": "CATALOGUE_EVIDENCE_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vitabiotics-26-source-reconciliation-20261201.json",
+        "manufacturer": "https://www.vitabiotics.com/products/perfectil-biotherapy-body-oil",
+        "hold": "Topical body oil; require complete INCI on actual GB pack, labelled UK Responsible Person, cosmetic notification and label evidence. Botanical overview alone is not exact-pack INCI evidence.",
+        "stagedEvidence": null
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK supplier pack label/ingredients/allergens, product class, image rights and VAT; independently review catalogue and offer before admission."
+    },
+    {
+      "gtin": "5000174012620",
+      "sku": "NP-CP-5000174012620",
+      "brand": "VICKS",
+      "name": "Vicks Sinex Micromist, Decongestant Nasal Spray For Blocked Nose Due TO Cold OR Rhinitis 15ml",
+      "pack": "15ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_GSL_CANDIDATE",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-micromist-nasal-spray",
+        "secondary": "https://www.otcdirectory.co.uk/detail/18971/Vicks-Sinex-Micromist",
+        "hold": "GSL listed for 15ml oxymetazoline nasal spray; exact current marketing authorisation, pack leaflet, online sale compliance and price/VAT remain to check."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "5000174929591",
+      "sku": "NP-CP-5000174929591",
+      "brand": "VICKS",
+      "name": "Vicks Vaporub, Relief OF Cough Cold And Flu Like Symptoms, Jar 100g",
+      "pack": "100G",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_GSL_CANDIDATE",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-vaporub",
+        "secondary": "https://patient-info.co.uk/vicks-vaporub-88421/summary-of-medicine-characteristics",
+        "hold": "VapoRub product family is GSL with camphor, levomenthol, eucalyptus and turpentine oils. This is not an exact current GTIN-to-pack check."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "5011321311664",
+      "sku": "NP-CP-5011321311664",
+      "brand": "VICKS",
+      "name": "Vicks Sinex Soother, Decongestant Nasal Spray For Blocked Nose Due TO Cold. 15ml",
+      "pack": "15ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_P_OR_GSL_UNRESOLVED",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-soother-nasal-spray",
+        "secondary": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-soother-nasal-spray",
+        "hold": "Oxymetazoline medicine. Different retailers apply pharmacy questionnaires or indicate general sale. Verify exact licensed UK legal category and sale channel before admitting."
+      },
+      "newSourceFinding": {
+        "finding": "UK GSL classification corroborated by Boots pharmacy information and OTC Directory. MHRA-derived SmPC identifies PL 00129/0356; older references differ, so match licence to exact currently supplied pack before regulated sale approval.",
+        "sources": [
+          "https://ciplus.bootspharmacyschool.com/detail/20996/Vicks-Sinex-Soother",
+          "https://www.otcdirectory.co.uk/detail/8774/vicks-sinex-soother",
+          "https://patient-info.co.uk/vicks-sinex-soother-nasal-spray-95539/summary-of-medicine-characteristics"
+        ]
+      },
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "5011321365353",
+      "sku": "NP-CP-5011321365353",
+      "brand": "VICKS",
+      "name": "Vicks Vaporub, Relief OF Cough Cold And Flu Like Symptoms, Jar 50g",
+      "pack": "50G",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_GSL_CANDIDATE",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-vaporub",
+        "secondary": "https://patient-info.co.uk/vicks-vaporub-88421/summary-of-medicine-characteristics",
+        "hold": "VapoRub product family appears GSL. Confirm actual 50g SKU and UK pack before retail checkout."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "5013965704666",
+      "sku": "NP-CP-5013965704666",
+      "brand": "VICKS",
+      "name": "Vicks First Defence Cold Virus Blocker Nasal Spray Bottle",
+      "pack": "15ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICAL_DEVICE_MANUFACTURER_CONFIRMED",
+        "manufacturer": "https://www.vicks.co.uk/products/early-cold-treatments/vicks-first-defence-nasal-spray",
+        "secondary": "https://www.vicks.co.uk/products/early-cold-treatments/vicks-first-defence-nasal-spray",
+        "hold": "Vicks explicitly calls this a medical device; verify current UK CE/UKCA pathway, manufacturer or UKRP/device registration, unit label and permitted claims."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "8006540616048",
+      "sku": "NP-CP-8006540616048",
+      "brand": "VICKS",
+      "name": "Vicks Inhaler Fast Acting Medicine For Blocked Nose Relief Stick",
+      "pack": "0.5ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_GSL_CANDIDATE",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-inhaler-nasal-stick",
+        "secondary": "https://openprescribing.net/dmd/ampp/8865711000001103/",
+        "hold": "UK dm+d and OTC-directory indicate GSL for the inhaler family, 0.5ml. Verify the supplied consumer unit and current UK PIL."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "8700216480444",
+      "sku": "NP-CP-8700216480444",
+      "brand": "VICKS",
+      "name": "Vicks Vaporub Easy Application: Twist & Apply For Cold Symptom Relief",
+      "pack": "35g",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICINE_GSL_CANDIDATE",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-vaporub-with-easy-applicator",
+        "secondary": "https://ciplus.bootspharmacyschool.com/detail/18927/Vicks-Vaporub-Easy-Applicator",
+        "hold": "OTC directory identifies 35g easy applicator as GSL. Check its approved presentation, full warnings and medicine online seller obligations."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "8700216487009",
+      "sku": "NP-CP-8700216487009",
+      "brand": "VICKS",
+      "name": "Vicks Natura, Decongestant Nasal Spray, 97% Natural Origin Ingredients, 20ml",
+      "pack": "20ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "MEDICAL_DEVICE_MANUFACTURER_CONFIRMED",
+        "manufacturer": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-natura-nasal-spray",
+        "secondary": "https://www.vicks.co.uk/products/decongestants/vicks-sinex-natura-nasal-spray",
+        "hold": "Manufacturer explicitly states medical device and osmotic action. Check CE/UKCA compliance, UK registration and exact packaging."
+      },
+      "newSourceFinding": null,
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "8700216909273",
+      "sku": "NP-CP-8700216909273",
+      "brand": "VICKS",
+      "name": "Vicks Sinex Strong Saline Nasal Spray – 120ml- 3in-1 Action: Suitable From 3 Years+",
+      "pack": "120ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "NASAL_SALINE_DEVICE_CLASS_REVIEW",
+        "manufacturer": "https://www.vicks.co.uk/products",
+        "secondary": "https://www.boots.com/vicks/vicks-sinex-strong-saline-nasal-spray-3in1-action-3years-120ml-10370713",
+        "hold": "Isotonic sea-water/aloe saline product; third-party pharmacy describes as drug-free device. Verify manufacturer technical intended purpose and device or cosmetic classification before consumer retail."
+      },
+      "newSourceFinding": {
+        "finding": "UK retailer 120ml Strong Saline listing reports UKCA marking; exact supplier pack conformity and registration evidence still needed.",
+        "sources": [
+          "https://sainsburys.co.uk/groceries/product/vicks-sinex-strong-saline-nasal-spray-3-in-1-action-suitable-from-3-years-120ml",
+          "https://www.boots.com/vicks/vicks-sinex-strong-saline-nasal-spray-3in1-action-3years-120ml-10370713"
+        ]
+      },
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    },
+    {
+      "gtin": "8700216909488",
+      "sku": "NP-CP-8700216909488",
+      "brand": "VICKS",
+      "name": "Vicks Sinex Gentle Saline Nasal Spray, 120ml - 3-IN-1 Action Suitable From 1 Year+",
+      "pack": "120ml",
+      "publicCatalogueApproved": false,
+      "ledgerRecordPresent": false,
+      "paymentAdmissionApproved": false,
+      "priority": 3,
+      "status": "REGULATED_SALE_ROUTE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "file": "docs/retail/connective-vicks-ten-uk-classification-20261129.json",
+        "provisionalClass": "NASAL_SALINE_DEVICE_CLASS_REVIEW",
+        "manufacturer": "https://www.vicks.co.uk/products",
+        "secondary": "https://sainsburys.co.uk/groceries/product/vicks-saline-120ml-3-in-1-action-suitable-for-1-year-sinex-gentle-nasal-spray",
+        "hold": "Saline nasal care product; exact medical-device status/conformity and age directions not established by manufacturer source. Keep out of checkout until verified."
+      },
+      "newSourceFinding": {
+        "finding": "UK retailer 120ml Gentle Saline listing reports UKCA marking; exact supplier pack conformity and registration evidence still needed.",
+        "sources": [
+          "https://sainsburys.co.uk/groceries/product/vicks-saline-120ml-3-in-1-action-suitable-for-1-year-sinex-gentle-nasal-spray",
+          "https://www.stockmymedicine.co.uk/products/vicks-sinex-gentle-saline-spray"
+        ]
+      },
+      "nextAction": "Resolve exact UK licence/classification or device conformity and lawful retail route; approved price/VAT and label/image; separate eligible release."
+    }
+  ]
+}
