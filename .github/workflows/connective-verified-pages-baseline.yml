@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - scripts/prepare-connective-verified-baseline.mjs
+      - scripts/lib/connective-exact-baseline-recovery.mjs
       - scripts/test-connective-verified-baseline.mjs
       - scripts/prepare-connective-scoped-price-guide.mjs
       - .github/workflows/connective-verified-pages-baseline.yml
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - scripts/prepare-connective-verified-baseline.mjs
+      - scripts/lib/connective-exact-baseline-recovery.mjs
       - scripts/test-connective-verified-baseline.mjs
       - scripts/prepare-connective-scoped-price-guide.mjs
       - .github/workflows/connective-verified-pages-baseline.yml
