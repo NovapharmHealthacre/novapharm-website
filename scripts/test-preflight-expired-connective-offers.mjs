@@ -122,5 +122,32 @@ test("expired replacement requires distinct signers, pins exact prior bytes and 
     assert.throws(()=>compileExpiredReplacement({...input,intake:{records:[{...record,availableQuantity:5}]}},trust,approval,now));
     assert.throws(()=>compileExpiredReplacement(input,{...trust,account:"000000000000"},approval,now));
     assert.throws(()=>compileExpiredReplacement({...input,snapshot:{...input.snapshot,account:"000000000000"}},trust,approval,now));
+
+    // Explicit sole-owner internal release, with a separately trusted supplier signature.
+    const ownerInput = {...input,scope:{...scope,approvalPolicy:"sole_owner_release_v1",ownerPrincipal:"NovapharmHealthacre"}};
+    const ownerReview = prepareExpiredReplacementReview(ownerInput,now);
+    assert.notEqual(ownerReview.bindingHash,review.bindingHash);
+    const ownerKeys = [["supplierFulfilment",pairs[0][1]],["ownerRelease",generateKeyPairSync("ed25519")]];
+    const ownerTrust = {...ownerInput.scope}, ownerApproval = {bindingHash:ownerReview.bindingHash,issuedAt:now-1,expiresAt:now+600};
+    for(const [role,k] of ownerKeys){
+      ownerTrust[role+"PublicKey"]=k.publicKey.export({type:"spki",format:"pem"});
+      ownerApproval[role+"Signature"]=sign(null,Buffer.from(JSON.stringify({schema:"novapharm.expired-offer-owner-approval.v1",
+        role,bindingHash:ownerApproval.bindingHash,issuedAt:ownerApproval.issuedAt,expiresAt:ownerApproval.expiresAt})),k.privateKey).toString("base64");
+    }
+    const ownerTx=compileExpiredReplacement(ownerInput,ownerTrust,ownerApproval,now);
+    const ownerAudit=JSON.parse(ownerTx.TransactItems[2].Put.Item.revisionJson.S);
+    assert.deepEqual(ownerAudit.approvalRoles,["supplierFulfilment","ownerRelease"]);
+    assert.equal(ownerAudit.ownerPrincipal,"NovapharmHealthacre");
+    assert.equal(ownerTx.productionAuthorized,false);
+    assert.equal(ownerTx.TransactItems[1].Put.Item.offerJson.S,priorRow.offerJson.S);
+    assert.throws(()=>compileExpiredReplacement(ownerInput,trust,ownerApproval,now),/Trusted release policy mismatch/);
+    assert.throws(()=>compileExpiredReplacement(ownerInput,{...ownerTrust,ownerPrincipal:"other"},ownerApproval,now),/Trusted owner principal mismatch/);
+    assert.throws(()=>compileExpiredReplacement(ownerInput,ownerTrust,{...ownerApproval,supplierFulfilmentSignature:undefined},now));
+    assert.throws(()=>compileExpiredReplacement(ownerInput,ownerTrust,{...ownerApproval,independentReleaseSignature:approval.independentReleaseSignature},now),/Mixed release approval roles/);
+    const sameKeyApproval={...ownerApproval,ownerReleaseSignature:sign(null,Buffer.from(JSON.stringify({schema:"novapharm.expired-offer-owner-approval.v1",role:"ownerRelease",bindingHash:ownerApproval.bindingHash,issuedAt:ownerApproval.issuedAt,expiresAt:ownerApproval.expiresAt})),pairs[0][1].privateKey).toString("base64")};
+    assert.throws(()=>compileExpiredReplacement(ownerInput,{...ownerTrust,ownerReleasePublicKey:ownerTrust.supplierFulfilmentPublicKey},sameKeyApproval,now),/Distinct trusted signers required/);
+    assert.throws(()=>compileExpiredReplacement({...ownerInput,intake:{records:[{...record,evidence:{...record.evidence,fulfilment:{...record.evidence.fulfilment,confirmed:false}}}]}},ownerTrust,ownerApproval,now));
+    assert.throws(()=>compileExpiredReplacement(ownerInput,ownerTrust,ownerApproval,now+240));
+    assert.throws(()=>prepareExpiredReplacementReview({...ownerInput,scope:{...ownerInput.scope,ownerPrincipal:"other"}},now));
   } finally {rmSync(root,{recursive:true,force:true});}
 });
