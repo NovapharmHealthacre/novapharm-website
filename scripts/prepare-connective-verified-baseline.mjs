@@ -7,6 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {manifest,buildCandidate} from './prepare-connective-scoped-price-guide.mjs';
 import {verifyOriginalHtml} from './lib/original-v10-v13-production-contract.mjs';
+import {approvedRecovery,checkManifest,recoverExact} from './lib/connective-exact-baseline-recovery.mjs';
 const repo='NovapharmHealthacre/novapharm-website';
 const origin='https://novapharmhealthcare.com';
 const sha40=/^[a-f0-9]{40}$/;
@@ -41,6 +42,11 @@ export function selectBaseline(api){
   const artifacts=api('actions/runs/'+runId+'/artifacts?per_page=100');
   assert.ok(artifacts.total_count<100,'Incomplete artifact listing');
   const exact=artifacts.artifacts.filter(a=>a.name==='github-pages'&&a.expired===false);
+  if(exact.length===0&&runId===approvedRecovery.runId&&d.sha===approvedRecovery.sourceSha){
+   const review=artifacts.artifacts.filter(a=>a.name==='oncology-v12-review'&&a.id===approvedRecovery.reviewArtifactId&&a.expired===false);
+   assert.equal(review.length,1,'Exact retained approved Oncology review unavailable');
+   return {deploymentId:d.id,statusId:id(ok.id),sourceSha:d.sha,runId,artifactId:null,reviewArtifactId:review[0].id};
+  }
   assert.equal(exact.length,1,'Exact latest deployed artifact unavailable or expired for run '+runId+'; no older substitute');
   return {deploymentId:d.id,statusId:id(ok.id),sourceSha:d.sha,runId,artifactId:id(exact[0].id)};
  }
@@ -71,10 +77,19 @@ async function prepare(dir){
  assert.ok(['ahead','identical'].includes(lineage),'Non-forward baseline');
  const archive=path.join(dir,'archive'),base=path.join(dir,'baseline'),candidate=path.join(dir,'candidate');
  fs.mkdirSync(archive,{recursive:true});
+ if(baseline.reviewArtifactId){
+  execFileSync('gh',['run','download',String(baseline.runId),'--repo',repo,'--name','oncology-v12-review','--dir',archive],{stdio:'inherit',timeout:300000});
+  const json=name=>JSON.parse(fs.readFileSync(path.join(archive,name),'utf8'));
+  const receipt=json('receipt.json'),records=checkManifest(receipt,json('artifact-manifest.json'),json('authorization.json'),baseline);
+  await recoverExact(records,process.cwd(),base);
+  const reconstructed=manifest(base).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+  assert.deepEqual(reconstructed,records,'Reconstructed full manifest differs');
+ }else{
  execFileSync('gh',['run','download',String(baseline.runId),'--repo',repo,'--name','github-pages','--dir',archive],{stdio:'inherit',timeout:300000});
  const files=fs.readdirSync(archive);assert.equal(files.length,1);assert.match(files[0],/^artifact\.tar(?:\.gz)?$/);
  const tar=path.join(archive,files[0]);assert.ok(fs.lstatSync(tar).isFile());
  execFileSync('python3',['scripts/unpack-oncology-v3-baseline.py',tar,base],{stdio:'inherit',timeout:120000});
+ }
  const records=manifest(base);
  const reviewed=verifyCritical(records,critical);
  for(let i=0;i<reviewed.length;i+=4)await Promise.all(reviewed.slice(i,i+4).map(async r=>{const v=await liveHash(r.path);assert.equal(v.sha256,r.sha256,'Live bytes differ: '+r.path);assert.equal(v.bytes,r.bytes);}));
