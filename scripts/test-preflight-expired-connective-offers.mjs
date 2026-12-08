@@ -151,3 +151,54 @@ test("expired replacement requires distinct signers, pins exact prior bytes and 
     assert.throws(()=>prepareExpiredReplacementReview({...ownerInput,scope:{...ownerInput.scope,ownerPrincipal:"other"}},now));
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+
+import { executeExpiredReplacement } from "./execute-expired-connective-replacement.mjs";
+
+test("executor verifies exact trusted source, signed checkout receipt and complete live ledger before a single atomic write",()=>{
+  const {args,prior,priorRow,record}=fixture();
+  const root=mkdtempSync(join(tmpdir(),"np-expired-executor-"));
+  try{
+    const path=join(root,record.image.slice(1)), image=Buffer.from("RIFF1234WEBPfixture");
+    mkdirSync(dirname(path),{recursive:true});writeFileSync(path,image);
+    record.imageSha256=createHash("sha256").update(image).digest("hex");
+    Object.assign(prior,Object.fromEntries(["identityConfirmed","imageRightsConfirmed","ukRetailApproved","vatTreatmentVerified",
+      "fulfilmentVerified","sellerDeliveryCommitment","labelInformationVerified","orderingCapacityOnly"].map(k=>[k,true])),{stockVerified:false});
+    priorRow.offerJson.S=JSON.stringify(prior);
+    const now=args.now/1000, scope={account:"123456789012",region:"eu-north-1",table:"novapharm-production-nutraxin-payment-ledger",
+      sourceHead:"a".repeat(40),requestId:"12345678-1234-4123-8123-123456789012",approvalPolicy:"sole_owner_release_v1",ownerPrincipal:"NovapharmHealthacre"};
+    const input={scope,snapshot:{...args.snapshot,account:scope.account,region:scope.region,table:scope.table},
+      intake:{records:[record],releaseAcceptance:{nonCharging:true,passed:true,reference:"synthetic-test-only",observedAt:"2026-12-07T11:55:00Z"}},
+      catalogue:args.catalogue,root};
+    const review=prepareExpiredReplacementReview(input,now), approval={bindingHash:review.bindingHash,issuedAt:now-1,expiresAt:now+600};
+    const trust={...scope,executionEnabled:true,executorArn:"arn:aws:iam::123456789012:user/Fixture"};
+    for(const role of ["supplierFulfilment","ownerRelease"]){
+      const k=generateKeyPairSync("ed25519");trust[role+"PublicKey"]=k.publicKey.export({type:"spki",format:"pem"});
+      approval[role+"Signature"]=sign(null,Buffer.from(JSON.stringify({schema:"novapharm.expired-offer-owner-approval.v1",
+        role,bindingHash:approval.bindingHash,issuedAt:approval.issuedAt,expiresAt:approval.expiresAt})),k.privateKey).toString("base64");
+    }
+    let writes=0,submitted;
+    const adapter={identity:()=>({Account:scope.account,Arn:trust.executorArn}),readLedger:()=>[priorRow],
+      transact:(request)=>{writes++;submitted=request;},
+      readTransactionItems:items=>items.map(i=>i.Put?i.Put.Item:{...i.Update.Key,offerJson:i.Update.ExpressionAttributeValues[":after"]})};
+    const config={input,trust,approval,sourceHead:scope.sourceHead,adapter,now:()=>now};
+    assert.equal(executeExpiredReplacement(config).executed,false);assert.equal(writes,0);
+    for(const bad of [
+      {...config,sourceHead:"b".repeat(40)},
+      {...config,trust:{...trust,executionEnabled:false}},
+      {...config,adapter:{...adapter,identity:()=>({Account:scope.account,Arn:"wrong"})}},
+      {...config,adapter:{...adapter,readLedger:()=>[]}},
+      {...config,approval:{...approval,supplierFulfilmentSignature:undefined}},
+      {...config,input:{...input,intake:{...input.intake,releaseAcceptance:{...input.intake.releaseAcceptance,passed:false}}}},
+      {...config,now:()=>now+230}
+    ])assert.throws(()=>executeExpiredReplacement({...bad,commit:true}));
+    assert.equal(writes,0);
+    const ok=executeExpiredReplacement({...config,commit:true});
+    assert.equal(ok.ledgerReconciled,true);assert.equal(ok.liveCheckoutVerified,false);assert.equal(writes,1);
+    assert.equal(submitted.ClientRequestToken,scope.requestId);assert.equal(submitted.TransactItems.length,3);
+    const uncertain=executeExpiredReplacement({...config,commit:true,adapter:{...adapter,transact:()=>{writes++;throw Error("synthetic timeout");},readTransactionItems:()=>[]}});
+    assert.equal(uncertain.outcome,"unknown_stop_and_investigate");assert.equal(uncertain.executed,false);assert.equal(writes,2);
+    const recovered=executeExpiredReplacement({...config,commit:true,adapter:{...adapter,transact:()=>{writes++;throw Error("synthetic lost response");}}});
+    assert.equal(recovered.ledgerReconciled,true);assert.equal(recovered.responseUnknown,true);assert.equal(writes,3);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
