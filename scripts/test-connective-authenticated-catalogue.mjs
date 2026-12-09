@@ -101,3 +101,50 @@ test("owner excluded references stay held even with otherwise qualified signed e
  assert(report.rows[0].reasons.includes("owner payment scope exclusion"));
  assert.throws(()=>assessOwnerRelease(input,f.owner(report),now));
 });
+
+test("returned commercial confirmation binds exact reduced scope without authenticating supplier evidence",async()=>{
+ const {CONNECTIVE_OWNER_POLICY:p,CONNECTIVE_PAYMENT_SCOPE_EXCLUSIONS:e}=await import("./lib/connective-owner-activation-policy.mjs");
+ const {readFileSync}=await import("node:fs");
+ const products=JSON.parse(readFileSync(new URL("../src/content/connective-source-references.json",import.meta.url),"utf8")).products;
+ assert.equal(products.length,395);
+ assert.equal(new Set(e).size,100);
+ assert(e.every(g=>products.some(x=>x.ean===g)));
+ assert.equal(products.filter(x=>!e.includes(x.ean)).length,p.paymentActivationScope);
+ assert.equal(p.paymentActivationScope,295);
+ assert.equal(p.commercialConfirmationReceived,true);
+ assert.equal(p.externalSupplierAuthenticationProvided,false);
+ assert.equal(p.productionAuthorizedByPolicyAlone,false);
+ const f=fixture();
+ f.batch.rows[0].gtin="4004148013010";
+ f.approvedCatalogue[0].ean=f.batch.rows[0].gtin;
+ assert.equal(assessAuthenticatedCatalogue(f.build()).candidates,0);
+ const unsigned=fixture().build();
+ delete unsigned.authentication.signature;
+ assert.throws(()=>assessAuthenticatedCatalogue(unsigned));
+});
+
+test("handwritten signature alternative requires bilateral agreement, independent verification and exact payload binding",()=>{
+ const f=fixture(),keys=generateKeyPairSync("ed25519");
+ const input=f.build(),variation="b".repeat(64);
+ f.trust.wetSignatureAlternative={bilateralVariationVerified:true,variationDocumentSha256:variation,
+   variationVerificationReference:"synthetic-only",effectiveAt:now-100,verifierCredentialId:"wet-verifier",
+   verifierPublicKey:keys.publicKey.export({type:"spki",format:"pem"})};
+ const receipt={method:"C",payloadSha256:sha(input.payload),issuer:f.trust.supplierIssuer,
+   credentialId:"wet-verifier",signerEmail:f.trust.supplierCorporateEmail,
+   variationDocumentSha256:variation,signedDocumentSha256:"c".repeat(64),verificationRecordSha256:"d".repeat(64),
+   supplierSignedAt:f.batch.issuedAt,verifiedAt:now-10,bothSignaturesVerified:true,signerAuthorityVerified:true,
+   supplierConfirmationIndependentlyVerified:true,exactAnnexBindingVerified:true,deterministicPayloadMappingVerified:true,
+   revocationChecked:true};
+ const withReceipt=r=>({...input,authentication:{...r,signature:sign(null,Buffer.from(JSON.stringify({schema:"novapharm.connective.wet-signature-verification.v1",receipt:r})),keys.privateKey).toString("base64")}});
+ const qualified=withReceipt(receipt);
+ const report=assessAuthenticatedCatalogue(qualified);
+ assert.equal(report.candidates,1);assert.equal(report.productionAuthorized,false);assert.equal(report.method,"C");
+ assert.equal(assessOwnerRelease(qualified,f.owner(report),now).ownerReviewCount,1);
+ for(const change of [{supplierConfirmationIndependentlyVerified:false},{bothSignaturesVerified:false},{deterministicPayloadMappingVerified:false},{exactAnnexBindingVerified:false},{variationDocumentSha256:"e".repeat(64)},{verifiedAt:now-3601},{supplierSignedAt:f.batch.issuedAt-1}]){
+   assert.throws(()=>assessAuthenticatedCatalogue(withReceipt({...receipt,...change})));
+ }
+ assert.throws(()=>assessAuthenticatedCatalogue({...qualified,payload:Buffer.from(input.payload.toString()+" ")}));
+ assert.throws(()=>assessAuthenticatedCatalogue({...qualified,authentication:{...qualified.authentication,signature:undefined}}));
+ f.trust.wetSignatureAlternative.bilateralVariationVerified=false;
+ assert.throws(()=>assessAuthenticatedCatalogue(qualified));
+});
