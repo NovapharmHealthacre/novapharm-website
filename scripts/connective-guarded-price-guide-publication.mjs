@@ -47,7 +47,7 @@ function prior(dir,s){
  assert.ok(a.total_count<100);
  const items=a.artifacts.filter(x=>x.name==='connective-baseline-review'&&x.expired===false);
  assert.equal(items.length,1,'Missing reviewed preparation');
- const d=path.join(dir,'prior-review');fs.mkdirSync(d,{recursive:true});
+ const d=fs.mkdtempSync(path.join(dir,'prior-review-'));
  execFileSync('gh',['run','download',String(runId),'--repo',repo,'--name','connective-baseline-review','--dir',d],{stdio:'inherit',timeout:120000});
  const receipt=read(path.join(d,'receipt.json')),browser=read(path.join(d,'browser-acceptance.json'));
  return {receipt:validateReview({receipt,browser,run,artifact:items[0],sourceSha:s,approvedDigest:process.env.APPROVED_DIGEST}),browser,artifactId:items[0].id};
@@ -95,7 +95,7 @@ export function validateLiveRecords(records,stage){
  }
  return by;
 }
-async function verifyLiveRecords(records,stage){
+export async function verifyLiveRecords(records,stage){
  const by=validateLiveRecords(records,stage);
  for(const [p,url] of liveTargets){
   // Only the fixed allowlist determines outbound URLs. No file data is sent.
