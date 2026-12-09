@@ -2,9 +2,6 @@
 // The retained approved review manifest, not a new build or an older artifact,
 // determines every byte. This module never grants publication authority.
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import {constants} from 'node:fs';
-import path from 'node:path';
 import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export const approvedRecovery=Object.freeze({runId:47656809534,reviewArtifactId:15990448814,sourceSha:'8595ab6796af6dafa7d8022a06324bbdcc640bce',receiptDigest:'8b382a13cb3bd12a7aa59af26505e6f98ab95cd1ac2dcaf118b8e1719b00d624'});
@@ -31,41 +28,33 @@ export function checkManifest(receipt,records,authorization,baseline,anchor=appr
  }
  return records;
 }
-export function exactBytes(record,bytes){assert.equal(bytes.length,record.bytes,'Size mismatch: '+record.path);assert.equal(hash(bytes),record.sha256,'Digest mismatch: '+record.path);return bytes;}
-function sourceBytes(root,r){
- const p=path.join(root,r.path);let fd;try{fd=fs.openSync(p,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const stat=fs.fstatSync(fd);if(!stat.isFile()||stat.size!==r.bytes)return null;const b=fs.readFileSync(fd);return b.length===r.bytes&&hash(b)===r.sha256?b:null;}catch(e){if(['ENOENT','ENOTDIR','ELOOP'].includes(e.code))return null;throw e;}finally{if(fd!==undefined)fs.closeSync(fd);}
+// Pinned successful, read-only archive preparation from the exact verified baseline.
+export const sealedArchive=Object.freeze({
+ runId:48218806924,workflowId:445647804,artifactId:16244986450,
+ sourceSha:'4486b9b27fdbba40836ff31ca3495b9eecc6e3ed',
+ name:'connective-original-baseline-review-1947',
+ digest:'sha256:1080ed3e7b32393e8617bb4841c49f4f137cf6ba3ac90cc6667587e3b0d0b4e9',
+ baselineDigest:'43681f786b8cb7be996f7cd41bfad059ba5d5b2105794158f889c278e5fa5a8d',
+ files:1947
+});
+const repo='NovapharmHealthacre/novapharm-website';
+export function selectSealedArchive(api){
+ const a=sealedArchive,run=api('actions/runs/'+a.runId);
+ assert.equal(run.id,a.runId);assert.equal(run.workflow_id,a.workflowId);
+ assert.equal(run.path,'.github/workflows/connective-verified-pages-baseline.yml');
+ assert.equal(run.head_sha,a.sourceSha);assert.equal(run.head_branch,'feat/connective-verified-pages-baseline-20261208');
+ assert.equal(run.event,'pull_request');assert.equal(run.repository?.full_name,repo);assert.equal(run.head_repository?.full_name,repo);
+ assert.equal(run.status,'completed');assert.equal(run.conclusion,'success');
+ const list=api('actions/runs/'+a.runId+'/artifacts?per_page=100');
+ assert.ok(list.total_count<100);
+ const matches=list.artifacts.filter(x=>x.name===a.name&&x.expired===false);
+ assert.equal(matches.length,1,'Exact sealed baseline archive unavailable or expired');
+ assert.equal(matches[0].id,a.artifactId);assert.equal(matches[0].digest,a.digest);
+ return a;
 }
-// Require the pinned digest at the HTTP client boundary as well as at the disk
-// boundary. A mismatched response must fail before it can be consumed.
-export function integrityFor(r){assert.match(r.sha256,sha64);return 'sha256-'+Buffer.from(r.sha256,'hex').toString('base64');}
-async function download(r){
- const p=r.path.split('/').map(encodeURIComponent).join('/');
- const urls=r.path==='index.html'?['/','/index.html']:r.path.endsWith('/index.html')?['/'+p.slice(0,-10),'/'+p]:['/'+p];
- let failure;
- for(const route of urls){try{
-  const res=await fetch('https://novapharmhealthcare.com'+route,{redirect:'error',integrity:integrityFor(r),signal:AbortSignal.timeout(20000)});
-  assert.equal(res.status,200,'HTTP status '+res.status);
-  const chunks=[];let n=0;
-  for await(const chunk of res.body){n+=chunk.length;assert.ok(n<=r.bytes,'Response exceeds approved size');chunks.push(Buffer.from(chunk));}
-  return exactBytes(r,Buffer.concat(chunks,n));
- }catch(e){failure=e;}}
- throw Error('Cannot recover exact bytes: '+r.path+' ('+failure.message+')');
-}
-export async function recoverExact(records,root,out,fetchBytes=download){
- fs.mkdirSync(out,{recursive:false,mode:0o700});
- let local=0,remote=0;
- for(let i=0;i<records.length;i+=6)await Promise.all(records.slice(i,i+6).map(async r=>{
-  let bytes=sourceBytes(root,r);
-  if(bytes===null&&r.bytes===0&&r.sha256===hash(Buffer.alloc(0)))bytes=Buffer.alloc(0);
-  if(bytes!==null)local++;else {bytes=await fetchBytes(r);remote++;}
-  // Only content authenticated by the independently pinned full artifact manifest
-  // may enter the candidate. No network-supplied filename, mode or executable is used.
-  assert.ok(Buffer.isBuffer(bytes));
-  if(bytes.length!==r.bytes||hash(bytes)!==r.sha256)throw Error('Unverified recovery content: '+r.path);
-  const target=path.resolve(out,r.path);assert.ok(target.startsWith(path.resolve(out)+path.sep));
-  fs.mkdirSync(path.dirname(target),{recursive:true,mode:0o700});
-  const fd=fs.openSync(target,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
-  try{fs.writeFileSync(fd,bytes);}finally{fs.closeSync(fd);}
- }));
- console.log('Recovered '+records.length+' manifest-verified files ('+local+' exact local/empty, '+remote+' exact public bytes)');
+export function verifyRecoveredManifest(observed,expected,anchor=sealedArchive){
+ assert.equal(observed.length,anchor.files,'Incorrect recovered file count');
+ assert.equal(hash(JSON.stringify(observed)),anchor.baselineDigest,'Sealed baseline digest mismatch');
+ const ordered=[...observed].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ assert.deepEqual(ordered,expected,'Recovered archive differs from historical approved manifest');
 }
