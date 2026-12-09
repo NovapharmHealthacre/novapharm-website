@@ -89,3 +89,15 @@ test("owner ceiling never invents supply or extends current authenticated eviden
  f.batch.expiresAt=1859328000;f.batch.rows[0].expiresAt=1859328000;
  assert.throws(()=>assessAuthenticatedCatalogue({...f.build(),now:late}));
 });
+
+test("owner excluded references stay held even with otherwise qualified signed evidence",()=>{
+ const f=fixture();
+ const excluded="4030300023108";
+ f.batch.rows[0].gtin=excluded;
+ f.approvedCatalogue[0].ean=excluded;
+ const input=f.build(),report=assessAuthenticatedCatalogue(input);
+ assert.equal(report.candidates,0);
+ assert.equal(report.rows[0].maxOwnerOrderCapacity,0);
+ assert(report.rows[0].reasons.includes("owner payment scope exclusion"));
+ assert.throws(()=>assessOwnerRelease(input,f.owner(report),now));
+});
