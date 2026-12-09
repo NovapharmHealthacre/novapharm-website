@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {validGtin} from "../src/core/multibrand-retail.mjs";
-import {CONNECTIVE_OWNER_POLICY} from "./lib/connective-owner-activation-policy.mjs";
+import {CONNECTIVE_OWNER_POLICY,isConnectivePaymentExcluded} from "./lib/connective-owner-activation-policy.mjs";
 
 const classes=new Set(["food_supplement","cosmetic","consumer_non_medicinal"]);
 const approvalKeys=["retailAuthority","retailPrice","vat","stock","fulfilment","sellerDelivery","ordering"];
@@ -77,6 +77,7 @@ export function prepareOffers(intake,publicCatalogue,root,now=Date.now(),verifyI
   assert(r&&validGtin(r.gtin)&&!seen.has(r.gtin),"Duplicate or invalid GTIN");
   seen.add(r.gtin);
   const p=publicByGtin.get(r.gtin),reasons=[];
+  if(isConnectivePaymentExcluded(r.gtin))reasons.push("owner payment scope exclusion");
   if(!p||p.identityConfirmed!==true||p.imageRightsConfirmed!==true||p.publicListingApproved!==true)reasons.push("approved public listing");
   if(r.sku!=="NP-CP-"+r.gtin)reasons.push("SKU identity");
   if(!p||!classes.has(p.productClass)||p.productClass!==r.productClass)reasons.push("eligible product class");
@@ -151,6 +152,12 @@ function selfTest(){
  assert.equal(prepareOffers([lastOffer],[p],".",nearEnd,()=>true).offers.length,1);
  assert.equal(prepareOffers([{...lastOffer,expiresAt:lastOffer.expiresAt+1}],[p],".",nearEnd,()=>true).offers.length,0);
  assert.equal(prepareOffers([{...backed,evidence:{...backed.evidence,stock:{confirmed:false,reference:"unverified",reviewedBy:"Test reviewer"}}}],[p],".",n,()=>true).offers.length,0);
+ const excludedGtin="4030300023108";
+ const excludedRecord={...rec,gtin:excludedGtin,sku:"NP-CP-"+excludedGtin};
+ const excludedProduct={...p,ean:excludedGtin};
+ const excludedResult=prepareOffers([excludedRecord],[excludedProduct],".",n,()=>true);
+ assert.equal(excludedResult.offers.length,0);
+ assert(excludedResult.blocked[0].reasons.includes("owner payment scope exclusion"));
  const good=prepareOffers([rec],[p],".",n,()=>true);
  assert.equal(good.offers.length,1);assert.equal(good.blocked.length,0);
  const projection=JSON.parse(good.offers[0].offerJson.S);
