@@ -64,12 +64,47 @@ function baselineWithoutOwnPending(p){
   return !(own&&['queued','pending','in_progress'].includes(top.state));
  });
 }
-async function liveRecord(r){
- assert.ok(/^[A-Za-z0-9._/-]+$/.test(r.path)&&!r.path.split('/').includes('..'));
- const route=r.path==='index.html'?'/':r.path.endsWith('/index.html')?'/'+r.path.slice(0,-10):'/'+r.path;
- const res=await fetch('https://novapharmhealthcare.com'+route+'?connective-release='+Date.now(),{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
- assert.equal(res.status,200,r.path);
- const b=Buffer.from(await res.arrayBuffer());assert.equal(b.length,r.bytes,r.path);assert.equal(hash(b),r.sha256,'Live bytes differ: '+r.path);
+// The HTTP targets are fixed source-code constants, never constructed from
+// manifest or receipt data. Only expected sizes and digests come from files.
+const liveTargets=Object.freeze([
+ ['index.html','https://novapharmhealthcare.com/'],
+ ['technology/index.html','https://novapharmhealthcare.com/technology/'],
+ ['oncology/index.html','https://novapharmhealthcare.com/oncology/'],
+ ['contact/index.html','https://novapharmhealthcare.com/contact/'],
+ ['account-application/index.html','https://novapharmhealthcare.com/account-application/'],
+ ['products/index.html','https://novapharmhealthcare.com/products/'],
+ ['products/health-and-wellbeing/index.html','https://novapharmhealthcare.com/products/health-and-wellbeing/'],
+ ['products/marketplace/index.html','https://novapharmhealthcare.com/products/marketplace/'],
+ ['products/nutraxin/bag/index.html','https://novapharmhealthcare.com/products/nutraxin/bag/'],
+ ['portal/index.html','https://novapharmhealthcare.com/portal/'],
+ ['legal/privacy/index.html','https://novapharmhealthcare.com/legal/privacy/'],
+ ['shopping/nutraxin-uk.tsv','https://novapharmhealthcare.com/shopping/nutraxin-uk.tsv'],
+ ['assets/js/nutraxin-retail-store.js','https://novapharmhealthcare.com/assets/js/nutraxin-retail-store.js'],
+ ['products/health-and-wellbeing/price-guide/index.html','https://novapharmhealthcare.com/products/health-and-wellbeing/price-guide/'],
+ ['assets/css/connective-price-guide-scoped.css','https://novapharmhealthcare.com/assets/css/connective-price-guide-scoped.css']
+].map(Object.freeze));
+export function validateLiveRecords(records,stage){
+ assert.ok(['baseline','published'].includes(stage));
+ const required=liveTargets.filter(([p])=>stage==='published'||!scope.includes(p)||p==='products/health-and-wellbeing/index.html');
+ const by=new Map(records.map(r=>[r.path,r]));
+ assert.equal(by.size,records.length,'Duplicate live verification record');
+ assert.equal(by.size,required.length,'Missing or additional live verification records');
+ for(const [p] of required){
+  const r=by.get(p);assert.ok(r,'Missing approved public verification route: '+p);
+  assert.match(r.sha256,sha64);assert.ok(Number.isSafeInteger(r.bytes)&&r.bytes>=0);
+ }
+ return by;
+}
+async function verifyLiveRecords(records,stage){
+ const by=validateLiveRecords(records,stage);
+ for(const [p,url] of liveTargets){
+  // Only the fixed allowlist determines outbound URLs. No file data is sent.
+  if(stage==='baseline'&&scope.includes(p)&&p!=='products/health-and-wellbeing/index.html')continue;
+  const res=await fetch(url+'?connective-release='+Date.now(),{method:'GET',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
+  assert.equal(res.status,200,p);
+  const b=Buffer.from(await res.arrayBuffer()),r=by.get(p);
+  assert.equal(b.length,r.bytes,p);assert.equal(hash(b),r.sha256,'Live bytes differ: '+p);
+ }
 }
 function verifyCandidate(dir,receipt){
  const before=manifest(path.join(dir,'baseline')),after=manifest(path.join(dir,'candidate'));
@@ -97,7 +132,7 @@ async function main(){
   const {before,after}=verifyCandidate(dir,receipt);
   const baselineRecords=verifyCritical(before,receipt.verifiedLivePaths);
   assert.deepEqual(selectBaseline(api),receipt.baseline);
-  for(const r of baselineRecords)await liveRecord(r);
+  await verifyLiveRecords(baselineRecords,'baseline');
   fs.writeFileSync(path.join(dir,'review','publication-evidence.json'),JSON.stringify({schema:'novapharm.connective.static-guide-publication.v1',sourceSha:s,approvedDigest:receipt.overlay.candidateDigest,preparedRun:Number(process.env.PREPARED_RUN),preparedArtifactId:review.artifactId,baseline:receipt.baseline,baselineManifest:before,baselineRecords,deliveryRecords:after.filter(r=>scope.includes(r.path)),unchangedCount:before.length-1,owner,scope,checkoutAuthority:false},null,2)+'\n');
  }else if(mode==='prepublish'){
   const e=read(path.join(dir,'review','publication-evidence.json'));
@@ -110,11 +145,11 @@ async function main(){
   verifyDelta(e.baselineManifest,candidate);
   assert.deepEqual(candidate.filter(r=>scope.includes(r.path)),e.deliveryRecords);
   assert.deepEqual(selectBaseline(baselineWithoutOwnPending),receipt.baseline,'Baseline advanced after acceptance');
-  for(const r of e.baselineRecords)await liveRecord(r);
+  await verifyLiveRecords(e.baselineRecords,'baseline');
  }else if(mode==='live'){
   const e=read(path.join(dir,'review','publication-evidence.json'));assert.equal(e.approvedDigest,receipt.overlay.candidateDigest);assert.equal(e.sourceSha,s);
   const records=[...e.baselineRecords.filter(r=>!scope.includes(r.path)),...e.deliveryRecords];
-  let err;for(let attempt=0;attempt<12;attempt++){try{for(const r of records)await liveRecord(r);err=null;break;}catch(e){err=e;await new Promise(r=>setTimeout(r,5000));}}if(err)throw err;
+  let err;for(let attempt=0;attempt<12;attempt++){try{await verifyLiveRecords(records,'published');err=null;break;}catch(e){err=e;await new Promise(r=>setTimeout(r,5000));}}if(err)throw err;
   console.log('Verified exact live guide, collection, stylesheet and preserved reference routes. No checkout activation.');
  }else throw Error('Unsupported publication operation');
 }
