@@ -22,7 +22,7 @@ test('dynamic Oncology publish run accepted only with exact workflow provenance'
 });
 
 import {createHash} from 'node:crypto';
-import {approvedRecovery,checkManifest,exactBytes,recoverExact} from './lib/connective-exact-baseline-recovery.mjs';
+import {approvedRecovery,checkManifest,exactBytes,recoverExact,integrityFor} from './lib/connective-exact-baseline-recovery.mjs';
 test('review recovery is restricted to exact approved run and artifact',()=>{
  const b=approvedRecovery,run={...api()('actions/runs/123'),id:b.runId,head_sha:b.sourceSha};
  const base='https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/';
@@ -59,4 +59,12 @@ test('recovery rejects mismatched remote bytes and never follows a local symlink
   assert.equal(fs.readFileSync(path.join(good,'index.html'),'utf8'),'a');
   assert.equal(fs.readFileSync(outside,'utf8'),'a');
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('HTTP fetch enforces approved response integrity before consumption',async()=>{
+ const r={sha256:createHash('sha256').update('approved').digest('hex')};
+ const ok=await fetch('data:text/plain,approved',{integrity:integrityFor(r)});
+ assert.equal(await ok.text(),'approved');
+ await assert.rejects(fetch('data:text/plain,changed',{integrity:integrityFor(r)}));
+ assert.throws(()=>integrityFor({sha256:'invalid'}));
 });
