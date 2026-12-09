@@ -8,6 +8,7 @@ import {tmpdir} from "node:os";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {validGtin} from "../src/core/multibrand-retail.mjs";
+import {CONNECTIVE_OWNER_POLICY} from "./lib/connective-owner-activation-policy.mjs";
 
 const classes=new Set(["food_supplement","cosmetic","consumer_non_medicinal"]);
 const approvalKeys=["retailAuthority","retailPrice","vat","stock","fulfilment","sellerDelivery","ordering"];
@@ -95,13 +96,13 @@ export function prepareOffers(intake,publicCatalogue,root,now=Date.now(),verifyI
     reasons.push(key+" evidence");
    }
   }
-  if(!safeInteger(r.availableQuantity,1,10000))reasons.push("bounded stock quantity");
+  if(!safeInteger(r.availableQuantity,1,supplierBacked?CONNECTIVE_OWNER_POLICY.maxSupplierBackedOrderCapacity:10000))reasons.push("bounded stock quantity");
   if(!safeInteger(r.vatBasisPoints,0,2000)||![0,500,2000].includes(r.vatBasisPoints))reasons.push("VAT rate");
   if(!safeInteger(r.netMinor,1,99999999))reasons.push("verified net price");
   const expected=safeInteger(r.netMinor,1,99999999)&&[0,500,2000].includes(r.vatBasisPoints)
    ?r.netMinor+Math.floor((r.netMinor*r.vatBasisPoints+5000)/10000):null;
   if(!safeInteger(r.grossMinor,1,99999999)||r.grossMinor!==expected)reasons.push("VAT-inclusive price reconciliation");
-  if(!safeInteger(r.expiresAt,Math.floor(now/1000)+1,Math.floor(now/1000)+31*86400))reasons.push("time-bounded offer expiry");
+  if(!safeInteger(r.expiresAt,Math.floor(now/1000)+1,Math.min(Math.floor(now/1000)+31*86400,CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry)))reasons.push("time-bounded offer expiry");
   if(!supplierBacked){
    const stockObserved=time(r.evidence?.stock?.observedAt);
    if(!Number.isFinite(stockObserved)||!Number.isSafeInteger(r.expiresAt)||
@@ -141,6 +142,14 @@ function selfTest(){
  assert.equal(supplierOffer.supplyModel,"supplier_backed");
  assert.equal(supplierOffer.stockVerified,false);
  assert.equal(supplierOffer.orderingCapacityOnly,true);
+ assert.equal(prepareOffers([{...backed,availableQuantity:1000}],[p],".",n,()=>true).offers.length,1);
+ assert.equal(prepareOffers([{...backed,availableQuantity:1001}],[p],".",n,()=>true).offers.length,0);
+ const nearEnd=(CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry-3600)*1000;
+ const recentStamp=new Date(nearEnd-1000).toISOString().replace(".000Z","Z");
+ const recentEvidence=Object.fromEntries(approvalKeys.map(k=>[k,{confirmed:true,reference:"synthetic_"+k,reviewedBy:"Test reviewer",observedAt:recentStamp}]));
+ const lastOffer={...backed,evidence:recentEvidence,expiresAt:CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry};
+ assert.equal(prepareOffers([lastOffer],[p],".",nearEnd,()=>true).offers.length,1);
+ assert.equal(prepareOffers([{...lastOffer,expiresAt:lastOffer.expiresAt+1}],[p],".",nearEnd,()=>true).offers.length,0);
  assert.equal(prepareOffers([{...backed,evidence:{...backed.evidence,stock:{confirmed:false,reference:"unverified",reviewedBy:"Test reviewer"}}}],[p],".",n,()=>true).offers.length,0);
  const good=prepareOffers([rec],[p],".",n,()=>true);
  assert.equal(good.offers.length,1);assert.equal(good.blocked.length,0);
