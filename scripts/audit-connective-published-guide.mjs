@@ -14,17 +14,18 @@ const priorBaseline='8595ab6796af6dafa7d8022a06324bbdcc640bce';
 const api=p=>JSON.parse(execFileSync('gh',['api','repos/'+repo+'/'+p],{encoding:'utf8',timeout:60000,maxBuffer:32*1024*1024}));
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+// An environment job can be marked failed after its Pages deployment step
+// succeeds. Never skip a newer failed attempt and assume its predecessor is live.
 function latest(){
  const ds=api('deployments?environment=github-pages&per_page=100');
  assert.ok(Array.isArray(ds)&&ds.length);
- for(const d of ds){
-  assert.ok(Number.isSafeInteger(d.id));
-  const ss=api('deployments/'+d.id+'/statuses?per_page=100');
-  assert.ok(Array.isArray(ss)&&ss.length<100);
-  if(['queued','pending','in_progress','waiting'].includes(ss[0]?.state))throw Error('Deployment pending; refresh audit');
-  const success=ss.find(s=>s.state==='success');if(success)return {deployment:d,status:success};
- }
- throw Error('No successful Pages deployment');
+ const d=ds[0];assert.ok(Number.isSafeInteger(d.id));
+ const ss=api('deployments/'+d.id+'/statuses?per_page=100');
+ assert.ok(Array.isArray(ss)&&ss.length>0&&ss.length<100);
+ const status=ss[0];assert.ok(Number.isSafeInteger(status.id));
+ assert.ok(['success','failure','error'].includes(status.state),'Latest deployment is not terminal; refresh audit');
+ console.error('Latest Pages environment attempt',d.id,d.sha,status.state,status.id);
+ return {deployment:d,status,statuses:ss};
 }
 function artifact(id,name,expectedId,expectedDigest){
  const list=api('actions/runs/'+id+'/artifacts?per_page=100');
@@ -40,13 +41,13 @@ function download(id,name,dir){
 async function audit(dir){
  assert.equal(process.env.GITHUB_REPOSITORY,repo);
  const current=latest();
- assert.equal(current.deployment.sha,sourceSha,'Different latest deployed source; audit refused');
+ assert.equal(current.deployment.sha,sourceSha,'Different latest deployment attempt; audit refused');
  const link='https://github.com/'+repo+'/actions/runs/'+runId;
- assert.ok([current.status.log_url,current.status.target_url].some(u=>u===link||typeof u==='string'&&u.startsWith(link+'/')),'Latest successful deployment is not the pinned dispatch');
+ assert.ok(current.statuses.some(s=>[s.log_url,s.target_url].some(u=>u===link||typeof u==='string'&&u.startsWith(link+'/'))),'Latest deployment attempt is not the pinned dispatch');
  const run=api('actions/runs/'+runId);
  assert.equal(run.id,runId);assert.equal(run.repository?.full_name,repo);assert.equal(run.head_repository?.full_name,repo);
  assert.equal(run.head_sha,sourceSha);assert.equal(run.head_branch,'main');assert.equal(run.event,'workflow_dispatch');assert.equal(run.actor?.login,'NovapharmHealthacre');
- assert.equal(run.path,'.github/workflows/connective-scoped-price-guide-publication.yml');assert.equal(run.status,'completed');assert.equal(run.conclusion,'failure');
+ assert.equal(run.workflow_id,446403391);assert.equal(run.path,'.github/workflows/connective-scoped-price-guide-publication.yml');assert.equal(run.status,'completed');assert.equal(run.conclusion,'failure');
  const jobs=api('actions/runs/'+runId+'/jobs?per_page=100');assert.equal(jobs.total_count,2);
  const candidate=jobs.jobs.find(j=>j.name==='candidate'),publish=jobs.jobs.find(j=>j.name==='publish');
  assert.equal(candidate?.conclusion,'success');assert.equal(publish?.conclusion,'failure');
@@ -76,14 +77,14 @@ async function audit(dir){
  const live=[...e.baselineRecords.filter(r=>!e.scope.includes(r.path)),...e.deliveryRecords];
  await verifyLiveRecords(live,'published');
  assert.deepEqual(latest(),current,'Deployment changed during audit');
- fs.writeFileSync(path.join(review,'post-publication-audit.json'),JSON.stringify({schema:'novapharm.connective.read-only-live-audit.v1',sourceSha,runId,preparedRun,candidateDigest:expectedDigest,files:records.length,liveVerified:live.map(r=>r.path),deploymentId:current.deployment.id,statusId:current.status.id,checkoutAuthority:false,publicationPerformed:false},null,2)+'\n');
+ fs.writeFileSync(path.join(review,'post-publication-audit.json'),JSON.stringify({schema:'novapharm.connective.read-only-live-audit.v1',sourceSha,runId,preparedRun,candidateDigest:expectedDigest,files:records.length,liveVerified:live.map(r=>r.path),deploymentId:current.deployment.id,statusId:current.status.id,environmentStatus:current.status.state,pagesStepSucceeded:true,checkoutAuthority:false,publicationPerformed:false},null,2)+'\n');
  console.log('PASS read-only audit: 1949 exact artifact files, 15 exact live routes; no redeployment or payment changes.');
 }
 const [mode,dir]=process.argv.slice(2);
 if(mode==='select'){
- const d=latest().deployment;
+ const current=latest(),d=current.deployment;
  if(d.sha===sourceSha)console.log('audit');
- else if(d.sha===priorBaseline)console.log('prepare');
+ else if(d.sha===priorBaseline&&current.status.state==='success')console.log('prepare');
  else throw Error('Unexpected deployment; no automatic preparation or audit');
 }else if(mode==='audit'){assert.ok(path.isAbsolute(dir||''));await audit(dir);}
 else throw Error('Expected select or audit');
