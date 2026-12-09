@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateReview} from './connective-guarded-price-guide-publication.mjs';
+import {validateReview,validateLiveRecords} from './connective-guarded-price-guide-publication.mjs';
 const repo='NovapharmHealthacre/novapharm-website',sourceSha='a'.repeat(40),approvedDigest='b'.repeat(64);
 function fixture(){
  return {sourceSha,approvedDigest,
@@ -15,4 +15,20 @@ test('foreign repository, wrong branch, stale SHA, workflow identity and PR evid
 });
 test('wrong digest, expired evidence, unrelated change, payment scope or incomplete browser acceptance cannot authorize',()=>{
  for(const mutate of [f=>f.approvedDigest='c'.repeat(64),f=>f.artifact.expired=true,f=>f.receipt.overlay.changed.push({path:'index.html'}),f=>f.receipt.overlay.rows=298,f=>f.browser.productionAuthorization=true,f=>f.browser.checks.pop(),f=>f.browser.checks[0].pass=false]){const f=fixture();mutate(f);assert.throws(()=>validateReview(f));}
+});
+
+test('live verification accepts only the exact fixed public route set for each stage',()=>{
+ const paths=['index.html','technology/index.html','oncology/index.html','contact/index.html','account-application/index.html','products/index.html','products/health-and-wellbeing/index.html','products/marketplace/index.html','products/nutraxin/bag/index.html','portal/index.html','legal/privacy/index.html','shopping/nutraxin-uk.tsv','assets/js/nutraxin-retail-store.js'];
+ const records=paths.map(path=>({path,bytes:123,sha256:'d'.repeat(64)}));
+ assert.equal(validateLiveRecords(records,'baseline').size,13);
+ const published=[...records,...['products/health-and-wellbeing/price-guide/index.html','assets/css/connective-price-guide-scoped.css'].map(path=>({path,bytes:123,sha256:'e'.repeat(64)}))];
+ assert.equal(validateLiveRecords(published,'published').size,15);
+ assert.throws(()=>validateLiveRecords(published,'baseline'));
+ assert.throws(()=>validateLiveRecords(records,'published'));
+ assert.throws(()=>validateLiveRecords(records,'other'));
+ for(const invalid of ['https://example.com/private','../secret.txt','index.html?secret=1','internal/customer-data.json','index.html']) {
+  assert.throws(()=>validateLiveRecords([...records.slice(0,-1),{...records[12],path:invalid}],'baseline'));
+ }
+ assert.throws(()=>validateLiveRecords([{...records[0],sha256:'bad'},...records.slice(1)],'baseline'));
+ assert.throws(()=>validateLiveRecords([{...records[0],bytes:-1},...records.slice(1)],'baseline'));
 });
