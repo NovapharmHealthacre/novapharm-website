@@ -69,35 +69,6 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4311/products/health-and-wellbeing/price-guide/ >/dev/null && break; sleep 1; done
           node scripts/test-connective-scoped-price-guide-browser.mjs
-      - name: Seal the recovered original public baseline for read-only archive migration
-        env:
-          GH_TOKEN: ""
-          CONNECTIVE_REVIEW_DIR: ${{ runner.temp }}/connective-review
-        run: |
-          set -euo pipefail
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {createHash} from 'node:crypto';
-          import {manifest} from './scripts/prepare-connective-scoped-price-guide.mjs';
-          const dir=process.env.CONNECTIVE_REVIEW_DIR;
-          const records=manifest(path.join(dir,'baseline'));
-          const receipt=JSON.parse(fs.readFileSync(path.join(dir,'review','receipt.json'),'utf8'));
-          assert.equal(records.length,1947);
-          const digest=createHash('sha256').update(JSON.stringify(records)).digest('hex');
-          assert.equal(digest,receipt.overlay.baselineDigest);
-          assert.equal(digest,'43681f786b8cb7be996f7cd41bfad059ba5d5b2105794158f889c278e5fa5a8d');
-          console.log('Sealed exact historical baseline:',digest,records.length);
-          JS
-          tar --create --file "$CONNECTIVE_REVIEW_DIR/review/original-baseline.tar" --directory "$CONNECTIVE_REVIEW_DIR/baseline" .
-      - name: Retain immutable verified baseline as a nondeployment review artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: connective-original-baseline-review-1947
-          path: ${{ runner.temp }}/connective-review/review/original-baseline.tar
-          if-no-files-found: error
-          retention-days: 14
       - name: Retain review receipts only, never a Pages deployment artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
