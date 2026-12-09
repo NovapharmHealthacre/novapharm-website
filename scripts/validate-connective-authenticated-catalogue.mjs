@@ -1,7 +1,7 @@
 // Offline evidence qualification, not a payment admission or a provider integration.
 import assert from "node:assert/strict";
 import {createHash,createPublicKey,verify} from "node:crypto";
-import {CONNECTIVE_OWNER_POLICY} from "./lib/connective-owner-activation-policy.mjs";
+import {CONNECTIVE_OWNER_POLICY,isConnectivePaymentExcluded} from "./lib/connective-owner-activation-policy.mjs";
 const digest=b=>createHash("sha256").update(b).digest("hex");
 const json=JSON.stringify;
 const str=(v,n=200)=>typeof v==="string"&&v.trim()===v&&v.length>0&&v.length<=n;
@@ -59,6 +59,7 @@ export function assessAuthenticatedCatalogue({payload,authentication,trust,appro
   const rows=batch.rows.map(r=>{
     const reasons=[];
     const p=approved.get(r.gtin);
+    if(isConnectivePaymentExcluded(r.gtin))reasons.push("owner payment scope exclusion");
     if(!/^\d{13}$/.test(r.gtin)||!str(r.brand)||!str(r.name)||!str(r.pack)||!str(r.unit))reasons.push("identity");
     if(!int(r.wholesaleMinor,1,99999999)||r.currency!=="GBP"||![0,500,2000].includes(r.vatBasisPoints)||
       !int(r.moq,1,10000)||!int(r.chargesMinor,0,99999999))reasons.push("commercial evidence");
