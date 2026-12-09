@@ -35,12 +35,15 @@ export function exactBytes(record,bytes){assert.equal(bytes.length,record.bytes,
 function sourceBytes(root,r){
  const p=path.join(root,r.path);let fd;try{fd=fs.openSync(p,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const stat=fs.fstatSync(fd);if(!stat.isFile()||stat.size!==r.bytes)return null;const b=fs.readFileSync(fd);return b.length===r.bytes&&hash(b)===r.sha256?b:null;}catch(e){if(['ENOENT','ENOTDIR','ELOOP'].includes(e.code))return null;throw e;}finally{if(fd!==undefined)fs.closeSync(fd);}
 }
+// Require the pinned digest at the HTTP client boundary as well as at the disk
+// boundary. A mismatched response must fail before it can be consumed.
+export function integrityFor(r){assert.match(r.sha256,sha64);return 'sha256-'+Buffer.from(r.sha256,'hex').toString('base64');}
 async function download(r){
  const p=r.path.split('/').map(encodeURIComponent).join('/');
  const urls=r.path==='index.html'?['/','/index.html']:r.path.endsWith('/index.html')?['/'+p.slice(0,-10),'/'+p]:['/'+p];
  let failure;
  for(const route of urls){try{
-  const res=await fetch('https://novapharmhealthcare.com'+route,{redirect:'error',signal:AbortSignal.timeout(20000)});
+  const res=await fetch('https://novapharmhealthcare.com'+route,{redirect:'error',integrity:integrityFor(r),signal:AbortSignal.timeout(20000)});
   assert.equal(res.status,200,'HTTP status '+res.status);
   const chunks=[];let n=0;
   for await(const chunk of res.body){n+=chunk.length;assert.ok(n<=r.bytes,'Response exceeds approved size');chunks.push(Buffer.from(chunk));}
