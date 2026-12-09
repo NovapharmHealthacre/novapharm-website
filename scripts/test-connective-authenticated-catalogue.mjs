@@ -66,3 +66,26 @@ test("entire catalogue is not constrained by brand or previous priority scope",(
   const input=f.build(),report=assessAuthenticatedCatalogue(input);
   assert.equal(report.candidates,395);assert.equal(assessOwnerRelease(input,f.owner(report),now).ownerReviewCount,395);
 });
+
+test("owner ceiling never invents supply or extends current authenticated evidence",()=>{
+ const f=fixture();
+ f.batch.rows[0].confirmedUnits=5000;
+ let report=assessAuthenticatedCatalogue(f.build());
+ assert.equal(report.rows[0].maxOwnerOrderCapacity,1000);
+ assert.equal(report.contractualApprovalExpiry,1859327999);
+ f.batch.rows[0].confirmedUnits=17;
+ report=assessAuthenticatedCatalogue(f.build());
+ assert.equal(report.rows[0].maxOwnerOrderCapacity,17);
+ f.batch.rows[0].confirmedUnits=0;
+ report=assessAuthenticatedCatalogue(f.build());
+ assert.equal(report.rows[0].maxOwnerOrderCapacity,0);
+ assert.equal(report.candidates,0);
+ const late=1859327999-3600;
+ f.batch.rows[0].confirmedUnits=17;
+ f.trust.revocationCheckedAt=late-1;
+ f.batch.issuedAt=late-20;f.batch.expiresAt=1859327999;
+ f.batch.rows[0].issuedAt=late-20;f.batch.rows[0].expiresAt=1859327999;
+ assert.equal(assessAuthenticatedCatalogue({...f.build(),now:late}).candidates,1);
+ f.batch.expiresAt=1859328000;f.batch.rows[0].expiresAt=1859328000;
+ assert.throws(()=>assessAuthenticatedCatalogue({...f.build(),now:late}));
+});

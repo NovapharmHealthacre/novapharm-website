@@ -1,12 +1,13 @@
 // Offline evidence qualification, not a payment admission or a provider integration.
 import assert from "node:assert/strict";
 import {createHash,createPublicKey,verify} from "node:crypto";
+import {CONNECTIVE_OWNER_POLICY} from "./lib/connective-owner-activation-policy.mjs";
 const digest=b=>createHash("sha256").update(b).digest("hex");
 const json=JSON.stringify;
 const str=(v,n=200)=>typeof v==="string"&&v.trim()===v&&v.length>0&&v.length<=n;
 const id=v=>str(v,120)&&/^[A-Za-z0-9._:@-]+$/.test(v);
 const int=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
-const validTime=(i,e,now)=>int(i,1,now)&&int(e,now+1,i+31*86400);
+const validTime=(i,e,now)=>int(i,1,now)&&int(e,now+1,Math.min(i+31*86400,CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry));
 const keyFingerprint=k=>digest(createPublicKey(k).export({type:"spki",format:"der"}));
 function verifySignature(key,bytes,sig){
   const k=createPublicKey(key);
@@ -70,12 +71,12 @@ export function assessAuthenticatedCatalogue({payload,authentication,trust,appro
     if(!p||p.identityConfirmed!==true||p.imageRightsConfirmed!==true||p.publicListingApproved!==true||
       !["food_supplement","cosmetic","consumer_non_medicinal"].includes(p.productClass)||
       r.productClass!==p.productClass||r.brand?.toUpperCase()!==p.brand?.toUpperCase()||r.name!==p.name||r.pack!==p.pack)reasons.push("approved catalogue or regulatory eligibility");
-    return {rowId:r.rowId,gtin:r.gtin,rowSha256:digest(json(r)),status:reasons.length?"held":"supplier_evidence_candidate",reasons};
+    return {rowId:r.rowId,gtin:r.gtin,rowSha256:digest(json(r)),status:reasons.length?"held":"supplier_evidence_candidate",maxOwnerOrderCapacity:reasons.length?0:Math.min(r.confirmedUnits,CONNECTIVE_OWNER_POLICY.maxSupplierBackedOrderCapacity),reasons};
   });
   return {schema:"novapharm.connective.catalogue-assessment.v1",batchId:batch.batchId,catalogueVersion:batch.catalogueVersion,
     updateMode:batch.updateMode,requiresFullReconciliation:batch.updateMode==="full",payloadSha256,method:auth.method,
     issuer:auth.issuer,authenticationFingerprint:keyFingerprint(authenticationKey),validUntil:Math.min(batch.expiresAt,trust.revocationCheckedAt+3600,auth.method==="A"?auth.verifiedAt+3600:Infinity),
-    requested:rows.length,candidates:rows.filter(r=>r.status==="supplier_evidence_candidate").length,rows,productionAuthorized:false};
+    contractualApprovalExpiry:CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry,requested:rows.length,candidates:rows.filter(r=>r.status==="supplier_evidence_candidate").length,rows,productionAuthorized:false};
 }
 export function assessOwnerRelease(input,ownerApproval,now=Math.floor(Date.now()/1000)){
   // Recompute authenticated supplier evidence; never trust a fabricated assessment object.
