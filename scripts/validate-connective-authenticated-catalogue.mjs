@@ -44,12 +44,32 @@ export function assessAuthenticatedCatalogue({payload,authentication,trust,appro
     authenticationKey=trust.platformVerifierPublicKey;
     const {signature,...receipt}=auth;
     verifySignature(authenticationKey,Buffer.from(json({schema:"novapharm.connective.platform-verification.v1",receipt})),signature);
+  }else if(auth.method==="C"){
+    // A verified handwritten-signature route is available only where both parties
+    // have expressly agreed to it. An owner's assertion or visible ink is not a verifier receipt.
+    const a=trust.wetSignatureAlternative;
+    const hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+    assert(a?.bilateralVariationVerified===true&&hex(a.variationDocumentSha256)&&
+      str(a.variationVerificationReference,500)&&int(a.effectiveAt,1,now)&&
+      auth.variationDocumentSha256===a.variationDocumentSha256&&
+      auth.credentialId===a.verifierCredentialId&&auth.signerEmail===trust.supplierCorporateEmail&&
+      hex(auth.signedDocumentSha256)&&hex(auth.verificationRecordSha256)&&
+      int(auth.supplierSignedAt,a.effectiveAt,now)&&int(auth.verifiedAt,Math.max(auth.supplierSignedAt,now-3600),now)&&
+      auth.bothSignaturesVerified===true&&auth.signerAuthorityVerified===true&&
+      auth.supplierConfirmationIndependentlyVerified===true&&auth.exactAnnexBindingVerified===true&&
+      auth.deterministicPayloadMappingVerified===true&&auth.revocationChecked===true,
+      "Verified bilateral alternative and independent handwritten-signature verification required");
+    authenticationKey=a.verifierPublicKey;
+    const {signature,...receipt}=auth;
+    verifySignature(authenticationKey,Buffer.from(json({schema:"novapharm.connective.wet-signature-verification.v1",receipt})),signature);
   }else throw Error("Unknown authentication method");
   const batch=JSON.parse(payload.toString("utf8"));
   assert(batch.schema==="novapharm.connective.supplier-catalogue.v1"&&batch.agreementId===trust.agreementId&&
     batch.issuer===auth.issuer&&id(batch.batchId)&&id(batch.catalogueVersion)&&validTime(batch.issuedAt,batch.expiresAt,now)&&
     !trust.revokedBatchIds.includes(batch.batchId)&&Array.isArray(batch.rows)&&batch.rows.length>0&&batch.rows.length<=100000,
     "Invalid, expired or revoked supplier batch");
+  if(auth.method==="C")assert(batch.issuedAt===auth.supplierSignedAt,
+    "Handwritten batch issue time must match verified supplier signature");
   // Never infer renewal or withdrawal from omissions. Full replacement needs separate reconciliation.
   assert(batch.updateMode==="partial"||batch.updateMode==="full","Explicit update mode required");
   unique(batch.rows,"rowId");unique(batch.rows,"supplierSku");unique(batch.rows,"gtin");
@@ -76,7 +96,7 @@ export function assessAuthenticatedCatalogue({payload,authentication,trust,appro
   });
   return {schema:"novapharm.connective.catalogue-assessment.v1",batchId:batch.batchId,catalogueVersion:batch.catalogueVersion,
     updateMode:batch.updateMode,requiresFullReconciliation:batch.updateMode==="full",payloadSha256,method:auth.method,
-    issuer:auth.issuer,authenticationFingerprint:keyFingerprint(authenticationKey),validUntil:Math.min(batch.expiresAt,trust.revocationCheckedAt+3600,auth.method==="A"?auth.verifiedAt+3600:Infinity),
+    issuer:auth.issuer,authenticationFingerprint:keyFingerprint(authenticationKey),validUntil:Math.min(batch.expiresAt,trust.revocationCheckedAt+3600,["A","C"].includes(auth.method)?auth.verifiedAt+3600:Infinity),
     contractualApprovalExpiry:CONNECTIVE_OWNER_POLICY.contractualApprovalExpiry,requested:rows.length,candidates:rows.filter(r=>r.status==="supplier_evidence_candidate").length,rows,productionAuthorized:false};
 }
 export function assessOwnerRelease(input,ownerApproval,now=Math.floor(Date.now()/1000)){
