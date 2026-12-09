@@ -81,6 +81,14 @@ function verifyCandidate(dir,receipt){
 async function main(){
  const [mode,dir]=process.argv.slice(2);assert.ok(path.isAbsolute(dir||''));
  const s=exactOwner();
+ // The general production hold and every customer permission must remain unchanged.
+ const constraints=read('config/intelligence/owner-production-constraints.json');
+ assert.equal(constraints.productionSignoff,'not_granted');
+ assert.equal(constraints.publicBrandingRelease?.enabled,true);
+ assert.equal(constraints.publicBrandingRelease?.scope,'public-static-with-preserved-contact');
+ assert.equal(constraints.publicBrandingRelease?.signoff,'granted');
+ assert.equal(Object.keys(constraints.productionPermissions).length,11);
+ assert.ok(Object.values(constraints.productionPermissions).every(v=>v===false));
  const review=prior(dir,s),receipt=review.receipt;
  const local=read(path.join(dir,'review','receipt.json'));
  assert.deepEqual(local,receipt,'Prepared receipt differs from exact-main review');
@@ -90,13 +98,16 @@ async function main(){
   const baselineRecords=verifyCritical(before,receipt.verifiedLivePaths);
   assert.deepEqual(selectBaseline(api),receipt.baseline);
   for(const r of baselineRecords)await liveRecord(r);
-  fs.writeFileSync(path.join(dir,'review','publication-evidence.json'),JSON.stringify({schema:'novapharm.connective.static-guide-publication.v1',sourceSha:s,approvedDigest:receipt.overlay.candidateDigest,preparedRun:Number(process.env.PREPARED_RUN),preparedArtifactId:review.artifactId,baseline:receipt.baseline,baselineRecords,deliveryRecords:after.filter(r=>scope.includes(r.path)),unchangedCount:before.length-1,owner,scope,checkoutAuthority:false},null,2)+'\n');
+  fs.writeFileSync(path.join(dir,'review','publication-evidence.json'),JSON.stringify({schema:'novapharm.connective.static-guide-publication.v1',sourceSha:s,approvedDigest:receipt.overlay.candidateDigest,preparedRun:Number(process.env.PREPARED_RUN),preparedArtifactId:review.artifactId,baseline:receipt.baseline,baselineManifest:before,baselineRecords,deliveryRecords:after.filter(r=>scope.includes(r.path)),unchangedCount:before.length-1,owner,scope,checkoutAuthority:false},null,2)+'\n');
  }else if(mode==='prepublish'){
   const e=read(path.join(dir,'review','publication-evidence.json'));
   assert.equal(e.sourceSha,s);assert.equal(e.approvedDigest,receipt.overlay.candidateDigest);assert.equal(e.preparedArtifactId,review.artifactId);assert.equal(e.owner,owner);assert.deepEqual(e.scope,scope);assert.equal(e.checkoutAuthority,false);
   assert.deepEqual(e.baseline,receipt.baseline);
+  assert.equal(digest(e.baselineManifest),receipt.overlay.baselineDigest);
+  assert.deepEqual(e.baselineRecords,verifyCritical(e.baselineManifest,receipt.verifiedLivePaths));
   const candidate=manifest(path.join(dir,'candidate'));
   assert.equal(digest(candidate),e.approvedDigest);
+  verifyDelta(e.baselineManifest,candidate);
   assert.deepEqual(candidate.filter(r=>scope.includes(r.path)),e.deliveryRecords);
   assert.deepEqual(selectBaseline(baselineWithoutOwnPending),receipt.baseline,'Baseline advanced after acceptance');
   for(const r of e.baselineRecords)await liveRecord(r);
