@@ -148,3 +148,32 @@ test("handwritten signature alternative requires bilateral agreement, independen
  f.trust.wetSignatureAlternative.bilateralVariationVerified=false;
  assert.throws(()=>assessAuthenticatedCatalogue(qualified));
 });
+
+test("renewal bridge preserves historical prices without treating commercial confirmation as authentication",async()=>{
+ const {readPinnedCommercialRegister,reconcileRenewalDrafts}=await import("./reconcile-connective-commercial-renewal.mjs");
+ assert.throws(()=>readPinnedCommercialRegister(Buffer.from("{}"),[]),/Exact reviewed/);
+ const f=fixture(),r=f.batch.rows[0],p={...f.approvedCatalogue[0],category:"Supplements",image:"/fixture.webp"};
+ r.supplierSku=r.gtin; r.confirmedUnits=17;
+ const sku="NP-CP-"+r.gtin;
+ const commercial={productionAuthorized:false,batchId:f.batch.batchId,rows:[{gtin:r.gtin,novapharmSku:sku,
+  declaredWholesaleMinor:r.wholesaleMinor,declaredOrderingIdentifier:r.gtin,declaredAvailabilityUnits:1000}]};
+ const old={sku,gtin:r.gtin,name:p.name,brand:p.brand,pack:p.pack,category:p.category,image:p.image,productClass:p.productClass,
+  expiresAt:now-100,netMinor:400,grossMinor:480,vatBasisPoints:2000,availableQuantity:12,
+  orderingEnabled:true,supplyModel:"supplier_backed",supplierBackedOrdering:true,stockVerified:false};
+ for(const k of ["identityConfirmed","imageRightsConfirmed","ukRetailApproved","priceApproved","vatTreatmentVerified","fulfilmentVerified","sellerDeliveryCommitment","labelInformationVerified","orderingCapacityOnly"])old[k]=true;
+ const snapshot={region:"eu-north-1",table:"novapharm-production-nutraxin-payment-ledger",coverageComplete:true,
+  capturedAt:new Date(now*1000).toISOString(),rows:[{pk:{S:"RETAIL#APPROVED"},sk:{S:sku},offerJson:{S:JSON.stringify(old)}}]};
+ const run=(auth=null)=>reconcileRenewalDrafts(commercial,snapshot,[p],now,auth);
+ let report=run();
+ assert.equal(report.prepared,1);assert.equal(report.authenticatedCandidates,0);assert.equal(report.rows[0].verifiedCapacity,0);
+ assert.equal(report.rows[0].retailGrossMinor,480);assert.equal(report.rows[0].marginMinor,100);
+ report=run(f.build());
+ assert.equal(report.authenticatedCandidates,1);assert.equal(report.rows[0].verifiedCapacity,12);
+ assert.equal(report.productionAuthorized,false);assert.equal(report.rows[0].productionAuthorized,false);
+ r.wholesaleMinor++;assert.equal(run(f.build()).authenticatedCandidates,0);r.wholesaleMinor--;
+ r.dispatchBusinessDays=4;assert.equal(run(f.build()).authenticatedCandidates,0);r.dispatchBusinessDays=3;
+ r.issuedAt=now-110;f.batch.issuedAt=now-120;assert.equal(run(f.build()).authenticatedCandidates,0);
+ snapshot.capturedAt=new Date((now-301)*1000).toISOString();assert.throws(()=>run());
+ snapshot.capturedAt=new Date(now*1000).toISOString();
+ commercial.rows[0].gtin="4004148013010";commercial.rows[0].novapharmSku="NP-CP-4004148013010";assert.throws(()=>run());
+});
