@@ -122,3 +122,29 @@ test("returned commercial confirmation binds exact reduced scope without authent
  delete unsigned.authentication.signature;
  assert.throws(()=>assessAuthenticatedCatalogue(unsigned));
 });
+
+test("handwritten signature alternative requires bilateral agreement, independent verification and exact payload binding",()=>{
+ const f=fixture(),keys=generateKeyPairSync("ed25519");
+ const input=f.build(),variation="b".repeat(64);
+ f.trust.wetSignatureAlternative={bilateralVariationVerified:true,variationDocumentSha256:variation,
+   variationVerificationReference:"synthetic-only",effectiveAt:now-100,verifierCredentialId:"wet-verifier",
+   verifierPublicKey:keys.publicKey.export({type:"spki",format:"pem"})};
+ const receipt={method:"C",payloadSha256:sha(input.payload),issuer:f.trust.supplierIssuer,
+   credentialId:"wet-verifier",signerEmail:f.trust.supplierCorporateEmail,
+   variationDocumentSha256:variation,signedDocumentSha256:"c".repeat(64),verificationRecordSha256:"d".repeat(64),
+   supplierSignedAt:f.batch.issuedAt,verifiedAt:now-10,bothSignaturesVerified:true,signerAuthorityVerified:true,
+   supplierConfirmationIndependentlyVerified:true,exactAnnexBindingVerified:true,deterministicPayloadMappingVerified:true,
+   revocationChecked:true};
+ const withReceipt=r=>({...input,authentication:{...r,signature:sign(null,Buffer.from(JSON.stringify({schema:"novapharm.connective.wet-signature-verification.v1",receipt:r})),keys.privateKey).toString("base64")}});
+ const qualified=withReceipt(receipt);
+ const report=assessAuthenticatedCatalogue(qualified);
+ assert.equal(report.candidates,1);assert.equal(report.productionAuthorized,false);assert.equal(report.method,"C");
+ assert.equal(assessOwnerRelease(qualified,f.owner(report),now).ownerReviewCount,1);
+ for(const change of [{supplierConfirmationIndependentlyVerified:false},{bothSignaturesVerified:false},{deterministicPayloadMappingVerified:false},{exactAnnexBindingVerified:false},{variationDocumentSha256:"e".repeat(64)},{verifiedAt:now-3601},{supplierSignedAt:f.batch.issuedAt-1}]){
+   assert.throws(()=>assessAuthenticatedCatalogue(withReceipt({...receipt,...change})));
+ }
+ assert.throws(()=>assessAuthenticatedCatalogue({...qualified,payload:Buffer.from(input.payload.toString()+" ")}));
+ assert.throws(()=>assessAuthenticatedCatalogue({...qualified,authentication:{...qualified.authentication,signature:undefined}}));
+ f.trust.wetSignatureAlternative.bilateralVariationVerified=false;
+ assert.throws(()=>assessAuthenticatedCatalogue(qualified));
+});
