@@ -22,7 +22,7 @@ test('dynamic Oncology publish run accepted only with exact workflow provenance'
 });
 
 import {createHash} from 'node:crypto';
-import {approvedRecovery,checkManifest,exactBytes,recoverExact,integrityFor} from './lib/connective-exact-baseline-recovery.mjs';
+import {approvedRecovery,checkManifest,sealedArchive,selectSealedArchive,verifyRecoveredManifest} from './lib/connective-exact-baseline-recovery.mjs';
 test('review recovery is restricted to exact approved run and artifact',()=>{
  const b=approvedRecovery,run={...api()('actions/runs/123'),id:b.runId,head_sha:b.sourceSha};
  const base='https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/';
@@ -40,31 +40,24 @@ test('manifest digest, scope, path and byte validation fail closed',()=>{
  assert.deepEqual(checkManifest(receipt,records,authorization,anchor,anchor),records);
  assert.throws(()=>checkManifest(receipt,[{...record,path:'../index.html'}],authorization,anchor,anchor));
  assert.throws(()=>checkManifest(receipt,records,{...authorization,digest:'wrong'},anchor,anchor));
- assert.equal(exactBytes(record,Buffer.from('a')).toString(),'a');assert.throws(()=>exactBytes(record,Buffer.from('b')));
 });
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-test('recovery rejects mismatched remote bytes and never follows a local symlink',async()=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'connective-recovery-'));
- try{
-  const root=path.join(dir,'source');fs.mkdirSync(root);
-  const record={path:'index.html',bytes:1,sha256:createHash('sha256').update('a').digest('hex')};
-  const local=path.join(root,'index.html');const outside=path.join(dir,'outside');fs.writeFileSync(outside,'a');fs.symlinkSync(outside,local);
-  const bad=path.join(dir,'bad');let remote=0;
-  await assert.rejects(recoverExact([record],root,bad,async()=>{remote++;return Buffer.from('b');}),/Unverified recovery content/);
-  assert.equal(remote,1);assert.equal(fs.existsSync(path.join(bad,'index.html')),false);
-  const good=path.join(dir,'good');await recoverExact([record],root,good,async()=>Buffer.from('a'));
-  assert.equal(fs.readFileSync(path.join(good,'index.html'),'utf8'),'a');
-  assert.equal(fs.readFileSync(outside,'utf8'),'a');
- }finally{fs.rmSync(dir,{recursive:true,force:true});}
+test('sealed archive source is pinned to exact successful workflow, run, artifact and digest',()=>{
+ const a=sealedArchive,repo='NovapharmHealthacre/novapharm-website';
+ const run={id:a.runId,workflow_id:a.workflowId,path:'.github/workflows/connective-verified-pages-baseline.yml',head_sha:a.sourceSha,head_branch:'feat/connective-verified-pages-baseline-20261208',event:'pull_request',repository:{full_name:repo},head_repository:{full_name:repo},status:'completed',conclusion:'success'};
+ const item={id:a.artifactId,name:a.name,digest:a.digest,expired:false};
+ const fixture=(r=run,i=item)=>api({['actions/runs/'+a.runId]:r,['actions/runs/'+a.runId+'/artifacts?per_page=100']:{total_count:1,artifacts:[i]}});
+ assert.deepEqual(selectSealedArchive(fixture()),a);
+ for(const patch of [{expired:true},{id:1},{digest:'sha256:wrong'}])assert.throws(()=>selectSealedArchive(fixture(run,{...item,...patch})));
+ for(const patch of [{head_sha:sha},{workflow_id:1},{conclusion:'failure'},{head_repository:{full_name:'other/repo'}}])assert.throws(()=>selectSealedArchive(fixture({...run,...patch})));
 });
-
-test('HTTP fetch enforces approved response integrity before consumption',async()=>{
- const r={sha256:createHash('sha256').update('approved').digest('hex')};
- const ok=await fetch('data:text/plain,approved',{integrity:integrityFor(r)});
- assert.equal(await ok.text(),'approved');
- await assert.rejects(fetch('data:text/plain,changed',{integrity:integrityFor(r)}));
- assert.throws(()=>integrityFor({sha256:'invalid'}));
+test('sealed archive rejects any changed, missing or additional file',()=>{
+ const h=x=>createHash('sha256').update(x).digest('hex');
+ const records=[{path:'index.html',bytes:1,sha256:h('a')}];
+ const anchor={files:1,baselineDigest:h(JSON.stringify(records))};
+ assert.doesNotThrow(()=>verifyRecoveredManifest(records,records,anchor));
+ assert.throws(()=>verifyRecoveredManifest([{...records[0],sha256:h('b')}],records,anchor));
+ assert.throws(()=>verifyRecoveredManifest([],records,anchor));
+ assert.throws(()=>verifyRecoveredManifest([...records,{path:'other.html',bytes:1,sha256:h('a')}],records,anchor));
+ assert.throws(()=>verifyRecoveredManifest(records,[{...records[0],path:'different.html'}],anchor));
 });
