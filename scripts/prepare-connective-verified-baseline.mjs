@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {manifest,buildCandidate} from './prepare-connective-scoped-price-guide.mjs';
 import {verifyOriginalHtml} from './lib/original-v10-v13-production-contract.mjs';
-import {approvedRecovery,checkManifest,recoverExact} from './lib/connective-exact-baseline-recovery.mjs';
+import {approvedRecovery,checkManifest,selectSealedArchive,verifyRecoveredManifest} from './lib/connective-exact-baseline-recovery.mjs';
 const repo='NovapharmHealthacre/novapharm-website';
 const origin='https://novapharmhealthcare.com';
 const sha40=/^[a-f0-9]{40}$/;
@@ -81,9 +81,14 @@ async function prepare(dir){
   execFileSync('gh',['run','download',String(baseline.runId),'--repo',repo,'--name','oncology-v12-review','--dir',archive],{stdio:'inherit',timeout:300000});
   const json=name=>JSON.parse(fs.readFileSync(path.join(archive,name),'utf8'));
   const receipt=json('receipt.json'),records=checkManifest(receipt,json('artifact-manifest.json'),json('authorization.json'),baseline);
-  await recoverExact(records,process.cwd(),base);
-  const reconstructed=manifest(base).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
-  assert.deepEqual(reconstructed,records,'Reconstructed full manifest differs');
+  const sealed=selectSealedArchive(gh);
+  const sealedDir=path.join(dir,'sealed-archive');fs.mkdirSync(sealedDir);
+  execFileSync('gh',['run','download',String(sealed.runId),'--repo',repo,'--name',sealed.name,'--dir',sealedDir],{stdio:'inherit',timeout:300000});
+  assert.deepEqual(fs.readdirSync(sealedDir),['original-baseline.tar'],'Unexpected sealed archive contents');
+  const tar=path.join(sealedDir,'original-baseline.tar');assert.ok(fs.lstatSync(tar).isFile());
+  execFileSync('python3',['scripts/unpack-oncology-v3-baseline.py',tar,base],{stdio:'inherit',timeout:120000});
+  verifyRecoveredManifest(manifest(base),records,sealed);
+  console.log('Verified sealed original baseline archive',sealed.artifactId,sealed.files,sealed.baselineDigest);
  }else{
  execFileSync('gh',['run','download',String(baseline.runId),'--repo',repo,'--name','github-pages','--dir',archive],{stdio:'inherit',timeout:300000});
  const files=fs.readdirSync(archive);assert.equal(files.length,1);assert.match(files[0],/^artifact\.tar(?:\.gz)?$/);
@@ -99,7 +104,7 @@ async function prepare(dir){
  const overlay=buildCandidate(base,candidate);
  assert.deepEqual(selectBaseline(gh),baseline,'Deployment changed during preparation');
  assert.equal(gh('git/ref/heads/main').object.sha,baseSha,'Main advanced during preparation');
- const receipt={schema:'novapharm.connective.verified-baseline-candidate.v1',status:'PREPARED_NOT_AUTHORIZED_FOR_PUBLICATION',sourceSha,baseSha,baseline,verifiedLivePaths:reviewed.map(x=>x.path),overlay};
+ const receipt={schema:'novapharm.connective.verified-baseline-candidate.v1',status:'PREPARED_NOT_AUTHORIZED_FOR_PUBLICATION',sourceSha,baseSha,baseline,sealedArchive:baseline.reviewArtifactId?selectSealedArchive(gh):null,verifiedLivePaths:reviewed.map(x=>x.path),overlay};
  fs.mkdirSync(path.join(dir,'review'),{recursive:true});
  fs.writeFileSync(path.join(dir,'review','receipt.json'),JSON.stringify(receipt,null,2)+'\n');
  console.log(JSON.stringify(receipt,null,2));
