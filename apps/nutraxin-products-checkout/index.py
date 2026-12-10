@@ -386,6 +386,11 @@ def direct_checkout(event, customer_subject=None, preview=False):
         return error(400, "invalid_request_id")
     if not isinstance(lines, list) or not 1 <= len(lines) <= 19:
         return error(400, "invalid_order_lines")
+    # Commercial withdrawal: reject new Nutraxin quotes and purchases, including mixed baskets.
+    # Preserve historical order/status/webhook handling and Connective-only ordering.
+    if any(isinstance(line, dict) and isinstance(line.get("sku"), str)
+           and line["sku"].startswith("NUT-UK-") for line in lines):
+        return error(422, "product_withdrawn")
     try:
         pricing = json.loads(SSM.get_parameter(Name=PRICES_PARAMETER,WithDecryption=True)["Parameter"]["Value"])
         if pricing.get("status") != "owner_approved_provisional_for_authenticated_quotation_only":
