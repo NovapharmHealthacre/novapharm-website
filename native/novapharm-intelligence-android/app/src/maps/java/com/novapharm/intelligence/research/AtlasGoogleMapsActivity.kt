@@ -3,6 +3,7 @@ package com.novapharm.intelligence.research
 import android.app.Activity
 import android.animation.ValueAnimator
 import android.view.Gravity
+import android.view.View
 import android.widget.HorizontalScrollView
 import android.os.Bundle
 import android.widget.Button
@@ -30,7 +31,12 @@ class AtlasGoogleMapsActivity : Activity() {
         val pad = (16 * dp).toInt()
         val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(pad, pad / 2, pad, pad / 2) }
         header.addView(Button(this).apply { text = "Return to Atlas"; setOnClickListener { finish() } })
-        val status = TextView(this).apply { text = "Public reference geography only"; textSize = 14f; setPadding(pad, 0, 0, 0) }
+        val status = TextView(this).apply {
+            text = "Public reference geography only"
+            textSize = 14f
+            setPadding(pad, 0, 0, 0)
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
         header.addView(status, LinearLayout.LayoutParams(0, -2, 1f))
         layout.addView(header)
         val key = packageManager.getApplicationInfo(packageName, android.content.pm.PackageManager.GET_META_DATA).metaData
@@ -43,6 +49,20 @@ class AtlasGoogleMapsActivity : Activity() {
             return
         }
         val point = LatLng(lat, lon)
+        layout.addView(TextView(this).apply {
+            text = label.ifBlank { "Selected market" }
+            textSize = 23f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(pad, pad / 2, pad, 0)
+            if (android.os.Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
+        })
+        val modeLabel = TextView(this).apply {
+            text = if (hybrid) "ATLAS / SATELLITE AND ROADS" else "ATLAS / ROAD MAP"
+            textSize = 12f
+            setPadding(pad, pad / 4, pad, pad / 2)
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        layout.addView(modeLabel)
         val toolbar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(pad / 2, 0, pad / 2, 0) }
         fun move(zoom: Float, tilt: Float = 0f) {
             val map = googleMap ?: return
@@ -53,6 +73,7 @@ class AtlasGoogleMapsActivity : Activity() {
         fun control(label: String, action: () -> Unit) = Button(this).apply {
             text = label
             minHeight = (48 * dp).toInt()
+            isEnabled = false
             setOnClickListener { action() }
         }
         toolbar.addView(control("World") { move(2f) })
@@ -61,9 +82,11 @@ class AtlasGoogleMapsActivity : Activity() {
         toolbar.addView(Button(this).apply {
             text = if (hybrid) "Road map" else "Satellite"
             minHeight = (48 * dp).toInt()
+            isEnabled = false
             setOnClickListener {
                 hybrid = !hybrid
                 text = if (hybrid) "Road map" else "Satellite"
+                modeLabel.text = if (hybrid) "ATLAS / SATELLITE AND ROADS" else "ATLAS / ROAD MAP"
                 googleMap?.mapType = if (hybrid) GoogleMap.MAP_TYPE_HYBRID else GoogleMap.MAP_TYPE_NORMAL
             }
         })
@@ -76,12 +99,15 @@ class AtlasGoogleMapsActivity : Activity() {
         view.getMapAsync { map ->
             if (isFinishing || isDestroyed) return@getMapAsync
             googleMap = map
+            for (index in 0 until toolbar.childCount) toolbar.getChildAt(index).isEnabled = true
             map.uiSettings.isMyLocationButtonEnabled = false
             map.uiSettings.isMapToolbarEnabled = false
             map.uiSettings.isCompassEnabled = true
             map.mapType = if (hybrid) GoogleMap.MAP_TYPE_HYBRID else GoogleMap.MAP_TYPE_NORMAL
             map.addMarker(MarkerOptions().position(point).title(label).snippet("Public reference coordinate, not an observed value"))
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(point, 5f))
+            if (savedInstanceState?.getBundle("atlas_map") == null) {
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(point, 5f))
+            }
             map.setOnMapLoadedCallback { status.text = "Google Maps imagery loaded. Independent reference marker only." }
         }
     }
