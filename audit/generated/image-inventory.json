@@ -2747,8 +2747,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 78,
-      "referenceCount": 233,
+      "usageCount": 79,
+      "referenceCount": 234,
       "usageFiles": [
         "404.html",
         "500.html",
@@ -2819,6 +2819,7 @@
         "products/strategic-portfolio/index.html",
         "regulatory-services/index.html",
         "scripts/build-public-pages.mjs",
+        "scripts/generate-retail-expansion.mjs",
         "scripts/programme/validate-brand-assets.mjs",
         "scripts/reconcile-social-authority.mjs",
         "scripts/validate-site.mjs",
