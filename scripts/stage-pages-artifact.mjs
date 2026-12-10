@@ -623,5 +623,10 @@ if (originalDesignReview) {
   console.log("Original-design staging review only:", JSON.stringify(review));
 }
 
-const totalBytes = stagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);
-console.log(`Staged ${stagedFiles.length.toLocaleString("en-GB")} public files (${totalBytes.toLocaleString("en-GB")} bytes) in ${relative(root, output) || output}.`);
+if (!originalDesignReview) {
+  const { stageNutraxinWithdrawal } = await import("./lib/nutraxin-public-withdrawal.mjs");
+  console.log("Final staged commercial withdrawal:", JSON.stringify(stageNutraxinWithdrawal(root,output,releaseSha)));
+}
+const finalStagedFiles=walk(output);
+const totalBytes = finalStagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);
+console.log(`Staged ${finalStagedFiles.length.toLocaleString("en-GB")} public files (${totalBytes.toLocaleString("en-GB")} bytes) in ${relative(root, output) || output}.`);
