@@ -154,9 +154,9 @@ if(approvedCatalogue.length>0){
  const pharmacyFile='pharmacy-partners/index.html';
  const socialPath='seo/generated/social-image-register.json';
  const socialRows=JSON.parse(read(socialPath));
- // Reuse the governed generic business-enquiry photograph, not a supplier pack.
- const genericSocial=socialRows.find(row=>row.route==='/contact/');
- assert(genericSocial && genericSocial.url && existsSync(file(genericSocial.url.slice(1))) && !/nutraxin/i.test(genericSocial.url),'Governed generic enquiry photograph missing');
+ // Reuse the existing corporate social card, not a supplier pack or route-restricted photograph.
+ const genericSocial=socialRows.find(row=>row.route==='/capabilities/' && row.url==='/assets/brand/novapharm-open-graph-1200x630-white.jpg');
+ assert(genericSocial && genericSocial.url && existsSync(file(genericSocial.url.slice(1))) && !/nutraxin/i.test(genericSocial.url),'Governed corporate social card missing');
  const pharmacySocial={...genericSocial,route:pharmacyRoute,page:base+pharmacyRoute};
  const socialFields=['image','image:secure_url','image:type','image:width','image:height','image:alt'];
  const socialValues=[pharmacySocial.absoluteUrl,pharmacySocial.absoluteUrl,pharmacySocial.type,pharmacySocial.width,pharmacySocial.height,pharmacySocial.alt];
