@@ -102,6 +102,11 @@ class ProductsPaymentTests(unittest.TestCase):
     def setUp(self):
         DB.rows.clear();WORKER.calls.clear();COGNITO.tokens.clear()
         API.SHOP_ENABLED=True
+        # Exercise legacy arithmetic, security and payment lifecycle on synthetic data only.
+        from unittest.mock import patch
+        withdrawal = patch.object(API, "NUTRAXIN_WITHDRAWN", False)
+        withdrawal.start()
+        self.addCleanup(withdrawal.stop)
         API.REPRICE_ENABLED=False
         API.CONSUMER_POOL_ID="eu-north-1_synthetic"
         API.CONSUMER_CLIENT_ID="synthetic-products-pkce"
@@ -123,6 +128,21 @@ class ProductsPaymentTests(unittest.TestCase):
         policy["retail_promotions"]={"enabled":True,"campaigns":{"TEST10":campaign}}
         return {"Parameter":{"Value":json.dumps(policy)}}
 
+    def test_withdrawal_blocks_all_nutraxin_and_mixed_baskets_without_writes(self):
+        from unittest.mock import patch
+        with patch.object(API,"NUTRAXIN_WITHDRAWN",True):
+            for sku in API.PRODUCTS:
+                for mixed in (False,True):
+                    payload=self.basket()
+                    payload["lines"]=[{"sku":sku,"quantity":1}]
+                    if mixed: payload["lines"].append({"sku":"NP-CP-4006381333931","quantity":1})
+                    for route in ("/quote","/checkout"):
+                        response=API.handler(self.event(route,"POST",payload),None)
+                        self.assertEqual(response["statusCode"],422)
+                        self.assertEqual(json.loads(response["body"])["error"],"product_withdrawn")
+            self.assertFalse(DB.rows)
+            self.assertFalse(WORKER.calls)
+
     def test_multibrand_vat_and_checkout_gate(self):
         from unittest.mock import patch
         sku="NP-CP-4006381333931"
@@ -143,6 +163,11 @@ class ProductsPaymentTests(unittest.TestCase):
             published=json.loads(API.handler(self.event("/retail/offers"),None)["body"])
             self.assertEqual(published["products"][0]["grossMinor"],1200)
             self.assertNotIn("supplierCost",published["products"][0])
+            with patch.object(API,"NUTRAXIN_WITHDRAWN",True):
+                cp_only={**basket,"lines":[{"sku":sku,"quantity":2}]}
+                cp_quote=json.loads(API.handler(self.event("/quote","POST",cp_only),None)["body"])
+                self.assertEqual(cp_quote["totalGrossMinor"],2400)
+
             quote=json.loads(API.handler(self.event("/quote","POST",basket),None)["body"])
             self.assertEqual(quote["totalGrossMinor"],3480)
             self.assertEqual(quote["taxMinor"],580)

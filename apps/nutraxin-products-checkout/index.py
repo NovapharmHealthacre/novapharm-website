@@ -23,6 +23,8 @@ PRICES_PARAMETER = os.environ["PRICES_PARAMETER"]
 PAYMENT_LEDGER_TABLE = os.environ["PAYMENT_LEDGER_TABLE"]
 PRODUCTION_CHECKOUT_FUNCTION = os.environ["PRODUCTION_CHECKOUT_FUNCTION"]
 SHOP_ENABLED = os.environ.get("SHOP_ENABLED", "false") == "true"
+# Fixed commercial withdrawal; only offline synthetic tests may mock this constant.
+NUTRAXIN_WITHDRAWN = True
 MULTIBRAND_ENABLED = os.environ.get("MULTIBRAND_ENABLED", "false") == "true"
 # Explicit release switch; old price policy stays unchanged until coordinated deployment.
 REPRICE_ENABLED = os.environ.get("NUTRAXIN_REPRICE_ENABLED", "false") == "true"
@@ -388,7 +390,7 @@ def direct_checkout(event, customer_subject=None, preview=False):
         return error(400, "invalid_order_lines")
     # Commercial withdrawal: reject new Nutraxin quotes and purchases, including mixed baskets.
     # Preserve historical order/status/webhook handling and Connective-only ordering.
-    if any(isinstance(line, dict) and isinstance(line.get("sku"), str)
+    if NUTRAXIN_WITHDRAWN and any(isinstance(line, dict) and isinstance(line.get("sku"), str)
            and line["sku"].startswith("NUT-UK-") for line in lines):
         return error(422, "product_withdrawn")
     try:
