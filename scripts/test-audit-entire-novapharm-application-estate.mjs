@@ -4,7 +4,7 @@ import { buildEstateAudit } from "./audit-entire-novapharm-application-estate.mj
 
 const audit = buildEstateAudit();
 
-test("the source census covers all thirteen app directories and five native projects",()=>{
+test("the source census covers all fourteen app directories and five native projects",()=>{
   assert.equal(audit.summary.byKind["app-project"],14);
   assert.equal(audit.summary.byKind["native-project"],5);
   const proof = audit.records.find(x => x.kind === "app-project" && x.id === "workforce-identity-proof");
@@ -31,7 +31,7 @@ test("every registered corporate page, article, consumer SKU and ESCO reference 
   assert.equal(audit.summary.byKind["nutraxin-sku"],19);
   assert.equal(audit.summary.byKind["esco-reference"],373);
   assert.equal(audit.summary.commerce.marketplaceSourceCandidates,392);
-  assert.equal(audit.summary.distinctSourceRecords,546);
+  assert.equal(audit.summary.distinctSourceRecords,547);
   const registered = audit.records.filter(x=>x.kind==="nutraxin-sku");
   assert.equal(new Set(registered.map(x=>x.route)).size,19);
   assert.ok(registered.every(x=>x.warehouseStockAndPaymentAcceptedByThisAudit===false));
@@ -69,8 +69,8 @@ test("all sixteen WMS blueprint workspaces preserve existing role routes and blo
   assert.ok(wms.filter(x=>x.linkedEmployeeModule).every(x=>x.route?.startsWith("/employee/")));
 });
 
-test("all 546 source rows explicitly refuse to infer production or human accessibility acceptance",()=>{
-  assert.equal(audit.records.length,546);
+test("all 547 source rows explicitly refuse to infer production or human accessibility acceptance",()=>{
+  assert.equal(audit.records.length,547);
   assert.ok(audit.records.every(x=>x.independentProductionEvidence===null));
   assert.ok(audit.records.every(x=>x.accessibilityAndSecurityApproval===null));
   assert.ok(audit.records.every(x=>x.ownerReleaseApproval===null));
@@ -80,7 +80,7 @@ test("all 546 source rows explicitly refuse to infer production or human accessi
 });
 
 test("each original source record has unique key and a raw source digest",()=>{
-  assert.equal(new Set(audit.records.map(x=>x.kind+":"+x.id)).size,546);
+  assert.equal(new Set(audit.records.map(x=>x.kind+":"+x.id)).size,547);
   assert.ok(Object.keys(audit.sourceSha256).length>=10);
   assert.ok(Object.values(audit.sourceSha256).every(s=>/^[0-9a-f]{64}$/.test(s)));
 });

@@ -502,10 +502,10 @@ function runStore(data) {
       catalogueLoading=(async()=>{
         const fetchJson=async url=>{const r=await fetch(url,{credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Catalogue unavailable");return r.json()};
         const result=await Promise.allSettled([fetchJson("/assets/data/commerce-marketplace.json"),fetchJson("/assets/data/products-discovery-references.json")]);
-        const retail=data.products.filter(p=>p.sku.startsWith("NUT-UK-")||p.retailOfferVerified===true).map(retailRow);
+        const retail=data.products.filter(p=>CP_SKU.test(p.sku)&&p.retailOfferVerified===true).map(retailRow);
         const map=new Map(retail.map(p=>[p.id,p]));
         for(const p of result[0].status==="fulfilled"?result[0].value.products||[]:[]){if(p.brand!=="ESCO"||!validPath(p.href))continue;map.set(p.id,{id:p.id,name:p.title,brand:"ESCO Anand",pack:p.model||p.subcategory||p.category,category:p.category,group:"Equipment",image:p.image,url:p.href,price:null,buy:false})}
-        for(const p of result[1].status==="fulfilled"?result[1].value.products||[]:[]){if(!validPath(p.url)||map.has(p.id))continue;map.set(p.id,{...p,price:null,buy:false})}
+        for(const p of result[1].status==="fulfilled"?result[1].value.products||[]:[]){if(!validPath(p.url)||map.has(p.id)||/^\/products\/nutraxin(?:\/|$)/i.test(p.url)||String(p.id||"").startsWith("NUT-UK-")||String(p.brand||"").toLowerCase()==="nutraxin")continue;map.set(p.id,{...p,price:null,buy:false})}
         records=[...map.values()];const labels=new Map();for(const p of records){const k=textKey(p.brand);if(!labels.has(k))labels.set(k,p.brand);p.brand=labels.get(k)}
         populate("brand",records.map(p=>p.brand));populate("category",records.map(p=>p.category));populate("format",records.map(format));catalogueLoaded=true;renderAll();
         if(result.some(r=>r.status==="rejected"))status.textContent+=" · Some catalogue collections could not load. Use the collection links above.";
@@ -532,8 +532,7 @@ function runStore(data) {
   }
   document.body.classList.add("nx-retail-store");
   const nav = make("nav", "nx-store-topbar");
-  nav.setAttribute("aria-label", "Nutraxin shopping navigation");
-  nav.append(anchor("Explore Nutraxin", SHOP_URL));
+  nav.setAttribute("aria-label", "Shopping navigation");
   if(data.multibrand || window.location.pathname.startsWith(MULTIBRAND_URL)) nav.append(anchor("Health and wellbeing", MULTIBRAND_URL));
   const bagNav = anchor("Bag", BAG_URL, "nx-store-bag-link");
   const tally = make("span", null, String(count(bag)));
@@ -554,7 +553,7 @@ function runStore(data) {
       bagCount.setAttribute("role", "status");
       container.querySelector("h1").insertAdjacentElement("afterend", bagCount);
       const discovery = make("section", "nx-bag-discover");
-      const discoveryHeading = make("h2", null, "Explore more from Nutraxin");
+      const discoveryHeading = make("h2", null, "Explore more products");
       discoveryHeading.id = "nx-bag-discover-heading";
       discovery.setAttribute("aria-labelledby", discoveryHeading.id);
       const discoveryGrid = make("div", "nx-bag-discover-grid");
