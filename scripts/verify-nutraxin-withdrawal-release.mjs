@@ -32,11 +32,14 @@ export function verifyWithdrawalAuthority({manifest,constraints,pr,head,parents,
  assert(changedPaths.includes("assets/data/nutraxin-retail-catalogue.json"));
  assert(changedPaths.includes("shopping/nutraxin-uk.tsv"));
  assert(!changedPaths.some(x=>/^(?:apps\/portal\/|config\/intelligence\/|infra\/aws\/(?!nutraxin-products-checkout-api\.json$))/i.test(x)));
- assert.equal(new Set(manifest.requiredPullRequestWorkflows).size,23);
+ assert.equal(new Set(manifest.requiredPullRequestWorkflows).size,25);
  for(const name of manifest.requiredPullRequestWorkflows){
   const matching=runs.filter(r=>r.name===name&&r.head_sha===pr.head.sha&&r.event==="pull_request").sort((a,b)=>b.id-a.id);
   assert(matching.length&&matching[0].status==="completed"&&matching[0].conclusion==="success","Exact-head CI not accepted: "+name);
  }
+ const latestByName=new Map();
+ for(const run of runs.filter(r=>r.head_sha===pr.head.sha&&r.event==="pull_request").sort((a,b)=>a.id-b.id))latestByName.set(run.name,run);
+ for(const run of latestByName.values())assert(run.status==="completed"&&["success","skipped","neutral"].includes(run.conclusion),"Additional exact-head workflow incomplete or failed: "+run.name);
  return true;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

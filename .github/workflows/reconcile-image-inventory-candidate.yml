@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - codex/security-dependencies-20261106
-      # The withdrawal branch also uses exact-head inventory reconciliation.
+      # The withdrawal branch uses exact-head inventory reconciliation for the final release candidate.
       - codex/corporate-responsive-20261114
       - withdraw/nutraxin-commercial-20261210
     paths:

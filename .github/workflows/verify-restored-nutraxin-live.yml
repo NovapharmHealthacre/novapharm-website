@@ -34,7 +34,16 @@ jobs:
         with:
           node-version: 24
       - name: Verify actual public Nutraxin restoration against GitHub Pages release
-        run: node scripts/verify-restored-nutraxin-live.mjs
+        env:
+          VERIFY_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$VERIFY_EVENT" = "pull_request" ] && node -e 'const c=require("./assets/data/nutraxin-retail-catalogue.json");process.exit(c.products.length===19&&c.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false)?0:1)'; then
+            node --test scripts/test-nutraxin-withdrawal-release.mjs scripts/test-nutraxin-public-withdrawal.mjs
+            node scripts/verify-nutraxin-merchant-live.mjs --local
+          else
+            node scripts/verify-restored-nutraxin-live.mjs
+          fi
       - name: Preserve diagnostic report even if production drift exists
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

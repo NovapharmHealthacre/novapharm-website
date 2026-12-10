@@ -9,6 +9,8 @@
   "allowedChangedPaths": [
     ".github/workflows/publish-aws-contact-production.yml",
     ".github/workflows/reconcile-image-inventory-candidate.yml",
+    ".github/workflows/verify-restored-commerce-392-live.yml",
+    ".github/workflows/verify-restored-nutraxin-live.yml",
     "apps/nutraxin-products-checkout/index.py",
     "apps/nutraxin-products-checkout/test_public_checkout.py",
     "assets/data/nutraxin-retail-catalogue.json",
@@ -75,6 +77,8 @@
     "Routine browser and backend acceptance",
     "SEO and digital authority validation",
     "Supply chain",
+    "Verify 19 Nutraxin public pages after restoration",
+    "Verify 392-product Commerce and tracker on the public domain",
     "WMS commerce product master"
   ],
   "allowNewCustomerAccess": false,
