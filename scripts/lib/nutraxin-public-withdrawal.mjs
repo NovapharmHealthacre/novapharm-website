@@ -29,6 +29,12 @@ function editExisting(file, transform, optional=false){
     }
   }finally{closeSync(fd);}
 }
+export function stripWithdrawnPublicLinks(html){
+  return html.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi,(anchor,href)=>{
+    const route=routeOnly(href);
+    return withdrawnHref.test(route)&&!sharedHref.test(route)?"":anchor;
+  }).replaceAll("Nutraxin food supplements have a separate UK consumer shopping journey, subject to product information and order terms. ","");
+}
 const walk = (dir, out=[]) => {
   if (!existsSync(dir)) return out;
   for (const e of readdirSync(dir,{withFileTypes:true})) {
@@ -109,10 +115,8 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
   // Remove only exact links to withdrawn routes; shared checkout/account URLs remain for order support.
   const residual=[];
   for(const file of walk(output).filter(f=>/\.html?$/.test(f))){
-    let html=read(file), updated=html.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi,(anchor,href)=>{
-      const route=routeOnly(href);
-      return withdrawnHref.test(route)&&!sharedHref.test(route)?"":anchor;
-    });
+    const html=read(file);
+    let updated=stripWithdrawnPublicLinks(html);
     // No silent edits of other branded HTML, product metadata, imagery, or a shared control.
     // Shared historical account and generic gift-card routes retain their functionality, not old social advertising.
     updated=updated.replace(/<meta\b[^>]*(?:property|name)=["\'](?:og:image(?::[^"\']*)?|twitter:image(?::[^"\']*)?)["\'][^>]*>/gi,tag=>/nutraxin/i.test(tag)?"":tag);
