@@ -586,6 +586,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
           persist-credentials: false
+          fetch-depth: 2
       - name: Match independently reviewed commit
         env:
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
@@ -879,7 +880,6 @@ jobs:
           RELEASE_EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
           node scripts/preserve-withdrawal-original-design.mjs --overlay _site "$GITHUB_SHA"
       - name: Require complete sitewide design before any public artifact is uploaded
         env:
