@@ -133,3 +133,20 @@ test("AI source guide rejects encoded private paths and credentialed source URLs
   assert.equal(r.sourceReady,false);
   assert(r.issues.some(issue => issue.includes("URL credentials")));
 });
+
+test("withdrawn candidate accepts zero rows, rejects reintroduced products and preserves security holds",()=>{
+  const x=fixture({ownerApproved:false,candidateActive:true});
+  x.withdrawal=true;
+  x.files["shopping/nutraxin-uk.tsv"]="id\ttitle\tdescription\tlink\tprice\tavailability\n";
+  x.files["sitemap.xml"]="<urlset><url><loc>"+base+"/products/</loc></url></urlset>";
+  x.files["llms.txt"]="# NovaPharm Healthcare\n"+base+"/products/\n"+base+"/sitemap.xml";
+  const r=auditSeoCandidate(x);
+  assert.equal(r.sourceReady,true);
+  assert.equal(r.releaseReady,false);
+  assert(r.holds.includes("OWNER_APPROVAL_NOT_GRANTED"));
+  x.files["llms.txt"]+="\n"+base+"/products/nutraxin/";
+  assert.equal(auditSeoCandidate(x).sourceReady,false);
+  x.files["llms.txt"]="# NovaPharm Healthcare\n"+base+"/products/\n"+base+"/sitemap.xml";
+  x.files["shopping/nutraxin-uk.tsv"]+="NUT-UK-TEST-1\tSample\tDescription\t"+base+"/products/nutraxin/test-1/\t15.00 GBP\tin_stock\n";
+  assert.equal(auditSeoCandidate(x).sourceReady,false);
+});

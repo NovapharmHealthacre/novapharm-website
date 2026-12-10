@@ -73,6 +73,13 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
     assert(!mediaReference.test(xml),"Withdrawn image still in sitemap: "+name);
     writeFileSync(file,xml,"utf8");
   }
+  const guide=join(output,"llms.txt");
+  if(existsSync(guide)){
+    let text=read(guide).replace(/^## Nutraxin UK food supplements\s*$\n?/m,"## Products and healthcare");
+    text=text.split("\n").filter(line=>!(/nutraxin/i.test(line))).join("\n");
+    assert(text.includes("https://novapharmhealthcare.com/products/"),"Retained Products source guide link missing");
+    writeFileSync(guide,text,"utf8");
+  }
   const marketplace=json(join(output,"assets/data/commerce-marketplace.json"));
   assert.equal(marketplace.products.length,373);
   assert(marketplace.products.every(p=>p.brand==="ESCO" && !String(p.sku).startsWith("NUT-UK-")));

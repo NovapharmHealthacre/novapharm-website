@@ -366,7 +366,7 @@ function runStore(data) {
   const collectionUI=collectionView?top.querySelector("[data-nps-collection-ui]"):null;
   const collectionRecords=collectionUI?collectionDiscoveryRecords(top,data):[];
   const sharedCollection=!!collectionUI&&collectionRecords.length>0;
-  if ((pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-slug]")) || sharedCollection) {
+  if ((pathIsProducts(window.location.pathname) && top.querySelector("[data-nps-search]") && top.querySelector("#nps-all-products")) || sharedCollection) {
     const shopPrice = (product, amount) => {
       if(CP_SKU.test(product?.sku||"")) return formatGBP(amount) + " · Standard UK delivery included";
       const total = nutraxinDeliveredTotal(product, 1, data);

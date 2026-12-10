@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { LIVE_ORIGIN, verifyPublishedHtml, PUBLIC_ROUTES } from "./verify-public-brand-source-live.mjs";
 import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
+import { sourceWithdrawal, assertWithdrawalPage } from "./lib/verify-nutraxin-withdrawal.mjs";
 import { verifyOriginalHtml } from "./lib/original-v10-v13-production-contract.mjs";
 
 const products = [
@@ -20,6 +21,9 @@ const categories = ["magnesium", "vitamin-c", "vitamin-d", "multivitamins", "col
 const categoryRegister = JSON.parse(readFileSync(new URL("../assets/data/nutraxin-uk-category-intents.json", import.meta.url), "utf8"));
 assert.deepEqual(categoryRegister.categories.map(c => c.slug).sort(), [...categories].sort(), "Exactly the five approved category routes are required");
 assert.equal(new Set([...products, ...categories]).size, 24, "Product and category slugs must not overlap");
+const retailCatalogue=JSON.parse(readFileSync(new URL("../assets/data/nutraxin-retail-catalogue.json",import.meta.url),"utf8"));
+const withdrawal=retailCatalogue.products.length===19&&retailCatalogue.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false);
+const withdrawnRoutes=withdrawal?new Set(sourceWithdrawal(process.cwd()).routes):new Set();
 const routes = [...new Set([...PUBLIC_ROUTES, "/about/", "/our-story/", "/technology/", "/news-insights/",
   "/products/nutraxin/", "/products/nutraxin/bag/",
   "/distribution/", "/market-access/", "/markets/", "/services/", "/cro/",
@@ -37,7 +41,7 @@ const routes = [...new Set([...PUBLIC_ROUTES, "/about/", "/our-story/", "/techno
   "/news-insights/gdp-qms-pharmaceutical-distribution-foundations/",
   "/news-insights/oncology-supply-chain-demand-forecasting/",
   "/news-insights/batch-to-buyer-pharmaceutical-traceability/",
-  ...[...products, ...categories].map(slug => "/products/nutraxin/" + slug + "/")])];
+  ...[...products, ...categories].map(slug => "/products/nutraxin/" + slug + "/"),...withdrawnRoutes])];
 const artifactMode = process.argv[2] === "--artifact";
 const artifactRoot = artifactMode ? resolve(process.argv[3] || "_site") : null;
 const expected = artifactMode ? process.argv[4] : process.env.EXPECTED_SITEWIDE_SHA;
@@ -50,11 +54,13 @@ if (artifactMode) {
   assert.deepEqual(found, [...products, ...categories].sort(), "Exactly 19 reviewed products and five approved category routes are required");
   for (const slug of products) {
     const html = readFileSync(resolve(artifactRoot, "products/nutraxin", slug, "index.html"), "utf8");
-    assert(html.includes('"@type":"Product"'), "Missing product identity: " + slug);
+    if(withdrawal)assertWithdrawalPage(html,"/products/nutraxin/"+slug+"/");
+    else assert(html.includes('"@type":"Product"'), "Missing product identity: " + slug);
   }
   for (const slug of categories) {
     const html = readFileSync(resolve(artifactRoot, "products/nutraxin", slug, "index.html"), "utf8");
-    assert(html.includes('"@type":"ItemList"'), "Missing category identity: " + slug);
+    if(withdrawal)assertWithdrawalPage(html,"/products/nutraxin/"+slug+"/");
+    else assert(html.includes('"@type":"ItemList"'), "Missing category identity: " + slug);
     assert(!html.includes('"@type":"Product"'), "Category must not duplicate a sellable Product identity: " + slug);
   }
   assert.ok(readFileSync(resolve(artifactRoot, "assets/css/novapharm.bundle.css"), "utf8").includes("--np-color-canvas: #FFFFFF"), "Approved white canvas is missing");
@@ -95,6 +101,11 @@ for (let i = 0; i < routes.length; i += 5) {
   await Promise.all(routes.slice(i, i + 5).map(async route => {
     try {
       const html = route === "/" ? home : await get(route);
+      if(withdrawnRoutes.has(route)){
+        assertWithdrawalPage(html,route);
+        assert.equal(receipt(html),source,route+": exact withdrawal source receipt");
+        console.log("PASS withdrawn "+route);return;
+      }
       const errors = verifyPublishedHtml(html, route, source);
       if (process.env.ORIGINAL_DESIGN === "true" && ["/","/technology/"].includes(route)) {
         verifyOriginalHtml(html, route === "/" ? "homepage-v10" : "intelligence-v13", source);
