@@ -180,6 +180,7 @@ jobs:
     timeout-minutes: 4
     outputs:
       release_needed: ${{ steps.classify.outputs.release_needed }}
+      withdrawal_carry_forward: ${{ steps.owner_hold.outputs.withdrawal_carry_forward }}
     steps:
       - name: Checkout exact source to inspect first-parent change scope
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -231,6 +232,10 @@ jobs:
                node scripts/verify-consumer-receipt-release.mjs; then
             echo "hold=false" >> "$GITHUB_OUTPUT"
             echo "Exact merged consumer receipt repair publication approved; general customer-production permissions remain denied."
+          elif [ "$RELEASE_EVENT" = "push" ] && \
+               node scripts/preserve-withdrawal-original-design.mjs --authorize; then
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "withdrawal_carry_forward=true" >> "$GITHUB_OUTPUT"
           elif [ "$RELEASE_EVENT" = "push" ] && \
                node scripts/verify-nutraxin-withdrawal-release.mjs; then
             echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -572,13 +577,16 @@ jobs:
     timeout-minutes: 25
     outputs:
       bundle_css_sha256: ${{ steps.public_css.outputs.bundle_css_sha256 }}
-      original_design_receipt: ${{ steps.original_design.outputs.receipt }}
+      original_design_receipt: ${{ steps.original_design.outputs.receipt || steps.withdrawal_overlay.outputs.receipt }}
+      original_design_digest: ${{ steps.withdrawal_overlay.outputs.digest || inputs.original_design_digest }}
+      withdrawal_carry_forward: ${{ needs.release_scope.outputs.withdrawal_carry_forward }}
     steps:
       - name: Checkout exactly approved main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
           persist-credentials: false
+          fetch-depth: 2
       - name: Match independently reviewed commit
         env:
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
@@ -864,15 +872,24 @@ jobs:
           node scripts/lib/original-v10-v13-production-contract.mjs --artifact _site "$EXPECTED_SHA"
           printf 'receipt=%s\n' "$(cat "$receipt_dir/receipt.json")" >> "$GITHUB_OUTPUT"
           rm -rf "$receipt_dir"
+      - name: Carry forward exact previously approved canonical design with supplier-only removal
+        id: withdrawal_overlay
+        if: needs.release_scope.outputs.withdrawal_carry_forward == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          node scripts/preserve-withdrawal-original-design.mjs --overlay _site "$GITHUB_SHA"
       - name: Require complete sitewide design before any public artifact is uploaded
         env:
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.release_scope.outputs.withdrawal_carry_forward == 'true' }}
         run: |
           node scripts/verify-sitewide-published-design.mjs --artifact _site "$(git rev-parse HEAD)"
       - name: Bind staged shared stylesheet to deployment receipt
         id: public_css
         env:
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.release_scope.outputs.withdrawal_carry_forward == 'true' }}
         run: |
           set -euo pipefail
           distribution_logo="assets/brand/novapharm-distribution-logo.svg"
@@ -911,6 +928,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
           persist-credentials: false
+          fetch-depth: 2
       - name: Prove forward-only release ancestry and deploy evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -948,6 +966,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_EVENT: ${{ github.event_name }}
+          WITHDRAWAL_CARRY_FORWARD: ${{ needs.build-and-verify.outputs.withdrawal_carry_forward }}
           BRANDING_ONLY: ${{ inputs.branding_only }}
           ORIGINAL_DESIGN: ${{ inputs.original_design }}
           ORIGINAL_DESIGN_SOLE_OWNER: ${{ inputs.original_design_sole_owner }}
@@ -957,7 +976,9 @@ jobs:
           CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
-          if [ "${ORIGINAL_DESIGN:-false}" = true ]; then
+          if [ "${WITHDRAWAL_CARRY_FORWARD:-false}" = true ]; then
+            node scripts/preserve-withdrawal-original-design.mjs --authorize
+          elif [ "${ORIGINAL_DESIGN:-false}" = true ]; then
             node scripts/lib/original-v10-v13-production-contract.mjs --authorize "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
           else
             for route in "" "technology/"; do
@@ -979,14 +1000,14 @@ jobs:
       - name: Verify all public design routes at exact deployed SHA
         env:
           EXPECTED_SITEWIDE_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
         run: node scripts/verify-sitewide-published-design.mjs
       - name: Verify exact published original canonical HTML and delivery bytes
-        if: inputs.original_design == true
+        if: inputs.original_design == true || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true'
         env:
           ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
-          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ORIGINAL_DESIGN_DIGEST: ${{ needs.build-and-verify.outputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: node scripts/lib/original-v10-v13-production-contract.mjs --live "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
       - name: Verify withdrawn public routes and empty Google Shopping TSV
         env:
@@ -1282,7 +1303,7 @@ jobs:
           exit 1
 
       - name: Verify approved morning Earth homepage image on the live domain
-        if: inputs.original_design != true
+        if: inputs.original_design != true && needs.build-and-verify.outputs.withdrawal_carry_forward != 'true'
         run: |
           set -euo pipefail
           for attempt in $(seq 1 18); do
@@ -1403,7 +1424,7 @@ jobs:
       - name: Verify supplied official logo and secure header on four live pages
         env:
           EXPECTED_BUNDLE_CSS_SHA256: ${{ needs.build-and-verify.outputs.bundle_css_sha256 }}
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
         run: |
           set -euo pipefail
           bundle_css_sha256="$EXPECTED_BUNDLE_CSS_SHA256"
@@ -1479,9 +1500,9 @@ jobs:
 
       - name: Independently verify every approved consumer product and commerce sitemap
         env:
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
           ORIGINAL_DESIGN_RECEIPT: ${{ needs.build-and-verify.outputs.original_design_receipt }}
-          ORIGINAL_DESIGN_DIGEST: ${{ inputs.original_design_digest }}
+          ORIGINAL_DESIGN_DIGEST: ${{ needs.build-and-verify.outputs.original_design_digest }}
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: |
           set -euo pipefail
@@ -1492,7 +1513,7 @@ jobs:
 
       - name: Verify live Global Distribution, Market Access and Markets pages
         env:
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
         run: |
           set -euo pipefail
           distribution_css_sha256="$(sha256sum assets/css/global-distribution-editorial.css)"
@@ -1569,7 +1590,7 @@ jobs:
       - name: Verify live official Intelligence research with AWS contact preserved
         env:
           LIVE_ORIGIN: https://novapharmhealthcare.com
-          ORIGINAL_DESIGN: ${{ inputs.original_design }}
+          ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
