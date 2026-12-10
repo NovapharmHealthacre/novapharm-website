@@ -51,9 +51,12 @@ test("exact Nutraxin repricing publication authorizes only the reviewed pricing-
   // Its independently pinned expected hashes are checked by verifyNutraxinReprice.
   // The executable release gate still hashes every actual file and checks HEAD, parent and event.
   const facts = {approval, constraints: JSON.parse(readFileSync(join(REPO_ROOT,"config/intelligence/owner-production-constraints.json"),"utf8")), catalogue: JSON.parse(readFileSync(join(REPO_ROOT,"assets/data/nutraxin-retail-catalogue.json"),"utf8")), feed: readFileSync(join(REPO_ROOT,"shopping/nutraxin-uk.tsv"),"utf8"), sourceBlobs: {...approval.sourceBlobs},contactBlobs:Object.fromEntries(Object.keys(REVIEWED_CONTACT_BLOBS).map(path=>[path,gitBlobSha(readFileSync(join(REPO_ROOT,path)))])), parent:RELEASE_PARENT, changedPaths:APPROVED_PATHS,eventName:"push"};
-  assert.equal(verifyNutraxinReprice(facts),true);
+  // Historical positive control is synthetic and cannot authorize publication. The current withdrawn feed must be denied.
+  assert.throws(()=>verifyNutraxinReprice(facts));
+  const archivedFacts={...facts,feed:"id\t"+"field\t".repeat(12)+"\n"+Object.entries(approval.pricesGrossPence).map(([sku,price])=>{const row=Array(13).fill("");row[0]=sku;row[6]=(price/100).toFixed(2)+" GBP";row[12]="GB:4.49 GBP";return row.join("\t");}).join("\n")};
+  assert.equal(verifyNutraxinReprice(archivedFacts),true);
   for (const changes of [{eventName:"workflow_dispatch"},{parent:"0".repeat(40)},{changedPaths:[...APPROVED_PATHS,"apps/portal/index.ts"]},{approval:{...approval,allowMedicinesCheckout:true}},{constraints:{...facts.constraints,productionPermissions:{...facts.constraints.productionPermissions,sendExternalEmail:true}}},{catalogue:{...facts.catalogue,provisional_uk_delivery_charge_pence:0}},{sourceBlobs:{...facts.sourceBlobs,"assets/js/nutraxin-retail-store.js":"0".repeat(40)}}]) {
-    assert.throws(()=>verifyNutraxinReprice({...facts,...changes}));
+    assert.throws(()=>verifyNutraxinReprice({...archivedFacts,...changes}));
   }
 });
 

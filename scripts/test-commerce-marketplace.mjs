@@ -90,7 +90,7 @@ test('search engines can discover every product reference without executing Java
  assert.match(html,/hreflang="en-GB" href="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
  assert.match(html,/hreflang="x-default" href="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
  assert.match(html,/property="og:url" content="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
- assert.match(html,/name="twitter:title" content="ESCO Marketplace/); ESCO Marketplace|name="twitter:title" content="Nutraxin & ESCO Marketplace/);
+ assert.match(html,/name="twitter:title" content="ESCO Marketplace/);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  const collection=schemas.find(x=>x['@type']==='CollectionPage'&&x.url==='https://novapharmhealthcare.com/products/marketplace/');
  assert(collection,'Canonical marketplace CollectionPage schema missing');
