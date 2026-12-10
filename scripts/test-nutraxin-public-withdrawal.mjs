@@ -21,7 +21,8 @@ test("withdrawal removes 27 public catalogue and B2B surfaces, leaves unrelated 
   const routes=["products/nutraxin","product-portfolio/nutraxin","products/nutraxin/order-request",...products.map(p=>"products/nutraxin/"+p.slug),...categories.map(c=>"products/nutraxin/"+c.slug)];
   for(const route of routes){write(out,route+"/index.html","Nutraxin old page");write(out,route+"/index.txt","old hydration");}
   for(const route of ["products/nutraxin/bag","products/nutraxin/account","products/track","products/health-and-wellbeing","products/esco"])write(out,route+"/index.html","Shared service");
-  write(out,"index.html",'<a href="/products/nutraxin/">Old brand</a><a href="/products/esco/">Retained</a>');
+  const other='<a href="https://novapharmhealthcare.com.example/products/nutraxin/">External</a>';
+  write(out,"index.html",'<a href="/products/nutraxin/">Old brand</a><a href="/products/esco/">Retained</a>'+other);
   write(out,"sitemap.xml",'<urlset><url><loc>https://novapharmhealthcare.com/products/nutraxin/</loc></url><url><loc>https://novapharmhealthcare.com/products/esco/</loc></url></urlset>');
   const result=stageNutraxinWithdrawal(root,out,"a".repeat(40));
   assert.equal(result.withdrawnRoutes,27);
@@ -29,7 +30,7 @@ test("withdrawal removes 27 public catalogue and B2B surfaces, leaves unrelated 
   assert(!existsSync(join(out,"assets/media/products/nutraxin")));
   assert(!existsSync(join(out,"assets/media/brands/nutraxin.png")));
   assert.equal(readFileSync(join(out,"products/nutraxin/bag/index.html"),"utf8"),"Shared service");
-  assert.equal(readFileSync(join(out,"index.html"),"utf8"),'<a href="/products/esco/">Retained</a>');
+  assert.equal(readFileSync(join(out,"index.html"),"utf8"),'<a href="/products/esco/">Retained</a>'+other);
   assert.match(readFileSync(join(out,"sitemap.xml"),"utf8"),/products\/esco/);
   assert.doesNotMatch(readFileSync(join(out,"sitemap.xml"),"utf8"),/products\/nutraxin/);
   assert.equal(JSON.parse(readFileSync(join(root,"assets/data/nutraxin-retail-catalogue.json"),"utf8")).products[0].name,"Nutraxin");

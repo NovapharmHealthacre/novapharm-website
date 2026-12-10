@@ -55,7 +55,8 @@ export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
   const get=async p=>{
     if(artifact)return read(artifact,p.slice(1)+(p.endsWith("/")?"index.html":""));
     const u=new URL(p,origin);u.searchParams.set("_withdrawal",process.env.GITHUB_SHA||"manual");
-    const response=await fetch(u,{headers:{"Cache-Control":"no-cache, no-store"},signal:AbortSignal.timeout(15000)});
+    assert.equal(u.origin,origin);
+    const response=await fetch(u,{redirect:"error",headers:{"Cache-Control":"no-cache, no-store"},signal:AbortSignal.timeout(15000)});
     assert.equal(response.status,200,p);
     return response.text();
   };
@@ -80,9 +81,10 @@ export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
   if(artifact){
     for(const p of ["assets/media/products/nutraxin","assets/media/brands/nutraxin.png","assets/data/nutraxin-gtin-uk.json"])assert(!existsSync(join(artifact,p)),p+": withdrawn media or metadata remains");
   }else{
-    const image=new URL(facts.catalogue.products[0].image,origin);
-    for(const p of [image.pathname,"/assets/media/brands/nutraxin.png"]){
-      const response=await fetch(new URL(p,origin),{headers:{"Cache-Control":"no-cache, no-store"},signal:AbortSignal.timeout(15000)});
+    // Fixed reviewed public probe paths; no local catalogue data is sent in requests.
+    const mediaPaths=["/assets/media/products/nutraxin/"+"vitamin-d3-120-tablets-480.avif","/assets/media/brands/nutraxin.png"];
+    for(const p of mediaPaths){
+      const response=await fetch(new URL(p,origin),{redirect:"error",headers:{"Cache-Control":"no-cache, no-store"},signal:AbortSignal.timeout(15000)});
       assert([404,410].includes(response.status),p+": withdrawn media still publicly accessible");
     }
     const contact=await get("/contact/");

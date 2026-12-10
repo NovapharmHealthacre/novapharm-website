@@ -1,6 +1,6 @@
 // Final public-artefact withdrawal only. Historical source and transaction data are not deleted.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, rmSync, openSync, closeSync, fstatSync, ftruncateSync, writeSync, constants } from "node:fs";
 import { join, resolve, relative, dirname } from "node:path";
 
 const read = p => readFileSync(p, "utf8");
@@ -9,7 +9,26 @@ const safeSlug = s => typeof s === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test
 const mediaReference = /\/assets\/media\/(?:products\/nutraxin\/|brands\/nutraxin\.png)/i;
 const withdrawnHref = /^\/(?:products|product-portfolio)\/nutraxin(?:\/|$)/i;
 const sharedHref = /^\/products\/nutraxin\/(?:bag|account|gift-cards)(?:\/|$|[?#])/i;
-const routeOnly = s => s.replace(/^https:\/\/novapharmhealthcare\.com/i,"").split(/[?#]/)[0];
+const origin="https://novapharmhealthcare.com";
+const routeOnly = s => {
+  if(typeof s!=="string" || !/^(?:https:\/\/|\/(?!\/))/i.test(s))return "";
+  try{const url=new URL(s,origin);return url.origin===origin&&!url.username&&!url.password?url.pathname:"";}catch{return "";}
+};
+// Operate on the same opened, regular file, not a check-then-reopen path.
+function editExisting(file, transform, optional=false){
+  let fd;
+  try{fd=openSync(file,constants.O_RDWR|constants.O_NOFOLLOW);}
+  catch(e){if(optional&&e.code==="ENOENT")return;throw e;}
+  try{
+    assert(fstatSync(fd).isFile(),"Expected regular staged file: "+file);
+    const before=readFileSync(fd,"utf8"),after=transform(before);
+    if(after!==before){
+      const n=Buffer.byteLength(after,"utf8");
+      assert.equal(writeSync(fd,after,0,"utf8"),n,"Incomplete staged write: "+file);
+      ftruncateSync(fd,n);
+    }
+  }finally{closeSync(fd);}
+}
 const walk = (dir, out=[]) => {
   if (!existsSync(dir)) return out;
   for (const e of readdirSync(dir,{withFileTypes:true})) {
@@ -39,12 +58,11 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
   const notice='<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="novapharm-source-sha" content="'+sourceSha+'"><title>Product no longer available | NovaPharm Healthcare</title><style>body{margin:0;font:1rem/1.6 system-ui,sans-serif;color:#171717;background:#fff}main{max-width:42rem;margin:12vh auto;padding:2rem}a{color:#243f83}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}nav{display:flex;gap:1.5rem;flex-wrap:wrap}</style></head><body><main data-commercial-withdrawal="true"><p>NovaPharm Healthcare</p><h1>This product range is no longer available.</h1><p>For assistance with an existing order, please contact our customer care team.</p><nav aria-label="Next steps"><a href="/products/">Explore available products</a><a href="/products/track/">Track an existing order</a><a href="/contact/">Contact customer care</a></nav></main></body></html>\n';
   for(const route of routes){
     const dir=join(output,route), file=join(dir,"index.html");
-    assert(existsSync(file),"Expected reviewed legacy route: "+route);
     // Delete only public route-local Next payload files, never shared subdirectories.
     for(const e of readdirSync(dir,{withFileTypes:true})) {
       if(e.isFile() && e.name!=="index.html" && /^(?:index\.txt|__next.*\.txt)$/.test(e.name)) rmSync(join(dir,e.name));
     }
-    writeFileSync(file,notice,"utf8");
+    editExisting(file,()=>notice);
   }
 
   // Preserve SKU identities for removal of cached legacy bag lines, without publishing product information.
@@ -65,21 +83,23 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
   // Remove obsolete canonical and image-sitemap entries, preserving unrelated entries.
   for(const name of ["sitemap.xml","sitemap-images.xml"]){
     const file=join(output,name);
-    if(!existsSync(file))continue;
-    let xml=read(file).replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g,block=>{
+    editExisting(file,original=>{
+    const xml=original.replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g,block=>{
       const loc=block.match(/<loc>([^<]+)<\/loc>/)?.[1]??"";
       return withdrawnHref.test(routeOnly(loc))?"":block.replace(/<image:image(?:\s[^>]*)?>[\s\S]*?<\/image:image>/g,b=>mediaReference.test(b)?"":b);
     });
     assert(!mediaReference.test(xml),"Withdrawn image still in sitemap: "+name);
-    writeFileSync(file,xml,"utf8");
+    return xml;
+    },true);
   }
   const guide=join(output,"llms.txt");
-  if(existsSync(guide)){
-    let text=read(guide).replace(/^## Nutraxin UK food supplements\s*$\n?/m,"## Products and healthcare");
+  editExisting(guide,original=>{
+    let text=original.replace(/^## Nutraxin UK food supplements\s*$\n?/m,"## Products and healthcare");
     text=text.split("\n").filter(line=>!(/nutraxin/i.test(line))).join("\n");
-    assert(text.includes("https://novapharmhealthcare.com/products/"),"Retained Products source guide link missing");
-    writeFileSync(guide,text,"utf8");
-  }
+    const links=[...text.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)].map(m=>routeOnly(m[1]));
+    assert(links.some(path=>path==="/products/"),"Retained Products source guide link missing");
+    return text;
+  },true);
   const marketplace=json(join(output,"assets/data/commerce-marketplace.json"));
   assert.equal(marketplace.products.length,373);
   assert(marketplace.products.every(p=>p.brand==="ESCO" && !String(p.sku).startsWith("NUT-UK-")));
