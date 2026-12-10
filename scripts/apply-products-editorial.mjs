@@ -27,6 +27,8 @@ const meg=html.match(/<div class="npd-mega" id="npd-mega-products"[\s\S]*?<\/div
 if (meg && !meg.includes('href="/products/esco/"')) {
   html=html.replace(meg,meg.replace('<a href="/products/strategic-portfolio/">',escoLink+'<a href="/products/strategic-portfolio/">'));
 }
+// Retain the established Products identity without the discontinued brand in metadata.
+html=html.replace(/Products \| Nutraxin (?:&amp;|&) Pharmaceutical Portfolio \| NovaPharm/g,"Products | Health and Wellbeing | NovaPharm");
 html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Discover NovaBeauty and Healthcare, health and wellbeing products, ESCO Anand equipment and the NovaPharm strategic pharmaceutical portfolio.">');
 const required=['Beautifully considered.','Essentially yours.','data-novabeauty-signature','data-nps-quick','data-nps-bag-items','href="/products/esco/"','href="/products/strategic-portfolio/"','href="/products/health-and-wellbeing/"','Regulated wholesale supply has not commenced'];
 if (required.some(x=>!html.includes(x)) || (html.match(/<h1\b/g)||[]).length!==1 || (html.match(/<main\b/g)||[]).length!==1) throw new Error("Approved Products copy, routes, headings or regulated footer failed validation.");
