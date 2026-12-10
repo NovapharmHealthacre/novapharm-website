@@ -1,0 +1,35 @@
+name: ESCO withdrawal candidate verification
+on:
+  pull_request:
+    paths:
+      - 'scripts/stage-esco-commercial-withdrawal.mjs'
+      - 'config/retail/esco-withdrawal-20261210.json'
+      - 'apps/esco-checkout/**'
+      - 'infra/aws/esco-products-checkout-production.json'
+      - '.github/workflows/esco-withdrawal-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Verify prior successful production artifact and evaluate isolated withdrawal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48571000131" --jq '.conclusion')" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48571000131" --jq '.head_sha')" = 5dea8831b23d3e575c632f170cad6bace258f3df
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16417527641" --jq '.digest' | grep -Fxq 'sha256:1e37e09eaf1668ff4abfe190c57060b350da866ad16db32731f1c1e3eba5dd31'
+          candidate="$(mktemp -d)"
+          gh run download 48571000131 --name github-pages --dir "$candidate"
+          test -s "$candidate/artifact.tar"
+          mkdir "$candidate/site"
+          tar -xf "$candidate/artifact.tar" --no-same-owner --no-same-permissions -C "$candidate/site"
+          node scripts/stage-esco-commercial-withdrawal.mjs "$candidate/site" "$GITHUB_SHA"
