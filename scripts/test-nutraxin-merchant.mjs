@@ -19,5 +19,5 @@ test("withdrawal does not remove the shared bag, account, or published customer 
   assert.match(read("products/nutraxin/bag/index.html"),/data-nx-public-bag/);
   assert.match(read("products/nutraxin/account/index.html"),/data-nx-account-orders/);
   assert.match(read("legal/returns/index.html"),/refund|return/i);
-  assert.equal(facts.routes.length,26);
+  assert.equal(facts.routes.length,27);
 });

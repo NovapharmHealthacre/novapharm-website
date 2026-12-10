@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { stageNutraxinWithdrawal } from "./lib/nutraxin-public-withdrawal.mjs";
-test("withdrawal removes 26 public catalogue surfaces, leaves unrelated services and rejects leaked branding",()=>{
+test("withdrawal removes 27 public catalogue and B2B surfaces, leaves unrelated services and rejects leaked branding",()=>{
  const temp=mkdtempSync(join(tmpdir(),"np-withdrawal-"));
  try{
   const root=join(temp,"source"),out=join(temp,"output");
@@ -18,13 +18,13 @@ test("withdrawal removes 26 public catalogue surfaces, leaves unrelated services
   write(out,"shopping/nutraxin-uk.tsv","id\ttitle\n");
   write(out,"assets/media/products/nutraxin/example.png","synthetic");
   write(out,"assets/media/brands/nutraxin.png","synthetic");
-  const routes=["products/nutraxin","product-portfolio/nutraxin",...products.map(p=>"products/nutraxin/"+p.slug),...categories.map(c=>"products/nutraxin/"+c.slug)];
+  const routes=["products/nutraxin","product-portfolio/nutraxin","products/nutraxin/order-request",...products.map(p=>"products/nutraxin/"+p.slug),...categories.map(c=>"products/nutraxin/"+c.slug)];
   for(const route of routes){write(out,route+"/index.html","Nutraxin old page");write(out,route+"/index.txt","old hydration");}
   for(const route of ["products/nutraxin/bag","products/nutraxin/account","products/track","products/health-and-wellbeing","products/esco"])write(out,route+"/index.html","Shared service");
   write(out,"index.html",'<a href="/products/nutraxin/">Old brand</a><a href="/products/esco/">Retained</a>');
   write(out,"sitemap.xml",'<urlset><url><loc>https://novapharmhealthcare.com/products/nutraxin/</loc></url><url><loc>https://novapharmhealthcare.com/products/esco/</loc></url></urlset>');
   const result=stageNutraxinWithdrawal(root,out,"a".repeat(40));
-  assert.equal(result.withdrawnRoutes,26);
+  assert.equal(result.withdrawnRoutes,27);
   for(const route of routes){const html=readFileSync(join(out,route,"index.html"),"utf8");assert.match(html,/noindex, nofollow/);assert.doesNotMatch(html,/Nutraxin/);assert(!existsSync(join(out,route,"index.txt")));}
   assert(!existsSync(join(out,"assets/media/products/nutraxin")));
   assert(!existsSync(join(out,"assets/media/brands/nutraxin.png")));

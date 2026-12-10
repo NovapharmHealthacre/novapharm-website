@@ -37,8 +37,8 @@ export function sourceWithdrawal(root) {
   for(const c of categories){assert.match(c.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert(!slugs.has(c.slug));slugs.add(c.slug);}
   const expectedHeader=["id","title","description","link","image_link","availability","price","condition","brand","gtin","product_type","google_product_category","shipping(country:price)","unit_pricing_measure","unit_pricing_base_measure"].join("\t")+"\n";
   assert.equal(feed,expectedHeader,"Merchant feed must contain only the approved header and zero offers");
-  const routes=["/products/nutraxin/","/product-portfolio/nutraxin/",...catalogue.products.map(p=>"/products/nutraxin/"+p.slug+"/"),...categories.map(c=>"/products/nutraxin/"+c.slug+"/")];
-  assert.equal(new Set(routes).size,26);
+  const routes=["/products/nutraxin/","/product-portfolio/nutraxin/","/products/nutraxin/order-request/",...catalogue.products.map(p=>"/products/nutraxin/"+p.slug+"/"),...categories.map(c=>"/products/nutraxin/"+c.slug+"/")];
+  assert.equal(new Set(routes).size,27);
   return {catalogue,feed,routes,merchantRows:0,disabledSkus:19};
 }
 export function assertWithdrawalPage(html,route) {

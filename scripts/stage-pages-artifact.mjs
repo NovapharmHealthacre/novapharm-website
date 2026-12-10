@@ -626,6 +626,8 @@ if (originalDesignReview) {
 if (!originalDesignReview) {
   const { stageNutraxinWithdrawal } = await import("./lib/nutraxin-public-withdrawal.mjs");
   console.log("Final staged commercial withdrawal:", JSON.stringify(stageNutraxinWithdrawal(root,output,releaseSha)));
+  const {verifyWithdrawal}=await import("./lib/verify-nutraxin-withdrawal.mjs");
+  console.log("Independent staged withdrawal verification:",JSON.stringify(await verifyWithdrawal(root,{artifact:output})));
 }
 const finalStagedFiles=walk(output);
 const totalBytes = finalStagedFiles.reduce((sum, file) => sum + statSync(file).size, 0);

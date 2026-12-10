@@ -31,8 +31,8 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
   assert.equal(new Set(source.products.map(p=>p.slug)).size,19);
   assert.equal(categories.length,5);
   assert(categories.every(c=>safeSlug(c.slug)));
-  const routes=["products/nutraxin","product-portfolio/nutraxin",...source.products.map(p=>"products/nutraxin/"+p.slug),...categories.map(c=>"products/nutraxin/"+c.slug)];
-  assert.equal(new Set(routes).size,26);
+  const routes=["products/nutraxin","product-portfolio/nutraxin","products/nutraxin/order-request",...source.products.map(p=>"products/nutraxin/"+p.slug),...categories.map(c=>"products/nutraxin/"+c.slug)];
+  assert.equal(new Set(routes).size,27);
   const feed=join(output,"shopping/nutraxin-uk.tsv");
   assert.equal(read(feed).trimEnd().split(/\r?\n/).length,1,"Withdrawn Merchant feed must contain zero offers");
 
@@ -87,6 +87,8 @@ export function stageNutraxinWithdrawal(sourceRoot, stagedRoot, sourceSha) {
       return withdrawnHref.test(route)&&!sharedHref.test(route)?"":anchor;
     });
     // No silent edits of other branded HTML, product metadata, imagery, or a shared control.
+    // Shared historical account and generic gift-card routes retain their functionality, not old social advertising.
+    updated=updated.replace(/<meta\b[^>]*(?:property|name)=["\'](?:og:image(?::[^"\']*)?|twitter:image(?::[^"\']*)?)["\'][^>]*>/gi,tag=>/nutraxin/i.test(tag)?"":tag);
     if(updated!==html)writeFileSync(file,updated,"utf8");
     if(mediaReference.test(updated))residual.push(relative(output,file));
   }
