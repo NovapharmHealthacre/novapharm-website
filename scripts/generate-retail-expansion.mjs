@@ -147,11 +147,23 @@ if(approvedCatalogue.length>0){
  // stock assertions, or changes to the authoritative checkout.
  const pharmacyRoute='/pharmacy-partners/';
  const pharmacyMain='<main id="main" class="npr-main npp-main"><section class="npr-wrap npp-hero"><div><p class="npr-kicker">NOVAPHARM / PHARMACY PARTNERS</p><h1>Work with NovaPharm.</h1><p>Discuss your pharmacy sourcing requirements and current available collections with our team.</p><a class="npr-action" href="/contact/?enquiry=Pharmacy%20partners">Discuss your requirements</a></div></section><section class="npr-wrap npp-section"><h2>Explore current products.</h2><p>Product availability, trade terms and ordering eligibility are confirmed individually.</p><a class="npr-action" href="/products/health-and-wellbeing/">Explore health and wellbeing</a><p><a href="/account-application/">Business account enquiry</a></p></section></main>';
- page(pharmacyRoute,'UK Pharmacy Partners | NovaPharm Healthcare','Discuss pharmacy sourcing requirements and current available collections with NovaPharm.',pharmacyMain);
+ const pharmacyTitle='UK Pharmacy Partners | NovaPharm Healthcare';
+ const pharmacyDescription='Discuss pharmacy sourcing requirements and current available collections with NovaPharm.';
+ const pharmacySchema={'@context':'https://schema.org','@type':'WebPage','@id':base+pharmacyRoute+'#webpage',url:base+pharmacyRoute,name:'Work with NovaPharm.',description:pharmacyDescription,isPartOf:{'@id':base+'/#website'},publisher:{'@id':base+'/#organization'}};
+ page(pharmacyRoute,pharmacyTitle,pharmacyDescription,pharmacyMain,{h1:'Work with NovaPharm.',schema:pharmacySchema});
  const pharmacyFile='pharmacy-partners/index.html';
- write(pharmacyFile,read(pharmacyFile).replace('</head>','<link rel="stylesheet" href="/assets/css/pharmacy-partners.css"></head>'));
  const socialPath='seo/generated/social-image-register.json';
- write(socialPath,JSON.stringify(JSON.parse(read(socialPath)).filter(row=>row.route!==pharmacyRoute),null,2)+'\n');
+ const socialRows=JSON.parse(read(socialPath));
+ // Reuse the governed generic business-enquiry photograph, not a supplier pack.
+ const genericSocial=socialRows.find(row=>row.route==='/contact/');
+ assert(genericSocial && genericSocial.url && existsSync(file(genericSocial.url.slice(1))) && !/nutraxin/i.test(genericSocial.url),'Governed generic enquiry photograph missing');
+ const pharmacySocial={...genericSocial,route:pharmacyRoute,page:base+pharmacyRoute};
+ const socialFields=['image','image:secure_url','image:type','image:width','image:height','image:alt'];
+ const socialValues=[pharmacySocial.absoluteUrl,pharmacySocial.absoluteUrl,pharmacySocial.type,pharmacySocial.width,pharmacySocial.height,pharmacySocial.alt];
+ const socialTags=socialFields.map((property,i)=>'<meta property="og:'+property+'" content="'+escape(socialValues[i])+'">').join('\n');
+ const twitterTags='<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+escape(pharmacyTitle)+'"><meta name="twitter:description" content="'+escape(pharmacyDescription)+'"><meta name="twitter:image" content="'+escape(pharmacySocial.absoluteUrl)+'"><meta name="twitter:image:alt" content="'+escape(pharmacySocial.alt)+'">';
+ write(pharmacyFile,read(pharmacyFile).replace('</head>','<!-- page-specific-social-start -->\n'+socialTags+'\n<!-- page-specific-social-end -->\n'+twitterTags+'<link rel="stylesheet" href="/assets/css/pharmacy-partners.css"></head>'));
+ write(socialPath,JSON.stringify([...socialRows.filter(row=>row.route!==pharmacyRoute),pharmacySocial],null,2)+'\n');
 
 // Reconcile generated routes into canonical registers before CSS versioning and SHA stamping.
 if(catalogueSeo.length){
@@ -172,9 +184,7 @@ if(catalogueSeo.length){
  write(structuredPath,JSON.stringify(structured,null,2)+'\n');
  const imagePath='seo/generated/social-image-register.json';
  const priorImages=JSON.parse(read(imagePath));
- // Pharmacy Partners has its own reviewed and exact registered Nutraxin pack
- // image. Preserve it, rather than replacing its dimensions and source with a
- // new generic retail image record.
+ // Preserve the governed generic Pharmacy Partners enquiry photograph alongside retail records.
  const retailSocial=catalogueSocial.filter(p=>p.route.startsWith(prefix));
  assert(retailSocial.length===catalogueSeo.filter(p=>p.route.startsWith(prefix)).length,
   'Every approved retail route requires its own exact product social photograph');
