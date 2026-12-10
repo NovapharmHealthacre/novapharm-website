@@ -3,6 +3,36 @@ import {existsSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 const read=(root,path)=>readFileSync(join(root,path),"utf8");
 const json=(root,path)=>JSON.parse(read(root,path));
+// Fixed reviewed public routes. Source records are compared against this list, never used to construct outbound requests.
+const PUBLIC_WITHDRAWAL_ROUTES=Object.freeze([
+  "/products/nutraxin/",
+  "/product-portfolio/nutraxin/",
+  "/products/nutraxin/order-request/",
+  "/products/nutraxin/vitamin-d3-120-tablets/",
+  "/products/nutraxin/vitamin-d3-spray-30ml/",
+  "/products/nutraxin/vitamin-d3-k2-120-tablets/",
+  "/products/nutraxin/vitamin-d3-k2-spray-30ml/",
+  "/products/nutraxin/vitamin-c-1000mg-30-tablets/",
+  "/products/nutraxin/vitamin-c-500mg-chewable-30-tablets/",
+  "/products/nutraxin/vitamin-max-60-tablets/",
+  "/products/nutraxin/vitamin-max-15-effervescent-tablets/",
+  "/products/nutraxin/magnesium-complex-60-tablets/",
+  "/products/nutraxin/magnesium-daily-60-tablets/",
+  "/products/nutraxin/multivitamin-mineral-energy-60-tablets/",
+  "/products/nutraxin/womens-multivitamin-complex-60-tablets/",
+  "/products/nutraxin/mens-multivitamin-complex-60-tablets/",
+  "/products/nutraxin/collagen-gold-30-tablets/",
+  "/products/nutraxin/collagen-gold-30-sachets/",
+  "/products/nutraxin/collagen-complex-90-tablets/",
+  "/products/nutraxin/artoflex-90-tablets/",
+  "/products/nutraxin/l-carnitine-60-tablets/",
+  "/products/nutraxin/vitamin-b12-60-sublingual-tablets/",
+  "/products/nutraxin/magnesium/",
+  "/products/nutraxin/vitamin-c/",
+  "/products/nutraxin/vitamin-d/",
+  "/products/nutraxin/multivitamins/",
+  "/products/nutraxin/collagen/"
+]);
 export function sourceWithdrawal(root) {
   const catalogue=json(root,"assets/data/nutraxin-retail-catalogue.json");
   const register=json(root,"docs/nutraxin-product-register.json");
@@ -39,6 +69,7 @@ export function sourceWithdrawal(root) {
   assert.equal(feed,expectedHeader,"Merchant feed must contain only the approved header and zero offers");
   const routes=["/products/nutraxin/","/product-portfolio/nutraxin/","/products/nutraxin/order-request/",...catalogue.products.map(p=>"/products/nutraxin/"+p.slug+"/"),...categories.map(c=>"/products/nutraxin/"+c.slug+"/")];
   assert.equal(new Set(routes).size,27);
+  assert.deepEqual([...routes].sort(),[...PUBLIC_WITHDRAWAL_ROUTES].sort(),"Withdrawal source must match every reviewed route");
   return {catalogue,feed,routes,merchantRows:0,disabledSkus:19};
 }
 export function assertWithdrawalPage(html,route) {
@@ -61,7 +92,7 @@ export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
     return response.text();
   };
   assert.equal(await get("/shopping/nutraxin-uk.tsv"),facts.feed);
-  for(let i=0;i<facts.routes.length;i+=4) await Promise.all(facts.routes.slice(i,i+4).map(async p=>assertWithdrawalPage(await get(p),p)));
+  for(let i=0;i<PUBLIC_WITHDRAWAL_ROUTES.length;i+=4) await Promise.all(PUBLIC_WITHDRAWAL_ROUTES.slice(i,i+4).map(async p=>assertWithdrawalPage(await get(p),p)));
   const sitemap=await get("/sitemap.xml");
   assert.doesNotMatch(sitemap,/<loc>https:\/\/novapharmhealthcare\.com\/(?:products|product-portfolio)\/nutraxin(?:\/|<)/i);
   const marketplace=JSON.parse(await get("/assets/data/commerce-marketplace.json"));
