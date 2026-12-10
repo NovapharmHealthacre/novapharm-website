@@ -44,6 +44,7 @@
     "scripts/test-seo-pages-release-preflight.mjs",
     "scripts/test-unified-ci-policy.mjs",
     "scripts/test-verified-commerce-sitemap.mjs",
+    "scripts/test-visual-contracts.mjs",
     "scripts/validate-module-media-sanity.mjs",
     "scripts/validate-visual-refinement.mjs",
     "scripts/verify-nutraxin-merchant-live.mjs",

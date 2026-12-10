@@ -168,20 +168,23 @@ assert.match(contactCss, /np-contact-reference-submit/);
 assert.match(contactCss, /@media \(max-width: 700px\)/);
 
 const products = text("products/index.html");
-const approvedCollections = ['href="/products/nutraxin/"','href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const approvedCollections = ['href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const productsMain=products.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+assert.ok(productsMain,"Products main missing");
 const collectionPositions = approvedCollections.map((marker) => products.slice(products.indexOf('id="np-products-collections"')).indexOf(marker));
 assert.ok(collectionPositions.every((pos) => pos >= 0) &&
   collectionPositions.every((pos, i) => i === 0 || pos > collectionPositions[i - 1]),
-  "approved Products experience must present Nutraxin, ESCO and pharmaceutical portfolio as one ordered story");
+  "approved Products experience must retain health and wellbeing, ESCO and strategic pharmaceutical collections in order");
 assert.match(products, /<h1 id="np-products-title">Beautifully considered\.<br>Essentially yours\.<\/h1>/);
 assert.match(products, /data-photo-mode="original-packshot"/, "genuine product photography remains present");
-assert.match(products, /href="\/products\/nutraxin\/"/);
+assert.doesNotMatch(productsMain, /href="\/products\/nutraxin\/"|data-nps-brand="nutraxin"|data-nps-slug=/i, "Withdrawn catalogue or featured products remain in the Products main");
 assert.match(products, /href="\/products\/strategic-portfolio\/"/);
 const deliveryApproval = JSON.parse(text("config/retail/approved-nutraxin-reprice-release-20261127.json"));
 assert.equal(deliveryApproval.approval,"granted");
 assert.ok(Number.isSafeInteger(deliveryApproval.deliveryGrossPence) && deliveryApproval.deliveryGrossPence > 0);
 const deliveryLink = '<a href="/legal/returns/" data-nutraxin-delivery-disclosure>Standard UK delivery for Nutraxin is £' + (deliveryApproval.deliveryGrossPence/100).toFixed(2) + ' per eligible order.</a>';
-assert.equal(products.split(deliveryLink).length,2,"Exactly one approved delivery disclosure");
+assert.equal(products.split(deliveryLink).length,1,"Withdrawn delivery promotion must not appear");
+assert.match(productsMain,/href="\/legal\/returns\/"/,"Customer returns information must remain accessible");
 assert.doesNotMatch(products.replace(/<select data-nps-filter="price">[\s\S]*?<\/select>/,"").replace(deliveryLink,""), /£|\bGBP\b|Add to basket|Buy now|In stock/);
 
 const register = JSON.parse(text("apps/corporate/data/nutraxin-product-register.json"));
@@ -191,6 +194,7 @@ assert.equal(retail.price_authority, "approved_consumer_retail");
 assert.equal(retail.currency, "GBP");
 assert.equal(register.products.length, 19);
 assert.equal(retailBySku.size, 19);
+assert(retail.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false),"All historic SKU records must be disabled");
 const nutraxin = text("products/nutraxin/index.html");
 assert.equal((nutraxin.match(/class="nx-product-card"/g) ?? []).length, 19);
 for (const product of register.products) {
