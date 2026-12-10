@@ -325,7 +325,7 @@ test("retail navigation shares a single aligned accessible target contract",()=>
  assert.match(css,/\.nx-retail-store \.nx-store-topbar\{[^}]*align-items:center/);
  assert.match(css,/\.nx-retail-store \.nx-store-topbar>a\{[^}]*align-items:center[^}]*min-height:44px/);
  assert.match(css,/body\.nx-retail-store\{background:#FFFFFF\}/);
- assert.ok(js.includes('nav.setAttribute("aria-label", "Nutraxin shopping navigation")'));
+ assert.ok(js.includes('nav.setAttribute("aria-label", "Shopping navigation")'));
  assert.ok(js.includes('link.setAttribute("aria-current", "page")'));
  assert.ok(js.includes('button.disabled = locked ||'));
  assert.ok(js.includes('const suggestions = locked || confirmedOrder ? [] : bagDiscoveryProducts(bag, data)'));

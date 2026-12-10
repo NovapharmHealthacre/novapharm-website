@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const read=(path)=>readFileSync(path,'utf8');
-test('governed unified public catalogue contains exactly 392 unique products',()=>{
+test('governed unified public catalogue contains exactly 373 unique products',()=>{
  const data=JSON.parse(read('assets/data/commerce-marketplace.json'));
  assert.equal(data.schema,'novapharm-public-merchant-discovery-v1');
- assert.equal(data.sourceProductCount,392);assert.equal(data.products.length,392);
- assert.equal(data.products.filter(p=>p.brand==='Nutraxin').length,19);
+ assert.equal(data.sourceProductCount,373);assert.equal(data.products.length,373);
+ assert.equal(data.products.filter(p=>p.brand==='Nutraxin').length,0);
  assert.equal(data.products.filter(p=>p.brand==='ESCO').length,373);
- assert.equal(new Set(data.products.map(p=>p.id)).size,392);
- assert.equal(new Set(data.products.map(p=>p.sku)).size,392);
+ assert.equal(new Set(data.products.map(p=>p.id)).size,373);
+ assert.equal(new Set(data.products.map(p=>p.sku)).size,373);
  assert.equal(data.notPaymentAuthority,true);
 });
 test('public search does not expose merchant internal stock declarations or payment authority',()=>{
@@ -18,14 +18,11 @@ test('public search does not expose merchant internal stock declarations or paym
  assert(data.products.every(p=>!('ownerDeclaredQuantity' in p)&&!('supplierCost' in p)&&!('paymentSecret' in p)));
  assert(data.products.every(p=>p.stockStatus==='warehouse_reconciliation_pending'));
 });
-test('separate, accurate retail and ESCO guide price representations',()=>{
+test('retained ESCO guide prices remain accurate and not checkout authority',()=>{
  const data=JSON.parse(read('assets/data/commerce-marketplace.json'));
- const retail=JSON.parse(read('assets/data/nutraxin-retail-catalogue.json'));
- const indexed=new Map(retail.products.map(p=>[p.sku,p.retail_price_pence]));
  for(const row of data.products){
    assert(row.priceMinor>0&&Number.isSafeInteger(row.priceMinor));
-   if(row.brand==='Nutraxin'){assert.equal(row.priceMinor,indexed.get(row.sku));assert.match(row.priceBasis,/including estimated VAT/);}
-   else {assert.match(row.priceBasis,/ex VAT and delivery/);assert.equal(row.priceVerification,'guide_price_only');}
+   assert.equal(row.brand,'ESCO');assert.match(row.priceBasis,/ex VAT and delivery/);assert.equal(row.priceVerification,'guide_price_only');
  }
 });
 test('Apple-style public marketplace route is built and linked from products page',()=>{
@@ -86,20 +83,20 @@ test('search engines can discover every product reference without executing Java
  const html=read('products/marketplace/index.html');
  const catalogue=JSON.parse(read('assets/data/commerce-marketplace.json')).products;
  const links=[...html.matchAll(/class="mp-source-index-link" href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
- assert.equal(links.length,392);
- assert.equal(new Set(links).size,392);
+ assert.equal(links.length,373);
+ assert.equal(new Set(links).size,373);
  for(const item of catalogue)assert(links.includes(item.href),'Missing indexable link for '+item.sku);
- assert.match(html,/<summary>Browse all 392 product records by name<\/summary>/);
+ assert.match(html,/<summary>Browse all 373 product records by name<\/summary>/);
  assert.match(html,/hreflang="en-GB" href="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
  assert.match(html,/hreflang="x-default" href="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
  assert.match(html,/property="og:url" content="https:\/\/novapharmhealthcare.com\/products\/marketplace\/"/);
- assert.match(html,/name="twitter:title" content="Nutraxin &amp; ESCO Marketplace|name="twitter:title" content="Nutraxin & ESCO Marketplace/);
+ assert.match(html,/name="twitter:title" content="ESCO Marketplace/); ESCO Marketplace|name="twitter:title" content="Nutraxin & ESCO Marketplace/);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  const collection=schemas.find(x=>x['@type']==='CollectionPage'&&x.url==='https://novapharmhealthcare.com/products/marketplace/');
  assert(collection,'Canonical marketplace CollectionPage schema missing');
  assert.equal(collection.mainEntity['@type'],'ItemList');
- assert.equal(collection.mainEntity.numberOfItems,392);
- assert.equal(collection.mainEntity.itemListElement.length,392);
+ assert.equal(collection.mainEntity.numberOfItems,373);
+ assert.equal(collection.mainEntity.itemListElement.length,373);
  assert(!collection.mainEntity.itemListElement.some(x=>x.offers||x.availability),'Collection must not claim sales approval');
  const sitemap=read('sitemap.xml');
  assert(sitemap.includes('<loc>https://novapharmhealthcare.com/products/marketplace/</loc>'));
