@@ -1,9 +1,24 @@
+import "./test-nutraxin-public-withdrawal.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { bagDiscoveryProducts, comparisonProducts, safeBasket, catalogueIsSafe, publicPrice, basketSubtotal, checkoutReturnOutcome, mergeRetailOffers, merchantSaleReady, nutraxinDeliveredTotal, connectiveCatalogueAvailability, retailDeliveryLabel, MAX_PER_SKU } from "../assets/js/nutraxin-retail-store.js";
 
-const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
+const withdrawnCatalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
+// Legacy pricing, tax, basket and security contracts run against a synthetic active fixture.
+const catalogue={...withdrawnCatalogue,products:withdrawnCatalogue.products.map(p=>({...p,available_to_sell:true,ordering_enabled:true}))};
+test("all 19 withdrawn production catalogue records are unavailable and cannot be purchased",()=>{
+ assert.equal(withdrawnCatalogue.products.length,19);
+ assert.ok(catalogueIsSafe(withdrawnCatalogue));
+ for(const p of withdrawnCatalogue.products){
+  assert.match(p.sku,/^NUT-UK-/);
+  assert.equal(p.available_to_sell,false);
+  assert.equal(p.ordering_enabled,false);
+  assert.equal(merchantSaleReady(p,withdrawnCatalogue),false);
+  assert.equal(nutraxinDeliveredTotal(p,1,withdrawnCatalogue),null);
+ }
+ assert.deepEqual(bagDiscoveryProducts([],withdrawnCatalogue),[]);
+});
 const canonical=JSON.parse(readFileSync("apps/corporate/data/nutraxin-product-register.json","utf8"));
 
 test("delivered price includes VAT and one approved delivery charge for the quantity selected", () => {
@@ -311,7 +326,7 @@ test("retail navigation shares a single aligned accessible target contract",()=>
  assert.match(css,/\.nx-retail-store \.nx-store-topbar\{[^}]*align-items:center/);
  assert.match(css,/\.nx-retail-store \.nx-store-topbar>a\{[^}]*align-items:center[^}]*min-height:44px/);
  assert.match(css,/body\.nx-retail-store\{background:#FFFFFF\}/);
- assert.ok(js.includes('nav.setAttribute("aria-label", "Nutraxin shopping navigation")'));
+ assert.ok(js.includes('nav.setAttribute("aria-label", "Shopping navigation")'));
  assert.ok(js.includes('link.setAttribute("aria-current", "page")'));
  assert.ok(js.includes('button.disabled = locked ||'));
  assert.ok(js.includes('const suggestions = locked || confirmedOrder ? [] : bagDiscoveryProducts(bag, data)'));

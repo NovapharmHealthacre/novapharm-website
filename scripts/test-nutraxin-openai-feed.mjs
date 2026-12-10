@@ -8,33 +8,17 @@ const tsv = readFileSync(resolve("shopping/nutraxin-uk.tsv"), "utf8");
 const retail = JSON.parse(readFileSync(resolve("assets/data/nutraxin-retail-catalogue.json"), "utf8"));
 const candidate = exportCandidate(tsv, retail);
 
-test("all nineteen real UK variants preserve price, identity, public image and seller", () => {
-  assert.equal(candidate.length, 19);
-  assert.equal(new Set(candidate.map(p => p.item_id)).size, 19);
-  assert.equal(serializeTsv(candidate).trimEnd().split("\n").length, 20);
-  assert.equal(candidate.reduce((sum, p) => sum + Number(p.price.split(" ")[0]), 0).toFixed(2), "230.31");
-  assert(candidate.every(p => p.shipping === "GB::Standard:4.49 GBP" &&
-    p.target_countries === "GB" && p.store_country === "GB" &&
-    p.seller_name === "NovaPharm Healthcare Ltd" &&
-    p.image_url.startsWith("https://novapharmhealthcare.com/assets/media/products/nutraxin/")));
+test("all withdrawn products are absent from both merchant candidates", () => {
+  assert.equal(retail.products.length, 19);
+  assert(retail.products.every(p => p.available_to_sell === false && p.ordering_enabled === false));
+  assert.equal(parseMerchantTsv(tsv).length, 0);
+  assert.equal(candidate.length, 0);
+  assert.equal(serializeTsv(candidate).trimEnd().split("\n").length, 1);
 });
-
-test("two Google-policy-flagged magnesium products remain out of AI search pending review", () => {
-  assert.deepEqual(candidate.filter(p => p.is_eligible_search === "false").map(p => p.item_id).sort(),
-    ["NUT-UK-MGCX-T60", "NUT-UK-MGDL-T60"]);
-  assert(candidate.every(p => p.is_ads_eligible === "false" && p.is_eligible_checkout === "false"));
-});
-
-test("divergent prices, shipping, availability and duplicated SKUs fail closed", () => {
-  const lines = tsv.trimEnd().split("\n");
-  const index = lines.findIndex(x => x.startsWith("NUT-UK-VD3-T120\t"));
-  assert(index > 0);
-  assert.throws(() => exportCandidate(lines.map((x,i) =>
-    i===index ? x.replace("9.49 GBP", "15.47 GBP") : x).join("\n"), retail));
-  assert.throws(() => exportCandidate(tsv.replace("GB:4.49 GBP", "GB:0.00 GBP"), retail));
-  assert.throws(() => exportCandidate(tsv.replace("\tin_stock\t", "\tout_of_stock\t"), retail));
-  assert.throws(() => exportCandidate(tsv + lines[index] + "\n", retail));
-  assert.throws(() => exportCandidate(tsv, {...retail, provisional_uk_delivery_charge_pence:0}));
+test("withdrawal rejects any attempted reintroduction of a merchant row", () => {
+  const fields = tsv.trimEnd().split("\t");
+  const rogue = fields.map(k => k === "id" ? "NUT-UK-VD3-T120" : "synthetic").join("\t");
+  assert.throws(() => exportCandidate(tsv + rogue + "\n", retail), /Withdrawn portfolio/);
 });
 
 test("no unverified UK merchant upload", () => {

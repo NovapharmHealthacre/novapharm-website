@@ -1,6 +1,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync, appendFileSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { sourceWithdrawal, verifyWithdrawal } from "./lib/verify-nutraxin-withdrawal.mjs";
 
 const HOST = "https://novapharmhealthcare.com";
 const get = (obj, key) => obj[key] || "";
@@ -9,13 +10,13 @@ const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">(
   .map(match => { try { return JSON.parse(match[1]); } catch { return {}; } });
 const botBlocked = (rules, name) => new RegExp("User-agent:\\s*" + name + "\\s*\\nDisallow:\\s*\\/\\s*(?=\\n|$)", "i").test(rules);
 
-export function auditSeoCandidate({ files, owner, liveContactHtml, liveContactHttp }) {
+export function auditSeoCandidate({ files, owner, liveContactHtml, liveContactHttp, withdrawal = false }) {
   const issues = [], holds = [], products = [];
   const rows = get(files, "shopping/nutraxin-uk.tsv").trim().split(/\r?\n/);
   const keys = rows.shift()?.split("\t") || [];
   const required = ["id", "title", "description", "link", "price", "availability"];
   if (!required.every(key => keys.includes(key))) issues.push("Feed columns missing");
-  if (rows.length !== 19) issues.push("Expected exactly 19 product rows");
+  if (rows.length !== (withdrawal ? 0 : 19)) issues.push(withdrawal ? "Withdrawn feed must have zero rows" : "Expected exactly 19 product rows");
   const seen = new Set();
   for (const row of rows) {
     const cols = row.split("\t");
@@ -53,8 +54,10 @@ export function auditSeoCandidate({ files, owner, liveContactHtml, liveContactHt
   }
   const guide = get(files, "llms.txt");
   if (!guide.includes("# NovaPharm Healthcare") ||
-      !guide.includes(HOST + "/products/nutraxin/") ||
+      !guide.includes(HOST + (withdrawal ? "/products/" : "/products/nutraxin/")) ||
       !guide.includes(HOST + "/sitemap.xml")) issues.push("Public AI source guide incomplete");
+  if (withdrawal && /\/products\/nutraxin\//i.test(guide)) issues.push("Withdrawn route in AI source guide");
+  if (withdrawal && /<loc>https:\/\/novapharmhealthcare\.com\/(?:products|product-portfolio)\/nutraxin(?:\/|<)/i.test(get(files,"sitemap.xml"))) issues.push("Withdrawn route in sitemap");
   // Parse complete guide URLs, rather than matching a trusted hostname anywhere in a string.
   for (const token of guide.split(/[\s<>()\[\]"']+/)) {
     if (!token.startsWith("https://") && !token.startsWith("http://")) continue;
@@ -105,7 +108,7 @@ export function auditSeoCandidate({ files, owner, liveContactHtml, liveContactHt
   if (owner?.productionSignoff !== "granted" ||
       owner?.productionPermissions?.activatePublicCustomerAccess !== true) holds.push("OWNER_APPROVAL_NOT_GRANTED");
   if (stagedContact.includes("data-login-form")) issues.push("Login form in contact artifact");
-  const sourceReady = !issues.length && seen.size === 19;
+  const sourceReady = !issues.length && seen.size === (withdrawal ? 0 : 19);
   return { sourceReady, releaseReady: sourceReady && !holds.length,
     disposition: !sourceReady ? "SOURCE_INVALID" : holds.length ? "HELD_FOR_SAFETY_AND_OWNER_APPROVAL" : "PREVIEW_ELIGIBLE_FOR_OWNER_REVIEW",
     products, issues, holds, observed: { liveContactHttp, liveContactActive: liveActive,
@@ -133,7 +136,10 @@ async function cli() {
       headers: {"Cache-Control":"no-cache, no-store"}, signal: AbortSignal.timeout(16000) });
     liveContactHttp = r.status; if (r.ok) liveContactHtml = await r.text();
   } catch { /* Fail closed on missing live evidence. */ }
-  const result = auditSeoCandidate({ files, owner, liveContactHtml, liveContactHttp });
+  const catalogue=JSON.parse(readFileSync(resolve("assets/data/nutraxin-retail-catalogue.json"),"utf8"));
+  const withdrawal=catalogue.products.length===19&&catalogue.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false);
+  if(withdrawal){sourceWithdrawal(process.cwd());await verifyWithdrawal(process.cwd(),{artifact:directory});}
+  const result = auditSeoCandidate({ files, owner, liveContactHtml, liveContactHttp, withdrawal });
   const output = resolve("audit/generated/nutraxin-seo-release-preflight.json");
   mkdirSync(dirname(output), {recursive:true});
   writeFileSync(output, JSON.stringify({checkedAt:new Date().toISOString(),...result},null,2)+"\n");
