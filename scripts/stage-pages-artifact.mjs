@@ -439,24 +439,24 @@ for (const path of [
 }
 
 // Prevent a future "successful" Pages rebuild from silently losing the
-// previously restored 392-product Marketplace or the noindex status-only page.
+// previously restored 373-product Marketplace or the noindex status-only page.
 // This validates source-derived content, not the ability to take payments.
 const marketplaceHtml = readFileSync(join(output, "products/marketplace/index.html"), "utf8");
 if (!marketplaceHtml.includes('data-commerce-marketplace') ||
-    (marketplaceHtml.match(/class="mp-source-index-link"/g) ?? []).length !== 392 ||
+    (marketplaceHtml.match(/class="mp-source-index-link"/g) ?? []).length !== 373 ||
     !marketplaceHtml.includes('https://novapharmhealthcare.com/products/marketplace/') ||
     !marketplaceHtml.includes('/assets/js/commerce-marketplace.js')) {
-  throw new Error("Missing owner-reviewed 392-product Commerce Marketplace");
+  throw new Error("Missing owner-reviewed 373-product Commerce Marketplace");
 }
 const marketplaceData = JSON.parse(readFileSync(join(output, "assets/data/commerce-marketplace.json"), "utf8"));
 if (marketplaceData.schema !== "novapharm-public-merchant-discovery-v1" ||
-    marketplaceData.sourceProductCount !== 392 ||
+    marketplaceData.sourceProductCount !== 373 ||
     marketplaceData.notPaymentAuthority !== true ||
     !Array.isArray(marketplaceData.products) ||
-    marketplaceData.products.length !== 392 ||
-    marketplaceData.products.filter(p => p.brand === "Nutraxin").length !== 19 ||
+    marketplaceData.products.length !== 373 ||
+    marketplaceData.products.filter(p => p.brand === "Nutraxin").length !== 0 ||
     marketplaceData.products.filter(p => p.brand === "ESCO").length !== 373 ||
-    new Set(marketplaceData.products.map(p => p.sku)).size !== 392 ||
+    new Set(marketplaceData.products.map(p => p.sku)).size !== 373 ||
     marketplaceData.products.some(p => p.cardCheckoutAuthority !== false || p.availabilityQuantity !== null)) {
   throw new Error("Commerce catalog source, inventory, or payment authority contract changed");
 }

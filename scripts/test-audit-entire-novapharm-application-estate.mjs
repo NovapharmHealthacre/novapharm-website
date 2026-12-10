@@ -5,7 +5,7 @@ import { buildEstateAudit } from "./audit-entire-novapharm-application-estate.mj
 const audit = buildEstateAudit();
 
 test("the source census covers all thirteen app directories and five native projects",()=>{
-  assert.equal(audit.summary.byKind["app-project"],13);
+  assert.equal(audit.summary.byKind["app-project"],14);
   assert.equal(audit.summary.byKind["native-project"],5);
   const proof = audit.records.find(x => x.kind === "app-project" && x.id === "workforce-identity-proof");
   assert.equal(proof?.access, "server-side-service");

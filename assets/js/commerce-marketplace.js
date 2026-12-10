@@ -105,7 +105,7 @@
     copy.append(element('small','mp-card-price-scope','Payment and dispatch require product-specific approval'));
     const actions=element('div','mp-card-actions');
     const link=element('a','mp-card-link',offerLabel(p));
-    link.href=/^\/products\/(?:nutraxin|esco)\//.test(p.href)?p.href:'/products/';
+    link.href=/^\/products\/esco\//.test(p.href)?p.href:'/products/';
     actions.append(link);
     const toggle=element('button','mp-compare-toggle',selected.has(p.id)?'Added to compare':'Compare');
     toggle.type='button';toggle.setAttribute('aria-pressed',selected.has(p.id)?'true':'false');
@@ -146,8 +146,8 @@
   fetch('/assets/data/commerce-marketplace.json',{credentials:'omit',cache:'no-cache'})
     .then(response=>{if(!response.ok)throw Error('catalogue unavailable');return response.json();})
     .then(data=>{
-      if(data.schema!=='novapharm-public-merchant-discovery-v1'||data.sourceProductCount!==392||data.notPaymentAuthority!==true||
-          !Array.isArray(data.products)||data.products.length!==392||!data.products.every(valid))
+      if(data.schema!=='novapharm-public-merchant-discovery-v1'||data.sourceProductCount!==373||data.notPaymentAuthority!==true||
+          !Array.isArray(data.products)||data.products.length!==373||!data.products.every(valid))
         throw Error('catalogue integrity mismatch');
       products=data.products;refreshCategories();render();
     })
