@@ -329,11 +329,14 @@ for (const [attribute, value] of [["name=\"description\"", collectionDescription
 collectionHtml = collectionHtml.replace(/<script type="application\/ld\+json">([^<]+)<\/script>/g, (tag, content) => { const json = JSON.parse(content); if (json["@type"] !== "WebPage") return tag; json.name = collectionTitle; json.description = collectionDescription; return '<script type="application/ld+json">' + JSON.stringify(json) + '</script>'; });
 if (check) assert.equal(collectionOriginal, collectionHtml, "Regenerate collection search metadata");
 else writeFileSync(collectionPath, collectionHtml, "utf8");
-const output = lines.join("\n") + "\n";
+// Withdrawal is deliberately independent of shared checkout authority.
+assert(retail.products.every(p => p.available_to_sell === false && p.ordering_enabled === false), "Nutraxin withdrawal must cover all products");
+const output = header.join("\t") + "\n";
 const feed = join(root, "shopping/nutraxin-uk.tsv");
 if (check) assert.equal(readFileSync(feed, "utf8"), output, "Feed is stale");
 else {
   mkdirSync(dirname(feed), { recursive: true });
   writeFileSync(feed, output, "utf8");
 }
-console.log("Nutraxin Google Merchant feed: 19 products, " + saleReady + " eligible as in-stock; " + (check ? "verified" : "generated") + ".");
+assert.equal(saleReady, 0, "No Nutraxin offers may remain active");
+console.log("Nutraxin Google Merchant feed: zero offers; withdrawal " + (check ? "verified" : "generated") + ".");

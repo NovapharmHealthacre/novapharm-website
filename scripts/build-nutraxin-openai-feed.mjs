@@ -33,6 +33,11 @@ export function parseMerchantTsv(source) {
 
 export function exportCandidate(tsv, retail) {
   const entries = parseMerchantTsv(tsv);
+  const withdrawn = retail.products.length === 19 && retail.products.every(p => p.available_to_sell === false && p.ordering_enabled === false);
+  if (withdrawn) {
+    assert.equal(entries.length, 0, "Withdrawn portfolio must not be exported");
+    return [];
+  }
   assert.equal(entries.length, 19, "Expected exactly nineteen approved Nutraxin variants");
   assert.equal(retail.retail_price_revision, "nutraxin-retail-2026-11-27");
   assert.equal(retail.currency, "GBP");
@@ -87,14 +92,14 @@ export function exportCandidate(tsv, retail) {
 }
 
 export function serializeTsv(records) {
-  assert.equal(records.length, 19);
+  assert([0, 19].includes(records.length), "Unexpected product feed scope");
   const header = COLUMNS.join("\t");
   const rows = records.map(record => COLUMNS.map(k => {
     const v = record[k];
     assert(typeof v === "string" && !/[\t\r\n]/.test(v), "Invalid TSV field " + k);
     return v;
   }).join("\t"));
-  return header + "\n" + rows.join("\n") + "\n";
+  return header + "\n" + (rows.length ? rows.join("\n") + "\n" : "");
 }
 
 export function assertUkUploadEnabled(settings) {
@@ -114,8 +119,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const file = serializeTsv(rows);
   const args = process.argv.slice(2);
   if (args.length === 1 && args[0] === "--check") {
-    console.log("ChatGPT candidate source validated: 19 rows, GBP, £4.49 UK delivery, 17 search-ready, 2 review holds; Ads and in-ChatGPT checkout disabled. NO UPLOAD.");
+    console.log("ChatGPT candidate source validated: " + rows.length + " rows; NO UPLOAD.");
   } else if (args.length === 1 && args[0].startsWith("--export=")) {
+    assert(rows.length > 0, "Withdrawn portfolio cannot be exported for upload");
     assertUkUploadEnabled({
       businessVerified: process.env.OPENAI_BUSINESS_VERIFIED,
       ukMarketSupported: process.env.OPENAI_GB_FEED_SUPPORTED,
