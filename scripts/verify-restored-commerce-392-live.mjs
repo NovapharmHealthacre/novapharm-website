@@ -1,9 +1,12 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { verifyCommerceHomepageReceipt, verifyCommerceHomepageLiveStructure } from "./lib/original-v10-v13-production-contract.mjs";
+import { assertWithdrawalPage } from "./lib/verify-nutraxin-withdrawal.mjs";
 import { validateCommerceSitemap, approvedRetailRoutes } from "./lib/verified-commerce-sitemap.mjs";
 
 const origin="https://novapharmhealthcare.com";
 const stamp=Date.now();
+const catalogue=JSON.parse(readFileSync(new URL("../assets/data/nutraxin-retail-catalogue.json",import.meta.url),"utf8"));
+const withdrawal=catalogue.products.length===19&&catalogue.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false);
 const approved=JSON.parse(readFileSync(new URL("../src/content/approved-consumer-catalogue.json",import.meta.url),"utf8"));
 const manifest=JSON.parse(readFileSync(new URL("../config/retail/approved-connective-checkout-release-20261126.json",import.meta.url),"utf8"));
 approvedRetailRoutes(approved);
@@ -96,7 +99,8 @@ await Promise.all([
     assert(html.includes('href="/products/health-and-wellbeing/')&&html.includes('/products/marketplace/')&&html.includes('/products/track/'),"Marketplace and order tracker links missing on Products overview");
   }),
   check("/products/nutraxin/","text/html",html=>{
-    assert(html.includes("nutraxin-retail-store.js")&&html.includes("19 Nutraxin"),"Approved Nutraxin collection missing");
+    if(withdrawal)assertWithdrawalPage(html,"/products/nutraxin/");
+    else assert(html.includes("nutraxin-retail-store.js")&&html.includes("19 Nutraxin"),"Approved Nutraxin collection missing");
   }),
   check("/products/esco/","text/html",html=>{
     assert(html.includes("data-esco-catalogue")&&(html.match(/data-esco-entry/g)||[]).length===373,"373-product ESCO missing");
@@ -114,10 +118,10 @@ await Promise.all([
   }),
   check("/products/marketplace/","text/html",html=>{
     assert(html.includes('data-commerce-marketplace')&&html.includes("Everything, together."),"New marketplace template missing");
-    assert((html.match(/class="mp-source-index-link"/g)||[]).length===392,"392 product search links not published");
+    assert((html.match(/class="mp-source-index-link"/g)||[]).length===(withdrawal?373:392),"Public product search link count mismatch");
     assert(canonicalTagMatches(html,"/products/marketplace/"),"Marketplace canonical missing");
     assert(html.includes("/assets/js/commerce-marketplace.js"),"Marketplace JS missing");
-    assert(html.includes("/products/esco/")&&html.includes("/products/nutraxin/"),"Portfolio routes missing");
+    assert(html.includes("/products/esco/")&&(withdrawal?!html.includes('href="/products/nutraxin/"'):html.includes("/products/nutraxin/")),"Portfolio routes mismatch");
     assert(!html.includes('"@type":"Product"'),"Public marketplace must not invent Product/Offer authorities");
   }),
   check("/products/track/","text/html",html=>{
@@ -130,18 +134,18 @@ await Promise.all([
   }),
   check("/sitemap.xml","xml",xml=>{
     const canonicalRegister=JSON.parse(readFileSync(new URL("../seo/generated/page-metadata-register.json",import.meta.url),"utf8"));
-    const verified=validateCommerceSitemap(xml,canonicalRegister,approved);
+    const verified=validateCommerceSitemap(xml,canonicalRegister,approved,{withdrawal});
     const exactUrls=new Set(verified.canonicals);
-    assert(exactUrls.has("https://novapharmhealthcare.com/products/marketplace/"),"392-product Marketplace missing from sitemap");
+    assert(exactUrls.has("https://novapharmhealthcare.com/products/marketplace/"),"Marketplace missing from sitemap");
     assert(exactUrls.has("https://novapharmhealthcare.com/products/esco/"),"373-reference ESCO collection missing from sitemap");
     assert(!exactUrls.has("https://novapharmhealthcare.com/products/track/"),"Private-reference tracking must not be in sitemap");
     assert(!exactUrls.has("https://novapharmhealthcare.com/products/esco/bag/"),"Customer bag must not be in sitemap");
   }),
   check("/assets/data/commerce-marketplace.json","application/json",body=>{
     const j=JSON.parse(body);
-    assert(j.schema==="novapharm-public-merchant-discovery-v1"&&j.notPaymentAuthority===true&&j.products?.length===392,"Source index/count/status mismatch");
-    assert(j.products.filter(x=>x.brand==="Nutraxin").length===19&&j.products.filter(x=>x.brand==="ESCO").length===373,"19/373 brand split mismatch");
-    assert(new Set(j.products.map(x=>x.id)).size===392,"Duplicate identity");
+    assert(j.schema==="novapharm-public-merchant-discovery-v1"&&j.notPaymentAuthority===true&&j.products?.length===(withdrawal?373:392),"Source index/count/status mismatch");
+    assert(j.products.filter(x=>x.brand==="Nutraxin").length===(withdrawal?0:19)&&j.products.filter(x=>x.brand==="ESCO").length===373,"Portfolio brand split mismatch");
+    assert(new Set(j.products.map(x=>x.id)).size===(withdrawal?373:392),"Duplicate identity");
     assert(j.products.every(x=>x.cardCheckoutAuthority===false&&x.availabilityQuantity===null),"Browser may not authorise checkout or stock");
     assert(!/grossMargin|unitEconomics|targetGrossMargin|supplierCost|maximumFullyLandedCost/i.test(body),"Private commerce economics leaked");
   }),
@@ -171,7 +175,7 @@ await Promise.all(Array.from({length:6},async()=>{
  }
 }));
 const summary={timestamp:new Date().toISOString(),site:origin,
-  scope:"Read-only cache-bypassed GET of public Pages, 392-product index and static assets. NO order-status query, checkout, payment, account or customer records requested.",
+  scope:"Read-only cache-bypassed GET of public Pages, governed public product index and static assets. NO order-status query, checkout, payment, account or customer records requested.",
   checked:checks.length,passed:checks.filter(x=>x.passed).length,failed:failures.length,checks};
 mkdirSync("artifacts/site-restoration",{recursive:true});
 writeFileSync("artifacts/site-restoration/live-commerce-392.json",JSON.stringify(summary,null,2)+"\n");

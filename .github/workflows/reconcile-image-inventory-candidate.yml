@@ -4,11 +4,12 @@ on:
   push:
     branches:
       - codex/security-dependencies-20261106
-      # Generate a review artifact only; the apply job remains on its original branch.
+      # The withdrawal branch also uses exact-head inventory reconciliation.
       - codex/corporate-responsive-20261114
       - withdraw/nutraxin-commercial-20261210
     paths:
       - '.github/workflows/reconcile-image-inventory-candidate.yml'
+      - 'scripts/generate-retail-expansion.mjs'
 
 permissions:
   contents: read

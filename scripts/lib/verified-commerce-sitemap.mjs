@@ -67,12 +67,13 @@ export function approvedRetailRoutes(catalogue) {
   }
   return ["/pharmacy-partners/",...(ids.size?["/products/health-and-wellbeing/",...[...ids].map(id=>"/products/health-and-wellbeing/"+id+"/")]:[])];
 }
-export function validateCommerceSitemap(xml,register,approvedRetailCatalogue=null) {
+export function validateCommerceSitemap(xml,register,approvedRetailCatalogue=null,{withdrawal=false}={}) {
   if(typeof xml!=="string" || xml.length>1000000 ||
      !xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') ||
      !xml.includes("</urlset>") || !Array.isArray(register) || register.length<50)
     throw Error("Published sitemap or approved canonical register missing");
-  const required=register.filter(x=>x?.indexable===true);
+  const withdrawnRoute=route=>typeof route==="string"&&/^\/(?:products|product-portfolio)\/nutraxin(?:\/|$)/i.test(route);
+  const required=register.filter(x=>x?.indexable===true&&(!withdrawal||!withdrawnRoute(x.route)));
   if(required.length<50)throw Error("Approved canonical register incomplete");
   const approved=required.map(x=>{
     if(!validRoute(x.route) || x.canonical!==BASE+x.route)
@@ -80,6 +81,7 @@ export function validateCommerceSitemap(xml,register,approvedRetailCatalogue=nul
     return x.canonical;
   });
   for(const route of [...GENERATED_INDEXABLE_ROUTES,...(approvedRetailCatalogue===null?[]:approvedRetailRoutes(approvedRetailCatalogue))]){
+    if(withdrawal&&withdrawnRoute(route))continue;
     const canonical=BASE+route;
     if(!approved.includes(canonical))approved.push(canonical);
   }
