@@ -62,3 +62,78 @@ test("question-level audit and metric receipts are durable, scoped and metadata-
     tableName:"test-audit",...scope});
   await assert.rejects(failure.recordAudit(preflight),/storage failed/);
 });
+
+import { createNovaErgoSmoke } from "../src/core/ai/nova-ergo-smoke.mjs";
+function ergoHarness({allow=true, revokeAt=Infinity, budget=100000, output="ERGO_READY"}={}) {
+  let checks=0, sends=0, reservation;
+  const audits=[];
+  const now=()=>1500;
+  const number=n=>({N:String(n)});
+  const string=S=>({S});
+  const policy={pk:string("budget:ergo-synthetic-staging"),approved:{BOOL:true},
+    modelId:string("global.amazon.ergo-1.0"),revision:string("revision-1"),expiresAt:number(2000),
+    remainingMicros:number(budget),maxInputTokens:number(512),maxOutputTokens:number(380),
+    inputMicrosPerToken:number(1),outputMicrosPerToken:number(3)};
+  const dynamoClient={async send(command){
+    const x=command.input;
+    if(x.Key) return {Item:x.Key.pk.S.startsWith("budget:")?policy:reservation};
+    if(x.TransactItems){
+      const put=x.TransactItems.find(i=>i.Put);
+      if(put)reservation=put.Put.Item;
+      else reservation={...reservation,state:string("settled")};
+      return {};
+    }
+    if(x.Item){audits.push(x.Item);return {};}
+    throw Error("unexpected mock operation");
+  }};
+  class BedrockRuntimeClient {
+    constructor(options){assert.deepEqual(options,{region:"eu-north-1",maxAttempts:1});}
+    async send(command){
+      sends++;
+      assert.equal(command.input.modelId,"global.amazon.ergo-1.0");
+      assert.equal(command.input.messages[0].content[0].text,"Return the requested fixed token only.");
+      assert.equal("toolConfig" in command.input,false);
+      return {stopReason:"end_turn",usage:{inputTokens:35,outputTokens:12,totalTokens:47},
+        output:{message:{content:[{text:output}]}}};
+    }
+  }
+  class ConverseCommand {constructor(input){this.input=input;}}
+  const options={enabled:true,identity:{...scope,verified:true,mfaVerified:true,accessScopes:["intelligence:engineering"]},
+    publicKeyPem,checkCurrent:async()=>++checks<revokeAt,
+    fetchReceipt:async s=>receipt({...s,decisionId:"ergo-decision",issuedAt:1000,expiresAt:2000,approved:allow}),
+    sdk:{BedrockRuntimeClient,ConverseCommand},dynamoClient,
+    ledgerTable:"novapharm-nova-ergo-staging-budget",auditTable:"novapharm-nova-ergo-staging-audit",
+    budgetKey:"ergo-synthetic-staging",clock:now,
+    verifyInputTokenBound:async r=>({verified:true,requestId:r.id,modelId:r.modelId,upperBound:512})};
+  return {options,audits,sends:()=>sends};
+}
+test("Ergo smoke is default-off, engineering-only and uses dedicated staging policy",()=>{
+  const {options}=ergoHarness();
+  assert.throws(()=>createNovaErgoSmoke(),/denied/);
+  assert.throws(()=>createNovaErgoSmoke({...options,identity:{...options.identity,accessScopes:["admin"]}}),/denied/);
+  assert.throws(()=>createNovaErgoSmoke({...options,ledgerTable:"commerce-ledger"}),/denied/);
+});
+test("Ergo synthetic smoke uses fixed input, signed authority, durable metadata and one attempt",async()=>{
+  const h=ergoHarness(),smoke=createNovaErgoSmoke(h.options);
+  await assert.rejects(smoke.runSmoke("private input"),/denied/);
+  assert.deepEqual(await smoke.runSmoke(),{status:"synthetic_smoke_passed",modelId:"global.amazon.ergo-1.0",
+    productionCertified:false,productionWriteAllowed:false});
+  await assert.rejects(smoke.runSmoke(),/denied/);
+  assert.equal(h.sends(),1);
+  assert.equal(h.audits.length,2);
+  assert.ok(h.audits.every(a=>a.promptBodyStored.BOOL===false));
+});
+test("Ergo denies unsigned approval, revoked scope and exhausted budget before inference",async()=>{
+  for(const [setup,pattern] of [[{allow:false},/authority_rejected/],[{revokeAt:2},/authority_rejected/],
+    [{budget:0},/budget_denied/]]) {
+    const h=ergoHarness(setup);
+    await assert.rejects(createNovaErgoSmoke(h.options).runSmoke(),pattern);
+    assert.equal(h.sends(),0);
+  }
+});
+test("Ergo unexpected output cannot certify a smoke pass or retry",async()=>{
+  const h=ergoHarness({output:"unexpected"}),smoke=createNovaErgoSmoke(h.options);
+  await assert.rejects(smoke.runSmoke(),/denied/);
+  await assert.rejects(smoke.runSmoke(),/denied/);
+  assert.equal(h.sends(),1);
+});
