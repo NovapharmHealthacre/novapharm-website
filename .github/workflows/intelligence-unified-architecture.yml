@@ -1,0 +1,94 @@
+name: Intelligence unified architecture and Rust reference
+on:
+  pull_request:
+    paths:
+      - 'nova-core/**'
+      - 'docs/intelligence/unified-architecture-register-v1.json'
+      - 'docs/architecture/novapharm-intelligence-unified-v1.md'
+      - 'scripts/*intelligence-architecture*'
+      - 'apps/portal/data/intelligence-workspaces.ts'
+      - 'apps/portal/data/nova-ml-modules.ts'
+      - 'apps/portal/data/atlas-v3-catalog.json'
+      - 'docs/intelligence/science-research-capabilities-20261118.json'
+      - '.github/workflows/intelligence-unified-architecture.yml'
+permissions:
+  contents: read
+jobs:
+  architecture-rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify exact head and catalogue
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --test scripts/test-intelligence-architecture-register.mjs scripts/test-intelligence-architecture-live.mjs scripts/test-intelligence-architecture-spend.mjs
+          python3 nova-core/fixtures/verify_spend.py
+          node scripts/intelligence-architecture-dashboard.mjs > "$RUNNER_TEMP/npi-architecture.html"
+      - name: Compile and test dependency-free Rust reference
+        working-directory: nova-core
+        run: |
+          rustc --version
+          cargo --version
+          test "$(rustc --version | cut -d' ' -f2)" = '1.100.1'
+          cargo test --locked --offline
+          cargo clippy --locked --offline --all-targets -- -D warnings
+
+  parallel-workstreams:
+    name: Workstream ${{ matrix.lane.id }} source checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        lane:
+          - id: W01
+            tests: "scripts/test-intelligence-architecture-register.mjs scripts/test-intelligence-owner-production-constraints.mjs"
+          - id: W02
+            tests: "scripts/test-intelligence-architecture-spend.mjs"
+          - id: W03
+            tests: "scripts/test-intelligence-architecture-spend.mjs scripts/test-intelligence-quantum-cross-platform.mjs"
+          - id: W04
+            tests: "scripts/test-nova-investigation-planner.mjs"
+          - id: W05
+            tests: "scripts/test-nova-l0-governance.mjs"
+          - id: W06
+            tests: "scripts/test-intelligence-quantum-research.mjs"
+          - id: W07
+            tests: "scripts/test-nova-compute-admission.mjs"
+          - id: W08
+            tests: "scripts/test-intelligence-global-source-registry.mjs scripts/test-atlas-v3-parity.mjs"
+          - id: W09
+            tests: "scripts/test-intelligence-22-workspace-readiness.mjs"
+          - id: W10
+            tests: "scripts/test-intelligence-medicine-decision-review.mjs"
+          - id: W11
+            tests: "scripts/test-novapharm-native-ios-source-parity.mjs"
+          - id: W12
+            tests: "scripts/test-intelligence-architecture-live.mjs scripts/test-intelligence-two-tenant-isolation.mjs"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Exact-head offline source checks
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+          TEST_FILES: ${{ matrix.lane.tests }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          # Fixed reviewed matrix paths; no package install, cloud credentials or deployment.
+          node --test $TEST_FILES
