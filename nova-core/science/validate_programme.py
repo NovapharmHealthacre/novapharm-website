@@ -1,0 +1,72 @@
+"""Validate the supplemental programme without changing parent milestone status."""
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[2]
+data = json.loads((root / "nova-core/science/programme-v2.json").read_text())
+parent = json.loads((root / data["parent"]).read_text())
+ids = {item["id"] for item in parent["milestones"]}
+assert len(ids) == 120
+assert [d["id"] for d in data["departments"]] == [f"D{i:02}" for i in range(1, 21)]
+assert [q["id"] for q in data["quantum"]] == [f"Q{i:02}" for i in range(1, 21)]
+assert all(d["parents"] and set(d["parents"]) <= ids for d in data["departments"])
+assert all(q["parent"] in ids for q in data["quantum"])
+assert len(data["engines"]) == 8 and len(data["quantumApplications"]) == 9
+assert len(data["phases"]) == 6
+assert sum(v for v in data["workloadAllocation"].values() if type(v) is int) == 100
+assert "Q#" in data["technology"]["conditional"]
+assert all(set(parent["technology"][k]) <= set(data["technology"][k]) for k in ("foundation", "conditional", "frameworks"))
+assert data["productionAccepted"] is False
+assert all(item["productionAccepted"] is False for item in data["departments"] + data["quantum"])
+assert data["constraints"]["monthlyAwsCeilingUsd"] == 30
+assert data["constraints"]["protectedReferences"] == [1467, 495]
+assert data["constraints"]["independentReviewRequired"] is True
+assert all(data["constraints"][k] is False for k in ("hardwareQuantum", "paidInference", "productionDeployment"))
+print("Programme register: 20 departments, 20 quantum submilestones, valid parent mapping; no acceptance promoted.")
+
+audit = json.loads((root / "nova-core/science/evidence-v3.json").read_text())
+assert [m["id"] for m in audit["parent"]] == [m["id"] for m in parent["milestones"]]
+for old, new in zip(parent["milestones"], audit["parent"]):
+    assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", "workPackage", "relatedPrs"))
+for category, mapping in (("departments", "parents"), ("quantum", "parent")):
+    assert len(audit[category]) == len(data[category])
+    for old, new in zip(data[category], audit[category]):
+        assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", mapping))
+assert audit["constraints"] == data["constraints"]
+print("V3 evidence snapshot: parent, department and quantum states preserved.")
+
+# V3.1 comprehensive evidence register and V3.2 observations are additive.
+v31 = json.loads((root / "nova-core/science/evidence-v31.json").read_text())
+assert len(v31["milestones"]) == 120
+assert [m["id"] for m in v31["milestones"]] == [m["id"] for m in parent["milestones"]]
+for old, new in zip(parent["milestones"], v31["milestones"]):
+    assert all(old[k] == new[k] for k in ("id", "title", "state", "productionAccepted", "workPackage", "relatedPrs"))
+    assert new["evidence"] is None or isinstance(new["evidence"], str) and new["evidence"]
+    assert isinstance(new["remaining"], str) and new["remaining"]
+for category, mapping in (("departments", "parents"), ("quantum", "parent")):
+    assert len(v31[category]) == 20
+    for old, new in zip(data[category], v31[category]):
+        assert all(old[k] == new[k] for k in ("id", "state", "productionAccepted", mapping))
+assert v31["constraints"] == data["constraints"]
+v32 = json.loads((root / "nova-core/science/evidence-v32.json").read_text())
+assert v32["productionAccepted"] is False
+assert v32["priorEvidence"] == "nova-core/science/evidence-v31.json"
+assert len({x["id"] for x in v32["observations"]}) == len(v32["observations"])
+assert all(x["id"] in ids and isinstance(x["evidence"], str) and x["evidence"] for x in v32["observations"])
+print("V3.1/V3.2 evidence: 120 parent, 20 department and 20 quantum records preserved; additive observations only.")
+
+v33 = json.loads((root / "nova-core/science/evidence-v33.json").read_text())
+assert v33["productionAccepted"] is False
+assert v33["priorEvidence"] == "nova-core/science/evidence-v31.json"
+assert len({x["id"] for x in v33["observations"]}) == len(v33["observations"])
+assert all(x["id"] in ids and type(x["job"]) is int and x["job"] > 0
+           and isinstance(x["evidence"], str) and x["evidence"]
+           and isinstance(x["remaining"], str) and x["remaining"] for x in v33["observations"])
+covered = {x["id"] for x in v31["milestones"] if x["evidence"]} | {x["id"] for x in v33["observations"]}
+assert v33["coverage"] == {
+    "parent": 120, "withBoundedObservations": len(covered),
+    "withoutBoundedObservations": 120-len(covered),
+    "authoritativeSourceCandidates": sum(x["state"]=="source-candidate" for x in parent["milestones"]),
+    "unreconciled": sum(x["state"]=="unreconciled" for x in parent["milestones"]),
+}
+print("V3.3: evidence coverage recomputed without promoting acceptance.")
