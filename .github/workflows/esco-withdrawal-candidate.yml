@@ -31,5 +31,14 @@ jobs:
           gh run download 48571000131 --name github-pages --dir "$candidate"
           test -s "$candidate/artifact.tar"
           mkdir "$candidate/site"
+          python3 - "$candidate/artifact.tar" <<'PY'
+          import sys, tarfile
+          from pathlib import PurePosixPath
+          with tarfile.open(sys.argv[1]) as archive:
+              for member in archive:
+                  path = PurePosixPath(member.name)
+                  assert not path.is_absolute() and ".." not in path.parts
+                  assert member.isdir() or member.isfile(), "Unsafe archive entry"
+          PY
           tar -xf "$candidate/artifact.tar" --no-same-owner --no-same-permissions -C "$candidate/site"
           node scripts/stage-esco-commercial-withdrawal.mjs "$candidate/site" "$GITHUB_SHA"
