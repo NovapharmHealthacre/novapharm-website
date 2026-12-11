@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { LIVE_ORIGIN, verifyPublishedHtml, PUBLIC_ROUTES } from "./verify-public-brand-source-live.mjs";
 import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
+import { ESCO_ROUTES, assertEscoPage } from "./verify-esco-withdrawal-live.mjs";
 import { sourceWithdrawal, assertWithdrawalPage } from "./lib/verify-nutraxin-withdrawal.mjs";
 import { verifyOriginalHtml } from "./lib/original-v10-v13-production-contract.mjs";
 
@@ -101,6 +102,9 @@ for (let i = 0; i < routes.length; i += 5) {
   await Promise.all(routes.slice(i, i + 5).map(async route => {
     try {
       const html = route === "/" ? home : await get(route);
+      if(process.env.ESCO_WITHDRAWN_RELEASE==="true"&&ESCO_ROUTES.includes(route)){
+        assertEscoPage(html,route,source);console.log("PASS withdrawn "+route);return;
+      }
       if(withdrawnRoutes.has(route)){
         assertWithdrawalPage(html,route);
         assert.equal(receipt(html),source,route+": exact withdrawal source receipt");

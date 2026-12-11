@@ -1,6 +1,6 @@
 // Candidate-only transformation of a previously verified isolated public artifact.
 import assert from "node:assert/strict";
-import {readFileSync,writeFileSync,readdirSync,rmSync,existsSync,lstatSync} from "node:fs";
+import {readFileSync,writeFileSync,readdirSync,rmSync,existsSync,openSync,closeSync,fstatSync,ftruncateSync,writeSync,constants} from "node:fs";
 import {join,resolve,relative} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
@@ -13,6 +13,14 @@ const itemIdentity=/\b(?:NP-ESCO|ESCO-CAT)-\d{4}\b/i;
 const asset=/\/assets\/(?:media\/esco\/|data\/esco-(?:catalogue|model-photo-map|uk-guide-prices)\.json)/i;
 const read=p=>readFileSync(p,"utf8");
 const json=p=>JSON.parse(read(p));
+function editExisting(file,transform,optional=false){
+ let fd;try{fd=openSync(file,constants.O_RDWR|constants.O_NOFOLLOW);}catch(e){if(optional&&e.code==="ENOENT")return;throw e;}
+ try{
+  assert(fstatSync(fd).isFile(),"Expected regular staged file");
+  const before=readFileSync(fd,"utf8"),after=transform(before);
+  if(after!==before){const n=Buffer.byteLength(after,"utf8");assert.equal(writeSync(fd,after,0,"utf8"),n);ftruncateSync(fd,n);}
+ }finally{closeSync(fd);}
+}
 function walk(dir){
  return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
   const p=join(dir,e.name);assert(!e.isSymbolicLink(),"Symlinks forbidden in staged artifact");
@@ -43,13 +51,13 @@ export function stageEsco(root,sha){
  const cp=join(out,"products/health-and-wellbeing/index.html"),tracker=join(out,"products/track/index.html");
  const cpOriginal=read(cp),trackerOriginal=read(tracker);
  const previousDesign=receipt(out,PREVIOUS);
+ assert.equal(previousDesign.digest,"0457b0ec470fa2162d0f55b94b4e461b7376094061dfea95a06feab57060a67a","Previously accepted original design receipt mismatch");
  const previousReceipt='<meta name="novapharm-source-sha" content="'+PREVIOUS+'">';
  const nextReceipt='<meta name="novapharm-source-sha" content="'+sha+'">';
  const neutral=neutralPage(sha);
  for(const route of paths){
   const dir=join(out,route.slice(1)),page=join(dir,"index.html");
-  assert(lstatSync(page).isFile(),"Missing expected route "+route);
-  writeFileSync(page,neutral);
+  editExisting(page,()=>neutral);
   for(const file of readdirSync(dir,{withFileTypes:true})){
    if(file.isFile()&&/^(?:index\.txt|__next.*\.txt)$/.test(file.name))rmSync(join(dir,file.name));
   }
@@ -61,16 +69,15 @@ export function stageEsco(root,sha){
  writeFileSync(config,JSON.stringify({...cfg,enabled:false,portfolio_withdrawn:true,presentation:"Existing order support only"},null,2)+"\n");
  for(const p of ["assets/data/esco-model-photo-map.json","assets/data/esco-uk-guide-prices.json","assets/media/esco","assets/media/brands/esco.png"]){rmSync(join(out,p),{recursive:true,force:true});}
  for(const p of ["sitemap.xml","sitemap-images.xml"]){
-  const target=join(out,p);if(!existsSync(target))continue;
-  const xml=read(target).replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g,block=>{
+  const target=join(out,p);
+  editExisting(target,original=>original.replace(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g,block=>{
    const loc=block.match(/<loc>([^<]+)<\/loc>/)?.[1]??"";
    return removedRoute(localRoute(loc))?"":block.replace(/<image:image(?:\s[^>]*)?>[\s\S]*?<\/image:image>/g,v=>asset.test(v)?"":v);
-  });
-  writeFileSync(target,xml);
+  }),true);
  }
- const guide=join(out,"llms.txt");if(existsSync(guide))writeFileSync(guide,read(guide).split("\n").filter(l=>!publicBrand.test(l)&&!l.includes("/products/marketplace/")).join("\n"));
+ const guide=join(out,"llms.txt");editExisting(guide,original=>original.split("\n").filter(l=>!publicBrand.test(l)&&!l.includes("/products/marketplace/")).join("\n"),true);
  for(const file of walk(out).filter(p=>/\.html?$/.test(p))){
-  const before=read(file);
+  editExisting(file,before=>{
   let html=before;
   // Remove the equipment cards before stripping shared links; leave other portfolios intact.
   html=html.replace(/<article class="nps-collection">\s*<a href="\/products\/esco\/">[\s\S]*?<\/article>/g,"");
@@ -86,11 +93,12 @@ export function stageEsco(root,sha){
   }
   // Remove brand-only social imagery metadata; never remove retained product photos.
   html=html.replace(/<meta\b[^>]*>/gi,tag=>asset.test(tag)?"":tag);
-  if(html!==before)writeFileSync(file,html);
+  return html;
+  });
  }
  // Historical tracking remains, even where it recognises historical ESCO order IDs.
  assert(trackerOriginal.includes("data-np-order-lookup")&&read(tracker).includes("data-np-order-lookup"));
- assert.equal(read(cp).includes("data-npr-collection"),cpOriginal.includes("data-npr-collection"));
+ assert.equal(read(cp),stripLinks(cpOriginal).replace(previousReceipt,nextReceipt),"Retained consumer collection changed beyond link withdrawal and source receipt");
  assert(read(cp).includes(nextReceipt),"Retained consumer collection must have exact source receipt");
  const finalDesign=receipt(out,sha);
  assert.equal(finalDesign.records.length,previousDesign.records.length);

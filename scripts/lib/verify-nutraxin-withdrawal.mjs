@@ -78,7 +78,7 @@ export function assertWithdrawalPage(html,route) {
   assert.doesNotMatch(html,/Nutraxin|NUT-UK-|schema\.org\/Product|data-merchant-sku|checkout\.stripe\.com/i,route+": withdrawn offer or brand remains");
   assert.match(html,/href="\/products\/track\/"/,route+": existing-order support missing");
 }
-export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
+export async function verifyWithdrawal(root,{artifact=null,live=false,escoWithdrawn=false}={}) {
   assert(!(artifact&&live));
   const facts=sourceWithdrawal(root);
   if(!artifact&&!live)return {mode:"source",disabledSkus:19,merchantRows:0,verifiedPublicRoutes:0,liveVerified:false};
@@ -96,7 +96,7 @@ export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
   const sitemap=await get("/sitemap.xml");
   assert.doesNotMatch(sitemap,/<loc>https:\/\/novapharmhealthcare\.com\/(?:products|product-portfolio)\/nutraxin(?:\/|<)/i);
   const marketplace=JSON.parse(await get("/assets/data/commerce-marketplace.json"));
-  assert.equal(marketplace.products.length,373);
+  assert.equal(marketplace.products.length,escoWithdrawn?0:373);
   assert(marketplace.products.every(p=>p.brand==="ESCO"&&!String(p.sku).startsWith("NUT-UK-")));
   const catalogue=JSON.parse(await get("/assets/data/nutraxin-retail-catalogue.json"));
   assert.equal(catalogue.products.length,19);
@@ -106,7 +106,7 @@ export async function verifyWithdrawal(root,{artifact=null,live=false}={}) {
     const html=await get(p);
     assert.doesNotMatch(html,/\/assets\/media\/(?:products\/nutraxin\/|brands\/nutraxin\.png)|data-nps-brand="nutraxin"/i,p+": withdrawn imagery remains");
   }
-  for(const p of ["/products/nutraxin/bag/","/products/nutraxin/account/","/products/track/","/products/health-and-wellbeing/","/products/esco/"]){
+  for(const p of ["/products/nutraxin/bag/","/products/nutraxin/account/","/products/track/","/products/health-and-wellbeing/",...(!escoWithdrawn?["/products/esco/"]:[])]){
     const html=await get(p);assert(!html.includes('data-commercial-withdrawal="true"'),p+": shared service unexpectedly withdrawn");
   }
   if(artifact){
