@@ -202,6 +202,22 @@ export function createAtlasG2AtomicStore({
 
   async function commitAtomic(p) {
     requireCommitPayload(p);
+    // Capture only validated scalar fields and bounded records before the
+    // first asynchronous index/authority check. A mutable caller-owned
+    // object must not change the scope, row values or audit identity after
+    // validation, including during a driver transaction retry.
+    p = Object.freeze({
+      contract:p.contract, workspaceId:p.workspaceId,
+      principalId:p.principalId, authorityRevision:p.authorityRevision,
+      sourceId:p.sourceId, sourceVersion:p.sourceVersion,
+      resourceId:p.resourceId, resourceSha256:p.resourceSha256,
+      period:p.period, rowsDigest:p.rowsDigest,
+      reconciliationTotal:p.reconciliationTotal, rowCount:p.rowCount,
+      rightsRevision:p.rightsRevision, manifestSha256:p.manifestSha256,
+      eventId:p.eventId, customerPublishApproved:p.customerPublishApproved,
+      records:Object.freeze(p.records.map(row => Object.freeze({...row})))
+    });
+    requireCommitPayload(p);
     await requireUniqueIndexes(collections);
     const at = safeNow(clock);
     if (!at) denied("trusted_clock_unavailable");
