@@ -15,3 +15,9 @@ Advances programme #176 G0/G5/G7. Does not change existing OpenAI-only governed 
 
 ## Offline verification
 Run `node --test scripts/test-nova-bedrock-candidate.mjs`. Mock receipts do not demonstrate durable budget enforcement or external model availability. No change to the production default provider.
+
+## Ergo synthetic staging acceptance candidate
+
+`createNovaErgoSmoke` is a separate trusted-process, default-off binding. It accepts no caller prompt, files, evidence or tools, requires independently verified MFA engineering identity, and signs a distinct global-processing subject for the exact fixed synthetic request and dedicated policy/audit identifiers. One attempt per instance; durable atomic ledger and audit are mandatory. A fixed response token is a connectivity check, not scientific validation or deployment certification. No fallback or medicine-route changes.
+
+Before live testing, independent reviewers must accept exact-head CI, globally routed synthetic data scope, trusted identity and signing/revocation service, model-specific input-token bound, actual metering contract, least-privilege role and the dedicated staging tables `novapharm-nova-ergo-staging-budget` and `novapharm-nova-ergo-staging-audit` with string pk; independently publish a bounded, expiring `ergo-synthetic-staging` policy for `global.amazon.ergo-1.0`. Do not use commerce tables. Use a separately approved single capped inference budget accounting for existing spend. No tables, IAM, signed grants or live invocation are created by this source change. Preserve #1467/#495/#1632. Run `node --test scripts/test-nova-private-bindings.mjs` for mocked tests only.
