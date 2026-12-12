@@ -17,7 +17,7 @@ export function prepareErgoTrainingPlan(input) {
   const own=Object.getOwnPropertyDescriptors(input);
   if (Reflect.ownKeys(own).length!==keys.length || keys.some(k=>!Object.hasOwn(own,k)||!Object.hasOwn(own[k],"value"))) return blocked("invalid-metadata");
   const p=Object.fromEntries(keys.map(k=>[k,own[k].value]));
-  if (!Object.hasOwn(tasks,p.task)||typeof p.datasetDigest!=="string"||!DIGEST.test(p.datasetDigest)||
+  if (typeof p.task!=="string"||!Object.hasOwn(tasks,p.task)||typeof p.datasetDigest!=="string"||!DIGEST.test(p.datasetDigest)||
       typeof p.targetModelDigest!=="string"||!DIGEST.test(p.targetModelDigest)) return blocked("invalid-task-or-version");
   if (p.dataClass!=="public-nonpersonal"||p.containsPersonalData!==false||
       p.externalAiRightsApproved!==true||p.globalProcessingApproved!==true) return blocked("data-or-rights-not-admitted");
