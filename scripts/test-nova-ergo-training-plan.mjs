@@ -24,3 +24,68 @@ test("Ergo plan rejects accessors without reading them",()=>{
   const p={...sample};Object.defineProperty(p,"task",{get(){throw Error("must not read");}});
   assert.equal(prepareErgoTrainingPlan(p).status,"blocked");
 });
+
+import {generateKeyPairSync,sign} from "node:crypto";
+import {novaAuthoritySigningBytes} from "../src/core/ai/nova-signed-authority.mjs";
+import {createNovaErgoTrainingAdvisor} from "../src/core/ai/nova-ergo-training-advisor.mjs";
+function advisorHarness({allow=true,revokeAt=Infinity,budget=100000}={}){
+  const {publicKey,privateKey}=generateKeyPairSync("ed25519");
+  const identity={principalId:"engineer-1",workspaceId:"nova-internal",sessionRevision:"revision-1",verified:true,mfaVerified:true,accessScopes:["intelligence:engineering"]};
+  const S=S=>({S}),N=n=>({N:String(n)});
+  const policy={approved:{BOOL:true},modelId:S("global.amazon.ergo-1.0"),revision:S("revision-1"),expiresAt:N(2000),remainingMicros:N(budget),maxInputTokens:N(512),maxOutputTokens:N(380),inputMicrosPerToken:N(1),outputMicrosPerToken:N(3)};
+  let reservation,checks=0,sends=0;
+  const audits=[];
+  const dynamoClient={async send(c){
+    const x=c.input;
+    if(x.Key)return {Item:x.Key.pk.S.startsWith("budget:")?policy:reservation};
+    if(x.TransactItems){const put=x.TransactItems.find(i=>i.Put);if(put)reservation=put.Put.Item;else reservation={...reservation,state:S("settled")};return {};}
+    if(x.Item){audits.push(x.Item);return {};}
+    throw Error("unexpected mock operation");
+  }};
+  class BedrockRuntimeClient{
+    constructor(o){assert.deepEqual(o,{region:"eu-north-1",maxAttempts:1});}
+    async send(c){sends++;assert.equal(c.input.modelId,"global.amazon.ergo-1.0");assert.equal("toolConfig" in c.input,false);
+      assert.equal(c.input.messages[0].content[0].text,prepareErgoTrainingPlan(sample).advisoryPrompt);
+      assert.doesNotMatch(JSON.stringify(c.input),/sha256:[a-f0-9]{64}/);
+      return {stopReason:"end_turn",usage:{inputTokens:42,outputTokens:10,totalTokens:52},output:{message:{content:[{text:"Review synthetic fixtures."}]}}};}
+  }
+  class ConverseCommand{constructor(input){this.input=input;}}
+  const options={enabled:true,identity,planMetadata:sample,publicKeyPem:publicKey.export({type:"spki",format:"pem"}),
+    checkCurrent:async()=>++checks<revokeAt,fetchReceipt:async scope=>{
+      const payload={...scope,decisionId:"advisory-1",issuedAt:1000,expiresAt:2000,approved:allow};
+      return {payload,signature:sign(null,novaAuthoritySigningBytes(payload),privateKey).toString("base64url")};
+    },sdk:{BedrockRuntimeClient,ConverseCommand},dynamoClient,ledgerTable:"novapharm-nova-ergo-staging-budget",
+    budgetKey:"ergo-advisory-staging",auditTable:"novapharm-nova-ergo-staging-audit",clock:()=>1500,
+    verifyInputTokenBound:async r=>({verified:true,requestId:r.id,modelId:r.modelId,upperBound:512})};
+  return {options,audits,sends:()=>sends};
+}
+test("Ergo advisor denies unapproved identity, budget key, disabled state and private metadata",()=>{
+  const {options}=advisorHarness();
+  assert.throws(()=>createNovaErgoTrainingAdvisor(),/denied/);
+  assert.throws(()=>createNovaErgoTrainingAdvisor({...options,budgetKey:"ergo-synthetic-staging"}),/denied/);
+  assert.throws(()=>createNovaErgoTrainingAdvisor({...options,identity:{...options.identity,mfaVerified:false}}),/denied/);
+  assert.throws(()=>createNovaErgoTrainingAdvisor({...options,planMetadata:{...sample,containsPersonalData:true}}),/denied/);
+});
+test("Ergo advisor returns a review-only draft, no data hashes or tool calls, one invocation",async()=>{
+  const h=advisorHarness(),a=createNovaErgoTrainingAdvisor(h.options);
+  await assert.rejects(a.advise("private text"),/denied/);
+  const r=await a.advise();
+  assert.equal(r.status,"advisory_requires_human_review");assert.equal(r.outputTrainingUseAllowed,false);
+  assert.equal(r.executionEnabled,false);assert.equal(r.weightsUpdated,false);assert.equal(r.advisoryText,"Review synthetic fixtures.");
+  assert.equal(r.planSha256,prepareErgoTrainingPlan(sample).planSha256);
+  assert.equal(h.sends(),1);assert.equal(h.audits.length,2);
+  assert.ok(h.audits.every(x=>x.promptBodyStored.BOOL===false));
+  await assert.rejects(a.advise(),/denied/);
+});
+test("Ergo advisor refuses revoked or unsigned requests and depleted budgets",async()=>{
+  for(const [config,pattern] of [[{allow:false},/authority_rejected/],[{revokeAt:2},/authority_rejected/],[{budget:0},/budget_denied/]]){
+    const h=advisorHarness(config);
+    await assert.rejects(createNovaErgoTrainingAdvisor(h.options).advise(),pattern);
+    assert.equal(h.sends(),0);
+  }
+});
+test("Ergo advisor suppresses results revoked after inference",async()=>{
+  const h=advisorHarness({revokeAt:3});
+  await assert.rejects(createNovaErgoTrainingAdvisor(h.options).advise(),/authority_rejected/);
+  assert.equal(h.sends(),1);
+});
