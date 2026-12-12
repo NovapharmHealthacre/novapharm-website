@@ -89,3 +89,17 @@ test("Ergo advisor suppresses results revoked after inference",async()=>{
   await assert.rejects(createNovaErgoTrainingAdvisor(h.options).advise(),/authority_rejected/);
   assert.equal(h.sends(),1);
 });
+
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+test("synthetic CPU training performs actual reproducible weight updates without Ergo or cloud jobs",()=>{
+  const path=fileURLToPath(new URL("../tooling/python/nova_synthetic_training_baseline.py",import.meta.url));
+  const result=JSON.parse(execFileSync("python3",[path],{encoding:"utf8",timeout:10000}));
+  assert.equal(result.status,"synthetic_cpu_baseline_passed");
+  assert.equal(result.actual_weight_updates,true);
+  assert.equal(result.training_rows,256);assert.equal(result.heldout_rows,128);
+  assert.ok(result.heldout_mse<0.002);
+  assert.ok(result.heldout_mse<0.01*result.baseline_heldout_mse);
+  assert.equal(result.clinical_validation,false);assert.equal(result.ergo_invoked,false);
+  assert.equal(result.aws_training_job_created,false);
+});
