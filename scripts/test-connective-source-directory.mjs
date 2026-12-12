@@ -528,3 +528,34 @@ test('exact Valupak manufacturer barcode ingredients remain browse-only and tamp
   try{assert.notEqual(result.status,0,'Unverified Valupak reference must fail closed');}finally{f.dispose();}
  }
 });
+
+test('separate indicative price reference displays only exact eligible guide entries, never checkout controls',()=>{
+ const f=fixture();
+ try{
+  f.put('assets/data/connective-owner-price-guide.json',JSON.stringify({schema:'novapharm.connective.owner-price-guide.v1',currency:'GBP',status:'OWNER_AUTHORISED_GUIDE_NOT_LIVE_PAYMENT_OFFER',entries:[{gtin:p2.ean,guideGrossMinor:1199}]}));
+  for(let i=0;i<2;i++){
+   const r=f.run();assert.equal(r.status,0,r.stderr);
+   const page=f.read('products/health-and-wellbeing/price-guide/index.html');
+   const collection=f.read('products/health-and-wellbeing/index.html');
+   assert(page.includes('£11.99'));assert(page.includes(p2.ean));assert(!page.includes(p1.ean));
+   assert(page.includes('not current checkout prices'));assert(page.includes('noindex, follow'));
+   assert(!page.includes('data-npr-retail-sku'));assert(!page.includes('"offers"'));assert(!page.includes('Add to Bag'));
+   assert.equal((collection.match(/npr-price-reference-start/g)||[]).length,1);
+   assert(!collection.includes('£11.99'));
+  }
+  f.put('assets/data/connective-owner-price-guide.json',JSON.stringify({schema:'novapharm.connective.owner-price-guide.v1',currency:'GBP',status:'withdrawn',entries:[]}));
+  const r=f.run();assert.equal(r.status,0,r.stderr);
+  assert(!f.exists('products/health-and-wellbeing/price-guide/index.html'));
+  assert(!f.read('products/health-and-wellbeing/index.html').includes('npr-price-reference-start'));
+ }finally{f.dispose();}
+});
+test('invalid, duplicated, unknown or regulated guide entries cannot publish a price reference',()=>{
+ for(const rows of [[{gtin:p2.ean,guideGrossMinor:-1}],[{gtin:p2.ean,guideGrossMinor:100},{gtin:p2.ean,guideGrossMinor:101}],[{gtin:'9999999999999',guideGrossMinor:100}],[{gtin:p1.ean,guideGrossMinor:100}]]){
+  const f=fixture([{...p1,classificationReview:'medicine_class_review'},p2]);
+  try{
+   f.put('assets/data/connective-owner-price-guide.json',JSON.stringify({schema:'novapharm.connective.owner-price-guide.v1',currency:'GBP',status:'OWNER_AUTHORISED_GUIDE_NOT_LIVE_PAYMENT_OFFER',entries:rows}));
+   const r=f.run();assert.equal(r.status,0,r.stderr);
+   assert(!f.exists('products/health-and-wellbeing/price-guide/index.html'));
+  }finally{f.dispose();}
+ }
+});

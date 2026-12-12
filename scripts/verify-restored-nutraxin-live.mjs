@@ -1,4 +1,12 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import {verifyWithdrawal} from "./lib/verify-nutraxin-withdrawal.mjs";
+const catalogue=JSON.parse(readFileSync("assets/data/nutraxin-retail-catalogue.json","utf8"));
+if(catalogue.products.length===19&&catalogue.products.every(p=>p.available_to_sell===false&&p.ordering_enabled===false)){
+  const path="artifacts/site-restoration/nutraxin-post-release.json";mkdirSync("artifacts/site-restoration",{recursive:true});
+  try{const result=await verifyWithdrawal(process.cwd(),{live:true});writeFileSync(path,JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));}
+  catch(e){writeFileSync(path,JSON.stringify({liveVerified:false,issue:String(e)},null,2)+"\n");throw e;}
+  process.exit(0);
+}
 const origin = "https://novapharmhealthcare.com";
 const products = JSON.parse(readFileSync("assets/data/nutraxin-gtin-uk.json", "utf8")).products;
 const expectedRelease = "268d5bd7641cd4117924aef00432fc2afca4b43a";

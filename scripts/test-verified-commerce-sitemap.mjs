@@ -55,3 +55,12 @@ test("generated retail sitemap permits exactly approved routes, not source-only 
  assert.throws(()=>validateCommerceSitemap(expanded,register,[{...p,productClass:"medicine"}]));
  assert.throws(()=>approvedRetailRoutes([p,p]));
 });
+
+test("withdrawal sitemap excludes exact discontinued route family while retaining other canonical routes",()=>{
+ const xml=full.replace(/<url><loc>https:\/\/novapharmhealthcare\.com\/(?:products|product-portfolio)\/nutraxin(?:\/[^<]*)?<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g,"");
+ const r=validateCommerceSitemap(xml,register,null,{withdrawal:true});
+ assert(new Set(r.canonicals).has("https://novapharmhealthcare.com/products/esco/"));
+ assert(!r.canonicals.some(url=>url.includes("/products/nutraxin/")));
+ assert.throws(()=>validateCommerceSitemap(add(xml,"/products/nutraxin/magnesium/"),register,null,{withdrawal:true}));
+ assert.throws(()=>validateCommerceSitemap(xml.replace(/<url><loc>https:\/\/novapharmhealthcare\.com\/products\/esco\/<\/loc><lastmod>[^<]+<\/lastmod><\/url>/,""),register,null,{withdrawal:true}));
+});

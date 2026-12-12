@@ -73,7 +73,6 @@ for (const [name, html] of Object.entries(pages)) {
   [pages.technology, 'class="npi-provenance-list"', "Intelligence evidence provenance taxonomy"],
   [pages.products, "Beautifully considered.", "Approved NovaBeauty hero"],
   [pages.products, 'href="/products/esco/"', "Products canonical ESCO route"],
-  [pages.products, 'href="/products/nutraxin/"', "Products canonical Nutraxin route"],
   [pages.products, 'href="/products/strategic-portfolio/"', "Products strategic route"],
   [pages.nutraxin, 'class="nx-product-grid"', "Nutraxin product-led category presentation"],
   [pages.nutraxin, 'class="nx-featured-grid"', "Nutraxin featured product stage"],
@@ -131,7 +130,8 @@ if (regulatoryStages !== 7) failures.push(`Regulatory page: expected 7 governanc
 const nutraxinProducts = (pages.nutraxin.match(/class="nx-product-card"/g) ?? []).length;
 if (nutraxinProducts !== 19) failures.push(`Nutraxin catalogue: expected 19 product cards, found ${nutraxinProducts}.`);
 
-const collectionPanels = ['href="/products/nutraxin/"','href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const collectionPanels = ['href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+if (/data-nps-brand="nutraxin"|\/assets\/media\/products\/nutraxin\//i.test(pages.products)) failures.push("Withdrawn promotional brand or pack image remains in Products.");
 const collections = pages.products.slice(pages.products.indexOf('id="np-products-collections"'));
 const panelPositions = collectionPanels.map((marker) => collections.indexOf(marker));
 if (panelPositions.some((position) => position < 0) ||

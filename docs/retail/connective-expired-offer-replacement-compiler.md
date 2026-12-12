@@ -1,0 +1,24 @@
+# Reviewed expired-offer replacement compiler
+
+Separate from current-offer renewal (#1547/#1550) and new-offer admission. Depends on the merged expired-offer preflight (#1644). No AWS execution CLI is provided.
+
+Use `prepareExpiredReplacementReview` with a fresh, complete private snapshot tied to the exact account, region and table, reviewed intake and real approved pack images. The review binds the exact source commit, request ID, snapshot time, intake digest and old/new offer digests. `compileExpiredReplacement` requires independent trusted Ed25519 supplier-fulfilment and release signatures over that binding. Trust must be established outside this module; caller-supplied keys alone are not independent verification.
+
+The output is a private candidate, not permission to execute. In a separately reviewed executor, verify account, source head, trusted signers, actual current ledger bytes, evidence truth and execution deadline; apply the transaction atomically before the deadline only after checkout acceptance. It conditionally updates only the exact previous offerJson value, creates an immutable archived copy of the old bytes and a create-only audit receipt. Never delete the previous row or alter order/payment history. Reject changed price, VAT, pack, product class, unresolved product eligibility, stale evidence, changed bytes, reused request IDs and unverified supply. Do not commit private intake, ledger snapshots, signatures, keys or transaction output. No expiry or other production record is changed by this PR.
+
+Run `node --test scripts/test-preflight-expired-connective-offers.mjs`. Synthetic fixtures are not commercial evidence.
+
+## Explicit sole-owner internal release mode
+
+For previously approved, expired supplier-backed consumer offers, the proposed `sole_owner_release_v1` policy accepts the sole owner as the single internal commercial release signatory. The scope and externally configured trust store must both explicitly specify `approvalPolicy: "sole_owner_release_v1"` and `ownerPrincipal: "NovapharmHealthacre"`. The binding records those fields; both signers use the distinct domain `novapharm.expired-offer-owner-approval.v1` and roles `supplierFulfilment` and `ownerRelease`. Configure `supplierFulfilmentPublicKey` and `ownerReleasePublicKey` from authenticated, separately controlled trusted sources. The two keys must be distinct. An internal owner signature does not substitute for external supplier evidence or any legally required independent assessment. Legacy independent release remains the default and cannot silently downgrade; a caller cannot choose the owner mode without matching trusted deployment policy. No keys are enrolled by this module. No verbal attestation is treated as a signature. All existing preflight, evidence freshness, identity, VAT, price, archival, conditional update and deadline controls remain unchanged. The output is still offline and not a production execution permission.
+
+## Operator execution candidate
+
+The guarded CLI uses the fixed pre-existing production SSM parameter `/novapharm/production/connective/expired-offer-execution-trust` as its trust configuration. An authorised administrator must provision and protect this parameter separately (including restriction of parameter mutation, executor IAM rights, and authenticated supplier/owner public-key enrollment). It must pin the exact approved source head, account, region, table, policy, owner principal, executor STS ARN and `executionEnabled:true`. The CLI does not create a parameter, enroll a key or grant permissions. Keep the signed bundle outside Git; its `scope`, complete recent `snapshot`, reviewed `intake` and `approval` must satisfy the compiler. The signed intake must additionally include `releaseAcceptance` with actual non-charging acceptance evidence (`passed:true, nonCharging:true, reference, observedAt`); synthetic fixture references are not acceptable. The evidence digest binds this receipt. A signed bundle is not a substitute for genuine evidence.
+
+```sh
+node scripts/execute-expired-connective-replacement.mjs --bundle /private/signed-bundle.json
+node scripts/execute-expired-connective-replacement.mjs --bundle /private/signed-bundle.json --commit
+```
+
+Default is dry run. Both modes recompile, check the exact clean tracked source and STS identity, compare the complete live strongly consistent ledger against the signed snapshot, and require a remaining execution window. Commit submits only the compiler-generated conditional atomic transaction; no automatic retry. Readback uses transactional reads for all updated and archived rows and the audit receipt. An unknown outcome must be investigated rather than blindly retried. Ledger success is not live checkout acceptance: separately verify public offer parity, cart and checkout without charging a customer, before declaring a product live. No AWS production action occurs through CI.

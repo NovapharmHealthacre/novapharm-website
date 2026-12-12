@@ -15,7 +15,7 @@ This importer is the **payment-offer** release gate, not permission to publish a
      --catalogue src/content/approved-consumer-catalogue.json \
      --input /private/novapharm/offers.json
    \`\`\`
-4. After independent review of each evidence record and checkout acceptance, commit a batch **of at most 25 products** atomically using an authorised CloudShell/account:
+4. After documented review of each evidence record, internal commercial release approval and checkout acceptance, commit a batch **of at most 25 products** atomically using an authorised CloudShell/account:
    \`\`\`
    node scripts/prepare-connective-retail-offers.mjs --root . \
      --catalogue src/content/approved-consumer-catalogue.json \
@@ -58,3 +58,19 @@ node scripts/prepare-connective-retail-offers.mjs --root . \
 ```
 
 The join rejects duplicates, unmatched identities, conflicting reviewed prices and invalid VAT arithmetic. Gross pence is calculated only from the record's confirmed VAT evidence, including valid zero-rated exceptions. Price evidence, approved listing/label and image, delivery, eligibility and supply commitment still must pass the existing admission checks. No private workbook prices, source paths, or supplier costs are inserted into public HTML or static offer schema. The existing live retail offer endpoint remains the single authority for customer price and purchasing controls. No separate shopping bag is created.
+
+## Sole-owner commercial release policy (restricted scope)
+
+The company owner requested one internal commercial decision point on 8 December 2026. For this Connective consumer retail process only, the authorised sole owner (Vishal Chakravarty, repository principal `NovapharmHealthacre`) may perform the internal commercial review instead of a second internal employee, where no law, contract or separate regulated approval requires independent review. This is not independent third-party review. Record the actual reviewer, role, reference, date and exact intake digest. The owner may approve only evidence that is genuinely supported. An owner statement about a supplier call is recorded as owner-reported information, not as a supplier-authenticated document. Unverified pack, VAT, class, label, image rights, supplier fulfilment, or checkout evidence remains blocked. No changes to the importer, its evidence validation, protected release process, or any regulated or external approval are made by this documentation. The offline replacement compiler requires the explicitly trusted sole-owner policy and an authenticated supplier signature. Production execution still requires a separately approved executor and real acceptance evidence.
+
+## Standing sole-owner commercial instruction, 8 December 2026
+
+The owner explicitly instructed: “consider my word as final commitment”. For the Connective retail programme, the owner has granted standing internal commercial authority to progress the entire catalogue, determine and publish supported retail prices, restore eligible offers and activate eligible checkout through the established release process. Do not repeatedly request blanket commercial approval already granted. A further employee, internal commercial co-signature, or replacement master agreement is not required merely to repeat this commercial decision. Record the owner's specific instructions and apply their latest explicit decision within the authorised scope; retain the evidence of the decision in the relevant private batch or release record.
+
+This standing instruction is not a supplier approval, signature, evidence of a current quantity, product-level verification, confirmation of an unprovided price, or proof that a technical test has passed. The signed Master Agreement V1.1 and Schedule E distinguish internal decisions from authenticated supplier evidence; preserve their requirements and all mandatory legal, licence, regulatory, security, capacity, tax, revocation, expiry, audit and protected release controls. The authenticated exact-batch owner record required by Schedule B.7 records application of the owner's standing decision to verified rows, rather than requesting the same blanket decision again. Do not fabricate or backdate any record. The existing executor and trust configuration remain unchanged. Do not send emails or incur unauthorised expenditure. Never represent a guide price as an active checkout offer or an expired offer as live. No production change is made by this policy clarification.
+
+## Owner activation form, 9 December 2026
+
+The owner reaffirmed standing approval of the eligible 395-reference programme, approved the proposed retail prices, attested supplier commitment and commercial image rights, specified a maximum supplier-backed ordering capacity of 1,000 per SKU and a three-working-day dispatch target, standard VAT where applicable with verified statutory exceptions, full refunds if unfulfillable, and exclusion of regulated medicines. The contractual maximum expiry remains 1 December 2028 at 23:59:59 GMT. The supplier confirmation reference supplied was "All done", an owner attestation rather than an authenticated supplier batch or a per-SKU evidence reference.
+
+The policy module and admission gates now distinguish that contractual maximum from the shorter operational validity windows. The maximum capacity is not an assertion of availability; authenticated confirmed units may impose a lower limit. No fresh stock, price, rights, tax, supplier credential, or checkout evidence is created by this record. No production permission, ledger mutation or payment activation follows from the form alone. Maintain the existing replacement executor and signed evidence requirements.

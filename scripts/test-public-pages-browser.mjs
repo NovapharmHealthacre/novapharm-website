@@ -617,11 +617,11 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await page.locator(".nb-wordmark svg[aria-label='Nova Beauty and Healthcare']").count(),1,label+": approved NovaBeauty logo missing");
               assert.ok(await page.locator(".nb-wordmark").isVisible(),label+": NovaBeauty logo must be visible");
               assert.equal(await page.locator('[data-mega-trigger="products"]').innerText(),"NovaBeauty",label+": global NovaBeauty navigation missing");
-              for (const routeHref of ["/products/nutraxin/","/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
+              for (const routeHref of ["/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
                 assert.ok(await page.locator(`main a[href="${routeHref}"]`).count() >= 1,label+": destination missing: "+routeHref);
               }
-              assert.equal(await page.locator(".nps-shelf-hero img").count(),3,label+": original hero photographs missing");
-              assert.equal(await page.locator(".nps-product").count(),4,label+": featured products missing");
+              assert.equal(await page.locator(".nps-hero-art img").count(),1,label+": retained hero photograph missing");
+              assert.equal(await page.locator(".nps-product").count(),0,label+": withdrawn featured products remain");
               for(const img of await page.locator(".nps-shelf img, .nps-packshot img, .nps-white-gallery img").all()){
                 await img.scrollIntoViewIfNeeded();
                 await img.evaluate(async el=>{await el.decode();});
@@ -630,10 +630,10 @@ for (const [engineName, browserType] of engines) {
               const geometry=await page.evaluate(()=>[...document.querySelectorAll(".nps-hero-art,.nps-packshot,.nps-art")].every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=document.documentElement.clientWidth+1;}));
               assert.ok(geometry,label+": product media exceeds viewport");
               assert.equal(await page.locator("[data-nps-bag-link]").count(),1,label+": shared Bag link missing");
-              assert.equal(await page.locator(".nps-brand-grid a").count(),8,label+": brand directory incomplete");
-              assert.equal(await page.locator("[data-nps-brand-logo-directory] img").count(),8,label+": original brand marks missing");
+              assert.equal(await page.locator(".nps-brand-grid a").count(),7,label+": brand directory incomplete");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] img").count(),7,label+": original brand marks missing");
               assert.equal(await page.locator("[data-nps-brand-logo-directory] .nps-brand-name").count(),0,label+": duplicate brand captions should not be shown");
-              assert.equal(await page.locator("[data-nps-brand-logo-directory] a[aria-label]").count(),8,label+": brand accessible names missing");
+              assert.equal(await page.locator("[data-nps-brand-logo-directory] a[aria-label]").count(),7,label+": brand accessible names missing");
               const brandColumns=await page.locator("[data-nps-brand-logo-directory]").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
               assert.equal(brandColumns,viewport.width<=640?2:4,label+": incorrect brand-grid columns");
               for(const logo of await page.locator("[data-nps-brand-logo-directory] img").all()){
@@ -645,7 +645,7 @@ for (const [engineName, browserType] of engines) {
               // Check composition geometry, not merely decoded pixels. A
               // previous half-width selector passed the original smoke test.
               const editorial = await page.locator(".nps-shelf-nutraxin picture>img").evaluateAll(imgs=>imgs.map(img=>({image:img.getBoundingClientRect().width,cell:img.parentElement.getBoundingClientRect().width})));
-              assert.ok(editorial.length===2&&editorial.every(x=>x.image>=x.cell*.95),label+": Nutraxin editorial image shrunk by legacy selector");
+              assert.equal(editorial.length,0,label+": withdrawn Nutraxin editorial imagery remains");
               const pharma = await page.locator(".nps-pharma-photo>img").evaluate(img=>({image:img.getBoundingClientRect().width,panel:img.parentElement.getBoundingClientRect().width,fit:getComputedStyle(img).objectFit}));
               assert.ok(pharma.image>=pharma.panel*.99&&pharma.fit==="cover",label+": pharmaceutical image does not fill panel");
               assert.ok(await page.locator(".nps-brand-grid").evaluate(el=>parseFloat(getComputedStyle(el).borderTopWidth)===0),label+": unwanted brand table border");
@@ -674,9 +674,9 @@ for (const [engineName, browserType] of engines) {
                 assert.ok(targets.every(target => target.centerVisible && target.centerClickable), label + ": mobile category targets are covered or unreachable");
               }
               await page.locator("[data-nps-category=All]").click();
-              await page.waitForFunction(()=>document.querySelector("[data-nps-all-status]")?.textContent.includes("787 products"),{},{timeout:20000});
+              await page.waitForFunction(()=>document.querySelector("[data-nps-all-status]")?.textContent.includes("768 products"),{},{timeout:20000});
               assert.ok(await page.locator("[data-nps-all-grid] .nps-catalogue-item").count()>0,label+": unified catalogue empty");
-              await page.locator('a[href="#nps-essentials"]').first().click();
+              assert.equal(await page.locator('[data-nps-brand="nutraxin"], main img[src*="/media/products/nutraxin/"]').count(),0,label+": withdrawn imagery or brand remains");
               // Shop-all inserts lazy product images after the initial page-wide
               // media pass. Materialise the new DOM before asserting every image.
               // Broken/undecodable images still fail the existing layout checks.

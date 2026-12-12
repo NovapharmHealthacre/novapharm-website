@@ -1,0 +1,126 @@
+name: Connective scoped price guide publication
+run-name: Connective static guide publish ${{ inputs.expected_sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact current protected main SHA
+        required: true
+        type: string
+      prepared_run:
+        description: Successful exact-main verified baseline preparation run ID
+        required: true
+        type: string
+      approved_digest:
+        description: Owner-approved exact candidate SHA-256 (static 297-price guide only)
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: read
+concurrency:
+  group: novapharm-pages-verified-aws-customer-publication-v3
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre' && github.triggering_actor == 'NovapharmHealthacre' && github.sha == inputs.expected_sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      BASELINE_MAIN_SHA: ${{ inputs.expected_sha }}
+      PREPARED_RUN: ${{ inputs.prepared_run }}
+      APPROVED_DIGEST: ${{ inputs.approved_digest }}
+    steps:
+      - name: Set isolated release directory
+        run: echo "CONNECTIVE_REVIEW_DIR=$RUNNER_TEMP/connective-release" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Rebuild exact static-only candidate
+        run: node scripts/prepare-connective-verified-baseline.mjs "$CONNECTIVE_REVIEW_DIR"
+      - name: Run exact candidate acceptance
+        env:
+          GH_TOKEN: ""
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 4311 --bind 127.0.0.1 --directory "$CONNECTIVE_REVIEW_DIR/candidate" > "$RUNNER_TEMP/connective-release-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4311/products/health-and-wellbeing/price-guide/ >/dev/null && break; sleep 1; done
+          node scripts/test-connective-scoped-price-guide-browser.mjs
+      - name: Require exact authenticated owner dispatch and matching prior preparation
+        run: node scripts/connective-guarded-price-guide-publication.mjs authorize "$CONNECTIVE_REVIEW_DIR"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: connective-publication-evidence
+          path: ${{ runner.temp }}/connective-release/review
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ runner.temp }}/connective-release/candidate
+  publish:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre' && github.triggering_actor == 'NovapharmHealthacre' && github.sha == inputs.expected_sha
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.ship.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      PREPARED_RUN: ${{ inputs.prepared_run }}
+      APPROVED_DIGEST: ${{ inputs.approved_digest }}
+    steps:
+      - name: Set isolated release directory
+        run: echo "CONNECTIVE_REVIEW_DIR=$RUNNER_TEMP/connective-release" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Recheck exact uploaded Pages bytes, authorization and deployment ancestry
+        run: |
+          set -euo pipefail
+          mkdir -p "$CONNECTIVE_REVIEW_DIR/review" "$CONNECTIVE_REVIEW_DIR/uploaded"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n connective-publication-evidence -D "$CONNECTIVE_REVIEW_DIR/review"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n github-pages -D "$CONNECTIVE_REVIEW_DIR/uploaded"
+          test "$(find "$CONNECTIVE_REVIEW_DIR/uploaded" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          python3 scripts/unpack-oncology-v3-baseline.py "$CONNECTIVE_REVIEW_DIR/uploaded/artifact.tar" "$CONNECTIVE_REVIEW_DIR/candidate"
+          node scripts/connective-guarded-price-guide-publication.mjs prepublish "$CONNECTIVE_REVIEW_DIR"
+          node scripts/check-pages-monotonic-release.mjs
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type | grep -Fxq workflow
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .cname | grep -Fxq novapharmhealthcare.com
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq .https_enforced | grep -Fxq true
+      - name: Publish approved static guide only
+        id: ship
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Verify exact changed and protected live bytes
+        run: node scripts/connective-guarded-price-guide-publication.mjs live "$CONNECTIVE_REVIEW_DIR"
+      - name: Retain publication evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: connective-static-guide-live-evidence
+          path: ${{ runner.temp }}/connective-release/review
+          if-no-files-found: error
+          retention-days: 14

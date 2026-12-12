@@ -14,9 +14,9 @@
       "range": "Vitamin D",
       "image": "/assets/media/products/nutraxin/vitamin-d3-120-tablets-480.avif",
       "retail_price_pence": 949,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 791,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VD3-S30",
@@ -26,9 +26,9 @@
       "range": "Vitamin D",
       "image": "/assets/media/products/nutraxin/vitamin-d3-spray-30ml-480.avif",
       "retail_price_pence": 949,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 791,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VD3K2-T120",
@@ -38,9 +38,9 @@
       "range": "Vitamin D",
       "image": "/assets/media/products/nutraxin/vitamin-d3-k2-120-tablets-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VD3K2-S30",
@@ -50,9 +50,9 @@
       "range": "Vitamin D",
       "image": "/assets/media/products/nutraxin/vitamin-d3-k2-spray-30ml-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VC1000-T30",
@@ -62,9 +62,9 @@
       "range": "Vitamin C",
       "image": "/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets-480.avif",
       "retail_price_pence": 949,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 791,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VC500-C30",
@@ -74,9 +74,9 @@
       "range": "Vitamin C",
       "image": "/assets/media/products/nutraxin/vitamin-c-500mg-chewable-30-tablets-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VMAX-T60",
@@ -86,9 +86,9 @@
       "range": "Vitamin C",
       "image": "/assets/media/products/nutraxin/vitamin-max-60-tablets-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-VMAX-E15",
@@ -98,9 +98,9 @@
       "range": "Vitamin C",
       "image": "/assets/media/products/nutraxin/vitamin-max-15-effervescent-tablets-480.avif",
       "retail_price_pence": 1199,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 999,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-MGCX-T60",
@@ -110,9 +110,9 @@
       "range": "Magnesium",
       "image": "/assets/media/products/nutraxin/magnesium-complex-60-tablets-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-MGDL-T60",
@@ -122,9 +122,9 @@
       "range": "Magnesium",
       "image": "/assets/media/products/nutraxin/magnesium-daily-60-tablets-480.avif",
       "retail_price_pence": 1099,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 916,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-MVE-T60",
@@ -134,9 +134,9 @@
       "range": "Multivitamin and mineral",
       "image": "/assets/media/products/nutraxin/multivitamin-mineral-energy-60-tablets-480.avif",
       "retail_price_pence": 1249,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1041,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-MVW-T60",
@@ -146,9 +146,9 @@
       "range": "Multivitamin and mineral",
       "image": "/assets/media/products/nutraxin/womens-multivitamin-complex-60-tablets-480.avif",
       "retail_price_pence": 1349,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1124,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-MVM-T60",
@@ -158,9 +158,9 @@
       "range": "Multivitamin and mineral",
       "image": "/assets/media/products/nutraxin/mens-multivitamin-complex-60-tablets-480.avif",
       "retail_price_pence": 1349,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1124,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-CG-T30",
@@ -170,9 +170,9 @@
       "range": "Collagen",
       "image": "/assets/media/products/nutraxin/collagen-gold-30-tablets-480.avif",
       "retail_price_pence": 1199,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 999,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-CG-S30",
@@ -182,9 +182,9 @@
       "range": "Collagen",
       "image": "/assets/media/products/nutraxin/collagen-gold-30-sachets-480.avif",
       "retail_price_pence": 2149,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1791,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-CCX-T90",
@@ -194,9 +194,9 @@
       "range": "Collagen",
       "image": "/assets/media/products/nutraxin/collagen-complex-90-tablets-480.avif",
       "retail_price_pence": 1749,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1458,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-ART-T90",
@@ -206,9 +206,9 @@
       "range": "Additional support",
       "image": "/assets/media/products/nutraxin/artoflex-90-tablets-480.avif",
       "retail_price_pence": 1399,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 1166,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-LCAR-T60",
@@ -218,9 +218,9 @@
       "range": "Additional support",
       "image": "/assets/media/products/nutraxin/l-carnitine-60-tablets-480.avif",
       "retail_price_pence": 999,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 833,
-      "ordering_enabled": true
+      "ordering_enabled": false
     },
     {
       "sku": "NUT-UK-B12-SL60",
@@ -230,9 +230,9 @@
       "range": "Additional support",
       "image": "/assets/media/products/nutraxin/vitamin-b12-60-sublingual-tablets-480.avif",
       "retail_price_pence": 949,
-      "available_to_sell": true,
+      "available_to_sell": false,
       "retail_net_pence": 791,
-      "ordering_enabled": true
+      "ordering_enabled": false
     }
   ],
   "price_display_status": "owner_approved_uk_consumer_prices",

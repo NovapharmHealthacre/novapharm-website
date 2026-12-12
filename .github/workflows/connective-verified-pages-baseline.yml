@@ -1,0 +1,110 @@
+name: Connective verified Pages baseline preparation
+on:
+  pull_request:
+    paths:
+      - scripts/prepare-connective-verified-baseline.mjs
+      - scripts/lib/connective-exact-baseline-recovery.mjs
+      - scripts/test-connective-verified-baseline.mjs
+      - scripts/prepare-connective-scoped-price-guide.mjs
+      - scripts/test-connective-scoped-price-guide-browser.mjs
+      - .github/workflows/connective-verified-pages-baseline.yml
+      - .github/workflows/connective-scoped-price-guide-publication.yml
+      - scripts/connective-guarded-price-guide-publication.mjs
+      - scripts/audit-connective-published-guide.mjs
+      - scripts/test-connective-guarded-price-guide-publication.mjs
+  push:
+    branches: [main]
+    paths:
+      - scripts/prepare-connective-verified-baseline.mjs
+      - scripts/lib/connective-exact-baseline-recovery.mjs
+      - scripts/test-connective-verified-baseline.mjs
+      - scripts/prepare-connective-scoped-price-guide.mjs
+      - scripts/test-connective-scoped-price-guide-browser.mjs
+      - .github/workflows/connective-verified-pages-baseline.yml
+      - .github/workflows/connective-scoped-price-guide-publication.yml
+      - scripts/connective-guarded-price-guide-publication.mjs
+      - scripts/audit-connective-published-guide.mjs
+      - scripts/test-connective-guarded-price-guide-publication.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  provenance-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: node --test scripts/test-connective-verified-baseline.mjs scripts/test-connective-scoped-price-guide.mjs scripts/test-connective-guarded-price-guide-publication.mjs
+  prepare-read-only:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: provenance-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASELINE_MAIN_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Determine whether initial preparation or deployed-artifact audit is required
+        id: stage
+        run: |
+          set -euo pipefail
+          mode="$(node scripts/audit-connective-published-guide.mjs select)"
+          test "$mode" = audit || test "$mode" = prepare
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Audit exact existing deployment without redeployment
+        if: steps.stage.outputs.mode == 'audit'
+        run: node scripts/audit-connective-published-guide.mjs audit "$RUNNER_TEMP/connective-audit"
+      - name: Retain independent live-byte audit receipt
+        if: steps.stage.outputs.mode == 'audit'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: connective-post-publication-audit
+          path: ${{ runner.temp }}/connective-audit/review/post-publication-audit.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Prepare from exact latest successful Pages artifact
+        if: steps.stage.outputs.mode == 'prepare'
+        run: node scripts/prepare-connective-verified-baseline.mjs "$RUNNER_TEMP/connective-review"
+      - name: Install isolated browser test dependencies
+        if: steps.stage.outputs.mode == 'prepare'
+        env:
+          GH_TOKEN: ""
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium webkit
+      - name: Verify exact candidate in Chromium and WebKit
+        if: steps.stage.outputs.mode == 'prepare'
+        env:
+          GH_TOKEN: ""
+          CONNECTIVE_REVIEW_DIR: ${{ runner.temp }}/connective-review
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4311 --bind 127.0.0.1 --directory "$CONNECTIVE_REVIEW_DIR/candidate" > "$RUNNER_TEMP/connective-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4311/products/health-and-wellbeing/price-guide/ >/dev/null && break; sleep 1; done
+          node scripts/test-connective-scoped-price-guide-browser.mjs
+      - name: Retain review receipts only, never a Pages deployment artifact
+        if: steps.stage.outputs.mode == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: connective-baseline-review
+          path: |
+            ${{ runner.temp }}/connective-review/review/receipt.json
+            ${{ runner.temp }}/connective-review/review/browser-acceptance.json
+          if-no-files-found: error
+          retention-days: 14

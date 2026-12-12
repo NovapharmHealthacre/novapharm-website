@@ -44,17 +44,18 @@ test("approved catalogue emits crawlable product content and never fabricates an
   put(image.slice(1),"synthetic test asset");
   const products=["vitamin-d3-120-tablets","magnesium-daily-60-tablets","collagen-gold-30-sachets","magnesium-complex-60-tablets","vitamin-d3-k2-120-tablets","vitamin-c-1000mg-30-tablets"].map(slug=>({slug,image,name:"Fixture",pack:"30 tablets",retail_price_pence:2400}));
   put("assets/data/nutraxin-retail-catalogue.json",JSON.stringify({products}));
-  // The pharmacy generator requires the approved Nutraxin product social
-  // register; this is synthetic test evidence, never a production image release.
+  // The pharmacy generator uses the neutral corporate card, not withdrawn supplier imagery.
+  const corporateCard="/assets/brand/novapharm-open-graph-1200x630-white.jpg";
+  put(corporateCard.slice(1),"synthetic corporate card");
   const socialSource={
-    route:"/products/nutraxin/magnesium-complex-60-tablets/",
-    page:"https://novapharmhealthcare.com/products/nutraxin/magnesium-complex-60-tablets/",
-    url:image,
-    type:"image/webp",
-    width:800,
-    height:800,
-    alt:"Fixture product photograph",
-    absoluteUrl:"https://novapharmhealthcare.com"+image
+    route:"/capabilities/",
+    page:"https://novapharmhealthcare.com/capabilities/",
+    url:corporateCard,
+    type:"image/jpeg",
+    width:1200,
+    height:630,
+    alt:"Fixture corporate social card",
+    absoluteUrl:"https://novapharmhealthcare.com"+corporateCard
   };
   put("seo/generated/social-image-register.json",JSON.stringify([socialSource]));
   put("seo/generated/page-metadata-register.json","[]");
@@ -107,7 +108,8 @@ test("approved catalogue emits crawlable product content and never fabricates an
    assert(register.some(p=>p.route==="/pharmacy-partners/"));
    const socials=JSON.parse(get("seo/generated/social-image-register.json"));
    assert.equal(socials.filter(p=>p.route==="/pharmacy-partners/").length,1);
-   assert.equal(socials.find(p=>p.route==="/pharmacy-partners/").url,image);
+   assert.equal(socials.find(p=>p.route==="/pharmacy-partners/").url,corporateCard);
+   assert(!get("pharmacy-partners/index.html").includes("/products/nutraxin/magnesium-complex-60-tablets/"));
    const pharmacyHtml=get("pharmacy-partners/index.html");
    assert(pharmacyHtml.includes('property="og:image"'));
    assert(pharmacyHtml.includes(socialSource.absoluteUrl));
@@ -154,7 +156,8 @@ test("Brand logos use stable collection filters and exact catalogue brand matchi
   for(const brand of brands){
    assert(html.includes('href="/products/health-and-wellbeing/?brand='+brand+'" class="nps-brand-mark'));
   }
-  assert(html.includes('href="/products/nutraxin/" class="nps-brand-mark'));
+  assert(!html.includes('href="/products/nutraxin/" class="nps-brand-mark'));
+  assert(!html.includes('/assets/media/brands/nutraxin.png'));
  }
  for(const brand of brands){
   for(const other of brands){
