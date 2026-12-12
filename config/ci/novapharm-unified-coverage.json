@@ -270,6 +270,7 @@
         "src/core/ai/nova-bedrock-runtime.mjs",
         "src/core/ai/nova-ergo-smoke.mjs",
         "src/core/ai/nova-ergo-training-plan.mjs",
+        "src/core/ai/nova-ergo-training-advisor.mjs",
         "src/core/ai/nova-durable-audit.mjs",
         "src/core/ai/nova-dynamo-budget-ledger.mjs",
         "src/core/ai/nova-private-bindings.mjs",
