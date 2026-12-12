@@ -269,6 +269,7 @@
         "integrations/nova-bedrock-runtime/package-lock.json.sha256",
         "src/core/ai/nova-bedrock-runtime.mjs",
         "src/core/ai/nova-ergo-smoke.mjs",
+        "src/core/ai/nova-ergo-training-plan.mjs",
         "src/core/ai/nova-durable-audit.mjs",
         "src/core/ai/nova-dynamo-budget-ledger.mjs",
         "src/core/ai/nova-private-bindings.mjs",
@@ -283,6 +284,7 @@
         "scripts/test-nova-bedrock-candidate.mjs",
         "scripts/test-nova-dynamo-budget-ledger.mjs",
         "scripts/test-nova-private-bindings.mjs",
+        "scripts/test-nova-ergo-training-plan.mjs",
         "scripts/test-nova-runtime-atlas.mjs",
         "scripts/test-nova-external-authority.mjs"
       ]
