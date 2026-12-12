@@ -103,3 +103,21 @@ test("synthetic CPU training performs actual reproducible weight updates without
   assert.equal(result.clinical_validation,false);assert.equal(result.ergo_invoked,false);
   assert.equal(result.aws_training_job_created,false);
 });
+
+import {mkdtempSync,readFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,dirname} from "node:path";
+test("SageMaker synthetic pilot produces reproducible model and evaluation artifacts without AWS",()=>{
+  const dir=mkdtempSync(join(tmpdir(),"nova-training-"));
+  const modulePath=fileURLToPath(new URL("../tooling/python/nova_sagemaker_pilot_train.py",import.meta.url));
+  try{
+    const code="from nova_sagemaker_pilot_train import write_pilot_artifacts; import sys; write_pilot_artifacts(sys.argv[1])";
+    execFileSync("python3",["-B","-c",code,dir],{cwd:dirname(modulePath),timeout:10000});
+    const model=JSON.parse(readFileSync(join(dir,"model.json"),"utf8"));
+    const evalResult=JSON.parse(readFileSync(join(dir,"evaluation.json"),"utf8"));
+    assert.equal(model.kind,"linear-regression");assert.equal(model.data_class,"synthetic");
+    assert.deepEqual(model.weights,evalResult.weights);
+    assert.equal(model.production_approved,false);assert.equal(evalResult.ergo_invoked,false);
+    assert.ok(evalResult.heldout_mse<0.002);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
