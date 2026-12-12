@@ -271,6 +271,7 @@
         "src/core/ai/nova-ergo-smoke.mjs",
         "src/core/ai/nova-ergo-training-plan.mjs",
         "src/core/ai/nova-ergo-training-advisor.mjs",
+        "tooling/python/nova_synthetic_training_baseline.py",
         "src/core/ai/nova-durable-audit.mjs",
         "src/core/ai/nova-dynamo-budget-ledger.mjs",
         "src/core/ai/nova-private-bindings.mjs",
