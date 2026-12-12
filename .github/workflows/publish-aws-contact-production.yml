@@ -30,6 +30,7 @@ on:
       - 'assets/css/esco-catalogue.css'
       - 'assets/data/esco-catalogue.json'
       - 'assets/data/esco-checkout-config.json'
+      - 'config/retail/esco-withdrawal-20261210.json'
       - 'scripts/test-esco-catalogue.mjs'
       - 'scripts/check-pages-monotonic-release.mjs'
       - 'scripts/test-pages-monotonic-release.mjs'
@@ -181,6 +182,7 @@ jobs:
     outputs:
       release_needed: ${{ steps.classify.outputs.release_needed }}
       withdrawal_carry_forward: ${{ steps.owner_hold.outputs.withdrawal_carry_forward }}
+      esco_withdrawal: ${{ steps.owner_hold.outputs.esco_withdrawal }}
     steps:
       - name: Checkout exact source to inspect first-parent change scope
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -225,6 +227,9 @@ jobs:
               echo "hold=true" >> "$GITHUB_OUTPUT"
               echo "Branding-only publishing denied; general customer signoff cannot authorize this scope."
             fi
+          elif [ "$RELEASE_EVENT" = "push" ] && node scripts/authorize-esco-withdrawal-release.mjs; then
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+            echo "esco_withdrawal=true" >> "$GITHUB_OUTPUT"
           elif jq -e '.productionSignoff == "granted" and .productionPermissions.activatePublicCustomerAccess == true' config/intelligence/owner-production-constraints.json >/dev/null 2>&1; then
             # Preserve the existing ordinary customer-production gate verbatim.
             echo "hold=false" >> "$GITHUB_OUTPUT"
@@ -572,7 +577,7 @@ jobs:
           fi
   build-and-verify:
     needs: release_scope
-    if: github.ref == 'refs/heads/main' && needs.release_scope.outputs.release_needed == 'true'
+    if: github.ref == 'refs/heads/main' && needs.release_scope.outputs.release_needed == 'true' && needs.release_scope.outputs.esco_withdrawal != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -909,6 +914,12 @@ jobs:
             grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "_site/$page"
           done
           printf 'bundle_css_sha256=%s\n' "$bundle_css_sha256" >> "$GITHUB_OUTPUT"
+      - name: Fail closed if an ordinary artifact would restore withdrawn ESCO listings
+        run: |
+          set -euo pipefail
+          if [ -f config/retail/esco-withdrawal-20261210.json ]; then
+            node scripts/verify-esco-withdrawal-live.mjs --artifact _site "$GITHUB_SHA"
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload exact verified Pages artifact
@@ -1643,3 +1654,91 @@ jobs:
           node scripts/indexnow.mjs --submit \
             https://novapharmhealthcare.com/products/ \
             https://novapharmhealthcare.com/products/nutraxin/
+
+  esco-withdrawal-build:
+    needs: release_scope
+    if: github.ref == 'refs/heads/main' && needs.release_scope.outputs.release_needed == 'true' && needs.release_scope.outputs.esco_withdrawal == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      original_design_receipt: ${{ steps.prepare.outputs.receipt }}
+      original_design_digest: ${{ steps.prepare.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Verify exact authorization and build from prior approved publication
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          node scripts/authorize-esco-withdrawal-release.mjs
+          node --test scripts/test-esco-withdrawal-release.mjs scripts/test-pages-monotonic-release.mjs
+          candidate="$(mktemp -d)"
+          bash scripts/fetch-reviewed-esco-base.sh "$candidate"
+          node scripts/stage-esco-commercial-withdrawal.mjs "$candidate/site" "$GITHUB_SHA"
+          node scripts/verify-esco-withdrawal-live.mjs --artifact "$candidate/site" "$GITHUB_SHA"
+          node --input-type=module -e 'import {receipt} from "./scripts/lib/original-v10-v13-production-contract.mjs"; const r=receipt(process.argv[1],process.env.GITHUB_SHA); console.log("receipt="+JSON.stringify(r)); console.log("digest="+r.digest)' "$candidate/site" >> "$GITHUB_OUTPUT"
+          printf 'site=%s\n' "$candidate/site" >> "$GITHUB_OUTPUT"
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ steps.prepare.outputs.site }}
+  esco-withdrawal-deploy:
+    needs: esco-withdrawal-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.ship.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Recheck owner authority, canonical predecessor and forward-only release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_EVENT: ${{ github.event_name }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/authorize-esco-withdrawal-release.mjs
+          node scripts/check-pages-monotonic-release.mjs
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' | grep -Fxq workflow
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.cname' | grep -Fxq novapharmhealthcare.com
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.https_enforced' | grep -Fxq true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_SHA"
+          for route in "" technology/; do
+            live="$(curl --fail --silent --show-error --max-time 20 -H 'Cache-Control: no-cache, no-store' "https://novapharmhealthcare.com/${route}?withdrawal-predecessor=$EXPECTED_SHA")"
+            grep -Fq 'data-original-design-release=' <<< "$live"
+            grep -Fq 'name="novapharm-source-sha" content="5dea8831b23d3e575c632f170cad6bace258f3df"' <<< "$live"
+          done
+      - name: Publish verified ESCO-withdrawal artifact
+        id: ship
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Verify all public routes at exact new production source
+        env:
+          EXPECTED_SITEWIDE_SHA: ${{ github.sha }}
+          ORIGINAL_DESIGN: "true"
+          ESCO_WITHDRAWN_RELEASE: "true"
+        run: node scripts/verify-sitewide-published-design.mjs
+      - name: Verify protected canonical design delivery bytes
+        env:
+          ORIGINAL_DESIGN_RECEIPT: ${{ needs.esco-withdrawal-build.outputs.original_design_receipt }}
+          ORIGINAL_DESIGN_DIGEST: ${{ needs.esco-withdrawal-build.outputs.original_design_digest }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: node scripts/lib/original-v10-v13-production-contract.mjs --live "$EXPECTED_SHA" "$ORIGINAL_DESIGN_DIGEST"
+      - name: Independently verify both supplier withdrawals, retained contact and live ESCO readiness
+        run: node scripts/verify-esco-withdrawal-live.mjs --live "$GITHUB_SHA"
