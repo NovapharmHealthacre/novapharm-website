@@ -1,0 +1,129 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "NOVA Ergo staging IAM policy candidate; unattached managed policy; separate approval and stack required; not a permission boundary.",
+  "Resources": {
+    "ErgoStagingPolicy": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "Description": "Dedicated Ergo synthetic staging workload only; attach after independent review",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "InvokeExactErgoProfile",
+              "Effect": "Allow",
+              "Action": "bedrock:InvokeModel",
+              "Resource": {
+                "Fn::Sub": "arn:aws:bedrock:eu-north-1:${AWS::AccountId}:inference-profile/global.amazon.ergo-1.0"
+              }
+            },
+            {
+              "Sid": "InvokeErgoOnlyThroughProfile",
+              "Effect": "Allow",
+              "Action": "bedrock:InvokeModel",
+              "Resource": [
+                "arn:aws:bedrock:eu-north-1::foundation-model/amazon.ergo-1.0",
+                "arn:aws:bedrock:::foundation-model/amazon.ergo-1.0"
+              ],
+              "Condition": {
+                "StringEquals": {
+                  "bedrock:InferenceProfileArn": {
+                    "Fn::Sub": "arn:aws:bedrock:eu-north-1:${AWS::AccountId}:inference-profile/global.amazon.ergo-1.0"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "ReadDedicatedLedgerKeys",
+              "Effect": "Allow",
+              "Action": "dynamodb:GetItem",
+              "Resource": {
+                "Fn::Sub": "arn:aws:dynamodb:eu-north-1:${AWS::AccountId}:table/novapharm-nova-ergo-staging-budget"
+              },
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "budget:ergo-synthetic-staging",
+                    "reservation:*"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                }
+              }
+            },
+            {
+              "Sid": "ReserveAndSettleThroughTransactions",
+              "Effect": "Allow",
+              "Action": "dynamodb:UpdateItem",
+              "Resource": {
+                "Fn::Sub": "arn:aws:dynamodb:eu-north-1:${AWS::AccountId}:table/novapharm-nova-ergo-staging-budget"
+              },
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "budget:ergo-synthetic-staging",
+                    "reservation:*"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                },
+                "StringEquals": {
+                  "dynamodb:EnclosingOperation": "TransactWriteItems"
+                }
+              }
+            },
+            {
+              "Sid": "CreateReservationThroughTransactions",
+              "Effect": "Allow",
+              "Action": "dynamodb:PutItem",
+              "Resource": {
+                "Fn::Sub": "arn:aws:dynamodb:eu-north-1:${AWS::AccountId}:table/novapharm-nova-ergo-staging-budget"
+              },
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "reservation:*"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                },
+                "StringEquals": {
+                  "dynamodb:EnclosingOperation": "TransactWriteItems"
+                }
+              }
+            },
+            {
+              "Sid": "WriteDedicatedAuditKeys",
+              "Effect": "Allow",
+              "Action": "dynamodb:PutItem",
+              "Resource": {
+                "Fn::Sub": "arn:aws:dynamodb:eu-north-1:${AWS::AccountId}:table/novapharm-nova-ergo-staging-audit"
+              },
+              "Condition": {
+                "ForAllValues:StringLike": {
+                  "dynamodb:LeadingKeys": [
+                    "audit:*:preflight",
+                    "audit:*:completed"
+                  ]
+                },
+                "Null": {
+                  "dynamodb:LeadingKeys": "false"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "PolicyArn": {
+      "Value": {
+        "Ref": "ErgoStagingPolicy"
+      }
+    }
+  }
+}
