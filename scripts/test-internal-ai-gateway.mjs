@@ -49,3 +49,4 @@ await import("./test-nova-dynamo-budget-ledger.mjs");
 await import("./test-nova-runtime-atlas.mjs");
 await import("./test-nova-private-bindings.mjs");
 await import("./test-nova-external-authority.mjs");
+await import("./test-nova-ergo-training-plan.mjs");
