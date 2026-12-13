@@ -92,6 +92,20 @@ PORTAL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(PORTAL)
 
 class PortalSecurityTests(unittest.TestCase):
+    def test_repeat_basket_cannot_mutate_inflight_checkout_or_quote(self):
+        js = PORTAL.CUSTOMER_PRODUCTS_JS
+        handler = js.split('control.addEventListener("click",()=>{', 1)[1].split('wrap.append(control)', 1)[0]
+        self.assertIn('if(busy){state(', handler)
+        self.assertLess(handler.index('if(busy)'), handler.index('basket.clear()'))
+        self.assertLess(handler.index('if(busy)'), handler.index('basketChanged()'))
+
+    def test_shopping_bag_quantity_and_quote_separation_candidate(self):
+        js = PORTAL.CUSTOMER_PRODUCTS_JS
+        for signal in ('shop-card-quantity', 'shop-quantity-step', 'requested=Number(cardQty.value)', 'shop-basket-thumb', 'shop-unit-price', 'shop-line-price', 'quoteOnly.hidden=canRetail', 'retail_price_revision:retailRevision'):
+            self.assertIn(signal, js)
+        self.assertIn('retailTerms.checked=false', js)
+        self.assertIn('retailOnly()', js)
+
     def setUp(self):
         DDB.items.clear()
         COGNITO.groups = []
@@ -1225,6 +1239,15 @@ class PortalSecurityTests(unittest.TestCase):
         self.assertIn(r"\u00a3",js)
         self.assertIn(r"\u00b7",js)
         self.assertIn("retailReady=false;retailRevision=null;retailDeliveryPence=0;retailPrices.clear()",js)
+
+    def test_customer_products_rechecks_already_paid_retries_without_redirect(self):
+        js=PORTAL.CUSTOMER_PRODUCTS_JS
+        already_paid=js.split("if(data.already_paid===true){",1)[1].split("const dest=new URL(data.checkoutUrl);",1)[0]
+        self.assertIn('data.status!=="PAID"||data.orderId!=="NUT-"+requestId',already_paid)
+        self.assertIn("await checkRetailOrder(data.orderId)",already_paid)
+        self.assertIn("return;",already_paid)
+        self.assertNotIn("window.location.assign",already_paid)
+        self.assertNotIn("basket.clear()",already_paid)
 
     def test_customer_modules_share_apple_inspired_header_and_support_form(self):
         old_session=PORTAL.session
