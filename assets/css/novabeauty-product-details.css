@@ -241,7 +241,8 @@ body:has(.npr-main[data-novabeauty-product-detail]) .nx-store-topbar{display:non
     height: auto;
     max-height: 73vh;
     max-height: 73dvh;
-    width: min(100%,800px);
+    width: auto;
+    max-width: min(100%,800px);
     object-fit: contain;
   }
 }

@@ -358,7 +358,9 @@ for (const photoLink of document.querySelectorAll(
   "main[data-novabeauty-product-detail] :is(.npr-detail-hero .npr-image-link, .npd-product-visual .nbp-zoom)"
 )) {
   if (typeof window.HTMLDialogElement?.prototype.showModal !== "function") continue;
-  const source = new URL(photoLink.href);
+  const href = photoLink.getAttribute("href");
+  if (!href) continue;
+  const source = new URL(href, document.baseURI);
   if (source.origin !== window.location.origin || !source.pathname.startsWith("/assets/media/products/")) continue;
   photoLink.setAttribute("aria-haspopup", "dialog");
   photoLink.addEventListener("click", event => {
@@ -375,7 +377,7 @@ for (const photoLink of document.querySelectorAll(
     dialog.setAttribute("aria-labelledby", title.id);
     const original = document.createElement("a");
     original.className = "np-pack-original";
-    original.href = source.href;
+    original.setAttribute("href", href);
     original.textContent = "Original image";
     const close = document.createElement("button");
     close.className = "np-pack-close";

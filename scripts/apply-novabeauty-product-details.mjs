@@ -26,7 +26,7 @@ const packshot=p=>"/assets/media/products/nutraxin/"+p.imageBase+"-480.webp";
 const responsivePhotos = new Map();
 async function packSources(image) {
   if (responsivePhotos.has(image)) return responsivePhotos.get(image);
-  const large = image.replace("-480.webp", "-800.webp");
+  const large = image.replace("-480.", "-800.");
   const candidates = await Promise.all([image, large].map(async src => {
     const {width} = await sharp(src.slice(1)).metadata();
     assert(Number.isInteger(width) && width > 0, "Missing pack width: " + src);
@@ -94,6 +94,17 @@ for(const p of reg){
   assert(evidence,"Composition missing: "+p.slug);
   html=html.replace(evidence,()=>discovery+evidence).replace("</main>",()=>faq+related+final+"</main>");
   const img=packshot(p);assert(existsSync(img.slice(1)));
+  // Match each source to its actual pixels, including AVIF. Keep the
+  // approved fallback, aspect ratio, accessible label and loading priority.
+  const picture = html.match(/<div class="npd-product-visual"><picture class="npd-product-picture">[\s\S]*?<\/picture>/)?.[0];
+  assert(picture, "Missing product photograph: " + p.slug);
+  const [avif, webp] = await Promise.all([packSources(img.replace(".webp", ".avif")), packSources(img)]);
+  const photo = picture.replace(/<source\b[^>]*type="image\/(avif|webp)"[^>]*>/g, (tag, type) => {
+    const sources = type === "avif" ? avif : webp;
+    return tag.replace(/srcset="[^"]*"/, () => 'srcset="' + esc(sources) + '"')
+      .replace(/sizes="[^"]*"/, 'sizes="(max-width: 530px) 86vw, 456px"');
+  });
+  html = html.replace(picture, () => photo);
   html=html.replace(/(<div class="npd-product-visual">[\s\S]*?<\/picture>)(<\/div>)/,(_,a,b)=>a+'<a class="nbp-zoom" href="'+esc(img.replace("-480.webp","-800.webp"))+'" target="_blank" rel="noopener" aria-label="View larger original product photograph">View larger image <span aria-hidden="true">+</span></a>'+b);
   save(file,original,html);
 }
