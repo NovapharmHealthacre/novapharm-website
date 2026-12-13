@@ -77,7 +77,10 @@ export async function prepareSharedChrome(target,scratch){
  const sharedJs="(()=>{\n"+js.split(navEnd)[0]+"\ndocument.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear());\n"+footerStart+js.split(footerStart)[1]+"\n})();";
  const interactionMarker="/* Source: public-interactions.css */";
  assert.equal(css.split(interactionMarker).length,2);
- const interactions=css.split(interactionMarker)[1].split(cssMarker)[0];
+ const rtlMarker="/* Source: rtl-localization.css */";
+ const sections=css.split(interactionMarker)[1].split(rtlMarker);
+ assert.equal(sections.length,2,"Shared interactions must precede localization");
+ const interactions=sections[0];
  const stories=await readFile("assets/css/public-stories.css","utf8");
  const sharedCss=foundation+cssMarker+css.split(cssMarker)[1]+interactions+stories+
  "\n@media(max-width:1180px){.npd-header .npd-global-nav.site-nav{height:auto;background:#242426;align-items:stretch;}.npd-header .npd-global-nav.site-nav>a:last-child{margin:8px 0 0;min-height:44px;justify-content:center;}}";

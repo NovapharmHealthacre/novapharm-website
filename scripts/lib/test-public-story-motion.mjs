@@ -1,11 +1,22 @@
 import assert from "node:assert/strict";
 
-// Exercise the compiled delivery, since the reference and the release load
-// different controls. Do not wait for animation durations or depend on FPS.
-export async function testPublicStoryMotion(browser, origin) {
+// Capture the rendered interaction in the offline Chromium review. Wait
+// only for named, finite animations, never for background loops or a fixed FPS.
+async function finishPreview(page, name) {
+  if (!page.video()) return;
+  await page.evaluate(async key => {
+    const active = document.getAnimations().filter(item => item.animationName === key);
+    await Promise.allSettled(active.map(item => item.finished));
+  }, name);
+}
+
+export async function testPublicStoryMotion(browser, origin, artifacts) {
   for (const width of [320, 390, 1440]) {
+    const viewport = { width, height: width < 600 ? 844 : 900 };
+    const capture = !!artifacts && browser.browserType().name() === "chromium" && width !== 320;
     const page = await browser.newPage({
-      viewport: { width, height: width < 600 ? 844 : 900 },
+      viewport,
+      ...(capture ? {recordVideo: {dir: artifacts, size: viewport}} : {}),
       reducedMotion: "no-preference",
       serviceWorkers: "block",
     });
@@ -28,10 +39,12 @@ export async function testPublicStoryMotion(browser, origin) {
       assert.ok(box && actions && box.y + box.height <= actions.y, "Consent must not cover the actions");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await page.locator('[data-consent-action="reject"]').first().click();
+      await finishPreview(page, "np-horizon");
       if (width <= 390) {
         const menu = page.locator("[data-nav-toggle]");
         await menu.click();
         await page.waitForFunction(() => window.started.includes("np-link-in"));
+        await finishPreview(page, "np-link-in");
         await page.keyboard.press("Escape");
         assert.equal(await menu.getAttribute("aria-expanded"), "false");
         assert.ok(await menu.evaluate(button => document.activeElement === button));
@@ -40,11 +53,13 @@ export async function testPublicStoryMotion(browser, origin) {
         await category.focus();
         await page.keyboard.press("ArrowDown");
         assert.ok(await page.locator('[data-mega-panel="company"] a').first().evaluate(a => a === document.activeElement));
+        await finishPreview(page, "np-panel-in");
         await page.keyboard.press("Escape");
         assert.equal(await category.getAttribute("aria-expanded"), "false");
       }
       await page.locator("#research h2").first().evaluate(h => h.scrollIntoView({block:"center",behavior:"instant"}));
       await page.waitForFunction(() => window.started.includes("np-story-in"));
+      await finishPreview(page, "np-story-in");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.documentElement.dataset.motion);
       assert.equal(await page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior), "auto");
@@ -60,7 +75,12 @@ export async function testPublicStoryMotion(browser, origin) {
       assert.equal(await page.locator(".techhero img").evaluate(img => getComputedStyle(img).animationName), "none");
       assert.deepEqual(errors, []);
     } finally {
+      const video = page.video();
       await page.close();
+      if (video) {
+        await video.saveAs(artifacts + "/navigation-" + width + ".webm");
+        await video.delete();
+      }
     }
   }
 }
