@@ -1,0 +1,69 @@
+/* All five Next shells load the shared HIG timings before this file.
+   Keep content in its final position when scroll timelines are unavailable. */
+:root {
+  --np-app-press: .975;
+  --np-app-radius: 1.25rem;
+  --np-app-gutter: clamp(1.125rem, 4vw, 3rem);
+}
+
+@keyframes np-app-settle {
+  from { translate: 0 .65rem; opacity: .68; }
+  to { translate: none; opacity: 1; }
+}
+/* A scroll timeline can pause at any fraction. Keep text at full contrast
+   through the entire range, including when the reader stops scrolling. */
+@keyframes np-app-arrive {
+  from { translate: 0 1.25rem; }
+  to { translate: none; }
+}
+@keyframes np-app-unfold {
+  from { translate: 0 -.5rem; opacity: .65; }
+  to { translate: none; opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.button, .np-button, .refresh-command, .icon-command, .nav-contact,
+      .portal-search > button, .menu-toggle, .access-selector label,
+      .nph-earth-hero .npd-apple-actions a) {
+    transition: scale var(--np-motion-fast) var(--np-motion-ease),
+                background-color var(--np-motion-fast) ease,
+                border-color var(--np-motion-fast) ease,
+                color var(--np-motion-fast) ease;
+  }
+  :is(.button, .np-button, .refresh-command, .icon-command, .nav-contact,
+      .portal-search > button, .menu-toggle, .access-selector label,
+      .nph-earth-hero .npd-apple-actions a):not(:disabled, [aria-disabled="true"], :has(:disabled)):active {
+    scale: var(--np-app-press);
+    transition-duration: var(--np-motion-instant);
+  }
+  :is(.npd-mega.is-open .npd-mega-inner, .mobile-menu[open] > nav, .search-results,
+      .account-access-help[open] .account-access-help-body, .np-tabs [role="tabpanel"]:not([hidden])) {
+    animation: np-app-unfold var(--np-motion-standard) var(--np-motion-ease);
+  }
+  :is(.nph-earth-hero-content, .status-hero h1, .login-copy, .hero__content, .capability-explorer__panel:not([hidden])) {
+    animation: np-app-settle var(--np-motion-reveal) var(--np-motion-ease);
+  }
+
+  /* Only introductory editorial groups follow scroll. No reveal gate on
+     data, forms or status updates. Focus and deep links bypass the effect. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    :is(.nph-editorial-home .npd-apple-center, .nph-editorial-home .npd-apple-feature-copy,
+        .nph-editorial-home .npd-apple-oncology-art, #main .section-heading, #main .statement-grid,
+        [data-np-editorial]):not(:focus-within, :target, :has(:target)) {
+      animation: np-app-arrive auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  html :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  :is(nav [aria-current="page"], [role="tab"][aria-selected="true"], .access-selector label.selected) {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}

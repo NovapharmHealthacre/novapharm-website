@@ -22,3 +22,19 @@
 .selected-swatch{background:#073f84}
 .comparison-swatch{background:#7e9fca}
 .bottom-label{margin:0 0 20px}
+
+/* This demonstration uses its own stylesheet and tablist. */
+html { scroll-padding-top: 72px; }
+.hero #hero-title, .wrap .section-heading { text-wrap: balance; line-height: 1.08; font-weight: 600; }
+.hero #hero-title { font-size: clamp(2.1rem, 5vw, 4rem); }
+.wrap .section-heading { font-size: clamp(1.875rem, 4vw, 3.125rem); }
+.terminal .tabs button { min-height: 48px; color: #505055; }
+.terminal .tabs button[aria-selected=true] { color: #0059ad; border-color: currentColor; }
+.terminal .tabs button:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .terminal .panel:not([hidden]) { animation: experience-panel 260ms cubic-bezier(.22,1,.36,1); }
+  @keyframes experience-panel { from { opacity: .45; translate: 0 6px; } }
+  .regions button, .hero .hero-action { transition: scale 160ms ease-out, background-color 160ms ease-out; }
+  .regions button:active, .hero .hero-action:active { scale: .975; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

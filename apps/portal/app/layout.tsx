@@ -13,6 +13,7 @@ import "../../../assets/css/novapharm-hig-materials.css";
 import "../../../assets/css/novapharm-apple-27-web-adaptation.css";
 import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/rtl-localization.css";
+import "../../../packages/design-system/src/app-interactions.css";
 
 import { InterfaceLocaleSwitcher } from "../../../src/components/interface-locale-switcher";
 import { directionForLocale, resolveInterfaceLocale } from "../../../src/core/interface-locale";
@@ -42,7 +43,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const locale = resolveInterfaceLocale((await cookies()).get("np_locale")?.value);
   return <html lang={locale} dir={directionForLocale(locale)} data-np-estate="portal"><body>
-    <a className="portal-skip-link" href="#portal-content">Skip to portal content</a>
+    <a className="portal-skip-link" href="#portal-content" tabIndex={0}>Skip to portal content</a>
     <section id="portal-content" aria-label="Portal content" tabIndex={-1}
       lang="en-GB" data-np-untranslated>{children}</section>
     <InterfaceLocaleSwitcher locale={locale} />

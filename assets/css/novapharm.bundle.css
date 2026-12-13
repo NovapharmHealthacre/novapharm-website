@@ -12662,6 +12662,204 @@ html[dir="rtl"] [data-np-directional-arrow="true"] { transform: scaleX(-1); }
   .np-locale-control select:focus-visible { outline: 2px solid Highlight; }
 }
 
+/* Source: public-interactions.css */
+/* Shared with the two source-driven pages. Preserve the normal link, focus
+   and disclosure semantics, including when motion or JavaScript is off. */
+:root {
+  --np-settle: cubic-bezier(.22, 1, .36, 1);
+  --np-surface: #f5f5f7;
+}
+html:has(.npd-header) { scroll-padding-block-start: 64px; }
+body header.site-header.npd-header[data-scrolled="true"] {
+  background: #171719;
+  border-bottom-color: #404044;
+}
+body header.site-header.npd-header .npd-mega.is-open {
+  background: rgb(23 23 25 / 94%);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom-color: rgb(255 255 255 / 14%);
+}
+body .npd-header.site-header .npd-mega-inner {
+  padding-block: 32px 44px;
+  max-height: calc(100svh - 52px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+body .npd-header .npd-mega-column > a.npd-mega-feature {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.18;
+  padding-block: 4px;
+}
+body .npd-header .npd-mega-column > a:focus-visible { outline-offset: 2px; }
+body .npd-header .npd-mega-column { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1180px) {
+  body header.npd-header .npd-global-nav.site-nav.open {
+    align-items: stretch;
+    padding: 16px clamp(22px, 9vw, 100px) calc(24px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    background: #171719;
+    overflow-y: auto;
+    max-block-size: calc(100dvh - 52px);
+  }
+  body header.npd-header .npd-global-nav.site-nav.open > a:not(:last-child) {
+    font-size: clamp(1.35rem, 6.7vw, 1.75rem);
+    line-height: 1.18;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 6px 4px;
+    flex: none;
+    color: #f5f5f7;
+    border: 0;
+  }
+  body header.npd-header .npd-global-nav.site-nav.open > a:last-child { flex: none; }
+  body header.npd-header .npd-menu.nav-toggle { gap: 10px; }
+  body header.npd-header .npd-menu.nav-toggle::after {
+    content: "";
+    width: 16px;
+    height: 5px;
+    border-block: 1.5px solid currentColor;
+  }
+  body header.npd-header .npd-menu.nav-toggle[aria-expanded=true]::after {
+    content: "×";
+    height: auto;
+    line-height: 1;
+    font-size: 22px;
+    border: 0;
+  }
+}
+/* A privacy choice occupies its own space in the flow, never a layer over a form. */
+body .cookie-banner:not([hidden]) {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  margin: 0;
+  padding: 14px max(18px, 4vw);
+  color: #1d1d1f;
+  background: var(--np-surface);
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid #dedee2;
+  z-index: auto;
+}
+body .cookie-banner .cookie-banner-inner {
+  margin-inline: auto;
+  max-width: 1180px;
+  gap: 12px 30px;
+}
+body .cookie-banner .cookie-banner-inner h2 { font: 600 1rem/1.3 system-ui, sans-serif; margin-bottom: 4px; }
+body .cookie-banner .cookie-banner-inner p { font-size: .8125rem; line-height: 1.42; }
+body .cookie-banner .cookie-banner-inner a { color: #0059ad; text-decoration: underline; }
+body .cookie-banner .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+body .cookie-banner .cookie-actions button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 44px;
+  height: auto;
+  font: 500 .8125rem/1.3 system-ui, sans-serif;
+  white-space: normal;
+  padding: 8px 14px;
+  border: 1px solid #87878c;
+  color: #1d1d1f;
+  background: #fff;
+  box-shadow: none;
+}
+body .cookie-banner .cookie-actions button.btn:is(:hover, :focus-visible) { background: #e6e6ea; }
+body .cookie-banner .cookie-actions button.btn:focus-visible { outline: 3px solid #0059ad; outline-offset: 2px; }
+body .cookie-dialog { border-radius: 22px; }
+@media (max-width: 1100px) {
+  body .cookie-banner .cookie-banner-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 570px) {
+  body .cookie-banner .cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .cookie-banner .cookie-actions button.btn { width: 100%; padding-inline: 7px; }
+  body .cookie-banner .cookie-actions button.btn:last-child { grid-column: 1 / -1; }
+}
+
+/* The editorial system deliberately excludes work tables, product labels,
+   account data, and every live chart and input. */
+body[data-page] main :is(.npd-hero, .np-about-intro, .npoc-hero, .np-contact-reference-hero,
+  .nps-hero, .page-hero, .markets-hero, .npi-hero) h1 {
+  font-size: clamp(2.125rem, 4.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.07;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+body[data-page] main :is(.npd-section, .section, .ncap-model, .npi-section, .npoc-hope-focus) h2 {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+body[data-page] .npd-main .npd-hero:not(.npd-hero-media, .ncap-hero, .ndist-hero) .npd-hero-copy {
+  margin-inline: auto;
+  text-align: center;
+}
+body[data-page] .npd-main .npd-hero:not(.npd-hero-media, .ncap-hero, .ndist-hero) :is(.npd-lead, .npd-actions) {
+  margin-inline: auto;
+  justify-content: center;
+  text-wrap: pretty;
+}
+body[data-page] main :is(.npd-button, .np-about-primary, .np-about-secondary, .npoc-button,
+  .markets-button, .npi-button, .btn, .nps-button:not(.nb-editorial-link)) {
+  border-radius: 999px;
+  min-height: 44px;
+}
+body[data-page] .npd-main .npd-section-soft { background-color: var(--np-surface); }
+body .npd-header .npd-global-nav.site-nav > a:focus-visible { outline-offset: -2px; }
+body :is(.skip, .skip-link):focus { position: fixed; inset: 8px auto auto 12px; z-index: 9999; }
+@keyframes np-sheet-in { from { opacity: .45; translate: 0 -10px; } }
+@keyframes np-link-in { from { opacity: .18; translate: 0 -9px; } }
+@keyframes np-story-in { from { opacity: .15; translate: 0 24px; } }
+@keyframes np-panel-in { from { opacity: .42; translate: 0 6px; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-save-data]) .npd-header { transition: background-color 240ms ease, border-color 240ms ease; }
+  html:not([data-save-data]) .npd-header :is(.npd-mega.is-open, .site-nav.open) {
+    animation: np-sheet-in 260ms var(--np-settle);
+  }
+  html:not([data-save-data]) .npd-header :is(.npd-mega.is-open .npd-mega-column, .site-nav.open > a) {
+    animation: np-link-in 320ms var(--np-settle) backwards;
+    animation-delay: var(--np-lag, 35ms);
+  }
+  .npd-header :is(.npd-mega-column, .site-nav > a):nth-child(2) { --np-lag: 55ms; }
+  .npd-header :is(.npd-mega-column, .site-nav > a):nth-child(3) { --np-lag: 75ms; }
+  .npd-header .site-nav > a:nth-child(4) { --np-lag: 95ms; }
+  .npd-header .site-nav > a:nth-child(5) { --np-lag: 115ms; }
+  .npd-header .site-nav > a:nth-child(6) { --np-lag: 135ms; }
+  .npd-header .site-nav > a:nth-child(7) { --np-lag: 155ms; }
+  .npd-header .site-nav > a:nth-child(8) { --np-lag: 175ms; }
+  html[data-motion="ready"] [data-reveal="story"].is-visible {
+    animation: np-story-in 720ms cubic-bezier(.22,.68,.24,1);
+  }
+  html:not([data-save-data]) :is(main, .cookie-actions, .npd-footer) :is(
+    .npd-button, .npoc-button, .nps-button, .markets-button, .np-about-primary, .np-about-secondary,
+    .btn, .hero10actions a, .hero-ctas a, .cta, .solid, .btn12, .outline12, .tab, .action
+  ) { transition: scale 200ms var(--np-settle), background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+  html:not([data-save-data]) :is(main, .cookie-actions, .npd-footer) :is(
+    .npd-button, .npoc-button, .nps-button, .markets-button, .np-about-primary, .np-about-secondary,
+    .btn, .hero10actions a, .hero-ctas a, .cta, .solid, .btn12, .outline12, .tab, .action
+  ):active:not(:disabled) { scale: .975; transition-duration: 80ms; }
+  html:not([data-save-data]) :is(.np-apple-footer-disclosure, .researchline10)[open] > div {
+    animation: np-panel-in 230ms var(--np-settle);
+  }
+}
+/* A failed observer cannot strand an offscreen story or its deep link. */
+html[data-motion="ready"] [data-reveal="story"] { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  html:has(.npd-header) { scroll-behavior: auto !important; }
+  html .npd-header *, html main [data-reveal], html .npd-footer * { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  body header.site-header.npd-header .npd-mega.is-open { background: #171719; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  body .cookie-banner .cookie-actions button.btn, body .npd-header .npd-menu { border: 1px solid ButtonText; }
+  body .npd-header :is(a, button):focus-visible { outline: 2px solid Highlight; }
+}
+
 /* Source: apple-web-navigation.css */
 /*
  * NovaPharm corporate web navigation — Apple Developer web-navigation adaptation.

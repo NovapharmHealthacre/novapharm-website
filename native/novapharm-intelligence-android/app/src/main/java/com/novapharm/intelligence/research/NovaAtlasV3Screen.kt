@@ -55,19 +55,23 @@ object NovaAtlasV3Screen {
         }
         val column = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            setPadding(pad, pad, pad, pad)
+            padResearchColumn()
         }
         scroll.addView(column)
         fun text(value: String, size: Float = 16f): TextView = TextView(context).apply {
             this.text = value
             textSize = size
-            setTextColor(context.getColor(R.color.nova_research_primary))
-            setPadding(0, 8, 0, 8)
+            setTextColor(context.getColor(if (size < 16f) R.color.nova_research_secondary else R.color.nova_research_primary))
+            setPadding(0, dp(6), 0, dp(10))
+            if (size >= 17f) {
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) setAccessibilityHeading(true)
+            }
             column.addView(this)
         }
         fun button(label: String, action: () -> Unit) = Button(context).apply {
             this.text = label
+            researchAction()
             setOnClickListener { action() }
             column.addView(this)
         }
@@ -100,8 +104,15 @@ object NovaAtlasV3Screen {
         column.addView(therapySpinner)
         text("Intelligence layer", 14f)
         val layerButtons = mutableListOf<Button>()
-        val map = AtlasMapView(context, geo)
+        val map = AtlasMapView(context, geo).apply {
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(22).toFloat()
+                setColor(context.getColor(R.color.nova_research_group))
+            }
+            clipToOutline = true
+        }
         column.addView(map, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (280 * context.resources.displayMetrics.density).toInt()))
+        (map.layoutParams as LinearLayout.LayoutParams).bottomMargin = map.dp(16)
         button("Zoom in") { map.zoom = (map.zoom * 1.5).coerceAtMost(12.0); map.invalidate() }
         button("Zoom out") { map.zoom = (map.zoom / 1.5).coerceAtLeast(1.0); map.invalidate() }
         button("World view") { map.zoom = 1.0; map.invalidate() }
@@ -169,9 +180,6 @@ object NovaAtlasV3Screen {
             layerButtons.forEachIndexed { index, control ->
                 val active = layers[index] == selectedLayer
                 control.isSelected = active
-                control.alpha = 1f
-                control.setTextColor(if (active) Color.WHITE else context.getColor(R.color.nova_research_primary))
-                control.backgroundTintList = android.content.res.ColorStateList.valueOf(if (active) 0xff0b0b0e.toInt() else context.getColor(R.color.nova_research_canvas))
                 control.setCompoundDrawablesRelativeWithIntrinsicBounds(AtlasLayerIcon(layers[index].getString("kind"), control.currentTextColor, context.resources.displayMetrics.density), null, null, null)
             }
             map.contentDescription = "Country reference map: " + selectedCountry.getString("name")
@@ -219,11 +227,16 @@ object NovaAtlasV3Screen {
         for (layer in layers) {
             val control = Button(context).apply {
                 text = layer.getString("name")
-                isAllCaps = false
+                researchAction()
                 gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
-                minHeight = (48 * resources.displayMetrics.density).toInt()
                 compoundDrawablePadding = (10 * resources.displayMetrics.density).toInt()
-                setOnClickListener { selectedLayer = layer; refresh() }
+                setOnClickListener {
+                    if (layer != selectedLayer) {
+                        selectedLayer = layer
+                        refresh()
+                        revealSelection()
+                    }
+                }
             }
             layerButtons.add(control)
             layerControls.addView(control)

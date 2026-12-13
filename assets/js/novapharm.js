@@ -12,6 +12,11 @@ const menuLabels = localizedMenuLabels[navigationLocale] || {
 };
 
 if (navToggle && siteNav) {
+  // Some retained commerce pages ship prebuilt navigation markup.
+  const skip = document.querySelector('.skip-link[href="#main"]');
+  if (skip) skip.tabIndex = 0;
+  const main = document.querySelector("main#main");
+  if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
   // A parent section is not the current page. Announce only exact destinations
   // to VoiceOver and other screen readers (including legacy generated headers).
   const normaliseNavigationPath = (path) => {
@@ -38,6 +43,11 @@ if (navToggle && siteNav) {
   navToggle.setAttribute("aria-label", menuLabels.open);
   siteNav.setAttribute("aria-label", menuLabels.nav);
   navToggle.addEventListener("click", () => setNavigation(!siteNav.classList.contains("open")));
+  document.addEventListener("focusin", (event) => {
+    if (siteNav.classList.contains("open") && !siteNav.contains(event.target) && !navToggle.contains(event.target)) {
+      setNavigation(false);
+    }
+  });
   siteNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setNavigation(false);
   });
@@ -51,7 +61,7 @@ if (navToggle && siteNav) {
     if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) setNavigation(false);
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 1120) setNavigation(false);
+    if (window.innerWidth > 1180) setNavigation(false);
   });
 }
 
@@ -157,7 +167,21 @@ if (siteHeader) {
 }
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const saveData = navigator.connection?.saveData === true;
+const reducedData = window.matchMedia("(prefers-reduced-data: reduce)");
+const saveData = navigator.connection?.saveData === true || reducedData.matches;
+if (saveData) document.documentElement.dataset.saveData = "true";
+
+// Use the existing observer only for editorial headings. Avoid dashboards,
+// input fields, nested reveal surfaces and content initially in the viewport.
+const storyHeadings = document.querySelectorAll(
+  "main > section:not(:first-of-type) h2, main > .section h2, .researchchapter10 .chapterimage10"
+);
+for (const heading of storyHeadings) {
+  if (!heading.closest("[data-reveal], article:not(.researchchapter10), form, dialog, details, [role=tabpanel], .terminal, [data-visual-reveal]") &&
+      heading.getBoundingClientRect().top >= window.innerHeight) {
+    heading.setAttribute("data-reveal", "story");
+  }
+}
 const revealNodes = [...document.querySelectorAll("[data-reveal]")];
 let revealObserver;
 // An optional animation must never hide page content if observer setup fails.
@@ -174,7 +198,7 @@ if (revealNodes.length && !motionPreference.matches && !saveData && typeof Inter
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -12%", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -5%", threshold: 0 });
     revealNodes.forEach((node) => revealObserver.observe(node));
     document.documentElement.dataset.motion = "ready";
   } catch {
@@ -193,6 +217,13 @@ if (typeof motionPreference.addEventListener === "function") {
 } else {
   motionPreference.addListener?.(updateMotionPreference);
 }
+
+reducedData.addEventListener?.("change", (event) => {
+  if (event.matches) {
+    document.documentElement.dataset.saveData = "true";
+    revealAll();
+  }
+});
 
 const networkStory = document.querySelector("[data-network-story]");
 if (networkStory) {

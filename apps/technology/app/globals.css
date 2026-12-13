@@ -7,3 +7,70 @@
 @import "../styles/components-4.css";
 @import "../styles/components-5.css";
 @import "../styles/utilities-1.css";
+
+/* Keep a compact, legible header over the network illustration. */
+@media screen {
+  :root { --header: 4rem; }
+  .site-header.is-scrolled { height: 3.5rem; }
+  .site-header .brand { width: min(16rem, 62vw); min-width: 0; padding: .55rem .7rem; border-radius: .625rem; }
+  .site-header.has-dark-hero:not(.is-scrolled) .brand, .menu-open .site-header .brand { background: var(--white); }
+  .site-header__nav a, .header-cta { font-weight: 520; letter-spacing: 0; }
+  .site-header__nav a { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .site-header__inner { gap: 1rem; }
+  .site-header__nav { gap: clamp(1rem, 2vw, 2rem); }
+  .mobile-menu { overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-menu__inner { height: auto; min-height: calc(100svh - var(--header)); padding-block: 1.5rem; }
+  .mobile-menu__meta { flex-wrap: wrap; }
+  .mobile-menu nav a { font: 560 clamp(1.5rem, 6vw, 2.15rem)/1.2 var(--sans); letter-spacing: normal; }
+  .menu-open .site-header { color: var(--white); }
+  .menu-open .site-header::before { opacity: 0; }
+  .hero, .hero__grid { min-height: auto; }
+  .hero__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(1.5rem, 4.5vw, 3.5rem);
+    padding-block: clamp(3rem, 7.5vw, 6.5rem);
+  }
+  .hero__kicker { flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; }
+  .hero__content h1, .page-hero__content h1, .article-hero__content h1 {
+    font-size: clamp(2rem, 6.4vw, 6rem);
+    font-weight: 580;
+    letter-spacing: normal;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .hero__content { max-width: 68rem; }
+  .hero__content em { font: inherit; letter-spacing: inherit; }
+  .hero__bottom { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; border-top: 0; padding-top: 0; }
+  .hero__bottom > p { max-width: 48ch; font-size: clamp(1.05rem, 1.7vw, 1.4rem); text-wrap: balance; }
+  .hero__actions { flex-flow: row wrap; align-items: center; justify-content: center; gap: .7rem 1.5rem; }
+  .button, .hero__actions .text-link { min-height: 44px; font-size: .94rem; font-weight: 560; letter-spacing: 0; }
+  .button { border-radius: 99rem; }
+  .section { padding-block: clamp(3.5rem, 7vw, 7rem); }
+  .section-heading h2, .horizon-intro h2 { font-size: clamp(2.15rem, 4.2vw, 4.5rem); letter-spacing: normal; text-wrap: balance; }
+  .capability-explorer__nav { display: block; }
+  .capability-explorer__nav button {
+    min-height: 3.5rem;
+    text-align: start;
+    grid-template-columns: 2rem minmax(0, 1fr) 1.2rem;
+    border: none;
+    border-radius: .9rem;
+    color: var(--muted-light);
+    padding: .6rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  .capability-explorer__nav button[aria-selected="true"] { background: var(--ink-soft); color: var(--white); }
+  .capability-explorer__panel-wrap { min-height: auto; }
+  .capability-explorer__panel { height: auto; gap: .65rem; padding: clamp(1rem, 3vw, 3rem); }
+  .capability-explorer__panel h3 { font-size: clamp(2.1rem, 4vw, 4rem); line-height: 1.05; text-wrap: balance; }
+  .js .capability-explorer__panel[hidden] { display: none; }
+  .no-js .capability-explorer__nav { display: none; }
+  .no-js .capability-explorer__panel-wrap { grid-column: 1 / -1; }
+  .no-js .capability-explorer__panel[hidden] { display: flex; }
+  .horizon-map__line span { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .mobile-menu__inner { animation: np-app-unfold var(--np-motion-standard) var(--np-motion-ease); }
+}

@@ -8,6 +8,7 @@ import "../../../assets/css/apple-hig-layout.css";
 import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/novapharm-apple-27-web-adaptation.css";
 import "../../../assets/css/rtl-localization.css";
+import "../../../packages/design-system/src/app-interactions.css";
 
 import { directionForLocale, resolveInterfaceLocale } from "../../../src/core/interface-locale";
 
@@ -36,7 +37,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const locale = resolveInterfaceLocale((await cookies()).get("np_locale")?.value);
   return <html lang={locale} dir={directionForLocale(locale)} data-np-estate="status"><body>
-    <a className="skip-link" href="#status-main">Skip to service status</a>
+    <a className="skip-link" href="#status-main" tabIndex={0}>Skip to service status</a>
     <div lang="en-GB" data-np-untranslated>{children}</div>
   </body></html>;
 }

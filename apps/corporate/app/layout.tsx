@@ -22,6 +22,7 @@ import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/rtl-localization.css";
 import "../../../assets/css/apple-web-navigation.css";
 import "./corporate-mega-menu.css";
+import "../../../packages/design-system/src/app-interactions.css";
 import { CookieControls } from "@/components/cookie-controls";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -69,7 +70,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang={locale} dir={directionForLocale(locale)} data-np-estate="corporate">
       <body>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <a className="skip-link" href="#main-content" tabIndex={0}>Skip to main content</a>
         <SiteHeader locale={locale} />
         <CookieControls />
         <main id="main-content" lang="en-GB" data-np-untranslated tabIndex={-1}>{children}</main>

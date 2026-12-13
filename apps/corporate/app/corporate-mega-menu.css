@@ -76,3 +76,29 @@
   }
   html[data-np-estate="corporate"] .site-header .npd-mega-column > a { color: LinkText; }
 }
+
+/* Keep the last link reachable in short landscape windows. */
+html[data-np-estate="corporate"] .site-header :is(.npd-mega.is-open, .mobile-menu[open] nav) {
+  max-block-size: calc(100dvh - var(--npd-header));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-np-estate="corporate"] .site-header .mobile-menu[open] nav a {
+  font-size: clamp(1.35rem, 6vw, 1.75rem);
+  line-height: 1.18;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: none;
+  padding-block: .5rem;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .nph-editorial-home .nph-earth-hero-landscape {
+    animation: horizon-arrival 980ms var(--np-motion-ease);
+    transform-origin: bottom center;
+  }
+  @keyframes horizon-arrival {
+    from { translate: 0 24px; scale: 1.035; opacity: .68; }
+    to { translate: none; scale: 1; opacity: 1; }
+  }
+}

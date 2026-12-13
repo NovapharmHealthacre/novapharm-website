@@ -149,3 +149,16 @@ h1{font-size:clamp(41px,4vw,62px);letter-spacing:0;margin:13px 0 9px}
 @media(forced-colors:active){
   .tab[aria-pressed="true"],.workspace[aria-pressed="true"] {outline:2px solid Highlight; outline-offset:-2px;}
 }
+
+/* Keep scientific rows stable while navigating between the workspace previews. */
+.intro-layout #main-heading { font-size: clamp(2rem,4.3vw,3.75rem); font-weight: 600; line-height: 1.08; text-wrap: balance; }
+#stage { scroll-margin-top: 16px; }
+#stage .preview-frame { border-radius: 20px; box-shadow: none; }
+#stage .micro-button, .toolbar .filter-chip { border-radius: 999px; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  #tabs button, .workspace-list button, #stage .micro-button {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+  #stage .preview-content { animation: workspace-in 360ms cubic-bezier(.22,1,.36,1); }
+  @keyframes workspace-in { from { opacity: .5; translate: 0 6px; } }
+}

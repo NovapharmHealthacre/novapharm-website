@@ -34,7 +34,7 @@ export default async function StatusPage() {
   const locale = resolveInterfaceLocale((await cookies()).get("np_locale")?.value);
   const checked = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(snapshot.checkedAt));
   return (
-    <main id="status-main">
+    <main id="status-main" tabIndex={-1}>
       <header className="status-header">
         <a className="brand" href="https://novapharmhealthcare.com/" aria-label="NovaPharm Healthcare home">
           <Image src="/assets/brand/novapharm-healthcare-logo.svg" alt="NovaPharm Healthcare" width="2048" height="258" priority />

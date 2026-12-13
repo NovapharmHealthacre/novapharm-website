@@ -33,6 +33,7 @@ const sources = [
   ["novapharm-apple-27-web-adaptation.css", null],
   ["novapharm-hig-motion.css", null],
   ["rtl-localization.css", null],
+  ["public-interactions.css", null],
   ["apple-web-navigation.css", null]
 ];
 

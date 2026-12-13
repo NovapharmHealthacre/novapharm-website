@@ -197,11 +197,26 @@ async function verifyPage(page: Page, engine: string, viewport: (typeof viewport
 
 async function verifyInteractions(page: Page, engine: string): Promise<void> {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
+  const tabs = page.getByRole("tablist", { name: "Advisory capabilities" }).getByRole("tab");
+  const last = (await tabs.count()) - 1;
+  await tabs.first().focus();
+  for (const [key, index] of [["End", last], ["ArrowDown", 0], ["ArrowUp", last], ["Home", 0]] as const) {
+    await page.keyboard.press(key);
+    const active = tabs.nth(index);
+    assert.ok(await active.evaluate((tab) => tab === document.activeElement), `${engine}: ${key} did not move focus`);
+    assert.equal(await active.getAttribute("aria-selected"), "true");
+    assert.equal(await page.getByRole("tabpanel").getAttribute("id"), await active.getAttribute("aria-controls"));
+  }
   await page.goto(`${baseUrl}/expertise/`, { waitUntil: "networkidle" });
   const menu = page.locator("button.menu-toggle");
   assert.equal(await menu.getAttribute("aria-label"), "Open navigation", `${engine}: mobile menu is not labelled`);
   await menu.click();
   assert.equal(await menu.getAttribute("aria-expanded"), "true", `${engine}: mobile menu did not open`);
+  await page.keyboard.press("Escape");
+  await page.locator('button.menu-toggle[aria-expanded="false"]').waitFor({ state: "visible" });
+  assert.ok(await menu.evaluate((button) => document.activeElement === button), `${engine}: Escape must restore focus`);
+  await menu.click();
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "About" }).click();
   await page.waitForURL(/\/about\/$/);
   const restoredMenu = page.locator("button.menu-toggle");
@@ -240,6 +255,9 @@ async function verifyNoJavaScript(browserType: BrowserType, engine: string): Pro
       assert.equal(await page.locator("button.menu-toggle:visible").count(), 0, `${engine}: inert scriptless menu button is visible`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, `${engine}: scriptless homepage has horizontal overflow`);
+      const panels = page.locator(".capability-explorer__panel");
+      assert.ok((await panels.count()) > 1, "All capability details must be server-rendered");
+      assert.equal(await page.locator(".capability-explorer__panel:visible").count(), await panels.count());
       noJavaScriptRuns += 1;
     } finally {
       await context.close();

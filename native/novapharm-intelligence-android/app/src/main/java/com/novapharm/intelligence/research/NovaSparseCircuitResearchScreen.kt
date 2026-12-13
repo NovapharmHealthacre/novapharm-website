@@ -4,7 +4,9 @@ import android.content.Context
 import android.os.Build
 import android.view.WindowInsets
 import android.view.View
+import android.widget.Button
 import android.widget.LinearLayout
+import android.graphics.drawable.GradientDrawable
 import android.widget.ScrollView
 import android.widget.TextView
 import android.util.TypedValue
@@ -15,14 +17,18 @@ import android.util.TypedValue
  * Never retrieves a model, submits records, or authorises access.
  */
 object NovaSparseCircuitResearchScreen {
-    fun create(context: Context, summary: NovaSparseCircuitSummary? = null): View {
+    fun create(
+        context: Context,
+        summary: NovaSparseCircuitSummary? = null,
+        onOpenAtlas: (() -> Unit)? = null
+    ): View {
         val canvas = context.getColor(R.color.nova_research_canvas)
         val primaryInk = context.getColor(R.color.nova_research_primary)
         val secondaryInk = context.getColor(R.color.nova_research_secondary)
         val scroll = ScrollView(context).apply {
             setBackgroundColor(canvas)
             isFillViewport = true
-            clipToPadding = false
+            clipToPadding = true
             // A single named TalkBack pane gives this offline research view
             // explicit context without hiding its individual text descendants.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -48,9 +54,23 @@ object NovaSparseCircuitResearchScreen {
         }
         val column = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            setPadding(pad, pad, pad, pad)
+            padResearchColumn()
             setBackgroundColor(canvas)
+        }
+        var group = column
+        fun beginSection() {
+            group = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                background = GradientDrawable().apply {
+                    setColor(context.getColor(R.color.nova_research_group))
+                    cornerRadius = dp(22).toFloat()
+                }
+                setPadding(dp(18), dp(18), dp(18), dp(6))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(12) }
+            }
+            column.addView(group)
         }
         fun line(value: String, size: Float, heading: Boolean = false, secondary: Boolean = false) {
             val text = TextView(context).apply {
@@ -65,10 +85,19 @@ object NovaSparseCircuitResearchScreen {
                     }
                 }
             }
-            column.addView(text)
+            group.addView(text)
         }
-        line("NovaPharm Intelligence", 14f, secondary = true)
-        line("Sparse-circuit research", 27f, true)
+        line("NovaPharm Intelligence", 32f, true)
+        line("Offline research preview", 16f, secondary = true)
+        if (onOpenAtlas != null) {
+            column.addView(Button(context).apply {
+                text = "Atlas — global healthcare intelligence"
+                researchAction(prominent = true)
+                setOnClickListener { onOpenAtlas() }
+            })
+        }
+        beginSection()
+        line("Sparse-circuit research", 24f, true)
         line("Research only · Not a clinical or production AI feature", 16f, true)
         line("Internal neural circuits are not medicine source evidence or regulatory authorisations.", 15f, secondary = true)
         if (summary == null) {
@@ -84,6 +113,7 @@ object NovaSparseCircuitResearchScreen {
         }
         line("A trained synthetic attention experiment exists offline, but no model is downloaded, run or connected to this Android research view.", 14f, secondary = true)
         line("A qualified reviewer must confirm licences, held-out evaluation, ablations and provenance before release.", 14f)
+        beginSection()
         line("Quantum and computational science", 24f, true)
         line("Offline source-only research • no hardware or clinical activation", 15f, true)
         line("Quantum Experiment Workspace: optional two-qubit Cirq research script; no experiment is connected.", 15f)

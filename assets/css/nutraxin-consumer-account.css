@@ -106,3 +106,18 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF;colo
 .nx-account-footer{padding:16px 20px}
 @media(max-width:560px){.nx-account-main{padding:32px 18px 24px}.nx-account-panel{padding:0 4px}.nx-account-guest-links{gap:0 16px}.nx-account-foot{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){.nx-account-button{transition:none}}
+
+/* Standalone storefront account entry does not load the corporate bundle. */
+.nx-account-main h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; text-wrap: balance; }
+.nx-account-main .nx-account-button { border-radius: 999px; min-height: 48px; }
+.nx-account-panel, .nx-account-help { min-inline-size: 0; }
+.nx-account-main :is(button, a, summary) { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .nx-account-main .nx-account-button { transition: scale 160ms ease-out, background-color 160ms ease-out; }
+  .nx-account-main .nx-account-button:active { scale: .975; }
+  .nx-account-help[open] > :not(summary) { animation: account-disclose 220ms ease-out; }
+  @keyframes account-disclose { from { opacity: .35; translate: 0 -4px; } }
+}
+@media (forced-colors: active) {
+  .nx-account-button { border: 1px solid ButtonText; }
+}

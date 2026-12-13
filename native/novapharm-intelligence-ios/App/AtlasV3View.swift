@@ -94,7 +94,9 @@ struct AtlasV3View: View {
     @State private var embeddedMaps = false
     #endif
     @Environment(\.openURL) private var openURL
-    private let accent = Color(red: 37.0 / 255, green: 70.0 / 255, blue: 216.0 / 255)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private let accent = NovaTheme.accent
 
     var body: some View {
         ScrollView {
@@ -110,25 +112,27 @@ struct AtlasV3View: View {
                             Text("Country or territory · \(catalog.countries.count)").font(.caption).foregroundStyle(.secondary)
                             Text(country.name).font(.title3.weight(.medium))
                         }.frame(maxWidth: .infinity, alignment: .leading)
-                    }.buttonStyle(.bordered)
+                    }.buttonStyle(NovaSelectionStyle())
                     Button { showTherapies = true } label: {
                         VStack(alignment: .leading) {
                             Text("Therapeutic area · \(catalog.therapies.count)").font(.caption).foregroundStyle(.secondary)
                             Text(therapy)
                         }.frame(maxWidth: .infinity, alignment: .leading)
-                    }.buttonStyle(.bordered)
+                    }.buttonStyle(NovaSelectionStyle())
                     Picker("Intelligence layer", selection: $layerIndex) {
                         ForEach(catalog.layers.indices, id: \.self) { index in
                             Label(catalog.layers[index].name, systemImage: catalog.layers[index].symbol).tag(index)
                         }
                     }.pickerStyle(.menu)
                     map(country: country, layer: layer)
-                    HStack {
+                    let controls = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+                    controls {
                         Button("Zoom out") { zoom = max(1, zoom / 1.5) }
                         Button("World") { zoom = 1 }
                         Button("Zoom in") { zoom = min(12, zoom * 1.5) }
                     }.buttonStyle(.bordered)
-                    HStack {
+                    controls {
                         Toggle("Night", isOn: $night)
                         Toggle("Overlay", isOn: $overlay)
                     }.toggleStyle(.button)
@@ -171,15 +175,18 @@ struct AtlasV3View: View {
                         Button {
                             if reviewed.contains(driver) { reviewed.remove(driver) } else { reviewed.insert(driver) }
                         } label: { Label(driver, systemImage: reviewed.contains(driver) ? "checkmark.circle.fill" : "circle") }
-                            .buttonStyle(.plain)
+                            .buttonStyle(NovaSelectionStyle())
                             .accessibilityAddTraits(reviewed.contains(driver) ? .isSelected : [])
                     }
                     ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
+                        .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: reviewed.count)
                     Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
                     Text("03 / Decide · Evidence not admitted").font(.headline)
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)
-                }.padding()
+                }
+                .frame(maxWidth: 720, alignment: .leading)
+                .padding(20)
                 .onChange(of: countryID) { _, _ in resetDecision() }
                 .onChange(of: therapy) { _, _ in resetDecision() }
                 .onChange(of: layerIndex) { _, _ in resetDecision() }
@@ -202,7 +209,9 @@ struct AtlasV3View: View {
             } else {
                 ContentUnavailableView("Atlas catalogue unavailable", systemImage: "map", description: Text("The offline research assets could not be loaded."))
             }
-        }.navigationTitle("Atlas")
+        }
+        .background(NovaTheme.background)
+        .navigationTitle("Atlas")
     }
 
     private func resetDecision() { hypothesis = ""; nextAction = ""; reviewed.removeAll() }

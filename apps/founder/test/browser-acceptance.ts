@@ -244,6 +244,10 @@ async function verifyInteractions(page: Page, engine: string): Promise<void> {
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.click();
   assert.equal(await menu.getAttribute("aria-expanded"), "true", `${engine}: mobile menu did not open`);
+  await page.keyboard.press("Escape");
+  await page.locator('button.menu-toggle[aria-expanded="false"]').waitFor({ state: "visible" });
+  assert.ok(await menu.evaluate((button) => document.activeElement === button), `${engine}: Escape must restore focus`);
+  await menu.click();
   await page
     .getByRole("navigation", { name: "Primary navigation" })
     .getByRole("link", { name: "About", exact: true })

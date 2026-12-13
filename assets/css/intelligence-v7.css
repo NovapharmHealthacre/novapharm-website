@@ -44,3 +44,17 @@
 
 /* Intrinsic dimensions reserve image geometry; keep the approved logo display sizes. */
 .nav img,.footer img,#terminal .windowbar img{height:auto}
+
+/* The retained sequence supports all three scene controls without movement. */
+#hero-sequence .hero #hero-title { font-size: clamp(2.125rem, 5vw, 4rem); font-weight: 600; letter-spacing: normal; line-height: 1.08; }
+#hero-sequence .hero .selector button { min-height: 44px; border-radius: 999px; }
+#hero-sequence .hero .selector button[aria-pressed=true] { background: #fff; color: #171719; }
+@media (prefers-reduced-motion: no-preference) {
+  #hero-sequence .selector button { transition: background-color 180ms ease, color 180ms ease; }
+  #mobile:not([hidden]) { animation: v7-menu-in 280ms cubic-bezier(.22,1,.36,1); }
+  @keyframes v7-menu-in { from { translate: 0 -10px; opacity: .4; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #hero-sequence .scene img, #hero-sequence .scene img.on { transform: none !important; transition: none !important; }
+}

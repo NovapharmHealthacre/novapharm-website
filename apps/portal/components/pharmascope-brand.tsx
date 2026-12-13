@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export function PharmaScopeBrand({ home, tone = "primary" }: Readonly<{ home: string; tone?: "primary" | "reverse" }>) {
-  return <Link className="pharmascope-brand" href={home} aria-label="PharmaScope Medicines Intelligence home">
+  return <Link className="pharmascope-brand" href={home} tabIndex={0} aria-label="PharmaScope Medicines Intelligence home">
     <Image
       src={`/assets/brand/pharmascope-logo${tone === "reverse" ? "-reverse" : ""}.svg`}
       alt="PharmaScope"

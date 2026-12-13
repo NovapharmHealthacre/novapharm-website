@@ -26,3 +26,23 @@ enum NovaTheme {
             : UIColor(red: 251.0 / 255, green: 250.0 / 255, blue: 239.0 / 255, alpha: 1)
     })
 }
+
+/// The full row is a tap target. A press never delays the action or moves
+/// neighbouring rows. Keep the highlight even with Reduce Motion enabled.
+struct NovaSelectionStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(NovaTheme.accent)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .background(NovaTheme.accent.opacity(configuration.isPressed ? 0.16 : 0.07),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .contentShape(Rectangle())
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: configuration.isPressed)
+    }
+}
