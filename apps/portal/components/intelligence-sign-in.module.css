@@ -352,9 +352,27 @@
 .page .previewTabs button[aria-pressed=true] { font-weight: 600; }
 .page .previewBody dl { gap: 0 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .page :is(button, a):focus-visible { outline: 3px solid #b2c0ff; }
+@media screen {
+  .page .intro h1, .page .previewSection h2, .page .signInCard h2 {
+    font-family: var(--np-app-font);
+    font-weight: 600;
+    line-height: 1.075;
+    text-wrap: balance;
+    letter-spacing: var(--np-app-tracking);
+  }
+  .page .intro h1 { font-size: var(--np-app-display); }
+  .page .intro h1 span { font-weight: inherit; }
+  .page .introDescription {
+    font-size: clamp(1.0625rem, 1rem + .35vw, 1.3125rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+    margin-block-start: 1rem;
+  }
+  .page .signInCard h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); }
+  .page .previewSection h2 { font-size: var(--np-app-section); margin-block: .75rem var(--np-app-space); }
+}
 @media (max-width: 1050px) {
   .page .header { gap: 1rem; }
-  .page .intro h1 { font-size: clamp(2.2rem, 5.6vw, 3.4rem); }
 }
 @media (max-width: 760px) {
   .page .brand { width: min(48vw, 11.75rem); }
@@ -366,7 +384,9 @@
                 color var(--np-motion-fast) ease, border-color var(--np-motion-fast) ease;
   }
   .page :is(.primaryAction, .methodAction, .createAction, .headerAction, .explore):not(:disabled):active { scale: var(--np-app-press); }
-  .page .previewGrid { animation: preview-enter var(--np-motion-standard) var(--np-motion-ease); }
+  .page .intro h1 { animation: preview-enter 480ms var(--np-motion-ease); }
+  .page .introDescription { animation: preview-enter 440ms 55ms var(--np-motion-ease) backwards; }
+  .page .previewGrid { animation: preview-enter 320ms var(--np-motion-ease); }
   @keyframes preview-enter {
     from { opacity: .7; translate: 0 .5rem; }
     to { opacity: 1; translate: none; }

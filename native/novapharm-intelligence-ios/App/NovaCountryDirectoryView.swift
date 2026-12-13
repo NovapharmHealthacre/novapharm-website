@@ -46,7 +46,7 @@ struct NovaCountryDirectoryView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 7) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text("COUNTRY RESEARCH DIRECTORY")
                         .font(.caption.weight(.semibold))
                     Text("101 national scopes. 77 have candidate source references; 24 need further publisher research.")
@@ -84,7 +84,7 @@ struct NovaCountryDirectoryView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(country.country)
-                                    .font(.body.weight(.semibold))
+                                    .font(.headline)
                                 Text("\(country.iso2) · \(country.candidateSourceCount) candidate reference(s)")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)

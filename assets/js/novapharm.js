@@ -225,6 +225,97 @@ reducedData.addEventListener?.("change", (event) => {
   }
 });
 
+
+// Keep navigation native. Only the two public stories opt into document
+// transitions, and a JS-free or unsupported browser still follows the link.
+if (document.querySelector("body[data-original-shared-chrome]")) {
+  const allowMotion = () => !motionPreference.matches && !reducedData.matches && !saveData;
+  const skipIfNeeded = (event) => {
+    if (!allowMotion()) event.viewTransition?.skipTransition();
+  };
+  window.addEventListener("pageswap", skipIfNeeded);
+  window.addEventListener("pagereveal", skipIfNeeded);
+
+  const rail = document.querySelector("#research .researchchapters10");
+  if (rail && typeof rail.scrollBy === "function" && window.CSS?.supports("scroll-snap-type: inline mandatory")) {
+    const chapters = [...rail.querySelectorAll(".researchchapter10")];
+    const controls = document.createElement("div");
+    controls.className = "chapter-controls";
+    const counter = document.createElement("output");
+    counter.setAttribute("aria-live", "polite");
+    counter.setAttribute("aria-atomic", "true");
+    controls.append(counter);
+    const control = label => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("aria-controls", "research-chapters");
+      controls.append(button);
+      return button;
+    };
+    const previous = control("Previous research chapter");
+    const next = control("Next research chapter");
+    // Compare visual centres so native scrolling, RTL and window resizing
+    // use the same coordinates. Never move focus when the user swipes.
+    const centre = node => {
+      const rect = node.getBoundingClientRect();
+      return (rect.left + rect.right) / 2;
+    };
+    const nearest = () => {
+      const mid = centre(rail);
+      const distances = chapters.map(node => Math.abs(centre(node) - mid));
+      return distances.indexOf(Math.min(...distances));
+    };
+    let current = -1;
+    const announce = () => {
+      const index = nearest();
+      if (index === current) return;
+      current = index;
+      counter.textContent = "Chapter " + (index + 1) + " of " + chapters.length;
+      previous.setAttribute("aria-disabled", String(index === 0));
+      next.setAttribute("aria-disabled", String(index === chapters.length - 1));
+    };
+    const move = (index, instant = false) => {
+      if (!chapters[index]) return;
+      rail.scrollBy({
+        left: centre(chapters[index]) - centre(rail),
+        behavior: !instant && allowMotion() ? "smooth" : "instant",
+      });
+    };
+    previous.addEventListener("click", () => move(nearest() - 1));
+    next.addEventListener("click", () => move(nearest() + 1));
+    rail.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target !== rail) return;
+      const sign = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
+      const destination = { ArrowRight: current + sign, ArrowLeft: current - sign, Home: 0, End: chapters.length - 1 };
+      if (!Object.hasOwn(destination, event.key)) return;
+      event.preventDefault();
+      move(destination[event.key]);
+    });
+    rail.addEventListener("focusin", event => {
+      const index = chapters.indexOf(event.target.closest(".researchchapter10"));
+      if (index >= 0 && index !== current) move(index, true);
+    });
+    let pending = false;
+    const refresh = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; announce(); });
+    };
+    if (chapters.length > 1) {
+      rail.id = "research-chapters";
+      rail.setAttribute("role", "region");
+      rail.setAttribute("aria-label", "Research chapters");
+      rail.tabIndex = 0;
+      rail.dataset.rail = "";
+      rail.after(controls);
+      rail.addEventListener("scroll", refresh, { passive: true });
+      window.addEventListener("resize", refresh, { passive: true });
+      announce();
+    }
+  }
+}
+
 const networkStory = document.querySelector("[data-network-story]");
 if (networkStory) {
   const steps = [...networkStory.querySelectorAll("[data-network-step]")];

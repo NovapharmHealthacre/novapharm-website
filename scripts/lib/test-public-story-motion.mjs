@@ -40,6 +40,13 @@ export async function testPublicStoryMotion(browser, origin, artifacts) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await page.locator('[data-consent-action="reject"]').first().click();
       await finishPreview(page, "np-horizon");
+      const scale = await page.locator(".hero10copy h1").evaluate(node => {
+        const style = getComputedStyle(node);
+        return [parseFloat(style.fontSize), parseFloat(style.lineHeight)];
+      });
+      const expected = width < 735 ? [32, 36] : [56, 60];
+      assert.ok(scale.every((value, n) => Math.abs(value - expected[n]) < .15), "Headline metrics: " + scale);
+      assert.ok(await page.evaluate(() => window.started.includes("np-type-in")));
       if (width <= 390) {
         const menu = page.locator("[data-nav-toggle]");
         await menu.click();
@@ -53,14 +60,36 @@ export async function testPublicStoryMotion(browser, origin, artifacts) {
         await category.focus();
         await page.keyboard.press("ArrowDown");
         assert.ok(await page.locator('[data-mega-panel="company"] a').first().evaluate(a => a === document.activeElement));
-        await finishPreview(page, "np-panel-in");
+        await finishPreview(page, "np-sheet-in");
+        await finishPreview(page, "np-link-in");
         await page.keyboard.press("Escape");
         assert.equal(await category.getAttribute("aria-expanded"), "false");
       }
       await page.locator("#research h2").first().evaluate(h => h.scrollIntoView({block:"center",behavior:"instant"}));
       await page.waitForFunction(() => window.started.includes("np-story-in"));
       await finishPreview(page, "np-story-in");
+      const rail = page.locator("#research-chapters");
+      const chapter = page.locator(".chapter-controls output");
+      const next = page.getByRole("button", { name: "Next research chapter" });
+      await rail.evaluate(node => node.scrollIntoView({block: "center", behavior: "instant"}));
+      assert.equal(await chapter.textContent(), "Chapter 1 of 3");
+      await next.click();
+      await page.waitForFunction(() => document.querySelector(".chapter-controls output")?.textContent === "Chapter 2 of 3");
+      await page.waitForFunction(() => {
+        const rail = document.querySelector("#research-chapters");
+        const panel = rail.children[1].getBoundingClientRect();
+        const frame = rail.getBoundingClientRect();
+        return Math.abs(panel.x + panel.width / 2 - frame.x - frame.width / 2) < 3;
+      });
+      const disclosure = rail.locator("article").nth(1).locator("details").first();
+      await disclosure.locator("summary").click();
+      assert.equal(await disclosure.evaluate(node => node.open), true);
+      await finishPreview(page, "np-panel-in");
       await page.emulateMedia({ reducedMotion: "reduce" });
+      await rail.focus();
+      await page.keyboard.press("Home");
+      await page.waitForFunction(() => document.querySelector(".chapter-controls output")?.textContent === "Chapter 1 of 3");
+      assert.equal(await page.getByRole("button", { name: "Previous research chapter" }).getAttribute("aria-disabled"), "true");
       await page.waitForFunction(() => !document.documentElement.dataset.motion);
       assert.equal(await page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior), "auto");
       assert.ok(await page.locator("[data-reveal]").evaluateAll(nodes =>

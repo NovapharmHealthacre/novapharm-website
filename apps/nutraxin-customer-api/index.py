@@ -112,9 +112,18 @@ body.account-authenticated .retail-shop{max-width:920px;margin:45px auto;padding
 .account-footer a{color:inherit;text-decoration:none;margin:0 12px}
 @media(max-width:900px){.account-navigation{gap:20px}.account-nav{height:69px;padding:0 22px}.account-wordmark{font-size:23px}.account-nav-actions{gap:14px}.account-hero{padding-top:55px}}
 @media(max-width:680px){.account-navigation{display:none}.account-nav-actions .account-pill{display:none}.account-nav{height:66px;gap:12px}.account-hero{min-height:calc(100svh - 66px);padding:36px 20px 175px}.account-hero h1{font-size:clamp(2rem,9vw,3.125rem);line-height:1.07;overflow-wrap:anywhere}.account-description{margin-bottom:24px}.account-inline{font-size:15px}#pending,#approved{margin:25px 16px}.account-earth{height:155px}}
+.account-hero h1{font:600 3.5rem/1.07143 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-optical-sizing:auto;text-wrap:balance}
+@media(max-width:1068px){.account-hero h1{font-size:3rem;line-height:1.08333}}
+@media(max-width:734px){.account-hero h1{font-size:2rem;line-height:1.125}}
 @keyframes account-settle{from{transform:translateY(.6rem)}to{transform:none}}
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  .account-hero h1,.account-description,.account-business-apply,.account-form{animation:account-settle 260ms cubic-bezier(.22,1,.36,1)}
+  .account-hero h1,.account-description,.account-business-apply,.account-form{animation:account-settle 420ms cubic-bezier(.22,1,.36,1) backwards}
+  .account-description{animation-delay:55ms}
+  .account-type-switch{position:relative;isolation:isolate}
+  .account-type-switch:has(button[aria-pressed="true"])::before{content:"";position:absolute;z-index:-1;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:999px;background:#111;transition:transform 310ms cubic-bezier(.22,1,.36,1)}
+  .account-type-switch:has(button[aria-pressed="true"]) button[aria-pressed="true"]{background:transparent}
+  .account-type-switch:has(button:nth-of-type(2)[aria-pressed="true"])::before{transform:translateX(100%)}
+  .account-type-switch:dir(rtl):has(button:nth-of-type(2)[aria-pressed="true"])::before{transform:translateX(-100%)}
   .account-type-switch button,.account-continue,.account-pill{transition:background-color 140ms ease,color 140ms ease,scale 140ms ease}
   .account-continue:active,.account-pill:active{scale:.975}
 }

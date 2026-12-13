@@ -133,7 +133,8 @@ body:has(.npr-main[data-novabeauty-product-detail]) .nx-store-topbar{display:non
 /* Keep complete pack photography and all product information legible. */
 @media screen {
   .npr-main[data-novabeauty-product-detail] .npr-detail-copy h1 {
-    font-size: clamp(1.875rem, 3.45vw, 3.25rem);
+    font-family: var(--np-face, system-ui, sans-serif);
+    font-size: var(--np-feature, 3rem);
     font-weight: 600;
     line-height: 1.09;
     text-wrap: balance;
@@ -155,6 +156,17 @@ body:has(.npr-main[data-novabeauty-product-detail]) .nx-store-topbar{display:non
     font-size: 1rem;
   }
   .npr-main[data-novabeauty-product-detail] .nbp-information-band { background: #f5f5f7; }
+  .npr-main[data-novabeauty-product-detail] .npr-categories[aria-label="Breadcrumb"] {
+    padding-block: 6px;
+    align-items: center;
+  }
+  .npr-main[data-novabeauty-product-detail] .npr-categories[aria-label="Breadcrumb"] a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not([data-save-data]) .npr-main .npr-detail-hero .npr-image-link img { animation: np-pack-in 600ms var(--np-settle); }

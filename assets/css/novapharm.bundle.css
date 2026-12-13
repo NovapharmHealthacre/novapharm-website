@@ -12424,20 +12424,6 @@ body .npd-header .npd-mega-column { min-width: 0; overflow-wrap: anywhere; }
     border: 0;
   }
   body header.npd-header .npd-global-nav.site-nav.open > a:last-child { flex: none; }
-  body header.npd-header .npd-menu.nav-toggle { gap: 10px; }
-  body header.npd-header .npd-menu.nav-toggle::after {
-    content: "";
-    width: 16px;
-    height: 5px;
-    border-block: 1.5px solid currentColor;
-  }
-  body header.npd-header .npd-menu.nav-toggle[aria-expanded=true]::after {
-    content: "×";
-    height: auto;
-    line-height: 1;
-    font-size: 22px;
-    border: 0;
-  }
 }
 /* A privacy choice occupies its own space in the flow, never a layer over a form. */
 body .cookie-banner:not([hidden]) {
@@ -12493,9 +12479,7 @@ body .cookie-dialog { border-radius: 22px; }
    account data, and every live chart and input. */
 body[data-page] main :is(.npd-hero, .np-about-intro, .npoc-hero, .np-contact-reference-hero,
   .nps-hero, .page-hero, .markets-hero, .npi-hero) h1 {
-  font-size: clamp(2.125rem, 4.5vw, 4rem);
   font-weight: 600;
-  line-height: 1.07;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -12567,6 +12551,128 @@ html[data-motion="ready"] [data-reveal="story"] { opacity: 1; transform: none; t
 @media (forced-colors: active) {
   body .cookie-banner .cookie-actions button.btn, body .npd-header .npd-menu { border: 1px solid ButtonText; }
   body .npd-header :is(a, button):focus-visible { outline: 2px solid Highlight; }
+}
+
+/* Public type uses the platform UI face at the user's own text scale.
+   Leading follows the display role, independently of the section width. */
+:root {
+  --np-face: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --np-feature: 3.5rem;
+  --np-feature-leading: 1.07143;
+  --np-deck: 1.75rem;
+  --np-deck-leading: 1.14286;
+  --np-promo: 2.5rem;
+  --np-promo-leading: 1.1;
+  --np-detail: 1.3125rem;
+  --np-header-space: 56px;
+  --np-row-space: 96px;
+}
+@media (max-width: 1068px) {
+  :root {
+    --np-feature: 3rem;
+    --np-feature-leading: 1.08333;
+    --np-deck: 1.5rem;
+    --np-deck-leading: 1.16667;
+    --np-promo: 2rem;
+    --np-promo-leading: 1.125;
+    --np-detail: 1.1875rem;
+    --np-header-space: 48px;
+    --np-row-space: 72px;
+  }
+}
+@media (max-width: 734px) {
+  :root {
+    --np-feature: 2rem;
+    --np-feature-leading: 1.125;
+    --np-deck: 1.1875rem;
+    --np-deck-leading: 1.21053;
+    --np-header-space: 40px;
+    --np-row-space: 56px;
+  }
+}
+body:is([data-page],[data-original-shared-chrome]) :where(main, header, footer, button, input, select) {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+}
+body[data-page] main :is(.npd-hero, .np-about-intro, .npoc-hero, .np-contact-reference-hero,
+  .nps-hero, .page-hero, .markets-hero, .npi-hero) h1 {
+  font-family: var(--np-face);
+  font-size: var(--np-feature);
+  line-height: var(--np-feature-leading);
+  letter-spacing: normal;
+}
+body[data-page] main :is(.npd-section, .ncap-model, .npi-section, .npoc-hope-focus) > h2 {
+  font: 600 var(--np-promo)/var(--np-promo-leading) var(--np-face);
+  letter-spacing: normal;
+}
+body[data-page] .npd-main .npd-hero-copy > .npd-lead {
+  max-inline-size: 38em;
+  font: 400 var(--np-detail)/1.38 var(--np-face);
+  margin-block-start: 12px;
+}
+body[data-page] main :is(.npd-hero-copy, .np-about-intro, .nps-hero-copy) > :is(.npd-actions, .np-about-actions) {
+  margin-block-start: 24px;
+  gap: 12px;
+}
+body[data-page] .nps-grid .nps-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+/* Let the two menu strokes meet before rotating into the close glyph. */
+@media (max-width: 1180px) {
+  body header.npd-header .npd-menu.nav-toggle {
+    position: relative;
+    padding-inline-end: 34px;
+  }
+  body header.npd-header .npd-menu.nav-toggle::before,
+  body header.npd-header .npd-menu.nav-toggle::after,
+  body header.npd-header .npd-menu.nav-toggle[aria-expanded=true]::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 8px;
+    top: calc(50% - 1px);
+    width: 17px;
+    height: 2px;
+    border: 0;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translateY(-3px);
+    pointer-events: none;
+  }
+  body header.npd-header .npd-menu.nav-toggle::after { transform: translateY(3px); }
+  body header.npd-header .npd-menu.nav-toggle[aria-expanded=true]::before { transform: rotate(45deg); }
+  body header.npd-header .npd-menu.nav-toggle[aria-expanded=true]::after { transform: rotate(-45deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-save-data]) .npd-menu.nav-toggle::before,
+  html:not([data-save-data]) .npd-menu.nav-toggle::after { transition: transform 280ms var(--np-settle); }
+  html:not([data-save-data]) body[data-page] main :is(.npd-hero-copy, .np-about-intro, .npoc-hero,
+    .np-contact-reference-hero, .nps-hero-copy, .page-hero, .markets-hero, .npi-hero) > h1 {
+    animation: np-type-in 560ms var(--np-settle);
+  }
+  html:not([data-save-data]) .npd-header .npd-mega.is-open .npd-mega-column > a {
+    animation: np-link-in 280ms var(--np-settle) backwards;
+    animation-delay: var(--np-lag, 35ms);
+  }
+  html:not([data-save-data]) .npd-header .npd-mega.is-open .npd-mega-column > a:nth-of-type(2) { animation-delay: 75ms; }
+  html:not([data-save-data]) .npd-header .npd-mega.is-open .npd-mega-column > a:nth-of-type(n+3) { animation-delay: 105ms; }
+  @media (max-width: 1180px) {
+    html:not([data-save-data]) .npd-header .site-nav.open {
+      animation: np-curtain 420ms cubic-bezier(.25,.7,.25,1);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-save-data]) :is(.nps-collection .nps-art, .npr-card-link .npr-pack-frame) img {
+      transition: scale 520ms var(--np-settle);
+    }
+    html:not([data-save-data]) :is(.nps-collection:hover .nps-art, .npr-card-link:hover .npr-pack-frame) img { scale: 1.035; }
+  }
+}
+@keyframes np-type-in { from { opacity: .15; translate: 0 16px; } }
+@keyframes np-curtain { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@media (forced-colors: active) {
+  .npd-menu.nav-toggle::before, .npd-menu.nav-toggle::after { background: ButtonText !important; }
 }
 
 /* Source: rtl-localization.css */

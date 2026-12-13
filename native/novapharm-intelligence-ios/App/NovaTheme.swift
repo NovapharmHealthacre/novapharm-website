@@ -36,13 +36,37 @@ struct NovaSelectionStyle: ButtonStyle {
         configuration.label
             .multilineTextAlignment(.leading)
             .foregroundStyle(NovaTheme.accent)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .background(NovaTheme.accent.opacity(configuration.isPressed ? 0.16 : 0.07),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .contentShape(Rectangle())
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : (configuration.isPressed
+                ? .easeOut(duration: 0.11)
+                : .smooth(duration: 0.28)), value: configuration.isPressed)
+    }
+}
+
+/// Keep selection changes local to the label. Filtering a list or editing
+/// a research note must never trigger a transition of the whole screen.
+private struct NovaLabelChange<Value: Equatable>: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let value: Value
+    let transition: ContentTransition
+
+    func body(content: Content) -> some View {
+        content
+            .contentTransition(reduceMotion ? .identity : transition)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: value)
+    }
+}
+
+extension View {
+    func novaLabelChange<Value: Equatable>(
+        _ value: Value, transition: ContentTransition = .interpolate
+    ) -> some View {
+        modifier(NovaLabelChange(value: value, transition: transition))
     }
 }

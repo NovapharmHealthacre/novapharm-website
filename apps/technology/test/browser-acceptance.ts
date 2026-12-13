@@ -204,10 +204,19 @@ async function verifyInteractions(page: Page, engine: string): Promise<void> {
   for (const [key, index] of [["End", last], ["ArrowDown", 0], ["ArrowUp", last], ["Home", 0]] as const) {
     await page.keyboard.press(key);
     const active = tabs.nth(index);
+    const direction = key === "ArrowUp" || key === "Home" ? "previous" : "next";
+    assert.equal(await page.locator(".capability-explorer").getAttribute("data-direction"), direction);
     assert.ok(await active.evaluate((tab) => tab === document.activeElement), `${engine}: ${key} did not move focus`);
     assert.equal(await active.getAttribute("aria-selected"), "true");
     assert.equal(await page.getByRole("tabpanel").getAttribute("id"), await active.getAttribute("aria-controls"));
   }
+  const panelAnimation = () => page.getByRole("tabpanel").evaluate((panel) => getComputedStyle(panel).animationName);
+  assert.equal(await panelAnimation(), "none", engine + ": reduced motion must keep the active panel still");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await panelAnimation(), "np-capability-enter", engine + ": the active panel should enter");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await panelAnimation(), "none", engine + ": turning off motion must stop the transition");
   await page.goto(`${baseUrl}/expertise/`, { waitUntil: "networkidle" });
   const menu = page.locator("button.menu-toggle");
   assert.equal(await menu.getAttribute("aria-label"), "Open navigation", `${engine}: mobile menu is not labelled`);

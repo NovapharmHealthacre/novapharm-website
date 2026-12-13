@@ -22,10 +22,10 @@ class NovaResearchActivity : Activity() {
             atlasOpen = true
             val atlas = NovaAtlasV3Screen.create(this, ::showHome)
             setContentView(atlas)
-            atlas.revealSelection()
+            atlas.revealDestination(returning = false)
         }
         setContentView(home)
-        if (returning) home.revealSelection()
+        if (returning) home.revealDestination(returning = true)
     }
 
     @Deprecated("Compatibility with the existing research preview activity")

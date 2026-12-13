@@ -9,7 +9,6 @@ import android.widget.LinearLayout
 import android.graphics.drawable.GradientDrawable
 import android.widget.ScrollView
 import android.widget.TextView
-import android.util.TypedValue
 
 /**
  * Gated research presentation candidate, not a launchable Android app.
@@ -65,7 +64,7 @@ object NovaSparseCircuitResearchScreen {
                     setColor(context.getColor(R.color.nova_research_group))
                     cornerRadius = dp(22).toFloat()
                 }
-                setPadding(dp(18), dp(18), dp(18), dp(6))
+                setPadding(dp(16), dp(16), dp(16), dp(4))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { topMargin = dp(12) }
@@ -76,18 +75,12 @@ object NovaSparseCircuitResearchScreen {
             val text = TextView(context).apply {
                 this.text = value
                 setTextColor(if (secondary) secondaryInk else primaryInk)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
-                setPadding(0, 0, 0, (12 * resources.displayMetrics.density).toInt())
-                if (heading) {
-                    setTypeface(typeface, android.graphics.Typeface.BOLD)
-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
-                        setAccessibilityHeading(true)
-                    }
-                }
+                researchType(size, heading)
+                setPadding(0, 0, 0, dp(12))
             }
             group.addView(text)
         }
-        line("NovaPharm Intelligence", 32f, true)
+        line("NovaPharm Intelligence", 34f, true)
         line("Offline research preview", 16f, secondary = true)
         if (onOpenAtlas != null) {
             column.addView(Button(context).apply {

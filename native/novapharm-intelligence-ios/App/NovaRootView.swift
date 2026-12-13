@@ -22,7 +22,8 @@ struct NovaRootView: View {
 extension View {
     func novaCatalogue() -> some View {
         listStyle(.insetGrouped)
-            .listSectionSpacing(20)
+            .listSectionSpacing(24)
+            .environment(\.defaultMinListRowHeight, 48)
             .scrollContentBackground(.hidden)
             .background(NovaTheme.background)
     }
@@ -32,7 +33,7 @@ private struct PreviewNotice: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("Private preview", systemImage: "lock")
-                .font(.subheadline.weight(.semibold))
+                .font(.headline)
                 .foregroundStyle(NovaTheme.accent)
             Text("No mobile sign-in, live medicine data, customer records, payments or warehouse operations are enabled.")
                 .font(.subheadline)
@@ -148,9 +149,10 @@ private struct WorkspaceListView: View {
                         NavigationLink {
                             ModuleDetailView(module: module)
                         } label: {
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(module.title).font(.body.weight(.semibold))
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(module.title).font(.headline)
                                 Text(module.summary).font(.subheadline).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 Text(module.availability.rawValue)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
@@ -212,6 +214,7 @@ private struct ModuleDetailView: View {
                 } label: {
                     Label(existingBookmark == nil ? "Save module shortcut" : "Remove saved shortcut",
                           systemImage: existingBookmark == nil ? "bookmark" : "bookmark.fill")
+                        .novaLabelChange(existingBookmark != nil, transition: .symbolEffect(.replace))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(NovaSelectionStyle())

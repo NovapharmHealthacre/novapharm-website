@@ -103,20 +103,23 @@ struct AtlasV3View: View {
             if let catalog, let country = catalog.countries.first(where: { $0.id == countryID }),
                catalog.layers.indices.contains(layerIndex) {
                 let layer = catalog.layers[layerIndex]
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 16) {
                     Text("ATLAS / GLOBAL HEALTHCARE INTELLIGENCE").font(.caption.weight(.semibold)).foregroundStyle(accent)
-                    Text("The world, in perspective.").font(.largeTitle.weight(.semibold))
+                    Text("The world, in perspective.").font(.largeTitle.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                     Text("MAPS EDITION · Evidence-only research. No verified global market metrics or live pharmaceutical feeds.").font(.subheadline).foregroundStyle(.secondary)
                     Button { showCountries = true } label: {
                         VStack(alignment: .leading) {
                             Text("Country or territory · \(catalog.countries.count)").font(.caption).foregroundStyle(.secondary)
-                            Text(country.name).font(.title3.weight(.medium))
+                            Text(country.name).font(.title3.weight(.semibold))
+                                .novaLabelChange(country.id)
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }.buttonStyle(NovaSelectionStyle())
                     Button { showTherapies = true } label: {
                         VStack(alignment: .leading) {
                             Text("Therapeutic area · \(catalog.therapies.count)").font(.caption).foregroundStyle(.secondary)
-                            Text(therapy)
+                            Text(therapy).font(.headline).novaLabelChange(therapy)
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }.buttonStyle(NovaSelectionStyle())
                     Picker("Intelligence layer", selection: $layerIndex) {
@@ -159,7 +162,9 @@ struct AtlasV3View: View {
                     Divider()
                     Label(layer.name.uppercased(), systemImage: layer.symbol).font(.caption.weight(.semibold)).symbolRenderingMode(.monochrome).foregroundStyle(accent)
                     Text(layer.heading).font(.title2.weight(.semibold))
-                    Text(layer.question)
+                        .accessibilityAddTraits(.isHeader)
+                        .novaLabelChange(layerIndex)
+                    Text(layer.question).novaLabelChange(layerIndex)
                     Text("\(layer.metric): Not available").font(.headline)
                     Text("Accepted comparable observations are required before displaying a score or forecast.").foregroundStyle(.secondary)
                     ForEach(layer.drivers, id: \.self) { driver in
@@ -174,13 +179,18 @@ struct AtlasV3View: View {
                     ForEach(layer.drivers, id: \.self) { driver in
                         Button {
                             if reviewed.contains(driver) { reviewed.remove(driver) } else { reviewed.insert(driver) }
-                        } label: { Label(driver, systemImage: reviewed.contains(driver) ? "checkmark.circle.fill" : "circle") }
+                        } label: {
+                            Label(driver, systemImage: reviewed.contains(driver) ? "checkmark.circle.fill" : "circle")
+                                .novaLabelChange(reviewed.contains(driver), transition: .symbolEffect(.replace))
+                        }
                             .buttonStyle(NovaSelectionStyle())
                             .accessibilityAddTraits(reviewed.contains(driver) ? .isSelected : [])
                     }
                     ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
                         .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: reviewed.count)
                     Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                        .monospacedDigit()
+                        .novaLabelChange(reviewed.count, transition: .numericText())
                     Text("03 / Decide · Evidence not admitted").font(.headline)
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)

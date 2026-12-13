@@ -22,3 +22,14 @@ test("navigation, not searching or typing, resets the destination scroll positio
   assert.match(app, /<ScrollView key=\{destination\}/);
   assert.doesNotMatch(pane, /opacity|pointerEvents|setTimeout|setInterval/);
 });
+
+test("four peer tabs share a vertical settle and detail travel follows reading direction", () => {
+  const roots = pane.match(/const tabRoots = new Set\((\[.*?\])\)/)?.[1];
+  assert.ok(roots);
+  const tabs = app.match(/const tabs: ReadonlyArray<[\s\S]*?\];/)?.[0] ?? "";
+  assert.deepEqual(JSON.parse(roots), [...tabs.matchAll(/screen: "([^"]+)"/g)].map(match => match[1]));
+  assert.match(pane, /const peer = returning && tabRoots\.has\(from\)/);
+  assert.match(pane, /I18nManager\.isRTL \? -1 : 1/);
+  assert.match(pane, /offset\.setValue\(0\);\s*horizontal\.setValue\(0\)/);
+  assert.match(pane, /translateX: horizontal.+translateY: offset/);
+});

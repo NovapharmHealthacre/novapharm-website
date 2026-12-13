@@ -60,13 +60,9 @@ object NovaAtlasV3Screen {
         scroll.addView(column)
         fun text(value: String, size: Float = 16f): TextView = TextView(context).apply {
             this.text = value
-            textSize = size
+            researchType(size, heading = size >= 17f)
             setTextColor(context.getColor(if (size < 16f) R.color.nova_research_secondary else R.color.nova_research_primary))
-            setPadding(0, dp(6), 0, dp(10))
-            if (size >= 17f) {
-                setTypeface(typeface, android.graphics.Typeface.BOLD)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) setAccessibilityHeading(true)
-            }
+            setPadding(0, dp(if (size >= 22f) 12 else 4), 0, dp(12))
             column.addView(this)
         }
         fun button(label: String, action: () -> Unit) = Button(context).apply {
@@ -77,7 +73,7 @@ object NovaAtlasV3Screen {
         }
         button("Back to Intelligence", onBack)
         text("ATLAS / GLOBAL HEALTHCARE INTELLIGENCE", 13f)
-        text("The world, in perspective.", 28f)
+        text("The world, in perspective.", 34f)
         text("MAPS EDITION · Evidence-only research · no verified global market metrics or live pharmaceutical feeds.")
         val catalog = try { JSONObject(read(context, "atlas-v3-catalog.json")) } catch (_: Exception) {
             text("Atlas catalogue unavailable."); return scroll
@@ -147,7 +143,7 @@ object NovaAtlasV3Screen {
         val brief = text("", 18f)
         val evidence = text("")
         text("PANDORA / DECISION WORKSPACE", 13f)
-        text("From insight to conviction.", 23f)
+        text("From insight to conviction.", 24f)
         text("01 / Frame", 17f)
         val hypothesis = EditText(context).apply { hint = "Working hypothesis"; contentDescription = hint }
         column.addView(hypothesis)
