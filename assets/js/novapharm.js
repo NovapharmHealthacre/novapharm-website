@@ -236,6 +236,19 @@ if (document.querySelector("body[data-original-shared-chrome]")) {
   window.addEventListener("pageswap", skipIfNeeded);
   window.addEventListener("pagereveal", skipIfNeeded);
 
+  // Arrow keys scroll the focused comparison, leaving its cells and any
+  // nested controls to their native keyboard behaviours.
+  for (const region of document.querySelectorAll(".tablewrap12[data-research-table-scroll]")) {
+    region.addEventListener("keydown", event => {
+      if (event.target !== region || event.defaultPrevented || event.altKey || event.ctrlKey ||
+          event.metaKey || event.shiftKey || region.scrollWidth <= region.clientWidth) return;
+      const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      region.scrollBy({ left: direction * 48, behavior: "instant" });
+    });
+  }
+
   const rail = document.querySelector("#research .researchchapters10");
   if (rail && typeof rail.scrollBy === "function" && window.CSS?.supports("scroll-snap-type: inline mandatory")) {
     const chapters = [...rail.querySelectorAll(".researchchapter10")];
@@ -337,6 +350,63 @@ if (networkStory) {
     }, { rootMargin: "-35% 0px -45%", threshold: [0.1, 0.35, 0.65] });
     steps.forEach((step) => stepObserver.observe(step));
   }
+}
+
+// Improve a normal link to the approved, full-size image. Modified clicks,
+// downloads and older browsers keep the original navigation path.
+for (const photoLink of document.querySelectorAll(
+  "main[data-novabeauty-product-detail] :is(.npr-detail-hero .npr-image-link, .npd-product-visual .nbp-zoom)"
+)) {
+  if (typeof window.HTMLDialogElement?.prototype.showModal !== "function") continue;
+  const source = new URL(photoLink.href);
+  if (source.origin !== window.location.origin || !source.pathname.startsWith("/assets/media/products/")) continue;
+  photoLink.setAttribute("aria-haspopup", "dialog");
+  photoLink.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey || photoLink.hasAttribute("download")) return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "np-pack-dialog";
+    const toolbar = document.createElement("div");
+    toolbar.className = "np-pack-toolbar";
+    const title = document.createElement("span");
+    title.className = "np-pack-title";
+    title.id = "np-pack-title";
+    title.textContent = photoLink.closest("main").querySelector("h1")?.textContent?.trim() || "Product photograph";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const original = document.createElement("a");
+    original.className = "np-pack-original";
+    original.href = source.href;
+    original.textContent = "Original image";
+    const close = document.createElement("button");
+    close.className = "np-pack-close";
+    close.type = "button";
+    close.autofocus = true;
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close product photograph");
+    const image = document.createElement("img");
+    image.alt = photoLink.querySelector("img")?.alt || title.textContent;
+    image.src = source.href;
+    toolbar.append(title, original, close);
+    dialog.append(toolbar, image);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      if (e.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      photoLink.focus({ preventScroll: true });
+    }, { once: true });
+    document.body.append(dialog);
+    try {
+      dialog.showModal();
+      event.preventDefault();
+      close.focus({ preventScroll: true });
+    } catch {
+      dialog.remove();
+    }
+  });
 }
 
 document.querySelectorAll("[data-year]").forEach((node) => {

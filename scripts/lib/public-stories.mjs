@@ -18,6 +18,15 @@ export function composePublicStory(html, id) {
   // Apply the same rule here so rebuilding cannot surface historical offers.
   html = stripWithdrawnPublicLinks(html);
   if (id === "intelligence-v13") {
+    // Label only the two wide tables, including in the script-free rendition.
+    for (const [kind, label] of [["data12", "Evidence comparison table"], ["data12 planmatrix12", "Research plans comparison table"]]) {
+      if (html.includes('aria-label="' + label + '"')) continue;
+      const table = '<table class="' + kind + '">';
+      const wrapper = '<div class="tablewrap12">' + table;
+      assert.equal(html.split(wrapper).length, 2, "Expected one " + label);
+      const opening = '<div class="tablewrap12" tabindex="0" role="region" data-research-table-scroll aria-label="' + label + '">';
+      html = html.replace(wrapper, opening + table);
+    }
     html = replaceOnce(html, /<main lang="en-GB"/g, '<main id="main" tabindex="-1" lang="en-GB"');
     html = replaceOnce(html, /<div aria-label="Interactive intelligence concept" class="terminal">/g,
       '<div id="terminal" aria-label="Interactive intelligence concept" class="terminal">');

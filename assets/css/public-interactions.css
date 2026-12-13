@@ -300,3 +300,35 @@ body[data-page] .nps-grid .nps-link {
 @media (forced-colors: active) {
   .npd-menu.nav-toggle::before, .npd-menu.nav-toggle::after { background: ButtonText !important; }
 }
+
+/* Prominent links and controls get their own touch area. Prose links
+   remain inline, including wrapped legal and privacy notices. */
+@media screen {
+  body[data-page] main :is(.ndist-text-link,.ndist-provider-source,.markets-detail-link,
+    .nps-service-line > a,.nx-local-title,.esco-localbar-brand,.np-privacy-topic-links > a,
+    .npi-journey-see,.npi-trust-foot > a,.npoc-status a[href="#oncology-faqs"],
+    .npd-publisher-action a,.nbp-card-bottom > a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    gap: 4px;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  body[data-page] main :is(.mp-source-index > summary,.markets-photo-credits summary) {
+    min-block-size: 44px;
+    padding-block: 12px;
+    cursor: pointer;
+  }
+  body[data-page] main :is(.npi-dash-compare-options input[data-npi-series],
+      .nx-store-consumer-terms input[data-nx-consumer-terms]) {
+    min-width: 24px;
+    min-height: 24px;
+    inline-size: 24px;
+    block-size: 24px;
+    flex: none;
+  }
+  body[data-page] main :is(.npi-dash-compare-options label,.nx-store-consumer-terms) { min-block-size: 44px; }
+  body[data-page] .npi-workspace-live-experience .searchbox { height: auto; min-height: 44px; }
+  body[data-page] #npi-exp-search { min-height: 44px; font-size: 1rem; }
+}

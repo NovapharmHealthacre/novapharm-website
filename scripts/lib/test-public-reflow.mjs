@@ -52,6 +52,35 @@ export async function testPublicReflow(browser, origin, artifacts) {
         assert.ok(product, "Expected a detail page linked by the catalogue");
         routes.push(product);
       }
+      if (/^\/products\/health-and-wellbeing\/\d+\/$/.test(path)) {
+        const link = page.locator(".npr-detail-hero .npr-image-link").first();
+        if (await link.count()) {
+          const original = await link.getAttribute("href");
+          const modal = page.locator(".np-pack-dialog[open]");
+          const button = modal.getByRole("button", { name: "Close product photograph" });
+          await link.focus();
+          await page.keyboard.press("Enter");
+          await modal.waitFor();
+          assert.equal(await modal.locator("a").getAttribute("href"), original);
+          assert.ok(await button.evaluate(node => node === document.activeElement));
+          assert.equal(await modal.evaluate(node => getComputedStyle(node).animationName), "none");
+          assert.ok(await modal.locator("img").evaluate(async img => {
+            await img.decode();
+            return img.naturalWidth > 0 && img.getBoundingClientRect().width <= innerWidth;
+          }));
+          await page.screenshot({ path: join(artifacts, engine + "-pack-view.png") });
+          await page.keyboard.press("Escape");
+          await page.waitForFunction(() => !document.querySelector(".np-pack-dialog"));
+          assert.ok(await link.evaluate(node => node === document.activeElement));
+          await page.emulateMedia({ reducedMotion: "no-preference" });
+          await link.click();
+          await modal.waitFor();
+          assert.equal(await modal.evaluate(node => getComputedStyle(node).animationName), "np-pack-present");
+          await button.click();
+          await page.waitForFunction(() => !document.querySelector(".np-pack-dialog"));
+          await page.emulateMedia({ reducedMotion: "reduce" });
+        }
+      }
       for (const width of [390, 320, 375, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: width > 800 ? 900 : 844 });
         const metrics = await page.evaluate(async () => {

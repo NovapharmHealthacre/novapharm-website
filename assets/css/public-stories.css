@@ -417,3 +417,17 @@ body[data-original-shared-chrome] {
   ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; }
   ::view-transition-old(*) { opacity: 0; }
 }
+
+/* Make the scrollable comparison areas and their smaller labels easier to read. */
+[data-original-shared-chrome] :is(.small12, .foot12, #saveinfo12, #intelligence > .notice,
+  .record13 > span, .data12 thead th, .planmatrix12 thead th) { color: #45566b; }
+[data-original-shared-chrome] :is(.tablewrap12,.surface12) .data12 th { font-size: .8125rem; font-weight: 600; }
+[data-original-shared-chrome] .tablewrap12[tabindex] {
+  overscroll-behavior-inline: contain;
+  border-radius: 12px;
+  scrollbar-color: #777781 #eeeef1;
+}
+[data-original-shared-chrome] .tablewrap12[tabindex]:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
+@media (forced-colors: active) {
+  [data-original-shared-chrome] .tablewrap12[tabindex]:focus-visible { outline-color: Highlight; }
+}

@@ -2,6 +2,7 @@
 // evidence remain authoritative; this module cannot admit an offer or set stock.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import sharp from "sharp";
 import {readFileSync,writeFileSync,existsSync} from "node:fs";
 const read=p=>readFileSync(p,"utf8");
 const json=p=>JSON.parse(read(p));
@@ -20,9 +21,26 @@ const cpHref=p=>"/products/health-and-wellbeing/"+p.ean+"/";
 const ready=p=>retail.delivery_verified===true&&retail.checkout_enabled===true&&retail.payment_collection_enabled===true&&p?.ordering_enabled===true&&p?.available_to_sell===true;
 const price=p=>ready(p)?'<span>£'+(p.retail_price_pence/100).toFixed(2)+'</span>':'<span>View availability</span>';
 const packshot=p=>"/assets/media/products/nutraxin/"+p.imageBase+"-480.webp";
-function card({url,image,name,brand,pack,priceMarkup=""}){
+// Use real encoded widths. A suffix on the approved artwork is not a
+// guarantee of pixel dimensions. Read each reused asset only once.
+const responsivePhotos = new Map();
+async function packSources(image) {
+  if (responsivePhotos.has(image)) return responsivePhotos.get(image);
+  const large = image.replace("-480.webp", "-800.webp");
+  const candidates = await Promise.all([image, large].map(async src => {
+    const {width} = await sharp(src.slice(1)).metadata();
+    assert(Number.isInteger(width) && width > 0, "Missing pack width: " + src);
+    return { src, width };
+  }));
+  const srcset = candidates.filter((item, index) => index === 0 || item.width > candidates[0].width)
+    .map(({src, width}) => src + " " + width + "w").join(", ");
+  responsivePhotos.set(image, srcset);
+  return srcset;
+}
+function card({url,image,name,brand,pack,priceMarkup="",srcset=""}){
+  const candidates=srcset ? ' srcset="'+esc(srcset)+'" sizes="(max-width: 700px) 43vw, (max-width: 1199px) 29vw, 334px"' : "";
   // Every image is the original source reference, never a generated product.
-  const media=image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" width="480" height="480" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'<span class="nbp-image-identity">'+esc(brand)+'</span>';
+  const media=image?'<img src="'+esc(image)+'"'+candidates+' alt="'+esc(name)+'" width="480" height="480" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'<span class="nbp-image-identity">'+esc(brand)+'</span>';
   return '<article class="nbp-card"><a class="nbp-card-photo" href="'+esc(url)+'">'+media+'</a><p class="nbp-card-brand">'+esc(brand)+'</p><h3><a href="'+esc(url)+'">'+esc(name)+'</a></h3><p class="nbp-card-pack">'+esc(pack)+'</p><div class="nbp-card-bottom">'+priceMarkup+'<a href="'+esc(url)+'">Discover <span aria-hidden="true">↗</span></a></div></article>';
 }
 function sectionCards(title,items){
@@ -58,10 +76,11 @@ for(const p of reg){
   assert(old,"Related product section missing: "+p.slug);
   const peers=reg.filter(q=>q.range===p.range&&q.sku!==p.sku).slice(0,3);
   assert(peers.length>0);
-  const cards=peers.map(q=>{
+  const cards=[];
+  for (const q of peers) {
     const image=packshot(q);assert(existsSync(image.slice(1)),"Related packshot missing: "+q.slug);
-    return card({url:href(q),image,name:q.name,brand:"Nutraxin",pack:q.packSize,priceMarkup:price(retail.products.find(x=>x.sku===q.sku))});
-  });
+    cards.push(card({url:href(q),image,srcset:await packSources(image),name:q.name,brand:"Nutraxin",pack:q.packSize,priceMarkup:price(retail.products.find(x=>x.sku===q.sku))}));
+  }
   const related='<section class="npd-section npd-nutraxin-related" data-nutraxin-related="true" aria-label="Related Nutraxin products"><div class="container">'+sectionCards("Explore the "+p.range+" range.",cards)+'</div></section>';
   html=html.replace(old,()=>related);
   const getSection=re=>html.match(re)?.[0];

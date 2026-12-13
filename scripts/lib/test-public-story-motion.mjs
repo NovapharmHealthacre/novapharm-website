@@ -102,6 +102,18 @@ export async function testPublicStoryMotion(browser, origin, artifacts) {
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => document.activeElement?.id === "main");
       assert.equal(await page.locator(".techhero img").evaluate(img => getComputedStyle(img).animationName), "none");
+      for (const name of ["Evidence comparison table", "Research plans comparison table"]) {
+        const region = page.getByRole("region", { name, exact: true });
+        assert.equal(await region.count(), 1);
+        await region.focus();
+        assert.ok(await region.evaluate(node => document.activeElement === node));
+        if (await region.evaluate(node => node.scrollWidth > node.clientWidth + 1)) {
+          await region.evaluate(node => { node.scrollLeft = 0; });
+          await page.keyboard.press("ArrowRight");
+          await page.waitForFunction(label => [...document.querySelectorAll(".tablewrap12")].some(
+            node => node.getAttribute("aria-label") === label && node.scrollLeft > 0), name);
+        }
+      }
       assert.deepEqual(errors, []);
     } finally {
       const video = page.video();
