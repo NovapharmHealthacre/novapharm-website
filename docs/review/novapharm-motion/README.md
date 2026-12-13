@@ -2,7 +2,11 @@
 
 [Website and apps · #1676](https://github.com/NovapharmHealthacre/novapharm-website/pull/1676)  ·  [Innovation Technology · #9](https://github.com/NovapharmHealthacre/novapharm-innovation-technology/pull/9)  ·  [Public route audit](routes.csv)
 
-Review renders from 12 December 2026. These show the proposed pages before the final stylesheet ordering and link fixes. This separate review branch keeps the captures out of the production bundle.
+**Watch the navigation**  ·  [Mobile recording](navigation-390.webm)  ·  [Desktop recording](navigation-1440.webm)
+
+The [GitHub browser run](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49102136838) recorded these two short WebM clips on 13 December 2026 against the assembled release preview for commit `1278b5e`. Both show the homepage and navigation in Chromium. The clips switch to reduced motion before loading Technology. GitHub may offer a raw download for WebM playback.
+
+The static screenshots below are from the 12 December review before the final stylesheet ordering and link fixes. This separate branch keeps the captures out of the production bundle.
 
 ![Desktop preview of the NovaPharm Healthcare homepage with a sunrise over Earth](1440-home.jpg)
 
@@ -39,6 +43,6 @@ The opening image settles once. The menu reveals links in sequence. Story sectio
 ### What was checked
 
 - The [route audit](routes.csv) records the 453 public HTML addresses found in the sitemap and through links on the main domain on 12 December. Each returned HTTP 200. HTTP success does not establish every interaction works.
-- The [layout results](layout.csv) cover 28 representative paths, seven viewport widths and two engines. No geometry issue was recorded. One WebKit product page attempted a retail offers request blocked by the offline test. The new GitHub run uses an empty synthetic offer list.
+- The [layout results](layout.csv) cover 28 representative paths, seven viewport widths and two engines. No geometry issue was recorded. One WebKit product page attempted a retail offers request blocked by the offline test. The 13 December GitHub rerun used an empty synthetic offer list. All 392 checks passed. See [Chromium results](chromium-reflow.json) and [WebKit results](webkit-reflow.json).
 - The NIT checks covered its 12 sitemap pages at five widths in both engines. The mobile Chromium accessibility scan found no violations under the selected rules.
 - No private records, signed-in screens or live transactions are included. See the pull requests for app builds, coverage limits and the current checks.
