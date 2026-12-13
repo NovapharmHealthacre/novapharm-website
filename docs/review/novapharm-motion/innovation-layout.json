@@ -1,0 +1,962 @@
+[
+  {
+    "name": "chromium",
+    "route": "/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/expertise/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/expertise/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/expertise/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/expertise/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/expertise/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/sectors/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/sectors/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/sectors/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/sectors/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/sectors/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/approach/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/approach/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/approach/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/approach/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/approach/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/about/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/about/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/about/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/about/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/about/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/contact/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/contact/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/contact/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/contact/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/contact/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/privacy/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/privacy/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/privacy/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/privacy/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/privacy/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/terms/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/terms/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/terms/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/terms/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/terms/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/approval-is-not-access/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/approval-is-not-access/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/approval-is-not-access/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/approval-is-not-access/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/approval-is-not-access/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "chromium",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/expertise/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/expertise/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/expertise/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/expertise/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/expertise/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/sectors/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/sectors/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/sectors/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/sectors/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/sectors/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/approach/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/approach/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/approach/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/approach/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/approach/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/about/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/about/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/about/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/about/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/about/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/contact/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/contact/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/contact/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/contact/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/contact/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/privacy/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/privacy/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/privacy/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/privacy/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/privacy/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/terms/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/terms/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/terms/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/terms/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/terms/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/approval-is-not-access/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/approval-is-not-access/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/approval-is-not-access/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/approval-is-not-access/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/approval-is-not-access/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/portfolio-resilience-before-sourcing/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 320,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 30
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 390,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 32
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 768,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 44
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 1024,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  },
+  {
+    "name": "webkit",
+    "route": "/insights/technology-transfer-is-governance/",
+    "width": 1440,
+    "overflow": 0,
+    "headingVisible": true,
+    "size": 56
+  }
+]
