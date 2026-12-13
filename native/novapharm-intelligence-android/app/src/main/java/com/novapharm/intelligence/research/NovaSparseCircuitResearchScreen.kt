@@ -2,6 +2,7 @@ package com.novapharm.intelligence.research
 
 import android.content.Context
 import android.os.Build
+import android.util.TypedValue
 import android.view.WindowInsets
 import android.view.View
 import android.widget.Button
@@ -116,5 +117,23 @@ object NovaSparseCircuitResearchScreen {
         line("No quantum processor, cloud job, drug prediction, customer dataset or paid computing is enabled.", 14f, secondary = true)
         scroll.addView(column)
         return scroll
+    }
+}
+
+/** Use the platform font and SP scaling, with tighter display lines and
+ * a little more leading for multi-line supporting copy. */
+internal fun TextView.researchType(size: Float, heading: Boolean = false) {
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+    letterSpacing = when {
+        size >= 28f -> -0.02f
+        size >= 22f -> -0.012f
+        else -> 0f
+    }
+    setLineSpacing(0f, if (heading) 1.02f else 1.12f)
+    if (heading) {
+        setTypeface(typeface, android.graphics.Typeface.BOLD)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            setAccessibilityHeading(true)
+        }
     }
 }

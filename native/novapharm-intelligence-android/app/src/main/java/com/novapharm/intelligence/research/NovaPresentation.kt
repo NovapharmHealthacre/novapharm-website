@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.view.animation.PathInterpolator
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.TextView
 import kotlin.math.roundToInt
 
 internal fun View.dp(value: Int) = (resources.displayMetrics.density * value).roundToInt()
@@ -20,24 +19,6 @@ internal fun LinearLayout.padResearchColumn() {
     val inset = dp(20)
     val side = maxOf(inset, dp((resources.configuration.screenWidthDp - 720) / 2))
     setPadding(side, inset, side, inset)
-}
-
-/** Use the platform font and SP scaling, with tighter display lines and
- * a little more leading for multi-line supporting copy. */
-internal fun TextView.researchType(sizeSp: Float, heading: Boolean = false) {
-    textSize = sizeSp
-    letterSpacing = when {
-        sizeSp >= 28f -> -0.02f
-        sizeSp >= 22f -> -0.012f
-        else -> 0f
-    }
-    setLineSpacing(0f, if (heading) 1.02f else 1.12f)
-    if (heading) {
-        setTypeface(typeface, android.graphics.Typeface.BOLD)
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
-            setAccessibilityHeading(true)
-        }
-    }
 }
 
 /** Rounded native touch targets retain ripple, keyboard focus and selected state. */
