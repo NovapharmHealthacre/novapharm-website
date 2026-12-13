@@ -162,6 +162,35 @@ struct AtlasV3View: View {
                         Label(driver + " · evidence required", systemImage: "circle")
                     }
                     Divider()
+                    Text("Analytical readiness").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    Text("Requirements for \(layer.metric); this offline view cannot certify any stage.").font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 0) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Source & rights").font(.subheadline.weight(.semibold))
+                            Text("Exact publisher, version and permitted purpose").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Comparable observations").font(.subheadline.weight(.semibold))
+                            Text("Canonical identity, geography, period and unit").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Reproducible measure").font(.subheadline.weight(.semibold))
+                            Text("Approved calculation, denominator and provenance").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Forecast validation").font(.subheadline.weight(.semibold))
+                            Text("Accepted time series, backtest and uncertainty").font(.caption).foregroundStyle(.secondary)
+                            Text("Not verified").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
+                        
+                    }.padding(.horizontal, 12).background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                    Divider()
                     Text("PANDORA / DECISION WORKSPACE").font(.caption).foregroundStyle(accent)
                     Text("From insight to conviction.").font(.title2.weight(.semibold))
                     Text("01 / Frame").font(.headline)
@@ -174,8 +203,15 @@ struct AtlasV3View: View {
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(reviewed.contains(driver) ? .isSelected : [])
                     }
-                    ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
-                    Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Research review progress").font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                        Text("\(reviewed.count) / \(layer.drivers.count)").font(.title2.weight(.semibold)).monospacedDigit()
+                        ProgressView(value: Double(reviewed.count), total: Double(max(1, layer.drivers.count)))
+                            .accessibilityLabel("Local research review progress")
+                        Text("\(reviewed.count) / \(layer.drivers.count) self-reviewed topics · not verified evidence").font(.caption)
+                        Text("\(layer.drivers.filter { !reviewed.contains($0) }.count) not yet self-reviewed. All \(layer.drivers.count) topics still require accepted evidence.").font(.caption).foregroundStyle(.secondary)
+                    }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
                     Text("03 / Decide · Evidence not admitted").font(.headline)
                     TextField("Next action", text: $nextAction, axis: .vertical).textFieldStyle(.roundedBorder)
                     Text("Local in-memory research notes only. Not a recommendation or saved dossier.").font(.caption).foregroundStyle(.secondary)
@@ -297,6 +333,16 @@ private struct AtlasAppleImagerySheet: View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 12) {
                 if active {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("ATLAS / REFERENCE GEOGRAPHY")
+                            .font(.caption2.weight(.semibold)).tracking(1.1)
+                            .foregroundStyle(.secondary)
+                        Text(name).font(.title2.weight(.semibold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text(isImagery ? "Apple Maps · Satellite imagery" : "Apple Maps · Road map")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Group {
                         if isImagery {
                             mapSurface.mapStyle(.imagery(elevation: .realistic))
@@ -313,6 +359,7 @@ private struct AtlasAppleImagerySheet: View {
                             Button("Local terrain") { focus(distance: 2_000, pitch: 50) }
                             Button(isImagery ? "Road map" : "Satellite") { isImagery.toggle() }
                         }.buttonStyle(.bordered)
+                            .controlSize(.large)
                     }
                     Text("Apple Maps imagery and terrain availability vary by location. The marker is a public country reference coordinate, not a verified facility or analytical value.")
                         .font(.footnote).foregroundStyle(.secondary)

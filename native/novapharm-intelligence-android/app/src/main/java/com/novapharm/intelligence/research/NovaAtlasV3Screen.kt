@@ -135,13 +135,30 @@ object NovaAtlasV3Screen {
         text("Natural Earth · equal-sized scope markers identify selection, not observed values or measured intensity.", 13f)
         val brief = text("", 18f)
         val evidence = text("")
+        text("Analytical readiness", 20f).apply {
+            if (android.os.Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true
+        }
+        val analyticalRequirement = text("", 13f)
+        text("Source & rights", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Exact publisher, version and permitted purpose · Not verified", 13f)
+        text("Comparable observations", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Canonical identity, geography, period and unit · Not verified", 13f)
+        text("Reproducible measure", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Approved calculation, denominator and provenance · Not verified", 13f)
+        text("Forecast validation", 16f).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
+        text("Accepted time series, backtest and uncertainty · Not verified", 13f)
         text("PANDORA / DECISION WORKSPACE", 13f)
         text("From insight to conviction.", 23f)
         text("01 / Frame", 17f)
         val hypothesis = EditText(context).apply { hint = "Working hypothesis"; contentDescription = hint }
         column.addView(hypothesis)
         text("02 / Investigate", 17f)
-        val reviewStatus = text("", 13f)
+        val reviewStatus = text("", 16f).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val reviewProgress = android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
+            contentDescription = "Local research review progress"
+        }
+        column.addView(reviewProgress, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (16 * context.resources.displayMetrics.density).toInt()))
+        val reviewRemaining = text("", 13f)
         val reviewControls = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         column.addView(reviewControls)
         text("03 / Decide · Evidence not admitted", 17f)
@@ -159,6 +176,9 @@ object NovaAtlasV3Screen {
                 fun updateCoverage() {
                     val count = (0 until reviewControls.childCount).count { (reviewControls.getChildAt(it) as CheckBox).isChecked }
                     reviewStatus.text = "$count / ${drivers.size} self-reviewed topics · not verified evidence"
+                    reviewProgress.max = drivers.size.coerceAtLeast(1)
+                    reviewProgress.progress = count
+                    reviewRemaining.text = "${drivers.size - count} not yet self-reviewed. All ${drivers.size} topics still require accepted evidence."
                 }
                 drivers.forEach { driver -> reviewControls.addView(CheckBox(context).apply { text = driver; setOnCheckedChangeListener { _, _ -> updateCoverage() } }) }
                 updateCoverage()
@@ -178,6 +198,7 @@ object NovaAtlasV3Screen {
             map.invalidate()
             brief.text = selectedCountry.getString("name") + " · " + selectedTherapy + "\n" +
                 selectedLayer.getString("heading") + "\n" + selectedLayer.getString("question")
+            analyticalRequirement.text = "Requirements for " + selectedLayer.getString("metric") + "; this offline view cannot certify any stage."
             evidence.text = selectedLayer.getString("metric") + ": Not available. Accepted comparable observations required.\n\n" +
                 strings(selectedLayer.getJSONArray("drivers")).joinToString("\n") { it + " · evidence required" }
         }

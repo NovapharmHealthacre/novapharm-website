@@ -262,8 +262,12 @@ export function AtlasV3Workspace() {
       </div>
     </fieldset>
     <div className="atlas-v4-mapbody">
-      <p style={caption}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
-      <p style={caption}>{layer.name} · {therapy}</p>
+      <div style={{ display: "grid", gap: 6, padding: "12px 4px 16px", borderBottom: "1px solid #dedcd5" }}>
+        <p style={{ ...caption, margin: 0 }}>World / {country.name}{geoLevel !== "global" && city ? ` / ${city.name}` : ""}{geoLevel === "facility" && facility ? ` / ${facility.name}` : ""}</p>
+        <h2 style={{ margin: 0, fontSize: "clamp(22px, 2.4vw, 32px)", lineHeight: 1.15, letterSpacing: "-0.035em", overflowWrap: "anywhere" }}>{focus.name}</h2>
+        <p style={{ margin: 0, fontSize: 14, overflowWrap: "anywhere" }}>{layer.name} · {therapy}</p>
+        <p style={{ ...caption, margin: 0 }}>Reference geography · Analytical evidence assessed separately</p>
+      </div>
       {geoLevel !== "global" && <label style={{ display: "grid", gap: 6 }}>Regional directory ({cities.length} reference cities)<select value={city?.id ?? ""} onChange={(event) => setCityID(event.target.value)}>{!cities.length && <option value="">No regional directory records</option>}{cities.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.region}</option>)}</select></label>}
       {geoLevel === "facility" && <><label style={{ display: "grid", gap: 6 }}>Institution type<select value={facilityType} onChange={(event) => setFacilityType(event.target.value)}>{["All", "Hospital", "Research", "Pharmacy", "Manufacturer", "Logistics"].map((item) => <option key={item}>{item}</option>)}</select></label><label style={{ display: "grid", gap: 6 }}>Institution<select value={facility?.id ?? ""} onChange={(event) => setFacilityID(event.target.value)}>{!facilities.length && <option value="">No source-linked records</option>}{facilities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></>}
       <fieldset aria-label="Geographical imagery provider" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(145px, 100%), 1fr))", gap: 8, margin: "12px 0", padding: 0, border: 0, minWidth: 0 }}>
@@ -300,8 +304,21 @@ export function AtlasV3Workspace() {
         <h3>What drives the outcome?</h3>
         {layer.drivers.map((driver) => <div key={driver} style={{ paddingBlock: 8, borderBottom: "1px solid #dedcd5" }}>{driver} <span style={caption}>· evidence required</span></div>)}
         <h3>Evidence review coverage</h3>
-        <div style={{ display: "grid", gap: 8 }}>{[{ label: "Self-reviewed topics", count: notes.reviewed.length }, { label: "Topics requiring evidence", count: layer.drivers.length }].map((item) => <div key={item.label}><div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{item.label}</span><strong>{item.count}</strong></div><div style={{ height: 8, background: "#ebe9e2", borderRadius: 4 }}><div style={{ height: 8, width: `${item.count / Math.max(1, layer.drivers.length) * 100}%`, background: "#2546d8", borderRadius: 4 }} /></div></div>)}</div>
+        <div style={{ display: "grid", gap: 12, paddingBlock: 12, borderBlock: "1px solid #dedcd5" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}><strong style={{ fontSize: 32, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.04em" }}>{layer.drivers.filter(driver => notes.reviewed.includes(driver)).length}</strong><span>of {layer.drivers.length} topics self-reviewed</span></div>
+          <progress aria-label="Local research review progress" value={layer.drivers.filter(driver => notes.reviewed.includes(driver)).length} max={Math.max(1, layer.drivers.length)} style={{ width: "100%", height: 12, accentColor: "#2546d8" }} />
+          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}><span>{layer.drivers.filter(driver => !notes.reviewed.includes(driver)).length} not yet self-reviewed</span><strong>{layer.drivers.length} still require accepted evidence</strong></div>
+          <span style={caption}>Local research workflow only · Market observations unavailable</span>
+        </div>
         <p style={caption}>Review counts describe workflow progress only, not verified data coverage. Analytical charts appear only when compatible admitted observations exist.</p>
+        <h3>Analytical readiness</h3>
+        <p style={caption}>Requirements for {layer.metric}; this offline view cannot certify any stage.</p>
+        <dl style={{ margin: 0, borderTop: "1px solid #dedcd5" }}>
+          {[["Source & rights","Exact publisher, version and permitted purpose"],["Comparable observations","Canonical identity, geography, period and unit"],["Reproducible measure","Approved calculation, denominator and provenance"],["Forecast validation","Accepted time series, backtest and uncertainty"]].map(([name, detail]) => <div key={name} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "start", gap: 12, paddingBlock: 12, borderBottom: "1px solid #dedcd5" }}>
+            <div><dt style={{ fontWeight: 600 }}>{name}</dt><dd style={{ ...caption, margin: "4px 0 0" }}>{detail}</dd></div>
+            <dd style={{ ...caption, margin: 0, textAlign: "right" }}>Not verified</dd>
+          </div>)}
+        </dl>
         <h3>Evidence &amp; lineage</h3><p>Country → regulator → authorisation → medicine → manufacturer → procurement → supply risk.</p><p style={caption}>Proposed relationships; not an ingested knowledge graph.</p>
       </article>
       <article ref={decisionRef} style={{ ...panel, background: "#fff" }}>
