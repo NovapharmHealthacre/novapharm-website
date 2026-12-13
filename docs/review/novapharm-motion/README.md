@@ -46,3 +46,14 @@ The opening image settles once. The menu reveals links in sequence. Story sectio
 - The [layout results](layout.csv) cover 28 representative paths, seven viewport widths and two engines. No geometry issue was recorded. One WebKit product page attempted a retail offers request blocked by the offline test. The 13 December GitHub rerun used an empty synthetic offer list. All 392 checks passed. See [Chromium results](chromium-reflow.json) and [WebKit results](webkit-reflow.json).
 - The NIT checks covered its 12 sitemap pages at five widths in both engines. The mobile Chromium accessibility scan found no violations under the selected rules.
 - No private records, signed-in screens or live transactions are included. See the pull requests for app builds, coverage limits and the current checks.
+
+### Additional checks for release review
+
+The [GitHub sitemap and browser checks](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49102136584/job/151042493640) passed 477 checks across 159 staged routes. This set covers the sitemap and commerce pages in the test build. The 453-address audit above covers the live public site and follows other links as well.
+
+The automated audit also recorded the following items for visual review. The counts include repeated components across routes. They are advisories and do not establish unique defects.
+
+- [Small touch targets](touch-targets.csv) include 428 inline link occurrences and 262 other controls. Review the product breadcrumbs and Discover links first. Check spacing and wrapping around inline links before altering line height. The audit found no obscured keyboard focus.
+- [Image resolution](image-resolution.csv) includes 301 observations across 154 image URLs. Check the source image against the displayed size on high-density screens before replacing any approved photography.
+
+The [iPhone simulator](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49102136743/job/151042832177) passed 11 Swift tests and five UI tests. Android build and unit checks passed. Android runtime and physical device behaviour remain unverified.
