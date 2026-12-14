@@ -227,7 +227,8 @@ if (!source("legal/index.html").includes('id="editorial-standards"')) fail("publ
 if (canonicalEntities.length !== leadership.length + 1) fail("entity register count does not match the organisation and leadership source of truth");
 if (!crawlerPolicy.some((item) => item.crawler === "OAI-SearchBot" && item.publicAccess)) fail("crawler register does not allow ChatGPT Search discovery");
 
-const jsBytes = ["assets/js/novapharm.js", "assets/js/api-client.js", "assets/js/marketing-attribution.js"]
+const jsBytes = Math.max(...["assets/js/novapharm.js","assets/js/public-interactions.js"].map(file =>
+  statSync(join(root, file)).size)) + ["assets/js/api-client.js", "assets/js/marketing-attribution.js"]
   .filter((file) => existsSync(join(root, file))).reduce((sum, file) => sum + statSync(join(root, file)).size, 0);
 const cssBytes = ["assets/css/novapharm.css", "assets/css/base.css", "assets/css/tokens.css", "assets/css/foundations.css", "assets/css/premium-experience.css", "assets/css/motion.css", "assets/css/responsive.css"]
   .filter((file) => existsSync(join(root, file))).reduce((sum, file) => sum + statSync(join(root, file)).size, 0);

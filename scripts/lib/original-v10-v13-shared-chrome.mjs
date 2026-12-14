@@ -10,14 +10,13 @@ const masterSpecs=[
  ["NovaPharm Healthcare","novapharm-healthcare-logo.svg","74c0fb2eb213242eb88a71dfd8cc1af068c8632696e08ec98aaf90f2cda63f82"],
  ["NovaPharm Distribution","novapharm-distribution-logo.svg","28bf14552ad480c4e1fd62c23c8ef22af924826f5238d27d2b8cdc05ebc618c3"],
  ["NovaPharm Intelligence","novapharm-intelligence-logo.svg","8fa70018b05d1bc51b1c114a917ae94f68b77ee2ed65350da341aa23040d860e"],
- ["NovaPharm Innovation Technology","NIT-logo.svg","26662aa0cb8217169f67699c7a6f602f1fd556683239cba2c17efc1c1e930b74"],
  ["Healthcare reverse","novapharm-healthcare-logo-reverse.svg","2aa3e14774fed64bd9454ed52ec3ca24a5dfa3b7477689093284c71eeebdf6f2"],
  ["Intelligence reverse","novapharm-intelligence-logo-reverse.svg","0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f"]
 ];
 export async function officialMasters(){
  const masters=new Map();
  for(const [name,file,sha] of masterSpecs){
-  const p=name==="NovaPharm Innovation Technology"?join("apps","technology","public","assets",file):join("assets","brand",file);
+  const p=join("assets","brand",file);
   const b=await readFile(p);
   assert.equal(digest(b),sha,"Official vector differs from registered master: "+name);
   masters.set(name,svg(b));
@@ -68,19 +67,14 @@ export async function prepareSharedChrome(target,scratch){
  const css=await readFile(join(target,"assets/css/novapharm.bundle.css"),"utf8");
  const cssMarker="/* Source: apple-web-navigation.css */";
  assert.equal(css.split(cssMarker).length,2);
- const js=await readFile(join(target,"assets/js/novapharm.js"),"utf8");
+ const js=await readFile(join(target,"assets/js/public-interactions.js"),"utf8");
  const navEnd="const networkStory = document.querySelector";
  const footerStart="/* Keep the approved public wordmark visible in full-page WebKit captures";
  assert.equal(js.split(navEnd).length,2);
  assert.equal(js.split(footerStart).length,2);
  // Reuse only the shared navigation, motion and footer logic, not global form/account/network code.
  const sharedJs="(()=>{\n"+js.split(navEnd)[0]+"\ndocument.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear());\n"+footerStart+js.split(footerStart)[1]+"\n})();";
- const interactionMarker="/* Source: public-interactions.css */";
- assert.equal(css.split(interactionMarker).length,2);
- const rtlMarker="/* Source: rtl-localization.css */";
- const sections=css.split(interactionMarker)[1].split(rtlMarker);
- assert.equal(sections.length,2,"Shared interactions must precede localization");
- const interactions=sections[0];
+ const interactions=await readFile(join(target,"assets/css/public-interactions.css"),"utf8");
  const stories=await readFile("assets/css/public-stories.css","utf8");
  const sharedCss=foundation+cssMarker+css.split(cssMarker)[1]+interactions+stories+
  "\n@media(max-width:1180px){.npd-header .npd-global-nav.site-nav{height:auto;background:#242426;align-items:stretch;}.npd-header .npd-global-nav.site-nav>a:last-child{margin:8px 0 0;min-height:44px;justify-content:center;}}";

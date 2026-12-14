@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {presentResearch} from "./lib/public-stories.mjs";
 import {createHash} from "node:crypto";
 import {readFile,writeFile,mkdtemp,cp,rm,readdir} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -39,7 +40,7 @@ export async function composeOriginalDesignStagingReview(output,sourceSha){
    const markers=[...prior.matchAll(shaTag)];
    assert.equal(markers.length,1);assert.equal(markers[0][1],sourceSha);
    const original=await readFile(join(temp,"candidate",file),"utf8");
-   let html=original;
+   let html=i===0?presentResearch(original):original;
    for(const d of delivery)html=html.replaceAll('src="'+d.originalRoute+'"','src="'+d.route+'"');
    assert.doesNotMatch(html,/src="\/assets\/original-design\/photos\/[a-f0-9]{24}"/);
    assert.doesNotMatch(html,/<img\b[^>]*\bsrc="https?:\/\//i);

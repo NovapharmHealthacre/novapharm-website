@@ -90,6 +90,7 @@ const { compileOncologyV3, applyStaticOncologyV3 } = await import("./lib/oncolog
 applyStaticOncologyV3(process.cwd(), compileOncologyV3(process.cwd()));
 const { finalizePublicRtlArtifacts } = await import("./finalize-public-rtl.mjs");
 finalizePublicRtlArtifacts();
+await import("./apply-public-interactions.mjs");
 
 // Version the final public CSS URLs so Safari/edge caches serve approved assets.
 // Run after every HTML/style entrypoint exists, before source-SHA stamping.

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('../assets/js/novapharm.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../assets/js/public-interactions.js', import.meta.url), 'utf8');
 
 function runPage({ reduced = false, saveData = false, observer = 'available', legacy = false, count = 2 } = {}) {
   const nodes = Array.from({ length: count }, () => {
