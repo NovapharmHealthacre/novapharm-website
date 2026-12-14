@@ -1,0 +1,15 @@
+{
+  "schema": "novapharm.esco-commercial-withdrawal.v1",
+  "ownerDecision": "Withdraw the entire ESCO Anand public portfolio",
+  "date": "2026-12-10",
+  "catalogueReferences": 373,
+  "previousVerifiedPublication": "5dea8831b23d3e575c632f170cad6bace258f3df",
+  "previousPublicationRun": 48571000131,
+  "previousArtifactId": 16417527641,
+  "previousArtifactDigest": "sha256:1e37e09eaf1668ff4abfe190c57060b350da866ad16db32731f1c1e3eba5dd31",
+  "allowNewOrders": false,
+  "allowNewCheckout": false,
+  "preserveHistoricalOrders": true,
+  "preserveConnective": true,
+  "preserveCanonicalDesigns": true
+}

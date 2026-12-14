@@ -41,6 +41,20 @@ def status(response):
 
 class CheckoutSecurity(unittest.TestCase):
 
+    def test_live_withdrawal_rejects_every_catalogue_reference_without_side_effects(self):
+        with patch.object(mod, "aws", side_effect=AssertionError("withdrawn checkout must not access AWS")), patch.object(mod, "stripe_request", side_effect=AssertionError("withdrawn checkout must not contact Stripe")):
+            for route in ("/checkout", "/order-requests"):
+                for n in range(1,374):
+                    req=event(route,"POST",{"lines":[{"id":f"ESCO-CAT-{n:04d}","quantity":1}]})
+                    self.assertEqual(status(mod.handler(req)),(422,{"error":"portfolio_withdrawn"}))
+            http, data=status(mod.handler(event("/readiness")))
+            self.assertEqual(http,200)
+            self.assertFalse(data["checkout_ready"])
+            self.assertFalse(data["payment_collection_active"])
+            self.assertEqual(data["approved_catalogue_ids"],[])
+            self.assertTrue(data["portfolio_withdrawn"])
+
+
     def test_webhook_secret_trims_console_whitespace_without_accepting_invalid_format(self):
         class FakeSecrets:
             def __init__(self, raw):
@@ -132,7 +146,7 @@ class CheckoutSecurity(unittest.TestCase):
             self.assertEqual(result["approved_catalogue_ids"], [])
             attempt=event("/checkout","POST", {"request_id":UUID,
                    "accept_terms":True, "lines":[{"id":"ESCO-CAT-0001","quantity":1}]})
-            self.assertEqual(status(mod.handler(attempt))[0],503)
+            self.assertEqual(status(mod.checkout(attempt))[0],503)
             self.assertEqual(result.get("approved_unit_prices_pence", {}), {})
 
     def test_uk_product_release_needs_exact_sku_evidence(self):
@@ -161,15 +175,15 @@ class CheckoutSecurity(unittest.TestCase):
               "webhook_verified":True,"approved_skus":{}}):
             req=event("/checkout","POST",{"request_id":UUID,"accept_terms":True,
                   "lines":[{"id":"ESCO-CAT-0373","quantity":1}]})
-            self.assertEqual(status(mod.handler(req))[0],422)
+            self.assertEqual(status(mod.checkout(req))[0],422)
 
     def test_browser_amount_or_approval_flags_rejected(self):
         req=event("/checkout","POST",{"request_id":UUID,"accept_terms":True,
               "lines":[{"id":"ESCO-CAT-0001","quantity":1}],
               "unit_price_pence": 1})
-        self.assertEqual(status(mod.handler(req))[0],400)
+        self.assertEqual(status(mod.checkout(req))[0],400)
         req["headers"]["origin"]="https://evil.example"
-        self.assertEqual(status(mod.handler(req))[0],403)
+        self.assertEqual(status(mod.checkout(req))[0],403)
 
     def test_checkout_expiry_is_not_card_failure(self):
         # These cases represent signed Stripe lifecycle events, not browser claims.
