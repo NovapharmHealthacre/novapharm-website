@@ -55,6 +55,7 @@ export async function testPublicReflow(browser, origin, artifacts) {
         await page.keyboard.press("Escape");
         assert.equal(await browse.getAttribute("aria-expanded"),"false");
         assert.ok(await browse.evaluate(node => document.activeElement === node));
+        await browse.evaluate(button=>button.blur());
         await page.screenshot({path:join(artifacts,engine+"-shop-390.png")});
         const next = gallery.getByRole("button",{name:"Next product"});
         await next.click();
@@ -67,6 +68,7 @@ export async function testPublicReflow(browser, origin, artifacts) {
         await page.setViewportSize({width:1440,height:900});
         await page.locator("#nb-shop-links").waitFor({state:"visible"});
         await page.evaluate(()=>window.scrollTo(0,0));
+        await next.evaluate(button=>button.blur());
         await page.screenshot({path:join(artifacts,engine+"-shop-1440.png")});
       }
       if (path === "/products/health-and-wellbeing/") {

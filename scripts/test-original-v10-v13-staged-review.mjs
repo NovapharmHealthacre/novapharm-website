@@ -22,6 +22,9 @@ if(productionPreview) {
    ["assets/css/novapharm.bundle.css","57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667"],
    ["assets/js/novapharm.js","e3cfb3ff23c46f492691e44c8e37ec227f1cf9dd9b7bfff4fdafc3f66af7e125"]
  ]) assert.equal(hash(await readFile(join(root,path))),expected,path);
+ const contact = await readFile(join(root,"contact/index.html"),"utf8");
+ assert.equal(contact.match(/src="\/assets\/js\/novapharm\.js/g)?.length,1);
+ assert.doesNotMatch(contact,/\/assets\/(?:js|css)\/public-interactions\./);
  const shop = await readFile(join(root,"products/index.html"),"utf8");
  assert.ok(shop.includes("/assets/css/public-interactions.css") && shop.includes("/assets/js/public-interactions.js"));
  assert.doesNotMatch(shop,/src="\/assets\/js\/novapharm\.js/);

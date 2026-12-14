@@ -747,7 +747,9 @@ body[data-route="/products/"] .np-store{font-family:var(--np-type-ui,-apple-syst
   #main.np-store[data-novabeauty-signature] .nb-choices .nb-editorial-link {padding-inline:16px}
   #main.np-store[data-novabeauty-signature] .nps-hero .nps-hero-art {height:clamp(188px,53vw,260px)}
   #main.np-store[data-novabeauty-signature] .nb-current {font-size:.875rem;max-width:43vw}
-  #main.np-store[data-novabeauty-signature] .nps-service-line {gap:0 12px;text-align:center;font-size:.8125rem;padding-top:16px}
+  #main.np-store[data-novabeauty-signature] .nps-service-line {display:flex;flex-direction:row;justify-content:center;gap:0 16px;text-align:center;font-size:.8125rem;padding:14px 0 4px}
+  #main.np-store[data-novabeauty-signature] .nps-service-line a {width:auto;font-size:.8125rem}
+  #main.np-store[data-novabeauty-signature] .nb-masthead-actions :focus-visible {outline-offset:-2px}
   #main.np-store[data-novabeauty-signature] .nps-service-line span {width:100%}
   #main.np-store[data-novabeauty-signature] .nps-category-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #main.np-store[data-novabeauty-signature] .nps-category-tabs button {font-size:.875rem;padding:6px 10px;white-space:normal;line-height:1.25}
