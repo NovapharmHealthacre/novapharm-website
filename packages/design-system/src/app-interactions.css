@@ -1,0 +1,192 @@
+/* All five Next shells load the shared HIG timings before this file.
+   Keep content in its final position when scroll timelines are unavailable. */
+:root {
+  --np-app-font: var(--np-type-ui, var(--sans, system-ui, sans-serif));
+  --np-app-display: clamp(2rem, 1.25rem + 3.15vw, 4rem);
+  --np-app-section: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  --np-app-lead: clamp(1.1875rem, 1rem + .8vw, 1.6875rem);
+  --np-app-tracking: -.022em;
+  --np-app-space: clamp(1.25rem, 2.5vw, 1.75rem);
+  --np-app-press: .975;
+  --np-app-radius: 1.25rem;
+  --np-app-gutter: clamp(1.125rem, 4vw, 3rem);
+}
+
+/* These roles apply only to the public introductions, leaving workspaces,
+   forms, legal text and the founder's long-form serif styles alone. */
+@media screen {
+  :is(.nph-earth-hero-content, .hero__content, .page-hero__content, :where(#main) .hero-copy,
+      .login-layout .login-copy, .page-hero-copy, .status-hero) h1 {
+    font-family: var(--np-app-font);
+    font-size: var(--np-app-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    line-height: 1.075;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  /* Keep the defined optical tracking out of Arabic and other scripts. */
+  :is(.nph-earth-hero-content, .hero__content, .page-hero__content, :where(#main) .hero-copy,
+      .login-layout .login-copy, .page-hero-copy, .status-hero) h1:lang(en) {
+    letter-spacing: var(--np-app-tracking);
+  }
+  [data-np-estate="corporate"] .nph-earth-hero .nph-earth-hero-content {
+    --np-app-display: clamp(2rem, 1.375rem + 2.5vw, 3.5rem);
+  }
+  [data-np-estate="corporate"] .npd-apple-home .nph-earth-hero .nph-earth-hero-content h1 {
+    font-size: var(--np-app-display);
+    font-weight: 600;
+    line-height: 1.075;
+    letter-spacing: var(--np-app-tracking);
+  }
+  [data-np-estate="corporate"] .npd-apple-home .nph-earth-hero .nph-earth-hero-content .npd-apple-lead,
+  [data-np-estate="technology"] .hero__bottom > p {
+    font-size: var(--np-app-lead);
+    line-height: 1.25;
+    max-inline-size: 46ch;
+    text-wrap: balance;
+  }
+  [data-np-estate="corporate"] .npd-apple-home .nph-earth-hero .nph-earth-hero-content .npd-apple-lead {
+    margin-block-start: .75rem;
+  }
+  :is(.nph-editorial-home .npd-apple-center, .nph-editorial-home .npd-apple-feature-copy,
+      .decision-section .section-heading, .horizon-intro, :where(#main) .section-heading) h2 {
+    font-family: var(--np-app-font);
+    font-size: var(--np-app-section);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  [data-np-estate="technology"] .hero__grid {
+    gap: clamp(1.25rem, 2vw, 2rem);
+    padding-block: clamp(3rem, 7.5vw, 6.5rem);
+  }
+  [data-np-estate="technology"] .hero__content { max-inline-size: 58rem; }
+  [data-np-estate="technology"] .capability-explorer__panel h3 {
+    font-family: var(--np-app-font);
+    font-size: var(--np-app-section);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  [data-np-estate="technology"] .hero__bottom { gap: var(--np-app-space); }
+  [data-np-estate="technology"] .hero__actions {
+    row-gap: .75rem;
+    column-gap: 1.25rem;
+  }
+  #main .hero-copy h1 {
+    font-size: clamp(2rem, 5.1vw, 4.5rem);
+    margin-block-start: var(--np-app-space);
+  }
+  #main .hero-proposition {
+    font-family: var(--np-app-font);
+    font-size: clamp(1.125rem, .95rem + .6vw, 1.375rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+    margin-block-start: 1rem;
+  }
+  #main .hero-actions { flex-wrap: wrap; gap: .75rem 1.25rem; margin-block-start: var(--np-app-space); }
+  #main .section-heading { margin-block-end: clamp(2rem, 4vw, 4rem); }
+  #status-main .status-hero h1 { font-size: var(--np-app-display); }
+  #status-main .status-hero > p:not(.eyebrow) { font-size: 1.0625rem; max-inline-size: 56ch; text-wrap: pretty; }
+  #status-main .service-row :is(time, .state-label) { font-variant-numeric: tabular-nums; }
+  .login-layout .login-copy h1 { font-size: var(--np-app-display); line-height: 1.075; }
+  .login-layout .login-copy p:not(.eyebrow) { text-wrap: pretty; }
+}
+
+@keyframes np-app-settle {
+  from { translate: 0 .65rem; opacity: .68; }
+  to { translate: none; opacity: 1; }
+}
+/* A scroll timeline can pause at any fraction. Keep text at full contrast
+   through the entire range, including when the reader stops scrolling. */
+@keyframes np-app-arrive {
+  from { translate: 0 1.25rem; }
+  to { translate: none; }
+}
+@keyframes np-app-unfold {
+  from { translate: 0 -.5rem; opacity: .65; }
+  to { translate: none; opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.button, .np-button, .refresh-command, .icon-command, .nav-contact,
+      .portal-search > button, .menu-toggle, .access-selector label,
+      .nph-earth-hero .npd-apple-actions a) {
+    transition: scale var(--np-motion-fast) var(--np-motion-ease),
+                background-color var(--np-motion-fast) ease,
+                border-color var(--np-motion-fast) ease,
+                color var(--np-motion-fast) ease;
+  }
+  :is(.button, .np-button, .refresh-command, .icon-command, .nav-contact,
+      .portal-search > button, .menu-toggle, .access-selector label,
+      .nph-earth-hero .npd-apple-actions a):not(:disabled, [aria-disabled="true"], :has(:disabled)):active {
+    scale: var(--np-app-press);
+    transition-duration: var(--np-motion-instant);
+  }
+  :is(.npd-mega.is-open .npd-mega-inner, .mobile-menu[open] > nav, .search-results,
+      .account-access-help[open] .account-access-help-body, .np-tabs [role="tabpanel"]:not([hidden])) {
+    animation: np-app-unfold var(--np-motion-standard) var(--np-motion-ease);
+  }
+  :is(.status-hero h1, .login-copy) {
+    animation: np-app-settle var(--np-motion-reveal) var(--np-motion-ease);
+  }
+
+  /* The headline, supporting copy and actions settle in reading order.
+     Nothing starts hidden, and tabbing straight to an action cancels its entry. */
+  :is(.nph-earth-hero-content > h1, .hero__content, .page-hero__content h1, .page-hero-copy h1) {
+    animation: np-app-settle 480ms var(--np-motion-ease);
+  }
+  :is(.nph-earth-hero-content > .npd-apple-lead, .hero__bottom > p) {
+    animation: np-app-settle 480ms 55ms var(--np-motion-ease) backwards;
+  }
+  :is(.nph-earth-hero-content > .npd-apple-actions, .hero__actions, :where(#main) .hero-actions):not(:focus-within) {
+    animation: np-app-settle 440ms 100ms var(--np-motion-ease) backwards;
+  }
+  :is(.mobile-menu__inner nav > a, .site-navigation[data-open="true"] .site-nav-list > li) {
+    animation: np-app-unfold 310ms var(--np-motion-ease) backwards;
+  }
+  :is(.mobile-menu__inner nav, .site-navigation[data-open="true"] .site-nav-list) > :nth-child(2) { animation-delay: 24ms; }
+  :is(.mobile-menu__inner nav, .site-navigation[data-open="true"] .site-nav-list) > :nth-child(3) { animation-delay: 48ms; }
+  :is(.mobile-menu__inner nav, .site-navigation[data-open="true"] .site-nav-list) > :nth-child(4) { animation-delay: 72ms; }
+  :is(.mobile-menu__inner nav, .site-navigation[data-open="true"] .site-nav-list) > :nth-child(n+5) { animation-delay: 96ms; }
+  :is(.mobile-menu__inner nav, .site-navigation[data-open="true"] .site-nav-list) > :focus-within { animation: none; }
+  .capability-explorer__nav button {
+    transition: background-color var(--np-motion-standard) ease, color var(--np-motion-standard) ease;
+  }
+  .capability-explorer__nav button svg {
+    transition: translate var(--np-motion-standard) var(--np-motion-ease);
+  }
+  .capability-explorer__nav button[aria-selected="true"] svg { translate: .2rem; }
+  .capability-explorer__nav button[aria-selected="true"]:dir(rtl) svg { translate: -.2rem; }
+  .capability-explorer[data-direction] .capability-explorer__panel:not([hidden]) {
+    animation: np-capability-enter 340ms var(--np-motion-ease);
+  }
+  .capability-explorer[data-direction="previous"] { --np-panel-entry: -.75rem; }
+  @keyframes np-capability-enter {
+    from { opacity: .7; translate: 0 var(--np-panel-entry, .75rem); }
+    to { opacity: 1; translate: none; }
+  }
+
+  /* Only introductory editorial groups follow scroll. No reveal gate on
+     data, forms or status updates. Focus and deep links bypass the effect. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    :is(.nph-editorial-home .npd-apple-center, .nph-editorial-home .npd-apple-feature-copy,
+        .nph-editorial-home .npd-apple-oncology-art, #main .section-heading, #main .statement-grid,
+        [data-np-editorial]):not(:focus-within, :target, :has(:target)) {
+      animation: np-app-arrive auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  html :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  :is(nav [aria-current="page"], [role="tab"][aria-selected="true"], .access-selector label.selected) {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}

@@ -9,6 +9,7 @@ import "../../../assets/css/symbol-system.css";
 import "../../../assets/css/apple-hig-layout.css";
 import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/rtl-localization.css";
+import "../../../packages/design-system/src/app-interactions.css";
 
 import { directionForLocale, resolveInterfaceLocale } from "../../../src/core/interface-locale";
 

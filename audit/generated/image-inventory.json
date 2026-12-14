@@ -7341,8 +7341,8 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 11,
-      "referenceCount": 25,
+      "usageCount": 12,
+      "referenceCount": 26,
       "usageFiles": [
         ".github/workflows/pages-live-publish.yml",
         ".github/workflows/pages-public-release-recovery.yml",
@@ -7352,6 +7352,7 @@
         "creative-assets/asset-register.json",
         "scripts/apply-corporate-product-discipline.mjs",
         "scripts/audit-restored-public-routes.mjs",
+        "scripts/lib/public-stories.mjs",
         "scripts/programme/validate-post-pr53-candidate.mjs",
         "scripts/stage-pages-artifact.mjs",
         "scripts/verify-restored-commerce-392-live.mjs"

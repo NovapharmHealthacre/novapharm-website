@@ -6,6 +6,8 @@ Material changes to the NovaPharm digital estate are recorded here. A release he
 
 ### Added
 
+- Responsive storytelling and motion for the public homepage, technology preview and shared navigation. Updated web apps, customer accounts and native Intelligence previews honour motion preferences and preserve the existing service boundaries.
+
 - Apple Layout and Organization design DNA: a source-reviewed 33-link policy across seven NovaPharm estates, reusable column/outline/lockup/label components, accessible 16-capability WMS navigation, and permanent future-PR verification gates. Source candidate only; protected runtimes and separately published sites still require deployment acceptance.
 
 - Six-application TypeScript workspace with shared content, claims, security, accessibility, SEO, design-system and portal contracts.

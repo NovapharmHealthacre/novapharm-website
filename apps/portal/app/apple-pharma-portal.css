@@ -319,3 +319,67 @@ textarea {
 .menu-button,
 .intelligence-field-grid input,
 .intelligence-field-grid select { border-color: var(--portal-control-line); }
+
+/* Keep identity choices and credentials together, including when text grows. */
+.login-layout .login-context {
+  background: var(--np-color-surface);
+  border: 0;
+  min-width: 0;
+  padding: var(--np-app-gutter);
+}
+.login-layout .login-copy h1 { font-size: clamp(2.1rem, 5.2vw, 5rem); text-wrap: balance; line-height: 1.06; }
+.login-layout .login-copy p:last-child, .login-layout .environment-line { color: var(--np-color-secondary-label); }
+.login-layout .login-panel { padding: var(--np-app-gutter); min-width: 0; max-width: 35rem; }
+.login-panel h2 { font-size: clamp(1.65rem, 2.5vw, 2.5rem); text-wrap: balance; }
+.login-panel .access-selector {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  margin-block: 1.25rem;
+}
+.login-panel .access-selector label {
+  min-height: 3rem;
+  padding: .7rem .8rem;
+  border-radius: .85rem;
+  font-size: .92rem;
+}
+.login-panel .access-selector label.selected {
+  border-color: var(--portal-red);
+  background: var(--np-color-accent-soft);
+  color: var(--np-color-accent-strong);
+  box-shadow: inset 0 0 0 1px var(--portal-red);
+}
+.access-selector .selected svg { color: currentColor; }
+.login-form .button { min-height: 3rem; }
+.login-panel .login-form input { border-color: var(--np-color-separator-strong); }
+.login-panel .login-form input:focus-visible { outline: 2px solid var(--np-color-focus); }
+.workspace-sidebar nav a { overflow-wrap: anywhere; }
+.workspace-sidebar nav a.active:dir(rtl) { box-shadow: inset -3px 0 var(--portal-red); }
+.workspace-main .portal-search input {
+  padding-inline: .9rem;
+  border: 1px solid var(--np-color-separator-strong);
+  border-radius: .875rem;
+  background: var(--np-color-surface);
+}
+.workspace-main .portal-search input:focus { background: var(--np-color-canvas); }
+.workspace-main .search-results { border-radius: var(--np-app-radius); }
+.workspace-main :is(.module-card, .metric-card, .data-card, .action-panel, .evidence-card) { border-radius: var(--np-app-radius); }
+@media (min-width: 981px) and (min-height: 46rem) {
+  .login-layout .login-context {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 100svh;
+  }
+}
+@media (max-width: 980px) {
+  .login-layout .login-context { text-align: center; align-items: center; min-height: auto; }
+  .login-layout .login-context .portal-brand { width: 11.5rem; max-width: 100%; }
+  .login-layout .login-copy { padding-block: 1.25rem .85rem; }
+  .login-layout .login-copy h1 { margin-inline: auto; max-width: none; }
+  .login-layout .login-copy p:last-child { margin-top: .75rem; }
+  .login-layout .environment-line { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .workspace-sidebar nav a, .portal-search input, .login-form input {
+    transition: background-color var(--np-motion-fast) ease, border-color var(--np-motion-fast) ease;
+  }
+}

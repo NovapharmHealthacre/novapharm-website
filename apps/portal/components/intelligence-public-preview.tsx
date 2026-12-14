@@ -21,7 +21,7 @@ export function IntelligencePublicPreview() {
           <button type="button" aria-pressed={view === "geography"} onClick={() => setView("geography")}>Geography</button>
           <button type="button" aria-pressed={view === "nova"} onClick={() => setView("nova")}>NOVA Research</button>
         </fieldset>
-        <div className={styles["previewBody"]}>
+        <div key={view} className={styles["previewBody"]}>
           <p className={styles["previewLabel"]}>Interactive concept / No live data</p>
           {view === "terminal" ? (
             <div className={styles["previewGrid"]}>

@@ -20,11 +20,14 @@ export function NetworkCanvas() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const media = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active), (prefers-reduced-data: reduce)");
     let width = 0;
     let height = 0;
     let frame = 0;
     let animation = 0;
+    // Draw once when motion is off. Otherwise let the illustration settle,
+    // then update only in response to pointer movement or size changes.
+    let settleAt = performance.now() + 1800;
     let nodes: Node[] = [];
     const pointer = { x: -1000, y: -1000 };
 
@@ -48,6 +51,7 @@ export function NetworkCanvas() {
     };
 
     const draw = () => {
+      animation = 0;
       frame += 1;
       context.clearRect(0, 0, width, height);
 
@@ -104,17 +108,19 @@ export function NetworkCanvas() {
         context.fill();
       });
 
-      if (!media.matches) animation = window.requestAnimationFrame(draw);
+      if (!media.matches && performance.now() < settleAt) animation = window.requestAnimationFrame(draw);
     };
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
+      if (!animation && !media.matches) animation = window.requestAnimationFrame(draw);
     };
     const onPointerLeave = () => {
       pointer.x = -1000;
       pointer.y = -1000;
+      if (!animation && !media.matches) animation = window.requestAnimationFrame(draw);
     };
 
     // A WebKit or slow-hydration layout can initially report a zero-sized hero.
@@ -124,7 +130,7 @@ export function NetworkCanvas() {
       const rect = canvas.getBoundingClientRect();
       if (Math.abs(rect.width - width) < 0.5 && Math.abs(rect.height - height) < 0.5) return;
       resize();
-      if (media.matches) draw();
+      if (!animation) draw();
     };
     // Resizing the backing-store bitmap changes canvas layout metrics in WebKit.
     // Defer any write until the next animation frame, outside the observer's
@@ -148,6 +154,7 @@ export function NetworkCanvas() {
     canvas.addEventListener("pointerleave", onPointerLeave);
     const onPreference = () => {
       window.cancelAnimationFrame(animation);
+      settleAt = performance.now() + 1800;
       draw();
     };
     media.addEventListener("change", onPreference);

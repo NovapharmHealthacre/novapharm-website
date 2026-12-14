@@ -140,3 +140,57 @@ body, button, input, select, textarea { font-family: var(--np-type-ui); }
   gap: 0.75rem 1.5rem;
 }
 .status-footer nav[aria-label="Status privacy and support"] a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* A single reading column aligns the service labels and current snapshot.
+   A compact masthead leaves the first service visible on shorter displays. */
+.status-header, .status-hero, .service-band, .status-footer {
+  padding-inline: max(var(--np-app-gutter), (100% - 68rem) / 2);
+}
+.status-header { min-height: 3.5rem; padding-block: .75rem; gap: 1rem; }
+.status-header .brand { width: min(12rem, 53vw); }
+.status-header > span { font-weight: 560; text-transform: none; }
+.status-hero {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  background: var(--ink);
+  text-align: center;
+}
+.status-hero .eyebrow { color: var(--line); font-size: .84rem; font-weight: 560; text-transform: none; }
+.status-hero h1 {
+  margin-inline: auto;
+  max-width: 25ch;
+  font-size: clamp(2rem, 4.3vw, 4.25rem);
+  font-weight: 610;
+  line-height: 1.06;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.status-hero > p:not(.eyebrow) { margin-inline: auto; margin-top: 1rem; color: var(--line); line-height: 1.55; }
+.status-hero > .maintenance-notice:not(.eyebrow) { color: #fff2d9; }
+.status-meta { flex-direction: row; align-items: center; justify-content: center; margin-top: 1.5rem; color: var(--line); }
+.overall, .refresh-command { border-radius: 99rem; padding-inline: 1rem; }
+.refresh-command { margin: 0; color: var(--ink); background: var(--white); font-weight: 570; }
+.service-band { padding-block: clamp(2rem, 4.5vw, 4rem); }
+.section-heading { display: block; border: 0; padding-bottom: 1.25rem; }
+.section-heading .eyebrow { margin-bottom: .4rem; text-transform: none; font-weight: 590; }
+.section-heading h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: normal; font-weight: 620; }
+.service-list { padding-inline: var(--np-app-gutter); border-radius: var(--np-app-radius); }
+.service-row { padding: 1.1rem 0; min-height: 5rem; overflow-wrap: anywhere; }
+.service-row:last-child { border-bottom: 0; }
+.service-row :is(a, .state-label) { font-weight: 620; }
+@media (max-width: 64rem) {
+  .service-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1rem; }
+  .service-row p { grid-column: 1 / -1; }
+  .service-row > :is(a, .private-boundary) { float: none; grid-column: 2; justify-self: end; }
+}
+@media (max-width: 32.5rem) {
+  .status-header { flex-direction: row; align-items: center; }
+  .status-header > span { text-align: end; }
+  .status-meta { flex-direction: column; }
+  .status-hero > p:not(.eyebrow) { font-size: .96rem; }
+  .service-row { grid-template-columns: minmax(0, 1fr); }
+  .service-row > :is(a, .private-boundary) { grid-column: 1; justify-self: start; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .refresh-command svg { transition: rotate var(--np-motion-standard) var(--np-motion-ease); }
+  .refresh-command:hover svg { rotate: 45deg; }
+}

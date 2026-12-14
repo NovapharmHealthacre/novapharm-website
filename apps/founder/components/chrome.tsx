@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { FounderEvidenceProvider, OpenEvidenceLink } from "@/components/founder-evidence";
 import { founderContact, founderProfile, profileReviewedOn } from "@/lib/site-data";
+import { useNavigationMenu } from "../../../packages/design-system/src/use-navigation-menu";
 import { InterfaceLocaleSwitcher } from "../../../src/components/interface-locale-switcher";
 import { type InterfaceLocale, interfaceLabel } from "../../../src/core/interface-locale";
 
@@ -23,11 +23,7 @@ function isCurrent(pathname: string, href: string): boolean {
 
 function SiteHeader({ locale }: Readonly<{ locale: InterfaceLocale }>): React.JSX.Element {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  // Route changes must collapse the mobile menu, including browser back/forward navigation.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the intentional route-change trigger.
-  useEffect(() => setOpen(false), [pathname]);
+  const { open, setOpen, menuButton } = useNavigationMenu(pathname, 981);
 
   return (
     <header className="site-header" data-site-header lang={locale}>
@@ -38,6 +34,7 @@ function SiteHeader({ locale }: Readonly<{ locale: InterfaceLocale }>): React.JS
         <span className="brand-name">Vishal Chakravarty</span>
       </Link>
       <button
+        ref={menuButton}
         className="menu-toggle"
         type="button"
         aria-expanded={open}
@@ -135,7 +132,7 @@ export function SiteChrome({
 }): React.JSX.Element {
   return (
     <FounderEvidenceProvider>
-      <a className="skip-link" href="#main">
+      <a className="skip-link" href="#main" tabIndex={0}>
         Skip to main content
       </a>
       <SiteHeader locale={locale} />

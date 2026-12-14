@@ -9,6 +9,8 @@ struct NovaCountryDirectoryView: View {
     }
 
     @State private var searchText = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var filter: CoverageFilter = .all
     @FocusState private var searchFocused: Bool
 
@@ -32,10 +34,19 @@ struct NovaCountryDirectoryView: View {
         Array(Set(visibleCountries.map(\.region))).sorted()
     }
 
+    private var coveragePicker: some View {
+        Picker("Reference coverage", selection: $filter) {
+            ForEach(CoverageFilter.allCases, id: \.self) { value in
+                Text(value.rawValue).tag(value)
+            }
+        }
+        .accessibilityIdentifier("novapharm.countries.coverage-filter")
+    }
+
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 7) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text("COUNTRY RESEARCH DIRECTORY")
                         .font(.caption.weight(.semibold))
                     Text("101 national scopes. 77 have candidate source references; 24 need further publisher research.")
@@ -54,15 +65,16 @@ struct NovaCountryDirectoryView: View {
                     .submitLabel(.search)
                     .onSubmit { searchFocused = false }
                     .accessibilityIdentifier("novapharm.countries.search")
-                Picker("Reference coverage", selection: $filter) {
-                    ForEach(CoverageFilter.allCases, id: \.self) { value in
-                        Text(value.rawValue).tag(value)
-                    }
+                if typeSize.isAccessibilitySize {
+                    coveragePicker.pickerStyle(.menu)
+                } else {
+                    coveragePicker.pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("novapharm.countries.coverage-filter")
                 LabeledContent("Matching countries", value: "\(visibleCountries.count)")
                     .accessibilityIdentifier("novapharm.countries.count")
+                    .monospacedDigit()
+                    .contentTransition(reduceMotion ? .identity : .numericText())
+                    .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: filter)
             }
             ForEach(regions, id: \.self) { region in
                 Section(region) {
@@ -72,7 +84,7 @@ struct NovaCountryDirectoryView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(country.country)
-                                    .font(.body.weight(.semibold))
+                                    .font(.headline)
                                 Text("\(country.iso2) · \(country.candidateSourceCount) candidate reference(s)")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -93,6 +105,7 @@ struct NovaCountryDirectoryView: View {
             }
         }
         .navigationTitle("Countries")
+        .novaCatalogue()
     }
 }
 
@@ -124,5 +137,6 @@ private struct NovaCountryDetailView: View {
             }
         }
         .navigationTitle(country.country)
+        .novaCatalogue()
     }
 }

@@ -1848,3 +1848,26 @@
 @media (forced-colors: active) {
   .shell a:focus-visible, .shell button:focus-visible, .shell input:focus-visible { outline-color: Highlight; }
 }
+
+/* Keep the results ledger stable as the selection changes. */
+.shell .sidebar .navigation h2 { font-size: .72rem; color: #afb9c6; }
+.shell .sidebar .navigation a { border-radius: .8rem; overflow-wrap: anywhere; }
+.shell .sidebar .navigation a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 #a8b8ff; }
+.shell .search form { border-radius: 1rem; border-color: var(--np-color-separator-strong); }
+.shell .search form:focus-within { border-color: var(--mi-blue); }
+.shell .search form button { border-radius: 0; border-left: 0; border-inline-start: 1px solid var(--mi-line); }
+.shell .search form button:last-child { border-start-end-radius: 1rem; border-end-end-radius: 1rem; }
+.shell :is(.topActions button, .mobileMenu, .advancedFilters summary) { min-height: 44px; }
+.shell .topActions button { border-radius: 99rem; }
+.shell .filterHint, .shell .queryLedger div, .shell .advancedFilters summary { font-size: .75rem; }
+@media (max-width: 640px) {
+  .shell .topbar .search input { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .shell .search form { transition: box-shadow var(--np-motion-fast) ease, border-color var(--np-motion-fast) ease; }
+  .shell .advancedFilters[open] > div, .shell .searchResults { animation: show-options var(--np-motion-standard) var(--np-motion-ease); }
+  @keyframes show-options {
+    from { translate: 0 -.45rem; opacity: .75; }
+    to { translate: none; opacity: 1; }
+  }
+}

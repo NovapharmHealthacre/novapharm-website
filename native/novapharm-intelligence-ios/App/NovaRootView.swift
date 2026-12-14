@@ -7,31 +7,41 @@ struct NovaRootView: View {
     var body: some View {
         TabView {
             NavigationStack { IntelligenceHomeView() }
-                .tabItem { Text("Intelligence") }
+                .tabItem { Label("Intelligence", systemImage: "chart.bar") }
             NavigationStack { WorkspaceListView(area: .customerPortal) }
-                .tabItem { Text("Portal") }
+                .tabItem { Label("Portal", systemImage: "person.crop.circle") }
             NavigationStack { WorkspaceListView(area: .distribution) }
-                .tabItem { Text("Distribution") }
+                .tabItem { Label("Distribution", systemImage: "shippingbox") }
             NavigationStack { SavedModulesView() }
-                .tabItem { Text("Saved") }
+                .tabItem { Label("Saved", systemImage: "bookmark") }
         }
         .tint(NovaTheme.accent)
+    }
+}
+
+extension View {
+    func novaCatalogue() -> some View {
+        listStyle(.insetGrouped)
+            .listSectionSpacing(24)
+            .environment(\.defaultMinListRowHeight, 48)
+            .scrollContentBackground(.hidden)
+            .background(NovaTheme.background)
     }
 }
 
 private struct PreviewNotice: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("PRIVATE SWIFT PREVIEW")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(NovaTheme.primaryInk)
+            Label("Private preview", systemImage: "lock")
+                .font(.headline)
+                .foregroundStyle(NovaTheme.accent)
             Text("No mobile sign-in, live medicine data, customer records, payments or warehouse operations are enabled.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(NovaTheme.surface, in: RoundedRectangle(cornerRadius: 14))
+        .padding(.vertical, 6)
+        .listRowBackground(NovaTheme.surface)
         .accessibilityElement(children: .combine)
     }
 }
@@ -52,7 +62,39 @@ private struct IntelligenceHomeView: View {
             Section {
                 PreviewNotice()
             }
-            Section("Documented mobile module coverage") {
+            Section("Explore") {
+                NavigationLink {
+                    NovaFDASourcePreviewView()
+                } label: {
+                    Label("US FDA regulatory sources (offline preview)", systemImage: "doc.text.magnifyingglass")
+                }
+                .accessibilityIdentifier("novapharm.intelligence.fda")
+                NavigationLink {
+                    AtlasV3View()
+                } label: {
+                    Label("Atlas — global healthcare intelligence", systemImage: "globe")
+                }
+                .accessibilityIdentifier("novapharm.intelligence.atlas")
+                NavigationLink {
+                    NovaCountryDirectoryView()
+                } label: {
+                    Label("Explore 101 country research scopes", systemImage: "map")
+                }
+                .accessibilityIdentifier("novapharm.intelligence.countries")
+                HStack {
+                    Image(systemName: "square.grid.2x2")
+                        .foregroundStyle(NovaTheme.accent)
+                        .accessibilityHidden(true)
+                    NavigationLink("Explore \(NovaCatalog.modules(in: .intelligence).count) research workspaces") {
+                        WorkspaceListView(area: .intelligence)
+                    }
+                    .accessibilityIdentifier("novapharm.intelligence.workspaces")
+                }
+                Text("Existing read-only website foundations are not mobile services. Source rights and tenant authentication remain blocked.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Section("Module catalogue") {
                 Text("These are source catalogue counts, not live operational KPIs.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -62,6 +104,7 @@ private struct IntelligenceHomeView: View {
                         y: .value("Area", area.title)
                     )
                     .foregroundStyle(NovaTheme.accent)
+                    .cornerRadius(5)
                 }
                 .frame(height: moduleChartHeight)
                 .accessibilityLabel(moduleChartAccessibilitySummary)
@@ -71,31 +114,9 @@ private struct IntelligenceHomeView: View {
                         .font(.subheadline)
                 }
             }
-            Section("Intelligence") {
-                NavigationLink("US FDA regulatory sources (offline preview)") {
-                    NovaFDASourcePreviewView()
-                }
-                .accessibilityIdentifier("novapharm.intelligence.fda")
-                NavigationLink("Atlas — global healthcare intelligence") {
-                    AtlasV3View()
-                }
-                .accessibilityIdentifier("novapharm.intelligence.atlas")
-                NavigationLink("Explore 101 country research scopes") {
-                    NovaCountryDirectoryView()
-                }
-                .accessibilityIdentifier("novapharm.intelligence.countries")
-                NavigationLink("Explore \(NovaCatalog.modules(in: .intelligence).count) research workspaces") {
-                    WorkspaceListView(area: .intelligence)
-                }
-                .accessibilityIdentifier("novapharm.intelligence.workspaces")
-                Text("Existing read-only website foundations are not mobile services. Source rights and tenant authentication remain blocked.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
         }
         .navigationTitle("Intelligence")
-        .scrollContentBackground(.hidden)
-        .background(NovaTheme.background)
+        .novaCatalogue()
     }
 }
 
@@ -128,9 +149,10 @@ private struct WorkspaceListView: View {
                         NavigationLink {
                             ModuleDetailView(module: module)
                         } label: {
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(module.title).font(.body.weight(.semibold))
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(module.title).font(.headline)
                                 Text(module.summary).font(.subheadline).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 Text(module.availability.rawValue)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
@@ -148,8 +170,7 @@ private struct WorkspaceListView: View {
         }
         .searchable(text: $searchText, prompt: "Search planned workspaces")
         .navigationTitle(area.title)
-        .scrollContentBackground(.hidden)
-        .background(NovaTheme.background)
+        .novaCatalogue()
     }
 }
 
@@ -179,7 +200,7 @@ private struct ModuleDetailView: View {
             }
 
             Section("Personal navigation") {
-                Button(existingBookmark == nil ? "Save module shortcut" : "Remove saved shortcut") {
+                Button {
                     if let bookmark = existingBookmark {
                         context.delete(bookmark)
                     } else {
@@ -190,9 +211,14 @@ private struct ModuleDetailView: View {
                     } catch {
                         bookmarkError = true
                     }
+                } label: {
+                    Label(existingBookmark == nil ? "Save module shortcut" : "Remove saved shortcut",
+                          systemImage: existingBookmark == nil ? "bookmark" : "bookmark.fill")
+                        .novaLabelChange(existingBookmark != nil, transition: .symbolEffect(.replace))
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .buttonStyle(NovaSelectionStyle())
                 .accessibilityIdentifier("novapharm.bookmark.toggle")
-                .frame(minHeight: 44)
                 .alert("Local shortcut unavailable", isPresented: $bookmarkError) {
                     Button("OK", role: .cancel) { }
                 } message: {
@@ -204,8 +230,7 @@ private struct ModuleDetailView: View {
             }
         }
         .navigationTitle(module.title)
-        .scrollContentBackground(.hidden)
-        .background(NovaTheme.background)
+        .novaCatalogue()
     }
 }
 
@@ -230,7 +255,6 @@ private struct SavedModulesView: View {
             }
         }
         .navigationTitle("Saved")
-        .scrollContentBackground(.hidden)
-        .background(NovaTheme.background)
+        .novaCatalogue()
     }
 }

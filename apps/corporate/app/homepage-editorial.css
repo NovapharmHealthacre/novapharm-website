@@ -747,7 +747,7 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   isolation: isolate;
   overflow: hidden;
   height: auto;
-  min-height: clamp(760px, calc(100svh - 68px), 910px);
+  min-height: clamp(610px, 51vw, 734px);
   background:
     radial-gradient(ellipse at 68% 74%, rgba(255,243,215,.24), transparent 36%),
     linear-gradient(180deg, #ffffff 0%, #fcfdff 35%, #f4f8ff 59%, #e0edfc 100%);
@@ -763,16 +763,16 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(91px, 6.2vw, 111px) 24px 0;
+  padding: clamp(50px, 5.4vw, 82px) 24px clamp(260px, 24vw, 390px);
   text-align: center;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .npd-apple-eyebrow {
-  margin: 0 0 clamp(29px, 2.75vw, 45px);
-  color: #3d424a;
-  font-size: clamp(.78rem, 1.1vw, 1.2rem);
+  margin: 0 0 12px;
+  color: var(--np-color-accent);
+  font-size: .8125rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: .27em;
+  letter-spacing: .065em;
   text-transform: uppercase;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero h1 {
@@ -780,10 +780,10 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   max-width: 1500px;
   margin: 0;
   color: #07080b;
-  font-size: clamp(3.15rem, 5.05vw, 5.95rem);
-  font-weight: 720;
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  font-weight: 600;
   line-height: 1.055;
-  letter-spacing: -.052em;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .npd-apple-lead {
@@ -791,7 +791,7 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   max-width: 1100px;
   margin: clamp(15px, 1.30vw, 25px) 0 0;
   color: #62646a;
-  font-size: clamp(1.15rem, 1.89vw, 2.12rem);
+  font-size: clamp(1.1875rem, 2vw, 1.6875rem);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -.018em;
@@ -801,8 +801,8 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(13px, 1.7vw, 32px);
-  margin: clamp(29px, 2.35vw, 43px) 0 0;
+  gap: 14px;
+  margin: 24px 0 0;
   flex-wrap: wrap;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero :is(.nph-earth-primary,.nph-earth-secondary) {
@@ -814,7 +814,7 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   min-height: clamp(46px, 3.05vw, 56px);
   border: 1px solid #121215;
   border-radius: 999px;
-  padding: 12px clamp(24px, 2.4vw, 44px);
+  padding: 10px 22px;
   font-size: clamp(.92rem, 1.20vw, 1.27rem);
   font-weight: 530;
   line-height: 1.15;
@@ -824,24 +824,24 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-primary {
-  background: #0a0a0c;
-  border-color: #0a0a0c;
+  background: var(--np-color-accent);
+  border-color: var(--np-color-accent);
   color: white;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-secondary {
   background: rgba(255,255,255,.86);
-  border-color: #73767c;
-  color: #111114;
+  border-color: var(--np-color-accent);
+  color: var(--np-color-accent);
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-primary:hover {
-  background: #333439;
-  border-color: #333439;
+  background: var(--np-color-accent-strong);
+  border-color: var(--np-color-accent-strong);
   color: #fff;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-secondary:hover {
-  background: #fff;
-  border-color: #111114;
-  color: #111114;
+  background: var(--np-color-accent-strong);
+  border-color: var(--np-color-accent-strong);
+  color: #fff;
 }
 :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-hero-landscape {
   display: block;
@@ -851,7 +851,7 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
   left: 0;
   width: 100%;
   max-width: none;
-  height: auto;
+  height: clamp(245px, 24vw, 390px);
   aspect-ratio: 1400 / 305;
   object-fit: cover;
   object-position: center bottom;
@@ -884,41 +884,40 @@ body:has(.nph-editorial-home) .site-header .desktop-nav > a[href="/technology/"]
     max-width: none;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero {
-    min-height: clamp(695px, calc(100svh - 60px), 810px);
+    min-height: clamp(510px, 75vw, 600px);
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-hero-content {
-    padding: clamp(80px, 16vw, 116px) 22px 0;
+    padding: 44px 16px 208px;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .npd-apple-eyebrow {
     font-size: .72rem;
-    letter-spacing: .19em;
-    margin-bottom: 31px;
+    letter-spacing: .065em;
+    margin-bottom: 12px;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero h1 {
-    font-size: clamp(2.8rem, 9vw, 4.6rem);
+    font-size: clamp(2rem, 8.8vw, 2.6rem);
     line-height: 1.08;
-    letter-spacing: -.047em;
+    letter-spacing: normal;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .npd-apple-lead {
     max-width: 540px;
     font-size: clamp(1.1rem, 3.75vw, 1.5rem);
     line-height: 1.45;
-    margin-top: 22px;
+    margin-top: 14px;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .npd-apple-actions {
-    gap: 12px;
-    margin-top: 28px;
+    gap: 8px;
+    margin-top: 18px;
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero :is(.nph-earth-primary,.nph-earth-secondary) {
     min-height: 45px;
-    padding: 10px 16px;
+    padding: 10px 13px;
     font-size: clamp(.81rem, 3.2vw, .97rem);
   }
   :is(body[data-page="home"],body:has(.nph-editorial-home)) .npd-apple-home .nph-earth-hero .nph-earth-hero-landscape {
-    left: 50%;
-    width: max(900px, 245%);
-    height: auto;
-    transform: translateX(-50%);
+    width: 100%;
+    height: 208px;
+    object-position: 58% center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

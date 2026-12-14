@@ -25,6 +25,7 @@ struct NovaFDASourcePreviewView: View {
             }
         }
         .navigationTitle("US FDA sources")
+        .novaCatalogue()
         .accessibilityIdentifier("novapharm.fda.offline-sources")
     }
 }

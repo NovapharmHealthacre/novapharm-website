@@ -24,6 +24,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { MultimodalReviewScreen } from "./MultimodalReviewScreen";
 import { CLIP_MOBILE_RELEASE } from "./clip-research";
 import { MapsResearchScreen } from "./MapsResearchScreen";
+import { DestinationPane } from "./DestinationPane";
 import { CountryDirectoryScreen } from "./CountryDirectoryScreen";
 import { USFdaSourcePreviewScreen } from "./USFdaSourcePreviewScreen";
 import { ScienceResearchMobile } from "./ScienceResearchMobile";
@@ -142,7 +143,7 @@ function WorkspaceCard({ item, onPress }: { item: Workspace; onPress: () => void
       accessibilityRole="button"
       accessibilityLabel={item.title + ". Read prerequisites. Not enabled in this mobile app."}
       onPress={onPress}
-      style={styles.card}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.rowBetween}>
         <Text style={styles.cardTitle}>{item.title}</Text>
@@ -185,7 +186,7 @@ function Navigation({ selected, onSelect, largeText }: { selected: Screen; onSel
             accessibilityRole="tab"
             accessibilityLabel={tab.label}
             accessibilityState={{ selected: active }}
-            style={[styles.navItem, largeText && styles.navItemLarge, active && styles.navItemActive]}
+            style={({ pressed }) => [styles.navItem, largeText && styles.navItemLarge, pressed && styles.pressed, active && styles.navItemActive]}
             onPress={() => onSelect(tab.screen)}
           >
             <Text style={[styles.navLabel, active && styles.navLabelActive]}>{tab.label}</Text>
@@ -208,6 +209,8 @@ export default function App() {
   const [syntheticExample, setSyntheticExample] = useState<ReturnType<typeof inspectSyntheticFeature> | null>(null);
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("All regions");
+
+  const destination = selectedWorkspace?.slug ?? screen;
 
   const sources = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
@@ -255,7 +258,7 @@ export default function App() {
             key={name}
             accessibilityRole="button"
             accessibilityState={{ selected: region === name }}
-            style={[styles.regionOption, region === name && styles.regionSelected]}
+            style={({ pressed }) => [styles.regionOption, pressed && styles.pressed, region === name && styles.regionSelected]}
             onPress={() => setRegion(name)}
           >
             <Text style={[styles.regionLabel, region === name && styles.regionLabelSelected]}>{name}</Text>
@@ -271,11 +274,12 @@ export default function App() {
         <SafeAreaView style={styles.root} edges={["top", "right", "bottom", "left"]}>
       <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
       <View style={styles.appHeader}>
-        <Text style={styles.brand}>NOVAPHARM</Text>
-        <Text style={styles.appTitle} accessibilityRole="header">Intelligence</Text>
-        <Text style={styles.appSubtitle}>Global pharmaceutical research</Text>
+        {!largeText && <Text style={styles.brand}>NOVAPHARM</Text>}
+        <Text style={largeText ? styles.compactTitle : styles.appTitle} accessibilityRole="header">Intelligence</Text>
+        {screen === "overview" && !largeText && <Text style={styles.appSubtitle}>Global pharmaceutical research</Text>}
       </View>
 
+      <DestinationPane destination={destination}>
       {screen === "countries" ? (
         <CountryDirectoryScreen />
       ) : screen === "sources" ? (
@@ -297,7 +301,7 @@ export default function App() {
           contentContainerStyle={[styles.content, styles.contentLimit]}
         />
       ) : (
-        <ScrollView style={styles.list} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, styles.contentLimit]}>
+        <ScrollView key={destination} style={styles.list} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, styles.contentLimit]}>
           {notice}
           {screen === "overview" && (
             <>
@@ -366,7 +370,7 @@ export default function App() {
                   key={item.screen}
                   accessibilityRole="button"
                   accessibilityLabel={item.label + ". " + item.detail}
-                  style={[styles.card, styles.moreAction]}
+                  style={({ pressed }) => [styles.card, styles.moreAction, pressed && styles.pressed]}
                   onPress={() => changeScreen(item.screen)}
                 >
                   <Text style={styles.cardTitle}>{item.label}</Text>
@@ -551,7 +555,8 @@ export default function App() {
           <View style={styles.endSpacing} />
         </ScrollView>
       )}
-      <Navigation selected={screen} onSelect={changeScreen} largeText={largeText} />
+      </DestinationPane>
+      <Navigation selected={screen} onSelect={changeScreen} largeText={largeText || width < 380 * fontScale} />
         </SafeAreaView>
       </ThemeContext.Provider>
     </SafeAreaProvider>
@@ -561,39 +566,41 @@ export default function App() {
 function createStyles(palette: MobilePalette) {
   return StyleSheet.create({
   root: { flex: 1, backgroundColor: palette.canvas },
-  appHeader: { paddingHorizontal: 24, paddingTop: 18, paddingBottom: 16, borderBottomWidth: 1, borderColor: palette.border },
-  brand: { fontSize: 11, fontWeight: "700", letterSpacing: 1.8, color: palette.accent, marginBottom: 7 },
-  appTitle: { fontSize: 29, lineHeight: 36, fontWeight: "700", letterSpacing: -0.7, color: palette.primary },
+  appHeader: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12, alignSelf: "center", width: "100%", maxWidth: 960 },
+  brand: { fontSize: 12, fontWeight: "600", letterSpacing: 1.2, color: palette.accent, marginBottom: 4 },
+  compactTitle: { fontSize: 20, fontWeight: "700", color: palette.primary },
+  appTitle: { fontSize: 34, lineHeight: 41, fontWeight: "700", letterSpacing: -0.7, color: palette.primary },
   appSubtitle: { fontSize: 15, lineHeight: 22, color: palette.secondary, marginTop: 2 },
   list: { flex: 1 },
-  content: { paddingHorizontal: 22, paddingBottom: 28 },
+  content: { paddingHorizontal: 20, paddingBottom: 28 },
   contentLimit: { alignSelf: "center", width: "100%", maxWidth: 960 },
-  notice: { marginTop: 20, marginBottom: 24, padding: 16, borderRadius: 13, backgroundColor: palette.grouped },
+  notice: { marginTop: 10, marginBottom: 24, padding: 16, borderRadius: 20, backgroundColor: palette.grouped },
   noticeTitle: { color: palette.primary, fontSize: 14, fontWeight: "700", lineHeight: 20 },
-  noticeText: { color: palette.secondary, fontSize: 17, lineHeight: 25, marginTop: 6 },
+  noticeText: { color: palette.secondary, fontSize: 16, lineHeight: 23, marginTop: 6 },
   sectionHeading: { marginBottom: 12 },
-  sectionTitle: { fontSize: 23, lineHeight: 30, fontWeight: "700", color: palette.primary, letterSpacing: -0.4 },
+  sectionTitle: { fontSize: 28, lineHeight: 34, fontWeight: "700", color: palette.primary, letterSpacing: -0.5 },
   sectionIntro: { fontSize: 17, color: palette.secondary, lineHeight: 26, marginTop: 5 },
   count: { color: palette.secondary, fontSize: 14, marginBottom: 12 },
   metricGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginBottom: 10 },
-  metric: { flexGrow: 1, minWidth: 100, borderWidth: 1, borderColor: palette.border, borderRadius: 12, padding: 15 },
-  metricNumber: { fontSize: 26, fontWeight: "700", color: palette.primary, fontVariant: ["tabular-nums"] },
+  metric: { flexGrow: 1, flexBasis: 90, minWidth: 90, paddingVertical: 12 },
+  metricNumber: { fontSize: 34, fontWeight: "600", letterSpacing: -0.6, color: palette.primary, fontVariant: ["tabular-nums"] },
   metricLabel: { fontSize: 14, color: palette.secondary, lineHeight: 21, marginTop: 4 },
-  rule: { height: 1, backgroundColor: palette.border, marginVertical: 22 },
-  groupTitle: { fontSize: 14, color: palette.secondary, fontWeight: "700", marginTop: 17, marginBottom: 11, letterSpacing: 0.4 },
-  card: { backgroundColor: palette.canvas, borderWidth: 1, borderColor: palette.border, borderRadius: 12, padding: 16, marginBottom: 10 },
+  rule: { height: StyleSheet.hairlineWidth, backgroundColor: palette.border, marginVertical: 24 },
+  groupTitle: { fontSize: 14, color: palette.secondary, fontWeight: "700", marginTop: 20, marginBottom: 8, letterSpacing: 0.25 },
+  card: { backgroundColor: palette.grouped, borderRadius: 20, padding: 16, marginBottom: 12 },
+  pressed: { backgroundColor: palette.raised },
   moreAction: { minHeight: 56, justifyContent: "center" },
-  sourceCard: { backgroundColor: palette.canvas, borderWidth: 1, borderColor: palette.border, borderRadius: 12, padding: 15, marginBottom: 10 },
+  sourceCard: { backgroundColor: palette.grouped, borderRadius: 20, padding: 16, marginBottom: 12 },
   sourceHalf: { flex: 1, minWidth: 0 },
-  sourceRow: { gap: 10 },
+  sourceRow: { gap: 12 },
   sourceCountry: { color: palette.secondary, fontSize: 14, marginTop: 4, lineHeight: 21 },
   sourceDivider: { marginTop: 12, backgroundColor: palette.border, height: 1 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  cardTitle: { color: palette.primary, fontSize: 17, fontWeight: "600", lineHeight: 25, flexShrink: 1 },
-  cardAction: { color: palette.secondary, fontSize: 14, marginLeft: 10 },
+  cardTitle: { color: palette.primary, fontSize: 17, fontWeight: "600", lineHeight: 22, flexShrink: 1 },
+  cardAction: { color: palette.primary, fontWeight: "600", fontSize: 14, marginStart: 10 },
   description: { color: palette.secondary, fontSize: 17, lineHeight: 26, marginTop: 6 },
   meta: { color: palette.tertiary, fontSize: 14, lineHeight: 21, marginTop: 10 },
-  input: { borderWidth: 1, borderColor: palette.border, backgroundColor: palette.canvas, color: palette.primary, fontSize: 17, minHeight: 48, padding: 13, borderRadius: 10 },
+  input: { borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border, backgroundColor: palette.grouped, color: palette.primary, fontSize: 17, minHeight: 48, padding: 14, borderRadius: 14 },
   regionScroller: { flexGrow: 0, marginBottom: 15, marginTop: 12 },
   regionRow: { gap: 8, paddingBottom: 2 },
   regionOption: { minHeight: 44, paddingHorizontal: 14, justifyContent: "center", borderWidth: 1, borderColor: palette.border, borderRadius: 22 },
@@ -610,9 +617,9 @@ function createStyles(palette: MobilePalette) {
   syntheticGrid: { marginTop: 14, alignSelf: "flex-start", gap: 5 },
   syntheticRow: { flexDirection: "row", gap: 5 },
   syntheticPixel: { width: 40, height: 40, borderColor: palette.border, borderWidth: 1, borderRadius: 4 },
-  navigation: { flexDirection: "row", borderTopWidth: 1, borderColor: palette.border, backgroundColor: palette.grouped, paddingHorizontal: 10, paddingTop: 6, paddingBottom: 6 },
+  navigation: { flexDirection: "row", alignSelf: "center", justifyContent: "center", width: "96%", maxWidth: 680, borderRadius: 30, backgroundColor: palette.grouped, padding: 5, marginVertical: 6 },
   navigationLarge: { flexWrap: "wrap" },
-  navItem: { flex: 1, minHeight: 52, alignItems: "center", justifyContent: "center", borderRadius: 10, marginHorizontal: 2 },
+  navItem: { flex: 1, minHeight: 52, alignItems: "center", justifyContent: "center", borderRadius: 26, marginHorizontal: 2 },
   navItemLarge: { flex: 0, flexBasis: "46%", minHeight: 56, minWidth: 0 },
   navItemActive: { backgroundColor: palette.primary },
   navLabel: { fontSize: 14, fontWeight: "600", color: palette.secondary, textAlign: "center" },

@@ -8,6 +8,7 @@ import "../../../assets/css/novapharm-hig-materials.css";
 import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/novapharm-apple-27-web-adaptation.css";
 import "../../../assets/css/rtl-localization.css";
+import "../../../packages/design-system/src/app-interactions.css";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -81,9 +82,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         </script>
       </head>
       <body>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <a className="skip-link" href="#main-content" tabIndex={0}>Skip to main content</a>
         <SiteHeader locale={locale} />
-        <main id="main-content" lang="en-GB" data-np-untranslated>{children}</main>
+        <main id="main-content" lang="en-GB" data-np-untranslated tabIndex={-1}>{children}</main>
         <SiteFooter locale={locale} />
         <JsonLd id="technology-organisation-schema" value={technologyOrganisationSchema()} />
         <JsonLd id="technology-website-schema" value={technologyWebsiteSchema()} />

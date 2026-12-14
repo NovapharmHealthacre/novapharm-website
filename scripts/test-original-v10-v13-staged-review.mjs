@@ -4,6 +4,8 @@ import {open,stat,mkdir} from "node:fs/promises";
 import {constants} from "node:fs";
 import {resolve,join,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
+import {testPublicReflow} from "./lib/test-public-reflow.mjs";
+import {testPublicStoryMotion} from "./lib/test-public-story-motion.mjs";
 
 const root=resolve(process.argv[2]);
 const productionPreview=process.argv.includes("--production-preview");
@@ -33,6 +35,10 @@ try{
  for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   const browser=await driver.launch({headless:true});
   try{
+   if(productionPreview){
+    await testPublicStoryMotion(browser,origin,artifacts);
+    await testPublicReflow(browser,origin,artifacts);
+   }
    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     const context=await browser.newContext({viewport,locale:"en-GB",reducedMotion:"reduce",serviceWorkers:"block"});
     try{

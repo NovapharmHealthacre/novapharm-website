@@ -16,18 +16,16 @@ class NovaResearchActivity : Activity() {
     private var atlasOpen = false
 
     private fun showHome() {
+        val returning = atlasOpen
         atlasOpen = false
-        val root = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
-        root.addView(android.widget.Button(this).apply {
-            text = "Atlas — global healthcare intelligence"
-            setOnClickListener {
-                atlasOpen = true
-                setContentView(NovaAtlasV3Screen.create(this@NovaResearchActivity, ::showHome))
-            }
-        })
-        root.addView(NovaSparseCircuitResearchScreen.create(this, summary = null),
-            android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(root)
+        val home = NovaSparseCircuitResearchScreen.create(this, summary = null) {
+            atlasOpen = true
+            val atlas = NovaAtlasV3Screen.create(this, ::showHome)
+            setContentView(atlas)
+            atlas.revealDestination(returning = false)
+        }
+        setContentView(home)
+        if (returning) home.revealDestination(returning = true)
     }
 
     @Deprecated("Compatibility with the existing research preview activity")

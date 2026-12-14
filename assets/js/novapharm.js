@@ -12,6 +12,11 @@ const menuLabels = localizedMenuLabels[navigationLocale] || {
 };
 
 if (navToggle && siteNav) {
+  // Some retained commerce pages ship prebuilt navigation markup.
+  const skip = document.querySelector('.skip-link[href="#main"]');
+  if (skip) skip.tabIndex = 0;
+  const main = document.querySelector("main#main");
+  if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
   // A parent section is not the current page. Announce only exact destinations
   // to VoiceOver and other screen readers (including legacy generated headers).
   const normaliseNavigationPath = (path) => {
@@ -38,6 +43,11 @@ if (navToggle && siteNav) {
   navToggle.setAttribute("aria-label", menuLabels.open);
   siteNav.setAttribute("aria-label", menuLabels.nav);
   navToggle.addEventListener("click", () => setNavigation(!siteNav.classList.contains("open")));
+  document.addEventListener("focusin", (event) => {
+    if (siteNav.classList.contains("open") && !siteNav.contains(event.target) && !navToggle.contains(event.target)) {
+      setNavigation(false);
+    }
+  });
   siteNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setNavigation(false);
   });
@@ -51,7 +61,7 @@ if (navToggle && siteNav) {
     if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) setNavigation(false);
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 1120) setNavigation(false);
+    if (window.innerWidth > 1180) setNavigation(false);
   });
 }
 
@@ -157,7 +167,21 @@ if (siteHeader) {
 }
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const saveData = navigator.connection?.saveData === true;
+const reducedData = window.matchMedia("(prefers-reduced-data: reduce)");
+const saveData = navigator.connection?.saveData === true || reducedData.matches;
+if (saveData) document.documentElement.dataset.saveData = "true";
+
+// Use the existing observer only for editorial headings. Avoid dashboards,
+// input fields, nested reveal surfaces and content initially in the viewport.
+const storyHeadings = document.querySelectorAll(
+  "main > section:not(:first-of-type) h2, main > .section h2, .researchchapter10 .chapterimage10"
+);
+for (const heading of storyHeadings) {
+  if (!heading.closest("[data-reveal], article:not(.researchchapter10), form, dialog, details, [role=tabpanel], .terminal, [data-visual-reveal]") &&
+      heading.getBoundingClientRect().top >= window.innerHeight) {
+    heading.setAttribute("data-reveal", "story");
+  }
+}
 const revealNodes = [...document.querySelectorAll("[data-reveal]")];
 let revealObserver;
 // An optional animation must never hide page content if observer setup fails.
@@ -174,7 +198,7 @@ if (revealNodes.length && !motionPreference.matches && !saveData && typeof Inter
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -12%", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -5%", threshold: 0 });
     revealNodes.forEach((node) => revealObserver.observe(node));
     document.documentElement.dataset.motion = "ready";
   } catch {
@@ -192,6 +216,117 @@ if (typeof motionPreference.addEventListener === "function") {
   motionPreference.addEventListener?.("change", updateMotionPreference);
 } else {
   motionPreference.addListener?.(updateMotionPreference);
+}
+
+reducedData.addEventListener?.("change", (event) => {
+  if (event.matches) {
+    document.documentElement.dataset.saveData = "true";
+    revealAll();
+  }
+});
+
+
+// Keep navigation native. Only the two public stories opt into document
+// transitions, and a JS-free or unsupported browser still follows the link.
+if (document.querySelector("body[data-original-shared-chrome]")) {
+  const allowMotion = () => !motionPreference.matches && !reducedData.matches && !saveData;
+  const skipIfNeeded = (event) => {
+    if (!allowMotion()) event.viewTransition?.skipTransition();
+  };
+  window.addEventListener("pageswap", skipIfNeeded);
+  window.addEventListener("pagereveal", skipIfNeeded);
+
+  // Arrow keys scroll the focused comparison, leaving its cells and any
+  // nested controls to their native keyboard behaviours.
+  for (const region of document.querySelectorAll(".tablewrap12[data-research-table-scroll]")) {
+    region.addEventListener("keydown", event => {
+      if (event.target !== region || event.defaultPrevented || event.altKey || event.ctrlKey ||
+          event.metaKey || event.shiftKey || region.scrollWidth <= region.clientWidth) return;
+      const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      region.scrollBy({ left: direction * 48, behavior: "instant" });
+    });
+  }
+
+  const rail = document.querySelector("#research .researchchapters10");
+  if (rail && typeof rail.scrollBy === "function" && window.CSS?.supports("scroll-snap-type: inline mandatory")) {
+    const chapters = [...rail.querySelectorAll(".researchchapter10")];
+    const controls = document.createElement("div");
+    controls.className = "chapter-controls";
+    const counter = document.createElement("output");
+    counter.setAttribute("aria-live", "polite");
+    counter.setAttribute("aria-atomic", "true");
+    controls.append(counter);
+    const control = label => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("aria-controls", "research-chapters");
+      controls.append(button);
+      return button;
+    };
+    const previous = control("Previous research chapter");
+    const next = control("Next research chapter");
+    // Compare visual centres so native scrolling, RTL and window resizing
+    // use the same coordinates. Never move focus when the user swipes.
+    const centre = node => {
+      const rect = node.getBoundingClientRect();
+      return (rect.left + rect.right) / 2;
+    };
+    const nearest = () => {
+      const mid = centre(rail);
+      const distances = chapters.map(node => Math.abs(centre(node) - mid));
+      return distances.indexOf(Math.min(...distances));
+    };
+    let current = -1;
+    const announce = () => {
+      const index = nearest();
+      if (index === current) return;
+      current = index;
+      counter.textContent = "Chapter " + (index + 1) + " of " + chapters.length;
+      previous.setAttribute("aria-disabled", String(index === 0));
+      next.setAttribute("aria-disabled", String(index === chapters.length - 1));
+    };
+    const move = (index, instant = false) => {
+      if (!chapters[index]) return;
+      rail.scrollBy({
+        left: centre(chapters[index]) - centre(rail),
+        behavior: !instant && allowMotion() ? "smooth" : "instant",
+      });
+    };
+    previous.addEventListener("click", () => move(nearest() - 1));
+    next.addEventListener("click", () => move(nearest() + 1));
+    rail.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target !== rail) return;
+      const sign = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
+      const destination = { ArrowRight: current + sign, ArrowLeft: current - sign, Home: 0, End: chapters.length - 1 };
+      if (!Object.hasOwn(destination, event.key)) return;
+      event.preventDefault();
+      move(destination[event.key]);
+    });
+    rail.addEventListener("focusin", event => {
+      const index = chapters.indexOf(event.target.closest(".researchchapter10"));
+      if (index >= 0 && index !== current) move(index, true);
+    });
+    let pending = false;
+    const refresh = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; announce(); });
+    };
+    if (chapters.length > 1) {
+      rail.id = "research-chapters";
+      rail.setAttribute("role", "region");
+      rail.setAttribute("aria-label", "Research chapters");
+      rail.tabIndex = 0;
+      rail.dataset.rail = "";
+      rail.after(controls);
+      rail.addEventListener("scroll", refresh, { passive: true });
+      window.addEventListener("resize", refresh, { passive: true });
+      announce();
+    }
+  }
 }
 
 const networkStory = document.querySelector("[data-network-story]");
@@ -215,6 +350,65 @@ if (networkStory) {
     }, { rootMargin: "-35% 0px -45%", threshold: [0.1, 0.35, 0.65] });
     steps.forEach((step) => stepObserver.observe(step));
   }
+}
+
+// Improve a normal link to the approved, full-size image. Modified clicks,
+// downloads and older browsers keep the original navigation path.
+for (const photoLink of document.querySelectorAll(
+  "main[data-novabeauty-product-detail] :is(.npr-detail-hero .npr-image-link, .npd-product-visual .nbp-zoom)"
+)) {
+  if (typeof window.HTMLDialogElement?.prototype.showModal !== "function") continue;
+  const href = photoLink.getAttribute("href");
+  if (!href) continue;
+  const source = new URL(href, document.baseURI);
+  if (source.origin !== window.location.origin || !source.pathname.startsWith("/assets/media/products/")) continue;
+  photoLink.setAttribute("aria-haspopup", "dialog");
+  photoLink.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey || photoLink.hasAttribute("download")) return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "np-pack-dialog";
+    const toolbar = document.createElement("div");
+    toolbar.className = "np-pack-toolbar";
+    const title = document.createElement("span");
+    title.className = "np-pack-title";
+    title.id = "np-pack-title";
+    title.textContent = photoLink.closest("main").querySelector("h1")?.textContent?.trim() || "Product photograph";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const original = document.createElement("a");
+    original.className = "np-pack-original";
+    original.setAttribute("href", href);
+    original.textContent = "Original image";
+    const close = document.createElement("button");
+    close.className = "np-pack-close";
+    close.type = "button";
+    close.autofocus = true;
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close product photograph");
+    const image = document.createElement("img");
+    image.alt = photoLink.querySelector("img")?.alt || title.textContent;
+    image.src = source.href;
+    toolbar.append(title, original, close);
+    dialog.append(toolbar, image);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      if (e.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      photoLink.focus({ preventScroll: true });
+    }, { once: true });
+    document.body.append(dialog);
+    try {
+      dialog.showModal();
+      event.preventDefault();
+      close.focus({ preventScroll: true });
+    } catch {
+      dialog.remove();
+    }
+  });
 }
 
 document.querySelectorAll("[data-year]").forEach((node) => {

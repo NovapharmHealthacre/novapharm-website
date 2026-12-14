@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
+import {composePublicStory} from "./public-stories.mjs";
 const digest=b=>createHash("sha256").update(b).digest("hex");
 const version=b=>digest(b).slice(0,16);
 const svg=(b)=>"data:image/svg+xml;base64,"+b.toString("base64");
@@ -68,13 +69,20 @@ export async function prepareSharedChrome(target,scratch){
  const cssMarker="/* Source: apple-web-navigation.css */";
  assert.equal(css.split(cssMarker).length,2);
  const js=await readFile(join(target,"assets/js/novapharm.js"),"utf8");
- const navEnd="const motionPreference = window.matchMedia";
+ const navEnd="const networkStory = document.querySelector";
  const footerStart="/* Keep the approved public wordmark visible in full-page WebKit captures";
  assert.equal(js.split(navEnd).length,2);
  assert.equal(js.split(footerStart).length,2);
- // Reuse only the shared navigation and footer logic, not global form/account/network code.
+ // Reuse only the shared navigation, motion and footer logic, not global form/account/network code.
  const sharedJs="(()=>{\n"+js.split(navEnd)[0]+"\ndocument.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear());\n"+footerStart+js.split(footerStart)[1]+"\n})();";
- const sharedCss=foundation+cssMarker+css.split(cssMarker)[1]+
+ const interactionMarker="/* Source: public-interactions.css */";
+ assert.equal(css.split(interactionMarker).length,2);
+ const rtlMarker="/* Source: rtl-localization.css */";
+ const sections=css.split(interactionMarker)[1].split(rtlMarker);
+ assert.equal(sections.length,2,"Shared interactions must precede localization");
+ const interactions=sections[0];
+ const stories=await readFile("assets/css/public-stories.css","utf8");
+ const sharedCss=foundation+cssMarker+css.split(cssMarker)[1]+interactions+stories+
  "\n@media(max-width:1180px){.npd-header .npd-global-nav.site-nav{height:auto;background:#242426;align-items:stretch;}.npd-header .npd-global-nav.site-nav>a:last-child{margin:8px 0 0;min-height:44px;justify-content:center;}}";
  const dir=join(scratch,"assets/original-design");
  await writeFile(join(dir,"shared-chrome.css"),sharedCss);
@@ -92,6 +100,7 @@ export async function applySharedChrome(html,id,scratch,shared){
  });
  html=html.replace(first(html,"header"),shared.sharedHeader);
  html=html.replace(first(html,"footer"),"");
+ html=composePublicStory(html,id);
  // Place the established footer last, after the existing secure service/plan handoffs.
  html=html.replace("</body>",shared.sharedFooter+'<script src="/assets/original-design/shared-chrome.js?v='+shared.jsVersion+'" defer></script></body>');
  html=html.replace("</head>",'<link rel="stylesheet" href="/assets/original-design/shared-chrome.css?v='+shared.cssVersion+'"></head>');
@@ -106,5 +115,17 @@ export async function applySharedChrome(html,id,scratch,shared){
  await writeFile(path,updatedJs);
  html=html.replace('/assets/original-design/'+id+'-1.js?v='+version(originalJs),'/assets/original-design/'+id+'-1.js?v='+version(updatedJs));
  assert.ok(html.includes('/assets/original-design/'+id+'-1.js?v='+version(updatedJs)));
+ // Let CSS and the current motion preference govern the two research jumps.
+ if(id==="intelligence-v13"){
+  const researchPath=join(scratch,"assets/original-design/intelligence-v13-4.js");
+  const source=await readFile(researchPath,"utf8");
+  const jump=".scrollIntoView({behavior:'smooth'})";
+  assert.equal(source.split(jump).length,3);
+  const adapted=source.replaceAll(jump,".scrollIntoView()");
+  await writeFile(researchPath,adapted);
+  const asset="/assets/original-design/intelligence-v13-4.js?v=";
+  html=html.replace(asset+version(source),asset+version(adapted));
+  assert.ok(html.includes(asset+version(adapted)));
+ }
  return html;
 }

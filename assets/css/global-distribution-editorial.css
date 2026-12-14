@@ -296,3 +296,20 @@ body[data-page="distribution"] .ndist-final h2{
   }
   body[data-page="distribution"] .ndist-hero-actions{gap:15px}
 }
+
+/* Keep a real margin when the warehouse fills the viewport. */
+body[data-page="distribution"] .npd-commercial .ndist-hero-inner {
+  width: min(1280px, calc(100% - clamp(40px, 10vw, 144px)));
+}
+body[data-page="distribution"] .npd-commercial .ndist-hero h1 {
+  font-size: clamp(2rem, 4.6vw, 4.125rem);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.075;
+}
+body[data-page="distribution"] .ndist-hero-context { font-size: .8125rem; color: #303035; }
+@media (max-width: 760px) {
+  body[data-page="distribution"] .ndist-hero::after {
+    background: linear-gradient(#fafbfc 36%, rgb(250 251 252 / 96%) 66%, transparent 94%);
+  }
+}
