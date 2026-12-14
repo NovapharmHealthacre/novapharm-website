@@ -4,6 +4,11 @@ Material changes to the NovaPharm digital estate are recorded here. A release he
 
 ## [Unreleased]
 
+### Changed
+
+- Remove Innovation Technology promotions from the main public site. Preserve the scientific research section and the separate Intelligence service.
+- Rebuild the Products hero and search layout with the original pack photography and keyboard controls. Keep the existing Oncology release on its approved stylesheet and script.
+
 ### Added
 
 - Responsive storytelling and motion for the public homepage, technology preview and shared navigation. Updated web apps, customer accounts and native Intelligence previews honour motion preferences and preserve the existing service boundaries.

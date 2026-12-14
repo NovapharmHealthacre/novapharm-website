@@ -137,7 +137,7 @@ function primarySection(slug) {
 
 function header(slug = "") {
   const current = primarySection(slug);
-  return `<a class="skip-link" href="#main" tabindex="0">Skip to content</a>
+  return `<a class="skip-link" href="#main"${slug === "oncology" ? "" : ' tabindex="0"'}>Skip to content</a>
   <header class="site-header" data-site-header>
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="NovaPharm Healthcare home">

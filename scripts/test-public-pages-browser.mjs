@@ -489,7 +489,10 @@ for (const [engineName, browserType] of engines) {
               assert.ok(await heading.isVisible(), `${label}: approved heading must render`);
               const purpose = page.locator("[data-npx-purpose]");
               assert.equal(await purpose.count(), 1, `${label}: approved purpose must appear once`);
-              assert.equal(await purpose.locator(".npx-divisions a").count(), 4, `${label}: all four divisions required`);
+              assert.deepEqual(await purpose.locator(".npx-divisions a").evaluateAll(nodes =>
+                nodes.map(a => a.getAttribute("href"))), ["/oncology/", "/services/", "/technology/"]);
+              assert.doesNotMatch(await page.content(), /nit\.novapharmhealthcare\.com|Innovation Technology/i);
+              assert.equal(await page.locator('#v10-innovation a[href="#v10-research"]').count(),1);
               assert.match(await purpose.innerText(), /Healthcare is a human need/);
               assert.equal(await page.locator("[data-npx-assurance]").count(), 1);
               const state = await hero.evaluate((el) => {

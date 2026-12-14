@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {open,stat,mkdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {readFile,open,stat,mkdir} from "node:fs/promises";
 import {constants} from "node:fs";
 import {resolve,join,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
@@ -9,6 +10,22 @@ import {testPublicStoryMotion} from "./lib/test-public-story-motion.mjs";
 
 const root=resolve(process.argv[2]);
 const productionPreview=process.argv.includes("--production-preview");
+// Compare the finished, analytics-enabled artifact to the public release of
+// 10 December. Only the source stamp varies across otherwise identical builds.
+if(productionPreview) {
+ const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+ const page = await readFile(join(root,"oncology/index.html"), "utf8");
+ const normalized = page.replace(/<meta name="novapharm-source-sha" content="[a-f0-9]{40}">/g,
+   '<meta name="novapharm-source-sha" content="RELEASE">');
+ assert.equal(hash(normalized),"e66e9e05f831ef4c8175bbbf54de5191724b550eb3eb4d5169f07a921f52b574","Oncology HTML changed");
+ for (const [path, expected] of [
+   ["assets/css/novapharm.bundle.css","57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667"],
+   ["assets/js/novapharm.js","e3cfb3ff23c46f492691e44c8e37ec227f1cf9dd9b7bfff4fdafc3f66af7e125"]
+ ]) assert.equal(hash(await readFile(join(root,path))),expected,path);
+ const shop = await readFile(join(root,"products/index.html"),"utf8");
+ assert.ok(shop.includes("/assets/css/public-interactions.css") && shop.includes("/assets/js/public-interactions.js"));
+ assert.doesNotMatch(shop,/src="\/assets\/js\/novapharm\.js/);
+}
 const artifacts=resolve("artifacts/original-design/"+(productionPreview?"production-shaped":"staged-canonical"));
 await mkdir(artifacts,{recursive:true});
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".svg":"image/svg+xml",".woff2":"font/woff2",".ico":"image/x-icon"};
@@ -50,6 +67,12 @@ try{
       assert.equal(response.status(),200);
       assert.equal(await page.locator("body").getAttribute(productionPreview?"data-original-design-release":"data-original-design-review"),id);
       assert.equal(await page.locator("main > section").count(),sections);
+      assert.doesNotMatch(await page.content(),/nit\.novapharmhealthcare\.com|Innovation Technology|NIT artwork/i);
+      if(id==="homepage-v10"){
+       assert.equal(await page.locator(".orgs > a.org").count(),3);
+       assert.equal(await page.locator("#innovation a").getAttribute("href"),"#research");
+       assert.equal(await page.locator("#research").count(),1);
+      }
       assert.ok(await page.locator(hero).isVisible());
       assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),productionPreview?"index, follow, max-snippet:-1, max-image-preview:large":"noindex, nofollow");
       const reject=page.locator('[data-consent-action="reject"]:visible').first();
@@ -84,7 +107,7 @@ try{
        if(id==="homepage-v10"){
         const {officialMasters}=await import("./lib/original-v10-v13-shared-chrome.mjs");
         const masters=await officialMasters();
-        for(const name of ["NovaPharm Healthcare","NovaPharm Distribution","NovaPharm Intelligence","NovaPharm Innovation Technology"]){
+        for(const name of ["NovaPharm Healthcare","NovaPharm Distribution","NovaPharm Intelligence"]){
          const imgs=await page.locator('main img[alt="'+name+'"]').evaluateAll(async nodes=>{await Promise.all(nodes.map(n=>n.decode()));return nodes.map(n=>n.getAttribute("src"));});
          assert.ok(imgs.includes(masters.get(name)),name+" exact vector missing");
         }

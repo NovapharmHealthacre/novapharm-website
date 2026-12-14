@@ -13,6 +13,19 @@ function replaceOnce(html, pattern, replacement) {
   return result;
 }
 
+// Apply current divisions to compiled pages. The archived originals, photo
+// credits, section order and media rights records stay intact.
+export function presentResearch(html) {
+  html = replaceOnce(html, /<a class="org" href="https:\/\/nit\.novapharmhealthcare\.com\/">[\s\S]*?<\/a>/g, "");
+  html = replaceOnce(html, /<div class="nit-on-photo">[\s\S]*?<\/div>/g, "");
+  html = replaceOnce(html, /05 \/ NovaPharm Innovation Technology/g, "05 / Scientific research");
+  html = replaceOnce(html, /<p>Pharmaceutical strategy, product development, technology transfer and digital execution\.[^<]*<\/p><a class="simple" href="https:\/\/nit\.novapharmhealthcare\.com\/">[^<]*<\/a>/g,
+    '<p>How can researchers connect evidence across disciplines? Explore the questions behind NOVA’s proposed research programme.</p><a class="simple" href="#research">Explore the research agenda ↓</a>');
+  html = html.replace(" NIT artwork from its saved letterhead;", "");
+  assert.doesNotMatch(html, /nit\.novapharmhealthcare\.com|innovation technology|NIT artwork/i);
+  return html;
+}
+
 export function composePublicStory(html, id) {
   // The original-design overlay runs after the ordinary storefront withdrawal.
   // Apply the same rule here so rebuilding cannot surface historical offers.
