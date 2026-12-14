@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { verifyOriginalHtml } from "./lib/original-v10-v13-production-contract.mjs";
 import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
 const args = process.argv.slice(2);
 const staged = args[0] === "--artifact";
@@ -20,7 +21,28 @@ async function live(file) {
 }
 const get = staged ? async file => read(file) : live;
 const css = "assets/css/intelligence-v7.css";
-verifyV7Canonical((await get("technology/index.html")).toString("utf8"), sha, hash(read(css)));
+const canonical = (await get("technology/index.html")).toString("utf8");
+const liveOriginal = !staged && canonical.includes('data-original-design-release="intelligence-v13"');
+if (liveOriginal) {
+  // The production V13 page has its own reviewed HTML and content-addressed
+  // scripts. Pin the expected source, never infer it from the network response.
+  verifyOriginalHtml(canonical, "intelligence-v13", sha);
+  for (const tag of ["main", "h1", "header", "footer"]) {
+    assert.equal(canonical.match(new RegExp("<" + tag + "\\b", "g"))?.length, 1, tag);
+  }
+  assert.equal(canonical.match(/<section\b/g)?.length, 11);
+  const expected = ["intelligence-v13.css", "services.css", "shared-chrome.css",
+    "intelligence-v13-1.js", "intelligence-v13-2.js", "intelligence-v13-3.js",
+    "intelligence-v13-4.js", "intelligence-v13-media.js", "shared-chrome.js"];
+  const assets = [...canonical.matchAll(/(?:src|href)="\/assets\/original-design\/([a-z0-9-]+\.(?:js|css))\?v=([a-f0-9]{16})"/g)];
+  assert.deepEqual(assets.map(m => m[1]).sort(), expected.slice().sort());
+  for (const name of expected) {
+    const version = assets.find(m => m[1] === name)[2];
+    assert.equal(hash(await get("assets/original-design/" + name)).slice(0,16), version, name);
+  }
+} else {
+  verifyV7Canonical(canonical, sha, hash(read(css)));
+}
 const legacy = (await get("technology/legacy/index.html")).toString("utf8");
 assert.ok(legacy.includes('id="npi-exp-shell"') && legacy.includes('id="intelligence-workspace-directory"'));
 assert.equal((legacy.match(/data-npi-workspace="/g)||[]).length, 22);
@@ -33,4 +55,4 @@ for (const file of files) {
   assert.ok(bytes.length > 0, file);
   assert.equal(hash(bytes), hash(read(file)), "V7 released bytes differ: " + file);
 }
-console.log("Verified V7 canonical design, exact source receipt, asset bytes and retained 22-workspace experience.");
+console.log("Verified", liveOriginal ? "V13" : "V7", "canonical design, exact source, asset bytes and retained 22-workspace experience.");
