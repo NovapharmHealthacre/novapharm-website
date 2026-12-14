@@ -2,6 +2,8 @@
 
 [Website and mobile apps](https://github.com/NovapharmHealthacre/novapharm-website/pull/1676) · [Innovation Technology](https://github.com/NovapharmHealthacre/novapharm-innovation-technology/pull/9) · [Web checks](https://github.com/NovapharmHealthacre/novapharm-website/pull/1676/checks)
 
+**Main website and apps merged in [#1676](https://github.com/NovapharmHealthacre/novapharm-website/pull/1676).** [Build and release checks](#build-and-release-checks) · [Live Innovation Technology site](https://nit.novapharmhealthcare.com/)
+
 **[Watch mobile](navigation-390.webm) · [Watch desktop](navigation-1440.webm)**
 
 These short recordings show the working preview in Chromium. Follow the headline and horizon as they arrive, then the menu, chapter change and research disclosure. The browser switches to reduced motion before entering Technology. If GitHub offers a download, open the WebM file in a browser.
@@ -51,12 +53,12 @@ Open the product photograph with a tap or the Enter key. Escape or the close but
 
 ### Evidence and remaining review
 
-The website recordings and screenshots come from the [browser run for `cfb7dc5`](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135994016/job/151149799254). The Innovation Technology previews come from its [separate browser run](https://github.com/NovapharmHealthacre/novapharm-innovation-technology/actions/runs/49105364155). This gallery lives on a separate review branch. The NovaPharm website and native apps are still review builds. Innovation Technology is live.
+The website recordings and screenshots come from the [merged build for `74509dd`](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785116). The Innovation Technology previews come from its [separate browser run](https://github.com/NovapharmHealthacre/novapharm-innovation-technology/actions/runs/49105364155). This gallery lives on a separate review branch. The main NovaPharm website and native apps have not been deployed from this merge. Innovation Technology is live.
 
 - [Chromium](chromium-reflow.json) and [WebKit](webkit-reflow.json) each passed 196 responsive checks on 28 representative public paths. Widths ranged from 320 to 1920 pixels. Tests used an empty synthetic offer list.
 - [NIT layout results](innovation-layout.json) cover 12 routes across five widths in both engines. Menu focus and directional tabs passed in each browser.
-- [Corporate web app](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135993975/job/151149811109) passed 248 route and viewport checks across 62 routes. The native [iPhone Simulator](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135994118/job/151150449120) passed 11 Swift tests and five UI tests. The [Android build and unit tests](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135993941/job/151149858592) passed. Android device behaviour still needs verification.
-- [The sitemap and commerce audit](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135994133/job/151149792868) recorded 477 checks on 159 staged routes with zero blocking geometry findings. The [earlier live audit](routes.csv) reached 453 public HTML addresses on 12 December through the sitemap and page links. A successful response alone cannot establish that every interaction works.
+- [Corporate web app](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135993975/job/151149811109) passed 248 route and viewport checks across 62 routes. The native [iPhone Simulator](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49135994118/job/151150449120) passed 11 Swift tests and five UI tests. The [Android build and unit tests](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785206) passed. Android device behaviour still needs verification.
+- [The sitemap and commerce audit](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785144) recorded 477 checks on 159 staged routes with zero blocking geometry findings. The [earlier live audit](routes.csv) reached 453 public HTML addresses on 12 December through the sitemap and page links. A successful response alone cannot establish that every interaction works.
 
 | Browser observations | Previous review | Current review |
 |:--|--:|--:|
@@ -68,3 +70,26 @@ The website recordings and screenshots come from the [browser run for `cfb7dc5`]
 Every remaining small target was classified as an inline link. The audit found two more of these occurrences than in the previous review. Review the surrounding space and the use of each link. Image advisories cover 48 image paths on 33 pages. Check those photos at the indicated viewport and pixel density before replacing any artwork.
 
 Observations can repeat across viewports and pages. These files contain only public content. The private mobile previews, signed-in records and live transactions are excluded.
+
+### Build and release checks
+
+[Merge `74509dd`](https://github.com/NovapharmHealthacre/novapharm-website/commit/74509ddcc9206961c3e0fe86c0aab7284d0fb55e) has the same Git file tree as the reviewed branch. On 14 December 2026, [the publisher](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785100) confirmed the production hold and skipped build and deployment. The [homepage](https://novapharmhealthcare.com/) and [Technology](https://novapharmhealthcare.com/technology/) still served [the earlier release](https://github.com/NovapharmHealthacre/novapharm-website/commit/5dea8831b23d3e575c632f170cad6bace258f3df) at verification.
+
+- All five workflows required for the [owner review](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/scripts/lib/original-v10-v13-sole-owner-contract.mjs) passed. Of the 27 workflows triggered by the merge, 26 passed. The live Intelligence check failed as detailed below.
+- The [post-merge browser archive](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785116/artifacts/16713320052) contains `production-receipt.json`. Its SHA-256 digest field was recomputed and verified. All 34 supporting asset hashes match the pre-merge review. The two HTML hashes changed. Both routes passed the staged browser tests.
+- The [release procedure](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/docs/original-v10-v13-guarded-publication.md) requires release authorization tied to the merged build. The [media dossier](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/docs/original-v10-v13-sole-owner-rights.json) passed structural and hash checks for all 26 entries. This technical check cannot establish usage rights or replace personal review.
+- The [Oncology check](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/scripts/verify-original-design-oncology-unchanged.mjs) requires the page and its linked assets to remain unchanged. A comparison of the 19 live assets to the merged source found the two differences below. This comparison does not replace the publisher’s full staged check. A coordinated release covering shared assets is needed before publication.
+- The [live Intelligence check](https://github.com/NovapharmHealthacre/novapharm-website/actions/runs/49200785114) still expects `novapharm-intelligence-approved.svg`. The live legacy hero references `novapharm-intelligence-logo.svg`, whose bytes match the approved primary logo in the repository. [Draft #1564](https://github.com/NovapharmHealthacre/novapharm-website/pull/1564) addresses this filename and adds a byte comparison. Check the remaining live assertions against the released revision once it is published.
+
+| Asset | Live SHA-256 prefix | Merged SHA-256 prefix |
+|---|---|---|
+| [/assets/css/novapharm.bundle.css](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/assets/css/novapharm.bundle.css) | `57a10fc93493c9ac` | `d11468eb02bfb9ea` |
+| [/assets/js/novapharm.js](https://github.com/NovapharmHealthacre/novapharm-website/blob/74509ddcc9206961c3e0fe86c0aab7284d0fb55e/assets/js/novapharm.js) | `e3cfb3ff23c46f49` | `17c3210f476d1440` |
+
+| Review identifier | Value |
+|---|---|
+| Merged commit | `74509ddcc9206961c3e0fe86c0aab7284d0fb55e` |
+| Two-page receipt digest | `50b3164f4ef24d92a737dd228159a5ac4f32b94acfb958edc0420cd53f2bf234` |
+| Media dossier SHA-256 | `d7c7c51a9664777874a8c25f36f9dd65adb83f361aee6fddc1ed6d433cabee82` |
+
+These identifiers belong to this build only. Any further code change requires a new build, a fresh comparison and renewed review.
