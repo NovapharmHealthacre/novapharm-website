@@ -80,3 +80,8 @@ test("rejects duplicate, missing, extra, malformed or free-text case fields", ()
     assert.throws(() => evaluateNovaResearchCases(item), e => e.code === "nova_evaluation_input_rejected");
   }
 });
+
+test("sparse reference arrays never earn grounding credit", () => {
+  assert.throws(() => evaluateNovaResearchCases({cases:[{caseId:"A",expectedLabel:"supported",referenceSourceIds:new Array(1)}],predictions:[{caseId:"A",outputLabel:"supported",citedSourceIds:["s1"],confidence:1}]}), e=>e.code==="nova_evaluation_input_rejected");
+  assert.throws(() => evaluateNovaResearchCases({cases:[{caseId:"A",expectedLabel:"supported",referenceSourceIds:["s1"]}],predictions:[{caseId:"A",outputLabel:"supported",citedSourceIds:new Array(1),confidence:1}]}), e=>e.code==="nova_evaluation_input_rejected");
+});

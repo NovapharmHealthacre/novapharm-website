@@ -7,6 +7,7 @@ import { modelMicroscopeInspectionStages, type NovaMlWorkspaceSlug, novaMlAlignm
 import { ClipVisualSearch } from "./clip-visual-search";
 import { MultimodalReviewPanel } from "./multimodal-review-panel";
 import styles from "./nova-ml-workspaces.module.css";
+import { NovaEvaluationResearchPanel } from "./nova-pandora-research-panels";
 
 const gates = [
   { id: "rights", title: "Data and model rights", detail: "Authorised source, licence, purpose and retention are documented." },
@@ -55,6 +56,7 @@ export function NovaMlWorkspace({ kind }: Readonly<{ kind: NovaMlWorkspaceSlug }
       </dl>
     </header>
 
+    {kind === "nova-ml-studio" ? <NovaEvaluationResearchPanel /> : null}
     {isModelMicroscope ? <section className={styles.section} aria-labelledby="model-microscope-registry">
       <h2 id="model-microscope-registry">Model inspection registry</h2>
       <p className={styles.boundary} role="status"><strong>No approved inspection artifacts available.</strong> This interface does not load model weights, compute neuron activations, generate feature images, retrieve OpenAI model internals or call any outside service. A verified, protected backend and approved non-patient artifacts are required before an inspector can display observations.</p>
