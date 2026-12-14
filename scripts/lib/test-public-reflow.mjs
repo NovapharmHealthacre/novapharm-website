@@ -43,6 +43,32 @@ export async function testPublicReflow(browser, origin, artifacts) {
       assert.equal(response?.status(), 200, path);
       const consent = page.locator('[data-consent-action="reject"]:visible').first();
       if (await consent.count()) await consent.click();
+      if (path === "/products/") {
+        const gallery = page.locator(".nb-showcase");
+        const photo = gallery.locator(".nps-hero-art img");
+        await photo.evaluate(img => img.decode());
+        const rect = await photo.boundingBox();
+        assert.ok(rect.width >= 180 && rect.height >= 180, "Store photo must occupy its mobile hero");
+        const browse = page.getByRole("button", {name:"Browse",exact:true});
+        await browse.click();
+        await page.locator("#nb-shop-links").waitFor({state:"visible"});
+        await page.keyboard.press("Escape");
+        assert.equal(await browse.getAttribute("aria-expanded"),"false");
+        assert.ok(await browse.evaluate(node => document.activeElement === node));
+        await page.screenshot({path:join(artifacts,engine+"-shop-390.png")});
+        const next = gallery.getByRole("button",{name:"Next product"});
+        await next.click();
+        await gallery.getByRole("link",{name:"Wellman Original"}).waitFor();
+        assert.ok((await photo.getAttribute("src")).includes("/5021265221301/"));
+        assert.equal(await photo.evaluate(el=>el.getAnimations().length),0);
+        await next.focus();
+        await page.keyboard.press("ArrowLeft");
+        await gallery.getByRole("link",{name:"Floradix IntestCare"}).waitFor();
+        await page.setViewportSize({width:1440,height:900});
+        await page.locator("#nb-shop-links").waitFor({state:"visible"});
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await page.screenshot({path:join(artifacts,engine+"-shop-1440.png")});
+      }
       if (path === "/products/health-and-wellbeing/") {
         const products = await page.locator("a[href]").evaluateAll(links =>
           links.map(a => a.getAttribute("href")).filter(href =>

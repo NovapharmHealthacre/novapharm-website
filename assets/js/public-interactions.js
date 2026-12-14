@@ -352,6 +352,104 @@ if (networkStory) {
   }
 }
 
+// Product photography uses the same local files and descriptions as the
+// collection below. Navigation never changes eligibility, prices or the Bag.
+for (const store of document.querySelectorAll("main[data-novabeauty-signature]")) {
+  const nav = store.querySelector("#nb-shop-links");
+  const browse = store.querySelector(".nb-browse");
+  const compact = window.matchMedia("(max-width: 700px)");
+  const filters = store.querySelector(".nb-filter-options");
+  if (nav && browse) {
+    const setBrowse = open => {
+      browse.setAttribute("aria-expanded", String(open));
+      nav.hidden = compact.matches && !open;
+    };
+    const sync = () => {
+      browse.hidden = !compact.matches;
+      setBrowse(false);
+    };
+    sync();
+    compact.addEventListener?.("change", sync);
+    browse.addEventListener("click", () => {
+      setBrowse(nav.hidden);
+      if (!nav.hidden) nav.querySelector("a")?.focus({preventScroll: true});
+    });
+    store.addEventListener("keydown", event => {
+      if (event.key === "Escape" && compact.matches && !nav.hidden) {
+        setBrowse(false);
+        browse.focus();
+      }
+    });
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) setBrowse(false);
+    });
+  }
+  if (filters && compact.matches) filters.open = false;
+  for (const link of store.querySelectorAll('a[href="#nps-discovery"]')) {
+    link.addEventListener("click", () => {
+      const input = store.querySelector("#nps-query");
+      if (input?.getClientRects().length) input.focus({preventScroll:true});
+    });
+  }
+  const stage = store.querySelector(".nb-showcase");
+  if (!stage) continue;
+  const hero = stage.closest(".nps-hero");
+  const photo = stage.querySelector(".nps-hero-art img");
+  const caption = stage.querySelector(".nb-current");
+  const sources = [...store.querySelectorAll("[data-nb-photos] img")];
+  const names = ["Floradix IntestCare", "Wellman Original", "Centrum Advance"];
+  const items = sources.map((source, i) => {
+    const src = source.getAttribute("src");
+    const id = src?.match(/^\/assets\/media\/products\/connective\/(\d{13})\/front-800\.webp$/)?.[1];
+    return id && { src, alt: source.alt, name: names[i], href: "/products/health-and-wellbeing/" + id + "/" };
+  });
+  if (!photo || !caption || items.length !== names.length || items.some(item => !item)) continue;
+  let selected = 0;
+  let requested = 0;
+  const show = async step => {
+    const index = selected = (selected + step + items.length) % items.length;
+    const ticket = ++requested;
+    const item = items[index];
+    const next = new Image();
+    next.src = item.src;
+    try { await next.decode(); } catch { return; }
+    if (ticket !== requested) return;
+    photo.src = item.src;
+    photo.alt = item.alt;
+    caption.href = item.href;
+    caption.textContent = item.name;
+    hero.dataset.nbTone = String(index);
+    if (photo.animate && !document.documentElement.hasAttribute("data-save-data") &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const direction = getComputedStyle(stage).direction === "rtl" ? -step : step;
+      photo.getAnimations().forEach(animation => animation.cancel());
+      photo.animate([{opacity: .35, translate: direction * 22 + "px 0"}, {opacity: 1, translate: "0 0"}],
+        {duration: 430, easing: "cubic-bezier(.22,1,.36,1)"});
+    }
+  };
+  for (const control of stage.querySelectorAll("[data-nb-step]")) {
+    control.hidden = false;
+    control.addEventListener("click", () => show(Number(control.dataset.nbStep)));
+  }
+  stage.addEventListener("keydown", event => {
+    if (!["ArrowLeft","ArrowRight"].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    show((event.key === "ArrowRight" ? 1 : -1) * (getComputedStyle(stage).direction === "rtl" ? -1 : 1));
+  });
+  let start;
+  photo.addEventListener("touchstart", e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive: true});
+  photo.addEventListener("touchend", e => {
+    if (!start || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.6)) show((dx < 0 ? 1 : -1) * (getComputedStyle(stage).direction === "rtl" ? -1 : 1));
+  }, {passive: true});
+  photo.addEventListener("touchcancel", () => { start = null; }, {passive: true});
+}
+
 // Improve a normal link to the approved, full-size image. Modified clicks,
 // downloads and older browsers keep the original navigation path.
 for (const photoLink of document.querySelectorAll(
