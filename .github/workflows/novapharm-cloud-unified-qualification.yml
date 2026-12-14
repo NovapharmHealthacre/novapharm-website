@@ -1,0 +1,114 @@
+name: Cloud-only unified application integration qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/novapharm-cloud-unified-qualification.yml'
+      - 'scripts/ci/prepare-cloud-unified-candidate.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-cloud-unified-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platforms:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    name: Cloud qualification / ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - platform: web-backend
+            runner: ubuntu-24.04
+          - platform: ios
+            runner: macos-latest
+          - platform: android
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_CONFIG_FILE: /dev/null
+      AWS_SHARED_CREDENTIALS_FILE: /dev/null
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reconcile pinned application, NOVA and Atlas source locally on cloud runner
+        run: bash scripts/ci/prepare-cloud-unified-candidate.sh
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Install locked web dependencies
+        if: matrix.platform == 'web-backend'
+        run: npm ci --ignore-scripts --prefer-offline
+      - name: Compile and test integrated Web and backend
+        if: matrix.platform == 'web-backend'
+        run: |
+          set -euo pipefail
+          npm run build
+          npm run workspace:check
+          npm run portal:check
+          npm run api:check
+          npm run technology:check
+          npm run test:medicines-intelligence
+          npm run test:internal-ai
+          npm run test:production-security
+          npm run supply-chain:validate
+      - name: Native Swift catalogue and unsigned simulator build
+        if: matrix.platform == 'ios'
+        run: |
+          set -euo pipefail
+          node --test scripts/test-novapharm-native-ios-source-parity.mjs
+          swift test --package-path native/novapharm-intelligence-ios
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd native/novapharm-intelligence-ios
+          xcodegen generate
+          xcodebuild -project NovaPharmNative.xcodeproj -scheme NovaPharmNative -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/novapharm-ios" CODE_SIGNING_ALLOWED=NO build
+          test -d "$RUNNER_TEMP/novapharm-ios/Build/Products/Debug-iphonesimulator/NovaPharmNative.app"
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582
+        if: matrix.platform == 'android'
+        with:
+          gradle-version: '8.9'
+      - name: Compile Android debug and test denial boundaries
+        if: matrix.platform == 'android'
+        working-directory: native/novapharm-intelligence-android
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -d "$ANDROID_HOME/platforms/android-35" ]; then "$sdkmanager" --install 'platforms;android-35'; fi
+          if [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt" ]; then "$sdkmanager" --install 'build-tools;35.0.0'; fi
+          gradle --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/android-permissions.txt"
+          if grep -q 'uses-permission' "$RUNNER_TEMP/android-permissions.txt"; then echo 'Offline shell permission regression'; exit 1; fi
+          gradle --no-daemon --stacktrace -PnovaAtlasMaps=true :app:compileDebugKotlin :app:processDebugMainManifest
+      - name: Record acceptance boundary
+        if: always()
+        run: |
+          echo 'Cloud source qualification only; no production deployment, public application artifact, AWS credentials, live inference or data migration.' >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    if: always()
+    needs: platforms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all three cloud qualification lanes
+        env:
+          RESULT: ${{ needs.platforms.result }}
+        run: test "$RESULT" = success
