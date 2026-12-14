@@ -88,3 +88,27 @@ jobs:
           retention-days: 3
       - name: Run all registered cross-estate regression contracts
         run: node scripts/ci/verify-unified-ci-contract.mjs --run
+
+      - name: Build and run isolated NOVA CPU pilot container (never publish)
+        shell: bash
+        env:
+          NOVA_PILOT_BASE: docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+        run: |
+          set -euo pipefail
+          out="$(mktemp -d)"
+          trap 'rm -rf "$out"; docker image rm nova-cpu-pilot:ci >/dev/null 2>&1 || true' EXIT
+          docker build --platform linux/amd64 --network none --build-arg BASE_IMAGE="$NOVA_PILOT_BASE" -f infra/nova/training-pilot/Dockerfile -t nova-cpu-pilot:ci .
+          timeout 60s docker run --rm --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --memory 256m --cpus 1 --pids-limit 64 -v "$out:/opt/ml/model:rw" nova-cpu-pilot:ci train
+          python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          folder = pathlib.Path(sys.argv[1])
+          model = json.loads((folder / "model.json").read_text())
+          evaluation = json.loads((folder / "evaluation.json").read_text())
+          assert model["weights"] == evaluation["weights"]
+          assert model["production_approved"] is False
+          assert evaluation["status"] == "synthetic_cpu_baseline_passed"
+          assert evaluation["heldout_mse"] < 0.002
+          assert evaluation["ergo_invoked"] is False
+          assert evaluation["aws_training_job_created"] is False
+          print("NOVA pilot container: isolated synthetic training artifact acceptance passed")
+          PY
