@@ -385,7 +385,7 @@ for (const store of document.querySelectorAll("main[data-novabeauty-signature]")
     });
   }
   if (filters && compact.matches) filters.open = false;
-  for (const link of store.querySelectorAll('a[href="#nps-discovery"]')) {
+  for (const link of store.querySelectorAll('a[href="#nps-discovery"]:not([data-nps-shop-all])')) {
     link.addEventListener("click", () => {
       const input = store.querySelector("#nps-query");
       if (input?.getClientRects().length) input.focus({preventScroll:true});

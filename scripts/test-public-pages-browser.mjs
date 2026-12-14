@@ -657,6 +657,18 @@ for (const [engineName, browserType] of engines) {
               if(viewport.name==="desktop-1440")assert.equal(await page.locator(".nps-services a").evaluateAll(els=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().top))).size),1,label+": desktop utilities wrap");
               assert.equal(await page.locator("[data-nps-category=All]").count(),1,label+": Shop all tab missing");
               assert.equal(await page.locator("[data-nps-filter]").count(),6,label+": filter controls missing");
+              // Browsing must leave the screen clear for the catalogue. Only
+              // the explicit search action should ask for the mobile keyboard.
+              const search = page.locator("#nps-query");
+              await search.waitFor({state:"visible"});
+              await search.evaluate(input => input.addEventListener("focus", () => {
+                input.dataset.sawFocus = "true";
+              }, {once:true}));
+              await page.locator(".nb-choices [data-nps-shop-all]").click();
+              assert.equal(await search.getAttribute("data-saw-focus"), null, label+": browsing focused search");
+              assert.ok(await page.locator("#nps-all-products").isVisible(),label+": catalogue has not opened");
+              await page.locator(".nb-choices .nb-find").click();
+              assert.equal(await search.getAttribute("data-saw-focus"),"true",label+": explicit search focus missing");
               if (viewport.name === "mobile-390") {
                 // Verify the actual clickable hit areas with the category strip
                 // fully on screen. Scrolling later to Essentials can leave only
