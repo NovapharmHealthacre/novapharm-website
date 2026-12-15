@@ -70,3 +70,62 @@ test("checked-in public technology route exposes the same 22 workspaces as canon
   assert.match(publicArtifact, /href="https:\/\/intelligence\.novapharmhealthcare\.com\/"/u);
   assert.doesNotMatch(publicArtifact, /data-npi-workspace-access="(?:enabled|active|unlocked)"/u);
 });
+
+
+const { rankWorkspaceDirectory, workspaceDirectoryMetadata, MII_VERSION } = await import("../src/core/nova-experience-mii.mjs");
+
+test("MII catalogue matches all canonical public metadata", () => {
+  assert.deepEqual(workspaceDirectoryMetadata, entries.map(([,slug,title,group,state,summary]) => ({slug,title,group,state,summary})));
+  assert.ok(Object.isFrozen(workspaceDirectoryMetadata));
+  assert.ok(workspaceDirectoryMetadata.every(Object.isFrozen));
+});
+
+test("MII default ordering, relevance, explicit topics and exclusions", () => {
+  const baseline = rankWorkspaceDirectory({limit:22});
+  assert.equal(baseline.version, MII_VERSION);
+  assert.equal(baseline.personalisationStored, false);
+  assert.equal(baseline.liveEvidenceRanked, false);
+  assert.equal(baseline.results.length,22);
+  assert.deepEqual(baseline.results.map(x=>x.slug), entries.map(x=>x[1]));
+  const research = rankWorkspaceDirectory({query:"forecasting", topics:["Market intelligence"],exclude:["signals"],limit:4});
+  assert.equal(research.results[0].slug,"forecasts");
+  assert.ok(research.results.every(x=>x.slug!=="signals"));
+  assert.ok(research.results.every(x=>x.reasons.length>0));
+  const directory = rankWorkspaceDirectory({mode:"directory",topics:["Decision tools"]});
+  assert.deepEqual(directory.results.map(x=>x.slug), ["watchlists","alerts","reports","private-commercial"]);
+  assert.ok(directory.results.every(x=>x.availability==="gated-roadmap"));
+});
+
+test("MII never confers entitlement or fabricates evidence", () => {
+  const result = rankWorkspaceDirectory({limit:22});
+  for (const item of result.results) {
+    assert.equal(item.availability,item.state==="gated"?"gated-roadmap":"requires-authorised-access-and-accepted-evidence");
+    assert.equal(item.directoryHref,"/technology/#workspace-"+item.slug);
+    assert.equal(Object.hasOwn(item,"entitled"),false);
+  }
+  assert.deepEqual(rankWorkspaceDirectory({query:"zzzznonexistent"}).results,[]);
+  assert.deepEqual(rankWorkspaceDirectory({query:"Search"}),rankWorkspaceDirectory({query:"Search"}));
+});
+
+test("MII rejects behavioural, sensitive and unbounded inputs", () => {
+  for (const input of [null,[],{dwellTime:100},{medicalCondition:"example"},{tenantId:"other"},{events:[]},
+      {topics:["not-an-approved-group"]},{exclude:["unknown"]},{topics:"Strategy"},{query:"x".repeat(161)},
+      {limit:23},{limit:0},{limit:1.5},{mode:"unknown"},{query:5}]) {
+    assert.throws(()=>rankWorkspaceDirectory(input),TypeError);
+  }
+});
+
+test("MII shared-server candidate retains scope, feature flag, CSRF and bounded inputs", () => {
+  const server = read("server.mjs");
+  const start = server.indexOf('if (pathname === "/api/v1/intelligence/experience/directory"');
+  const end = server.indexOf('if (pathname === "/api/v1/intelligence/readiness"',start);
+  assert.ok(start>=0 && end>start);
+  const route=server.slice(start,end);
+  const auth=route.indexOf('scopedAuthentication(request, response, ["board"])');
+  const flag=route.indexOf('NPI_EXPERIENCE_DIRECTORY_ENABLED !== "true"');
+  const csrf=route.indexOf("requireCsrf(request)");
+  const body=route.indexOf("readRawBody(request, 4096)");
+  assert.ok(auth>=0 && flag>auth && csrf>flag && body>csrf);
+  assert.ok(route.includes('rateLimit(request, "nova-experience-directory", 30, 60 * 1000)'));
+  assert.ok(route.includes('"Cache-Control": "no-store"'));
+});
