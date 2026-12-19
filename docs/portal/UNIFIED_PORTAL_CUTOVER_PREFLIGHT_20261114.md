@@ -50,3 +50,6 @@ node --test scripts/test-unified-portal-cutover-preflight.mjs
 See [issue #601](https://github.com/NovapharmHealthacre/novapharm-website/issues/601) for the live routing blocker. See [PR #603](https://github.com/NovapharmHealthacre/novapharm-website/pull/603) for the separate no-budget owner-policy safeguards.
 
 **This document and CI are not a production launch, infrastructure provisioning approval or permission to process medicine or customer transactions.**
+
+## 4 December 2026 — cost evidence hardening (source candidate)
+The zero-incremental-cost policy requires a separately independently verified cost evidence ID, currency USD or GBP, gross incremental monthly and one-time amounts in minor units both exactly zero, and an explicit exclusion of promotional credits. A generic approval flag cannot satisfy cost evidence. Both legacy API identities must be supplied and distinct before the candidate ingress is evaluated. Any future positive-cost architecture needs a separately reviewed financial decision and contract change; this candidate grants no deployment authority. The synthetic tests are not real cost receipts or security approvals.

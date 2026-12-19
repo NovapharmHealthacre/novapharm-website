@@ -21,6 +21,17 @@ const approval=x=>x?.independentlyVerified===true && x?.approved===true &&
   typeof x?.decisionId==="string" && /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/u.test(x.decisionId);
 const passed=x=>x===true;
 
+function validCallbackUrl(value){
+  if(typeof value!=="string" || !value.startsWith("https://") || /[\s#\\]/u.test(value)) return false;
+  try {
+    const url=new URL(value);
+    return url.protocol==="https:" && !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+
 /**
  * A positive result means the packet is complete enough for a human to
  * consider a cutover. It is NEVER a deployment authorization or an assertion
@@ -49,6 +60,9 @@ export function assessUnifiedPortalCutover(packet,{now=Date.now()}={}){
   const ingress=packet.candidateIngress;
   requireEvidence(ingress?.app==="novapharm_unified_portal" &&
     typeof ingress?.apiId==="string" && ingress.apiId.length>3 &&
+    typeof packet.stagingNutraxinApiId==="string" && packet.stagingNutraxinApiId.length>3 &&
+    typeof packet.intelligenceApiId==="string" && packet.intelligenceApiId.length>3 &&
+    packet.stagingNutraxinApiId!==packet.intelligenceApiId &&
     ingress.apiId!==packet.stagingNutraxinApiId &&
     ingress.apiId!==packet.intelligenceApiId &&
     ingress?.authenticatedWorkspaceRouting===true &&
@@ -79,7 +93,7 @@ export function assessUnifiedPortalCutover(packet,{now=Date.now()}={}){
     identity?.csrfDenied===true &&
     Array.isArray(identity?.approvedCallbackUrls) &&
     identity.approvedCallbackUrls.includes(`https://${UNIFIED_PORTAL_HOST}/auth/callback`) &&
-    !identity.approvedCallbackUrls.some(url=>typeof url!=="string" || !url.startsWith("https://")),
+    Array.from(identity.approvedCallbackUrls).every(validCallbackUrl),
   "portal_domain_identity_not_accepted");
 
   const workspaces=packet.workspaceTests;
@@ -102,7 +116,21 @@ export function assessUnifiedPortalCutover(packet,{now=Date.now()}={}){
     packet.rollback?.operatorAssigned===true,
   "domain_cutover_rollback_missing");
 
-  requireEvidence(approval(packet.financeDecision),"infrastructure_budget_unapproved");
+  // A generic approval flag is not proof of the existing zero-incremental-cost restriction.
+  // Gross cost must be independently evidenced; promotional credits cannot turn a
+  // billable capacity increase into a zero-cost release. A different budget requires
+  // a separately reviewed change to this contract, not a permissive packet value.
+  const finance=packet.financeDecision;
+  requireEvidence(approval(finance),"infrastructure_budget_unapproved");
+  requireEvidence(approval(finance) &&
+    finance.costEvidenceIndependentlyVerified===true &&
+    (finance.currency==="USD" || finance.currency==="GBP") &&
+    finance.grossIncrementalMonthlyMinor===0 &&
+    finance.grossIncrementalOneTimeMinor===0 &&
+    finance.excludesCredits===true &&
+    typeof finance.costEvidenceId==="string" &&
+    /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/u.test(finance.costEvidenceId),
+  "zero_incremental_cost_evidence_missing");
   requireEvidence(approval(packet.securityDecision),"security_acceptance_missing");
   requireEvidence(approval(packet.ownerChangeDecision),"owner_change_approval_missing");
 
