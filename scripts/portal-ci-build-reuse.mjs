@@ -81,7 +81,9 @@ export function captureBuildIdentity(root, identity) {
     buildId, "Standalone build ID differs from the checked build");
   return { ...identity, buildId, serverSha256: hash(readRegularFile(join(standalone, "server.js"))),
     lockSha256: hash(readRegularFile(join(root, "package-lock.json"))),
-    staticTree: hashStaticTree(join(standalone, ".next", "static")) };
+    staticTree: hashStaticTree(join(standalone, ".next", "static")),
+    serverTree: hashStaticTree(join(standalone, ".next", "server")),
+    publicTree: hashStaticTree(join(standalone, "public")) };
 }
 
 export function assertSameBuild(record, current) {
