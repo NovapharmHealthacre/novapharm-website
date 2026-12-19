@@ -153,3 +153,52 @@ test("wave grouping is deterministic, bounded and review-only",()=>{
   assert.ok(Object.isFrozen(r.proposedPicks[0]));
   assert.equal(r.warehouseTasksCreated,false);
 });
+
+
+test("equal quantities with conflicting independent quality or expiry evidence cannot enter FEFO waves",()=>{
+  for(const change of [{qualityStatus:"quarantined"},{recallStatus:"active"},{temperatureStatus:"excursion"},{expiryDate:"2027-01-01"},{qualityStatus:undefined}]){
+    const r=review([lot()],[order()],{ledgerSnapshot:ledger([lot(change)])});
+    assert.equal(r.status,"blocked");
+    assert.ok(r.reasons.includes("warehouse_and_ledger_reconciliation_candidate_missing"));
+    assert.deepEqual(r.proposedPicks,[]);
+    assert.deepEqual(r.proposedWaves,[]);
+    assert.equal(r.stockReserved,false);
+    assert.equal(r.dispatchAuthorised,false);
+  }
+});
+test("remaining shelf life is assessed at the order due date, not review date",()=>{
+  const stock=[lot({expiryDate:"2026-12-16",batchNumber:"BATCH-SHORT"}),lot({expiryDate:"2027-01-10",batchNumber:"BATCH-LONG",locationId:"BIN-002"})];
+  const r=review(stock,[order({dueAt:"2026-12-01T12:00:00Z",minRemainingShelfLifeDays:30})]);
+  assert.equal(r.status,"fefo_wave_candidates_for_independent_review");
+  assert.deepEqual(r.proposedPicks.map(x=>x.batchNumber),["BATCH-LONG"]);
+  const short=review([stock[0]],[order({dueAt:"2026-12-01T12:00:00Z",minRemainingShelfLifeDays:30})]);
+  assert.equal(short.status,"partial_fefo_review_with_shortfalls");
+  assert.equal(short.shortfalls[0].unfilledUnits,20);
+  assert.equal(short.availableToPromise,null);
+});
+
+test("picks scarce stock by actual due instant regardless of fractional seconds format",()=>{
+  const stock=[lot({onHand:40,reserved:0,quarantined:0})];
+  const lines=[
+    order({orderId:"ORDER-ZERO",dueAt:"2026-11-17T10:00:00Z"}),
+    order({orderId:"ORDER-LATER",dueAt:"2026-11-17T10:00:00.14Z"}),
+    order({orderId:"ORDER-FIRST",dueAt:"2026-11-17T10:00:00.1Z"}),
+  ];
+  for (const input of [lines,[...lines].reverse()]) {
+    const r=review(stock,input);
+    assert.equal(r.status,"partial_fefo_review_with_shortfalls");
+    assert.deepEqual(r.proposedPicks.map(x=>x.orderId),["ORDER-ZERO","ORDER-FIRST"]);
+    assert.deepEqual(r.shortfalls.map(x=>x.orderId),["ORDER-LATER"]);
+    assert.equal(r.waveReleased,false);
+  }
+});
+
+test("equivalent due timestamps use the stable order ID tie-breaker",()=>{
+  const stock=[lot({onHand:20,reserved:0,quarantined:0})];
+  const r=review(stock,[
+    order({orderId:"ORDER-BBB",dueAt:"2026-11-17T10:00:00.000Z"}),
+    order({orderId:"ORDER-AAA",dueAt:"2026-11-17T10:00:00Z"}),
+  ]);
+  assert.deepEqual(r.proposedPicks.map(x=>x.orderId),["ORDER-AAA"]);
+  assert.deepEqual(r.shortfalls.map(x=>x.orderId),["ORDER-BBB"]);
+});
