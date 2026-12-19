@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { REQUIRED_APPS, runApplicationChecks, workerCount } from "./ci/run-app-checks.mjs";
+import { REQUIRED_APPS, TRIAL_ORDER, applicationOrder, runApplicationChecks, workerCount } from "./ci/run-app-checks.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = path => readFileSync(new URL(path, "file://" + root), "utf8");
@@ -68,4 +68,20 @@ test("protected release, security and full estate checks remain unconditional", 
   assert.match(prod, /Run production readiness suite/);
   assert.match(prod, /Enforce readiness result/);
   assert.match(prod, /Build and boot-test six isolated Azure artifacts/);
+});
+
+test("trial schedule prioritises the observed long tail, without omitting or duplicating checks", async () => {
+  assert.deepEqual([...TRIAL_ORDER].sort(), [...REQUIRED_APPS].sort());
+  assert.equal(applicationOrder(), REQUIRED_APPS);
+  assert.throws(() => applicationOrder("other"));
+  const seen = [];
+  let active = 0, peak = 0;
+  await assert.rejects(runApplicationChecks(REQUIRED_APPS, 2, async app => {
+    seen.push(app); active++; peak = Math.max(peak, active);
+    try { await new Promise(resolve => setImmediate(resolve)); if (app === "portal") throw Error("fixture failure"); }
+    finally { active--; }
+  }, "trial"), /Application checks failed: portal/);
+  assert.deepEqual(seen, TRIAL_ORDER);
+  assert.equal(peak, 2);
+  assert.equal(active, 0);
 });

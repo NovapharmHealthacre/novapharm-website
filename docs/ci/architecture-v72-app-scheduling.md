@@ -1,0 +1,3 @@
+# Architecture 7.2: application scheduling trial
+
+Based on ecb2a0da15b0cb84413936dac5ca51e868e290d2. Preserve the original full six checks and max two workers; no changed npm commands, assertion, cache, or release gate. In this draft branch's existing hosted PR readiness only, start portal before corporate/API to test the long-tail hypothesis. All other paths retain the original order. Record per-app completion and total elapsed; compare the next measured run with the existing 36.40s and 40.26s observations, noting runner differences. This is preliminary scheduling evidence, not a proven speedup; require repeated comparable measurements before adoption. No extra runners or production release. Preserve #1467/#495.
