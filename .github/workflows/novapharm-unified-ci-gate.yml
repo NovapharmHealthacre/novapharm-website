@@ -61,6 +61,13 @@ jobs:
         run: npm ci --ignore-scripts --prefer-offline
       - name: Generate full and public-only local build fixtures without publishing
         run: npm run build && npm run build:public-only
+      - name: Verify commerce control centre aggregate evidence (offline)
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node scripts/test-commerce-control-centre-evidence.mjs
       - name: Verify inventory preflight synthetic acceptance (offline)
         shell: bash
         env:
