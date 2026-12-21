@@ -493,6 +493,34 @@
       "ownerApproval": "approved"
     },
     {
+      "path": "creative-assets/leadership/approved-2026-12-21/nishita-trivedi.png",
+      "type": "leadership-photo-master",
+      "source": "Leadership headshot supplied by the NovaPharm owner for publication",
+      "sourceMasterSha256": "6fde6b4e02c0edeefdfe71cf6c85378a512b5b5aa4c1f257d186fe7280a5fc71",
+      "assetSha256": "6fde6b4e02c0edeefdfe71cf6c85378a512b5b5aa4c1f257d186fe7280a5fc71",
+      "acquisitionDate": "2026-12-21",
+      "dimensions": "1122x1402",
+      "optimisedVariants": [
+        "assets/media/leadership/nishita-trivedi-480.avif",
+        "assets/media/leadership/nishita-trivedi-480.webp",
+        "assets/media/leadership/nishita-trivedi-480.jpg",
+        "assets/media/leadership/nishita-trivedi-768.avif",
+        "assets/media/leadership/nishita-trivedi-768.webp",
+        "assets/media/leadership/nishita-trivedi-768.jpg",
+        "assets/media/leadership/nishita-trivedi-960.avif",
+        "assets/media/leadership/nishita-trivedi-960.webp",
+        "assets/media/leadership/nishita-trivedi-960.jpg"
+      ],
+      "pageUsage": [
+        "leadership index",
+        "Dr Nishita Trivedi profile"
+      ],
+      "altText": "Portrait of Dr Nishita Trivedi",
+      "caption": null,
+      "technicalStatus": "Owner-supplied PNG preserved outside the public delivery tree. Responsive AVIF, WebP and JPEG derivatives use the existing leadership media pipeline.",
+      "ownerApproval": "approved"
+    },
+    {
       "path": "assets/media/about/novapharm-warehouse-original.jpg",
       "type": "owner-supplied-corporate-warehouse-editorial-photograph",
       "source": "Warehouse exterior photograph supplied directly by NovaPharm project owner for About page, 10 November 2026 (original 1600x580 JPEG)",
@@ -1148,7 +1176,6 @@
   ],
   "missingApprovedAssets": [
     "Dr Helly Panchal approved executive photograph",
-    "Dr Nishita Trivedi approved executive photograph",
     "stable owner-approved Nutraxin catalogue source and product imagery"
   ]
 }

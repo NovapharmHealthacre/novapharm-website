@@ -167,6 +167,7 @@ export const people: readonly PersonEntity[] = Object.freeze([
       documentaryEvidenceState: "pending_evidence",
       evidenceRegister: "docs/programme/owner-evidence-request-dr-nishita-responsible-person.md"
     }),
+    imagePath: "/assets/media/leadership/nishita-trivedi-960.jpg",
     sameAs: Object.freeze([])
   })
 ]);

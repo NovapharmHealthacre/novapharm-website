@@ -10,7 +10,7 @@ The owner supplied the 93-file `creative-assets/brand/novapharm-logo-asset-pack/
 
 ## Leadership photography
 
-The photographs for Vishal Chakravarty, Prabhakar Vitthal Lahare and Dr Girish Shantilal Achliya are owner-supplied files already present in the project. The experience applies layout and browser cropping only; it does not generate or materially edit their identities. No approved photographs are available in the repository for Dr Helly Kamlesh Panchal or Dr Nishita Trivedi, so neutral portrait-pending treatments are used.
+The photographs for Vishal Chakravarty, Prabhakar Vitthal Lahare and Dr Girish Shantilal Achliya are owner-supplied files already present in the project. The experience applies layout and browser cropping only; it does not generate or materially edit their identities. Dr Nishita Trivedi’s headshot was supplied by the owner for publication on 21 December 2026. The original PNG is retained as the master and the site serves resized derivatives. Dr Helly Kamlesh Panchal’s profile uses the portrait-pending treatment.
 
 ## Flagship hero
 

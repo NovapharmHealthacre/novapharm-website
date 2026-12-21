@@ -4,13 +4,14 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "
 import { basename, dirname, join, resolve } from "node:path";
 import {
   contactFiles, gh, hash, normalizeTitlePage, pages, plan, readPublicStatic, repository, sha40,
-  successfulPagesDeployment, validatePlan, verifyLiveBaseline,
+  successfulPagesDeployment, validatePlan, validatePortraitAssets, verifyLiveBaseline,
 } from "./lib/scoped-leadership-pages.mjs";
 import { REVIEWED_CONTACT_BLOBS, gitBlobSha } from "./verify-public-branding-only-release.mjs";
 
 const config = plan();
 const files = validatePlan(config);
 const scope = new Set(pages);
+const portraits = validatePortraitAssets(config, files);
 const critical = ["index.html","technology/index.html","oncology/index.html","products/index.html",...contactFiles];
 const git = (...args) => execFileSync("git", args, {encoding:"utf8", timeout:20_000}).trim();
 
@@ -66,14 +67,14 @@ function allFiles(root, relative = "") {
 }
 
 function verifyArtifact(root, sha) {
-  assert.deepEqual(allFiles(root).sort(), [...files.keys()].sort());
-  for (const [path, entry] of files) {
+  assert.deepEqual(allFiles(root).sort(), [...files.keys(), ...portraits.keys()].sort());
+  for (const [path, entry] of [...files, ...portraits]) {
     const contents = readFileSync(join(root, path));
     if (scope.has(path)) {
       assert.equal(normalizeTitlePage(contents, sha, path), config.pages[path].templateSha256, path + " was not reviewed");
     } else {
       assert.equal(contents.length, entry.size, path + " size changed");
-      assert.equal(hash(contents), entry.digest, path + " live bytes were not retained");
+      assert.equal(hash(contents), entry.digest, path + " does not match the reviewed bytes");
     }
   }
 }
@@ -94,9 +95,16 @@ async function assemble(site, rendered, sha) {
       writeFileSync(target, replacement, {flag:"wx"});
     }
   }));
+  for (const path of portraits.keys()) {
+    // Read the reviewed derivatives from Git. A local build may encode different bytes on another platform.
+    const approvedBytes = execFileSync("git", ["show", `${sha}:${path}`], {timeout:20_000, maxBuffer:307_200});
+    const target = join(site, path);
+    mkdirSync(dirname(target), {recursive:true});
+    writeFileSync(target, approvedBytes, {flag:"wx"});
+  }
   verifyArtifact(site, sha);
   requireCurrentBaseline();
-  console.log("Verified 1,814 current public files, with 1,810 unchanged and exactly four approved HTML replacements.");
+  console.log("Verified 1,810 unchanged files, four reviewed pages and nine reviewed portrait variants.");
 }
 
 const [action, directory, rendered] = process.argv.slice(2);
@@ -120,8 +128,8 @@ if (action === "assemble") {
   }
   for (let attempt = 0;; attempt++) {
     try {
-      await verifyLiveBaseline(live, [...pages, ...critical]);
-      console.log("Four title pages and the unchanged Contact, homepage, Intelligence, Oncology and Products verified live.");
+      await verifyLiveBaseline(new Map([...live, ...portraits]), [...pages, ...portraits.keys(), ...critical]);
+      console.log("Four leadership title pages, nine portrait variants and the unchanged critical pages verified live.");
       break;
     } catch (error) {
       if (attempt === 11) throw error;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {contactFiles, pages, plan, repository, scopedDeploymentSha, validatePlan, verifyLiveBaseline, workflow} from "./lib/scoped-leadership-pages.mjs";
+import {contactFiles, pages, plan, portraitPaths, repository, scopedDeploymentSha, validatePlan, validatePortraitAssets, verifyLiveBaseline, workflow} from "./lib/scoped-leadership-pages.mjs";
 
 test("the reviewed capture covers the whole recorded inventory and keeps Contact out of the delta", () => {
   const config = plan();
@@ -10,6 +10,18 @@ test("the reviewed capture covers the whole recorded inventory and keeps Contact
   const bad = [...config.files];
   bad[0] = ["../contact/index.html", 0, "0".repeat(64)];
   assert.throws(() => validatePlan({...config, files:bad}));
+});
+
+test("the portrait is confined to the reviewed responsive image variants", () => {
+  const config = plan();
+  const baseline = validatePlan(config);
+  assert.equal(validatePortraitAssets(config, baseline).size, 9);
+  assert.throws(() => validatePortraitAssets({...config, portraitAssets:config.portraitAssets.slice(1)}, baseline));
+  const bad = structuredClone(config.portraitAssets);
+  bad[0][0] = "assets/media/leadership/unreviewed-480.avif";
+  assert.throws(() => validatePortraitAssets({...config, portraitAssets:bad}, baseline));
+  baseline.set(portraitPaths[0], {});
+  assert.throws(() => validatePortraitAssets(config, baseline));
 });
 
 test("scoped verification applies only to a successful run of the trusted owner workflow", () => {

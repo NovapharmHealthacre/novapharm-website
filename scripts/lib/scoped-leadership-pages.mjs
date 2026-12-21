@@ -12,6 +12,10 @@ export const pages = Object.freeze([
   "leadership/index.html",
   "leadership/nishita-trivedi/index.html",
 ]);
+const portraitBase = "assets/media/leadership/nishita-trivedi";
+export const portraitPaths = Object.freeze([480, 768, 960].flatMap(width =>
+  ["avif", "jpg", "webp"].map(format => `${portraitBase}-${width}.${format}`)
+));
 export const contactFiles = Object.freeze([
   "contact/index.html", "account-application/index.html", "legal/privacy/index.html",
   "assets/js/contact-production.js", "assets/js/account-request-production.js",
@@ -55,6 +59,18 @@ export function validatePlan(config) {
     assert.ok(files.has(required), "snapshot has no " + required);
   }
   return files;
+}
+
+export function validatePortraitAssets(config, baseline) {
+  assert.deepEqual(config.portraitAssets.map(([path]) => path), portraitPaths);
+  const assets = new Map();
+  for (const [path, size, digest] of config.portraitAssets) {
+    assert.ok(!baseline.has(path), "portrait path already exists in the live baseline");
+    assert.ok(Number.isSafeInteger(size) && size > 0 && size <= 307_200);
+    assert.match(digest, sha64);
+    assets.set(path, {size, digest});
+  }
+  return assets;
 }
 
 export function gh(endpoint) {
@@ -141,6 +157,10 @@ export function normalizeTitlePage(contents, sha, pathname) {
   }
   if (pathname === "leadership/nishita-trivedi/index.html") {
     assert.ok(html.includes('class="governance-badge">Statutory Director<'));
+  }
+  if (pathname.startsWith("leadership/")) {
+    assert.ok(html.includes('src="/' + portraitBase + '-960.jpg"'), pathname + " missing the approved portrait");
+    assert.ok(html.includes('alt="Portrait of Dr Nishita Trivedi"'), pathname + " missing the portrait description");
   }
   return hash(html.replace(sourceTag, '<meta name="novapharm-source-sha" content="REVIEWED_SOURCE_SHA">'));
 }

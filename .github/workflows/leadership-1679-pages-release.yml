@@ -55,7 +55,7 @@ jobs:
           npm run leadership:validate
           node --test scripts/test-scoped-leadership-pages.mjs
           node scripts/stage-pages-artifact.mjs _site
-      - name: Verify the complete live snapshot and apply only the four reviewed pages
+      - name: Verify the complete live snapshot and apply only the reviewed pages and portrait
         run: node scripts/release-leadership-1679-pages.mjs assemble "$RUNNER_TEMP/leadership-site" _site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
@@ -100,5 +100,5 @@ jobs:
       - name: Publish the verified static leadership release
         id: ship
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
-      - name: Confirm the four exact pages and unchanged live Contact and canonical designs
+      - name: Confirm the exact pages, portrait and unchanged live Contact and canonical designs
         run: node scripts/release-leadership-1679-pages.mjs after-deploy "$RUNNER_TEMP/leadership-site"

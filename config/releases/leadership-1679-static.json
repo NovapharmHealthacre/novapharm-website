@@ -17,12 +17,59 @@
       "templateSha256": "536e5e715d5b43e04d65e0622cca635b009a6c76c104584f3ce6a27a48fbab4e"
     },
     "leadership/index.html": {
-      "templateSha256": "15d90a5745ee431a96a1faa908419265663fb0911ed6576f1f1b1160f42385c6"
+      "templateSha256": "1300e00bf16d351f12ca49a25bdd73f57f3a170c99661348b89a754b4b04546f"
     },
     "leadership/nishita-trivedi/index.html": {
-      "templateSha256": "ce94d6070bba9f79d7213ee1f9c6d96869ddc6ecc75b32cabe1d381fdae4a3d0"
+      "templateSha256": "0760290d301a2ae72ea7ca138c57533635416708dbf30d196b0b455385004c1c"
     }
   },
+  "portraitAssets": [
+    [
+      "assets/media/leadership/nishita-trivedi-480.avif",
+      24221,
+      "019b5e550520deda1b98a4ef5c7c0d009fd117ad6e471674f44ea7fca04a5ea2"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-480.jpg",
+      58338,
+      "8b0cf30e98563450daa6703a3d1506f442dd821d686c0b0be11831d5286181a1"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-480.webp",
+      38624,
+      "6124e5a3b4a5853ff1290682ebc1f2ae5327ecfd958c09ee472f757fdf4a2755"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-768.avif",
+      57239,
+      "0a2a452fa30f66324a3b2cfd45b2ce72711d451a48620d751d693cdc737df796"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-768.jpg",
+      141187,
+      "af2ca8b205eb74235ed62a785bbe7967432f1b19444c9696ee60f037eeeb059b"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-768.webp",
+      91660,
+      "245fb8018a6f19d0d0901a10dd9199c25fd8092d9fcec44e5dfe3a4655f7f0c8"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-960.avif",
+      79353,
+      "5a444c39068dfe159082af343523e503e5012c35e424d0b6d28e2d395cac5565"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-960.jpg",
+      207328,
+      "34d2782d3adf690b007a27e5008b6de66cabb3b13c08e4be6a444d545929a686"
+    ],
+    [
+      "assets/media/leadership/nishita-trivedi-960.webp",
+      129662,
+      "aa456f25e141bdf84751b2d03d18fed90f856f34e76e9bee784c7185fb9683f7"
+    ]
+  ],
   "files": [
     [
       ".nojekyll",
