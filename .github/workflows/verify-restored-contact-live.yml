@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   verify-live-verifier-source:
@@ -77,7 +78,9 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-      - name: Check live Contact, privacy notice, CSP, client and AWS health with no enquiry POST
+      - name: Check live Contact and its release-appropriate safeguards
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/verify-restored-contact-live.mjs
       - name: Retain redacted, read-only Contact acceptance receipts
         if: always()

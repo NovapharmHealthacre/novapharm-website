@@ -1,6 +1,12 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { unstampedReviewedContactHtml } from "./lib/reviewed-contact-provenance.mjs";
+import { contactFiles, plan, scopedDeploymentSha, validatePlan, verifyLiveBaseline } from "./lib/scoped-leadership-pages.mjs";
+
+const deploymentEvent = process.env.GITHUB_EVENT_NAME === "deployment_status"
+  ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")) : null;
+const staticOnly = Boolean(deploymentEvent &&
+  scopedDeploymentSha(deploymentEvent.deployment, deploymentEvent.deployment_status, undefined, true));
 
 const website="https://novapharmhealthcare.com";
 const receiver="https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com";
@@ -93,26 +99,35 @@ await check("Public privacy disclosures for actual intake",async()=>{
   insist(html.includes('id="business-enquiries"'),"Business enquiry privacy anchor missing");
   insist(html.includes("encrypted AWS DynamoDB inbox")&&html.includes("30 days after receipt"),"Storage and 30-day expiry disclosure absent");
 });
-await check("Public Contact receiver health and origin CORS",async()=>{
-  const u=new URL("/health",receiver);u.searchParams.set("contact_release_probe",String(nonce));
-  const r=await fetch(u,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),
-    headers:{"Origin":website,"Cache-Control":"no-cache","Accept":"application/json"}});
-  insist(r.status===200,"Contact health HTTP "+r.status);
-  insist(r.headers.get("access-control-allow-origin")===website,"Receiver health CORS origin mismatch");
-  const j=await r.json();
-  insist(j.service==="novapharm-contact-intake"&&j.ready===true&&j.environment==="production"&&j.acceptingPublicSubmissions===true,
-    "Contact backend not accepting production enquiries");
-});
-await check("Contact POST CORS preflight only — no user submission",async()=>{
-  const r=await fetch(receiver+"/contact",{method:"OPTIONS",redirect:"error",signal:AbortSignal.timeout(15000),
-    headers:{"Origin":website,"Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"content-type,x-novapharm-intake"}});
-  insist(r.ok,"Contact OPTIONS preflight HTTP "+r.status);
-  insist(r.headers.get("access-control-allow-origin")===website,"Contact preflight origin mismatch");
-  insist((r.headers.get("access-control-allow-methods")||"").toUpperCase().includes("POST"),"POST not allowed by preflight");
-  const headers=(r.headers.get("access-control-allow-headers")||"").toLowerCase();
-  insist(headers.includes("content-type")&&headers.includes("x-novapharm-intake"),"Contact preflight custom header missing");
-});
-const report={time:new Date().toISOString(),scope:"READ_ONLY live GET/OPTIONS and static Contact metadata. No POST, users, orders, enquiry content or emails.",designMode:requireReviewedDesign?"reviewed-exact-assets":"existing-managed-contact",strictReviewRequested:process.env.NOVAPHARM_CONTACT_EXPECT_REVIEWED_DESIGN==="yes",checked:rows.length,passed:rows.filter(x=>x.passed).length,failed:rows.filter(x=>!x.passed).length,rows};
+if (staticOnly) {
+  await check("Managed Contact files are unchanged in the scoped Pages release", async () => {
+    await verifyLiveBaseline(validatePlan(plan()), contactFiles);
+  });
+} else {
+  await check("Public Contact receiver health and origin CORS",async()=>{
+    const u=new URL("/health",receiver);u.searchParams.set("contact_release_probe",String(nonce));
+    const r=await fetch(u,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000),
+      headers:{"Origin":website,"Cache-Control":"no-cache","Accept":"application/json"}});
+    insist(r.status===200,"Contact health HTTP "+r.status);
+    insist(r.headers.get("access-control-allow-origin")===website,"Receiver health CORS origin mismatch");
+    const j=await r.json();
+    insist(j.service==="novapharm-contact-intake"&&j.ready===true&&j.environment==="production"&&j.acceptingPublicSubmissions===true,
+      "Contact backend not accepting production enquiries");
+  });
+  await check("Contact POST CORS preflight only — no user submission",async()=>{
+    const r=await fetch(receiver+"/contact",{method:"OPTIONS",redirect:"error",signal:AbortSignal.timeout(15000),
+      headers:{"Origin":website,"Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"content-type,x-novapharm-intake"}});
+    insist(r.ok,"Contact OPTIONS preflight HTTP "+r.status);
+    insist(r.headers.get("access-control-allow-origin")===website,"Contact preflight origin mismatch");
+    insist((r.headers.get("access-control-allow-methods")||"").toUpperCase().includes("POST"),"POST not allowed by preflight");
+    const headers=(r.headers.get("access-control-allow-headers")||"").toLowerCase();
+    insist(headers.includes("content-type")&&headers.includes("x-novapharm-intake"),"Contact preflight custom header missing");
+  });
+}
+const scope = staticOnly
+  ? "Verified byte-identical public Contact files for the four-page leadership release. No AWS requests."
+  : "READ_ONLY live GET/OPTIONS and static Contact metadata. No POST, users, orders, enquiry content or emails.";
+const report={time:new Date().toISOString(),scope,designMode:requireReviewedDesign?"reviewed-exact-assets":"existing-managed-contact",strictReviewRequested:process.env.NOVAPHARM_CONTACT_EXPECT_REVIEWED_DESIGN==="yes",checked:rows.length,passed:rows.filter(x=>x.passed).length,failed:rows.filter(x=>!x.passed).length,rows};
 mkdirSync("artifacts/site-restoration",{recursive:true});
 writeFileSync("artifacts/site-restoration/live-contact-acceptance.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({checked:report.checked,passed:report.passed,failed:report.failed,failures:rows.filter(x=>!x.passed)}));

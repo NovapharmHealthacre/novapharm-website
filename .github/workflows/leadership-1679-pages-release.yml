@@ -1,0 +1,104 @@
+name: Scoped GitHub Pages release for PR 1679
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed main commit
+        required: true
+        type: string
+      approved_snapshot_digest:
+        description: SHA-256 of the reviewed recovered Pages manifest
+        required: true
+        type: string
+
+concurrency:
+  group: novapharm-pages-verified-aws-customer-publication-v3
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pull-requests: read
+  pages: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  EXPECTED_SHA: ${{ inputs.expected_sha }}
+  APPROVED_SNAPSHOT_DIGEST: ${{ inputs.approved_snapshot_digest }}
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre' && github.triggering_actor == 'NovapharmHealthacre' && github.sha == inputs.expected_sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the four reviewed title pages without managed service activation
+        env:
+          GH_TOKEN: ""
+          PUBLIC_ANALYTICS_PRIVACY_APPROVED: "true"
+          PUBLIC_GA4_MEASUREMENT_ID: G-897L1VS8BX
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
+          npm run build:public-only
+          npm run validate:site
+          npm run leadership:validate
+          node --test scripts/test-scoped-leadership-pages.mjs
+          node scripts/stage-pages-artifact.mjs _site
+      - name: Verify the complete live snapshot and apply only the four reviewed pages
+        run: node scripts/release-leadership-1679-pages.mjs assemble "$RUNNER_TEMP/leadership-site" _site
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ runner.temp }}/leadership-site
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NovapharmHealthacre' && github.triggering_actor == 'NovapharmHealthacre' && github.sha == inputs.expected_sha
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.ship.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/leadership-upload
+      - name: Recheck exact uploaded bytes, main and the active live baseline
+        run: |
+          set -euo pipefail
+          python3 scripts/unpack-oncology-v3-baseline.py "$RUNNER_TEMP/leadership-upload/artifact.tar" "$RUNNER_TEMP/leadership-site"
+          node scripts/check-pages-monotonic-release.mjs
+          node scripts/release-leadership-1679-pages.mjs before-deploy "$RUNNER_TEMP/leadership-site"
+      - name: Publish the verified static leadership release
+        id: ship
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Confirm the four exact pages and unchanged live Contact and canonical designs
+        run: node scripts/release-leadership-1679-pages.mjs after-deploy "$RUNNER_TEMP/leadership-site"
