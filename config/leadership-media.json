@@ -32,6 +32,16 @@
       "width": 960,
       "height": 1200,
       "alt": "Dr Girish Shantilal Achliya, Chief Scientific Officer of NovaPharm Healthcare"
+    },
+    {
+      "slug": "nishita-trivedi",
+      "master": "creative-assets/leadership/approved-2026-12-21/nishita-trivedi.png",
+      "masterSha256": "6fde6b4e02c0edeefdfe71cf6c85378a512b5b5aa4c1f257d186fe7280a5fc71",
+      "outputBase": "assets/media/leadership/nishita-trivedi",
+      "widths": [480, 768, 960],
+      "width": 1122,
+      "height": 1402,
+      "alt": "Portrait of Dr Nishita Trivedi"
     }
   ]
 }

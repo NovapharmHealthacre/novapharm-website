@@ -5,6 +5,7 @@ import { LIVE_ORIGIN, verifyPublishedHtml, PUBLIC_ROUTES } from "./verify-public
 import { verifyV7Canonical } from "./promote-intelligence-v7.mjs";
 import { sourceWithdrawal, assertWithdrawalPage } from "./lib/verify-nutraxin-withdrawal.mjs";
 import { verifyOriginalHtml } from "./lib/original-v10-v13-production-contract.mjs";
+import { pages as leadershipScope, scopedDeploymentSha, successfulPagesDeployment } from "./lib/scoped-leadership-pages.mjs";
 
 const products = [
   "artoflex-90-tablets", "collagen-complex-90-tablets", "collagen-gold-30-sachets",
@@ -96,6 +97,12 @@ if (!artifactMode && expected) {
 const source = receipt(home);
 assert.ok(source, "Homepage missing exact source receipt: possible rollback");
 if (expected) assert.equal(source, expected, "Homepage does not match exact approved release");
+let scopedSource = null;
+if (!artifactMode && !expected && process.env.GH_TOKEN) {
+  const current = successfulPagesDeployment();
+  scopedSource = scopedDeploymentSha(current.deployment, current.status);
+}
+const scopedRoutes = new Set(leadershipScope.map(path => "/" + path.slice(0, -"index.html".length)));
 let failures = 0;
 for (let i = 0; i < routes.length; i += 5) {
   await Promise.all(routes.slice(i, i + 5).map(async route => {
@@ -106,7 +113,8 @@ for (let i = 0; i < routes.length; i += 5) {
         assert.equal(receipt(html),source,route+": exact withdrawal source receipt");
         console.log("PASS withdrawn "+route);return;
       }
-      const errors = verifyPublishedHtml(html, route, source);
+      const routeSource = scopedSource && scopedRoutes.has(route) ? scopedSource : source;
+      const errors = verifyPublishedHtml(html, route, routeSource);
       if (process.env.ORIGINAL_DESIGN === "true" && ["/","/technology/"].includes(route)) {
         verifyOriginalHtml(html, route === "/" ? "homepage-v10" : "intelligence-v13", source);
       } else if (route === "/technology/" && html.includes('data-intelligence-design="v7-final"')) {
