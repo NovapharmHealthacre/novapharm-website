@@ -636,6 +636,20 @@ if (process.argv.includes("--benchmark-usage")) {
     candidateMs: Math.round(candidateMs), exactParity: true }));
 }
 
+// Leadership variants inherit provenance from their approved master when a
+// more specific usage record, such as the CRO asset register, is unavailable.
+for (const asset of assetRegister.assets.filter(asset => asset.type === "leadership-photo-master")) {
+  const master = registry.get(asset.path);
+  for (const derivative of asset.optimisedVariants ?? []) {
+    if (registry.has(derivative)) continue;
+    addRegistryRecord(registry, derivative, {
+      ...master,
+      semanticPurpose: "leadership-photo-derivative",
+      provenanceRecord: `creative-assets/asset-register.json#${asset.path}`
+    });
+  }
+}
+
 const inventory = [];
 for (const relativePath of mediaFiles) {
   const absolutePath = path.join(root, relativePath);
