@@ -845,6 +845,10 @@ export function MedicinesIntelligence({ loading, onLogout, onRefresh, parentStat
   }, [isNovaMlView]);
 
   function changeFilter(key: keyof AnalyticsFilters, value: string) {
+    if (analytics) {
+      setAnalytics(null);
+      setAnalyticsStatus("Filters changed. Run a governed query to load matching evidence.");
+    }
     setFilters((currentFilters) => {
       const next = { ...currentFilters, [key]: value };
       if (key === "dataset" && value === "pca" && next.metric === "items_per_1000") next.metric = "items";
@@ -1004,6 +1008,7 @@ export function MedicinesIntelligence({ loading, onLogout, onRefresh, parentStat
     params.set("medicineId", detail.medicine.medicineId);
     params.set("page", "1");
     params.set("pageSize", "50");
+    setAnalytics(null);
     setBusy(true);
     setAnalyticsStatus("Loading accepted non-sample facts from the governed analytical boundary.");
     try {
