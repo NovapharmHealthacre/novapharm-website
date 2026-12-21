@@ -637,8 +637,26 @@ async function verifyInteractions(browser: Browser, engine: string, states: Read
     await captureInteractionState(page, engine, desktopViewport, "interaction.medicines-empty-search");
 
     const validationMedicineId = "medicine-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    let evidenceState: "available" | "held" | "corrected" | "revoked" = "available";
+    let releaseHoldResponse = () => {};
+    const holdResponse = new Promise<void>((resolve) => { releaseHoldResponse = resolve; });
     await page.route("**/gateway/enterprise/medicines/**", async (route) => {
       const requestUrl = new URL(route.request().url());
+      if (requestUrl.pathname.endsWith("/analytics") && evidenceState === "revoked") {
+        await route.fulfill({ status: 403, json: { error: "Access to these observations has been withdrawn." } });
+        return;
+      }
+      if (requestUrl.pathname.endsWith("/analytics") && evidenceState === "held") {
+        await holdResponse;
+        await route.fulfill({ status: 200, json: {
+          query: { dataset: "epd", metric: "items", page: 1, pageSize: 50, sortBy: "items", sortDirection: "desc" },
+          source: "Repository validation fixture", sourcePeriods: [], dataState: "source_not_ingested",
+          rows: [], series: [], limitations: ["Fixture publisher correction pending."],
+          pagination: { page: 1, pageSize: 50, totalRows: 0, totalPages: 0 },
+          reconciliation: { applicable: false, tableTotal: null, seriesTotal: null, reconciles: null },
+        } });
+        return;
+      }
       const response = requestUrl.pathname.endsWith("/search") ? {
         query: "Repository validation medicine", source: "Repository validation fixture", sourcePeriod: "2026-06", catalogueState: "current_repository_identities_present", demandFactsIncluded: false,
         results: [{ medicineId: validationMedicineId, canonicalName: "Repository validation medicine", presentationCode: "0208020Z0AAACAC", productName: "Validation medicine", productCode: "0208020Z0AA", chemicalSubstance: "Validation substance", chemicalSubstanceCode: "0208020Z0", identityStatus: "bnf_current_identity_only" }],
@@ -665,13 +683,14 @@ async function verifyInteractions(browser: Browser, engine: string, states: Read
         const evidence = response as Extract<typeof response, { series: { month_key: string }[] }>;
         const initialRow = evidence.rows[0];
         if (!initialRow) throw new Error("Expected accepted-facts validation fixture to contain an initial row.");
-        const previous = { ...initialRow, month_key: "2026-05", items: 8, quantity: 16, nic: 24, actual_cost: 20, metric_value: 8 };
+        const items = evidenceState === "corrected" ? 9 : 8;
+        const previous = { ...initialRow, month_key: "2026-05", items, quantity: 16, nic: 24, actual_cost: 20, metric_value: items };
         evidence.rows = [previous, ...evidence.rows];
         evidence.series = [previous, ...evidence.series];
         evidence.sourcePeriods = ["2026-05", "2026-06"];
-        evidence.summary = { ...evidence.summary, totalItems: 20, totalQuantity: 40, totalNic: 60, totalActualCost: 50, firstMonth: "2026-05" };
+        evidence.summary = { ...evidence.summary, totalItems: 12 + items, totalQuantity: 40, totalNic: 60, totalActualCost: 50, firstMonth: "2026-05" };
         evidence.pagination = { ...evidence.pagination, totalRows: 2 };
-        evidence.reconciliation = { ...evidence.reconciliation, tableTotal: 20, seriesTotal: 20 };
+        evidence.reconciliation = { ...evidence.reconciliation, tableTotal: 12 + items, seriesTotal: 12 + items };
       }
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(response) });
     });
@@ -721,6 +740,8 @@ async function verifyInteractions(browser: Browser, engine: string, states: Read
     await settleAtViewportTop(page);
     await captureInteractionState(page, engine, desktopViewport, "interaction.medicines-analytics");
     await page.getByLabel("Start month").fill("2026-05");
+    const acceptedRowsHeading = page.getByRole("heading", { name: "Accepted analytical rows", exact: true });
+    await acceptedRowsHeading.waitFor({ state: "hidden" });
     await page.getByRole("button", { name: "Run governed query", exact: true }).click();
     await page.getByText("View 2 accepted monthly values in a table", { exact: true }).waitFor();
     await page.getByText("View 2 accepted monthly values in a table", { exact: true }).click();
@@ -729,6 +750,34 @@ async function verifyInteractions(browser: Browser, engine: string, states: Read
     await trendData.getByRole("rowheader", { name: "2026-06" }).waitFor();
     assert.equal(await trendData.locator("tbody tr").count(), 2, `${engine}: accepted trend table must match two source periods`);
     await page.getByText("Observed items range: 8 to 12", { exact: true }).waitFor();
+
+    // A retry with the same filters must hide old observations while the
+    // publisher correction is pending, then accept only the corrected reply.
+    const runQuery = page.getByRole("button", { name: "Run governed query", exact: true });
+    evidenceState = "held";
+    try {
+      await runQuery.click();
+      await page.getByText("Loading accepted non-sample facts from the governed analytical boundary.", { exact: true }).waitFor();
+      await acceptedRowsHeading.waitFor({ state: "hidden" });
+      assert.equal(await page.getByText("Observed items range: 8 to 12", { exact: true }).count(), 0);
+    } finally {
+      releaseHoldResponse();
+    }
+    await page.getByText("The selected national source has not completed a governed non-sample ingest.", { exact: true }).waitFor();
+    await page.getByText("This source has not completed a governed non-sample ingest.", { exact: true }).waitFor();
+    assert.equal(await page.getByText("Observed items range: 8 to 12", { exact: true }).count(), 0);
+
+    evidenceState = "corrected";
+    await runQuery.click();
+    await page.getByText("Observed items range: 9 to 12", { exact: true }).waitFor();
+    await acceptedRowsHeading.waitFor();
+    assert.equal(await page.getByText("Observed items range: 8 to 12", { exact: true }).count(), 0);
+
+    evidenceState = "revoked";
+    await runQuery.click();
+    await page.getByText("Access to these observations has been withdrawn.", { exact: true }).waitFor();
+    await acceptedRowsHeading.waitFor({ state: "hidden" });
+    assert.equal(await page.getByText("Observed items range: 9 to 12", { exact: true }).count(), 0);
 
     await page.unroute("**/gateway/enterprise/medicines/**");
 
@@ -747,6 +796,24 @@ async function verifyInteractions(browser: Browser, engine: string, states: Read
       await page.getByRole("heading", { name: heading, exact: true }).waitFor();
       assert.equal(await page.locator(`.intelligence-local-nav a[href$="/${subview}/"][aria-current="page"]`).count(), 1);
       if (subview === "geography") {
+        const atlas = page.getByRole("region", { name: "NovaPharm Atlas" });
+        const review = atlas.getByRole("group", { name: /Evidence review checklist/ });
+        const progress = atlas.getByRole("progressbar", { name: "Local research review progress" });
+        const market = atlas.getByRole("combobox", { name: "Select market" });
+        const originalMarket = await market.inputValue();
+        const otherMarket = await market.locator("option").evaluateAll((options, current) =>
+          options.map((option) => (option as HTMLOptionElement).value).find((value) => value !== current), originalMarket,
+        );
+        assert.ok(otherMarket, `${engine}: Atlas must expose a second reference market`);
+        assert.equal(await progress.getAttribute("value"), "0");
+        await review.getByRole("checkbox").first().check();
+        assert.equal(await progress.getAttribute("value"), "1");
+        assert.ok(await atlas.getByText(/still require accepted evidence/).count());
+        assert.equal(await atlas.getByText("Not verified", { exact: true }).count(), 4);
+        await market.selectOption(otherMarket);
+        assert.equal(await progress.getAttribute("value"), "0", `${engine}: research progress leaked across markets`);
+        await market.selectOption(originalMarket);
+        assert.equal(await progress.getAttribute("value"), "1", `${engine}: returning to a market lost its local review context`);
         await page.getByLabel("UK postcode").fill("SW1A 2AA");
         await page.getByRole("button", { name: "Find organisations", exact: true }).click();
         await page.getByText(/No governed postcode coordinate is available/).waitFor();
