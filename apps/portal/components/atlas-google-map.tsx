@@ -54,7 +54,7 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
   const overlays = useRef<CircleHandle[]>([]);
   const [enabled, setEnabled] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
-  const [satellite, setSatellite] = useState(false);
+  const [satellite, setSatellite] = useState(true);
   const [overlay, setOverlay] = useState(true);
   useEffect(() => {
     if (!enabled) return;
@@ -65,7 +65,7 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
       if (cancelled || !element.current) return;
       maps.current = library;
       map.current = new library.Map(element.current, {
-        center: { lat: 20, lng: 0 }, zoom: 2, mapTypeId: "roadmap",
+        center: { lat: 20, lng: 0 }, zoom: 2, mapTypeId: "hybrid",
         streetViewControl: false, mapTypeControl: false, fullscreenControl: true,
         clickableIcons: false, gestureHandling: "cooperative",
         keyboardShortcuts: true, renderingType: "RASTER",
@@ -96,18 +96,22 @@ export function AtlasGoogleMap({ market, color, kind }: { market: Market; color:
   useEffect(() => { if (status === "ready") map.current?.setMapTypeId(satellite ? "hybrid" : "roadmap"); }, [status, satellite]);
   if (!key) return <p>Google Maps is not configured in this build. Select Reference map to continue.</p>;
   return <section aria-label="Google Maps geographic reference" style={{ border: "1px solid #dedcd5", borderRadius: 16, padding: 12, display: "grid", gap: 8 }}>
-    <strong>Google Maps · Geographical exploration</strong>
+    <div style={{ display: "grid", gap: 4, paddingBlock: 6 }}>
+      <strong style={{ fontSize: 20, letterSpacing: "-0.025em" }}>{market.name}</strong>
+      <span style={{ fontSize: 12 }}>Google Maps · {satellite ? "Satellite and roads" : "Road map"} · Reference geography</span>
+    </div>
     <p>Optional interactive basemap. Opening it makes a billable map load and shares ordinary browser connection information and public reference coordinates with Google. No device location, patient information or research notes are sent.</p>
     {!enabled && <button type="button" onClick={() => { setStatus("loading"); setEnabled(true); }}>Open interactive Google map</button>}
     {enabled && status !== "failed" && <>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: 20, lng: 0 }); map.current?.setZoom(2); }}>World</button>
         <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: market.lat, lng: market.lon }); map.current?.setZoom(6); }}>Selected market</button>
+        <button type="button" disabled={status !== "ready"} onClick={() => { map.current?.setCenter({ lat: market.lat, lng: market.lon }); map.current?.setZoom(15); }}>Local reference</button>
         <button type="button" disabled={status !== "ready"} aria-pressed={satellite} onClick={() => setSatellite(!satellite)}>Satellite</button>
         <button type="button" disabled={status !== "ready"} aria-pressed={overlay} onClick={() => setOverlay(!overlay)}>Intelligence overlay</button>
       </div>
       <div ref={element} style={{ width: "100%", height: "clamp(280px, 48vw, 560px)" }} />
     </>}
-    <p role="status">{status === "failed" ? "Google Maps unavailable. Select Reference map to continue." : status === "loading" ? "Loading Google Maps…" : status === "ready" ? `${market.name} · reference ring, not analytical intensity.` : "Google map has not been loaded."}</p>
+    <p role="status">{status === "failed" ? "Google Maps unavailable. Select Reference map to continue." : status === "loading" ? "Loading Google Maps…" : status === "ready" ? `${market.name} · ${overlay ? "Reference ring, not analytical intensity." : "Reference ring hidden."}` : "Google map has not been loaded."}</p>
   </section>;
 }
