@@ -8,7 +8,7 @@ The generated public output is now committed to the review branch. This checklis
 - [ ] The registered residential address is not presented as a customer-facing business location.
 - [ ] Vishal’s public designation remains **Chief Executive Officer**; founder is a separate relationship.
 - [ ] Prabhakar, Dr Girish, Dr Helly and Dr Nishita names and roles are accurate.
-- [ ] Dr Nishita is not represented as a statutory director.
+- [ ] Dr Nishita’s statutory-director label is attributed to NovaPharm’s owner confirmation in the governance records.
 - [ ] Approved leadership portraits correspond to the correct people.
 
 ## Public discovery

@@ -24,7 +24,7 @@ export interface ClaimDecision {
 export const claimRegistry: readonly GovernedClaim[] = Object.freeze([
   Object.freeze({
     id: "leadership.nishita-current-title",
-    statement: "Dr Nishita Trivedi's owner-approved public title is Director, Chief Technology Officer and Responsible Person. Director and Chief Technology Officer are executive responsibilities. The Director title is non-statutory. Responsible Person is governed as a distinct regulated appointment. The title does not represent MHRA authority, regulatory approval powers, or prescribing, medical or clinical authority.",
+    statement: "Dr Nishita Trivedi's owner-approved public title is Chief Technology Officer and Responsible Person. NovaPharm’s owner confirmed her appointment as a Statutory Director. Responsible Person is governed as a distinct regulated appointment. The title does not represent MHRA authority, regulatory approval powers, or prescribing, medical or clinical authority.",
     maturity: "current",
     evidence: "owner_attested",
     publication: "approved",

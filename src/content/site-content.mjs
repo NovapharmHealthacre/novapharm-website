@@ -140,22 +140,22 @@ export const leadership = Object.freeze([
     slug: "nishita-trivedi",
     name: "Dr Nishita Trivedi",
     displayName: "Dr Nishita Trivedi",
-    title: "Director, Chief Technology Officer and Responsible Person",
-    schemaTitle: "Director, Chief Technology Officer and Responsible Person",
-    executiveRole: "Director and Chief Technology Officer",
+    title: "Chief Technology Officer and Responsible Person",
+    schemaTitle: "Chief Technology Officer and Responsible Person",
+    executiveRole: "Chief Technology Officer",
     regulatedAppointment: "Responsible Person",
     appointmentEvidence: "Owner-approved title; formal controlled appointment record pending",
-    governance: "Non-statutory executive role",
+    governance: "Statutory Director",
     initials: "NT",
     image: null,
     imageAlt: null,
     companiesHouseUrl: null,
     sameAs: [],
-    summary: "Dr Nishita serves as a Director in NovaPharm’s executive leadership and leads technology governance as Chief Technology Officer. Her Responsible Person designation is governed separately.",
+    summary: "Dr Nishita serves on NovaPharm’s board and leads technology governance as Chief Technology Officer. Her Responsible Person designation is governed separately.",
     biography: [
       "NovaPharm's business-plan materials describe Dr Nishita as an experienced pharmaceutical quality and regulatory professional with approximately 20 years of experience across quality systems, GMP and GDP compliance, audits, validation, data integrity, CAPA, pharmacovigilance support and regulatory liaison.",
       "Her Chief Technology Officer responsibility covers technology governance and controlled digital systems. Her Responsible Person appointment is a distinct regulated responsibility and does not imply that she acts for the MHRA, grants approvals, or has prescribing, medical or clinical authority.",
-      "The statutory board is recorded separately at Companies House. The formal Responsible Person record for the applicable legal entity, authorisation and scope remains pending."
+      "NovaPharm confirmed her board appointment. The formal Responsible Person record for the applicable legal entity, authorisation and scope remains pending."
     ],
     expertise: ["Technology governance", "Quality management systems", "GMP and GDP", "PLPI support", "Vendor audits", "CAPA"]
   }

@@ -66,7 +66,7 @@ Confirm:
 
 ### Other leadership profiles
 
-Use only approved roles and facts. Dr Nishita Trivedi must not be presented as a NovaPharm statutory director.
+Use only approved roles and facts. NovaPharm’s owner confirmed Dr Nishita Trivedi’s statutory directorship on 21 December 2026. Record the confirmation separately from any Companies House listing.
 
 ## 6. Analytics provider decision
 

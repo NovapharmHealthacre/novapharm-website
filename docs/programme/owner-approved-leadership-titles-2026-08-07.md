@@ -40,4 +40,4 @@ The formal appointment letter, board record or equivalent controlled evidence fo
 
 ## Website title update of 21 December 2026
 
-The owner requested that the NovaPharm website identify Dr Nishita Trivedi as a Director. Her public title is **Director, Chief Technology Officer and Responsible Person**. Director and Chief Technology Officer are executive roles. The [Companies House officer record](https://find-and-update.company-information.service.gov.uk/company/16716501/officers) governs the statutory board listing. The Responsible Person evidence remains in its existing controlled register.
+NovaPharm’s owner confirmed Dr Nishita Trivedi’s board appointment and requested the website label **Statutory Director**. This updates the earlier governance wording. The existing title **Chief Technology Officer and Responsible Person** remains below her name. The statutory appointment is recorded as owner-confirmed. The separate Companies House officer listing reflects the public record. The Responsible Person evidence remains in its existing controlled register.

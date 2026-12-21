@@ -51,7 +51,7 @@ The temporary npm lock is deliberate. The existing GitHub Pages and Node release
 - Company number: `16716501`.
 - Public operating state: the company and commercial-development programme are active; regulated wholesale supply has not commenced and remains subject to the required authorisation and release controls.
 - Vishal Chakravarty: `Chief Executive Officer`; founder and statutory-director facts remain separate.
-- Dr Nishita Trivedi: `Chief Technology Officer and Responsible Person`; the executive role and regulated appointment are distinct, she is not a statutory director, and formal appointment documentation remains pending in the controlled evidence register.
+- Dr Nishita Trivedi: `Chief Technology Officer and Responsible Person`; NovaPharm’s owner separately confirmed her statutory directorship on 21 December 2026, and the Responsible Person formal appointment documentation remains pending in the controlled evidence register.
 
 ## Tests executed
 

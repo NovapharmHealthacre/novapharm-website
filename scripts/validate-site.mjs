@@ -513,14 +513,15 @@ for (const [file, person] of [
   if (!html.includes('"@type":"ProfilePage"') || !html.includes(`"name":"${person}"`)) fail(`${file} is missing its ProfilePage and Person entities`);
 }
 const nishitaProfile = source("leadership/nishita-trivedi/index.html");
-if (!nishitaProfile.includes("Director, Chief Technology Officer and Responsible Person")) fail("Dr Nishita Trivedi must use the owner-approved current title");
-if (!/non-statutory executive role/i.test(nishitaProfile)) fail("Dr Nishita Trivedi must be identified as a non-statutory director");
+if (!nishitaProfile.includes("Chief Technology Officer and Responsible Person")) fail("Dr Nishita Trivedi must use the owner-approved current title");
+if (!nishitaProfile.includes(">Statutory Director<")) fail("Dr Nishita Trivedi must show her owner-confirmed board label");
+if (!source("leadership/index.html").includes("<span>Statutory Director</span><h3>Dr Nishita Trivedi</h3>")) fail("The leadership card must show Statutory Director above Dr Nishita Trivedi");
 if (!/does not imply/i.test(nishitaProfile)) fail("Dr Nishita Trivedi profile must preserve the regulated-authority boundary");
 const governancePage = source("about/governance/index.html");
 const statutoryBoard = governancePage.match(/<div class="governance-list">([\s\S]*?)<\/div>/)?.[1] ?? "";
-const executiveAppointments = governancePage.match(/<div class="governance-list governance-list-appointments">([\s\S]*?)<\/div>/)?.[1] ?? "";
-if (!statutoryBoard || statutoryBoard.includes("/leadership/nishita-trivedi/")) fail("The statutory board must follow the Companies House record");
-if (!executiveAppointments.includes("/leadership/nishita-trivedi/") || !executiveAppointments.includes("Director, Chief Technology Officer and Responsible Person")) fail("The governance page must show Dr Nishita Trivedi's executive title");
+const companyConfirmedAppointments = governancePage.match(/<div class="governance-list governance-list-appointments">([\s\S]*?)<\/div>/)?.[1] ?? "";
+if (!statutoryBoard || statutoryBoard.includes("/leadership/nishita-trivedi/")) fail("The Companies House list must stay separate from appointments confirmed by NovaPharm");
+if (!companyConfirmedAppointments.includes("/leadership/nishita-trivedi/") || !companyConfirmedAppointments.includes(">Statutory Director<")) fail("The governance page must show Dr Nishita Trivedi under appointments confirmed by NovaPharm");
 
 const technologyPage = source("technology/index.html");
 for (const marker of [

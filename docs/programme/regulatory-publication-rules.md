@@ -23,7 +23,7 @@ Use `planned`, `in development`, `target market`, `through qualified partners` o
 
 ## People and appointments
 
-Executive title, governance fact and regulated appointment are separate fields. Dr Nishita Trivedi's owner-approved public title is `Director, Chief Technology Officer and Responsible Person`. Director and Chief Technology Officer are executive responsibilities. Responsible Person is the distinct regulated appointment. Formal appointment documentation remains controlled by `owner-evidence-request-dr-nishita-responsible-person.md`. The title must not be expanded into a claim that she acts for the MHRA, grants approvals, holds unevidenced statutory powers, or has prescribing, medical or clinical authority. She is not a statutory director.
+NovaPharm’s owner confirmed Dr Nishita Trivedi’s board appointment on 21 December 2026. The governance label is **Statutory Director**. The company confirmation and the Companies House officer listing are separate sources. Her executive and regulated title remains **Chief Technology Officer and Responsible Person**. The Responsible Person record is managed under `owner-evidence-request-dr-nishita-responsible-person.md`. These roles confer no MHRA approval powers or prescribing, medical or clinical authority.
 
 ## Partner and certificate wording
 

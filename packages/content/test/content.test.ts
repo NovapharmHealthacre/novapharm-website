@@ -25,9 +25,10 @@ test("people have unique persistent identities", () => {
 
 test("regulated appointment and statutory governance remain separate", () => {
   const nishita = personBySlug("nishita-trivedi");
-  assert.equal(nishita.publicTitle, "Director, Chief Technology Officer and Responsible Person");
-  assert.equal(nishita.executiveRole, "Director and Chief Technology Officer");
-  assert.equal(nishita.statutoryDirector, false);
+  assert.equal(nishita.publicTitle, "Chief Technology Officer and Responsible Person");
+  assert.equal(nishita.executiveRole, "Chief Technology Officer");
+  assert.equal(nishita.statutoryDirector, true);
+  assert.equal(nishita.statutoryDirectorEvidence?.state, "owner_attested");
   assert.equal(nishita.regulatedAppointment?.title, "Responsible Person");
   assert.equal(nishita.regulatedAppointment?.publicationDecision, "approved");
   assert.equal(nishita.regulatedAppointment?.documentaryEvidenceState, "pending_evidence");

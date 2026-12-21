@@ -56,8 +56,8 @@ const required = [
   'publicTitle: "Chief Operating Officer"',
   'publicTitle: "Chief Scientific Officer"',
   'publicTitle: "Chief Financial Officer"',
-  'publicTitle: "Director, Chief Technology Officer and Responsible Person"',
-  'executiveRole: "Director and Chief Technology Officer"',
+  'publicTitle: "Chief Technology Officer and Responsible Person"',
+  'executiveRole: "Chief Technology Officer"',
   'title: "Responsible Person"',
   'documentaryEvidenceState: "pending_evidence"',
 ];
@@ -101,8 +101,8 @@ for (const [relative, portrait] of [
 }
 
 const nishitaProfile = readFileSync(path.join(root, "leadership/nishita-trivedi/index.html"), "utf8");
-if (!nishitaProfile.includes("Director, Chief Technology Officer and Responsible Person")) throw new Error("Dr Nishita's canonical public title is missing from her profile.");
-if (!/non-statutory executive role/i.test(nishitaProfile)) throw new Error("Dr Nishita's statutory-governance boundary is missing.");
+if (!nishitaProfile.includes("Chief Technology Officer and Responsible Person")) throw new Error("Dr Nishita's canonical public title is missing from her profile.");
+if (!nishitaProfile.includes(">Statutory Director<")) throw new Error("Dr Nishita's owner-confirmed board label is missing.");
 if (!/does not imply|does not confer|does not state or imply/i.test(nishitaProfile)) throw new Error("Dr Nishita's regulated-authority boundary is missing.");
 
 console.log(`Leadership-title validation passed across ${files.length} current public and source files.`);
