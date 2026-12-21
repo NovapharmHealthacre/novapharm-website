@@ -41,6 +41,7 @@ export interface PersonEntity {
   readonly titleEvidence: EvidenceReference;
   readonly governanceFacts: readonly string[];
   readonly statutoryDirector: boolean;
+  readonly statutoryDirectorEvidence?: EvidenceReference;
   readonly regulatedAppointment?: {
     readonly title: string;
     readonly evidenceState: EvidenceState;
@@ -156,8 +157,9 @@ export const people: readonly PersonEntity[] = Object.freeze([
     executiveRole: "Chief Technology Officer",
     titleDecision: "approved",
     titleEvidence: Object.freeze({ state: "owner_attested", source: "Owner-approved leadership-title record dated 2026-08-07", checkedOn: "2026-08-07" }),
-    governanceFacts: Object.freeze(["Responsible Person appointment", "Not a statutory director"]),
-    statutoryDirector: false,
+    governanceFacts: Object.freeze(["Statutory Director", "Responsible Person appointment"]),
+    statutoryDirector: true,
+    statutoryDirectorEvidence: Object.freeze({ state: "owner_attested", source: "NovaPharm owner confirmation of Dr Nishita Trivedi’s board appointment", checkedOn: "2026-12-21" }),
     regulatedAppointment: Object.freeze({
       title: "Responsible Person",
       evidenceState: "owner_attested",

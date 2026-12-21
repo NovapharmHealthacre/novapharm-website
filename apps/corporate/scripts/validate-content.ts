@@ -43,7 +43,8 @@ assert.equal(vishal?.title, "Chief Executive Officer");
 assert.equal(vishal?.governance, "Founder and statutory director");
 const nishita = leadership.find((person) => person.slug === "nishita-trivedi");
 assert.equal(nishita?.title, "Chief Technology Officer and Responsible Person");
-assert.match(nishita?.governance ?? "", /not a statutory director/i);
+assert.equal(nishita?.governance, "Statutory Director");
+assert.equal(nishita?.companiesHouseUrl, null);
 const prabhakar = leadership.find((person) => person.slug === "prabhakar-lahare");
 assert.equal(prabhakar?.title, "Chief Operating Officer");
 

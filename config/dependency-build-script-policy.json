@@ -10,10 +10,10 @@
     },
     {
       "packageName": "protobufjs",
-      "version": "7.6.5",
+      "version": "7.6.6",
       "script": "postinstall",
       "dependencyPath": "Azure Monitor OpenTelemetry through gRPC proto loading",
-      "rationale": "Writes the package's local version marker required by the lockfile-pinned telemetry dependency; it does not activate telemetry or contact a NovaPharm service."
+      "rationale": "Reviews the declaring package’s local dependency ranges and reports incompatible version markers for protobufjs. The script only reads local package metadata."
     },
     {
       "packageName": "sharp",

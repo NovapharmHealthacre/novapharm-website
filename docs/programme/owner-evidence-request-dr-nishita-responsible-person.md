@@ -5,7 +5,7 @@ Approved public title: `Chief Technology Officer and Responsible Person`
 Executive responsibility: `Chief Technology Officer`
 Regulated appointment: `Responsible Person`
 
-The owner approved the current public title on 7 August 2026. The executive responsibility and regulated appointment are modelled separately. Dr Nishita Trivedi is not presented as a statutory director, an MHRA representative, an approval authority or a prescribing or clinical authority.
+The owner approved the current public title on 7 August 2026. The executive responsibility and regulated appointment are modelled separately. NovaPharm’s owner confirmed her board appointment separately on 21 December 2026. The Responsible Person title does not confer MHRA approval powers, prescribing authority or clinical authority.
 
 ## Evidence Required
 

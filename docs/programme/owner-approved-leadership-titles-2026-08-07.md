@@ -37,3 +37,7 @@ The formal appointment letter, board record or equivalent controlled evidence fo
 - Founder and statutory-director facts remain in governance fields.
 - Structured data uses the same canonical current title as visible content.
 - Any later title change requires a new dated owner decision, claims review, cross-site regeneration and consistency-test pass.
+
+## Website title update of 21 December 2026
+
+NovaPharm’s owner confirmed Dr Nishita Trivedi’s board appointment and requested the website label **Statutory Director**. This updates the earlier governance wording. The existing title **Chief Technology Officer and Responsible Person** remains below her name. The statutory appointment is recorded as owner-confirmed. The separate Companies House officer listing reflects the public record. The Responsible Person evidence remains in its existing controlled register.
