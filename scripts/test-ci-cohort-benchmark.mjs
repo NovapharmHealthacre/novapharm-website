@@ -56,3 +56,27 @@ test("offline comparator accepts only complete exact-head evidence and never cer
   b.checks.check_runs[0].head_sha=sha;
   assert.equal(compareEvidence(manifest,evidence).rejectedPairs,1);
 });
+
+test("PR association cannot reuse the same PR within or across pairs, and missing metadata is descriptive only",()=>{
+  const baseFixture=fixture();
+  const make=(head,number)=>({
+    sha:head,
+    workflows:{...baseFixture.workflows,workflow_runs:baseFixture.workflows.workflow_runs.map(r=>({...r,head_sha:head}))},
+    checks:{...baseFixture.checks,check_runs:baseFixture.checks.check_runs.map(r=>({...r,head_sha:head}))},
+    ...(number===null?{}:{pullRequest:{number,head:{sha:head},base:{repo:{full_name:"NovapharmHealthacre/novapharm-website"}}}})
+  });
+  const manifest={schemaVersion:1,pairs:[{riskClass:"R3",rationale:"same scope",before:sha,after:next,expected}]};
+  const evidence={schemaVersion:1,snapshots:[make(sha,1),make(next,2)]};
+  assert.equal(compareEvidence(manifest,evidence).independenceEvidenceComplete,true);
+  evidence.snapshots[1]=make(next,1);
+  assert.equal(compareEvidence(manifest,evidence).rejectedPairs,1);
+  evidence.snapshots[1]=make(next,null);
+  assert.equal(compareEvidence(manifest,evidence).acceptedPairs,1);
+  assert.equal(compareEvidence(manifest,evidence).independenceEvidenceComplete,false);
+  evidence.snapshots[1]=make(next,2);
+  evidence.snapshots[1].pullRequest.head.sha=sha;
+  assert.equal(compareEvidence(manifest,evidence).rejectedPairs,1);
+  const third="c".repeat(40), fourth="d".repeat(40);
+  const two={schemaVersion:1,pairs:[...manifest.pairs,{riskClass:"R3",rationale:"same scope",before:third,after:fourth,expected}]};
+  assert.equal(compareEvidence(two,{schemaVersion:1,snapshots:[make(sha,1),make(next,2),make(third,2),make(fourth,3)]}).rejectedPairs,1);
+});
