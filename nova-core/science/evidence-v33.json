@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "verifiedHead": "ccbe6fffdc0d3ce4123ff52811a8093b63b9e9ed",
+  "architectureRun": 47814751715,
+  "priorEvidence": "nova-core/science/evidence-v31.json",
+  "priorEvidenceBlob": "8043bb8ad5fc9851405f69494ea8485e040a9840",
+  "productionAccepted": false,
+  "observations": [
+    {
+      "id": "NPI-034",
+      "job": 146613946654,
+      "evidence": "W04: seven-step investigation plan, deterministic fingerprints, falsifiable hypotheses and forged passport rejection tested.",
+      "remaining": "Actual governed investigation execution remains unqualified."
+    },
+    {
+      "id": "NPI-043",
+      "job": 146613946454,
+      "evidence": "W05: authoritative L0 model register entry, research-only risk/SBOM/system-card denial checks passed.",
+      "remaining": "Trained model registration, signed provenance and production evaluation remain gated."
+    },
+    {
+      "id": "NPI-045",
+      "job": 146613946454,
+      "evidence": "W05: Nova ML Studio exact catalogue slug retained and no production/customer approval allowed.",
+      "remaining": "No Studio training runtime accepted."
+    },
+    {
+      "id": "NPI-047",
+      "job": 146613946454,
+      "evidence": "W05: Nova Device Intelligence catalogue entry and cross-platform L0 source release denials checked.",
+      "remaining": "No actual device model execution qualified."
+    },
+    {
+      "id": "NPI-048",
+      "job": 146613946454,
+      "evidence": "W05: Nova Generative Assist catalogue entry remains non-production.",
+      "remaining": "No governed generative application execution qualified."
+    },
+    {
+      "id": "NPI-049",
+      "job": 146613946454,
+      "evidence": "W05: Nova Model Microscope fifth gated catalogue entry and inspection stages source checked.",
+      "remaining": "No real model inspection or evaluation acceptance."
+    },
+    {
+      "id": "NPI-075",
+      "job": 146613946642,
+      "evidence": "W08: Atlas scoped reference coordinates and official institution source catalogue checked.",
+      "remaining": "No complete regional/institutional identity resolution or licensed live coverage."
+    },
+    {
+      "id": "NPI-080",
+      "job": 146613946642,
+      "evidence": "W08: canonical/native resource parity, layer semantics and research-only geographical scopes checked.",
+      "remaining": "Actual authenticated geographic runtime acceptance remains pending."
+    },
+    {
+      "id": "NPI-104",
+      "job": 146613946642,
+      "evidence": "W08: Android native map marker semantics and iOS reference map layer kinds source checked.",
+      "remaining": "No live native Maps runtime certification."
+    },
+    {
+      "id": "NPI-105",
+      "job": 146613946460,
+      "evidence": "W11: Swift Charts, source-derived accessibility text and Dynamic Type assertions passed.",
+      "remaining": "No executed device chart acceptance in this job."
+    },
+    {
+      "id": "NPI-107",
+      "job": 146613946454,
+      "evidence": "W05: research-only Swift and Kotlin L0 adapters deny production and customer-visible claims; no network calls in checked source.",
+      "remaining": "On-device inference eligibility has not been granted."
+    },
+    {
+      "id": "NPI-035",
+      "job": 146613945800,
+      "evidence": "Actual host identity/MFA and revocation denial tests passed.",
+      "remaining": "Real signed session resolver and #1632 approval remain gated."
+    },
+    {
+      "id": "NPI-036",
+      "job": 146613945800,
+      "evidence": "All 21 runtime tests passed including actual authenticated Python/Rust workers.",
+      "remaining": "Production isolation and agent tool execution remain gated."
+    },
+    {
+      "id": "NPI-038",
+      "job": 146613945800,
+      "evidence": "Host admission limits include pending audit; timeout and revocation checks executed.",
+      "remaining": "Uncooperative callbacks and process-tree isolation remain outstanding."
+    },
+    {
+      "id": "NPI-040",
+      "job": 146613946694,
+      "evidence": "W10: independent reviewer/approver separation and self-approval denial executed.",
+      "remaining": "Proposal-only transition; no durable commit or actual release approval."
+    },
+    {
+      "id": "NPI-052",
+      "job": 146613945800,
+      "evidence": "Actual Python/Rust execution and numerical fixtures passed.",
+      "remaining": "Representative scientific validation still pending."
+    },
+    {
+      "id": "NPI-070",
+      "job": 146613945800,
+      "evidence": "Individual subprocess measurements Python 32.897797 ms and Rust 1.741456 ms; different workloads.",
+      "remaining": "Same-workload benchmark remains necessary."
+    },
+    {
+      "id": "NPI-112",
+      "job": 146613946665,
+      "evidence": "W12: two synthetic tenant scopes passed independently; cross-tenant swaps, revocation and quota changes denied.",
+      "remaining": "No live authoritative tenant isolation certified."
+    },
+    {
+      "id": "NPI-113",
+      "job": 146613946694,
+      "evidence": "W10: stale rights revision, tampered source, duplicate source, withdrawal and revocation checks passed.",
+      "remaining": "Live source-rights and retention acceptance remains pending."
+    },
+    {
+      "id": "NPI-115",
+      "job": 146613945800,
+      "evidence": "Metadata-only fsync temporary fixture survives close/reopen; failed completion audit and revoked authority prevent release.",
+      "remaining": "Production store not approved or connected; V3.3 atomic metadata adapter tests pending."
+    },
+    {
+      "id": "NPI-118",
+      "job": 146613945800,
+      "evidence": "Consolidation exact head ccbe6fffdc0d3ce4123ff52811a8093b63b9e9ed passed 8/8 workflows and 13/13 architecture jobs.",
+      "remaining": "Independent reviews outstanding; #1645 green head preserved."
+    }
+  ],
+  "coverage": {
+    "parent": 120,
+    "withBoundedObservations": 75,
+    "withoutBoundedObservations": 45,
+    "authoritativeSourceCandidates": 18,
+    "unreconciled": 102
+  },
+  "note": "Evidence from exact-head jobs; source assertions and synthetic execution do not certify live operational acceptance."
+}

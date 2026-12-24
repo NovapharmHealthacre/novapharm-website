@@ -1,0 +1,1939 @@
+{
+  "schema": 1,
+  "parentBlob": "e5d3cbb3e0df9d8206092b94846c2eb742e0cb1a",
+  "supplementalBlob": "a96196065ac042a44453aa3f22c419a5afc4f255",
+  "baselineHead": "974e983e4e433e3acd3253c2345449b40651b450",
+  "note": "Register snapshot, not independent functional acceptance. Unreconciled entries remain unreconciled. Evidence pointers are bounded observations; no state promotion.",
+  "parent": [
+    {
+      "id": "NPI-001",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-002",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-003",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-004",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-005",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-006",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-007",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-008",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-009",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-010",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1493,
+      "relatedPrs": [
+        1492,
+        1433,
+        1445,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-011",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-012",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-013",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-014",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-015",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-016",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-017",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [],
+      "observations": []
+    },
+    {
+      "id": "NPI-018",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-019",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [],
+      "observations": []
+    },
+    {
+      "id": "NPI-020",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1494,
+      "relatedPrs": [
+        1492
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-021",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-022",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-023",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-024",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-025",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-026",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-027",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-028",
+      "state": "source-candidate",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1492,
+        1436,
+        1439,
+        1484
+      ],
+      "observations": [
+        "#1631 exact-head architecture job 146564602325: 13 signed fixtures",
+        "#1635 exact-head architecture job 146571792591: 5 float fixtures"
+      ]
+    },
+    {
+      "id": "NPI-029",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-030",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1495,
+      "relatedPrs": [
+        1436,
+        1439,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-031",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-032",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-033",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-034",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-035",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-036",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-037",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-038",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-039",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-040",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1496,
+      "relatedPrs": [
+        1271,
+        1440,
+        1442,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-041",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-042",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-043",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-044",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-045",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-046",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-047",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-048",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-049",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-050",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1497,
+      "relatedPrs": [
+        1483,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-051",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-052",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": [
+        "#1640 architecture job 146588109600: scientific and integration test invocation, job successful"
+      ]
+    },
+    {
+      "id": "NPI-053",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-054",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-055",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-056",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-057",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-058",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-059",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-060",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1498,
+      "relatedPrs": [
+        1485,
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-061",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-062",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-063",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-064",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-065",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-066",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-067",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-068",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-069",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-070",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1499,
+      "relatedPrs": [
+        1489
+      ],
+      "observations": [
+        "#1635 architecture job 146571792591: 5 floating parity fixtures, not general equivalence"
+      ]
+    },
+    {
+      "id": "NPI-071",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-072",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-073",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-074",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-075",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-076",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-077",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-078",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-079",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-080",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1500,
+      "relatedPrs": [
+        1273,
+        1445,
+        1446,
+        1447,
+        1448,
+        1461,
+        1467,
+        1477,
+        1479
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-081",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-082",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-083",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-084",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-085",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-086",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-087",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-088",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-089",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-090",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1501,
+      "relatedPrs": [
+        1435,
+        1436,
+        1439,
+        1444,
+        1483
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-091",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-092",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-093",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-094",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-095",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-096",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-097",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-098",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-099",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-100",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1502,
+      "relatedPrs": [
+        1433,
+        1440,
+        1442,
+        1294,
+        1292
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-101",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-102",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-103",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-104",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-105",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-106",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-107",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-108",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-109",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-110",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1503,
+      "relatedPrs": [
+        1436,
+        1439,
+        1442,
+        1446,
+        1479,
+        1484
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-111",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-112",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-113",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-114",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-115",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-116",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-117",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-118",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": [
+        "#1637 all six workflows passed; #1640 five passed at audit; independent approval absent"
+      ]
+    },
+    {
+      "id": "NPI-119",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    },
+    {
+      "id": "NPI-120",
+      "state": "unreconciled",
+      "productionAccepted": false,
+      "workPackage": 1504,
+      "relatedPrs": [
+        1444,
+        1274,
+        1467
+      ],
+      "observations": []
+    }
+  ],
+  "departments": [
+    {
+      "id": "D01",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-001",
+        "NPI-006",
+        "NPI-007",
+        "NPI-010"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D02",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-011",
+        "NPI-012",
+        "NPI-013",
+        "NPI-014",
+        "NPI-015",
+        "NPI-016",
+        "NPI-017",
+        "NPI-018",
+        "NPI-019",
+        "NPI-020"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D03",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-023",
+        "NPI-028",
+        "NPI-052"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D04",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-062",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D05",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D06",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-028",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D07",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-052",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D08",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-045",
+        "NPI-046"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D09",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-041",
+        "NPI-042",
+        "NPI-046",
+        "NPI-049"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D10",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-031",
+        "NPI-032",
+        "NPI-033",
+        "NPI-037",
+        "NPI-039",
+        "NPI-048"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D11",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-069",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D12",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-053",
+        "NPI-054",
+        "NPI-055",
+        "NPI-056",
+        "NPI-057",
+        "NPI-058",
+        "NPI-059",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D13",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-057",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D14",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D15",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-051",
+        "NPI-052",
+        "NPI-060",
+        "NPI-081",
+        "NPI-082",
+        "NPI-085",
+        "NPI-100"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D16",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-015",
+        "NPI-016",
+        "NPI-052",
+        "NPI-071",
+        "NPI-080"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D17",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-061",
+        "NPI-062",
+        "NPI-063",
+        "NPI-064",
+        "NPI-065",
+        "NPI-066",
+        "NPI-067",
+        "NPI-068",
+        "NPI-070"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D18",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-021",
+        "NPI-022",
+        "NPI-023",
+        "NPI-024",
+        "NPI-025",
+        "NPI-026",
+        "NPI-027",
+        "NPI-028",
+        "NPI-029",
+        "NPI-030",
+        "NPI-067"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D19",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-032",
+        "NPI-039",
+        "NPI-041",
+        "NPI-042",
+        "NPI-043",
+        "NPI-044",
+        "NPI-046",
+        "NPI-047",
+        "NPI-049",
+        "NPI-050",
+        "NPI-107"
+      ],
+      "productionAccepted": false
+    },
+    {
+      "id": "D20",
+      "state": "partial-source-evidence",
+      "parents": [
+        "NPI-009",
+        "NPI-020",
+        "NPI-038",
+        "NPI-060",
+        "NPI-070",
+        "NPI-109",
+        "NPI-114",
+        "NPI-115",
+        "NPI-117",
+        "NPI-118",
+        "NPI-119",
+        "NPI-120"
+      ],
+      "productionAccepted": false
+    }
+  ],
+  "quantum": [
+    {
+      "id": "Q01",
+      "state": "source-candidate",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q02",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q03",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q04",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q05",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q06",
+      "state": "blocked-toolchain",
+      "parent": "NPI-060",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q07",
+      "state": "source-candidate",
+      "parent": "NPI-055",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q08",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q09",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q10",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q11",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q12",
+      "state": "source-candidate",
+      "parent": "NPI-057",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q13",
+      "state": "existing-candidate",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q14",
+      "state": "source-candidate",
+      "parent": "NPI-059",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q15",
+      "state": "source-candidate",
+      "parent": "NPI-057",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q16",
+      "state": "source-candidate",
+      "parent": "NPI-052",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q17",
+      "state": "source-candidate",
+      "parent": "NPI-058",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q18",
+      "state": "source-candidate",
+      "parent": "NPI-056",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q19",
+      "state": "approval-gated",
+      "parent": "NPI-117",
+      "productionAccepted": false
+    },
+    {
+      "id": "Q20",
+      "state": "approval-gated",
+      "parent": "NPI-051",
+      "productionAccepted": false
+    }
+  ],
+  "constraints": {
+    "monthlyAwsCeilingUsd": 30,
+    "hardwareQuantum": false,
+    "paidInference": false,
+    "productionDeployment": false,
+    "protectedReferences": [
+      1467,
+      495
+    ],
+    "independentReviewRequired": true
+  }
+}
