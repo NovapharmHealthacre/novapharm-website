@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { rankWorkspaceDirectory } from "./src/core/nova-experience-mii.mjs";
 import { observabilityStatus } from "./src/observability/azure-monitor.mjs";
 import { createServer } from "node:http";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
@@ -1091,6 +1092,33 @@ export async function handleRequest(request, response) {
         return json(response, 400, { error: "A bounded JSON search request is required." });
       }
       return json(response, 200, await searchApprovedVisualCatalogue(body));
+    }
+
+    // MII candidate: independently reviewed shared-server change; default OFF.
+    // Only explicit per-request public workspace discovery. No telemetry or writes.
+    if (pathname === "/api/v1/intelligence/experience/directory" && request.method === "POST") {
+      const session = await scopedAuthentication(request, response, ["board"]);
+      if (!session) return;
+      if (process.env.NPI_EXPERIENCE_DIRECTORY_ENABLED !== "true") {
+        return json(response, 503, { error: "Experience directory candidate is not activated." });
+      }
+      if (!requireCsrf(request)) return json(response, 403, { error: "Security token expired. Refresh and try again." });
+      if (!await rateLimit(request, "nova-experience-directory", 30, 60 * 1000)) {
+        return json(response, 429, { error: "Too many directory requests." });
+      }
+      let body;
+      try { body = JSON.parse((await readRawBody(request, 4096)).toString("utf8")); }
+      catch (error) {
+        if (error.statusCode === 413) throw error;
+        return json(response, 400, { error: "A bounded JSON directory request is required." });
+      }
+      let result;
+      try { result = rankWorkspaceDirectory(body); }
+      catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        return json(response, 400, { error: "Invalid explicit workspace preferences." });
+      }
+      return json(response, 200, result, { "Cache-Control": "no-store" });
     }
 
     if (pathname === "/api/v1/intelligence/readiness" && request.method === "GET") {

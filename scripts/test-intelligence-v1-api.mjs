@@ -13,9 +13,9 @@ delete process.env.PORTAL_USERS_JSON;
 const { handleRequest } = await import("../server.mjs");
 
 class Request extends Readable {
-  constructor(path) {
+  constructor(path, method = "GET") {
     super();
-    this.method = "GET";
+    this.method = method;
     this.url = path;
     this.headers = { host: "novapharm.test" };
     this.socket = { remoteAddress: "127.0.0.1" };
@@ -43,13 +43,13 @@ class Response extends Writable {
     return JSON.parse(Buffer.concat(this.parts).toString("utf8") || "{}");
   }
 }
-async function invoke(path) {
+async function invoke(path, method = "GET") {
   const response = new Response();
   const finished = new Promise((resolve, reject) => {
     response.once("finish", resolve);
     response.once("error", reject);
   });
-  await handleRequest(new Request(path), response);
+  await handleRequest(new Request(path, method), response);
   if (!response.writableFinished) await finished;
   return response;
 }
@@ -68,6 +68,13 @@ try {
     assert.equal(response.payload.error, "Authentication required.", route + " must use the existing portal security boundary");
     assert.equal(response.headers["Cache-Control"], "no-store", route + " must not be cached");
   }
+  for (const enabled of ["false","true"]) {
+    process.env.NPI_EXPERIENCE_DIRECTORY_ENABLED = enabled;
+    const response = await invoke("/api/v1/intelligence/experience/directory","POST");
+    assert.equal(response.statusCode,401,"MII must reject anonymous requests irrespective of release flag");
+    assert.equal(response.headers["Cache-Control"],"no-store");
+  }
+  delete process.env.NPI_EXPERIENCE_DIRECTORY_ENABLED;
   console.log("Intelligence v1 aliases enforce the existing authenticated, board-scoped gateway.");
 } finally {
   rmSync(databasePath, { force: true });
