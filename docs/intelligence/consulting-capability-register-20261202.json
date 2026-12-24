@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-02",
+  "parentIssue": 176,
+  "scope": "Public website, protected web, native iOS, native Android; public capability discovery only, private analytics require entitlements.",
+  "statusPolicy": "Design reference only; not a licence, deployment, data admission or production acceptance. No proprietary software, datasets, brand assets or confidential methodology imported. Existing workspace catalogue remains authoritative.",
+  "referenceAnchors": [
+    "https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients#capabilities",
+    "https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients#techsolutions"
+  ],
+  "existingWorkspaceSlugs": [
+    "medicine-search",
+    "medicine-overview",
+    "identity",
+    "evidence",
+    "observed-market",
+    "geography",
+    "market-structure",
+    "forecasts",
+    "signals",
+    "medicine-tape",
+    "supply-intelligence",
+    "regulatory-intelligence",
+    "pricing-reimbursement",
+    "tender-intelligence",
+    "portfolio",
+    "biotech-intelligence",
+    "capital-intelligence",
+    "decision-workspace",
+    "watchlists",
+    "alerts",
+    "reports",
+    "private-commercial"
+  ],
+  "sharedReleaseGates": [
+    "G0 architecture and authoritative API origin",
+    "G1 lawful data rights, lineage, quality and revocation",
+    "G2 authenticated runtime and two-tenant isolation",
+    "G3 versioned API and canonical medicine identity",
+    "G4 reproducible observations, comparability and uncertainty",
+    "G5 model evaluation, human approval and abstention",
+    "G6 responsive web, iOS and Android feature and accessibility parity",
+    "G7 exact-head CI, signed-device acceptance, recovery, monitoring, cost and owner release approval"
+  ],
+  "items": [
+    {
+      "id": "tech-ai",
+      "source": "https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients",
+      "adaptation": "Platform strategy and architecture",
+      "area": "NOVA / PANDORA",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports"
+      ],
+      "acceptance": "Architecture ADR, measurable outcome and secure deployment evidence",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "solutions",
+      "source": "https://www.mckinsey.com/solutions",
+      "adaptation": "Unified reusable solution portfolio",
+      "area": "Medicines Terminal",
+      "workspaceSlugs": [
+        "portfolio",
+        "reports"
+      ],
+      "acceptance": "Canonical entitlement-aware capability directory and module ownership",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "horizon",
+      "source": "https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-launches-its-new-product-suite-to-help-clients-scale-ai",
+      "adaptation": "Data quality, reusable ML pipelines, model registry, telemetry and visualization",
+      "area": "NOVA / PANDORA",
+      "workspaceSlugs": [
+        "evidence",
+        "forecasts",
+        "signals",
+        "reports"
+      ],
+      "acceptance": "Versioned data and model lineage, evaluation, drift monitoring and rollback",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "quantumblack",
+      "source": "https://www.mckinsey.com/capabilities/quantumblack/how-we-help-clients",
+      "adaptation": "Human-supervised AI research and decision support",
+      "area": "NOVA",
+      "workspaceSlugs": [
+        "evidence",
+        "decision-workspace"
+      ],
+      "acceptance": "Cited retrieval, abstention, adversarial evaluation, human sign-off",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "periscope",
+      "source": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/solutions/periscope/overview",
+      "adaptation": "Pricing, segmentation, portfolio and revenue optimization",
+      "area": "Commercial intelligence",
+      "workspaceSlugs": [
+        "pricing-reimbursement",
+        "market-structure",
+        "portfolio"
+      ],
+      "acceptance": "Licensed price, volume and channel observations; margin and price constraints",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "spendscape",
+      "source": "https://www.mckinsey.com/solutions/spend-analytics-software/overview",
+      "adaptation": "Procurement spend classification, supplier concentration and savings",
+      "area": "Supply intelligence",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "tender-intelligence",
+        "private-commercial"
+      ],
+      "acceptance": "Tenant-approved invoice and purchase-order data, taxonomy and reconciliation",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "acre",
+      "source": "https://www.mckinsey.com/industries/agriculture/how-we-help-clients/acre",
+      "adaptation": "Pharmaceutical input and API value-chain intelligence",
+      "area": "Supply intelligence / Atlas",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "geography",
+        "forecasts"
+      ],
+      "acceptance": "Verified API/excipient origins, scenario assumptions, no inferred inventories",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "future-mobility",
+      "source": "https://www.mckinsey.com/features/mckinsey-center-for-future-mobility/overview",
+      "adaptation": "Future medicine delivery and distribution scenarios",
+      "area": "Atlas",
+      "workspaceSlugs": [
+        "geography",
+        "forecasts",
+        "decision-workspace"
+      ],
+      "acceptance": "Source-linked transport assumptions, scenario uncertainty and time horizon",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "finalta",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/finalta/overview",
+      "adaptation": "Comparable hospital, distributor and manufacturer peer benchmarks",
+      "area": "Benchmarking",
+      "workspaceSlugs": [
+        "market-structure",
+        "geography",
+        "reports"
+      ],
+      "acceptance": "Consented comparable cohorts, denominators, suppression and period rules",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "finlab",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/finlab",
+      "adaptation": "Quantitative analytics laboratory and anomaly detection",
+      "area": "NOVA / Nova ML",
+      "workspaceSlugs": [
+        "capital-intelligence",
+        "signals",
+        "decision-workspace"
+      ],
+      "acceptance": "Reviewed models, backtests, false positive measures and versioned inputs",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "gci",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/gci-analytics/overview",
+      "adaptation": "Account lifecycle and opportunity analytics",
+      "area": "Commercial intelligence",
+      "workspaceSlugs": [
+        "private-commercial",
+        "portfolio",
+        "signals"
+      ],
+      "acceptance": "Tenant-scoped lawful account data; no patient profiling",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "payments-map",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/gci-analytics/our-offerings/global-payments-map",
+      "adaptation": "Global medicine value flows, pricing and access atlas",
+      "area": "Atlas",
+      "workspaceSlugs": [
+        "geography",
+        "pricing-reimbursement",
+        "observed-market"
+      ],
+      "acceptance": "Comparable geographic measures, FX, volume and channel metadata; missing-data legend",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "panorama",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/panorama/overview",
+      "adaptation": "Market sizing, segmentation and strategic opportunity assessment",
+      "area": "Market intelligence",
+      "workspaceSlugs": [
+        "market-structure",
+        "forecasts",
+        "decision-workspace"
+      ],
+      "acceptance": "Rights-approved denominator and scenario assumptions; TAM/SAM/SOM methodology",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "performance-lens",
+      "source": "https://www.mckinsey.com/industries/financial-services/how-we-help-clients/performance-lens/overview",
+      "adaptation": "Portfolio and commercial performance benchmarking",
+      "area": "Benchmarking",
+      "workspaceSlugs": [
+        "portfolio",
+        "capital-intelligence",
+        "reports"
+      ],
+      "acceptance": "Peer-normalized KPI definitions, as-of timestamps and comparable samples",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "healthcare-analytics",
+      "source": "https://www.mckinsey.com/industries/healthcare/how-we-help-clients/healthcare-analytics/overview",
+      "adaptation": "Care access, provider operations, healthcare market and network intelligence",
+      "area": "Atlas / Medicines Terminal",
+      "workspaceSlugs": [
+        "geography",
+        "observed-market",
+        "market-structure",
+        "evidence"
+      ],
+      "acceptance": "Lawful aggregate source data, comparable measures, no patient-level claims or clinical advice",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "minelens",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/minelens/overview",
+      "adaptation": "Manufacturing labor, capacity, cost and productivity benchmarking",
+      "area": "Supply intelligence",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "reports"
+      ],
+      "acceptance": "Verified site data, normalized unit costs and throughput",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "minespans",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/minespans/overview",
+      "adaptation": "API and finished-dose supply/demand, cost curves and asset outlook",
+      "area": "Supply intelligence / Atlas",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "forecasts",
+        "geography"
+      ],
+      "acceptance": "Verified site/product capacity and transparent cost curve methodology",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "optimusai",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/optimusai",
+      "adaptation": "Manufacturing process analytics with GMP-constrained human review",
+      "area": "NOVA / PANDORA",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "signals",
+        "decision-workspace"
+      ],
+      "acceptance": "Validated permitted process data, offline model evaluation, no automated GMP changes",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "steellens",
+      "source": "https://www.mckinsey.com/industries/metals-and-mining/how-we-help-clients/steel-lens",
+      "adaptation": "Manufacturing operational efficiency and margin comparison",
+      "area": "Benchmarking",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "portfolio",
+        "reports"
+      ],
+      "acceptance": "Comparable plant metrics, cost bases and explicit exclusions",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "energy",
+      "source": "https://www.mckinsey.com/industries/oil-and-gas/how-we-help-clients/energy-solutions/overview",
+      "adaptation": "Energy, freight and input-cost exposure scenarios",
+      "area": "Risk intelligence",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "forecasts",
+        "signals"
+      ],
+      "acceptance": "Source-dated commodity/freight data and stress-test assumptions",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "beacon",
+      "source": "https://www.mckinsey.com/capabilities/business-building/solutions/beacon",
+      "adaptation": "Opportunity discovery, hypothesis validation and venture gates",
+      "area": "PANDORA",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "portfolio",
+        "reports"
+      ],
+      "acceptance": "Evidence-linked hypothesis, alternatives, stage approval and outcome measure",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "customerone",
+      "source": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/solutions/customerone/overview",
+      "adaptation": "Consent-aware commercial account segmentation and relationship strategy",
+      "area": "Commercial intelligence",
+      "workspaceSlugs": [
+        "private-commercial",
+        "portfolio",
+        "pricing-reimbursement"
+      ],
+      "acceptance": "Lawful tenant-owned B2B account records, access and consent controls",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "cleansheet",
+      "source": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/cleansheet",
+      "adaptation": "Should-cost models for API, formulation, packaging and logistics",
+      "area": "Supply intelligence",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "pricing-reimbursement",
+        "decision-workspace"
+      ],
+      "acceptance": "Costed BOM, currency, batch size, yields, transport and uncertainty",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "rd-benchmarking",
+      "source": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients/product-development-procurement/r-and-d-advanced-hardware-benchmarking",
+      "adaptation": "Drug development and device R&D cost and milestone benchmarking",
+      "area": "Biotech intelligence",
+      "workspaceSlugs": [
+        "biotech-intelligence",
+        "capital-intelligence",
+        "reports"
+      ],
+      "acceptance": "Comparable stages, cohorts, attrition and rights-approved research",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "orgsolutions",
+      "source": "https://www.mckinsey.com/solutions/orgsolutions/overview",
+      "adaptation": "Tenant-scoped organisation performance and capability analytics",
+      "area": "PANDORA / Enterprise bridge",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports"
+      ],
+      "acceptance": "Role-scoped aggregate measures; no employment decisions from models",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "c-insights",
+      "source": "https://www.mckinsey.com/capabilities/risk-and-resilience/how-we-help-clients/c-insights",
+      "adaptation": "Counterparty payment stress, receivables and exposure monitoring",
+      "area": "Risk intelligence",
+      "workspaceSlugs": [
+        "capital-intelligence",
+        "private-commercial",
+        "signals"
+      ],
+      "acceptance": "Approved credit and payment inputs, human review, no automated adverse decisions",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "catalyst-zero",
+      "source": "https://www.mckinsey.com/capabilities/sustainability/how-we-help-clients/catalyst-zero",
+      "adaptation": "Pharmaceutical supply-chain emissions and decarbonization scenarios",
+      "area": "Supply intelligence / Atlas",
+      "workspaceSlugs": [
+        "supply-intelligence",
+        "geography",
+        "reports"
+      ],
+      "acceptance": "Scope 1/2/3 boundary, factors, baseline and no fabricated emissions",
+      "stage": "proposed",
+      "productionAccepted": false
+    },
+    {
+      "id": "wave",
+      "source": "https://www.mckinsey.com/capabilities/transformation/how-we-help-clients/wave/overview",
+      "adaptation": "Initiative management, owners, milestones and realized value tracking",
+      "area": "PANDORA / Control Centre",
+      "workspaceSlugs": [
+        "decision-workspace",
+        "reports",
+        "alerts"
+      ],
+      "acceptance": "Immutable milestone evidence, baseline vs actual, accountable human owners",
+      "stage": "proposed",
+      "productionAccepted": false
+    }
+  ]
+}
