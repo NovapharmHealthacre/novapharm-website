@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { stampPinnedPublicHtml } from "./lib/stamp-pinned-public-html.mjs";
 import { resolve } from "node:path";
+import { stampMarketplaceSourceRevision } from "./marketplace-release-provenance.mjs";
 
 const root = process.cwd();
 const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
@@ -34,5 +35,18 @@ for (const route of latePublicPages) {
 // The public quantum research reference is noindex and deliberately outside SEO's
 // indexable canonical register, but its released bytes still need commit provenance.
 stampPinnedPublicHtml(root, "quantum-research/index.html", sha, { mustBeNoindex: true });
+
+// Marketplace is materialised after the SEO page metadata register. Its
+// public URL is indexable but absent from that pre-Marketplace register, so
+// the original register-only loop cannot stamp it. Never overwrite a future
+// primary-register entry; only take the reviewed post-build fallback path.
+const marketplaceFile = "products/marketplace/index.html";
+if (!register.some(record => record.file === marketplaceFile)) {
+  const marketplacePath = resolve(root, marketplaceFile);
+  // Missing Marketplace at this point is a broken public build, not optional.
+  const currentMarketplaceHtml = readFileSync(marketplacePath, "utf8");
+  writeFileSync(marketplacePath,
+    stampMarketplaceSourceRevision(currentMarketplaceHtml, sha), "utf8");
+}
 
 console.log(`Stamped ${stamped} generated canonical pages with verified Git source commit ${sha}; noindex quantum candidate stamped separately.`);
