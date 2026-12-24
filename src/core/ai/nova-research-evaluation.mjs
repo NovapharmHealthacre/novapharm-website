@@ -18,7 +18,7 @@ function exactFields(value, allowed) {
 }
 function referenceIds(ids, allowEmpty) {
   if (!Array.isArray(ids) || ids.length > 20 || (!allowEmpty && !ids.length) ||
-      ids.some(id => typeof id !== "string" || !ID.test(id)) ||
+      Array.from(ids).some(id => typeof id !== "string" || !ID.test(id)) ||
       new Set(ids).size !== ids.length) throw deny();
 }
 function proportion(n, d) { return d === 0 ? null : n / d; }

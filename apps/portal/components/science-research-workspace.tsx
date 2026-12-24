@@ -6,6 +6,7 @@ import quantumProgram from "../../../docs/intelligence/quantum-research-program-
 import catalog from "../../../docs/intelligence/science-research-capabilities-20261118.json";
 import { assessQuantumResourcePlan } from "../../../src/core/intelligence-quantum-resource-estimate.mjs";
 import { intelligenceWorkspaceBySlug } from "../data/intelligence-workspaces";
+import { NovaEvaluationResearchPanel } from "./nova-pandora-research-panels";
 import styles from "./science-research-workspace.module.css";
 
 /**
@@ -38,6 +39,7 @@ export function ScienceResearchWorkspace() {
       <div><strong>0</strong><span>Connected research models</span></div>
       <div><strong>0</strong><span>Approved new science datasets</span></div>
     </section>
+    <NovaEvaluationResearchPanel />
     <section className={styles["methodsSection"]} aria-labelledby="quantum-research-title" data-quantum-research="source-only">
       <div className={styles["sectionHeading"]}>
         <h2 id="quantum-research-title">Quantum and computational science</h2>
