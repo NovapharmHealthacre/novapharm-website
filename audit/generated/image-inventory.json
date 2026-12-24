@@ -5016,6 +5016,7 @@
         "assets/data/esco-model-photo-map.json",
         "config/releases/leadership-1679-static.json",
         "products/index.html",
+        "scripts/verify-esco-withdrawal-live.mjs",
         "src/content/products-editorial.html"
       ],
       "exactDuplicateGroup": null,

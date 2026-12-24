@@ -141,7 +141,8 @@ test("ESCO payment button only enables from protected server readiness, never fr
   const builder=readFileSync("scripts/apply-esco-catalogue.mjs","utf8");
   const bag=readFileSync("assets/js/esco-bag.js","utf8");
   const config=JSON.parse(readFileSync("assets/data/esco-checkout-config.json","utf8"));
-  assert.equal(config.enabled,true);
+  assert.equal(config.enabled,false);
+  assert.equal(config.portfolio_withdrawn,true);
   assert.equal(config.public_guide_prices_authorize_payment,false);
   assert.equal(config.payment_eligibility_from_server_only,true);
   assert.match(config.api_origin,/^https:\/\/[a-z0-9]+\.execute-api\.eu-north-1\.amazonaws\.com$/);
@@ -185,11 +186,13 @@ test("ESCO v2 is a visual shopping Bag, not an inline quotation table",()=>{
   assert.match(css,/@media\(max-width:600px\)/);
 });
 
-test("Live ESCO approved prices take precedence over nonpayable catalogue guides",()=>{
+test("Withdrawn ESCO readiness exposes no prices; historical client retains server price precedence",()=>{
   const frontend=readFileSync("assets/js/esco-bag.js","utf8");
   const api=readFileSync("apps/esco-checkout/index.py","utf8");
   assert.match(api,/approved_unit_prices_pence/);
-  assert.match(api,/cfg\["approved_skus"\]\[id\]\["unit_price_pence"\]/);
+  assert.match(api,/"approved_unit_prices_pence": \{\}/);
+  assert.match(api,/"payment_collection_active": False, "portfolio_withdrawn": True/);
+  assert.match(api,/return fail\(422, "portfolio_withdrawn"\)/);
   assert.match(frontend,/approvedUnitPricesPence/);
   assert.match(frontend,/serverPrices\[id\]/);
   assert.match(frontend,/approvedPrice \?\? Math\.round\(guide\.guidePriceExVatGbp/);

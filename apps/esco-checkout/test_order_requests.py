@@ -60,7 +60,7 @@ class OrderRequests(unittest.TestCase):
         for p in reversed(self.patches): p.stop()
 
     def test_order_for_first_and_last_reference_is_recorded_without_payment(self):
-        code, body=parse(mod.handler(event(body=payload())))
+        code, body=parse(mod.order_request(event(body=payload())))
         self.assertEqual(code,202)
         self.assertEqual(body["orderId"],ORDER_ID)
         self.assertFalse(body["paymentCollected"])
@@ -72,8 +72,8 @@ class OrderRequests(unittest.TestCase):
         self.assertGreater(int(record["expiresAt"]["N"]),int(record["createdAtUnix"]["N"]))
 
     def test_retry_is_idempotent_and_returns_only_same_order_id(self):
-        first=mod.handler(event(body=payload()))
-        second=mod.handler(event(body=payload()))
+        first=mod.order_request(event(body=payload()))
+        second=mod.order_request(event(body=payload()))
         self.assertEqual(parse(first)[0],202)
         self.assertEqual(parse(second)[0],202)
         self.assertEqual(parse(first)[1]["orderId"],parse(second)[1]["orderId"])
@@ -81,23 +81,23 @@ class OrderRequests(unittest.TestCase):
         self.assertEqual(len(self.db.rows),1)
         changed=payload()
         changed["lines"][0]["quantity"]=3
-        self.assertEqual(parse(mod.handler(event(body=changed)))[0],409)
+        self.assertEqual(parse(mod.order_request(event(body=changed)))[0],409)
 
     def test_all_reference_numbers_are_valid_but_no_unlisted_374th(self):
         for id_ in ("ESCO-CAT-0001","ESCO-CAT-0373"):
             p=payload()
             p["lines"]=[{"id":id_,"quantity":1}]
-            self.assertEqual(parse(mod.handler(event(body=p)))[0],202)
+            self.assertEqual(parse(mod.order_request(event(body=p)))[0],202)
             self.db.rows.clear()
         for id_ in ("ESCO-CAT-0000","ESCO-CAT-0374","ESCO-CAT-9999","ESCO-CAT-x","NPH-ESCO-0001"):
             p=payload()
             p["lines"]=[{"id":id_,"quantity":1}]
-            self.assertEqual(parse(mod.handler(event(body=p)))[0],400, id_)
+            self.assertEqual(parse(mod.order_request(event(body=p)))[0],400, id_)
 
     def test_high_volume_order_request_accepts_10000_without_charging(self):
         p=payload()
         p["lines"]=[{"id":"ESCO-CAT-0373","quantity":10000}]
-        code,receipt=parse(mod.handler(event(body=p)))
+        code,receipt=parse(mod.order_request(event(body=p)))
         self.assertEqual(code,202)
         self.assertFalse(receipt["paymentCollected"])
 
@@ -105,7 +105,7 @@ class OrderRequests(unittest.TestCase):
         for key,val in [("unit_price_pence",1),("payment_approved",True),("stripe_price","price_fake")]:
             p=payload()
             p[key]=val
-            self.assertEqual(parse(mod.handler(event(body=p)))[0],400,key)
+            self.assertEqual(parse(mod.order_request(event(body=p)))[0],400,key)
         self.assertEqual(len(self.db.rows),0)
 
     def test_invalid_customer_honeypot_quantities_and_terms_rejected(self):
@@ -119,10 +119,10 @@ class OrderRequests(unittest.TestCase):
         for change in examples:
             p=payload()
             p.update(change)
-            self.assertEqual(parse(mod.handler(event(body=p)))[0],400,change)
+            self.assertEqual(parse(mod.order_request(event(body=p)))[0],400,change)
 
     def test_request_status_does_not_leak_contact_details(self):
-        mod.handler(event(body=payload()))
+        mod.order_request(event(body=payload()))
         status=mod.handler(event(method="GET",path="/order-request-status/"+ORDER_ID))
         code, body=parse(status)
         self.assertEqual(code,200)

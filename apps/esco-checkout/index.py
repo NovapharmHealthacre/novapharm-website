@@ -569,19 +569,11 @@ def handler(event, context=None):
     method = (event.get("requestContext") or {}).get("http", {}).get("method", "GET")
     if method == "OPTIONS":
         return respond(204, {})
+    # Owner-directed ESCO commercial withdrawal. Preserve existing order and webhook handling.
+    if method == "POST" and path in ("/checkout", "/order-requests"):
+        return fail(422, "portfolio_withdrawn")
     if method == "GET" and path == "/readiness":
-        try:
-            cfg = policy()
-            approved = [id for id, value in cfg["approved_skus"].items()
-                        if CAT_ID.fullmatch(str(id)) and eligible(value)]
-            ready = bool(cfg.get("enabled") is True and cfg.get("webhook_verified") is True and approved)
-            return respond(200, {"checkout_ready": ready, "approved_catalogue_ids": approved if ready else [],
-                "approved_unit_prices_pence": {id: cfg["approved_skus"][id]["unit_price_pence"] for id in approved} if ready else {},
-                "currency": "GBP", "checkout_path": "/products/esco/bag/",
-                "payment_collection_active": ready})
-        except (ClientError, KeyError, ValueError, TypeError):
-            return respond(200, {"checkout_ready": False, "approved_catalogue_ids": [],
-                "currency": "GBP", "payment_collection_active": False})
+        return respond(200, {"checkout_ready": False, "approved_catalogue_ids": [], "approved_unit_prices_pence": {}, "currency": "GBP", "payment_collection_active": False, "portfolio_withdrawn": True})
     if method == "GET" and path.startswith("/status/"):
         return order_status(event, path.removeprefix("/status/"))
     if method == "POST" and path == "/order-requests":
