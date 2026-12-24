@@ -1,3 +1,6 @@
+import assert from "node:assert/strict";
+import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
+import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -28,26 +31,78 @@ function walk(directory = root) {
   });
 }
 
-const files = walk();
-const failures = [];
-for (const file of files) {
-  try {
-    // Node 24's --check path can parse the unstripped TypeScript source,
-    // even when --experimental-strip-types is supplied. Explicitly strip
-    // and parameter-property/enum syntax, then ask Node to parse the ES module.
-    // "transform" supports legitimate TypeScript parameter properties that\n    // strip-only mode rejects; real type safety remains a TypeScript typecheck.
-    const typescript = file.endsWith(".ts");
-    const source = typescript ? stripTypeScriptTypes(readFileSync(file, "utf8"), { mode: "transform" }) : undefined;
-    const arguments_ = typescript ? ["--input-type=module", "--check"] : ["--check", file];
-    const result = spawnSync(process.execPath, arguments_, { encoding: "utf8", input: source });
-    if (result.status !== 0) failures.push(`${relative(root, file)}\n${result.stderr || result.stdout}`);
-  } catch (error) {
-    failures.push(`${relative(root, file)}\n${String(error)}`);
-  }
+// Preserve the exact existing Node parser invocations and every file. Worker
+// threads only distribute independent read-only syntax checks; no shared cache.
+export function syntaxWorkerCount(value = "2") {
+  assert.ok(value === "1" || value === "2", "Syntax workers must be 1 or 2");
+  return Number(value);
 }
 
-if (failures.length) {
-  console.error(`Syntax validation failed:\n${failures.join("\n")}`);
-  process.exit(1);
+function checkFiles(files) {
+  const failures = [];
+  for (const file of files) {
+    try {
+      // TypeScript transformation keeps parameter properties and enums valid.
+      // Strict type safety remains governed by the existing TypeScript check.
+      const typescript = file.endsWith(".ts");
+      const source = typescript ? stripTypeScriptTypes(readFileSync(file, "utf8"), { mode: "transform" }) : undefined;
+      const arguments_ = typescript ? ["--input-type=module", "--check"] : ["--check", file];
+      const result = spawnSync(process.execPath, arguments_, { encoding: "utf8", input: source });
+      if (result.error) throw result.error;
+      if (result.status !== 0) failures.push({ file, message: result.stderr || result.stdout || String(result.signal ?? result.status) });
+    } catch (error) {
+      failures.push({ file, message: String(error) });
+    }
+  }
+  return { checked: files.length, failures };
 }
-console.log(`Syntax validation passed for ${files.length} JavaScript, MJS and executable TypeScript files; declaration files remain governed by TypeScript compilation.`);
+
+function runWorker(files) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL(import.meta.url), { workerData: files });
+    let result;
+    worker.once("message", value => { result = value; });
+    worker.once("error", reject);
+    worker.once("exit", code => {
+      if (code !== 0 || !result || result.checked !== files.length || !Array.isArray(result.failures)) {
+        reject(new Error("Syntax worker failed or returned incomplete evidence"));
+      } else resolve(result);
+    });
+  });
+}
+
+export async function checkSyntaxFiles(files, concurrency = 2) {
+  assert.ok(concurrency === 1 || concurrency === 2, "Unsafe syntax worker count");
+  if (concurrency === 1 || files.length < 2) return checkFiles(files);
+  const groups = [[], []];
+  for (const [index, file] of files.entries()) groups[index % 2].push(file);
+  // Wait for both workers, including on failure; never report a partial success.
+  const results = await Promise.allSettled(groups.map(runWorker));
+  const errors = results.filter(result => result.status === "rejected");
+  if (errors.length) throw new AggregateError(errors.map(result => result.reason), "Syntax workers failed");
+  const checked = results.reduce((total, result) => total + result.value.checked, 0);
+  assert.equal(checked, files.length, "Incomplete syntax coverage");
+  const order = new Map(files.map((file, index) => [file, index]));
+  const failures = results.flatMap(result => result.value.failures).sort((left, right) => order.get(left.file) - order.get(right.file));
+  return { checked, failures };
+}
+
+if (!isMainThread) {
+  parentPort.postMessage(checkFiles(workerData));
+} else if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const files = walk();
+    const started = performance.now();
+    const { checked, failures } = await checkSyntaxFiles(files, syntaxWorkerCount(process.env.NOVAPHARM_SYNTAX_WORKERS ?? "2"));
+    if (failures.length) {
+      console.error("Syntax validation failed:\n" + failures.map(failure => relative(root, failure.file) + "\n" + failure.message).join("\n"));
+      process.exitCode = 1;
+    } else {
+      console.log("Syntax validation passed for " + checked + " JavaScript, MJS and executable TypeScript files; declaration files remain governed by TypeScript compilation.");
+    }
+    console.log("Syntax check elapsed milliseconds: " + Math.round(performance.now() - started));
+  } catch (error) {
+    console.error("Syntax validation failed:", error);
+    process.exitCode = 1;
+  }
+}
