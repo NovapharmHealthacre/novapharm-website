@@ -7,6 +7,8 @@ import { modelMicroscopeInspectionStages, type NovaMlWorkspaceSlug, novaMlAlignm
 import { ClipVisualSearch } from "./clip-visual-search";
 import { MultimodalReviewPanel } from "./multimodal-review-panel";
 import styles from "./nova-ml-workspaces.module.css";
+import { NovaSignalsResearch } from "./nova-signals-research";
+import { UnifiedAiResearchRegister } from "./unified-ai-research-register";
 
 const gates = [
   { id: "rights", title: "Data and model rights", detail: "Authorised source, licence, purpose and retention are documented." },
@@ -54,6 +56,8 @@ export function NovaMlWorkspace({ kind }: Readonly<{ kind: NovaMlWorkspaceSlug }
         <div><dt>Decision authority</dt><dd>Human review only</dd></div>
       </dl>
     </header>
+
+    {kind === "nova-ml-studio" && <><UnifiedAiResearchRegister/><NovaSignalsResearch/></>}
 
     {isModelMicroscope ? <section className={styles.section} aria-labelledby="model-microscope-registry">
       <h2 id="model-microscope-registry">Model inspection registry</h2>
