@@ -1,3 +1,4 @@
+# Keep real-engine acceptance on the exact PR head, including recovery/WMS reconciliation.
 name: Enterprise SQL Server engine acceptance
 on:
   pull_request:
