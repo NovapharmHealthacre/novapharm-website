@@ -465,6 +465,65 @@ function runStore(data) {
     const validPath=url=>typeof url==="string"&&url.startsWith("/products/")&&!url.startsWith("//");
     const validImage=url=>typeof url==="string"&&(/^\/assets\/media\//.test(url)||/^https:\/\/www\.connectivepharma\.com\/userfiles\/images\//.test(url)||/^https:\/\/cdn\.shopify\.com\//.test(url));
     const populate=(key,values)=>{const field=fields[key],prior=field.value;field.replaceChildren(make("option",null,key==="brand"?"All brands":key==="category"?"All categories":"All formats"));field.firstChild.value="";for(const val of [...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b))){const option=make("option",null,val);option.value=val;field.append(option)}field.value=[...field.options].some(o=>o.value===prior)?prior:"";};
+    // Keep comparisons in memory for this page only. Never save search or health interests.
+    const chosen = new Map();
+    const comparison = make("section", "nb-comparison");
+    comparison.setAttribute("aria-label", "Product comparison");
+    comparison.hidden = true;
+    const compareStatus = make("p","nb-compare-status");
+    compareStatus.setAttribute("role","status");
+    const compareRows = make("div","nb-compare-rows");
+    const clearAll = make("button","nps-quiet","Clear comparison");
+    clearAll.type = "button";
+    const compareTitle = make("h3",null,"Compare products");
+    comparison.append(compareTitle,compareStatus,compareRows,clearAll);
+    grid.before(comparison);
+    function syncComparison(){
+      comparison.hidden = chosen.size === 0;
+      compareRows.replaceChildren();
+      compareStatus.textContent = chosen.size + " of 3 selected" + (chosen.size === 1 ? " · Choose another product below." : "");
+      for (const p of chosen.values()){
+        const row = make("article");
+        const heading = make("h4");
+        heading.append(anchor(p.name,p.url,"nps-link"));
+        const remove = make("button","nps-quiet","Remove");
+        remove.type = "button";
+        remove.setAttribute("aria-label","Remove " + p.name + " from comparison");
+        remove.onclick = () => {
+          chosen.delete(p.url);
+          syncComparison();
+          (chosen.size ? clearAll : query).focus();
+        };
+        row.append(make("p","nps-kicker",p.brand),heading,
+          make("p",null,p.pack || p.category),
+          make("p","nps-price",p.price == null ? "See product details" : shopPrice(p.offer,p.price)),
+          make("p",null,p.buy && p.offer ? "Available to add to bag" : "View details for availability"),remove);
+        compareRows.append(row);
+      }
+      for(const b of grid.querySelectorAll("[data-nb-compare]")){
+        const checked = chosen.has(b.dataset.nbCompare);
+        b.setAttribute("aria-pressed",String(checked));
+        b.disabled = !checked && chosen.size >= 3;
+        b.textContent = checked ? "Selected" : "Compare";
+      }
+    }
+    clearAll.onclick=()=>{ chosen.clear(); syncComparison(); query.focus(); };
+    function compareButton(p){
+      const toggle=make("button","nb-compare-toggle","Compare");
+      toggle.type="button";
+      toggle.dataset.nbCompare=p.url;
+      toggle.setAttribute("aria-label","Compare " + p.name);
+      toggle.onclick=()=>{
+        if(chosen.has(p.url)) chosen.delete(p.url);
+        else if(chosen.size < 3) chosen.set(p.url,p);
+        syncComparison();
+        if(chosen.size===2){
+          compareTitle.tabIndex=-1;
+          compareTitle.focus();
+        }
+      };
+      return toggle;
+    }
     function renderAll(){
       if(!catalogueLoaded)return;
       const words=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -478,14 +537,24 @@ function runStore(data) {
       }
       status.textContent=selected.length+" products · Showing "+Math.min(limit,selected.length);
       grid.replaceChildren();
-      if(!selected.length)grid.append(make("p",null,"No products match your filters."));
+      if(!selected.length){
+        const empty = make("div","nb-no-results");
+        const reset = make("button","nps-outline","Clear search and filters");
+        reset.type="button";
+        reset.onclick=()=>{all.querySelector("[data-nps-reset]").click();query.focus()};
+        empty.append(make("p",null,"No products match your filters."),reset);
+        grid.append(empty);
+      }
       for(const p of selected.slice(0,limit)){
         const card=make("article","nps-catalogue-item"),visual=make("div","nps-catalogue-photo");
         if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>visual.replaceChildren(make("span",null,p.brand+" · Image unavailable"));visual.append(img)}else visual.append(make("span",null,p.brand+" · Product reference"));
         const link=anchor("",p.url);link.append(visual);card.append(link,make("p","nps-kicker",p.brand),make("h3",null,p.name),make("p",null,p.pack||p.category),make("p","nps-price",p.price===null?(p.group==="Equipment"?"View guide price":"View product details"):shopPrice(p.offer,p.price)));
         if(p.buy&&p.offer){const add=make("button","nps-outline","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);card.append(add)}else card.append(anchor(p.group==="Equipment"?"Explore equipment":"View product",""+p.url,"nps-outline"));
-        const view=make("button","nps-quiet","Quick view");view.type="button";view.onclick=()=>{if(typeof quick.showModal!=="function"){window.location.assign(p.url);return}const copy=make("div");copy.append(make("p","nps-kicker",p.brand),make("h2",null,p.name),make("p",null,p.pack||p.category));if(p.price!==null)copy.append(make("p","nps-price",shopPrice(p.offer,p.price)));if(p.buy&&p.offer){const add=make("button","nps-button","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);copy.append(add)}copy.append(anchor("Full product information",p.url,"nps-link"));const box=make("div","nps-quick-grid");if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;box.append(img)}box.append(copy);content.replaceChildren(box);quick.showModal()};card.append(view);grid.append(card);
+        const view=make("button","nps-quiet","Quick view");view.type="button";view.onclick=()=>{if(typeof quick.showModal!=="function"){window.location.assign(p.url);return}const copy=make("div");copy.append(make("p","nps-kicker",p.brand),make("h2",null,p.name),make("p",null,p.pack||p.category));if(p.price!==null)copy.append(make("p","nps-price",shopPrice(p.offer,p.price)));if(p.buy&&p.offer){const add=make("button","nps-button","Add to Bag");add.type="button";add.onclick=()=>addItem(p.offer);copy.append(add)}copy.append(anchor("Full product information",p.url,"nps-link"));const box=make("div","nps-quick-grid");if(validImage(p.image)){const img=make("img");img.src=p.image;img.alt=p.name;box.append(img)}box.append(copy);content.replaceChildren(box);quick.showModal()};card.append(view);
+        if(p.group!=="Equipment" && validPath(p.url)) card.append(compareButton(p));
+        grid.append(card);
       }
+      syncComparison();
       more.hidden=selected.length<=limit;
     }
     async function loadAll(){
@@ -519,7 +588,12 @@ function runStore(data) {
     for(const tab of top.querySelectorAll("[data-nps-category]"))tab.onclick=()=>{category=tab.dataset.npsCategory;fields.category.value="";limit=12;for(const b of top.querySelectorAll("[data-nps-category]"))b.setAttribute("aria-pressed",String(b===tab));openAll()};
     for(const field of Object.values(fields))field.onchange=()=>{if(field===fields.brand)unmatchedBrand="";limit=12;renderAll()};
     all.querySelector("[data-nps-reset]").onclick=()=>{category="All";unmatchedBrand="";query.value="";limit=12;for(const field of Object.values(fields))field.value="";for(const b of top.querySelectorAll("[data-nps-category]"))b.setAttribute("aria-pressed",String(b.dataset.npsCategory==="All"));renderAll()};
-    more.onclick=()=>{limit+=12;renderAll()};
+    more.onclick=()=>{
+      const start=limit;
+      limit+=12;
+      renderAll();
+      grid.children[start]?.querySelector("a")?.focus();
+    };
     for(const link of top.querySelectorAll("[data-nps-shop-all]"))link.addEventListener("click",()=>openAll());
     if(sharedCollection){
       openAll();
@@ -533,7 +607,7 @@ function runStore(data) {
   document.body.classList.add("nx-retail-store");
   const nav = make("nav", "nx-store-topbar");
   nav.setAttribute("aria-label", "Shopping navigation");
-  if(data.multibrand || window.location.pathname.startsWith(MULTIBRAND_URL)) nav.append(anchor("Health and wellbeing", MULTIBRAND_URL));
+  if(data.multibrand || window.location.pathname.startsWith(MULTIBRAND_URL) || window.location.pathname.startsWith(BAG_URL)) nav.append(anchor("Health and wellbeing", MULTIBRAND_URL));
   const bagNav = anchor("Bag", BAG_URL, "nx-store-bag-link");
   const tally = make("span", null, String(count(bag)));
   tally.dataset.nxBagCount = "true";
@@ -763,7 +837,7 @@ function runStore(data) {
         list.replaceChildren();
         if (!bag.length && !confirmedOrder && !awaitingOrder) {
           const empty = make("div", "nx-bag-empty");
-          empty.append(make("p", null, "Your bag is empty. Explore the collection and add products to get started."), anchor("Continue shopping", SHOP_URL, "nx-compare-link"));
+          empty.append(make("p", null, "Your bag is empty. Explore the collection and add products to get started."), anchor("Continue shopping", MULTIBRAND_URL, "nx-compare-link"));
           list.append(empty);
         }
         if (confirmedOrder || awaitingOrder || checkoutUncertain) {
@@ -896,8 +970,31 @@ function runStore(data) {
         const paymentNotice = klarnaCheckoutNotice(ready && !checkoutUncertain);
         klarnaNotice.textContent = paymentNotice;
         klarnaNotice.hidden = !paymentNotice;
+        const guest = container.querySelector("[data-nb-guest]");
+        if (guest) guest.hidden = !(ready && !consumerAccess() && !checkoutUncertain);
+        if (termsAnchor) {
+          termsAnchor.hidden = !ready;
+          const check = termsAnchor.querySelector("input");
+          if (check) {
+            const key = JSON.stringify(bag);
+            if (check.dataset.basket !== key) check.checked = false;
+            check.dataset.basket = key;
+            check.disabled = !ready;
+          }
+        }
+        secure.hidden = !ready;
+        if (!bag.length) {
+          subtotal.textContent = formatGBP(0);
+          grand.textContent = formatGBP(0);
+          shipping.textContent = "—";
+          tax.textContent = "—";
+        } else if (subtotalMinor === null) {
+          subtotal.textContent = "Unavailable";
+          shipping.textContent = "Check availability";
+          tax.textContent = "—";
+        }
         checkout.disabled = !ready;
-        checkout.textContent = confirmedOrder ? "Payment confirmed" : awaitingOrder ? "Payment pending" : checkoutInFlight ? "Opening checkout…" : ready ? (checkoutUncertain ? "Retry original checkout" : consumerAccess() ? "Continue with your account" : "Continue as guest") : "Checkout not available yet";
+        checkout.textContent = confirmedOrder ? "Payment confirmed" : awaitingOrder ? "Payment pending" : checkoutInFlight ? "Opening checkout…" : ready ? (checkoutUncertain ? "Retry original checkout" : consumerAccess() ? "Continue with your account" : "Continue as guest") : !bag.length ? "Bag empty" : "Checkout not available yet";
         explanation.textContent = confirmedOrder
           ? "Payment confirmed for order " + confirmedOrder + ". NovaPharm will process your order."
           : closedOutcome === "expired" && !checkoutUncertain && !checkoutInFlight
@@ -914,12 +1011,15 @@ function runStore(data) {
           ? "We could not confirm the checkout response. Your basket is saved. Check your existing payment confirmation or contact customer support before retrying this same basket."
           : ready
           ? (consumerAccess() ? "Continue with your verified account. Stripe will collect required delivery and payment details." : "Continue as a guest. Stripe will collect your email, UK delivery details and payment.") + " NovaPharm verifies the order total and payment before fulfilment."
-          : "Your Bag is saved. Checkout is temporarily unavailable; no card details are collected here.";
+          : !bag.length ? "Add an eligible product to continue."
+          : subtotalMinor === null ? "Check the unavailable items in your bag before continuing."
+          : "Checkout is temporarily unavailable. No payment has been started.";
         checkout.onclick = async () => {
           if (!ready || checkoutInFlight) return;
           const terms = container.querySelector("[data-nx-consumer-terms]");
           if (!terms || !terms.checked) {
-            explanation.textContent = "Accept the UK consumer and manufacturer delivery terms before checkout.";
+            explanation.textContent = "Review and accept the delivery and returns terms before checkout.";
+            terms?.focus();
             return;
           }
           checkoutInFlight = true;
@@ -1290,6 +1390,13 @@ async function init() {
       const status = make("p", "nx-store-note", "The shopping bag is temporarily unavailable. No order or payment can be placed.");
       status.setAttribute("role", "status");
       main.prepend(status);
+      const unavailable = main.querySelector("[data-nx-bag-items]");
+      if(unavailable) {
+        unavailable.replaceChildren(anchor("Return to products","/products/","nx-shop-link"));
+        for(const el of main.querySelectorAll(".nx-bag-summary dd")) el.textContent = "—";
+        const checkout = main.querySelector("[data-nx-checkout]");
+        if(checkout){checkout.disabled=true;checkout.textContent="Checkout unavailable";}
+      }
     }
   }
 }

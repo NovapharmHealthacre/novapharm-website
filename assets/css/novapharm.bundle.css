@@ -13334,3 +13334,159 @@ footer.site-footer .footer-bottom a:hover { text-decoration: underline; }
   font: inherit;
   line-height: inherit;
 }
+
+/* Source: novapharm-reading.css */
+/* NovaPharm | Shared reading and interaction defaults, December 2026 */
+:root {
+  --np-reading-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --np-reading-width: 68ch;
+  --np-accent-ink: #68101f;
+  --np-control-focus: #075ec6;
+  --np-print-rule: #dedcd5;
+  scroll-padding-block-start: 6rem;
+}
+html body { font-family: var(--np-reading-font); -webkit-text-size-adjust: 100%; }
+:where(main, #portal-content, article) :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: anywhere; }
+:where(main, #portal-content) :is(p, li, dd, figcaption) { text-wrap: pretty; }
+:where(main, #portal-content) :is(time, td, dd, output) { font-variant-numeric: tabular-nums; }
+:where(article, main, footer, #portal-content) :is(p, li, dd) a { text-underline-offset: .17em; text-decoration-thickness: .075em; }
+:where(main, article, #portal-content) :is(fieldset, form, details, figure, input, select, textarea) { min-inline-size: 0; }
+html body :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--np-control-focus); outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+:where(main, #portal-content) :is(a, button, summary) { touch-action: manipulation; }
+@media (pointer: coarse), (max-width: 768px) {
+  html body :is(textarea, select, input:not([type=checkbox],[type=radio],[type=range],[type=hidden])) { font-size: max(1rem, 16px); }
+  :where(main, #portal-content, header, dialog) :is(button, input[type=submit], summary, select) { min-block-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, body, body :is(main, nav, dialog, [role=region]) { scroll-behavior: auto !important; }
+  body :is(button, a, summary, input, select, dialog, details, [role=button]) { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  html body :is(button, input, select, textarea, [role=button]) { border: 1px solid ButtonText; }
+  html body :focus-visible { outline-color: Highlight !important; box-shadow: none !important; }
+}
+@media print {
+  h1, h2, h3, summary { break-after: avoid; }
+  tr, figure, blockquote { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+}
+/* Group, Distribution, enterprise, status and corporate story. */
+html body :is(.npd-lead,.npx-lede,.section-intro p,.legal-content p,.legal-content li,.article-body p,.article-body li) {
+  line-height: 1.58; max-inline-size: var(--np-reading-width); overflow-wrap: anywhere;
+}
+html body .legal-content :is(h2,h3) { margin-block: 1.65em .55em; line-height: 1.19; letter-spacing: -.024em; }
+html body .legal-content :is(ul,ol) { padding-inline-start: 1.35em; }
+html body .npd-main .npd-section-intro h2,
+html body .npx-inner > h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); line-height: 1.08; letter-spacing: -.038em; }
+html body .npd-main :is(.npd-button, .npd-disclosure), body .npx-actions a { min-block-size: 44px; }
+html body .npd-hero-copy :is(h1,p) { text-wrap: balance; }
+html body .npd-hero-copy .npd-actions { display: flex; flex-flow: row wrap; gap: .7rem; align-items: center; }
+html body :is(.npx-lab-chart,.npx-lab-result,.npx-lab-controls) { min-width: 0; font-variant-numeric: tabular-nums; }
+html body .npx-lab-controls :is(input,select) { max-inline-size: 100%; }
+html body .npd-footer :is(p,li,a) { overflow-wrap: anywhere; }
+html body .cookie-banner:not([hidden]) { padding-block: .85rem; }
+html body .cookie-banner .cookie-banner-inner { align-items: center; gap: .65rem 1.5rem; }
+html body .cookie-banner .cookie-banner-inner p { max-width: 80ch; margin-block: 0; line-height: 1.42; }
+html body .cookie-banner .cookie-actions button.btn { font-weight: 550; }
+html body .cookie-dialog { max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; }
+#portal-content :is(.action-panel, .data-card, .distribution-employee-card, .distribution-employee-notice, fieldset, li) { min-width: 0; overflow-wrap: anywhere; }
+#portal-content :is(.distribution-employee-button, .button, .area-switcher a, form button) { min-height: 44px; line-height: 1.3; white-space: normal; }
+#portal-content :is(.data-context, .distribution-employee-card, .action-panel) p { max-inline-size: var(--np-reading-width); line-height: 1.55; }
+#portal-content :is(table,dl) { font-variant-numeric: tabular-nums; }
+#portal-content table :is(td,th) { vertical-align: top; text-align: start; overflow-wrap: anywhere; }
+#portal-content [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-start: .85rem; }
+.status-hero h1 { line-height: 1.09; letter-spacing: -.035em; }
+.system-page .service-row > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.system-page .refresh-command { min-block-size: 44px; }
+@media(max-width: 660px) {
+  html body .npd-main .npd-actions > .npd-button { max-inline-size: 100%; white-space: normal; text-align: center; }
+  #portal-content :is(.action-grid,.distribution-employee-grid) { grid-template-columns: minmax(0,1fr); }
+  #portal-content :is(.area-switcher,.distribution-employee-links) { flex-wrap: wrap; gap: .625rem; }
+  #portal-content form :is(input, select, textarea) { max-inline-size: 100%; }
+  .system-page .service-row { gap: .65rem; }
+}
+/* Advisory practice */
+.site-header .site-header__nav a, .site-header .header-cta, .hero .hero__actions .button, .mobile-menu a { min-block-size: 44px; display: inline-flex; align-items: center; }
+main .hero__content h1, main .section-heading h2 { letter-spacing: -.04em; line-height: 1.08; }
+main .section-heading p, main .decision-card p { line-height: 1.58; max-inline-size: 62ch; }
+main .hero__actions { flex-wrap: wrap; gap: .75rem; }
+main .decision-card { min-inline-size: 0; overflow-wrap: anywhere; }
+@media(max-width: 600px) {
+  main .hero__content h1 { font-size: clamp(2.1rem,9vw,3.25rem); }
+  main .hero__actions .button { max-width: 100%; white-space: normal; text-align: center; }
+  main .decision-grid { grid-template-columns: minmax(0,1fr); }
+}
+/* Founder essays and speaking pages */
+main :is(.content-managed,.prose-page) :is(p,li,blockquote) { font-size: clamp(1rem,.95rem + .23vw,1.16rem); line-height: 1.67; max-inline-size: var(--np-reading-width); overflow-wrap: anywhere; }
+main :is(.content-managed,.prose-page) :is(h2,h3) { line-height: 1.16; letter-spacing: -.026em; margin-block: 1.55em .52em; }
+main .hero-actions, main .apple-action-row { flex-wrap: wrap; gap: .7rem; }
+main :is(.hero-actions,.apple-action-row) a { min-block-size: 44px; display: inline-flex; align-items: center; }
+main :is(.apple-flagship,.institutional-company-copy) :is(h1,h2) { text-wrap: balance; }
+@media(max-width: 560px) {
+  main .content-managed.prose-page { width: calc(100% - 36px); }
+  main .content-managed.prose-page :is(ol,ul) { padding-inline-start: 1.3em; }
+}
+
+/* NovaBeauty | discovery, comparison, bag and customer service */
+main .nb-comparison[hidden], main .nx-store-consumer-terms[hidden],
+main [data-nb-guest][hidden], main .nx-bag-secure[hidden] { display: none !important; }
+#main .nb-comparison { margin: 1rem 0 2rem; padding: clamp(1rem, 3vw, 2rem); background: #f8f7f3; color: #0b0b0e; text-align: start; border-radius: 22px; }
+#main .nb-comparison h3 { font: 600 clamp(1.4rem, 2.4vw, 2rem)/1.1 system-ui, sans-serif; letter-spacing: -.032em; scroll-margin-top: 7rem; }
+#main .nb-compare-status { margin: .6rem 0 1rem; font-size: .94rem; color: #505055; }
+#main .nb-compare-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem),1fr)); gap: 1rem; }
+#main .nb-compare-rows article { min-inline-size: 0; display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem; border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
+#main .nb-compare-rows :is(h4,p) { line-height: 1.4; margin: 0; }
+#main .nb-compare-rows h4 a { color: #0b0b0e; font-size: 1.06rem; text-decoration: underline; }
+#main .nb-compare-rows button { margin-top: auto; }
+#main .nb-comparison button, #main .nb-compare-toggle { min-height: 44px; font: 550 .94rem/1.25 system-ui, sans-serif; border: 0; background: transparent; color: #68101f; cursor: pointer; }
+#main .nps-catalogue-item .nb-compare-toggle { border-radius: 12px; border: 1px solid #dedcd5; width: 100%; padding: .55rem; }
+#main .nb-compare-toggle[aria-pressed=true] { background: #68101f; color: #fff; }
+#main .nb-compare-toggle:disabled { color: #59595e; cursor: default; border-style: dashed; }
+#main .nps-catalogue-item :is(h3,p) { text-align: start; overflow-wrap: anywhere; }
+#main .nps-catalogue-item :is(.nps-quiet,.nps-outline), #main .nps-filter-row :is(button,select) { min-height: 44px; }
+#main .nps-catalogue-item .nps-catalogue-photo { border-radius: 16px; overflow: hidden; }
+#main .nps-catalogue-photo img, [data-novabeauty-product-detail] .nbp-card-photo img { object-fit: contain; }
+#main .nps-catalogue-item:focus-within { outline: 1px solid #dedcd5; outline-offset: 4px; border-radius: 16px; }
+#main .nps-local-search:focus-within { box-shadow: 0 0 0 3px #075ec6; }
+#main .nps-dialog { max-height: 90dvh; overflow: auto; overscroll-behavior: contain; }
+#main .nps-dialog-head button, #main .nps-bag-row button { min-width: 44px; min-height: 44px; }
+#main[data-nx-public-bag] { max-width: 1160px; margin-inline: auto; padding: clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,3rem) 4rem; }
+#main[data-nx-public-bag] > h1 { text-align: start; font-size: clamp(2.4rem,5vw,4.2rem); letter-spacing: -.047em; line-height: 1.08; }
+#main[data-nx-public-bag] > .nx-shop-eyebrow { color: #68101f; font-size: .875rem; font-weight: 600; letter-spacing: .06em; }
+#main[data-nx-public-bag] .nx-bag-summary { border-radius: 20px; background: #f8f7f3; color: #0b0b0e; padding: clamp(1rem,2vw,1.6rem); min-width: 0; align-self: start; }
+#main[data-nx-public-bag] .nx-bag-summary :is(dd,dt,.nx-store-note) { overflow-wrap: anywhere; }
+#main[data-nx-public-bag] .nx-bag-summary dd { font-variant-numeric: tabular-nums; }
+#main[data-nx-public-bag] .nx-bag-summary button[data-nx-checkout] { min-height: 48px; border-radius: 14px; }
+#main[data-nx-public-bag] .nx-bag-summary button[data-nx-checkout]:enabled { background: #68101f; color: #fff; }
+#main[data-nx-public-bag] .nx-bag-actions { flex-wrap: wrap; }
+#main[data-nx-public-bag] .nx-bag-quantity :is(input,button) { min-height: 44px; }
+#main[data-nx-public-bag] .nx-bag-quantity button { min-width: 44px; }
+#main[data-nx-public-bag] .nx-checkout-identity { border-block: 1px solid #dedcd5; border-radius: 0; background: transparent; padding: 1.2rem 0; }
+#main[data-nx-public-bag] .nx-checkout-identity p { max-width: 55ch; line-height: 1.48; }
+#main[data-nx-public-bag] .nx-checkout-identity-meta span { display: block; margin-block: .25rem; }
+#main[data-nx-public-bag] .nx-bag-empty { font-size: 1rem; line-height: 1.5; text-align: start; padding: 1.4rem 0; }
+@media(max-width: 720px) {
+  #main .nps-filter-row > *, #main .nps-local-search input { min-width: 0; max-width: 100%; }
+  #main .nps-filter-row select { font-size: 1rem; }
+  #main .nps-all-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem .875rem; }
+  #main .nps-catalogue-item { min-width: 0; }
+  #main[data-nx-public-bag] :is(.nx-checkout-identity, .nx-bag-grid) { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  #main[data-nx-public-bag] .nx-purchase-progress ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+  #main[data-nx-public-bag] .nx-purchase-progress li { min-inline-size: 0; white-space: normal; }
+  #main[data-nx-public-bag] .nx-bag-item { grid-template-columns: 56px minmax(0,1fr); padding-inline: .5rem; }
+  #main[data-nx-public-bag] .nx-bag-item img { width: 56px; height: 56px; }
+}
+@media(max-width: 359px) { #main .nps-all-grid { grid-template-columns: minmax(0,1fr); } }
+/* Readable partnership link across all of the homepage photographs. */
+html body[data-page="home"] #main .nph-earth-hero a.nph-earth-secondary {
+  background: #f8fafc !important; color: #131e2b !important;
+  -webkit-text-fill-color: currentColor; text-shadow:none !important; opacity:1;
+}
+html body[data-page="home"] #main .nph-earth-hero a.nph-earth-secondary:hover {
+  background: #e5edfa !important; color: #0c1931 !important;
+}
+html body[data-page="home"] #main .nph-earth-hero a.nph-earth-secondary span { color: inherit !important; }

@@ -463,9 +463,9 @@ function nutraxinMain() {
 function nutraxinBagMain() {
   // Authoritative public Bag markup. Keep in sync with the commerce release test.
   return `<main id="main" class="npd-main nx-shop-bag" data-nx-public-bag>
-    <p class="nx-shop-eyebrow">NUTRAXIN / YOUR BAG</p>
+    <p class="nx-shop-eyebrow">NOVABEAUTY</p>
     <h1>Your Bag.</h1>
-    <p class="nx-shop-intro">One simple checkout. Review your selection, enter your details, pay securely and receive your order confirmation.</p>
+    <p class="nx-shop-intro">Review your products, quantities and delivery details.</p>
     <nav class="nx-purchase-progress" aria-label="Order journey">
       <ol>
         <li class="is-current" aria-current="step"><span>01</span><strong>Your Bag</strong></li>
@@ -475,19 +475,19 @@ function nutraxinBagMain() {
       </ol>
     </nav>
     <div class="nx-checkout-identity" aria-labelledby="nx-checkout-identity-title">
-      <div><p class="nx-shop-eyebrow">YOUR CHECKOUT</p><h2 id="nx-checkout-identity-title">Simple from start to finish.</h2><p>You can complete your purchase as a guest. Your email and UK delivery address are collected securely during checkout, without a separate business portal.</p></div>
-      <div class="nx-checkout-identity-meta"><strong>Guest checkout available</strong><span><a href="/products/nutraxin/account/">Sign in or create your Nutraxin account</a>. Account access activates only after verified email and production security checks.</span></div>
+      <div><p class="nx-shop-eyebrow">YOUR CHECKOUT</p><h2 id="nx-checkout-identity-title">How checkout works</h2><p>For eligible items, you can check out as a guest or use your customer account. We confirm prices and availability before payment.</p></div>
+      <div class="nx-checkout-identity-meta"><strong data-nb-guest hidden>Guest checkout available</strong><span><a href="/products/nutraxin/account/">Sign in or create a customer account</a>. Account access activates only after verified email and production security checks.</span></div>
     </div>
     <div class="nx-bag-grid">
-      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/nutraxin/" class="nx-shop-link">Continue shopping</a></section>
+      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/health-and-wellbeing/" class="nx-shop-link">Continue shopping</a></section>
       <aside class="nx-bag-summary" aria-label="Order summary"><h2>Bag summary</h2><dl>
         <div><dt>Products</dt><dd data-nx-bag-subtotal>Pending</dd></div>
         <div><dt>Delivery</dt><dd data-nx-bag-delivery>Calculated in Bag</dd></div>
-        <div><dt>Taxes</dt><dd data-nx-bag-tax>20% VAT included</dd></div>
+        <div><dt>Taxes</dt><dd data-nx-bag-tax>—</dd></div>
         <div class="nx-bag-total"><dt>Estimated total</dt><dd data-nx-bag-total>Calculating…</dd></div>
-      </dl><label class="nx-store-consumer-terms"><input type="checkbox" data-nx-consumer-terms><span>I accept the <a href="/legal/returns/">Nutraxin delivery, returns and refunds policy</a> and understand these supplements are fulfilled by the manufacturer, not reserved as warehouse stock. I acknowledge the stated delivery expectation may be up to 30 days.</span></label><button type="button" class="nx-store-bag-button" data-nx-checkout disabled>Continue to secure checkout</button>
+      </dl><label class="nx-store-consumer-terms" hidden><input type="checkbox" disabled data-nx-consumer-terms><span>I accept the <a href="/legal/returns/">Nutraxin delivery, returns and refunds policy</a> and understand these supplements are fulfilled by the manufacturer, not reserved as warehouse stock. I acknowledge the stated delivery expectation may be up to 30 days.</span></label><button type="button" class="nx-store-bag-button" data-nx-checkout disabled>Continue to secure checkout</button>
       <p class="nx-store-note" role="status" data-nx-checkout-note>Your final amount is recalculated by NovaPharm’s server. Stripe securely handles your payment details.</p>
-      <p class="nx-store-note">Questions before checkout? <a href="mailto:support@novapharmhealthcare.com">Email Nutraxin support</a>.</p><a class="nx-shop-link" href="/products/nutraxin/">Back to products</a></aside>
+      <p class="nx-store-note">Questions before checkout? <a href="mailto:support@novapharmhealthcare.com">Email customer support</a>.</p><a class="nx-shop-link" href="/products/track/">Track an order</a></aside>
     </div>
   </main>`;
 }
@@ -780,8 +780,8 @@ materialize("products/nutraxin/index.html", "/products/nutraxin/", nutraxinMain(
   description: "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm."
 }, nutraxinTemplate);
 materialize("products/nutraxin/bag/index.html", "/products/nutraxin/bag/", nutraxinBagMain(), {
-  title: "Your Bag | Nutraxin | NovaPharm Healthcare",
-  description: "Review your Nutraxin Bag, quantities, VAT and delivery information before choosing the next checkout step.",
+  title: "Your Bag | NovaBeauty | NovaPharm Healthcare",
+  description: "Review products, quantities, tax and delivery before checkout.",
   robots: "noindex, follow"
 }, nutraxinTemplate);
 materialize("products/nutraxin/gift-cards/index.html", "/products/nutraxin/gift-cards/", nutraxinGiftCardMain(), {

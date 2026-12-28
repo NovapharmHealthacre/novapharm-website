@@ -32,15 +32,27 @@ enum NovaTheme {
 struct NovaSelectionStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
+    @Environment(\.colorSchemeContrast) private var contrast
+    @ScaledMetric(relativeTo: .body) private var verticalInset: CGFloat = 10
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .multilineTextAlignment(.leading)
             .foregroundStyle(NovaTheme.accent)
             .padding(.horizontal, 16)
-            .padding(.vertical, 10)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, max(10, verticalInset))
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .background(NovaTheme.accent.opacity(configuration.isPressed ? 0.16 : 0.07),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay {
+                if differentiate || contrast == .increased {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(NovaTheme.accent, lineWidth: configuration.isPressed ? 3 : 1)
+                        .allowsHitTesting(false)
+                }
+            }
             .contentShape(Rectangle())
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
             .animation(reduceMotion ? nil : (configuration.isPressed

@@ -16,7 +16,7 @@ internal fun View.dp(value: Int) = (resources.displayMetrics.density * value).ro
 
 /** A readable column on tablets, including landscape and split-window layouts. */
 internal fun LinearLayout.padResearchColumn() {
-    val inset = dp(20)
+    val inset = dp(if (resources.configuration.screenWidthDp < 360) 16 else 20)
     val side = maxOf(inset, dp((resources.configuration.screenWidthDp - 720) / 2))
     setPadding(side, inset, side, inset)
 }
@@ -48,7 +48,11 @@ internal fun Button.researchAction(prominent: Boolean = false) {
     background = RippleDrawable(ColorStateList.valueOf(0x24000000), states, shape(ink))
     setTextColor(ColorStateList(arrayOf(selected, normal), intArrayOf(canvas, label)))
     minHeight = dp(50)
-    setPaddingRelative(dp(18), dp(12), dp(18), dp(12))
+    val largeText = resources.configuration.fontScale >= 1.3f
+    val insetX = if (largeText) dp(12) else dp(18)
+    setPaddingRelative(insetX, dp(12), insetX, dp(12))
+    if (largeText) setLineSpacing(dp(2).toFloat(), 1f)
+    isFocusable = true
     layoutParams = LinearLayout.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
     ).apply { bottomMargin = dp(8) }

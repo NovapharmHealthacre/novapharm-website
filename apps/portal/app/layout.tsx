@@ -14,6 +14,7 @@ import "../../../assets/css/novapharm-apple-27-web-adaptation.css";
 import "../../../assets/css/novapharm-hig-motion.css";
 import "../../../assets/css/rtl-localization.css";
 import "../../../packages/design-system/src/app-interactions.css";
+import "../../../assets/css/novapharm-reading.css";
 
 import { InterfaceLocaleSwitcher } from "../../../src/components/interface-locale-switcher";
 import { directionForLocale, resolveInterfaceLocale } from "../../../src/core/interface-locale";

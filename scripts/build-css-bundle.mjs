@@ -33,7 +33,8 @@ const sources = [
   ["novapharm-apple-27-web-adaptation.css", null],
   ["novapharm-hig-motion.css", null],
   ["rtl-localization.css", null],
-  ["apple-web-navigation.css", null]
+  ["apple-web-navigation.css", null],
+  ["novapharm-reading.css", null]
 ];
 
 const sections = sources.map(([filename, layer]) => {
