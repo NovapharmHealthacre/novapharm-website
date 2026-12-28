@@ -40,10 +40,10 @@ html body :is(a, button, input, textarea, select, summary, [tabindex]):focus-vis
 html body :is(.npd-lead,.npx-lede,.section-intro p,.legal-content p,.legal-content li,.article-body p,.article-body li) {
   line-height: 1.58; max-inline-size: var(--np-reading-width); overflow-wrap: anywhere;
 }
-html body .legal-content :is(h2,h3) { margin-block: 1.65em .55em; line-height: 1.19; letter-spacing: -.024em; }
+html body .legal-content :is(h2,h3) { margin-block: 1.65em .55em; line-height: 1.19; letter-spacing: normal; }
 html body .legal-content :is(ul,ol) { padding-inline-start: 1.35em; }
 html body .npd-main .npd-section-intro h2,
-html body .npx-inner > h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); line-height: 1.08; letter-spacing: -.038em; }
+html body .npx-inner > h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); line-height: 1.08; letter-spacing: normal; }
 html body .npd-main :is(.npd-button, .npd-disclosure), body .npx-actions a { min-block-size: 44px; }
 html body .npd-hero-copy :is(h1,p) { text-wrap: balance; }
 html body .npd-hero-copy .npd-actions { display: flex; flex-flow: row wrap; gap: .7rem; align-items: center; }
@@ -61,7 +61,7 @@ html body .cookie-dialog { max-height: 85dvh; overflow-y: auto; overscroll-behav
 #portal-content :is(table,dl) { font-variant-numeric: tabular-nums; }
 #portal-content table :is(td,th) { vertical-align: top; text-align: start; overflow-wrap: anywhere; }
 #portal-content [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-start: .85rem; }
-.status-hero h1 { line-height: 1.09; letter-spacing: -.035em; }
+.status-hero h1 { line-height: 1.09; letter-spacing: normal; }
 .system-page .service-row > * { min-inline-size: 0; overflow-wrap: anywhere; }
 .system-page .refresh-command { min-block-size: 44px; }
 @media(max-width: 660px) {
@@ -73,7 +73,7 @@ html body .cookie-dialog { max-height: 85dvh; overflow-y: auto; overscroll-behav
 }
 /* Advisory practice */
 .site-header .site-header__nav a, .site-header .header-cta, .hero .hero__actions .button, .mobile-menu a { min-block-size: 44px; display: inline-flex; align-items: center; }
-main .hero__content h1, main .section-heading h2 { letter-spacing: -.04em; line-height: 1.08; }
+main .hero__content h1, main .section-heading h2 { letter-spacing: normal; line-height: 1.08; }
 main .section-heading p, main .decision-card p { line-height: 1.58; max-inline-size: 62ch; }
 main .hero__actions { flex-wrap: wrap; gap: .75rem; }
 main .decision-card { min-inline-size: 0; overflow-wrap: anywhere; }
@@ -84,7 +84,7 @@ main .decision-card { min-inline-size: 0; overflow-wrap: anywhere; }
 }
 /* Founder essays and speaking pages */
 main :is(.content-managed,.prose-page) :is(p,li,blockquote) { font-size: clamp(1rem,.95rem + .23vw,1.16rem); line-height: 1.67; max-inline-size: var(--np-reading-width); overflow-wrap: anywhere; }
-main :is(.content-managed,.prose-page) :is(h2,h3) { line-height: 1.16; letter-spacing: -.026em; margin-block: 1.55em .52em; }
+main :is(.content-managed,.prose-page) :is(h2,h3) { line-height: 1.16; letter-spacing: normal; margin-block: 1.55em .52em; }
 main .hero-actions, main .apple-action-row { flex-wrap: wrap; gap: .7rem; }
 main :is(.hero-actions,.apple-action-row) a { min-block-size: 44px; display: inline-flex; align-items: center; }
 main :is(.apple-flagship,.institutional-company-copy) :is(h1,h2) { text-wrap: balance; }
@@ -97,7 +97,7 @@ main :is(.apple-flagship,.institutional-company-copy) :is(h1,h2) { text-wrap: ba
 main .nb-comparison[hidden], main .nx-store-consumer-terms[hidden],
 main [data-nb-guest][hidden], main .nx-bag-secure[hidden] { display: none !important; }
 #main .nb-comparison { margin: 1rem 0 2rem; padding: clamp(1rem, 3vw, 2rem); background: #f8f7f3; color: #0b0b0e; text-align: start; border-radius: 22px; }
-#main .nb-comparison h3 { font: 600 clamp(1.4rem, 2.4vw, 2rem)/1.1 system-ui, sans-serif; letter-spacing: -.032em; scroll-margin-top: 7rem; }
+#main .nb-comparison h3 { font: 600 clamp(1.4rem, 2.4vw, 2rem)/1.1 system-ui, sans-serif; letter-spacing: normal; scroll-margin-top: 7rem; }
 #main .nb-compare-status { margin: .6rem 0 1rem; font-size: .94rem; color: #505055; }
 #main .nb-compare-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem),1fr)); gap: 1rem; }
 #main .nb-compare-rows article { min-inline-size: 0; display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem; border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
@@ -117,7 +117,7 @@ main [data-nb-guest][hidden], main .nx-bag-secure[hidden] { display: none !impor
 #main .nps-dialog { max-height: 90dvh; overflow: auto; overscroll-behavior: contain; }
 #main .nps-dialog-head button, #main .nps-bag-row button { min-width: 44px; min-height: 44px; }
 #main[data-nx-public-bag] { max-width: 1160px; margin-inline: auto; padding: clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,3rem) 4rem; }
-#main[data-nx-public-bag] > h1 { text-align: start; font-size: clamp(2.4rem,5vw,4.2rem); letter-spacing: -.047em; line-height: 1.08; }
+#main[data-nx-public-bag] > h1 { text-align: start; font-size: clamp(2.4rem,5vw,4.2rem); letter-spacing: normal; line-height: 1.08; }
 #main[data-nx-public-bag] > .nx-shop-eyebrow { color: #68101f; font-size: .875rem; font-weight: 600; letter-spacing: .06em; }
 #main[data-nx-public-bag] .nx-bag-summary { border-radius: 20px; background: #f8f7f3; color: #0b0b0e; padding: clamp(1rem,2vw,1.6rem); min-width: 0; align-self: start; }
 #main[data-nx-public-bag] .nx-bag-summary :is(dd,dt,.nx-store-note) { overflow-wrap: anywhere; }
