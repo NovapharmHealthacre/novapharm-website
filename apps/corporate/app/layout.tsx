@@ -23,6 +23,7 @@ import "../../../assets/css/rtl-localization.css";
 import "../../../assets/css/apple-web-navigation.css";
 import "./corporate-mega-menu.css";
 import "../../../packages/design-system/src/app-interactions.css";
+import "../../../assets/css/novapharm-reading.css";
 import { CookieControls } from "@/components/cookie-controls";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";

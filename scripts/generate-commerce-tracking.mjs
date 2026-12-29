@@ -12,7 +12,7 @@ const main=template.match(/<main\b[^>]*>[\s\S]*?<\/main>/);
 assert(main);
 const content=`<main id="main" class="np-order-track" data-np-order-lookup>
 <section class="np-order-track-hero"><div class="np-order-track-wrap"><p class="np-order-track-kicker">NOVAPHARM / ORDER STATUS</p><h1>Follow your order.</h1>
-<p>One private reference. A clear status from the secure Nutraxin or ESCO order service.</p></div></section>
+<p>Use your order reference to check a retail order or an ESCO request.</p></div></section>
 <section class="np-order-track-wrap np-order-track-panel" aria-labelledby="np-track-title"><p class="np-order-track-kicker">FIND YOUR RECORD</p><h2 id="np-track-title">Where things stand.</h2>
 <p>Enter your complete reference from checkout or the ESCO order-request confirmation. Only the order state is retrieved; no customer address, payment card or private seller information is displayed.</p>
 <form class="np-order-track-form"><label for="np-order-reference">Order reference</label>
@@ -22,7 +22,7 @@ const content=`<main id="main" class="np-order-track" data-np-order-lookup>
 <p class="np-order-track-next" data-np-order-next role="status" aria-live="polite" hidden></p>
 <p class="np-order-track-help"><a href="mailto:support@novapharmhealthcare.com">Need help? Contact customer support</a>. Keep your reference private; never send card details or passwords.</p></section>
 <section class="np-order-track-wrap np-order-track-note"><h2>Payment is not delivery.</h2><p>A paid order means payment has been confirmed by the checkout service. Picking, dispatch, carrier tracking and delivery require separate verified events. An ESCO order request does not mean payment has been taken.</p>
-<a href="/products/nutraxin/account/">Personal Nutraxin account</a><a href="mailto:support@novapharmhealthcare.com">Need help with your order?</a><a href="/products/nutraxin/">Nutraxin collection</a><a href="/products/esco/">ESCO collection</a></section></main>`;
+<a href="/products/nutraxin/account/">Your customer account</a><a href="mailto:support@novapharmhealthcare.com">Need help with your order?</a><a href="/products/health-and-wellbeing/">Health and wellbeing</a><a href="/products/esco/">ESCO collection</a></section></main>`;
 
 // A derived route must not inherit product-portfolio photography or Products-only
 // JSON-LD/social identity. The Products artwork is approved for that route alone.
@@ -38,7 +38,7 @@ function removeInheritedProductMedia(html) {
   return head+html.slice(headEnd);
 }
 
-let html=template.replace(main[0],content).replace(/<title>[\s\S]*?<\/title>/,'<title>Order Status | Nutraxin &amp; ESCO | NovaPharm</title>');
+let html=template.replace(main[0],content).replace(/<title>[\s\S]*?<\/title>/,'<title>Order Status | NovaBeauty &amp; ESCO | NovaPharm</title>');
 html=html.replace(/<link rel="canonical" href="[^"]*"/,'<link rel="canonical" href="https://novapharmhealthcare.com/products/track/"');
 
 // Status lookup is useful only to someone holding an opaque order reference.
@@ -50,7 +50,7 @@ html=html.replace(/<meta property="og:description" content="[^"]*">/,'<meta prop
 html=html.replace(/<meta name="twitter:title" content="[^"]*">/,'<meta name="twitter:title" content="Order Status | NovaPharm">');
 html=html.replace(/<meta name="twitter:description" content="[^"]*">/,'<meta name="twitter:description" content="Private reference-only order status. No personal details are displayed.">');
 
-html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Check the latest order or order request status for NovaPharm Nutraxin and ESCO.">');
+html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Check a retail order or an ESCO request using your private reference.">');
 html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/commerce-order-track.css"><script src="/assets/js/commerce-order-track.js" defer></script></head>');
 html=removeInheritedProductMedia(html);
 const target=join(root,'products/track/index.html');mkdirSync(dirname(target),{recursive:true});writeFileSync(target,html,'utf8');

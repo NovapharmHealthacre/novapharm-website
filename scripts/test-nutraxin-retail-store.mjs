@@ -137,8 +137,11 @@ test("the review page uses the Products-only API and never the customer portal",
  assert.match(html,/class="nx-purchase-progress"/);
  assert.match(html,/aria-current="step"/);
  assert.match(html,/Your Bag/);
- assert.match(html,/Guest checkout available/);
- assert.match(html,/Sign in or create your Nutraxin account/);
+ assert.match(html,/data-nb-guest hidden>Guest checkout available/);
+ assert.match(html,/NOVABEAUTY/);
+ assert.match(html,/data-nx-bag-tax>—/);
+ assert.match(readFileSync("assets/js/nutraxin-retail-store.js","utf8"),/guest.hidden = !\(ready && !consumerAccess\(\) && !checkoutUncertain\)/);
+ assert.match(html,/Sign in or create a customer account/);
  assert.match(html,/Account access activates only after verified email/);
  const styles=readFileSync("assets/css/nutraxin-retail-store.css","utf8");
  assert.match(styles,/nx-checkout-identity/);
@@ -194,8 +197,8 @@ test("Pages build generator preserves the canonical Nutraxin Bag journey",()=>{
    : generated;
  assert.equal(expected,approved,
    "Checked-in and finalized Bag HTML must exactly match their approved generator states");
- assert.match(generated,/Simple from start to finish\./);
- assert.match(generated,/Guest checkout available/);
+ assert.match(generated,/How checkout works/);
+ assert.match(generated,/data-nb-guest hidden>Guest checkout available/);
  assert.match(generated,/nx-purchase-progress/);
 });
 
@@ -255,7 +258,7 @@ test("comparison limits selections to three unique canonical references",()=>{
 test("basket recovery offers direct shopping and human support without claiming a payment result",()=>{
  const js=readFileSync("assets/js/nutraxin-retail-store.js","utf8");
  assert.match(js,/!bag.length && !confirmedOrder && !awaitingOrder/);
- assert.match(js,/anchor\("Continue shopping", SHOP_URL/);
+ assert.match(js,/anchor\("Continue shopping", MULTIBRAND_URL/);
  assert.match(js,/anchor\("Check an order status", "\/products\/track\//);
  assert.match(js,/anchor\("Contact customer support", "mailto:support@novapharmhealthcare.com"/);
 });

@@ -121,3 +121,47 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF;colo
 @media (forced-colors: active) {
   .nx-account-button { border: 1px solid ButtonText; }
 }
+
+/* NovaPharm | Shared reading and interaction defaults, December 2026 */
+:root {
+  --np-reading-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --np-reading-width: 68ch;
+  --np-accent-ink: #68101f;
+  --np-control-focus: #075ec6;
+  --np-print-rule: #dedcd5;
+  scroll-padding-block-start: 6rem;
+}
+html body { font-family: var(--np-reading-font); -webkit-text-size-adjust: 100%; }
+:where(main, #portal-content, article) :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: anywhere; }
+:where(main, #portal-content) :is(p, li, dd, figcaption) { text-wrap: pretty; }
+:where(main, #portal-content) :is(time, td, dd, output) { font-variant-numeric: tabular-nums; }
+:where(article, main, footer, #portal-content) :is(p, li, dd) a { text-underline-offset: .17em; text-decoration-thickness: .075em; }
+:where(main, article, #portal-content) :is(fieldset, form, details, figure, input, select, textarea) { min-inline-size: 0; }
+html body :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--np-control-focus); outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+:where(main, #portal-content) :is(a, button, summary) { touch-action: manipulation; }
+@media (pointer: coarse), (max-width: 768px) {
+  html body :is(textarea, select, input:not([type=checkbox],[type=radio],[type=range],[type=hidden])) { font-size: max(1rem, 16px); }
+  :where(main, #portal-content, header, dialog) :is(button, input[type=submit], summary, select) { min-block-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, body, body :is(main, nav, dialog, [role=region]) { scroll-behavior: auto !important; }
+  body :is(button, a, summary, input, select, dialog, details, [role=button]) { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  html body :is(button, input, select, textarea, [role=button]) { border: 1px solid ButtonText; }
+  html body :focus-visible { outline-color: Highlight !important; box-shadow: none !important; }
+}
+@media print {
+  h1, h2, h3, summary { break-after: avoid; }
+  tr, figure, blockquote { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  thead { display: table-header-group; }
+}
+
+.nx-account-main .nx-account-panel { border-radius: 20px; }
+.nx-account-actions .nx-account-button { min-height: 48px; line-height: 1.32; }
+.nx-account-help summary { min-height: 44px; padding-block: .6rem; }
+.nx-account-main .nx-account-intro { line-height: 1.55; text-wrap: balance; }
