@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from "node:fs";
 import {join,dirname,resolve} from "node:path";
 import {execFileSync} from "node:child_process";
 import {receipt,verifyOriginalHtml} from "./lib/original-v10-v13-production-contract.mjs";
@@ -53,17 +53,26 @@ function amendPage(html,path,newSha){
  assert.doesNotMatch(updated,/\/assets\/media\/products\/nutraxin\//i);
  return updated;
 }
-async function previousBytes(){
+// A historical CI probe may reconstruct the exact approved bytes from the pinned source.
+// The live production overlay retains its live-only retrieval and authorization.
+async function previousBytes(archive=null){
  const {digest,...unsigned}=PREVIOUS;assert.equal(hash(JSON.stringify(unsigned)),digest);
  assert.equal(PREVIOUS.records.length,36);
  const bytes=new Map();
  for(let i=0;i<PREVIOUS.records.length;i+=4)await Promise.all(PREVIOUS.records.slice(i,i+4).map(async record=>{
   const route=record.path.endsWith("index.html")?record.path.slice(0,-10):record.path;
-  const url=new URL("https://novapharmhealthcare.com/"+route+"?canonical-carry-forward=5aada1dd");
-  const response=await fetch(url,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(20000)});
-  assert.equal(response.status,200,route);
-  const b=Buffer.from(await response.arrayBuffer());
-  assert.equal(b.length,record.bytes,route);assert.equal(hash(b),record.sha256,route);
+  let b;
+  if(archive){
+   const file=resolve(archive,record.path);
+   assert.equal(realpathSync(file),file,"Unexpected archive redirection: "+record.path);
+   b=readFileSync(file);
+  }else{
+   const url=new URL("https://novapharmhealthcare.com/"+route+"?canonical-carry-forward=5aada1dd");
+   const response=await fetch(url,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(20000)});
+   assert.equal(response.status,200,route);
+   b=Buffer.from(await response.arrayBuffer());
+  }
+  assert.equal(b.length,record.bytes,record.path);assert.equal(hash(b),record.sha256,record.path);
   bytes.set(record.path,b);
  }));
  return bytes;
@@ -71,7 +80,9 @@ async function previousBytes(){
 const [mode,root,sourceSha]=process.argv.slice(2);
 if(mode==="--authorize")authorize();
 else if(mode==="--probe"||mode==="--overlay"){
- const bytes=await previousBytes();
+ // Only the nonpublishing probe can read a local reconstruction.
+ const archive=mode==="--probe"&&root?realpathSync(root):null;
+ const bytes=await previousBytes(archive);
  const current=mode==="--probe"?"a".repeat(40):sourceSha;
  assert.match(current,sha);
  for(const path of protectedPages.keys())amendPage(bytes.get(path).toString("utf8"),path,current);
