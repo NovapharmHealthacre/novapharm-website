@@ -1,0 +1,106 @@
+name: NovaPharm historical artifact and scoped release diagnostic
+on:
+  push:
+    branches:
+      - diagnostics/mobile-lock-repair-20261230-1685
+    paths:
+      - .github/workflows/diagnostics-editorial-1685.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_ANALYTICS_PRIVACY_APPROVED: 'true'
+      PUBLIC_GA4_MEASUREMENT_ID: G-897L1VS8BX
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5aada1dd6a4f6cb49af96e84e11d260f3a19b21f
+          path: historic
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c26df85ae61bf613907f58383cefb3dbd7e4bbef
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Rebuild the immutable historical source and production-shaped receipt
+        working-directory: historic
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "5aada1dd6a4f6cb49af96e84e11d260f3a19b21f"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:public-only
+          root="$(mktemp -d)"
+          node scripts/stage-pages-artifact.mjs "$root"
+          ORIGINAL_DESIGN_RECEIPT_PATH="$RUNNER_TEMP/approved-receipt.json" node scripts/prepare-original-v10-v13-release.mjs --preview "$root" "5aada1dd6a4f6cb49af96e84e11d260f3a19b21f"
+          echo "$root" > "$RUNNER_TEMP/approved-root.txt"
+      - name: Verify historic artifact bytes against every pinned record
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,re,shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          source=Path('candidate/scripts/preserve-withdrawal-original-design.mjs').read_text()
+          pinned=json.loads(re.search(r'^const PREVIOUS=(\{.*\});$',source,re.M).group(1))
+          built=json.loads((temp/'approved-receipt.json').read_text())
+          assert pinned==built, (pinned['digest'],built['digest'])
+          assert len(pinned['records'])==36
+          approved=Path((temp/'approved-root.txt').read_text().strip())
+          output=Path('diagnostic/approved')
+          any_missing=[]
+          for rec in pinned['records']:
+              name=rec['path']; src=approved/name
+              if not src.is_file():
+                  any_missing.append(name); continue
+              b=src.read_bytes()
+              assert len(b)==rec['bytes'] and hashlib.sha256(b).hexdigest()==rec['sha256'], name
+              dst=output/name
+              dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(src,dst)
+          assert not any_missing, any_missing
+          Path('diagnostic/approved-receipt.json').write_bytes((temp/'approved-receipt.json').read_bytes())
+          print('All 36 prior-approved bytes reproduced, digest',pinned['digest'])
+          PY
+      - name: Build the candidate public release without publication
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c26df85ae61bf613907f58383cefb3dbd7e4bbef"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:public-only
+          root="$(mktemp -d)"
+          node scripts/stage-pages-artifact.mjs "$root"
+          ORIGINAL_DESIGN_RECEIPT_PATH="$RUNNER_TEMP/candidate-receipt.json" node scripts/prepare-original-v10-v13-release.mjs --preview "$root" "c26df85ae61bf613907f58383cefb3dbd7e4bbef"
+          echo "$root" > "$RUNNER_TEMP/candidate-root.txt"
+      - name: Compare out-of-scope Oncology and shared assets
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,re,shutil,difflib
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          old=Path((temp/'approved-root.txt').read_text().strip())
+          new=Path((temp/'candidate-root.txt').read_text().strip())
+          files=['oncology/index.html','assets/css/novapharm.bundle.css','assets/js/novapharm.js']
+          def normalized(b):
+              return re.sub(rb'<meta name="novapharm-source-sha" content="[a-f0-9]{40}">',b'<meta name="novapharm-source-sha" content="RELEASE">',b)
+          out=Path('diagnostic')
+          for name in files:
+              for label,root in [('historical',old),('candidate',new)]:
+                  b=(root/name).read_bytes()
+                  if name.endswith('.html'): b=normalized(b)
+                  dest=out/label/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                  print(label,name,len(b),hashlib.sha256(b).hexdigest())
+          (out/'candidate-receipt.json').write_bytes((temp/'candidate-receipt.json').read_bytes())
+          PY
+      - name: Preserve public-only evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nova-editorial-reconstruction-1685
+          path: diagnostic/
+          if-no-files-found: warn
+          retention-days: 3
