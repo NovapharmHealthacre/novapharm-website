@@ -1,0 +1,47 @@
+name: Isolated NovaPharm mobile dependency repair diagnostic
+on:
+  push:
+    branches:
+      - diagnostics/mobile-lock-repair-20261230-1685
+    paths:
+      - .github/workflows/diagnostics-mobile-lock-repair-1685.yml
+permissions:
+  contents: read
+jobs:
+  audited-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: native/novapharm-intelligence-mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Resolve targeted compatible dependency patches without package scripts
+        run: |
+          set -eu
+          npm update node-forge terser --package-lock-only --ignore-scripts --no-audit --no-fund
+          git diff --exit-code -- package.json
+          node -e 'for (const [p,v] of Object.entries(require("./package-lock.json").packages)) if (p.endsWith("/node-forge") || p.endsWith("/terser")) console.log(p,v.version)'
+      - name: Verify reproducible installation and security
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --no-fund
+      - name: Validate mobile source without deployment
+        run: |
+          npm run typecheck
+          npm run test:contracts
+      - name: Preserve candidate lock and package manifest for branch review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nova-mobile-lock-repair-1685
+          path: |
+            native/novapharm-intelligence-mobile/package-lock.json
+            native/novapharm-intelligence-mobile/package.json
+          if-no-files-found: error
+          retention-days: 3
