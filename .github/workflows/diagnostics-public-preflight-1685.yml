@@ -1,0 +1,208 @@
+name: NovaPharm exact production static acceptance diagnostic
+on:
+  push:
+    branches:
+      - diagnostics/mobile-lock-repair-20261230-1685
+    paths:
+      - .github/workflows/diagnostics-public-preflight-1685.yml
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 22266b010b2e8f22676a6134a9b8da89afd3811e
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Run the identical noncollecting public build and publisher's static assertions
+        shell: bash
+        run: |
+          set -Eeo pipefail
+          trap 'echo "::error::Public artifact verification failed at shell line $LINENO" >&2' ERR
+          node scripts/test-static-public-source-safety.mjs
+          node --test scripts/test-pages-monotonic-release.mjs
+          node --test scripts/test-account-request-intake.mjs
+          node --test scripts/test-public-brand-source-live.mjs
+          npm ci --ignore-scripts
+          PUBLIC_ANALYTICS_PRIVACY_APPROVED=true PUBLIC_GA4_MEASUREMENT_ID=G-897L1VS8BX npm run build:public-only
+          npm run validate
+          node scripts/verify-live-official-brand.mjs --source-only
+          python3 scripts/validate-public-sitemaps.py
+          node scripts/test-native-organic-marketing.mjs
+          npm run test:owner-corrections:public-only
+          node --test scripts/test-nutraxin-retail-store.mjs
+          node --test scripts/test-nutraxin-consumer-account.mjs
+          npm run test:cookies
+          node --test scripts/test-apple-privacy-contract.mjs
+          npm run validate:domain
+          node scripts/stage-pages-artifact.mjs _site
+          # Require the exact consent-scoped attribution module in the staged
+          # public artifact before the guarded publisher can deploy it.
+          test -s _site/assets/js/marketing-attribution.js
+          grep -Fq 'if (!publicAnalyticsRoute(location.pathname)) return null;' _site/assets/js/marketing-attribution.js
+          node --test scripts/test-intelligence-live-public-research.mjs
+          test -s _site/technology/index.html
+          # Reject publication when the owner-approved interactive Technology experience
+          # or its CSP-safe native runtime is missing from the staged public artifact.
+          test -s _site/assets/css/intelligence-workspace-embedded.css
+          test -s _site/assets/js/intelligence-workspace-embedded.js
+          grep -Fq 'id="npi-exp-shell"' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-workspace-embedded.js"' _site/technology/legacy/index.html
+          technology_css_sha256="$(sha256sum _site/assets/css/intelligence-workspace-embedded.css)"
+          technology_css_sha256="${technology_css_sha256%% *}"
+          grep -Fq "href=\"/assets/css/intelligence-workspace-embedded.css?v=20261111-forensic-design-v3&amp;sha256=${technology_css_sha256}\"" _site/technology/legacy/index.html
+          grep -Fq 'function renderSupplyMode(mode)' _site/assets/js/intelligence-workspace-embedded.js
+          grep -Fq 'ILLUSTRATIVE PRODUCT EXPERIENCE' _site/assets/js/intelligence-workspace-embedded.js
+          grep -Fq 'npi-workspace-live-experience' _site/assets/css/intelligence-workspace-embedded.css
+          test -s _site/assets/js/intelligence-live-research.js
+          grep -Fq 'data-npi-research' _site/technology/legacy/index.html
+          grep -Fq 'src="/assets/js/intelligence-live-research.js"' _site/technology/legacy/index.html
+          grep -Fq 'US regulatory and trial searches send the medicine term' _site/technology/legacy/index.html
+          grep -Fq '5pcszvyqm1.execute-api.eu-north-1.amazonaws.com' _site/assets/js/intelligence-live-research.js
+          node scripts/verify-intelligence-v7-publication.mjs --artifact _site "$(git rev-parse HEAD)"
+          # Three commercial routes must be included in the same verified release.
+          distribution_css_sha256="$(sha256sum _site/assets/css/global-distribution-editorial.css)"
+          distribution_css_sha256="${distribution_css_sha256%% *}"
+          for route in distribution market-access markets; do
+            test -s "_site/$route/index.html"
+            grep -Fq 'Regulated pharmaceutical wholesale supply has not commenced' "_site/$route/index.html"
+            grep -Fq "href=\"/assets/css/global-distribution-editorial.css?v=20261111-forensic-design-v3&amp;sha256=${distribution_css_sha256}\"" "_site/$route/index.html"
+            grep -Fq "https://novapharmhealthcare.com/$route/" _site/sitemap.xml
+          done
+          # Distribution's premium release must not silently fall back to the old page.
+          grep -Fq 'data-distribution-design="20261111-real-warehouse"' _site/distribution/index.html
+          grep -Fq 'Global distribution<br>for modern healthcare.' _site/distribution/index.html
+          grep -Fq '/assets/media/insights/compliance-first-distribution-960.jpg' _site/distribution/index.html
+          grep -Fq 'class="ndist-hero-warehouse" src="/assets/media/about/novapharm-warehouse-original.jpg"' _site/distribution/index.html
+          test -s _site/assets/media/about/novapharm-warehouse-original.jpg
+          test -s _site/assets/media/insights/compliance-first-distribution-960.jpg
+          test -s _site/assets/css/global-distribution-editorial.css
+          grep -Fq 'id="commercial-pathways"' _site/index.html
+          # A primary link, not a Capabilities sub-link or footer CTA, is required.
+          sed -n '/<nav class="site-nav npd-global-nav"/,/<\/nav>/p' _site/index.html > /tmp/staged-distribution-header-nav.html
+          grep -Fq 'href="/distribution/"' /tmp/staged-distribution-header-nav.html
+          grep -Fq 'data-mega-trigger="distribution"' /tmp/staged-distribution-header-nav.html
+          grep -Fq 'data-mega-panel="distribution"' _site/index.html
+          grep -Fq 'href="https://portal.novapharmhealthcare.com/"' /tmp/staged-distribution-header-nav.html
+          # Verify the approved About story, asset fallbacks and responsive stylesheet
+          # in the exact staged artifact before touching the active public website.
+          grep -Fq 'Getting medicine to where it matters.' _site/about/index.html
+          grep -Fq 'Specialist medicines' _site/about/index.html
+          grep -Fq 'Resilient supply' _site/about/index.html
+          grep -Fq 'Decision systems' _site/about/index.html
+          grep -Fq '/assets/css/about-editorial.css' _site/about/index.html
+          grep -Fq '/assets/media/about/novapharm-warehouse-original.jpg' _site/about/index.html
+          test -s _site/assets/css/about-editorial.css
+          test -s _site/assets/media/about/novapharm-warehouse-original.jpg
+          test -s _site/assets/media/about/novapharm-warehouse.avif
+          # Preserve the approved Capabilities story and raster artwork in the exact staged release.
+          grep -Fq 'data-capabilities-editorial="approved-2026-11"' _site/capabilities/index.html
+          grep -Fq 'class="npd-hero ncap-hero"' _site/capabilities/index.html
+          grep -Fq 'class="ncap-vial-illustration" src="data:image/webp;base64,' _site/capabilities/index.html
+          grep -Fq 'class="ncap-vial-illustration" src="data:image/webp;base64,UklGRrQKA' _site/capabilities/index.html
+          grep -Fq 'class="ncap-earth-illustration" src="data:image/webp;base64,' _site/capabilities/index.html
+          grep -Fq 'class="ncap-earth-illustration" src="data:image/webp;base64,UklGRooEA' _site/capabilities/index.html
+          grep -Fq 'Start with one decision.' _site/capabilities/index.html
+          capabilities_css_sha256="$(sha256sum _site/assets/css/capabilities-editorial.css)"
+          capabilities_css_sha256="${capabilities_css_sha256%% *}"
+          grep -Fq "href=\"/assets/css/capabilities-editorial.css?v=20261111-capabilities-approved-photo-v5&amp;sha256=${capabilities_css_sha256}\"" _site/capabilities/index.html
+          test -s _site/assets/css/capabilities-editorial.css
+          grep -Fq '@media print' _site/assets/css/capabilities-editorial.css
+          # Exact approved homepage image and styling must be in the artifact.
+          grep -Fq '<h1 id="home-title">Medicine. Beyond borders.</h1>' _site/index.html
+          grep -Fq 'class="npx-hero npd-apple-hero nph-earth-hero"' _site/index.html
+          grep -Fq 'src="/assets/media/home/earth-reference-1400.jpg"' _site/index.html
+          test -s _site/assets/media/home/earth-reference-1400.jpg
+          grep -Fq 'nph-earth-hero' _site/assets/css/novapharm.bundle.css
+          # The approved Oncology design and its exact mobile CSS are deployment prerequisites.
+          node scripts/test-oncology-content.mjs
+          test -s _site/assets/css/oncology-hope-v2.css
+          oncology_css_sha256="$(sha256sum _site/assets/css/oncology-hope-v2.css)"
+          oncology_css_sha256="${oncology_css_sha256%% *}"
+          grep -Fq "href=\"/assets/css/oncology-hope-v2.css?v=20261113-hope-responsive-v7&amp;sha256=${oncology_css_sha256}\"" _site/oncology/index.html
+          grep -Fq 'A Hope for<br>Tomorrow.' _site/oncology/index.html
+          ! grep -Fq 'Illustrative creative image. No patient, treatment result or NovaPharm facility is depicted.' _site/oncology/index.html
+          grep -Fq 'grid-template-columns:repeat(3,minmax(220px,1fr))' _site/assets/css/oncology-hope-v2.css
+          grep -Fq 'aspect-ratio:890/550' _site/assets/css/oncology-hope-v2.css
+          grep -Fq 'transparent 8%,rgba(0,0,0,.5) 10%,#000 14%' _site/assets/css/oncology-hope-v2.css
+          grep -Fq 'padding:22px 0 54px' _site/assets/css/oncology-hope-v2.css
+          node scripts/verify-nutraxin-merchant-live.mjs --local --artifact=_site
+          test -s _site/shopping/nutraxin-uk.tsv
+          cmp _site/shopping/nutraxin-uk.tsv shopping/nutraxin-uk.tsv
+          jq -e '.enabled == true and .pool_id == "eu-north-1_SLNUKZypt" and .account_url == "https://novapharmhealthcare.com/products/nutraxin/account/" and .api_origin == "https://7cs8kxkj5d.execute-api.eu-north-1.amazonaws.com"' _site/assets/data/nutraxin-consumer-auth.json
+          test -s _site/products/nutraxin/account/index.html
+          test -s _site/assets/js/nutraxin-consumer-account.js
+          grep -Fq 'Itemised payment receipt' _site/assets/js/nutraxin-consumer-account.js
+          test -s _site/assets/css/nutraxin-consumer-account.css
+          grep -Fq 'data-nx-account-signup' _site/products/nutraxin/account/index.html
+          grep -Fq 'data-nx-account-orders' _site/products/nutraxin/account/index.html
+          grep -Fq 'data-nx-account-recover' _site/products/nutraxin/account/index.html
+          grep -Fq 'href="/account-application/"' _site/products/nutraxin/account/index.html
+          grep -Fq '/forgotPassword' _site/assets/js/nutraxin-consumer-account.js
+          node --test scripts/test-esco-catalogue.mjs
+          grep -Fq 'data-esco-catalogue' _site/products/esco/index.html
+          grep -Fq 'data-esco-quote-items' _site/products/esco/index.html
+          grep -Fq 'data-esco-bag-items' _site/products/esco/bag/index.html
+          grep -Fq 'data-esco-card-checkout disabled' _site/products/esco/bag/index.html
+          grep -Fq 'Base price £' _site/products/esco/index.html
+          grep -Fq 'Ex VAT · delivery confirmed before acceptance' _site/products/esco/index.html
+          test -s _site/assets/data/esco-uk-guide-prices.json
+          test -s _site/assets/data/esco-checkout-config.json
+          grep -Fq 'data-esco-payment-terms' _site/products/esco/bag/index.html
+          test -s _site/assets/js/esco-bag.js
+          test -s _site/assets/media/esco/previews/esco-cat-0373.svg
+          node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync('_site/assets/data/esco-uk-guide-prices.json','utf8'));if(x.entriesTotal!==373||x.checkoutEnabled||x.paymentCollectionEnabled||!x.requestQuoteOnly||Object.keys(x.guidePrices).length!==373||Object.keys(x.visualPreviews).length!==373)process.exit(1)"
+          
+          # Require the owner-approved luxury storefront and governed shopping journey.
+          grep -Fq 'Beautifully considered.<br>Essentially yours.' _site/products/index.html
+          grep -Fq 'data-novabeauty-signature="2026-11-29"' _site/products/index.html
+          grep -Fq 'class="nb-wordmark"' _site/products/index.html
+          grep -Fq '>NovaBeauty</a>' _site/products/index.html
+          grep -Fq 'nps-hero-art' _site/products/index.html
+          ! grep -Fq 'data-nps-brand="nutraxin"' _site/products/index.html
+          grep -Fq 'data-nps-quick' _site/products/index.html
+          grep -Fq 'data-nps-bag-items' _site/products/index.html
+          grep -Fq 'href="/products/health-and-wellbeing/"' _site/products/index.html
+          grep -Fq 'nutraxin-retail-store.js' _site/products/index.html
+          ! grep -Fq 'href="/products/nutraxin/"' _site/products/index.html
+          grep -Fq 'href="/products/esco/"' _site/products/index.html
+          grep -Fq 'href="/products/strategic-portfolio/"' _site/products/index.html
+          products_css_sha256="$(sha256sum _site/assets/css/products-editorial.css)"
+          products_css_sha256="${products_css_sha256%% *}"
+          grep -Fq "href=\"/assets/css/products-editorial.css?v=20261111-products-layout-v4&amp;sha256=${products_css_sha256}\"" _site/products/index.html
+          test -s _site/assets/css/products-editorial.css
+          grep -Fq '.np-store .nps-shelf img,.np-store .nps-packshot img' _site/assets/css/products-editorial.css
+          grep -Fq 'object-fit:contain' _site/assets/css/products-editorial.css
+          grep -Fq 'ESCO Anand' _site/products/index.html
+          test -s _site/assets/css/esco-catalogue.css
+          test -s _site/assets/js/esco-catalogue.js
+          grep -Fq 'ESCO Anand UK quotation request' _site/assets/js/contact-production.js
+          test "$(tr -d '\r\n' < _site/da125ceca8032e01fc98782c388f894f.txt)" = 'da125ceca8032e01fc98782c388f894f'
+          grep -Fq 'How checkout works' _site/products/nutraxin/bag/index.html
+          grep -Fq 'Guest checkout available' _site/products/nutraxin/bag/index.html
+          grep -Fq 'data-commercial-withdrawal="true"' _site/products/nutraxin/index.html
+          grep -Fq 'name="robots" content="noindex, nofollow"' _site/products/nutraxin/index.html
+          ! grep -Fq 'novapharm-ga4-id' _site/products/nutraxin/index.html
+          grep -Fq 'name="novapharm-ga4-id" content="G-897L1VS8BX"' _site/products/index.html
+          grep -Fq '/assets/js/consent-analytics.js' _site/products/index.html
+          ! grep -Fq 'www.googletagmanager.com' _site/products/nutraxin/index.html
+          ! grep -Fq 'novapharm-ga4-id' _site/contact/index.html
+          ! grep -Fq 'novapharm-ga4-id' _site/portal/index.html
+          ! grep -Fq 'novapharm-ga4-id' _site/legal/cookies/index.html
+          grep -Fq 'Google Analytics 4' _site/legal/cookies/index.html
+          grep -Fq 'id="privacy-by-design"' _site/legal/privacy/index.html
+          grep -Fq 'id="privacy-controls"' _site/legal/privacy/index.html
+          grep -Fq 'data-cookie-settings' _site/legal/privacy/index.html
+          grep -Fq 'data-cookie-settings' _site/legal/cookies/index.html
+          grep -Fq '2026-11-15-v1.3' _site/assets/js/cookie-consent.js
+          test -s _site/assets/js/consent-analytics.js
+          grep -Fq 'class="nx-purchase-progress"' _site/products/nutraxin/bag/index.html
+          node scripts/check-links.mjs _site
+          test -s _site/assets/js/contact-production.js
+          test -s _site/assets/js/account-request-production.js
+          test -s _site/assets/css/account-request.css
