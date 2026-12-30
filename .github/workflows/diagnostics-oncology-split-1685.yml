@@ -518,8 +518,12 @@ jobs:
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build:public-only
+          # Compose the reviewed managed Contact template only inside the disposable staging area.
+          # This is an offline fixture operation. No submission, notification or deployment is made.
+          node scripts/stage-pages-artifact.mjs _site
+          NOVAPHARM_CONTACT_RELEASE_ACCEPTED=yes NOVAPHARM_CONTACT_ARTIFACT_ROOT=_site NOVAPHARM_CONTACT_API_ORIGIN=https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com node scripts/activate-contact-intake.mjs
           root="$(mktemp -d)"
-          node scripts/stage-pages-artifact.mjs "$root"
+          cp -a _site/. "$root/"
           node scripts/lib/preserve-oncology-scoped-bundle.mjs "$root"
           node scripts/verify-original-design-oncology-unchanged.mjs "$root"
           ORIGINAL_DESIGN_RECEIPT_PATH="$RUNNER_TEMP/diagnostic-receipt.json" node scripts/prepare-original-v10-v13-release.mjs --preview "$root" "22266b010b2e8f22676a6134a9b8da89afd3811e"
