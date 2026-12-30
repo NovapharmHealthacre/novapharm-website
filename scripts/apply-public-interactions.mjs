@@ -1,3 +1,4 @@
+import { publicPaths } from "./lib/public-paths.mjs";
 // The existing Oncology release remains pinned to its own approved shell.
 // Keep a single navigation script per page. Leave script-free documents alone.
 import {readFileSync,writeFileSync} from "node:fs";
@@ -16,6 +17,15 @@ for (const file of publicRtlFiles()) {
   if (!html.includes(sheet)) {
     html = html.replace(/<link\b[^>]*href="\/assets\/css\/novapharm\.bundle\.css(?:\?[^"]*)?"[^>]*>/,
       link => link + '<link rel="stylesheet" href="' + sheet + '">');
+  }
+  if (file === "index.html" || route.join("/") === "index.html") {
+    if (!html.includes('class="np-front"')) {
+      const opening = '<div class="container nph-earth-hero-content">';
+      const photo = '<img class="nph-earth-hero-landscape"';
+      if (html.split(opening).length !== 2 || html.split(photo).length !== 2) throw Error("Check the homepage hero before inserting the business directory.");
+      html = html.replace(opening, '<div class="np-front">' + opening)
+        .replace(photo, publicPaths() + '</div>' + photo);
+    }
   }
   if (html !== original) writeFileSync(file,html,"utf8");
 }

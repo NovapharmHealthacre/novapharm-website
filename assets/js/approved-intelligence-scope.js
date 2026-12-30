@@ -48,15 +48,20 @@ for (const root of document.querySelectorAll("[data-npx-scope]")) {
   const invalid=()=>{clear();show("Invalid inputs","—","Enter finite values within the stated limits.");};
   const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
   const line=(points,color,width=1,dash=[])=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);};
-  const txt=(x,y,label,anchor="left")=>{ctx.font="13px Arial, sans-serif";ctx.fillStyle="#41474d";ctx.textAlign=anchor;ctx.fillText(label,x,y);};
+  const txt=(x,y,label,anchor="left")=>{ctx.font="17px system-ui, sans-serif";ctx.fillStyle="#344559";ctx.textAlign=anchor;ctx.fillText(label,x,y);};
   function plot({series,min,max,xmax,ylabel,xlabel,marks=[],band=[],interval}){
    if(!ctx)return;resetChart();
    const x=n=>55+n/xmax*550,y=n=>225-(n-min)/Math.max(max-min,1)*175;
    txt(14,20,ylabel);
-   for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;line([[55,y(v)],[605,y(v)]],"#dedcd5");txt(48,y(v)+4,fmt(v),"right");}
+   for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;line([[55,y(v)],[605,y(v)]],"#e3e7ed");txt(48,y(v)+4,fmt(v),"right");}
    for(const n of band)rect(x(n)-1.4,50,2.8,175,"#e3ecff");
    series.forEach(({points,color,dash})=>line(points.map(([a,b])=>[x(a),y(b)]),color,2.5,dash?[5,4]:[]));
-   if(interval){const [a,lo,hi]=interval;line([[x(a),y(lo)],[x(a),y(hi)]],"#9d1b32",3);}
+   if(interval){
+    const [a,lo,hi]=interval;
+    line([[x(a),y(lo)],[x(a),y(hi)]],"#9d1b32",3);
+    for(const bound of [lo,hi])line([[x(a)-7,y(bound)],[x(a)+7,y(bound)]],"#9d1b32",2);
+    txt(605,20,"Forecast range","right");
+   }
    marks.forEach(([a,b])=>{ctx.beginPath();ctx.arc(x(a),y(b),5,0,Math.PI*2);ctx.fillStyle="#9d1b32";ctx.fill();});
    txt(55,245,"0");txt(605,245,String(xmax),"right");txt(330,267,xlabel,"center");chart.dataset.seriesCount=String(series.length);
   }
@@ -79,6 +84,7 @@ for (const root of document.querySelectorAll("[data-npx-scope]")) {
    if(kind==="interval"){
     const c=field("confidence").value,z=c==="80"?1.28:1.96,errors=history.slice(1).map((v,i)=>v-history[i]),sd=Math.sqrt(errors.reduce((s,e)=>s+e*e,0)/errors.length),last=history.at(-1),mae=errors.reduce((s,e)=>s+Math.abs(e),0)/errors.length;
     plot({series:[{points:history.map((v,i)=>[i,v]),color:"#2546d8"},{points:[[11,last],[12,last]],color:"#9d1b32",dash:true}],min:Math.min(40,last-z*sd),max:Math.max(120,last+z*sd),xmax:12,ylabel:"Packs per period · synthetic history",xlabel:"Period · next at 12",marks:[[12,last]],interval:[12,last-z*sd,last+z*sd]});
+    if(chart) chart.setAttribute("aria-label", "Simulated pack demand by period: "+history.join(", ")+". Forecast "+last+" packs. Approximate "+c+"% prediction interval: "+fmt(last-z*sd)+" to "+fmt(last+z*sd)+" packs.");
     return show("Approximate "+c+"% interval",last+" packs",fmt(last-z*sd)+"–"+fmt(last+z*sd)+" packs · Historical MAE "+fmt(mae));
    }
    if(kind==="evidence"){

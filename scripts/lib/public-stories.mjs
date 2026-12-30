@@ -1,3 +1,4 @@
+import { publicPaths } from "./public-paths.mjs";
 import assert from "node:assert/strict";
 import { stripWithdrawnPublicLinks } from "./nutraxin-public-withdrawal.mjs";
 
@@ -31,6 +32,11 @@ export function composePublicStory(html, id) {
   // Apply the same rule here so rebuilding cannot surface historical offers.
   html = stripWithdrawnPublicLinks(html);
   if (id === "intelligence-v13") {
+    html = replaceOnce(html, /Medicine, economics and scientific evidence\. Connected through intelligence, designed for the decisions that move healthcare forward\./g,
+      "Start with a medicine. Find its regulatory records, clinical literature and market context in this research preview.");
+    html = replaceOnce(html, /href="#intelligence">Explore the platform /g, 'href="#source-research">Research a medicine ');
+    html = replaceOnce(html, /<table class="data12">/g, '<table class="data12"><caption>Illustrative records before and after review</caption>');
+    html = replaceOnce(html, /<table class="data12 planmatrix12">/g, '<table class="data12 planmatrix12"><caption>Compare research plans and monthly prices</caption>');
     // Label only the two wide tables, including in the script-free rendition.
     for (const [kind, label] of [["data12", "Evidence comparison table"], ["data12 planmatrix12", "Research plans comparison table"]]) {
       if (html.includes('aria-label="' + label + '"')) continue;
@@ -68,13 +74,22 @@ export function composePublicStory(html, id) {
   html = replaceOnce(html, /<h1>Medicine\.<br\/>Beyond borders\.<\/h1>/g,
     '<h1>Medicine. <span>Beyond borders.</span></h1>');
   html = replaceOnce(html, /<div class="hero10foot"><span>([^<]+)<\/span><\/div>/g, "");
-  // The three overview links are useful even with scripting disabled.
-  const targets = ["healthcare", "distribution", "intelligence"];
-  html = replaceOnce(html, /<section aria-label="Our approach" class="v8band">([\s\S]*?)<\/section>/g, (_, steps) => {
-    const links = steps.replace(/<span>0([123]) \/ ([^<]+)<\/span>/g, (_, n, label) =>
-      '<a href="#' + targets[Number(n) - 1] + '">' + label + '<span aria-hidden="true"> ›</span></a>');
-    assert.equal(links.match(/<a /g)?.length, 3);
-    return '<section aria-label="Our approach" class="v8band">' + links + '</section>';
-  });
+  // Keep one header and one headline. The business links work without JS.
+  html = replaceOnce(html, /<section aria-label="Our approach" class="v8band">[\s\S]*?<\/section>/g, "");
+  html = replaceOnce(html, /<div class="hero10copy">([\s\S]*?)<div class="hero10actions">[\s\S]*?<\/div><\/div>/g,
+    (_, intro) => {
+      const lead = replaceOnce(intro, /Connecting the science of medicine with the world that needs it\./g,
+        "We help manufacturers assess demand, regulatory requirements and distribution options for medicines in the UK.");
+      const actions = '<div class="hero10actions"><a class="hero10primary" href="/partner-with-us/">Partner with us</a><a class="hero10secondary" href="#company">Our company</a></div>';
+      return '<div class="np-front"><div class="hero10copy">' + lead + actions + '</div>' + publicPaths() + '</div>';
+    });
+  html = replaceOnce(html, /Science alone is not enough\. A medicine must be understood, sourced, made available and delivered responsibly\. We are building an organisation around that connection\./g,
+    "For a medicine to reach patients, three questions matter. Who needs it? Can it be supplied reliably? What permissions are required?");
+  html = replaceOnce(html, /<p class="kicker">06 \/ Responsibility<\/p>/g, '<p class="kicker">07 / Responsibility</p>');
+  html = replaceOnce(html, /<p class="kicker">THE NEXT CHAPTER<\/p>/g, '<p class="kicker">Partnerships</p>');
+  html = replaceOnce(html, /For manufacturers, healthcare organisations, research partners and the people we ultimately serve\./g,
+    "Tell us which product and market you have in mind, and what you need to establish next.");
+  html = replaceOnce(html, /<img alt="Healthcare professionals in a care setting"/g, '<img alt="One person holding another’s hand"');
+  html = replaceOnce(html, /<img alt="Healthcare professional in a clinical setting"/g, '<img alt="A clinician using a phone"');
   return html;
 }
