@@ -149,3 +149,18 @@ test("3D camera handles void or asynchronous provider methods without stale sele
   assert.match(source, /event\.stopPropagation\(\); onPoint\(point\.id\)/);
   assert.doesNotMatch(source, /stopCameraAnimation\(\)\.catch/);
 });
+
+test("the supported Atlas clients distinguish local review progress from analytical evidence", () => {
+  for (const path of [
+    "apps/portal/components/atlas-v3-workspace.tsx",
+    "native/novapharm-intelligence-ios/App/AtlasV3View.swift",
+    "native/novapharm-intelligence-android/app/src/main/java/com/novapharm/intelligence/research/NovaAtlasV3Screen.kt",
+  ]) {
+    const source = read(path);
+    for (const label of [
+      "Local research review progress", "Not verified", "not yet self-reviewed",
+      "Source & rights", "Comparable observations", "Reproducible measure", "Forecast validation",
+      "still require accepted evidence",
+    ]) assert.ok(source.includes(label), `${path}: ${label}`);
+  }
+});

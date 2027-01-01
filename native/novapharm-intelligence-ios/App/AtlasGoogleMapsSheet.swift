@@ -17,7 +17,7 @@ struct AtlasGoogleMapsSheet: View {
     let longitude: Double
     @Environment(\.dismiss) private var dismiss
     @State private var active = false
-    @State private var hybrid = false
+    @State private var hybrid = true
 
     var body: some View {
         NavigationStack {
@@ -25,8 +25,16 @@ struct AtlasGoogleMapsSheet: View {
                 Text("Public reference imagery only. No device location or private pharmaceutical data.").font(.caption).padding(.horizontal)
                 if active {
                     if AtlasGoogleMapsService.ready {
-                        Toggle("Satellite imagery", isOn: $hybrid).padding(.horizontal)
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("ATLAS / REFERENCE GEOGRAPHY").font(.caption2.weight(.semibold)).tracking(1.1).foregroundStyle(.secondary)
+                            Text(name).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                            Toggle("Satellite imagery", isOn: $hybrid)
+                            Text(hybrid ? "Satellite and roads" : "Road map").font(.caption).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal)
                         AtlasGoogleMapsSurface(name: name, latitude: latitude, longitude: longitude, hybrid: hybrid)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                            .padding(.horizontal)
                         Text("If imagery is unavailable, close this view and use the independent Atlas map.").font(.caption).padding(.horizontal)
                     } else {
                         ContentUnavailableView("Native Maps not configured", systemImage: "map", description: Text("A restricted iOS Maps API key is required. Return to the offline Atlas."))
@@ -53,6 +61,8 @@ private struct AtlasGoogleMapsSurface: UIViewRepresentable {
         let map = GMSMapView(options: options)
         map.isMyLocationEnabled = false
         map.settings.myLocationButton = false
+        map.settings.compassButton = true
+        map.mapType = hybrid ? .hybrid : .normal
         let marker = GMSMarker(position: CLLocationCoordinate2D(latitude: latitude, longitude: longitude))
         marker.title = name
         marker.snippet = "Public reference coordinate, not an observed value"
