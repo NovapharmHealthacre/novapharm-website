@@ -577,6 +577,8 @@ jobs:
     timeout-minutes: 25
     outputs:
       bundle_css_sha256: ${{ steps.public_css.outputs.bundle_css_sha256 }}
+      reading_css_sha256: ${{ steps.public_css.outputs.reading_css_sha256 }}
+      reading_css_path: ${{ steps.public_css.outputs.reading_css_path }}
       original_design_receipt: ${{ steps.original_design.outputs.receipt || steps.withdrawal_overlay.outputs.receipt }}
       original_design_digest: ${{ steps.withdrawal_overlay.outputs.digest || inputs.original_design_digest }}
       withdrawal_carry_forward: ${{ needs.release_scope.outputs.withdrawal_carry_forward }}
@@ -770,7 +772,7 @@ jobs:
           test -s _site/assets/js/esco-catalogue.js
           grep -Fq 'ESCO Anand UK quotation request' _site/assets/js/contact-production.js
           test "$(tr -d '\r\n' < _site/da125ceca8032e01fc98782c388f894f.txt)" = 'da125ceca8032e01fc98782c388f894f'
-          grep -Fq 'Simple from start to finish.' _site/products/nutraxin/bag/index.html
+          grep -Fq 'How checkout works' _site/products/nutraxin/bag/index.html
           grep -Fq 'Guest checkout available' _site/products/nutraxin/bag/index.html
           grep -Fq 'data-commercial-withdrawal="true"' _site/products/nutraxin/index.html
           grep -Fq 'name="robots" content="noindex, nofollow"' _site/products/nutraxin/index.html
@@ -866,6 +868,7 @@ jobs:
           CONTACT_API_ORIGIN: ${{ inputs.contact_api_origin }}
         run: |
           set -euo pipefail
+          node scripts/lib/preserve-oncology-scoped-bundle.mjs _site
           node scripts/verify-original-design-oncology-unchanged.mjs _site
           receipt_dir="$(mktemp -d)"
           ORIGINAL_DESIGN_RECEIPT_PATH="$receipt_dir/receipt.json" node scripts/prepare-original-v10-v13-release.mjs --publish _site "$EXPECTED_SHA"
@@ -903,12 +906,26 @@ jobs:
           bundle_css_sha256="$(sha256sum _site/assets/css/novapharm.bundle.css)"
           bundle_css_sha256="${bundle_css_sha256%% *}"
           [[ "$bundle_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          reading_css_path=assets/css/novapharm.bundle.css
+          if [ -f _site/assets/css/novapharm-reading.bundle.css ]; then
+            reading_css_path=assets/css/novapharm-reading.bundle.css
+            test "$bundle_css_sha256" = 57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667
+          fi
+          reading_css_sha256="$(sha256sum "_site/$reading_css_path")"
+          reading_css_sha256="${reading_css_sha256%% *}"
+          [[ "$reading_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          if [ "$reading_css_path" = assets/css/novapharm-reading.bundle.css ]; then
+            test "$reading_css_sha256" = 8afec9067314794776bf3c57384fe4f24573d191d0bba1a1d2c38372c12171af
+          fi
           for page in index.html capabilities/index.html oncology/index.html products/index.html; do
             if [ "${ORIGINAL_DESIGN:-false}" = true ] && [ "$page" = index.html ]; then continue; fi
             test -s "_site/$page"
-            grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "_site/$page"
+            css_path="$reading_css_path"
+            css_sha="$reading_css_sha256"
+            if [ "$page" = oncology/index.html ]; then css_path=assets/css/novapharm.bundle.css; css_sha="$bundle_css_sha256"; fi
+            grep -Fq "href=\"/$css_path?v=20261111-forensic-design-v3&amp;sha256=${css_sha}\"" "_site/$page"
           done
-          printf 'bundle_css_sha256=%s\n' "$bundle_css_sha256" >> "$GITHUB_OUTPUT"
+          printf 'bundle_css_sha256=%s\nreading_css_path=%s\nreading_css_sha256=%s\n' "$bundle_css_sha256" "$reading_css_path" "$reading_css_sha256" >> "$GITHUB_OUTPUT"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload exact verified Pages artifact
@@ -1062,7 +1079,7 @@ jobs:
           for attempt in $(seq 1 18); do
             url="https://novapharmhealthcare.com/products/nutraxin/bag/?release-$GITHUB_SHA-$attempt-$(date +%s)"
             if curl --fail --silent --show-error --location --max-time 15 -H "Cache-Control: no-cache" "$url" -o /tmp/novapharm-live-bag.html; then
-              if grep -Fq 'Simple from start to finish.' /tmp/novapharm-live-bag.html \
+              if grep -Fq 'How checkout works' /tmp/novapharm-live-bag.html \
                 && grep -Fq 'Guest checkout available' /tmp/novapharm-live-bag.html \
                 && grep -Fq 'class="nx-purchase-progress"' /tmp/novapharm-live-bag.html; then
                 curl --fail --silent --show-error --location --max-time 15 \
@@ -1424,11 +1441,23 @@ jobs:
       - name: Verify supplied official logo and secure header on four live pages
         env:
           EXPECTED_BUNDLE_CSS_SHA256: ${{ needs.build-and-verify.outputs.bundle_css_sha256 }}
+          EXPECTED_READING_CSS_SHA256: ${{ needs.build-and-verify.outputs.reading_css_sha256 }}
+          EXPECTED_READING_CSS_PATH: ${{ needs.build-and-verify.outputs.reading_css_path }}
           ORIGINAL_DESIGN: ${{ inputs.original_design || needs.build-and-verify.outputs.withdrawal_carry_forward == 'true' }}
         run: |
           set -euo pipefail
           bundle_css_sha256="$EXPECTED_BUNDLE_CSS_SHA256"
           [[ "$bundle_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          reading_css_sha256="$EXPECTED_READING_CSS_SHA256"
+          reading_css_path="$EXPECTED_READING_CSS_PATH"
+          [[ "$reading_css_sha256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          case "$reading_css_path" in
+            assets/css/novapharm.bundle.css) test "$reading_css_sha256" = "$bundle_css_sha256";;
+            assets/css/novapharm-reading.bundle.css)
+              test "$bundle_css_sha256" = 57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667
+              test "$reading_css_sha256" = 8afec9067314794776bf3c57384fe4f24573d191d0bba1a1d2c38372c12171af;;
+            *) exit 1;;
+          esac
           verified=false
           for attempt in $(seq 1 18); do
             verified=true
@@ -1443,7 +1472,10 @@ jobs:
                 break
               fi
               sed -n '/<header class="site-header npd-header"/,/<\/header>/p' "$target" > /tmp/owner-final-header.html
-              if ! grep -Fq "href=\"/assets/css/novapharm.bundle.css?v=20261111-forensic-design-v3&amp;sha256=${bundle_css_sha256}\"" "$target" \
+              css_path="$reading_css_path"
+              css_sha="$reading_css_sha256"
+              if [ "$route" = oncology ]; then css_path=assets/css/novapharm.bundle.css; css_sha="$bundle_css_sha256"; fi
+              if ! grep -Fq "href=\"/$css_path?v=20261111-forensic-design-v3&amp;sha256=${css_sha}\"" "$target" \
                 || ! grep -Fq '<picture class="brand-logo"' /tmp/owner-final-header.html \
                 || ! grep -Fq 'src="/assets/brand/novapharm-healthcare-logo.png"' /tmp/owner-final-header.html \
                 || ! grep -Fq 'href="https://portal.novapharmhealthcare.com/"' /tmp/owner-final-header.html; then
@@ -1456,6 +1488,19 @@ jobs:
                 "https://novapharmhealthcare.com/assets/brand/novapharm-healthcare-logo.png?owner-final-${GITHUB_SHA}" \
                 -o /tmp/owner-final-red-logo.png
               cmp -s assets/brand/novapharm-healthcare-logo.png /tmp/owner-final-red-logo.png || verified=false
+            fi
+            if [ "$verified" = true ]; then
+              for css_path in assets/css/novapharm.bundle.css "$reading_css_path"; do
+                css_sha="$reading_css_sha256"
+                if [ "$css_path" = assets/css/novapharm.bundle.css ]; then css_sha="$bundle_css_sha256"; fi
+                if ! curl --fail --silent --show-error --location --max-time 20 \
+                  -H 'Cache-Control: no-cache, no-store' "https://novapharmhealthcare.com/$css_path?owner-css-${GITHUB_SHA}-${attempt}-$(date +%s)" -o /tmp/owner-final-shared.css; then
+                  verified=false
+                  break
+                fi
+                actual="$(sha256sum /tmp/owner-final-shared.css)"
+                if [ "${actual%% *}" != "$css_sha" ]; then verified=false; break; fi
+              done
             fi
             if [ "$verified" = true ]; then
               echo 'Official red master logo and direct Secure Portal verified in every live primary header.'

@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join,resolve,dirname} from "node:path";
 import {composeOriginalDesignStagingReview} from "./compose-original-v10-v13-staging-review.mjs";
 import {prepareSharedChrome,applySharedChrome} from "./lib/original-v10-v13-shared-chrome.mjs";
+import {preserveOncologyScope,protectedBundle} from "./lib/preserve-oncology-scoped-bundle.mjs";
 import {paths,convertReview,verifyAuthority,receipt,rewriteOriginalEarthSourceLink} from "./lib/original-v10-v13-production-contract.mjs";
 const sha256=b=>createHash("sha256").update(b).digest("hex");
 const [mode,folder,sha]=process.argv.slice(2);
@@ -13,6 +14,8 @@ assert.match(sha,/^[a-f0-9]{40}$/);
 const target=resolve(folder),publish=mode==="--publish";
 if(publish)assert.equal(target,resolve("_site"));
 else assert.ok(target.startsWith(resolve(tmpdir())+"/"));
+// Production-shaped previews and the publisher use the same scoped bundle mapping.
+const sharedBundle=publish||process.env.PUBLIC_ANALYTICS_PRIVACY_APPROVED==="true"?preserveOncologyScope(target):protectedBundle;
 const scratch=await mkdtemp(join(tmpdir(),"original-design-publication-"));
 const copied=["assets/js/rtl-localization.js","assets/css/rtl-localization.css","assets/js/cookie-consent.js","assets/js/consent-analytics.js"];
 try{
@@ -21,7 +24,7 @@ try{
   await cp(join(target,p),join(scratch,p),{force:false,errorOnExist:true});
  }
  await composeOriginalDesignStagingReview(scratch,sha);
- const sharedChrome=await prepareSharedChrome(target,scratch);
+ const sharedChrome=await prepareSharedChrome(target,scratch,sharedBundle);
  // Final scoped privacy-delivery overlay; original HTML and photo masters stay immutable.
  const rights=JSON.parse(await readFile("docs/original-v10-v13-sole-owner-rights.json","utf8"));
  const correction=JSON.parse(await readFile("src/content/original-v10-v13-privacy-delivery.json","utf8"));

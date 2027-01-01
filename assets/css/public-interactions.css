@@ -332,3 +332,236 @@ body[data-page] .nps-grid .nps-link {
   body[data-page] .npi-workspace-live-experience .searchbox { height: auto; min-height: 44px; }
   body[data-page] #npi-exp-search { min-height: 44px; font-size: 1rem; }
 }
+
+/* NovaPharm public edition. A single typographic grid for the two public builds. */
+body:is([data-page],[data-original-shared-chrome]) {
+  --np-wine: #94172e;
+  --np-night: #101f34;
+  --np-text: #364960;
+  --np-rule: #b9c8d8;
+  --np-gutter: clamp(1.25rem, 6.25vw, 6.5rem);
+  --np-horizon: clamp(11rem, 21vw, 24rem);
+}
+body #main :is(.hero10.photo,.nph-earth-hero) {
+  min-height: 0;
+  height: auto;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding: 0;
+  background: linear-gradient(175deg,#fff 10%,#f4f8fe 46%,#dfedfc 90%) center / cover;
+  color: var(--np-night);
+}
+body #main :is(.hero10.photo,.nph-earth-hero) > :is(img.hero10image,img.nph-earth-hero-landscape) {
+  display: block;
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: var(--np-horizon);
+  inset: auto 0 0;
+  object-fit: cover;
+  object-position: 53% 65%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 24%);
+  z-index: 0;
+}
+body #main .np-front {
+  display: grid;
+  width: min(76rem, calc(100% - 2 * var(--np-gutter)));
+  grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
+  gap: clamp(2rem,6vw,7rem);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
+  padding-block: clamp(3.5rem,5.6vw,6.25rem) calc(var(--np-horizon) + 1.5rem);
+  font-family: var(--np-face);
+}
+body #main .np-front :is(.hero10copy,.nph-earth-hero-content) {
+  color: var(--np-night);
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  text-align: start;
+  align-items: flex-start;
+  min-width: 0;
+}
+body #main .np-front :is(.kicker,.npd-apple-eyebrow) {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font: 650 .8125rem/1.3 var(--np-face);
+  margin: 0 0 1.2rem;
+  letter-spacing: .065em;
+  color: var(--np-wine);
+}
+body #main .np-front :is(.kicker,.npd-apple-eyebrow)::before {
+  content: "";
+  height: 3px;
+  width: 2rem;
+  background: currentColor;
+}
+body #main .np-front h1 {
+  font: 630 var(--np-feature)/var(--np-feature-leading) var(--np-face);
+  letter-spacing: normal;
+  text-align: start;
+  max-width: 15.5ch;
+  text-wrap: balance;
+  color: var(--np-night);
+  margin: 0;
+}
+body #main .np-front .hero10copy h1 span { display: block; }
+body #main .np-front :is(.hero10copy,.nph-earth-hero-content) > p:not(.kicker,.npd-apple-eyebrow) {
+  margin: 1.15rem 0 0;
+  text-align: start;
+  font: 400 clamp(1.0625rem,1.53vw,1.375rem)/1.45 var(--np-face);
+  max-width: 44ch;
+  color: var(--np-text);
+  text-wrap: pretty;
+  letter-spacing: normal;
+}
+body #main .np-front :is(.hero10actions,.npd-apple-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.4rem;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 1.65rem 0 0;
+}
+body #main .np-front :is(.hero10actions,.npd-apple-actions) > a {
+  border-radius: 2rem;
+  padding: .75rem 1.38rem;
+  line-height: 1.25;
+  min-height: 46px;
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: normal;
+  border: 1px solid transparent;
+  color: white;
+  background: var(--np-wine);
+  white-space: normal;
+  text-decoration: none;
+}
+body #main .np-front :is(.hero10actions,.npd-apple-actions) > a:last-child {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--np-night);
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-color: #8294a9;
+  text-underline-offset: .35em;
+}
+body #main .np-front .np-paths {
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  text-align: start;
+  color: var(--np-night);
+  background: transparent;
+  border: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+body #main .np-paths nav {
+  display: block;
+  width: 100%;
+  position: static;
+  padding: 0;
+  height: auto;
+  border-block-start: 1px solid var(--np-rule);
+  font-family: var(--np-face);
+  background: none;
+}
+body #main .np-paths nav a {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0,1fr) 1.625rem;
+  width: 100%;
+  gap: .875rem;
+  align-items: baseline;
+  border-block-end: 1px solid var(--np-rule);
+  color: var(--np-night);
+  text-align: start;
+  text-decoration: none;
+  padding: 1.25rem 0;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  background: transparent;
+}
+body #main .np-paths nav a span { font-size: 1rem; line-height: inherit; color: inherit; min-width: 0; }
+body #main .np-paths nav a .np-path-no {
+  align-self: baseline;
+  font-size: .8125rem;
+  color: var(--np-wine);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+body #main .np-paths nav a strong {
+  display: block;
+  font: 600 clamp(1.125rem,1.55vw,1.4rem)/1.22 var(--np-face);
+  letter-spacing: normal;
+}
+body #main .np-paths nav a small {
+  display: block;
+  font: 400 .9375rem/1.4 var(--np-face);
+  color: var(--np-text);
+  margin-top: .27rem;
+}
+body #main .np-paths nav a .np-path-icon { font-size: 1.4rem; line-height: 1; align-self: center; }
+[dir="rtl"] .np-path-icon { transform: scaleX(-1); }
+body #main .np-front a:focus-visible, body #main .npd-local-nav a:focus-visible {
+  outline: 3px solid #035faf;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+body #main :is(.npd-local-nav,.localrail) a[aria-current=page] {
+  text-decoration: underline;
+  text-underline-offset: .45em;
+  text-decoration-thickness: 2px;
+}
+body #main :is(.npd-hero-copy,.npd-section-intro,.npd-service-ledger,.np-about-detail,.np-about-intro,.ncap-hero,.ndist-hero,.ncap-discipline) p:not([class*="kicker"],[class*="eyebrow"]) {
+  text-wrap: pretty;
+  line-height: 1.48;
+  max-inline-size: 59ch;
+}
+body #main :is(.npd-section-intro,.np-about-purpose,.ncap-discipline,.npd-service-ledger) :is(h2,h3) { text-wrap: balance; }
+body #main .npd-section-intro > h2 + p { margin-block-start: 1rem; }
+body #main #commercial-pathways .npd-section-intro > .npd-eyebrow { color: var(--np-wine); }
+body #main .npd-service-ledger :is(a,summary) { min-block-size: 44px; text-underline-offset: .25em; }
+body #main .np-about-intro p,body #main .npd-section-intro:is([style*="center"],.center) p { margin-inline: auto; }
+body #main .np-about-image img { object-position: 50% 58%; }
+body #main :is(.np-about-facts,.ndist-proof-grid,.ndist-rule-grid,.nps-grid) { font-variant-numeric: tabular-nums; }
+body #main .npd-local-nav .container > div { scroll-padding-inline: 1.25rem; }
+body #main.np-store :is(.nb-find,.nps-filter-row) :is(button,input,select) { min-height: 44px; }
+@media (hover: hover) {
+  body #main .np-paths nav a:is(:hover,:focus-visible) :is(strong,.np-path-icon) { color: var(--np-wine); }
+  body #main .np-front :is(.hero10actions,.npd-apple-actions) > a:first-child:hover { background: #721027; }
+  body #main .np-front :is(.hero10actions,.npd-apple-actions) > a:last-child:hover { color: var(--np-wine); text-decoration-color: currentColor; }
+}
+@media (max-width: 899px) {
+  body #main .np-front {
+    grid-template-columns: minmax(0,1fr);
+    width: min(37rem, calc(100% - 2 * var(--np-gutter)));
+    padding-block: 2.5rem calc(var(--np-horizon) + .5rem);
+    gap: 2rem;
+  }
+  body #main .np-front h1 { max-width: 100%; }
+  body #main .np-front .hero10copy h1 span { display: inline; }
+  body #main .np-front :is(.hero10actions,.npd-apple-actions) { gap: .375rem 1rem; margin-block-start: 1.25rem; }
+  body #main .np-front :is(.hero10actions,.npd-apple-actions) > a { font-size: .9375rem; padding: .65rem 1rem; }
+  body #main .np-paths nav a { padding: .875rem 0; gap: .5rem; grid-template-columns: 1.25rem minmax(0,1fr) 1.4rem; }
+  body #main .np-paths nav a small { font-size: .875rem; }
+}
+@media (max-width: 520px) {
+  body #main .np-front .hero10copy h1 span { display: block; }
+  body #main .np-front :is(.kicker,.npd-apple-eyebrow) { font-size: .75rem; margin-bottom: .875rem; }
+  body #main .np-front :is(.hero10copy,.nph-earth-hero-content) > p:not(.kicker,.npd-apple-eyebrow) { margin-top: .875rem; }
+}
+@media (forced-colors: active) {
+  body #main .np-front a { border: 1px solid LinkText; }
+  body #main .np-front a:focus-visible { outline-color: Highlight; }
+}

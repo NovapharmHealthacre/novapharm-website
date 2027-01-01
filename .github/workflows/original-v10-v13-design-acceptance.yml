@@ -10,6 +10,7 @@ on:
       - 'scripts/stage-pages-artifact.mjs'
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
+      - 'scripts/lib/preserve-oncology-scoped-bundle.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
       - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
       - 'docs/original-v10-v13-sole-owner-rights.json'
@@ -27,6 +28,7 @@ on:
     paths:
       - 'scripts/prepare-original-v10-v13-release.mjs'
       - 'scripts/lib/original-v10-v13-shared-chrome.mjs'
+      - 'scripts/lib/preserve-oncology-scoped-bundle.mjs'
       - 'scripts/lib/original-v10-v13-production-contract.mjs'
       - 'scripts/lib/original-v10-v13-sole-owner-contract.mjs'
       - 'docs/original-v10-v13-sole-owner-rights.json'
@@ -80,7 +82,11 @@ jobs:
           node --test scripts/test-original-v10-v13-production-contract.mjs
           npm run build:public-only
           review_dir="$(mktemp -d)"
-          node scripts/stage-pages-artifact.mjs "$review_dir"
+          # Compose the reviewed managed Contact template only in this
+          # disposable artifact. No submissions, credentials or publication.
+          node scripts/stage-pages-artifact.mjs _site
+          NOVAPHARM_CONTACT_RELEASE_ACCEPTED=yes NOVAPHARM_CONTACT_ARTIFACT_ROOT=_site NOVAPHARM_CONTACT_API_ORIGIN=https://h4dc1e4u57.execute-api.eu-north-1.amazonaws.com node scripts/activate-contact-intake.mjs
+          cp -a _site/. "$review_dir/"
           ORIGINAL_DESIGN_RECEIPT_PATH="$PWD/artifacts/original-design/production-receipt.json" node scripts/prepare-original-v10-v13-release.mjs --preview "$review_dir" "$EXPECTED_SOURCE_SHA"
           node scripts/test-original-v10-v13-staged-review.mjs "$review_dir" --production-preview
           rm -rf "$review_dir"

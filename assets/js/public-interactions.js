@@ -461,9 +461,14 @@ for (const photoLink of document.querySelectorAll(
   const source = new URL(href, document.baseURI);
   if (source.origin !== window.location.origin || !source.pathname.startsWith("/assets/media/products/")) continue;
   photoLink.setAttribute("aria-haspopup", "dialog");
-  photoLink.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+  const openPhotograph = event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
         event.altKey || event.shiftKey || photoLink.hasAttribute("download")) return;
+    // Keep the native image link available if enhancement is unsupported or fails.
+    if (document.querySelector(".np-pack-dialog[open]")) {
+      event.preventDefault();
+      return;
+    }
     const dialog = document.createElement("dialog");
     dialog.className = "np-pack-dialog";
     const toolbar = document.createElement("div");
@@ -506,6 +511,16 @@ for (const photoLink of document.querySelectorAll(
     } catch {
       dialog.remove();
     }
+  };
+  photoLink.addEventListener("click", event => {
+    // Assistive-technology activation may dispatch a click with no pointer.
+    if (event.button !== 0 && event.detail !== 0) return;
+    openPhotograph(event);
+  });
+  photoLink.addEventListener("keydown", event => {
+    // Handle unmodified Enter directly but cancel native navigation only
+    // after showModal succeeds, even if the browser uses no primary-button click.
+    if (event.key === "Enter" && !event.isComposing && !event.repeat) openPhotograph(event);
   });
 }
 

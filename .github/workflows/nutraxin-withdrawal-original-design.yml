@@ -11,11 +11,33 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: 24
       - run: node --test scripts/test-nutraxin-public-withdrawal.mjs
-      - run: node scripts/preserve-withdrawal-original-design.mjs --probe
+      - name: Checkout the immutable previously approved release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5aada1dd6a4f6cb49af96e84e11d260f3a19b21f
+          path: _previous-approved-source
+          persist-credentials: false
+      - name: Reconstruct the historical artifact and verify all 36 exact approved records
+        env:
+          PUBLIC_ANALYTICS_PRIVACY_APPROVED: 'true'
+          PUBLIC_GA4_MEASUREMENT_ID: G-897L1VS8BX
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          trap 'rm -rf "$root"' EXIT
+          (
+            cd _previous-approved-source
+            test "$(git rev-parse HEAD)" = "5aada1dd6a4f6cb49af96e84e11d260f3a19b21f"
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run build:public-only
+            node scripts/stage-pages-artifact.mjs "$root"
+            node scripts/prepare-original-v10-v13-release.mjs --preview "$root" "5aada1dd6a4f6cb49af96e84e11d260f3a19b21f"
+          )
+          node scripts/preserve-withdrawal-original-design.mjs --probe "$root"

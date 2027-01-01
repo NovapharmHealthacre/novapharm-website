@@ -51,7 +51,7 @@ const foundation=String.raw`
  .npd-header .npd-mega{display:none!important;}
 }
 `;
-export async function prepareSharedChrome(target,scratch){
+export async function prepareSharedChrome(target,scratch,bundlePath="assets/css/novapharm.bundle.css"){
  const built=await readFile(join(target,"index.html"),"utf8");
  const header=first(built,"header"),footer=first(built,"footer");
  assert.ok(header.includes('class="site-header npd-header"')&&footer.includes('class="site-footer npd-footer"'));
@@ -64,7 +64,8 @@ export async function prepareSharedChrome(target,scratch){
  }
  const sharedHeader=replaceBrandPicture(header,"Healthcare reverse").replace(/\saria-current="page"/g,"");
  const sharedFooter=replaceBrandPicture(footer,"NovaPharm Healthcare");
- const css=await readFile(join(target,"assets/css/novapharm.bundle.css"),"utf8");
+ assert.ok(["assets/css/novapharm.bundle.css","assets/css/novapharm-reading.bundle.css"].includes(bundlePath));
+ const css=await readFile(join(target,bundlePath),"utf8");
  const cssMarker="/* Source: apple-web-navigation.css */";
  assert.equal(css.split(cssMarker).length,2);
  const js=await readFile(join(target,"assets/js/public-interactions.js"),"utf8");

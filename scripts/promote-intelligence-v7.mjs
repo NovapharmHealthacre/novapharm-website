@@ -19,6 +19,9 @@ const replaceOnce = (html, from, to) => {
 export function verifyV7Canonical(html, sourceSha, cssDigest) {
   assert.match(sourceSha, /^[0-9a-f]{40}$/);
   must(html, 'data-intelligence-design="v7-final"');
+  assert.equal((html.match(/src="\/assets\/brand\/novapharm-intelligence-logo-reverse\.svg"/g)||[]).length,3,"Use official reverse vector on every V7 surface");
+  assert.doesNotMatch(html,/wordmark-white\.svg/);
+  must(html, 'href="/assets/brand/novapharm-intelligence-favicon.svg"');
   must(html, '<meta name="novapharm-source-sha" content="' + sourceSha + '">');
   must(html, '<meta name="theme-color" content="#FFFFFF">');
   must(html, '<link rel="canonical" href="' + canonical + '">');

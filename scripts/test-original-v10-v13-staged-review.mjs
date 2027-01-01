@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
-import {createServer} from "node:http";
+import {createServer} from "node:https";
+import {execFileSync} from "node:child_process";
+import {tmpdir} from "node:os";
 import {createHash} from "node:crypto";
-import {readFile,open,stat,mkdir} from "node:fs/promises";
+import {readFile,open,stat,mkdir,mkdtemp,rm} from "node:fs/promises";
 import {constants} from "node:fs";
 import {resolve,join,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
@@ -22,8 +24,16 @@ if(productionPreview) {
    ["assets/css/novapharm.bundle.css","57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667"],
    ["assets/js/novapharm.js","e3cfb3ff23c46f492691e44c8e37ec227f1cf9dd9b7bfff4fdafc3f66af7e125"]
  ]) assert.equal(hash(await readFile(join(root,path))),expected,path);
+ const reading="assets/css/novapharm-reading.bundle.css";
+ const readingSha="8afec9067314794776bf3c57384fe4f24573d191d0bba1a1d2c38372c12171af";
+ assert.equal(hash(await readFile(join(root,reading))),readingSha,"Complete approved reading stylesheet changed");
+ for(const route of ["capabilities/index.html","products/index.html","contact/index.html"]){
+  const page=await readFile(join(root,route),"utf8");
+  assert.ok(page.includes('href="/'+reading+'?v=20261111-forensic-design-v3&amp;sha256='+readingSha+'"'),"Missing exact reading stylesheet on "+route);
+ }
  const contact = await readFile(join(root,"contact/index.html"),"utf8");
  assert.equal(contact.match(/src="\/assets\/js\/novapharm\.js/g)?.length,1);
+ assert.match(contact,/upgrade-insecure-requests/,"Managed Contact must keep its approved HTTPS upgrade policy");
  assert.doesNotMatch(contact,/\/assets\/(?:js|css)\/public-interactions\./);
  const shop = await readFile(join(root,"products/index.html"),"utf8");
  assert.ok(shop.includes("/assets/css/public-interactions.css") && shop.includes("/assets/js/public-interactions.js"));
@@ -32,10 +42,18 @@ if(productionPreview) {
 const artifacts=resolve("artifacts/original-design/"+(productionPreview?"production-shaped":"staged-canonical"));
 await mkdir(artifacts,{recursive:true});
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".svg":"image/svg+xml",".woff2":"font/woff2",".ico":"image/x-icon"};
-const server=createServer(async(req,res)=>{
+// The managed Contact template has upgrade-insecure-requests. Serve the
+// real reviewed bytes over HTTPS; never rewrite or disable its CSP in tests.
+// This short-lived certificate is used solely inside the disposable runner.
+const tlsDir=await mkdtemp(join(tmpdir(),"np-review-tls-"));
+const keyFile=join(tlsDir,"key.pem"),certFile=join(tlsDir,"cert.pem");
+try{
+ execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-keyout",keyFile,"-out",certFile,"-days","1","-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1"],{stdio:"ignore"});
+}catch(error){await rm(tlsDir,{recursive:true,force:true});throw error;}
+const server=createServer({key:await readFile(keyFile),cert:await readFile(certFile)},async(req,res)=>{
  try{
   if(req.method!=="GET"){res.writeHead(405).end();return;}
-  const p=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+  const p=decodeURIComponent(new URL(req.url,"https://127.0.0.1").pathname);
   let f=resolve(root,"."+p);
   if(f!==root&&!f.startsWith(root+sep)){res.writeHead(403).end();return;}
   // Resolve only explicit directory URLs and read the same checked descriptor.
@@ -46,11 +64,11 @@ const server=createServer(async(req,res)=>{
    if(!(await fd.stat()).isFile()){res.writeHead(404).end();return;}
    bytes=await fd.readFile();
   }finally{await fd.close();}
-  res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
+  res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Content-Length":bytes.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
  }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
-const origin="http://127.0.0.1:"+server.address().port;
+const origin="https://127.0.0.1:"+server.address().port;
 try{
  for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   const browser=await driver.launch({headless:true});
@@ -60,7 +78,7 @@ try{
     await testPublicReflow(browser,origin,artifacts);
    }
    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
-    const context=await browser.newContext({viewport,locale:"en-GB",reducedMotion:"reduce",serviceWorkers:"block"});
+    const context=await browser.newContext({viewport,locale:"en-GB",reducedMotion:"reduce",serviceWorkers:"block",ignoreHTTPSErrors:true});
     try{
      await context.route("**/*",r=>r.request().url().startsWith(origin+"/")?r.continue():r.abort());
      for(const [route,id,hero,sections] of [["/","homepage-v10",".hero10.photo",12],["/technology/","intelligence-v13",".techhero",11]]){
@@ -69,7 +87,15 @@ try{
       const response=await page.goto(origin+route,{waitUntil:"load"});
       assert.equal(response.status(),200);
       assert.equal(await page.locator("body").getAttribute(productionPreview?"data-original-design-release":"data-original-design-review"),id);
-      assert.equal(await page.locator("main > section").count(),sections);
+      // All twelve homepage topics are still present; the business directory now nests inside the hero.
+      if(productionPreview && id==="homepage-v10"){
+       const structure=await page.locator("main > section, main > section.hero10 .np-paths").evaluateAll(nodes=>nodes.map(node=>node.id || (node.classList.contains("np-paths")?"directory":node.classList.contains("hero10")?"hero":node.classList.contains("v8close")?"closing":node.className)));
+       assert.deepEqual(structure,["hero","directory","company","healthcare","distribution","intelligence","pandora","innovation","research","shop","trust","closing"]);
+       assert.equal(await page.locator("main > section").count(),sections-1);
+       const directory=page.locator('main > section.hero10 .np-paths nav[aria-label="Business areas"]');
+       assert.equal(await directory.count(),1);
+       assert.deepEqual(await directory.locator("a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),["/distribution/","/technology/","/products/"]);
+      }else assert.equal(await page.locator("main > section").count(),sections);
       assert.doesNotMatch(await page.content(),/nit\.novapharmhealthcare\.com|Innovation Technology|NIT artwork/i);
       if(id==="homepage-v10"){
        assert.equal(await page.locator(".orgs > a.org").count(),3);
@@ -134,4 +160,4 @@ try{
   }finally{await browser.close();}
  }
  console.log("Both staged canonical routes passed local delivery, consent, service handoffs and representative interactions in Chromium/WebKit; no external actions or publication.");
-}finally{server.close();}
+}finally{await new Promise(resolve=>server.close(resolve));await rm(tlsDir,{recursive:true,force:true});}

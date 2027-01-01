@@ -53,8 +53,14 @@ test("Healthcare and Intelligence primary vector bytes match uploaded packages",
 
 test("Intelligence historical and blue vectors retained; approved V7 monochrome secure entry", () => {
   assert.ok(text("assets/brand/novapharm-intelligence-approved.svg").includes("#657486"));
-  assert.match(text("apps/portal/components/intelligence-sign-in.tsx"), /\/assets\/media\/intelligence-v7\/wordmark-white\.svg/);
-  const portalMark = text(["assets", "media", "intelligence-v7", "wordmark-white.svg"].join("/"));
+  const reverse = "assets/brand/novapharm-intelligence-logo-reverse.svg";
+  assert.equal(sha256(reverse), "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f");
+  for(const file of ["apps/portal/components/intelligence-sign-in.tsx", "technology/v7/index.html"]){
+    assert.match(text(file), /\/assets\/brand\/novapharm-intelligence-logo-reverse\.svg/);
+    assert.doesNotMatch(text(file), /wordmark-white\.svg/);
+  }
+  assert.equal(text("technology/v7/index.html").match(/src="\/assets\/brand\/novapharm-intelligence-logo-reverse\.svg"/g)?.length,3);
+  const portalMark = text(reverse);
   assert.match(portalMark, /<svg\b/);
   assert.match(portalMark, /<path\b/);
   assert.match(portalMark, /fill="#FFFFFF"/);
