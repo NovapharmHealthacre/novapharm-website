@@ -428,7 +428,6 @@ for (const spec of [
   { file: publishWorkflow, step: "Prove default public website is noncollecting", variable: "products_css_sha256", staged: true, asset: "assets/css/products-editorial.css", version: "20261111-products-layout-v4" },
   { file: publishWorkflow, step: "Verify approved Capabilities Earth, pharmaceutical vial and layout on the live domain", variable: "capabilities_css_sha256", asset: "assets/css/capabilities-editorial.css", version: "20261111-capabilities-approved-photo-v5" },
   { file: publishWorkflow, step: "Verify full-scene Oncology hero and un-cropped mobile styling on live domain", variable: "oncology_css_sha256", asset: "assets/css/oncology-hope-v2.css", version: "20261113-hope-responsive-v7" },
-  { file: publishWorkflow, step: "Verify supplied official logo and secure header on four live pages", variable: "bundle_css_sha256", fromBuild: true, asset: bundle, version: defaultVersion }
 ]) {
   test(`actual Bash acceptance guard rejects stale, wrong-version and missing hashes: ${spec.variable} ${spec.staged ? "staged" : "live"} ${spec.file}`, t => {
     const { root } = fixture(t);
@@ -563,30 +562,81 @@ test("live Technology pricing checks match current markup and reject retired cal
   assert.equal(inspect(canonical.replaceAll('data-npi-plan="trial"', 'data-npi-plan="missing"')), 1, "Missing trial plan must not pass");
 });
 
-test("deployment bundle guard binds generated staged bytes rather than stale checkout bytes", t => {
+test("actual live shared stylesheet guard checks both standard and protected split receipts, routes and downloaded bytes", t => {
   const { root } = fixture(t);
   const shell = workflowStepShell(publishWorkflow, "Verify supplied official logo and secure header on four live pages");
-  const assignments = shell.filter(line => line.trim().startsWith("bundle_css_sha256="));
-  const validations = shell.filter(line => line.includes('[[ "$bundle_css_sha256" =~'));
-  const pattern = shell.find(line => line.includes("href=\\\"/assets/css/novapharm.bundle.css?"))?.match(/grep -Fq ("(?:\\.|[^"\\])*")/)?.[1];
-  assert.ok(pattern);
-  const code = ["set -euo pipefail", ...assignments, ...validations, `grep -Fq ${pattern} "$1"`].join("\n");
+  // Extract only the real offline-safe receipt guard, route selector and
+  // byte comparison. Never issue a request to the production website.
+  const end = shell.findIndex(line => line.trim() === "verified=false");
+  assert.ok(end > 0);
+  const preamble = shell.slice(0, end);
+  assert.ok(preamble.includes('bundle_css_sha256="$EXPECTED_BUNDLE_CSS_SHA256"'));
+  assert.ok(preamble.includes('reading_css_sha256="$EXPECTED_READING_CSS_SHA256"'));
+  assert.ok(preamble.includes('reading_css_path="$EXPECTED_READING_CSS_PATH"'));
+  const routeSelector = shell.filter(line => /^\s*(css_path="\$reading_css_path"|css_sha="\$reading_css_sha256"|if \[ "\$route" = oncology \]; then css_path=)/.test(line)).slice(0, 3);
+  assert.equal(routeSelector.length, 3);
+  const check = shell.find(line => line.includes('href=\\"/$css_path?v='));
+  const pattern = check?.match(/grep -Fq ("(?:\\.|[^"\\])*")/)?.[1];
+  assert.ok(pattern, "Missing exact content-bound shared stylesheet link check");
+  const code = [...preamble, 'route="$2"', ...routeSelector, 'grep -Fq '+pattern+' "$1"'].join("\n");
+  const reading = "assets/css/novapharm-reading.bundle.css";
   const staged = "/* generated from reviewed configuration, not the checkout cache */";
-  write(root, bundle, "/* older checked-in generated bundle */");
+  const digest = hash(staged);
+  const frozen = "57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667";
+  const editorial = "8afec9067314794776bf3c57384fe4f24573d191d0bba1a1d2c38372c12171af";
+  const standard = { EXPECTED_BUNDLE_CSS_SHA256: digest, EXPECTED_READING_CSS_SHA256: digest, EXPECTED_READING_CSS_PATH: bundle };
+  const split = { EXPECTED_BUNDLE_CSS_SHA256: frozen, EXPECTED_READING_CSS_SHA256: editorial, EXPECTED_READING_CSS_PATH: reading };
   const htmlFile = join(root, "deployed.html");
-  writeFileSync(htmlFile, `<link rel="stylesheet" href="/${bundle}?v=${defaultVersion}&amp;sha256=${hash(staged)}">`);
-  const inspect = receipt => spawnSync("bash", ["-c", code, "staged-digest-test", htmlFile], {
-    cwd: root, encoding: "utf8", timeout: 5000,
-    env: { ...process.env, EXPECTED_BUNDLE_CSS_SHA256: receipt },
-  });
-  const accepted = inspect(hash(staged));
-  assert.equal(accepted.error, undefined);
-  assert.equal(accepted.status, 0, "The published generated bundle must be checked against the build receipt");
-  for (const receipt of ["", "invalid", hash("older build"), hash(staged).slice(0, 40)]) {
-    assert.notEqual(inspect(receipt).status, 0, "Missing, malformed or stale build receipt must fail closed");
+  const inspect = (receipt, route, href) => {
+    writeFileSync(htmlFile, '<link rel="stylesheet" '+href+'>');
+    const result = spawnSync("bash", ["-c", code, "staged-digest-test", htmlFile, route], {
+      cwd: root, encoding: "utf8", timeout: 5000, env: { ...process.env, ...receipt },
+    });
+    assert.equal(result.error, undefined);
+    return result.status;
+  };
+  write(root, bundle, "/* older checked-in generated bundle */");
+  for (const receipt of [standard, split]) {
+    for (const route of ["home", "capabilities", "oncology", "products"]) {
+      const protectedRoute = route === "oncology";
+      const asset = protectedRoute ? bundle : receipt.EXPECTED_READING_CSS_PATH;
+      const sha = protectedRoute ? receipt.EXPECTED_BUNDLE_CSS_SHA256 : receipt.EXPECTED_READING_CSS_SHA256;
+      for (const [name, href, accepted] of strictHrefCases(asset, defaultVersion, sha)) {
+        assert.equal(inspect(receipt, route, href) === 0, accepted, route + ": " + name);
+      }
+      const other = asset === bundle ? reading : bundle;
+      assert.notEqual(inspect(receipt, route, strictHrefCases(other, defaultVersion, sha)[0][1]), 0, "Wrong route stylesheet must fail");
+    }
   }
+  const exact = strictHrefCases(bundle, defaultVersion, digest)[0][1];
+  for (const receipt of [
+    {...standard, EXPECTED_BUNDLE_CSS_SHA256: ""},
+    {...standard, EXPECTED_BUNDLE_CSS_SHA256: "invalid"},
+    {...standard, EXPECTED_BUNDLE_CSS_SHA256: hash("older build")},
+    {...standard, EXPECTED_READING_CSS_SHA256: ""},
+    {...standard, EXPECTED_READING_CSS_SHA256: digest.slice(0, 40)},
+  ]) assert.notEqual(inspect(receipt, "oncology", exact), 0, "Malformed or mismatched receipt must fail closed");
+  // Give each unauthorized receipt matching HTML, so failure proves the
+  // receipt policy itself rather than an incidental HTML mismatch.
+  for (const [receipt, route, href] of [
+    [{...standard, EXPECTED_READING_CSS_PATH: "assets/css/unapproved.css"}, "home", strictHrefCases("assets/css/unapproved.css",defaultVersion,digest)[0][1]],
+    [{...split, EXPECTED_BUNDLE_CSS_SHA256: digest}, "oncology", exact],
+    [{...split, EXPECTED_READING_CSS_SHA256: digest}, "home", strictHrefCases(reading,defaultVersion,digest)[0][1]],
+  ]) assert.notEqual(inspect(receipt, route, href), 0, "Unauthorized receipt must fail even if the HTML matches");
   write(root, bundle, "/* another stale checkout cache must not influence the receipt */");
-  assert.equal(inspect(hash(staged)).status, 0);
+  assert.equal(inspect(standard, "home", exact), 0);
+  const downloaded = shell.find(line => line.includes('actual="$(sha256sum /tmp/owner-final-shared.css)"'));
+  const bytesGuard = shell.find(line => line.includes('if [ "${actual%% *}" != "$css_sha" ]; then verified=false; break; fi'));
+  assert.ok(downloaded && bytesGuard, "Live shared CSS bytes must be compared with the selected receipt");
+  const actualCode = ['set -euo pipefail', 'css_sha="$2"', 'verified=true', 'for one in 1; do',
+    downloaded.replace("/tmp/owner-final-shared.css", '"$1"'), bytesGuard, 'done', 'test "$verified" = true'].join("\n");
+  const css = join(root, "downloaded.css");
+  for (const [bytes, accepted] of [[staged, true], ["tampered live CSS", false]]) {
+    writeFileSync(css, bytes);
+    const res = spawnSync("bash", ["-c", actualCode, "bytes-test", css, digest], { cwd: root, encoding: "utf8", timeout: 5000 });
+    assert.equal(res.error, undefined);
+    assert.equal(res.status === 0, accepted);
+  }
 });
 
 test("build receipt is emitted only after all staged bundle links match and is fenced before deployment", t => {

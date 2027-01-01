@@ -1,0 +1,20 @@
+name: Verify split stylesheet receipt fixtures (review 1685)
+on:
+  push:
+    branches: [diagnostics/split-receipt-20270101-1685]
+    paths: ['.github/workflows/diagnostics-split-receipt-1685.yml']
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test scripts/test-public-visual-versioning.mjs
