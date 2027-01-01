@@ -1,0 +1,53 @@
+name: Production dependency resolution (review 1685)
+on:
+  push:
+    branches: [diagnostics/root-security-20270101-1685]
+    paths: ['.github/workflows/diagnostics-root-security-1685.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9d46ea08a0e96daf730c21fec721f3626f73299b
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Record registry audit and try compatible updates
+        run: |
+          cp package-lock.json "$RUNNER_TEMP/root-before.json"
+          npm audit --omit=dev --audit-level=high || echo "Existing security gate fails; resolving."
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --omit=dev --audit-level=high || echo "Resolver returned nonzero; independent audit follows."
+          git diff --stat
+          git diff -- package.json 'apps/*/package.json' 'packages/*/package.json'
+          node - <<'NODE'
+          const fs = require('node:fs'), crypto = require('node:crypto');
+          const old = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/root-before.json'));
+          const raw = fs.readFileSync('package-lock.json');
+          const next=JSON.parse(raw);
+          const changes=[];
+          for(const k of new Set([...Object.keys(old.packages), ...Object.keys(next.packages)])) {
+            if(JSON.stringify(old.packages[k])!==JSON.stringify(next.packages[k])) changes.push([k,next.packages[k]??null]);
+          }
+          console.log('LOCK_DELTA_JSON='+JSON.stringify(changes));
+          console.log('LOCK_SHA256='+crypto.createHash('sha256').update(raw).digest('hex'));
+          for (const [name, item] of Object.entries(next.packages).filter(([name,item])=>name && !item.link && item.resolved)) {
+            if(!item.resolved.startsWith('https://registry.npmjs.org/') || !item.integrity?.startsWith('sha512-')) throw new Error('Unexpected registry or integrity: '+name);
+          }
+          NODE
+      - name: Independently install and audit
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --no-fund
+          npm run workspace:check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: reviewed-root-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
