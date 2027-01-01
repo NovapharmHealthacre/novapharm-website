@@ -48,7 +48,7 @@ assert.ok(legacy.includes('id="npi-exp-shell"') && legacy.includes('id="intellig
 assert.equal((legacy.match(/data-npi-workspace="/g)||[]).length, 22);
 assert.ok(legacy.includes('name="robots" content="noindex, follow"'));
 const media = "assets/media/intelligence-v7/";
-const files = [css, "assets/js/intelligence-v7.js", "assets/js/intelligence-v7-research.js", "assets/js/intelligence-live-research.js",
+const files = [css, "assets/brand/novapharm-intelligence-logo.svg", "assets/brand/novapharm-intelligence-logo-reverse.svg", "assets/brand/novapharm-intelligence-favicon.svg", "assets/js/intelligence-v7.js", "assets/js/intelligence-v7-research.js", "assets/js/intelligence-live-research.js",
   ...["earth.webp","sun.webp","galaxy.webp","map-uk.webp","map-world.webp","wordmark-white.svg"].map(name => media + name)];
 for (const file of files) {
   const bytes = await get(file);

@@ -22,6 +22,13 @@ if(productionPreview) {
    ["assets/css/novapharm.bundle.css","57a10fc93493c9ac78e99d930217a732bfbfa648f80ed3d6042dde6fcda97667"],
    ["assets/js/novapharm.js","e3cfb3ff23c46f492691e44c8e37ec227f1cf9dd9b7bfff4fdafc3f66af7e125"]
  ]) assert.equal(hash(await readFile(join(root,path))),expected,path);
+ const reading="assets/css/novapharm-reading.bundle.css";
+ const readingSha="8afec9067314794776bf3c57384fe4f24573d191d0bba1a1d2c38372c12171af";
+ assert.equal(hash(await readFile(join(root,reading))),readingSha,"Complete approved reading stylesheet changed");
+ for(const route of ["capabilities/index.html","products/index.html","contact/index.html"]){
+  const page=await readFile(join(root,route),"utf8");
+  assert.ok(page.includes('href="/'+reading+'?v=20261111-forensic-design-v3&amp;sha256='+readingSha+'"'),"Missing exact reading stylesheet on "+route);
+ }
  const contact = await readFile(join(root,"contact/index.html"),"utf8");
  assert.equal(contact.match(/src="\/assets\/js\/novapharm\.js/g)?.length,1);
  assert.doesNotMatch(contact,/\/assets\/(?:js|css)\/public-interactions\./);
@@ -46,7 +53,7 @@ const server=createServer(async(req,res)=>{
    if(!(await fd.stat()).isFile()){res.writeHead(404).end();return;}
    bytes=await fd.readFile();
   }finally{await fd.close();}
-  res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
+  res.writeHead(200,{"Content-Type":types[extname(f)]??"application/octet-stream","Content-Length":bytes.length,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}).end(bytes);
  }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
@@ -69,7 +76,15 @@ try{
       const response=await page.goto(origin+route,{waitUntil:"load"});
       assert.equal(response.status(),200);
       assert.equal(await page.locator("body").getAttribute(productionPreview?"data-original-design-release":"data-original-design-review"),id);
-      assert.equal(await page.locator("main > section").count(),sections);
+      // All twelve homepage topics are still present; the business directory now nests inside the hero.
+      if(productionPreview && id==="homepage-v10"){
+       const structure=await page.locator("main > section, main > section.hero10 .np-paths").evaluateAll(nodes=>nodes.map(node=>node.id || (node.classList.contains("np-paths")?"directory":node.classList.contains("hero10")?"hero":node.classList.contains("v8close")?"closing":node.className)));
+       assert.deepEqual(structure,["hero","directory","company","healthcare","distribution","intelligence","pandora","innovation","research","shop","trust","closing"]);
+       assert.equal(await page.locator("main > section").count(),sections-1);
+       const directory=page.locator('main > section.hero10 .np-paths nav[aria-label="Business areas"]');
+       assert.equal(await directory.count(),1);
+       assert.deepEqual(await directory.locator("a").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),["/distribution/","/technology/","/products/"]);
+      }else assert.equal(await page.locator("main > section").count(),sections);
       assert.doesNotMatch(await page.content(),/nit\.novapharmhealthcare\.com|Innovation Technology|NIT artwork/i);
       if(id==="homepage-v10"){
        assert.equal(await page.locator(".orgs > a.org").count(),3);

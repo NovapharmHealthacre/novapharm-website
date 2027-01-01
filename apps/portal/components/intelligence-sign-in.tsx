@@ -36,10 +36,10 @@ const navigation = [
 function IntelligenceLogo({ small = false }: Readonly<{ small?: boolean }>) {
   return (
     <Image
-      src="/assets/media/intelligence-v7/wordmark-white.svg"
+      src="/assets/brand/novapharm-intelligence-logo-reverse.svg"
       alt="NovaPharm Intelligence"
-      width={1400}
-      height={350}
+      width={1950}
+      height={337}
       unoptimized
       priority
       className={small ? styles["logoInside"] : styles["logoHeader"]}

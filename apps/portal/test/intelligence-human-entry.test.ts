@@ -9,7 +9,11 @@ const source = (name: string) => readFileSync(path.join(process.cwd(), name), "u
 test("approved V7 secure entry uses the exact monochrome mark and cinematic artwork", () => {
   const view = source("components/intelligence-sign-in.tsx");
   const styles = source("components/intelligence-sign-in.module.css");
-  assert.match(view, /wordmark-white\.svg/);
+  assert.match(view, /novapharm-intelligence-logo-reverse\.svg/);
+  assert.match(view, /width=\{1950\}[\s\S]*height=\{337\}/);
+  assert.doesNotMatch(view, /wordmark-white\.svg/);
+  const reverse = readFileSync("../../assets/brand/novapharm-intelligence-logo-reverse.svg");
+  assert.equal(createHash("sha256").update(reverse).digest("hex"), "0fc0272d8ab5c441193959f4afa3bac7939a5ca02ab706d5fb67c78cd6c62e1f");
   assert.match(view, /Intelligence\.<br \/>Within reach\./);
   assert.match(view, /Welcome back\./);
   assert.match(styles, /earth\.webp/);
