@@ -7,8 +7,9 @@
  * credit limit, regulatory licence, stock position or payment entitlement.
  */
 export const UNIFIED_COLLECTIONS = Object.freeze({
-  nutraxin: Object.freeze({ label: "Nutraxin", workspaceRoute: "/portal/products/?collection=nutraxin" }),
-  esco: Object.freeze({ label: "ESCO Anand", workspaceRoute: "/portal/products/?collection=esco" }),
+  nutraxin: Object.freeze({ label: "Nutraxin (historical orders)", workspaceRoute: "/portal/products/?collection=nutraxin", newOrdersAllowed: false }),
+  connective: Object.freeze({ label: "NovaBeauty and Healthcare", workspaceRoute: "/portal/products/?collection=connective", newOrdersAllowed: true }),
+  esco: Object.freeze({ label: "ESCO Anand", workspaceRoute: "/portal/products/?collection=esco", newOrdersAllowed: true }),
 });
 
 const validScopes = new Set(["customer"]);
@@ -80,12 +81,13 @@ export function planUnifiedCustomerCommerce({ customer, basket, offers, release 
   const legs = new Map();
   let blocked = false;
   let amountsKnown = true;
-  let totalMinor = 0;
 
   for (const line of lines) {
     const offer = lookup.get(line.sku);
     if (!offer || offer.customerId !== customer.customerId ||
         !Object.hasOwn(UNIFIED_COLLECTIONS, offer.collection) ||
+        UNIFIED_COLLECTIONS[offer.collection].newOrdersAllowed !== true ||
+        /^NUT-UK-/i.test(line.sku) ||
         !validClasses.has(offer.productClass) ||
         offer.entitled !== true || offer.rightsVerified !== true ||
         !Array.isArray(offer.allowedChannels) ||
@@ -118,7 +120,7 @@ export function planUnifiedCustomerCommerce({ customer, basket, offers, release 
     const groupKey = offer.collection + ":" + offer.currency;
     const group = legs.get(groupKey) || { collection: offer.collection, currency: offer.currency, lines: [], subtotalMinor: 0 };
     if (group.lines.length >= 50) return result("invalid_basket", "too_many_lines");
-    group.lines.push({ sku: line.sku, quantity: line.quantity });
+    group.lines.push(Object.freeze({ sku: line.sku, quantity: line.quantity }));
     if (Number.isSafeInteger(offer.unitPriceMinor) && offer.unitPriceMinor >= 0 &&
         Number.isSafeInteger(line.quantity * offer.unitPriceMinor) &&
         Number.isSafeInteger(group.subtotalMinor + line.quantity * offer.unitPriceMinor)) {
@@ -140,32 +142,37 @@ export function planUnifiedCustomerCommerce({ customer, basket, offers, release 
     indicativeSubtotalMinor: amountsKnown ? leg.subtotalMinor : null,
   }));
   const safeGroups = Object.freeze(groups);
+  // Sum only verified GBP subtotals; protect aggregate integer precision too.
+  const aggregate = amountsKnown ? groups.reduce((sum, group) => sum + group.indicativeSubtotalMinor, 0) : null;
+  if (aggregate !== null && !Number.isSafeInteger(aggregate)) {
+    return result("blocked", "basket_amount_outside_safe_range");
+  }
+  const review = { groups: safeGroups, indicativeSubtotalMinor: aggregate };
   if (release?.productionAccepted !== true) {
-    return result("browse_only", "enterprise_commerce_not_production_accepted", { groups: safeGroups });
+    return result("browse_only", "enterprise_commerce_not_production_accepted", review);
   }
   if (release?.quoteRequestsEnabled === true && customer.businessApproved === true &&
       (!release?.bindingOrdersEnabled || blocked || !amountsKnown ||
        !release?.taxVerified || !release?.fulfilmentVerified)) {
-    return result("request_quote", "non_binding_business_request_only", { groups: safeGroups });
+    return result("request_quote", "non_binding_business_request_only", review);
   }
   if (blocked || !amountsKnown || release?.bindingOrdersEnabled !== true ||
       release?.taxVerified !== true || release?.fulfilmentVerified !== true ||
       release?.paymentsVerified !== true || release?.inventoryReservationVerified !== true) {
-    return result("browse_only", "commercial_or_fulfilment_gate_not_accepted", { groups: safeGroups });
+    return result("browse_only", "commercial_or_fulfilment_gate_not_accepted", review);
   }
   if (!uuidV4.test(basket.idempotencyKey || "")) {
-    return result("blocked", "idempotency_key_required", { groups: safeGroups });
+    return result("blocked", "idempotency_key_required", review);
   }
   if (groups.length > 1) {
     return result("split_review_required", "separate_collection_or_currency_settlement_required", {
-      groups: safeGroups,
+      ...review,
       // A single customer basket is preserved; each fulfilment/settlement leg
       // must still be revalidated and transacted independently by the server.
     });
   }
-  totalMinor = groups[0]?.indicativeSubtotalMinor ?? 0;
   return result("checkout_review", "server_must_revalidate_before_binding_order", {
-    groups: safeGroups, indicativeSubtotalMinor: totalMinor,
+    ...review,
     // NEVER interpreted as authorisation to charge, reserve or invoice.
   });
 }

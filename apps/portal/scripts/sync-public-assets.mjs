@@ -38,16 +38,14 @@ for (const [source, output] of [
   await cp(path.join(repositoryRoot, source), path.join(founderTarget, output));
 }
 
-// Preserve the original Nutraxin catalogue packshots in the authenticated
-// customer portal without relying on third-party image services.
-const nutraxinTarget = path.resolve("public/assets/media/products/nutraxin");
-await mkdir(nutraxinTarget, { recursive: true });
-for (const asset of [
-  "vitamin-d3-120-tablets-480.webp",
-  "magnesium-complex-60-tablets-480.webp",
-  "collagen-gold-30-tablets-480.webp",
-]) {
-  await cp(path.join(repositoryRoot, "assets/media/products/nutraxin", asset), path.join(nutraxinTarget, asset));
+// Use reviewed catalogue imagery without republishing withdrawn product packshots.
+const withdrawnTarget = path.resolve("public/assets/media/products/nutraxin");
+await rm(withdrawnTarget, { recursive: true, force: true });
+const connectiveTarget = path.resolve("public/assets/media/products/connective");
+for (const gtin of ["5021265220076", "5021265220175", "5021265220403"]) {
+  const target = path.join(connectiveTarget, gtin);
+  await mkdir(target, { recursive: true });
+  await cp(path.join(repositoryRoot, "assets/media/products/connective", gtin, "front-800.webp"), path.join(target, "front-800.webp"));
 }
 
 console.log("Portal brand, founder photographs and approved catalogue assets synchronised.");

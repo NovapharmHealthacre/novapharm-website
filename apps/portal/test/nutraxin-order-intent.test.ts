@@ -12,10 +12,11 @@ test("ordering handoff recognises precisely the nineteen governed Nutraxin SKUs"
   }
 });
 
-test("customer account continuation carries validated product selection without a redirect target", () => {
+test("withdrawn product selection is retained only for historical lookup, not login continuation", () => {
   const query = "?intent=nutraxin&sku=NUT-UK-MGCX-T60";
   assert.equal(validatedNutraxinIntentQuery(query), query);
-  assert.equal(destinationAfterPortalLogin("customer", query, "/portal/dashboard/"), "/portal/products/?nutraxin_sku=NUT-UK-MGCX-T60");
+  assert.equal(validatedCustomerCommerceIntentQuery(query), "");
+  assert.equal(destinationAfterPortalLogin("customer", query, "/portal/dashboard/"), "/portal/dashboard/");
   assert.equal(destinationAfterPortalLogin("employee", query, "/employee/dashboard/"), "/employee/dashboard/");
   assert.equal(nutraxinProductForSelection("?nutraxin_sku=NUT-UK-MGCX-T60")?.name, "Nutraxin Magnesium Complex + Vitamin B6");
 });
@@ -38,4 +39,11 @@ test("ESCO Anand and Nutraxin continue through the same governed customer Produc
     assert.equal(validatedCustomerCommerceIntentQuery(unsafe), "");
     assert.equal(destinationAfterPortalLogin("customer", unsafe, "/portal/dashboard/"), "/portal/dashboard/");
   }
+});
+
+test("NovaBeauty collection uses the same role-limited My Products continuation", () => {
+  assert.equal(validatedCustomerCommerceIntentQuery("?intent=connective"), "?intent=connective");
+  assert.equal(destinationAfterPortalLogin("customer", "?intent=connective", "/portal/dashboard/"), "/portal/products/?collection=connective");
+  for (const role of ["employee", "board", "admin"]) assert.equal(destinationAfterPortalLogin(role, "?intent=connective", "/default/"), "/default/");
+  for (const query of ["?intent=connective&next=https://evil.invalid", "?intent=connective&sku=forged", "?intent=connective&intent=esco"]) assert.equal(validatedCustomerCommerceIntentQuery(query), "");
 });

@@ -23,7 +23,8 @@ test("one Customer workspace still contains all 18 canonical modules, without mo
 test("Customer dashboard owns the shared collections and has no independent Nutraxin checkout", () => {
   assert.match(component, /customer\.dashboard/);
   assert.match(component, /customer\.products/);
-  assert.match(component, /Nutraxin/);
+  assert.match(component, /NovaBeauty and Healthcare/);
+  assert.doesNotMatch(component, /Shop Nutraxin|\/assets\/media\/products\/nutraxin\//);
   assert.match(component, /ESCO Anand/);
   assert.match(component, /module\.route/);
   assert.match(dashboard, /CustomerCommerceWorkspace/);
@@ -53,19 +54,16 @@ test("Apple-inspired customer overview retains governed navigation and real prod
   assert.match(dashboard, /customer-primary-nav/);
   assert.match(layout, /customer-editorial-dashboard\.css/);
   assert.match(stylesheet, /\.customer-editorial-dashboard\.workspace-shell/);
-  for (const image of [
-    "vitamin-d3-120-tablets-480.webp",
-    "magnesium-complex-60-tablets-480.webp",
-    "collagen-gold-30-tablets-480.webp",
-  ]) {
-    assert.match(component, new RegExp(image.replaceAll(".", "\\.")));
-    assert.match(assets, new RegExp(image.replaceAll(".", "\\.")));
+  for (const gtin of ["5021265220076", "5021265220175", "5021265220403"]) {
+    assert.ok(component.includes(`/assets/media/products/connective/${gtin}/front-800.webp`));
+    assert.ok(assets.includes(gtin));
   }
+  assert.ok(assets.includes("await rm(withdrawnTarget"));
+  assert.doesNotMatch(component, /href="https:\/\/novapharmhealthcare\.com\/products\/nutraxin\/"/);
   // Preserve the default deny policy while explicitly permitting only these
   // exact NovaPharm consumer shop handoff links. No arbitrary external URL is valid.
   const authorisedRetailLinks = [
     "https://novapharmhealthcare.com/products/health-and-wellbeing/",
-    "https://novapharmhealthcare.com/products/nutraxin/",
     "https://novapharmhealthcare.com/products/nutraxin/bag/",
   ];
   for (const url of authorisedRetailLinks) {

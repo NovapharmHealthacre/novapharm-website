@@ -24044,9 +24044,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 5,
+      "referenceCount": 5,
       "usageFiles": [
+        "apps/portal/components/customer-commerce-workspace.tsx",
         "config/releases/leadership-1679-static.json",
         "docs/retail/connective-395-owner-photo-candidates.json",
         "docs/retail/connective-next-seven-consumer-source-evidence-20261126.json",
@@ -24084,9 +24085,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 5,
+      "referenceCount": 5,
       "usageFiles": [
+        "apps/portal/components/customer-commerce-workspace.tsx",
         "config/releases/leadership-1679-static.json",
         "docs/retail/connective-395-owner-photo-candidates.json",
         "docs/retail/connective-next-three-consumer-source-evidence-20261127.json",
@@ -24162,9 +24164,10 @@
       "observedLoading": [],
       "observedFetchPriority": [],
       "lcpRelevance": false,
-      "usageCount": 4,
-      "referenceCount": 4,
+      "usageCount": 5,
+      "referenceCount": 5,
       "usageFiles": [
+        "apps/portal/components/customer-commerce-workspace.tsx",
         "config/releases/leadership-1679-static.json",
         "docs/retail/connective-395-owner-photo-candidates.json",
         "docs/retail/connective-next-four-manufacturer-source-evidence-20261127.json",
@@ -35069,10 +35072,9 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 8,
-      "referenceCount": 13,
+      "usageCount": 7,
+      "referenceCount": 12,
       "usageFiles": [
-        "apps/portal/components/customer-commerce-workspace.tsx",
         "docs/nutraxin-media-provenance.json",
         "index.html",
         "products/index.html",
@@ -35597,10 +35599,9 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 7,
-      "referenceCount": 13,
+      "usageCount": 6,
+      "referenceCount": 12,
       "usageFiles": [
-        "apps/portal/components/customer-commerce-workspace.tsx",
         "docs/nutraxin-media-provenance.json",
         "products/index.html",
         "products/nutraxin/index.html",
@@ -37405,10 +37406,9 @@
         "high"
       ],
       "lcpRelevance": true,
-      "usageCount": 8,
-      "referenceCount": 12,
+      "usageCount": 7,
+      "referenceCount": 11,
       "usageFiles": [
-        "apps/portal/components/customer-commerce-workspace.tsx",
         "docs/nutraxin-media-provenance.json",
         "index.html",
         "products/index.html",
