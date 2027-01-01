@@ -367,10 +367,10 @@ export function Dashboard({ module, subview, locale = "en-GB" }: Readonly<{ modu
         {module.area === "employee" && isEditorialEmployeeDistribution
           ? <EmployeeDistributionWorkspace moduleCode={module.code} snapshot={user && snapshot ? snapshot : null} /> : null}
         {user && snapshot && selectedNutraxinProduct ? <section className="nutraxin-selection-panel" aria-labelledby="nutraxin-selection-title">
-          <p className="nutraxin-selection-kicker">MY PRODUCTS / SELECTED REFERENCE</p>
+          <p className="nutraxin-selection-kicker">MY PRODUCTS / HISTORICAL REFERENCE</p>
           <h2 id="nutraxin-selection-title">{selectedNutraxinProduct.name}</h2>
           <p>{selectedNutraxinProduct.packSize} · {selectedNutraxinProduct.sku}</p>
-          <p>Your selection is held within My Products. Pricing, eligibility, stock and checkout are verified by the shared NovaPharm customer service; a catalogue reference is not a confirmed order.</p>
+          <p>This product has been withdrawn from new ordering. Historical references do not grant purchase eligibility. Use My Orders to review records released for your account.</p>
           <div className="nutraxin-selection-actions">
             <a href="/portal/products/">Browse My Products</a>
             <a href="/portal/orders/">My Orders</a>

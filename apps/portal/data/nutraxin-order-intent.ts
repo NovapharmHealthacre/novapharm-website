@@ -42,10 +42,10 @@ export function validatedNutraxinIntentQuery(search: string): string {
 
 /** Brand-neutral, bounded pre-login catalogue intent. Never an order or payment. */
 export function validatedCustomerCommerceIntentQuery(search: string): string {
-  const nutraxin = validatedNutraxinIntentQuery(search);
-  if (nutraxin) return nutraxin;
+  // Withdrawn catalogue references are retained for historical lookup only.
   const params = new URLSearchParams(search);
   if (params.size === 1 && params.get("intent") === "esco") return "?intent=esco";
+  if (params.size === 1 && params.get("intent") === "connective") return "?intent=connective";
   return "";
 }
 
@@ -54,6 +54,6 @@ export function destinationAfterPortalLogin(accessType: string, search: string, 
   const query = validatedCustomerCommerceIntentQuery(search);
   if (!query) return standardDestination;
   if (query === "?intent=esco") return "/portal/products/?collection=esco";
-  const sku = new URLSearchParams(query).get("sku");
-  return `/portal/products/?nutraxin_sku=${encodeURIComponent(sku ?? "")}`;
+  if (query === "?intent=connective") return "/portal/products/?collection=connective";
+  return standardDestination;
 }

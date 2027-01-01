@@ -1,0 +1,103 @@
+name: NovaPharm unified customer estate continuation
+on:
+  push:
+    branches: [review/unified-customer-commerce-20270101]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unified-estate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-source:
+    name: Public design, approved brands, retail and distribution
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+      - name: Build in GitHub only; never publish
+        run: npm run build:public-only
+      - name: Public acceptance
+        run: npm run validate && npm run visual:validate && npm run visual:modules && npm run brand:validate && npm run native:branding:validate
+      - name: Withdrawn catalogue and shared ordering contract
+        run: node --test scripts/test-nutraxin-public-withdrawal.mjs scripts/test-unified-customer-commerce.mjs scripts/test-commerce-marketplace-core.mjs scripts/test-commerce-payment-lifecycle.mjs scripts/test-unified-portal-cutover-preflight.mjs
+  identity-portal:
+    name: Customer, workforce, Intelligence, tenant and portal build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+      - name: Portal source, typechecking, mock tests and immutable build
+        run: npm run portal:check
+      - name: Session, role and payment boundaries
+        run: node --test scripts/test-intelligence-customer-sessions.mjs scripts/test-intelligence-customer-access.mjs scripts/test-intelligence-customer-session-api-template.mjs scripts/test-intelligence-customer-authorizer-template.mjs scripts/test-public-branding-only-release.mjs
+  order-inventory:
+    name: Order, payment, warehouse and distribution contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+      - name: Verify merchant, order and stock safety using synthetic fixtures
+        run: node --test scripts/test-unified-customer-commerce.mjs scripts/test-commerce-inventory-availability.mjs scripts/test-commerce-marketplace-core.mjs scripts/test-commerce-order-lifecycle.mjs scripts/test-commerce-payment-lifecycle.mjs scripts/test-commerce-atlas-reservations.mjs scripts/test-commerce-order-lookup.mjs scripts/test-esco-product-master.mjs scripts/test-esco-merchant-release-matrix.mjs scripts/test-wms-commerce-drafts.mjs scripts/test-wms-commerce-persistence.mjs scripts/test-wms-commerce-product-master.mjs scripts/test-wms-network-reconciliation.mjs
+      - name: Offline fulfilment preflight
+        run: node scripts/commerce-fulfilment-preflight.mjs --self-test
+  release-boundary:
+    name: Preserve release locks and report production blockers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24"
+      - name: Verify no authority or transactional infrastructure changed
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {UNIFIED_COLLECTIONS} from './src/core/unified-customer-commerce.mjs';
+          const read = p => JSON.parse(readFileSync(p,'utf8'));
+          const c = read('config/intelligence/owner-production-constraints.json');
+          assert.equal(c.productionSignoff,'not_granted');
+          assert.equal(c.initialInfrastructureBudget.monthlyCapGbp,0);
+          assert.equal(c.initialInfrastructureBudget.newChargeableResourceProvisioning,false);
+          assert.ok(Object.values(c.productionPermissions).every(x => x === false));
+          const w = read('config/retail/owner-nutraxin-withdrawal-20261210.json');
+          assert.equal(w.allowNewPaymentAuthority,false);
+          assert.equal(w.allowNewCustomerAccess,false);
+          assert.equal(UNIFIED_COLLECTIONS.nutraxin.newOrdersAllowed,false);
+          assert.equal(UNIFIED_COLLECTIONS.connective.newOrdersAllowed,true);
+          console.log('PASS: source can be reviewed; no new live access, orders, charge, DNS or deployment authority');
+          NODE
+          {
+            echo '## Release boundary'
+            echo '- Read-only source validation: not production runtime verification.'
+            echo '- Owner production approval and additional spend authorization are not present.'
+            echo '- Historic Nutraxin orders remain distinct from new-sale eligibility.'
+            echo '- No live authentication, order, payment, AWS mutation or deployment performed.'
+          } >> "$GITHUB_STEP_SUMMARY"

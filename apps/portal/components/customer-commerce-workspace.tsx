@@ -4,7 +4,7 @@ import { customerModules } from "@novapharm/portal-contracts";
 import Image from "next/image";
 
 /**
- * A single Customer workspace: Nutraxin and ESCO are product collections,
+ * A single Customer workspace: NovaBeauty and ESCO are product collections,
  * never independent identity stores, order databases or privilege scopes.
  * Everything below is navigation to existing governed module routes.
  * Deliberately no browser-side order submission or inferred stock/price.
@@ -64,9 +64,9 @@ export function CustomerCommerceWorkspace({ moduleCode }: Readonly<{ moduleCode:
             {products ? <a href={products.route}>Explore products</a> : null}
           </div>
           <div className="customer-editorial-packshots">
-            <Image src="/assets/media/products/nutraxin/vitamin-d3-120-tablets-480.webp" alt="Nutraxin Vitamin D3 pack" width={180} height={228} unoptimized />
-            <Image src="/assets/media/products/nutraxin/magnesium-complex-60-tablets-480.webp" alt="Nutraxin Magnesium Complex pack" width={180} height={228} unoptimized />
-            <Image src="/assets/media/products/nutraxin/collagen-gold-30-tablets-480.webp" alt="Nutraxin Collagen Gold pack" width={180} height={228} unoptimized />
+            <Image src="/assets/media/products/connective/5021265220076/front-800.webp" alt="Vitabiotics Feroglobin Capsules pack" width={180} height={228} unoptimized />
+            <Image src="/assets/media/products/connective/5021265220175/front-800.webp" alt="Vitabiotics Omega-H3 Original pack" width={180} height={228} unoptimized />
+            <Image src="/assets/media/products/connective/5021265220403/front-800.webp" alt="Vitabiotics Osteocare Chewable pack" width={180} height={228} unoptimized />
           </div>
         </article>
         <article className="customer-editorial-feature customer-editorial-delivery">
@@ -100,17 +100,12 @@ export function CustomerCommerceWorkspace({ moduleCode }: Readonly<{ moduleCode:
     return <section className="unified-customer-hub" aria-labelledby="customer-collections-title">
       <p className="unified-customer-eyebrow">NOVAPHARM / AUTHORISED CATALOGUE</p>
       <h2 id="customer-collections-title">One catalogue. Multiple collections.</h2>
-      <p>NovaPharm keeps its account-specific trade catalogue separate from consumer retail shopping. Use the approved retail collections below to purchase eligible products through the existing secure NovaPharm checkout.</p>
+      <p>Browse wellbeing and trade collections from one account workspace. Product eligibility and final prices must be confirmed by the relevant server before any order can be accepted.</p>
       <div className="unified-collection-grid">
         <div className="unified-collection-card">
-          <strong>Nutraxin</strong>
-          <span>Nutrition & wellness products</span>
-          <p>Product eligibility, approved retail or trade pricing, and fulfilment must be verified before checkout.</p>
-        </div>
-        <div className="unified-collection-card">
-          <strong>Connective Pharma</strong>
-          <span>Approved Vitabiotics and wellbeing products</span>
-          <p>Shop eligible consumer supplements with current retail prices and supplier-backed availability confirmed at checkout.</p>
+          <strong>NovaBeauty and Healthcare</strong>
+          <span>Health and wellbeing</span>
+          <p>Explore reviewed consumer product references, including Connective Pharma and Vitabiotics. Availability and eligibility must be confirmed before payment.</p>
           <a href="https://novapharmhealthcare.com/products/health-and-wellbeing/">Explore Connective products</a>
         </div>
         <div className="unified-collection-card">
@@ -120,11 +115,10 @@ export function CustomerCommerceWorkspace({ moduleCode }: Readonly<{ moduleCode:
         </div>
       </div>
       <nav className="customer-editorial-actions" aria-label="Approved retail shopping">
-        <a className="customer-action-primary" href="https://novapharmhealthcare.com/products/health-and-wellbeing/">Shop approved wellbeing products</a>
-        <a className="customer-action-secondary" href="https://novapharmhealthcare.com/products/nutraxin/">Shop Nutraxin</a>
+        <a className="customer-action-primary" href="https://novapharmhealthcare.com/products/health-and-wellbeing/">Explore health and wellbeing</a>
         <a className="customer-action-secondary" href="https://novapharmhealthcare.com/products/nutraxin/bag/">View shopping bag</a>
       </nav>
-      <p className="unified-customer-release-note">Retail orders and card payments use NovaPharm’s existing verified consumer checkout; they are not collected inside this workspace. Account-specific trade ordering in the portal remains read-only until its own transactional service is released. Product prices and availability are confirmed by the retail checkout service, not this page.</p>
+      <p className="unified-customer-release-note">The shopping bag is a selection review, not payment authority. Integrated trade and retail checkout is not available until the shared transactional service has passed production acceptance. Historical orders remain available through My Orders, subject to account access.</p>
     </section>;
   }
   return null;
