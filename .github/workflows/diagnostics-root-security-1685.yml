@@ -21,8 +21,31 @@ jobs:
         run: |
           cp package-lock.json "$RUNNER_TEMP/root-before.json"
           npm audit --omit=dev --audit-level=high || echo "Existing security gate fails; resolving."
-          npm audit fix --package-lock-only --ignore-scripts --no-fund --omit=dev --audit-level=high || echo "Resolver returned nonzero; independent audit follows."
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const p=JSON.parse(fs.readFileSync('package.json'));
+          if(p.devDependencies['js-yaml']!=='3.15.2'||p.overrides['js-yaml']!=='3.15.2')throw new Error('Unexpected pin');
+          p.devDependencies['js-yaml']='3.15.3';
+          p.overrides['js-yaml']='3.15.3';
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          NODE
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm view js-yaml@3.15.3 version dist.integrity dependencies bin engines license --json
+          node - <<'NODE'
+          const fs=require('node:fs'), p=JSON.parse(fs.readFileSync('package-lock.json'));
+          const y=p.packages['node_modules/js-yaml'];
+          if(y.version!=='3.15.3'||!y.integrity?.startsWith('sha512-')||JSON.stringify(y.dependencies)!==JSON.stringify({argparse:'^1.0.7',esprima:'^4.0.0'})) throw Error('Patched metadata requires manual review');
+          const ws=fs.readFileSync('pnpm-workspace.yaml','utf8');
+          if(!ws.includes('"js-yaml": "3.15.1"'))throw Error('Unexpected pnpm override');
+          fs.writeFileSync('pnpm-workspace.yaml',ws.replace('"js-yaml": "3.15.1"','"js-yaml": "3.15.3"'));
+          const lock=fs.readFileSync('pnpm-lock.yaml','utf8');
+          const oldIntegrity='sha512-S99WuO3HlhO3XN41EtYUNl9zzXjoJx7QvmipxsJVxtCBT0YHEFy+iOJhjSvrmV12nYhWpZaM8lPHkJm0yUMbag==';
+          if(!lock.includes('js-yaml@3.15.1:\n    resolution: {integrity: '+oldIntegrity+'}')||!lock.includes('js-yaml@3.15.1:\n    dependencies:\n      argparse: 1.0.10\n      esprima: 4.0.1'))throw Error('Unexpected pnpm entry');
+          fs.writeFileSync('pnpm-lock.yaml',lock.replaceAll('js-yaml: 3.15.1','js-yaml: 3.15.3').replaceAll('js-yaml@3.15.1:','js-yaml@3.15.3:').replace('      js-yaml:\n        specifier: 3.15.1\n        version: 3.15.1','      js-yaml:\n        specifier: 3.15.3\n        version: 3.15.3').replace(oldIntegrity,y.integrity));
+          console.log('PNPM_SHA256='+require('node:crypto').createHash('sha256').update(fs.readFileSync('pnpm-lock.yaml')).digest('hex'));
+          NODE
           git diff --stat
+          git diff -- pnpm-workspace.yaml pnpm-lock.yaml
           git diff -- package.json 'apps/*/package.json' 'packages/*/package.json'
           node - <<'NODE'
           const fs = require('node:fs'), crypto = require('node:crypto');
@@ -43,11 +66,16 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm audit --omit=dev --audit-level=high --no-fund
+          npm run supply-chain:validate
           npm run workspace:check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: reviewed-root-lockfile
-          path: package-lock.json
+          path: |
+            package.json
+            package-lock.json
+            pnpm-workspace.yaml
+            pnpm-lock.yaml
           if-no-files-found: error
           retention-days: 7
