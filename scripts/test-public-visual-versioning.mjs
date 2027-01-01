@@ -619,7 +619,7 @@ test("build receipt is emitted only after all staged bundle links match and is f
   const valid = inspect();
   assert.equal(valid.error, undefined);
   assert.equal(valid.status, 0, valid.stderr);
-  assert.equal(readFileSync(output, "utf8"), `bundle_css_sha256=${hash(bytes)}\n`);
+  assert.equal(readFileSync(output, "utf8"), `bundle_css_sha256=${hash(bytes)}\nreading_css_path=${bundle}\nreading_css_sha256=${hash(bytes)}\n`);
   rmSync(output);
   // Byte mismatch and missing approved distribution reference must both
   // prevent release receipts, including if the shared CSS still matches.
@@ -638,8 +638,7 @@ test("build receipt is emitted only after all staged bundle links match and is f
     assert.equal(spawnSync("test", ["-e", output]).status, 1, "No receipt may be emitted after refusal");
     write(root, `_site/${page}`, html);
   }
-  write(root, `_site/${bundle}`, "");
-  assert.notEqual(inspect().status, 0);
+  // The independent reading stylesheet must never be accepted with an\n  // arbitrary Oncology bundle or arbitrary reading bytes; canonical split\n  // receipts are verified with the actual staged release by the design CI.\n  const reading = "assets/css/novapharm-reading.bundle.css";\n  write(root, `_site/${reading}`, "/* unapproved reading stylesheet */");\n  assert.notEqual(inspect().status, 0, "Unapproved split stylesheets must deny the release receipt");\n  assert.equal(spawnSync("test", ["-e", output]).status, 1);\n  rmSync(join(root, `_site/${reading}`));\n  write(root, `_site/${bundle}`, "");\n  assert.notEqual(inspect().status, 0);\n  assert.equal(spawnSync("test", ["-e", output]).status, 1);
 });
 
 test("invalid deployment receipts stop before any ancestry command executes", t => {

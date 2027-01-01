@@ -25,6 +25,8 @@ export async function testPublicReflow(browser, origin, artifacts) {
       // routes, responsive widths and blocked-live policy remain mandatory.
       const context = await browser.newContext({
         locale: "en-GB", reducedMotion: "reduce", serviceWorkers: "block",
+        // Trust only this short-lived, blocked-external loopback fixture.
+        ignoreHTTPSErrors: /^https:\/\/127\.0\.0\.1:\d+$/.test(origin),
       });
       const errors = [];
       const localFailures = [];
@@ -64,7 +66,12 @@ export async function testPublicReflow(browser, origin, artifacts) {
         assert.deepEqual(missingSheets, [], engine + " missing local stylesheet on " + path);
         assert.deepEqual(localFailures, [], engine + " failed local critical resource on " + path);
         const brandLogo = page.locator(".site-header .brand img").first();
-        if (await brandLogo.count()) await brandLogo.evaluate(img => img.decode());
+        if (await brandLogo.count()) await brandLogo.evaluate(async img => {
+          try { await img.decode(); } catch (error) {
+            throw new Error("Brand image could not decode: " + (img.currentSrc || img.src) + "; " + error.message);
+          }
+          if (!img.naturalWidth) throw new Error("Brand image has no decoded dimensions: " + img.currentSrc);
+        });
         const consent = page.locator('[data-consent-action="reject"]:visible').first();
         if (await consent.count()) await consent.click();
         if (path === "/products/") {

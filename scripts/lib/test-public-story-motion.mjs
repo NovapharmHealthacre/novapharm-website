@@ -19,6 +19,7 @@ export async function testPublicStoryMotion(browser, origin, artifacts) {
       ...(capture ? {recordVideo: {dir: artifacts, size: viewport}} : {}),
       reducedMotion: "no-preference",
       serviceWorkers: "block",
+      ignoreHTTPSErrors: /^https:\/\/127\.0\.0\.1:\d+$/.test(origin),
     });
     try {
       const errors = [];
