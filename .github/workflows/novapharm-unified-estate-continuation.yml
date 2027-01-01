@@ -59,6 +59,8 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+      - name: Prepare generated public order tracking and marketplace test fixtures
+        run: npm run build:public-only
       - name: Verify merchant, order and stock safety using synthetic fixtures
         run: node --test scripts/test-unified-customer-commerce.mjs scripts/test-commerce-inventory-availability.mjs scripts/test-commerce-marketplace-core.mjs scripts/test-commerce-order-lifecycle.mjs scripts/test-commerce-payment-lifecycle.mjs scripts/test-commerce-atlas-reservations.mjs scripts/test-commerce-order-lookup.mjs scripts/test-esco-product-master.mjs scripts/test-esco-merchant-release-matrix.mjs scripts/test-wms-commerce-drafts.mjs scripts/test-wms-commerce-persistence.mjs scripts/test-wms-commerce-product-master.mjs scripts/test-wms-network-reconciliation.mjs
       - name: Offline fulfilment preflight
