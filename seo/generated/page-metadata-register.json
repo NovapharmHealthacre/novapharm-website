@@ -4,24 +4,13 @@
     "canonical": "https://novapharmhealthcare.com/",
     "file": "index.html",
     "title": "NovaPharm Healthcare | UK Pharmaceutical Distribution Strategy",
-    "description": "NovaPharm Healthcare is a UK-based pharmaceutical and healthcare company focused on pharmaceutical market access, nutraceuticals, medical devices and healthcare intelligence, and developing regulated wholesale distribution capabilities subject to applicable authorisations.",
+    "description": "NovaPharm Healthcare is a UK-based, compliance-first B2B pharmaceutical company preparing oncology, specialty, PLPI sourcing and quality-led distribution capabilities.",
     "h1": "Medicine. Where it needs to be.",
     "indexable": true,
     "schemaTypes": [
       "ImageObject",
-      "ImageObject",
       "PropertyValue",
       "Country",
-      "Organization",
-      "Organization",
-      "Country",
-      "ContactPoint",
-      "Person",
-      "Person",
-      "Person",
-      "Person",
-      "Person",
-      "Person",
       "Country",
       "AdministrativeArea",
       "WebSite",
@@ -31,18 +20,13 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partner-with-us",
-      "contact-novapharm",
+      "discuss-an-opportunity",
       "explore-partnerships",
+      "contact-novapharm",
+      "open-a-business-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -61,16 +45,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -89,18 +67,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -119,18 +91,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -149,18 +115,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -195,105 +155,11 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "discuss-a-requirement",
       "contact-novapharm",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/distribution/",
-    "canonical": "https://novapharmhealthcare.com/distribution/",
-    "file": "distribution/index.html",
-    "title": "Pharmaceutical Distribution & Wholesale Readiness | NovaPharm",
-    "description": "Explore NovaPharm Healthcare's UK pharmaceutical sourcing, wholesale-readiness, partner qualification and planned distribution pathways for qualified business buyers.",
-    "h1": "Global distribution for modern healthcare.",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "BreadcrumbList",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "distribution-hero-capabilities",
-      "distribution-hero-enquiry",
-      "qualified-commercial-enquiry",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/market-access/",
-    "canonical": "https://novapharmhealthcare.com/market-access/",
-    "file": "market-access/index.html",
-    "title": "Pharmaceutical Market Entry & Access Strategy | NovaPharm",
-    "description": "A practical B2B pharmaceutical market-entry pathway covering product rights, registration strategy, access, qualified partners, pricing and launch readiness.",
-    "h1": "A product can be ready. A market may not be.",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "BreadcrumbList",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "commercial-enquiry",
-      "explore-partnerships",
-      "qualified-commercial-enquiry",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/markets/",
-    "canonical": "https://novapharmhealthcare.com/markets/",
-    "file": "markets/index.html",
-    "title": "International Pharmaceutical Market Development | NovaPharm",
-    "description": "Understand NovaPharm's UK-first commercial development and potential EU, US, Canada and MENA partner-led market-entry pathways, each subject to local permissions.",
-    "h1": "Medicine moves globally. Access is local.",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "BreadcrumbList",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "qualified-commercial-enquiry",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -309,17 +175,11 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "discuss-a-requirement",
       "start-a-qualified-conversation",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -345,15 +205,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -408,24 +262,18 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
     "route": "/oncology/",
     "canonical": "https://novapharmhealthcare.com/oncology/",
     "file": "oncology/index.html",
-    "title": "Oncology | Evidence-led Specialist Medicines | NovaPharm Healthcare",
-    "description": "Explore NovaPharm's evidence-led B2B oncology model across product identity, quality, qualified sourcing, regulatory readiness and accountable decisions.",
-    "h1": "A Hope for Tomorrow.",
+    "title": "Oncology Supply Continuity and Readiness | NovaPharm Healthcare",
+    "description": "Explore NovaPharm&#39;s evidence-led B2B oncology continuity model across formulation, sourcing, quality, temperature governance, regulatory readiness and controlled market access.",
+    "h1": "Continuity is designed before supply begins.",
     "indexable": true,
     "schemaTypes": [
       "WebPage",
@@ -451,39 +299,27 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
     "route": "/products/",
     "canonical": "https://novapharmhealthcare.com/products/",
     "file": "products/index.html",
-    "title": "Products | Nutraxin & Pharmaceutical Portfolio | NovaPharm",
-    "description": "Explore NovaPharm's Nutraxin food supplement collection and separate strategic pharmaceutical portfolio. Consumer browsing and regulated B2B opportunities follow distinct routes.",
-    "h1": "Three collections. Distinct decisions.",
+    "title": "Products | NovaPharm Healthcare",
+    "description": "Review NovaPharm's Nutraxin food supplement catalogue reference and non-commerce strategic pharmaceutical opportunity portfolio.",
+    "h1": "Two portfolios. Two different decisions.",
     "indexable": true,
     "schemaTypes": [
       "WebPage"
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -492,22 +328,16 @@
     "file": "products/nutraxin/index.html",
     "title": "Nutraxin Vitamins & Supplements UK | NovaPharm",
     "description": "Shop Nutraxin vitamins and supplements in the UK. Explore magnesium, vitamin C, vitamin D3, multivitamins, collagen and more at NovaPharm.",
-    "h1": "Meet Nutraxin.",
+    "h1": "A catalogue designed around the product itself.",
     "indexable": true,
     "schemaTypes": [
       "WebPage"
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -523,15 +353,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -550,27 +374,21 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "start-a-partnership-conversation",
       "contact-novapharm",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
     "route": "/technology/",
     "canonical": "https://novapharmhealthcare.com/technology/",
     "file": "technology/index.html",
-    "title": "NovaPharm Intelligence | Medicines, Evidence & Analytics",
-    "description": "Discover NovaPharm Intelligence, the developing platform connecting medicine identity, evidence, pharmaceutical markets, forecasts and governed decisions. Explore NOVA, the Medicines Terminal and Project PANDORA.",
-    "h1": "Medicine is complex. Understanding it shouldn't be.",
+    "title": "Pharmaceutical Technology Platform | NovaPharm Healthcare",
+    "description": "NovaPharm&#39;s API-first platform, portal, SharePoint, audit and integration architecture with clearly labelled live, in-development and planned capabilities.",
+    "h1": "Control first. Automation only where it earns trust.",
     "indexable": true,
     "schemaTypes": [
       "WebPage",
@@ -580,15 +398,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -607,15 +419,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -624,7 +430,7 @@
     "file": "contact/index.html",
     "title": "Contact NovaPharm Healthcare | B2B Pharmaceutical Enquiries",
     "description": "Contact NovaPharm about product opportunities, distribution, pharmacy accounts, CMO/CDMO partnerships, regulatory services, suppliers, media or careers.",
-    "h1": "Let's talk.",
+    "h1": "Start with the reason for the conversation.",
     "indexable": true,
     "schemaTypes": [
       "ContactPage",
@@ -634,22 +440,16 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
     "route": "/account-application/",
     "canonical": "https://novapharmhealthcare.com/account-application/",
     "file": "account-application/index.html",
-    "title": "Register business interest | NovaPharm Healthcare",
+    "title": "Open a Business Account | NovaPharm Healthcare",
     "description": "Review NovaPharm's controlled B2B account pathway from non-confidential interest through qualification, private evidence, approval, identity provisioning and portal access.",
     "h1": "An account is approved through evidence, not created by a public form.",
     "indexable": false,
@@ -658,15 +458,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -685,15 +479,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -712,18 +500,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -742,16 +524,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -770,16 +546,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "corporate-contact-route",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -798,15 +568,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -825,15 +589,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -852,15 +610,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -879,15 +631,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -906,15 +652,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -933,15 +673,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -964,18 +698,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -998,18 +726,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1032,26 +754,20 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
     "route": "/leadership/helly-panchal/",
     "canonical": "https://novapharmhealthcare.com/leadership/helly-panchal/",
     "file": "leadership/helly-panchal/index.html",
-    "title": "Dr Helly Panchal | Chief Financial Officer | NovaPharm Healthcare",
-    "description": "Dr Helly Panchal is Chief Financial Officer at NovaPharm Healthcare. Dr Helly serves as Chief Financial Officer and a statutory director of NovaPharm Healthcare.",
+    "title": "Dr Helly Panchal | Chief Medical Director | NovaPharm Healthcare",
+    "description": "Dr Helly Panchal is Chief Medical Director at NovaPharm Healthcare. Dr Helly supports NovaPharm&#39;s technical and formulation strategy, with a focus on product assessment, scientific review and supply-chain innovation.",
     "h1": "Dr Helly Panchal",
     "indexable": true,
     "schemaTypes": [
@@ -1064,18 +780,12 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1088,28 +798,20 @@
     "indexable": true,
     "schemaTypes": [
       "ProfilePage",
-      "ImageObject",
       "BreadcrumbList",
       "ListItem",
       "ListItem",
       "ListItem",
-      "Person",
-      "ImageObject"
+      "Person"
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "discuss-a-partnership",
-      "apply-for-a-business-account",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1130,15 +832,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1159,16 +856,11 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "partner-with-novapharm",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1189,15 +881,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1218,16 +905,11 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "discuss-an-oncology-opportunity",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1248,15 +930,10 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1277,32 +954,11 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
+      "open-an-account",
       "partnership-ecosystem",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/account/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/account/",
-    "file": "products/nutraxin/account/index.html",
-    "title": "Your account | NovaBeauty | NovaPharm Healthcare",
-    "description": "Secure NovaBeauty customer sign-in and order history, within NovaPharm Healthcare's Products experience.",
-    "h1": "Welcome back.",
-    "indexable": false,
-    "schemaTypes": [
-      "WebPage",
-      "ImageObject"
-    ],
-    "intendedCta": [
-      "business-account"
+      "open-an-account"
     ]
   },
   {
@@ -1323,67 +979,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/bag/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/bag/",
-    "file": "products/nutraxin/bag/index.html",
-    "title": "Your Bag | NovaBeauty | NovaPharm Healthcare",
-    "description": "Review products, quantities, tax and delivery before checkout.",
-    "h1": "Your Bag.",
-    "indexable": false,
-    "schemaTypes": [
-      "WebPage"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/collagen/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/collagen/",
-    "file": "products/nutraxin/collagen/index.html",
-    "title": "Collagen supplements UK | NovaPharm",
-    "description": "Compare Nutraxin collagen tablets, collagen sachets and multi-type Collagen Complex in the UK. Explore pack sizes, catalogue ingredients and product information.",
-    "h1": "Collagen supplements",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "ItemList",
-      "ListItem",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1404,15 +1002,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1433,15 +1025,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1462,39 +1048,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/gift-cards/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/gift-cards/",
-    "file": "products/nutraxin/gift-cards/index.html",
-    "title": "Digital Gift Cards | NovaPharm Healthcare",
-    "description": "Preview the planned NovaPharm digital gift card. Purchasing and redemption are not available yet.",
-    "h1": "Give the gift of choice.",
-    "indexable": false,
-    "schemaTypes": [
-      "WebPage"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1515,42 +1071,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/magnesium/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/magnesium/",
-    "file": "products/nutraxin/magnesium/index.html",
-    "title": "Magnesium supplements UK | NovaPharm",
-    "description": "Explore Nutraxin magnesium supplements in the UK, including a four-form magnesium complex with vitamin B6 and Magnesium Daily with vitamins D3, K2 and B6.",
-    "h1": "Magnesium supplements",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "ItemList",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1571,15 +1094,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1600,15 +1117,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1629,15 +1140,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1658,67 +1163,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/multivitamins/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/multivitamins/",
-    "file": "products/nutraxin/multivitamins/index.html",
-    "title": "Multivitamins and minerals UK | NovaPharm",
-    "description": "Explore Nutraxin adult multivitamin and mineral tablets, including women's, men's and Multivitamin Mineral Energy formats. Compare the 60-tablet packs.",
-    "h1": "Multivitamins and minerals",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "ItemList",
-      "ListItem",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/order-request/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/order-request/",
-    "file": "products/nutraxin/order-request/index.html",
-    "title": "Nutraxin Business Order Request | NovaPharm Healthcare",
-    "description": "Prepare a product and quantity request for a non-binding NovaPharm Nutraxin business quotation. No prices, stock or orders are guaranteed.",
-    "h1": "Prepare your order request.",
-    "indexable": false,
-    "schemaTypes": [
-      "WebPage"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1739,44 +1186,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/vitamin-c/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c/",
-    "file": "products/nutraxin/vitamin-c/index.html",
-    "title": "Vitamin C tablets and supplements UK | NovaPharm",
-    "description": "Explore vitamin C tablets, chewables and effervescent supplements from Nutraxin in the UK. Compare pack formats and vitamin C, D and zinc combinations.",
-    "h1": "Vitamin C tablets and supplements",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "ItemList",
-      "ListItem",
-      "ListItem",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1797,15 +1209,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1826,44 +1232,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/products/nutraxin/vitamin-d/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d/",
-    "file": "products/nutraxin/vitamin-d/index.html",
-    "title": "Vitamin D and D3 + K2 supplements UK | NovaPharm",
-    "description": "Browse Nutraxin vitamin D3 and D3 plus K2 supplements in the UK. Compare 120-tablet packs and 30 ml oral spray formats, ingredients and pack details.",
-    "h1": "Vitamin D and D3 + K2 supplements",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "ItemList",
-      "ListItem",
-      "ListItem",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1884,15 +1255,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1913,15 +1278,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1942,15 +1301,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -1971,15 +1324,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -2000,15 +1347,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -2029,15 +1370,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
   },
   {
@@ -2058,83 +1393,9 @@
     ],
     "intendedCta": [
       "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
       "partners",
       "contact",
-      "apply-for-a-business-account"
+      "open-a-business-account"
     ]
-  },
-  {
-    "route": "/products/esco/",
-    "canonical": "https://novapharmhealthcare.com/products/esco/",
-    "file": "products/esco/index.html",
-    "title": "ESCO Anand | Hospital, Surgical and Laboratory Products | NovaPharm",
-    "description": "Browse the ESCO Anand 2026 range: 373 hospital, surgical and laboratory catalogue entries. Submit equipment order requests for the full collection, with card payment for approved products.",
-    "h1": "Better tools. Better care.",
-    "indexable": true,
-    "schemaTypes": [
-      "CollectionPage",
-      "ItemList"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "support",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/our-story/",
-    "canonical": "https://novapharmhealthcare.com/our-story/",
-    "file": "our-story/index.html",
-    "title": "Our Story | NovaPharm Healthcare",
-    "description": "Discover NovaPharm’s beginnings, purpose, approach to healthcare, and the perspectives behind our organisation.",
-    "h1": "Medicine. Where it needs to be.",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage",
-      "BreadcrumbList",
-      "ListItem",
-      "ListItem"
-    ],
-    "intendedCta": [
-      "contact",
-      "partnerships",
-      "contact",
-      "manufacturer-partnerships",
-      "customer-care",
-      "business-account",
-      "contact-the-team",
-      "partners",
-      "start-a-conversation",
-      "partners",
-      "contact",
-      "apply-for-a-business-account"
-    ]
-  },
-  {
-    "route": "/pharmacy-partners/",
-    "canonical": "https://novapharmhealthcare.com/pharmacy-partners/",
-    "file": "pharmacy-partners/index.html",
-    "title": "UK Pharmacy Partners | NovaPharm Healthcare",
-    "description": "Discuss pharmacy sourcing requirements and current available collections with NovaPharm.",
-    "h1": "Work with NovaPharm.",
-    "indexable": true,
-    "schemaTypes": [
-      "WebPage"
-    ],
-    "intendedCta": []
   }
 ]

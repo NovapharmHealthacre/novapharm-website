@@ -11,7 +11,7 @@
           "Corporation"
         ],
         "name": "NovaPharm Healthcare",
-        "mainEntity": "https://novapharmhealthcare.com/#webpage",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -85,7 +85,7 @@
           "WebPage"
         ],
         "name": "Company | NovaPharm Healthcare Ltd",
-        "mainEntity": "https://novapharmhealthcare.com/#organization",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -263,87 +263,6 @@
     ]
   },
   {
-    "route": "/distribution/",
-    "canonical": "https://novapharmhealthcare.com/distribution/",
-    "file": "distribution/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/distribution/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Pharmaceutical Distribution & Wholesale Readiness | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/market-access/",
-    "canonical": "https://novapharmhealthcare.com/market-access/",
-    "file": "market-access/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/market-access/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Pharmaceutical Market Entry & Access Strategy | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/markets/",
-    "canonical": "https://novapharmhealthcare.com/markets/",
-    "file": "markets/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/markets/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "International Pharmaceutical Market Development | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
     "route": "/capabilities/",
     "canonical": "https://novapharmhealthcare.com/capabilities/",
     "file": "capabilities/index.html",
@@ -454,7 +373,7 @@
         "types": [
           "WebPage"
         ],
-        "name": "Oncology | Evidence-led Specialist Medicines | NovaPharm Healthcare",
+        "name": "Oncology Supply Continuity and Readiness | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -501,7 +420,7 @@
         "types": [
           "WebPage"
         ],
-        "name": "Products | Nutraxin & Pharmaceutical Portfolio | NovaPharm",
+        "name": "Products | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -579,7 +498,7 @@
         "types": [
           "WebPage"
         ],
-        "name": "NovaPharm Intelligence | Medicines, Evidence & Analytics",
+        "name": "Pharmaceutical Technology Platform | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -660,7 +579,7 @@
         "types": [
           "WebPage"
         ],
-        "name": "Register business interest | NovaPharm Healthcare",
+        "name": "Open a Business Account | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -948,7 +867,7 @@
           "ProfilePage"
         ],
         "name": "Vishal Om Prakash Chakravarty",
-        "mainEntity": "https://vishal.novapharmhealthcare.com/#person",
+        "mainEntity": "https://novapharmhealthcare.com/leadership/vishal-chakravarty/#person",
         "publisher": null,
         "author": null
       },
@@ -963,12 +882,12 @@
         "author": null
       },
       {
-        "id": "https://vishal.novapharmhealthcare.com/#person",
+        "id": "https://novapharmhealthcare.com/leadership/vishal-chakravarty/#person",
         "types": [
           "Person"
         ],
         "name": "Vishal Chakravarty",
-        "mainEntity": "https://vishal.novapharmhealthcare.com/about/#profile",
+        "mainEntity": "https://novapharmhealthcare.com/leadership/vishal-chakravarty/#webpage",
         "publisher": null,
         "author": null
       }
@@ -1351,23 +1270,6 @@
     ]
   },
   {
-    "route": "/products/nutraxin/account/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/account/",
-    "file": "products/nutraxin/account/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/account/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Your account | NovaBeauty",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
     "route": "/products/nutraxin/artoflex-90-tablets/",
     "canonical": "https://novapharmhealthcare.com/products/nutraxin/artoflex-90-tablets/",
     "file": "products/nutraxin/artoflex-90-tablets/index.html",
@@ -1378,7 +1280,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Artoflex 90 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/artoflex-90-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1388,60 +1290,6 @@
           "Product"
         ],
         "name": "Nutraxin Artoflex",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/bag/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/bag/",
-    "file": "products/nutraxin/bag/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/bag/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Your Bag | NovaBeauty | NovaPharm Healthcare",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/collagen/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/collagen/",
-    "file": "products/nutraxin/collagen/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/collagen/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Collagen supplements UK | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/collagen/#items",
-        "types": [
-          "ItemList"
-        ],
-        "name": "Collagen supplements",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1459,7 +1307,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Collagen Complex 90 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/collagen-complex-90-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1469,16 +1317,6 @@
           "Product"
         ],
         "name": "Nutraxin Collagen Complex",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1496,7 +1334,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Gold Quality Collagen 30 sachets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/collagen-gold-30-sachets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1506,16 +1344,6 @@
           "Product"
         ],
         "name": "Nutraxin Gold Quality Collagen Sachets",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1533,7 +1361,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Gold Quality Collagen 30 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/collagen-gold-30-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1543,33 +1371,6 @@
           "Product"
         ],
         "name": "Nutraxin Gold Quality Collagen",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/gift-cards/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/gift-cards/",
-    "file": "products/nutraxin/gift-cards/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/gift-cards/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Digital Gift Cards | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1587,7 +1388,7 @@
           "WebPage"
         ],
         "name": "Nutraxin L-Carnitine 700 mg 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/l-carnitine-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1597,43 +1398,6 @@
           "Product"
         ],
         "name": "Nutraxin L-Carnitine 700 mg",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/magnesium/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/magnesium/",
-    "file": "products/nutraxin/magnesium/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/magnesium/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Magnesium supplements UK | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/magnesium/#items",
-        "types": [
-          "ItemList"
-        ],
-        "name": "Magnesium supplements",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1651,7 +1415,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Magnesium Complex + B6 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/magnesium-complex-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1661,16 +1425,6 @@
           "Product"
         ],
         "name": "Nutraxin Magnesium Complex + Vitamin B6",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1688,7 +1442,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Magnesium Daily 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/magnesium-daily-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1698,16 +1452,6 @@
           "Product"
         ],
         "name": "Nutraxin Magnesium Daily",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1725,7 +1469,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Men's Multivitamin Complex 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/mens-multivitamin-complex-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1735,16 +1479,6 @@
           "Product"
         ],
         "name": "Nutraxin Men's Multivitamin Complex",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1762,7 +1496,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Multivitamin Mineral Energy 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/multivitamin-mineral-energy-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1772,60 +1506,6 @@
           "Product"
         ],
         "name": "Nutraxin Multivitamin Mineral Energy",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/multivitamins/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/multivitamins/",
-    "file": "products/nutraxin/multivitamins/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/multivitamins/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Multivitamins and minerals UK | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/multivitamins/#items",
-        "types": [
-          "ItemList"
-        ],
-        "name": "Multivitamins and minerals",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/order-request/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/order-request/",
-    "file": "products/nutraxin/order-request/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/order-request/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Nutraxin Business Order Request | NovaPharm Healthcare",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1843,7 +1523,7 @@
           "WebPage"
         ],
         "name": "Nutraxin B12 Methylcobalamin 60 sublingual | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-b12-60-sublingual-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1853,43 +1533,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin B12 Methylcobalamin",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/vitamin-c/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c/",
-    "file": "products/nutraxin/vitamin-c/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Vitamin C tablets and supplements UK | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c/#items",
-        "types": [
-          "ItemList"
-        ],
-        "name": "Vitamin C tablets and supplements",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1907,7 +1550,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin C 1000 mg 30 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c-1000mg-30-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1917,16 +1560,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin C 1000 mg",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -1944,7 +1577,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin C 500 mg 30 chewable tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c-500mg-chewable-30-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -1954,43 +1587,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin C 500 mg Chewable",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/products/nutraxin/vitamin-d/",
-    "canonical": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d/",
-    "file": "products/nutraxin/vitamin-d/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Vitamin D and D3 + K2 supplements UK | NovaPharm",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d/#items",
-        "types": [
-          "ItemList"
-        ],
-        "name": "Vitamin D and D3 + K2 supplements",
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2008,7 +1604,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin D3 120 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-120-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2018,16 +1614,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin D3",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2045,7 +1631,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin D3 + K2 120 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-k2-120-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2055,16 +1641,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin D3 + K2",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2082,7 +1658,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin D3 + K2 Spray 30 ml | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-k2-spray-30ml/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2092,16 +1668,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin D3 + K2 Spray",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2119,7 +1685,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin D3 Spray 30 ml | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d3-spray-30ml/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2129,16 +1695,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin D3 Spray",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2156,7 +1712,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin MAX C+D+Zinc 15 effervescent | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-max-15-effervescent-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2166,16 +1722,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin MAX C + D + Zinc Effervescent",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2193,7 +1739,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Vitamin MAX C+D+Zinc 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/vitamin-max-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2203,16 +1749,6 @@
           "Product"
         ],
         "name": "Nutraxin Vitamin MAX C + D + Zinc",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
         "mainEntity": null,
         "publisher": null,
         "author": null
@@ -2230,7 +1766,7 @@
           "WebPage"
         ],
         "name": "Nutraxin Women's Multivitamin Complex 60 tablets | NovaPharm",
-        "mainEntity": "https://novapharmhealthcare.com/products/nutraxin/womens-multivitamin-complex-60-tablets/#product",
+        "mainEntity": null,
         "publisher": null,
         "author": null
       },
@@ -2240,43 +1776,6 @@
           "Product"
         ],
         "name": "Nutraxin Women's Multivitamin Complex",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": null,
-        "types": [
-          "BreadcrumbList"
-        ],
-        "name": null,
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      }
-    ]
-  },
-  {
-    "route": "/pharmacy-partners/",
-    "canonical": "https://novapharmhealthcare.com/pharmacy-partners/",
-    "file": "pharmacy-partners/index.html",
-    "entities": [
-      {
-        "id": "https://novapharmhealthcare.com/pharmacy-partners/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Work with NovaPharm.",
-        "mainEntity": null,
-        "publisher": null,
-        "author": null
-      },
-      {
-        "id": "https://novapharmhealthcare.com/pharmacy-partners/#webpage",
-        "types": [
-          "WebPage"
-        ],
-        "name": "Work with NovaPharm.",
         "mainEntity": null,
         "publisher": null,
         "author": null
