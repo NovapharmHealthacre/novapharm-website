@@ -22,7 +22,7 @@ const routes = [
   { path: "/products/", name: "products-overview", required: "Beautifully considered. Essentially yours." },
   { path: "/products/nutraxin/", name: "nutraxin-collection", required: "Nutraxin" },
   { path: "/products/nutraxin/vitamin-d3-120-tablets/", name: "nutraxin-detail", required: "Nutraxin Vitamin D3" },
-  { path: "/products/health-and-wellbeing/5021265223305/", name: "novabeauty-perfectil-detail", required: "Perfectil Original" },
+  { path: "/products/shop/product/?handle=cerave-moisturising-cream-dry-to-very-dry-skin", name: "novabeauty-shop-product", required: "Shop opening soon" },
   { path: "/products/nutraxin/bag/", name: "nutraxin-bag", required: "Your Bag." },
   { path: "/products/esco/", name: "esco-collection", required: "ESCO" },
   { path: "/products/marketplace/", name: "marketplace", required: "Everything, together." },
@@ -620,7 +620,7 @@ for (const [engineName, browserType] of engines) {
               assert.equal(await page.locator(".nb-wordmark svg[aria-label='Nova Beauty and Healthcare']").count(),1,label+": approved NovaBeauty logo missing");
               assert.ok(await page.locator(".nb-wordmark").isVisible(),label+": NovaBeauty logo must be visible");
               assert.equal(await page.locator('[data-mega-trigger="products"]').innerText(),"NovaBeauty",label+": global NovaBeauty navigation missing");
-              for (const routeHref of ["/products/esco/","/products/strategic-portfolio/","/products/health-and-wellbeing/","/products/marketplace/","/products/track/"]) {
+              for (const routeHref of ["/products/esco/","/products/strategic-portfolio/","/products/shop/","/products/marketplace/","/products/track/"]) {
                 assert.ok(await page.locator(`main a[href="${routeHref}"]`).count() >= 1,label+": destination missing: "+routeHref);
               }
               assert.equal(await page.locator(".nps-hero-art img").count(),1,label+": retained hero photograph missing");
@@ -705,15 +705,12 @@ for (const [engineName, browserType] of engines) {
               assert.ok(await page.locator("footer a[href='/our-story/']").count());
             }
             await assertLayout(page, `${engineName} ${viewport.name} ${route.path}`);
-            if (route.name === "novabeauty-perfectil-detail") {
-              const detailLabel = engineName+" "+viewport.name+" Perfectil";
-              assert.equal(await page.locator('main[data-novabeauty-product-detail="approved"] .nbp-masthead').count(),1,detailLabel+": single NovaBeauty masthead");
-              assert.equal(await page.locator('.nx-store-topbar:visible,.npr-sticky:visible').count(),0,detailLabel+": duplicated navigation or purchase panel");
-              assert.equal(await page.locator('.npr-detail-hero [data-npr-retail-sku="NP-CP-5021265223305"]').count(),1,detailLabel+": original primary commerce host");
-              assert.ok(await page.locator('.nbp-information-grid .nbp-safety-copy').isVisible(),detailLabel+": product warnings must remain visible");
-              assert.ok(await page.locator('.nbp-multibrand-related .npr-card').count()>0,detailLabel+": related product fallback missing");
-              const columns=await page.locator('.npr-detail-hero').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-              assert.equal(columns,viewport.width<=900?1:2,detailLabel+": responsive hero columns");
+            if (route.name === "novabeauty-shop-product") {
+              const detailLabel = engineName+" "+viewport.name+" NovaBeauty shop product";
+              assert.ok(await page.locator("[data-nb-shop-root]").count()===1,detailLabel+": shop product root missing");
+              const detailText = await page.locator("body").innerText();
+              assert.ok(detailText.includes("Shop opening soon"),detailLabel+": opening soon state missing");
+              assert.equal(/compare at|was £/i.test(detailText),false,detailLabel+": compare-at price shown");
             }
             await assertFooterHeadings(page, `${engineName} ${viewport.name} ${route.path}`);
             if (route.name === "home" && viewport.name !== "tablet-768") {

@@ -479,7 +479,7 @@ function nutraxinBagMain() {
       <div class="nx-checkout-identity-meta"><strong data-nb-guest hidden>Guest checkout available</strong><span><a href="/products/nutraxin/account/">Sign in or create a customer account</a>. Account access activates only after verified email and production security checks.</span></div>
     </div>
     <div class="nx-bag-grid">
-      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/health-and-wellbeing/" class="nx-shop-link">Continue shopping</a></section>
+      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/" class="nx-shop-link">Continue shopping</a></section>
       <aside class="nx-bag-summary" aria-label="Order summary"><h2>Bag summary</h2><dl>
         <div><dt>Products</dt><dd data-nx-bag-subtotal>Pending</dd></div>
         <div><dt>Delivery</dt><dd data-nx-bag-delivery>Calculated in Bag</dd></div>
