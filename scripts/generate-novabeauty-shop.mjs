@@ -19,7 +19,7 @@ const pages = [
     description: "Browse NovaBeauty collections and products, with UK prices in pounds sterling including VAT, and checkout through Shopify.",
     robots: "index, follow",
     heading: "Shop NovaBeauty",
-    lead: "Nutraceuticals, skincare, haircare, personal care and Korean beauty."
+    lead: "A considered range of nutraceuticals, skincare, haircare and personal care."
   },
   {
     route: "/products/shop/collection/",
@@ -135,6 +135,10 @@ ${header}
       <h2 id="nbshop-empty-title">Shop opening soon</h2>
       <p>The NovaBeauty shop is being connected to Shopify. Products will appear here once the storefront is published.</p>
     </section>
+  </div>
+  <div class="nbshop-wrap nbshop-sticky-bag" data-nb-sticky-bag>
+    <p>Your bag stays with you while you browse.</p>
+    <a class="nbshop-button" href="/products/shop/bag/">View bag <span data-nb-shop-bag-count></span></a>
   </div>
 </main>
 ${footer}

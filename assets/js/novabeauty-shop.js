@@ -17,6 +17,7 @@ import {
 
 const config = readShopConfig();
 const page = document.body?.dataset?.nbShopPage || "";
+const previewRequested = new URLSearchParams(window.location.search).get("preview") === "catalogue";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -76,12 +77,14 @@ function productCard(product) {
   const media = image?.url
     ? `<img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.altText || product.title)}" width="${Number(image.width) || 800}" height="${Number(image.height) || 800}" loading="lazy" decoding="async">`
     : `<span class="nbshop-image-fallback" aria-hidden="true"></span>`;
+  const size = product.size ? `<p class="nbshop-card-size">${escapeHtml(product.size)}</p>` : "";
   return `
     <article class="nbshop-card">
-      <a href="${productHref(product.handle)}">
+      <a href="${productHref(product.handle)}${previewRequested ? "&preview=catalogue" : ""}">
         <div class="nbshop-card-media">${media}</div>
         <p class="nbshop-card-vendor">${escapeHtml(product.vendor || "NovaBeauty")}</p>
         <h3>${escapeHtml(product.title)}</h3>
+        ${size}
         <p class="nbshop-price">${escapeHtml(price)} <span>including VAT</span></p>
       </a>
     </article>
@@ -95,8 +98,34 @@ function renderCollections(collections) {
     .filter((collection) => collection.handle && collection.handle !== "frontpage")
     .map((collection) => {
       const title = collection.title || known.get(collection.handle)?.title || collection.handle;
-      return `<a class="nbshop-collection" href="${collectionHref(collection.handle)}"><span>${escapeHtml(title)}</span></a>`;
+      const href = `${collectionHref(collection.handle)}${previewRequested ? "&preview=catalogue" : ""}`;
+      return `<a class="nbshop-collection" href="${href}"><span>${escapeHtml(title)}</span></a>`;
     }).join("");
+}
+
+async function loadPreviewCatalogue() {
+  const response = await fetch("/assets/data/novabeauty-shop-preview.json", { credentials: "same-origin" });
+  if (!response.ok) throw new Error("Preview catalogue unavailable");
+  return response.json();
+}
+
+function previewAsStorefrontProduct(item) {
+  return {
+    handle: item.handle,
+    title: item.title,
+    vendor: item.vendor,
+    size: item.size,
+    benefits: item.benefits || [],
+    howToUse: item.howToUse || "",
+    descriptionHtml: item.descriptionHtml,
+    featuredImage: item.featuredImage,
+    images: { nodes: item.images || [] },
+    priceRange: { minVariantPrice: { amount: item.price, currencyCode: item.currencyCode || "GBP" } },
+    options: item.options || [],
+    variants: { nodes: item.variants || [] },
+    availableForSale: false,
+    preview: true
+  };
 }
 
 async function refreshBagCount() {
@@ -115,6 +144,22 @@ async function refreshBagCount() {
 async function renderHome() {
   const root = document.querySelector("[data-nb-shop-root]");
   if (!root) return;
+  if (!isStorefrontConfigured(config) && previewRequested) {
+    const preview = await loadPreviewCatalogue();
+    const products = preview.products.map(previewAsStorefrontProduct);
+    root.innerHTML = `
+      <section class="nbshop-section" aria-labelledby="nbshop-collections-title">
+        <h2 id="nbshop-collections-title">Collections</h2>
+        <div class="nbshop-collection-grid">${renderCollections(preview.collections)}</div>
+      </section>
+      <section class="nbshop-section" aria-labelledby="nbshop-products-title">
+        <h2 id="nbshop-products-title">All products</h2>
+        <div class="nbshop-product-grid">${products.map(productCard).join("")}</div>
+      </section>
+    `;
+    setStatus(`${products.length} products shown from the Shopify catalogue preview`);
+    return;
+  }
   if (!isStorefrontConfigured(config)) {
     root.innerHTML = openingSoonMarkup("The NovaBeauty shop is being connected to Shopify. Products will appear here once the storefront is published.");
     setStatus("Shop opening soon");
@@ -156,6 +201,20 @@ async function renderCollection() {
     root.innerHTML = openingSoonMarkup("Choose a collection from the NovaBeauty shop.");
     return;
   }
+  if (!isStorefrontConfigured(config) && previewRequested) {
+    const preview = await loadPreviewCatalogue();
+    const collection = preview.collections.find((item) => item.handle === handle);
+    const products = preview.products.filter((item) => item.collection === handle).map(previewAsStorefrontProduct);
+    if (!collection || !products.length) {
+      root.innerHTML = openingSoonMarkup("This collection is not available on the storefront yet.");
+      return;
+    }
+    if (titleNode) titleNode.textContent = collection.title;
+    document.title = `${collection.title} | NovaBeauty shop | NovaPharm Healthcare`;
+    root.innerHTML = `<div class="nbshop-product-grid">${products.map(productCard).join("")}</div>`;
+    setStatus(`${products.length} products in ${collection.title}`);
+    return;
+  }
   if (!isStorefrontConfigured(config)) {
     root.innerHTML = openingSoonMarkup("This collection will open once the Shopify storefront is connected and products are published.");
     setStatus("Shop opening soon");
@@ -190,23 +249,48 @@ function selectedVariant(product, form) {
   return variants.find((variant) => chosen.every(([name, value]) => variant.selectedOptions?.some((option) => option.name === name && option.value === value))) || variants[0] || null;
 }
 
+function bindGallery(root, images, title) {
+  const stage = root.querySelector("[data-nb-gallery-stage]");
+  root.querySelectorAll("[data-nb-gallery-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const image = images[Number(button.dataset.nbGalleryIndex)];
+      if (!image || !stage) return;
+      stage.innerHTML = `<img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.altText || title)}" width="${Number(image.width) || 800}" height="${Number(image.height) || 800}" decoding="async">`;
+      root.querySelectorAll("[data-nb-gallery-index]").forEach((item) => item.setAttribute("aria-current", item === button ? "true" : "false"));
+    });
+  });
+}
+
 async function renderProduct() {
   const root = document.querySelector("[data-nb-shop-root]");
   const handle = readQueryHandle();
   if (!root) return;
-  if (!handle || !isStorefrontConfigured(config)) {
+  if (!handle) {
+    root.innerHTML = openingSoonMarkup("Product details will appear here once the Shopify storefront is connected and products are published.");
+    setStatus("Shop opening soon");
+    return;
+  }
+  if (!isStorefrontConfigured(config) && !previewRequested) {
     root.innerHTML = openingSoonMarkup("Product details will appear here once the Shopify storefront is connected and products are published.");
     setStatus("Shop opening soon");
     return;
   }
   try {
-    const product = await fetchProduct(handle, config);
+    let product = null;
+    if (!isStorefrontConfigured(config) && previewRequested) {
+      const preview = await loadPreviewCatalogue();
+      const item = preview.products.find((entry) => entry.handle === handle);
+      product = item ? previewAsStorefrontProduct(item) : null;
+    } else {
+      product = await fetchProduct(handle, config);
+    }
     if (!product) {
       root.innerHTML = openingSoonMarkup("This product is not available on the storefront yet.");
       return;
     }
     const titleNode = document.querySelector("[data-nb-shop-title]");
     if (titleNode) titleNode.textContent = product.title;
+    document.querySelector(".nbshop-hero")?.remove();
     document.title = `${product.title} | NovaBeauty shop | NovaPharm Healthcare`;
     const images = product.images?.nodes?.length ? product.images.nodes : (product.featuredImage ? [product.featuredImage] : []);
     const variant = product.variants?.nodes?.[0];
@@ -220,26 +304,40 @@ async function renderProduct() {
           </select>
         </label>
       `).join("");
+    const benefits = (product.benefits || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const canBuy = Boolean(product.availableForSale) && !product.preview;
     root.innerHTML = `
       <article class="nbshop-detail">
         <div class="nbshop-detail-media">
-          ${images.map((image) => `<img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.altText || product.title)}" width="${Number(image.width) || 800}" height="${Number(image.height) || 800}" decoding="async">`).join("")}
+          <div class="nbshop-gallery-stage" data-nb-gallery-stage>
+            ${images[0] ? `<img src="${escapeHtml(images[0].url)}" alt="${escapeHtml(images[0].altText || product.title)}" width="${Number(images[0].width) || 800}" height="${Number(images[0].height) || 800}" decoding="async">` : `<span class="nbshop-image-fallback" aria-hidden="true"></span>`}
+          </div>
+          ${images.length > 1 ? `<div class="nbshop-thumbs" role="list">${images.map((image, index) => `<button class="nbshop-thumb" type="button" data-nb-gallery-index="${index}" aria-current="${index === 0 ? "true" : "false"}" aria-label="Show image ${index + 1} of ${escapeHtml(product.title)}"><img src="${escapeHtml(image.url)}" alt="" width="72" height="72"></button>`).join("")}</div>` : ""}
         </div>
         <div class="nbshop-detail-copy">
           <p class="nbshop-kicker">${escapeHtml(product.vendor || "NovaBeauty")}</p>
+          <h1>${escapeHtml(product.title)}</h1>
+          ${product.size ? `<p class="nbshop-size">Size: ${escapeHtml(product.size)}</p>` : ""}
           <p class="nbshop-price" data-nb-product-price>${escapeHtml(price)} <span>including VAT</span></p>
           <form class="nbshop-buy" data-nb-buy-form>
             ${optionControls}
             <label class="nbshop-option">Quantity
               <input type="number" name="quantity" min="1" max="10" value="1" inputmode="numeric">
             </label>
-            <button class="nbshop-button" type="submit" ${product.availableForSale ? "" : "disabled"}>${product.availableForSale ? "Add to bag" : "Currently unavailable"}</button>
-            <p class="nbshop-form-status" data-nb-buy-status role="status" aria-live="polite"></p>
+            <button class="nbshop-button" type="submit" ${canBuy ? "" : "disabled"}>${canBuy ? "Add to bag" : "Checkout opens with the shop"}</button>
+            <p class="nbshop-form-status" data-nb-buy-status role="status" aria-live="polite">${product.preview ? "This preview uses the Shopify catalogue. Bag and checkout stay closed until the storefront is connected." : ""}</p>
           </form>
+          ${benefits ? `<section class="nbshop-facts" aria-labelledby="nbshop-benefits-title"><h2 id="nbshop-benefits-title">Key benefits</h2><ul>${benefits}</ul></section>` : ""}
+          ${product.howToUse ? `<section class="nbshop-facts" aria-labelledby="nbshop-howto-title"><h2 id="nbshop-howto-title">How to use</h2><p>${escapeHtml(product.howToUse)}</p></section>` : ""}
           <div class="nbshop-description">${product.descriptionHtml ? sanitizeHtml(product.descriptionHtml) : `<p>${escapeHtml(product.description || "")}</p>`}</div>
+          <section class="nbshop-delivery" aria-labelledby="nbshop-delivery-title">
+            <h2 id="nbshop-delivery-title">Delivery and returns</h2>
+            <p>UK prices include VAT. Delivery options and the final total are shown at Shopify checkout. <a href="/legal/returns/">Read delivery and returns</a>.</p>
+          </section>
         </div>
       </article>
     `;
+    bindGallery(root, images, product.title);
     const form = root.querySelector("[data-nb-buy-form]");
     const priceNode = root.querySelector("[data-nb-product-price]");
     const syncVariant = () => {
@@ -249,13 +347,14 @@ async function renderProduct() {
       }
       const button = form?.querySelector("button[type=submit]");
       if (button) {
-        button.disabled = !current?.availableForSale;
-        button.textContent = current?.availableForSale ? "Add to bag" : "Currently unavailable";
+        button.disabled = !canBuy || !current?.availableForSale;
+        button.textContent = canBuy && current?.availableForSale ? "Add to bag" : "Checkout opens with the shop";
       }
     };
     form?.addEventListener("change", syncVariant);
     form?.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!canBuy) return;
       const current = selectedVariant(product, form);
       const quantity = Math.max(1, Math.min(10, Number(form.quantity.value) || 1));
       const status = form.querySelector("[data-nb-buy-status]");

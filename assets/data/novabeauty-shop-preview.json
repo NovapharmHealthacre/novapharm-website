@@ -1,0 +1,1400 @@
+{
+  "schema": "novapharm-novabeauty-shop-preview-v1",
+  "source": "Shopify Admin catalogue for cpzy-tjrp4a-7i.myshopify.com, read for design preview while products remain draft",
+  "currency": "GBP",
+  "collections": [
+    {
+      "title": "Nutraceuticals & Supplements",
+      "handle": "nutraceuticals-supplements"
+    },
+    {
+      "title": "Dermatological Skincare",
+      "handle": "dermatological-skincare"
+    },
+    {
+      "title": "Haircare",
+      "handle": "haircare"
+    },
+    {
+      "title": "Personal Care",
+      "handle": "personal-care"
+    }
+  ],
+  "products": [
+    {
+      "handle": "optimum-nutrition-micronised-creatine-monohydrate-634g",
+      "title": "Optimum Nutrition Micronised Creatine Monohydrate, 634g",
+      "vendor": "Optimum Nutrition",
+      "collection": "nutraceuticals-supplements",
+      "size": "634g",
+      "price": "37.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Optimum Nutrition Micronised Creatine Monohydrate is an unflavoured creatine powder in a 634g tub, which gives around 186 servings. The creatine is micronised, meaning the particles are reduced in size so the powder mixes more easily and stays suspended in liquid for longer.</p><p>Each serving provides 3.4g of creatine monohydrate, which supplies 3g of creatine. Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine.</p><p><strong>How to use:</strong> Add one serving to about 240ml of cold water, or to juice or a protein shake, and mix until dissolved. Take one serving per day. This product is not suitable for children under 18.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Optimum Nutrition Micronised Creatine Monohydrate is an unflavoured creatine powder in a 634g tub, which gives around 186 servings. The creatine is micronised, meaning the particles are reduced in size so the powder mixes more easily and stays suspended in liquid for longer.",
+        "Each serving provides 3.4g of creatine monohydrate, which supplies 3g of creatine. Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine."
+      ],
+      "howToUse": "Add one serving to about 240ml of cold water, or to juice or a protein shake, and mix until dissolved. Take one serving per day. This product is not suitable for children under 18.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/optimum-nutrition-micronised-creatine-monohydrate-634g.png?v=1798890752",
+        "altText": "Optimum Nutrition Micronised Creatine Monohydrate 634g",
+        "width": 1000,
+        "height": 1000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/optimum-nutrition-micronised-creatine-monohydrate-634g.png?v=1798890752",
+          "altText": "Optimum Nutrition Micronised Creatine Monohydrate 634g",
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-optimum-nutrition-micronised-creatine-monohydrate-634g",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "37.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "wellgard-pure-collagen-powder-400g",
+      "title": "Wellgard Pure Collagen Powder, 400g",
+      "vendor": "Wellgard",
+      "collection": "nutraceuticals-supplements",
+      "size": "400g",
+      "price": "38.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Wellgard Pure Collagen Powder is an unflavoured collagen supplement in a 400g tub, which provides 31 servings. It contains hydrolysed bovine collagen peptides from bovine hide, naturally types I and III, with no added flavourings or sweeteners.</p><p>Each 13g serving provides about 11.7g of collagen protein. Protein contributes to the maintenance of muscle mass, and protein contributes to the maintenance of normal bones.</p><p><strong>How to use:</strong> Take 13g daily (about two tablespoons). Stir it into water, tea, coffee, juice or a smoothie, or sprinkle it over porridge, soup or yogurt. It can be mixed into hot or cold drinks. Always use a clean, dry spoon and keep the lid closed between uses.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Wellgard Pure Collagen Powder is an unflavoured collagen supplement in a 400g tub, which provides 31 servings. It contains hydrolysed bovine collagen peptides from bovine hide, naturally types I and III, with no added flavourings or sweeteners.",
+        "Each 13g serving provides about 11.7g of collagen protein. Protein contributes to the maintenance of muscle mass, and protein contributes to the maintenance of normal bones."
+      ],
+      "howToUse": "Take 13g daily (about two tablespoons). Stir it into water, tea, coffee, juice or a smoothie, or sprinkle it over porridge, soup or yogurt. It can be mixed into hot or cold drinks. Always use a clean, dry spoon and keep the lid closed between uses.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/wellgard-pure-collagen-powder-400g.png?v=1798890754",
+        "altText": "Wellgard Pure Collagen Powder 400g",
+        "width": 1065,
+        "height": 1420
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/wellgard-pure-collagen-powder-400g.png?v=1798890754",
+          "altText": "Wellgard Pure Collagen Powder 400g",
+          "width": 1065,
+          "height": 1420
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-wellgard-pure-collagen-powder-400g",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "38.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "la-roche-posay-cicaplast-baume-b5-100ml",
+      "title": "La Roche-Posay Cicaplast Baume B5+, 100ml",
+      "vendor": "La Roche-Posay",
+      "collection": "dermatological-skincare",
+      "size": "100ml",
+      "price": "31.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>La Roche-Posay Cicaplast Baume B5+ is a multi-purpose soothing balm in a 100ml tube, made for skin that feels dry, tight or uncomfortable. The fragrance-free formula contains 5% panthenol (vitamin B5) and madecassoside, and has a lightweight, non-greasy finish.</p><p>The balm can be used on the face, body and lips, and is suitable for sensitive skin. It leaves a thin protective layer on the skin, which makes it useful as an everyday barrier balm for areas that feel chapped or dry.</p><p><strong>How to use:</strong> Cleanse the skin first, then apply a generous layer to the face, body or lips as needed. Avoid the eye area. Always check the label for full directions and precautions.</p>",
+      "benefits": [
+        "La Roche-Posay Cicaplast Baume B5+ is a multi-purpose soothing balm in a 100ml tube, made for skin that feels dry, tight or uncomfortable. The fragrance-free formula contains 5% panthenol (vitamin B5) and madecassoside, and has a lightweight, non-greasy finish.",
+        "The balm can be used on the face, body and lips, and is suitable for sensitive skin. It leaves a thin protective layer on the skin, which makes it useful as an everyday barrier balm for areas that feel chapped or dry."
+      ],
+      "howToUse": "Cleanse the skin first, then apply a generous layer to the face, body or lips as needed. Avoid the eye area. Always check the label for full directions and precautions.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/la-roche-posay-cicaplast-baume-b5-100ml.jpg?v=1798890754",
+        "altText": "La Roche-Posay Cicaplast Baume B5+ 100ml",
+        "width": 1500,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/la-roche-posay-cicaplast-baume-b5-100ml.jpg?v=1798890754",
+          "altText": "La Roche-Posay Cicaplast Baume B5+ 100ml",
+          "width": 1500,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-la-roche-posay-cicaplast-baume-b5-100ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "31.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "color-wow-dream-coat-supernatural-spray",
+      "title": "Color Wow Dream Coat Supernatural Spray",
+      "vendor": "Color Wow",
+      "collection": "haircare",
+      "size": "200ml",
+      "price": "42.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Color Wow Dream Coat Supernatural Spray is a leave-in anti-frizz spray designed to keep blow-dried hair smooth and help protect it from humidity. It uses a heat-activated polymer that, once blow-dried with tension from a brush, coats each strand in a lightweight layer that helps repel moisture.</p><p>The formula is lightweight and non-greasy, and includes chamomile and calendula flower extracts. The brand says results can last through three to four washes, so it does not need to be used at every wash.</p><p><strong>How to use:</strong> After shampooing and conditioning, spray onto damp, towel-dried hair, section by section, until the hair is thoroughly coated. Comb through, then blow-dry each section with a brush, holding the hair taut and directing the heat down the lengths. It is not designed for use on dry hair.</p>",
+      "benefits": [
+        "Color Wow Dream Coat Supernatural Spray is a leave-in anti-frizz spray designed to keep blow-dried hair smooth and help protect it from humidity. It uses a heat-activated polymer that, once blow-dried with tension from a brush, coats each strand in a lightweight layer that helps repel moisture.",
+        "The formula is lightweight and non-greasy, and includes chamomile and calendula flower extracts. The brand says results can last through three to four washes, so it does not need to be used at every wash."
+      ],
+      "howToUse": "After shampooing and conditioning, spray onto damp, towel-dried hair, section by section, until the hair is thoroughly coated. Comb through, then blow-dry each section with a brush, holding the hair taut and directing the heat down the lengths. It is not designed for use on dry hair.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/color-wow-dream-coat-supernatural-spray.jpg?v=1798890755",
+        "altText": "Color Wow Dream Coat Supernatural Spray 200ml",
+        "width": 2048,
+        "height": 2048
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/color-wow-dream-coat-supernatural-spray.jpg?v=1798890755",
+          "altText": "Color Wow Dream Coat Supernatural Spray 200ml",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-color-wow-dream-coat-supernatural-spray",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "42.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "zipvit-omega-3-fish-oil-2000mg-120-softgels",
+      "title": "Zipvit Omega 3 Fish Oil 2000mg, 120 softgels",
+      "vendor": "Zipvit",
+      "collection": "nutraceuticals-supplements",
+      "size": "120 softgels",
+      "price": "22.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Zipvit Omega 3 Fish Oil 2000mg comes as 120 softgels, around two months' supply at the recommended intake. Each daily serving of two softgels provides 2000mg of fish oil, delivering 1100mg of omega-3 fatty acids: 660mg EPA and 440mg DHA.</p><p>The fish oil is wild-caught and Friend of the Sea certified. EPA and DHA contribute to the normal function of the heart. DHA contributes to the maintenance of normal brain function and to the maintenance of normal vision.</p><p><strong>How to use:</strong> Take two capsules daily with water. If you are pregnant, breastfeeding, taking medication or under medical supervision, consult a healthcare professional before use.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Zipvit Omega 3 Fish Oil 2000mg comes as 120 softgels, around two months' supply at the recommended intake. Each daily serving of two softgels provides 2000mg of fish oil, delivering 1100mg of omega-3 fatty acids: 660mg EPA and 440mg DHA.",
+        "The fish oil is wild-caught and Friend of the Sea certified. EPA and DHA contribute to the normal function of the heart. DHA contributes to the maintenance of normal brain function and to the maintenance of normal vision."
+      ],
+      "howToUse": "Take two capsules daily with water. If you are pregnant, breastfeeding, taking medication or under medical supervision, consult a healthcare professional before use.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/zipvit-omega-3-fish-oil-2000mg-120-softgels.jpg?v=1798890756",
+        "altText": "Zipvit Omega 3 Fish Oil 2000mg 120 softgels",
+        "width": 1200,
+        "height": 1200
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/zipvit-omega-3-fish-oil-2000mg-120-softgels.jpg?v=1798890756",
+          "altText": "Zipvit Omega 3 Fish Oil 2000mg 120 softgels",
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-zipvit-omega-3-fish-oil-2000mg-120-softgels",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "22.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "bio-kult-everyday-120-capsules",
+      "title": "Bio-Kult Everyday, 120 capsules",
+      "vendor": "Bio-Kult",
+      "collection": "nutraceuticals-supplements",
+      "size": "120 capsules",
+      "price": "60.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Bio-Kult Everyday is a live cultures food supplement in a pack of 120 capsules. Each capsule contains 2 billion live bacterial micro-organisms from a blend of 14 bacterial strains, including Lactobacillus, Bifidobacterium and Bacillus species.</p><p>The capsules are gluten-free and vegetarian, contain no artificial colours or flavours, and do not need to be kept in the fridge. Milk and soya are used in the fermentation process, so check the ingredients list if you have an allergy.</p><p><strong>How to use:</strong> Adults take 1 to 4 capsules daily, ideally with food. If you are pregnant, planning a pregnancy, taking medication or have a medical condition, consult your doctor before taking any food supplement.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Bio-Kult Everyday is a live cultures food supplement in a pack of 120 capsules. Each capsule contains 2 billion live bacterial micro-organisms from a blend of 14 bacterial strains, including Lactobacillus, Bifidobacterium and Bacillus species.",
+        "The capsules are gluten-free and vegetarian, contain no artificial colours or flavours, and do not need to be kept in the fridge. Milk and soya are used in the fermentation process, so check the ingredients list if you have an allergy."
+      ],
+      "howToUse": "Adults take 1 to 4 capsules daily, ideally with food. If you are pregnant, planning a pregnancy, taking medication or have a medical condition, consult your doctor before taking any food supplement.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bio-kult-everyday-120-capsules.jpg?v=1798890757",
+        "altText": "Bio-Kult Everyday 120 capsules",
+        "width": 2000,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bio-kult-everyday-120-capsules.jpg?v=1798890757",
+          "altText": "Bio-Kult Everyday 120 capsules",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-bio-kult-everyday-120-capsules",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "60.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "solgar-magnesium-glycinate-240mg-60-caps",
+      "title": "Solgar Magnesium Glycinate 240mg, 60 caps",
+      "vendor": "Solgar",
+      "collection": "nutraceuticals-supplements",
+      "size": "60 caps",
+      "price": "25.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Solgar Magnesium Glycinate comes as 60 vegetable capsules. Each capsule provides magnesium in the form of magnesium bisglycinate, and the suggested dosage is two capsules a day, giving 240mg of magnesium.</p><p>Magnesium contributes to a reduction of tiredness and fatigue. Magnesium also contributes to normal muscle function and to the maintenance of normal bones.</p><p><strong>How to use:</strong> Take two capsules a day, or as directed on the label. Suitable for adults only. If you take antibiotics, Solgar recommends taking this product 2 to 3 hours before or after the antibiotic. Do not use if the safety seal is broken or missing.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Solgar Magnesium Glycinate comes as 60 vegetable capsules. Each capsule provides magnesium in the form of magnesium bisglycinate, and the suggested dosage is two capsules a day, giving 240mg of magnesium.",
+        "Magnesium contributes to a reduction of tiredness and fatigue. Magnesium also contributes to normal muscle function and to the maintenance of normal bones."
+      ],
+      "howToUse": "Take two capsules a day, or as directed on the label. Suitable for adults only. If you take antibiotics, Solgar recommends taking this product 2 to 3 hours before or after the antibiotic. Do not use if the safety seal is broken or missing.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/solgar-magnesium-glycinate-240mg-60-caps.png?v=1798890759",
+        "altText": "Solgar Magnesium Glycinate 240mg 60 capsules",
+        "width": 2500,
+        "height": 2500
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/solgar-magnesium-glycinate-240mg-60-caps.png?v=1798890759",
+          "altText": "Solgar Magnesium Glycinate 240mg 60 capsules",
+          "width": 2500,
+          "height": 2500
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-solgar-magnesium-glycinate-240mg-60-caps",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "25.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "optibac-every-day-30-capsules",
+      "title": "Optibac Every Day, 30 capsules",
+      "vendor": "Optibac",
+      "collection": "nutraceuticals-supplements",
+      "size": "30 capsules",
+      "price": "29.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Optibac Every Day is a daily live cultures food supplement in a pack of 30 capsules. It contains 6 bacterial strains together with fructooligosaccharides (FOS), a type of fibre.</p><p>The capsules do not need to be kept in the fridge, which makes them easy to take at home or when travelling.</p><p><strong>How to use:</strong> Take one capsule a day, preferably with breakfast, or as directed on the pack. If you cannot swallow capsules, the contents can be mixed into cool food or a cool drink. Always read the label for full directions and suitability.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Optibac Every Day is a daily live cultures food supplement in a pack of 30 capsules. It contains 6 bacterial strains together with fructooligosaccharides (FOS), a type of fibre.",
+        "The capsules do not need to be kept in the fridge, which makes them easy to take at home or when travelling."
+      ],
+      "howToUse": "Take one capsule a day, preferably with breakfast, or as directed on the pack. If you cannot swallow capsules, the contents can be mixed into cool food or a cool drink. Always read the label for full directions and suitability.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/optibac-every-day-30-capsules.png?v=1798890759",
+        "altText": "Optibac Every Day 30 capsules",
+        "width": 386,
+        "height": 386
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/optibac-every-day-30-capsules.png?v=1798890759",
+          "altText": "Optibac Every Day 30 capsules",
+          "width": 386,
+          "height": 386
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-optibac-every-day-30-capsules",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "29.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-moisturising-cream-dry-to-very-dry-skin",
+      "title": "CeraVe Moisturising Cream, dry to very dry skin",
+      "vendor": "CeraVe",
+      "collection": "dermatological-skincare",
+      "size": "340g",
+      "price": "27.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe Moisturising Cream is a rich yet non-greasy moisturiser for dry to very dry skin. It contains three essential ceramides and hyaluronic acid, along with niacinamide, and is formulated with CeraVe's MVE technology, which releases moisturising ingredients over time.</p><p>The cream is fragrance-free and non-comedogenic, and can be used on the face and body.</p><p><strong>How to use:</strong> Apply liberally to the skin and smooth gently until absorbed. Use daily, morning and night, or whenever skin feels dry or tight. For external use only. Avoid contact with the eyes.</p>",
+      "benefits": [
+        "CeraVe Moisturising Cream is a rich yet non-greasy moisturiser for dry to very dry skin. It contains three essential ceramides and hyaluronic acid, along with niacinamide, and is formulated with CeraVe's MVE technology, which releases moisturising ingredients over time.",
+        "The cream is fragrance-free and non-comedogenic, and can be used on the face and body."
+      ],
+      "howToUse": "Apply liberally to the skin and smooth gently until absorbed. Use daily, morning and night, or whenever skin feels dry or tight. For external use only. Avoid contact with the eyes.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-moisturising-cream-dry-to-very-dry-skin.jpg?v=1798890759",
+        "altText": "CeraVe Moisturising Cream, dry to very dry skin 340g",
+        "width": 700,
+        "height": 875
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-moisturising-cream-dry-to-very-dry-skin.jpg?v=1798890759",
+          "altText": "CeraVe Moisturising Cream, dry to very dry skin 340g",
+          "width": 700,
+          "height": 875
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-moisturising-cream-dry-to-very-dry-skin",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "27.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-hydrating-cleanser-236ml",
+      "title": "CeraVe Hydrating Cleanser, 236ml",
+      "vendor": "CeraVe",
+      "collection": "dermatological-skincare",
+      "size": "236ml",
+      "price": "21.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe Hydrating Cleanser is a gentle, non-foaming facial cleanser for normal to dry skin, in a 236ml bottle. It contains three essential ceramides and hyaluronic acid, which help the skin hold on to moisture while it is cleansed.</p><p>The cleanser removes dirt, oil and makeup without leaving skin feeling tight or dry. It is fragrance-free and non-comedogenic.</p><p><strong>How to use:</strong> Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry with a clean towel. Use morning and evening, or as needed.</p>",
+      "benefits": [
+        "CeraVe Hydrating Cleanser is a gentle, non-foaming facial cleanser for normal to dry skin, in a 236ml bottle. It contains three essential ceramides and hyaluronic acid, which help the skin hold on to moisture while it is cleansed.",
+        "The cleanser removes dirt, oil and makeup without leaving skin feeling tight or dry. It is fragrance-free and non-comedogenic."
+      ],
+      "howToUse": "Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry with a clean towel. Use morning and evening, or as needed.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-hydrating-cleanser-236ml.jpg?v=1798890761",
+        "altText": "CeraVe Hydrating Cleanser 236ml",
+        "width": 700,
+        "height": 875
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-hydrating-cleanser-236ml.jpg?v=1798890761",
+          "altText": "CeraVe Hydrating Cleanser 236ml",
+          "width": 700,
+          "height": 875
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-hydrating-cleanser-236ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "21.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-blemish-control-cleanser-salicylic-acid-473ml",
+      "title": "CeraVe Blemish Control Cleanser (salicylic acid), 473ml",
+      "vendor": "CeraVe",
+      "collection": "dermatological-skincare",
+      "size": "473ml",
+      "price": "22.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe Blemish Control Cleanser is a gel-to-foam facial cleanser for blemish-prone skin, in a 473ml pump bottle. It contains salicylic acid, which helps to gently exfoliate dead skin cells, along with niacinamide and three essential ceramides.</p><p>The cleanser helps reduce the appearance of blemishes and blackheads and removes excess oil, while leaving skin feeling soft and smooth.</p><p><strong>How to use:</strong> Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry. Avoid contact with the eyes. If you have a salicylate allergy, check with your doctor before use.</p>",
+      "benefits": [
+        "CeraVe Blemish Control Cleanser is a gel-to-foam facial cleanser for blemish-prone skin, in a 473ml pump bottle. It contains salicylic acid, which helps to gently exfoliate dead skin cells, along with niacinamide and three essential ceramides.",
+        "The cleanser helps reduce the appearance of blemishes and blackheads and removes excess oil, while leaving skin feeling soft and smooth."
+      ],
+      "howToUse": "Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry. Avoid contact with the eyes. If you have a salicylate allergy, check with your doctor before use.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-blemish-control-cleanser-salicylic-acid-473ml.jpg?v=1798890762",
+        "altText": "CeraVe Blemish Control Cleanser (salicylic acid) 473ml",
+        "width": 2365,
+        "height": 2365
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-blemish-control-cleanser-salicylic-acid-473ml.jpg?v=1798890762",
+          "altText": "CeraVe Blemish Control Cleanser (salicylic acid) 473ml",
+          "width": 2365,
+          "height": 2365
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-blemish-control-cleanser-salicylic-acid-473ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "22.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-am-facial-moisturising-lotion-spf50",
+      "title": "CeraVe AM Facial Moisturising Lotion SPF50",
+      "vendor": "CeraVe",
+      "collection": "dermatological-skincare",
+      "size": "52ml",
+      "price": "27.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe AM Facial Moisturising Lotion SPF50 is a lightweight daily facial moisturiser with SPF 50 broad-spectrum UVA and UVB protection. It contains three essential ceramides, hyaluronic acid and niacinamide, which help keep skin hydrated.</p><p>The lotion is fast-absorbing and non-greasy, leaves no white residue, and is non-comedogenic. It is suitable for all skin types.</p><p><strong>How to use:</strong> Apply liberally to the face and neck in the morning, before sun exposure, and smooth gently until absorbed. Reapply as directed on the label, especially after swimming or towel drying. For external use only.</p>",
+      "benefits": [
+        "CeraVe AM Facial Moisturising Lotion SPF50 is a lightweight daily facial moisturiser with SPF 50 broad-spectrum UVA and UVB protection. It contains three essential ceramides, hyaluronic acid and niacinamide, which help keep skin hydrated.",
+        "The lotion is fast-absorbing and non-greasy, leaves no white residue, and is non-comedogenic. It is suitable for all skin types."
+      ],
+      "howToUse": "Apply liberally to the face and neck in the morning, before sun exposure, and smooth gently until absorbed. Reapply as directed on the label, especially after swimming or towel drying. For external use only.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-am-facial-moisturising-lotion-spf50.jpg?v=1798890763",
+        "altText": "CeraVe AM Facial Moisturising Lotion SPF50 52ml",
+        "width": 700,
+        "height": 875
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-am-facial-moisturising-lotion-spf50.jpg?v=1798890763",
+          "altText": "CeraVe AM Facial Moisturising Lotion SPF50 52ml",
+          "width": 700,
+          "height": 875
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-am-facial-moisturising-lotion-spf50",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "27.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-foaming-cleanser-normal-to-oily-skin",
+      "title": "CeraVe Foaming Cleanser, normal to oily skin",
+      "vendor": "CeraVe",
+      "collection": "dermatological-skincare",
+      "size": "236ml",
+      "price": "21.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe Foaming Cleanser is a foaming facial cleanser for normal to oily skin. It contains three essential ceramides, hyaluronic acid and niacinamide, and cleanses away excess oil and dirt.</p><p>The formula is fragrance-free, non-comedogenic and non-irritating, and leaves skin feeling refreshed.</p><p><strong>How to use:</strong> Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry with a clean towel. Use morning and evening, or as needed. Avoid contact with the eyes.</p>",
+      "benefits": [
+        "CeraVe Foaming Cleanser is a foaming facial cleanser for normal to oily skin. It contains three essential ceramides, hyaluronic acid and niacinamide, and cleanses away excess oil and dirt.",
+        "The formula is fragrance-free, non-comedogenic and non-irritating, and leaves skin feeling refreshed."
+      ],
+      "howToUse": "Wet the skin with lukewarm water, massage the cleanser in with gentle circular motions, then rinse well and pat dry with a clean towel. Use morning and evening, or as needed. Avoid contact with the eyes.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-foaming-cleanser-normal-to-oily-skin.jpg?v=1798890764",
+        "altText": "CeraVe Foaming Cleanser, normal to oily skin 236ml",
+        "width": 700,
+        "height": 875
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-foaming-cleanser-normal-to-oily-skin.jpg?v=1798890764",
+          "altText": "CeraVe Foaming Cleanser, normal to oily skin 236ml",
+          "width": 700,
+          "height": 875
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-foaming-cleanser-normal-to-oily-skin",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "21.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "cerave-moisturising-lotion-473ml",
+      "title": "CeraVe Moisturising Lotion, 473ml",
+      "vendor": "CeraVe",
+      "collection": "personal-care",
+      "size": "473ml",
+      "price": "27.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>CeraVe Moisturising Lotion is a lightweight, non-greasy daily moisturiser for the face and body, in a 473ml pump bottle. It is formulated with three essential ceramides and hyaluronic acid, and uses CeraVe's MVE technology to release moisturising ingredients over time.</p><p>The lotion helps hydrate the skin and supports the skin's natural barrier. It suits normal to dry skin.</p><p><strong>How to use:</strong> Apply liberally to the skin and smooth gently until absorbed. Use daily, morning and night, or whenever skin feels dry. For external use only.</p>",
+      "benefits": [
+        "CeraVe Moisturising Lotion is a lightweight, non-greasy daily moisturiser for the face and body, in a 473ml pump bottle. It is formulated with three essential ceramides and hyaluronic acid, and uses CeraVe's MVE technology to release moisturising ingredients over time.",
+        "The lotion helps hydrate the skin and supports the skin's natural barrier. It suits normal to dry skin."
+      ],
+      "howToUse": "Apply liberally to the skin and smooth gently until absorbed. Use daily, morning and night, or whenever skin feels dry. For external use only.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-moisturising-lotion-473ml.jpg?v=1798890765",
+        "altText": "CeraVe Moisturising Lotion 473ml",
+        "width": 1500,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/cerave-moisturising-lotion-473ml.jpg?v=1798890765",
+          "altText": "CeraVe Moisturising Lotion 473ml",
+          "width": 1500,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-cerave-moisturising-lotion-473ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "27.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "bio-oil-skincare-oil-200ml",
+      "title": "Bio-Oil Skincare Oil, 200ml",
+      "vendor": "Bio-Oil",
+      "collection": "personal-care",
+      "size": "200ml",
+      "price": "24.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Bio-Oil Skincare Oil is a specialist skincare oil in a 200ml bottle, used to help improve the appearance of scars and stretch marks and to care for dry, dehydrated skin.</p><p>The oil has a light texture and can be used on the body as part of a regular skincare routine, for example after a bath or shower.</p><p><strong>How to use:</strong> Apply to the skin and massage gently until absorbed, following the directions and frequency on the pack. For external use only. Stop use if irritation occurs.</p>",
+      "benefits": [
+        "Bio-Oil Skincare Oil is a specialist skincare oil in a 200ml bottle, used to help improve the appearance of scars and stretch marks and to care for dry, dehydrated skin.",
+        "The oil has a light texture and can be used on the body as part of a regular skincare routine, for example after a bath or shower."
+      ],
+      "howToUse": "Apply to the skin and massage gently until absorbed, following the directions and frequency on the pack. For external use only. Stop use if irritation occurs.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bio-oil-skincare-oil-200ml.jpg?v=1798890766",
+        "altText": "Bio-Oil Skincare Oil 200ml",
+        "width": 2365,
+        "height": 2365
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bio-oil-skincare-oil-200ml.jpg?v=1798890766",
+          "altText": "Bio-Oil Skincare Oil 200ml",
+          "width": 2365,
+          "height": 2365
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-bio-oil-skincare-oil-200ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "24.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "vitabiotics-ultra-vitamin-d3-1000iu-96-tablets",
+      "title": "Vitabiotics Ultra Vitamin D3 1000IU, 96 tablets",
+      "vendor": "Vitabiotics",
+      "collection": "nutraceuticals-supplements",
+      "size": "96 tablets",
+      "price": "13.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Vitabiotics Ultra Vitamin D3 1000IU comes as 96 tablets. Each tablet provides 25\u00b5g (1000IU) of vitamin D3 (cholecalciferol). The tablets are gluten-free and vegetarian friendly.</p><p>Vitamin D contributes to the maintenance of normal bones and teeth, to the normal function of the immune system, and to normal muscle function. Vitamin D is made in the skin on exposure to sunlight, and the UK Department of Health advises considering a daily vitamin D supplement, especially during autumn and winter.</p><p><strong>How to use:</strong> Take one tablet daily, or as directed on the label. Suitable from the age of 12.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Vitabiotics Ultra Vitamin D3 1000IU comes as 96 tablets. Each tablet provides 25\u00b5g (1000IU) of vitamin D3 (cholecalciferol). The tablets are gluten-free and vegetarian friendly.",
+        "Vitamin D contributes to the maintenance of normal bones and teeth, to the normal function of the immune system, and to normal muscle function. Vitamin D is made in the skin on exposure to sunlight, and the UK Department of Health advises considering a daily vitamin D supplement, especially during autumn and winter."
+      ],
+      "howToUse": "Take one tablet daily, or as directed on the label. Suitable from the age of 12.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets.png?v=1798890767",
+        "altText": "Vitabiotics Ultra Vitamin D3 1000IU 96 tablets",
+        "width": 1028,
+        "height": 1028
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets.png?v=1798890767",
+          "altText": "Vitabiotics Ultra Vitamin D3 1000IU 96 tablets",
+          "width": 1028,
+          "height": 1028
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-vitabiotics-ultra-vitamin-d3-1000iu-96-tablets",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "13.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "the-ordinary-natural-moisturizing-factors-ha",
+      "title": "The Ordinary Natural Moisturizing Factors + HA",
+      "vendor": "The Ordinary",
+      "collection": "dermatological-skincare",
+      "size": "100ml",
+      "price": "24.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>The Ordinary Natural Moisturizing Factors + HA is a lightweight moisturiser designed to support the skin's own hydration. It combines ingredients naturally present in skin, such as amino acids, sodium PCA and glycerin, with hyaluronic acid.</p><p>The cream is non-greasy, oil-free, alcohol-free and silicone-free, and is suitable for all skin types.</p><p><strong>How to use:</strong> Apply to the face as the final moisturising step, after serums and treatments, in the morning and evening. For external use only. Patch test before first use if your skin is sensitive.</p>",
+      "benefits": [
+        "The Ordinary Natural Moisturizing Factors + HA is a lightweight moisturiser designed to support the skin's own hydration. It combines ingredients naturally present in skin, such as amino acids, sodium PCA and glycerin, with hyaluronic acid.",
+        "The cream is non-greasy, oil-free, alcohol-free and silicone-free, and is suitable for all skin types."
+      ],
+      "howToUse": "Apply to the face as the final moisturising step, after serums and treatments, in the morning and evening. For external use only. Patch test before first use if your skin is sensitive.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-natural-moisturizing-factors-ha.png?v=1798890768",
+        "altText": "The Ordinary Natural Moisturizing Factors + HA 100ml",
+        "width": 1200,
+        "height": 1200
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-natural-moisturizing-factors-ha.png?v=1798890768",
+          "altText": "The Ordinary Natural Moisturizing Factors + HA 100ml",
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-the-ordinary-natural-moisturizing-factors-ha",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "24.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "paulas-choice-skin-perfecting-2-bha-liquid-exfoliant",
+      "title": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant, 30ml",
+      "vendor": "Paula's Choice",
+      "collection": "dermatological-skincare",
+      "size": "30ml",
+      "price": "27.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant is a leave-on liquid exfoliant with 2% salicylic acid (BHA), along with green tea extract. The lightweight formula absorbs quickly and is designed for combination and oily skin. It comes in a 30ml travel-size bottle.</p><p>It helps remove built-up dead skin cells and reduce the appearance of blackheads, leaving skin looking smoother.</p><p><strong>How to use:</strong> Apply to clean skin with your fingertips or a cotton pad, over the face and neck, and do not rinse. Start with every other day, then use up to twice a day as your skin allows. In the daytime, always follow with SPF. If you have a salicylate allergy, check with your doctor before use.</p>",
+      "benefits": [
+        "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant is a leave-on liquid exfoliant with 2% salicylic acid (BHA), along with green tea extract. The lightweight formula absorbs quickly and is designed for combination and oily skin. It comes in a 30ml travel-size bottle.",
+        "It helps remove built-up dead skin cells and reduce the appearance of blackheads, leaving skin looking smoother."
+      ],
+      "howToUse": "Apply to clean skin with your fingertips or a cotton pad, over the face and neck, and do not rinse. Start with every other day, then use up to twice a day as your skin allows. In the daytime, always follow with SPF. If you have a salicylate allergy, check with your doctor before use.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant-30ml.png?v=1798891117",
+        "altText": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant 30ml",
+        "width": 1200,
+        "height": 1824
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant-30ml.png?v=1798891117",
+          "altText": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant 30ml",
+          "width": 1200,
+          "height": 1824
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-paulas-choice-skin-perfecting-2-bha-liquid-exfoliant",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "27.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "revlon-professional-uniqone-hair-treatment",
+      "title": "Revlon Professional UniqOne Hair Treatment",
+      "vendor": "Revlon Professional",
+      "collection": "haircare",
+      "size": "150ml",
+      "price": "25.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Revlon Professional UniqOne Hair Treatment is a leave-in hair treatment for all hair types, used on wet or dry hair. It is designed to condition and detangle, control frizz, add softness and shine, and provide heat protection before styling.</p><p>The formula is vegan and dermatologically tested, and contains panthenol.</p><p><strong>How to use:</strong> On wet hair, spray from about 20cm away, detangle with a comb and style as usual. On dry hair, spray into your palms and apply to the mid-lengths and ends. Use more sprays for longer hair. Avoid contact with the eyes.</p>",
+      "benefits": [
+        "Revlon Professional UniqOne Hair Treatment is a leave-in hair treatment for all hair types, used on wet or dry hair. It is designed to condition and detangle, control frizz, add softness and shine, and provide heat protection before styling.",
+        "The formula is vegan and dermatologically tested, and contains panthenol."
+      ],
+      "howToUse": "On wet hair, spray from about 20cm away, detangle with a comb and style as usual. On dry hair, spray into your palms and apply to the mid-lengths and ends. Use more sprays for longer hair. Avoid contact with the eyes.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/revlon-professional-uniqone-hair-treatment.webp?v=1798890769",
+        "altText": "Revlon Professional UniqOne Hair Treatment 150ml",
+        "width": 1605,
+        "height": 1605
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/revlon-professional-uniqone-hair-treatment.webp?v=1798890769",
+          "altText": "Revlon Professional UniqOne Hair Treatment 150ml",
+          "width": 1605,
+          "height": 1605
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-revlon-professional-uniqone-hair-treatment",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "25.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "aveeno-skin-relief-moisturising-lotion-500ml",
+      "title": "Aveeno Skin Relief Moisturising Lotion, 500ml",
+      "vendor": "Aveeno",
+      "collection": "personal-care",
+      "size": "500ml",
+      "price": "23.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Aveeno Skin Relief Moisturising Lotion is a body lotion for dry and sensitive skin, in a 500ml bottle. It is formulated with Aveeno's triple oat complex (oat extract, oat flour and oat oil) and shea butter.</p><p>The lotion is unscented, non-greasy and fast-absorbing, and the formula is vegan, meaning it contains no animal-derived ingredients.</p><p><strong>How to use:</strong> Apply to the body and massage in gently until absorbed, as often as needed. For external use only. Stop use if irritation occurs.</p>",
+      "benefits": [
+        "Aveeno Skin Relief Moisturising Lotion is a body lotion for dry and sensitive skin, in a 500ml bottle. It is formulated with Aveeno's triple oat complex (oat extract, oat flour and oat oil) and shea butter.",
+        "The lotion is unscented, non-greasy and fast-absorbing, and the formula is vegan, meaning it contains no animal-derived ingredients."
+      ],
+      "howToUse": "Apply to the body and massage in gently until absorbed, as often as needed. For external use only. Stop use if irritation occurs.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/aveeno-skin-relief-moisturising-lotion-500ml.jpg?v=1798890770",
+        "altText": "Aveeno Skin Relief Moisturising Lotion 500ml",
+        "width": 1500,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/aveeno-skin-relief-moisturising-lotion-500ml.jpg?v=1798890770",
+          "altText": "Aveeno Skin Relief Moisturising Lotion 500ml",
+          "width": 1500,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-aveeno-skin-relief-moisturising-lotion-500ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "23.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "centrum-advance-multivitamin-100-tablets",
+      "title": "Centrum Advance multivitamin, 100 tablets",
+      "vendor": "Centrum",
+      "collection": "nutraceuticals-supplements",
+      "size": "100 tablets",
+      "price": "22.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Centrum Advance is a daily multivitamin and mineral supplement in a pack of 100 smooth-coated, easy-to-swallow tablets. It contains a range of vitamins and minerals, including all the essential vitamins, such as vitamin D and zinc.</p><p>Vitamin B6 and vitamin B12 contribute to normal energy-yielding metabolism. Vitamin D, vitamin C and zinc each contribute to the normal function of the immune system. Centrum Advance is wheat, lactose, nut and gluten-free.</p><p><strong>How to use:</strong> Take one tablet daily, or as directed on the label.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Centrum Advance is a daily multivitamin and mineral supplement in a pack of 100 smooth-coated, easy-to-swallow tablets. It contains a range of vitamins and minerals, including all the essential vitamins, such as vitamin D and zinc.",
+        "Vitamin B6 and vitamin B12 contribute to normal energy-yielding metabolism. Vitamin D, vitamin C and zinc each contribute to the normal function of the immune system. Centrum Advance is wheat, lactose, nut and gluten-free."
+      ],
+      "howToUse": "Take one tablet daily, or as directed on the label.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/centrum-advance-multivitamin-100-tablets.jpg?v=1798890771",
+        "altText": "Centrum Advance multivitamin 100 tablets",
+        "width": 2000,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/centrum-advance-multivitamin-100-tablets.jpg?v=1798890771",
+          "altText": "Centrum Advance multivitamin 100 tablets",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-centrum-advance-multivitamin-100-tablets",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "22.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "the-ordinary-glycolic-acid-7-exfoliating-toner",
+      "title": "The Ordinary Glycolic Acid 7% Exfoliating Toner, 240ml",
+      "vendor": "The Ordinary",
+      "collection": "dermatological-skincare",
+      "size": "240ml",
+      "price": "24.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>The Ordinary Glycolic Acid 7% Exfoliating Toner is a water-based exfoliating toner with 7% glycolic acid, an alpha-hydroxy acid (AHA). It also contains Tasmanian pepperberry extract, aloe leaf water and ginseng root extract. It comes in a 240ml bottle.</p><p>It helps remove dead skin cells to reveal smoother-looking skin with a more even-looking tone. The formula is alcohol-free, oil-free and vegan.</p><p><strong>How to use:</strong> Apply to the face in the evening, ideally once daily. If you are new to acids, start two to three times a week. Do not use on sensitive, peeling or compromised skin, and do not combine it with other direct acids or strong retinoids in the same routine. Use sun protection during the day.</p>",
+      "benefits": [
+        "The Ordinary Glycolic Acid 7% Exfoliating Toner is a water-based exfoliating toner with 7% glycolic acid, an alpha-hydroxy acid (AHA). It also contains Tasmanian pepperberry extract, aloe leaf water and ginseng root extract. It comes in a 240ml bottle.",
+        "It helps remove dead skin cells to reveal smoother-looking skin with a more even-looking tone. The formula is alcohol-free, oil-free and vegan."
+      ],
+      "howToUse": "Apply to the face in the evening, ideally once daily. If you are new to acids, start two to three times a week. Do not use on sensitive, peeling or compromised skin, and do not combine it with other direct acids or strong retinoids in the same routine. Use sun protection during the day.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-glycolic-acid-7-exfoliating-toner-240ml.jpg?v=1798891117",
+        "altText": "The Ordinary Glycolic Acid 7% Exfoliating Toner 240ml",
+        "width": 1500,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-glycolic-acid-7-exfoliating-toner-240ml.jpg?v=1798891117",
+          "altText": "The Ordinary Glycolic Acid 7% Exfoliating Toner 240ml",
+          "width": 1500,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-the-ordinary-glycolic-acid-7-exfoliating-toner",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "24.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "bulk-creatine-monohydrate-powder-500g",
+      "title": "Bulk Creatine Monohydrate Powder, 500g",
+      "vendor": "Bulk",
+      "collection": "nutraceuticals-supplements",
+      "size": "500g",
+      "price": "21.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>Bulk Creatine Monohydrate Powder is an unflavoured creatine powder in a 500g pack. Each serving provides 5g of creatine monohydrate, of which 4.4g is creatine. The unflavoured powder is made to 99.9% purity and can be mixed into water or your usual shake.</p><p>Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine.</p><p><strong>How to use:</strong> Mix one serving with about 200ml of water in a shaker. The product is suitable for vegans and vegetarians. Store in a cool, dry place and reseal the pouch after use. Always check the label for allergen advice.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "Bulk Creatine Monohydrate Powder is an unflavoured creatine powder in a 500g pack. Each serving provides 5g of creatine monohydrate, of which 4.4g is creatine. The unflavoured powder is made to 99.9% purity and can be mixed into water or your usual shake.",
+        "Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine."
+      ],
+      "howToUse": "Mix one serving with about 200ml of water in a shaker. The product is suitable for vegans and vegetarians. Store in a cool, dry place and reseal the pouch after use. Always check the label for allergen advice.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bulk-creatine-monohydrate-powder-500g.jpg?v=1798890772",
+        "altText": "Bulk Creatine Monohydrate Powder 500g",
+        "width": 2000,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/bulk-creatine-monohydrate-powder-500g.jpg?v=1798890772",
+          "altText": "Bulk Creatine Monohydrate Powder 500g",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-bulk-creatine-monohydrate-powder-500g",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "21.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "high5-zero-electrolyte-tablets-berry-20-tabs",
+      "title": "HIGH5 ZERO Electrolyte Tablets, Berry, 20 tabs",
+      "vendor": "HIGH5",
+      "collection": "nutraceuticals-supplements",
+      "size": "20 tabs",
+      "price": "12.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>HIGH5 ZERO Electrolyte Tablets in Berry flavour come as a tube of 20 effervescent tablets. They make a sugar-free, zero-calorie electrolyte drink with sodium, magnesium, potassium, calcium and chloride, plus added vitamin C.</p><p>Magnesium contributes to electrolyte balance and to a reduction of tiredness and fatigue. Vitamin C contributes to the normal function of the immune system and to the protection of cells from oxidative stress. The tablets are suitable for vegetarians.</p><p><strong>How to use:</strong> Drop one tablet into a reusable water bottle with about 750ml of water and let it dissolve. The tablets break easily, so you can use half a tablet for a lighter taste. Suitable before, during and after exercise.</p><p><small>Food supplements should not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Keep out of reach of children.</small></p>",
+      "benefits": [
+        "HIGH5 ZERO Electrolyte Tablets in Berry flavour come as a tube of 20 effervescent tablets. They make a sugar-free, zero-calorie electrolyte drink with sodium, magnesium, potassium, calcium and chloride, plus added vitamin C.",
+        "Magnesium contributes to electrolyte balance and to a reduction of tiredness and fatigue. Vitamin C contributes to the normal function of the immune system and to the protection of cells from oxidative stress. The tablets are suitable for vegetarians."
+      ],
+      "howToUse": "Drop one tablet into a reusable water bottle with about 750ml of water and let it dissolve. The tablets break easily, so you can use half a tablet for a lighter taste. Suitable before, during and after exercise.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/high5-zero-electrolyte-tablets-berry-20-tabs.png?v=1798890773",
+        "altText": "HIGH5 ZERO Electrolyte Tablets Berry 20 tabs",
+        "width": 800,
+        "height": 800
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/high5-zero-electrolyte-tablets-berry-20-tabs.png?v=1798890773",
+          "altText": "HIGH5 ZERO Electrolyte Tablets Berry 20 tabs",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-high5-zero-electrolyte-tablets-berry-20-tabs",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "12.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "the-ordinary-hyaluronic-acid-2-b5-30ml",
+      "title": "The Ordinary Hyaluronic Acid 2% + B5, 30ml",
+      "vendor": "The Ordinary",
+      "collection": "dermatological-skincare",
+      "size": "30ml",
+      "price": "20.99",
+      "currencyCode": "GBP",
+      "availableForSale": true,
+      "descriptionHtml": "<p>The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides) is a water-based hydrating serum in a 30ml bottle. It combines several forms of hyaluronic acid with ceramides and pro-vitamin B5 (panthenol) to help hydrate the skin and support its moisture barrier.</p><p>The serum is lightweight and absorbs to a non-tacky finish, so it layers well with other products. It is suitable for all skin types, including sensitive skin.</p><p><strong>How to use:</strong> Apply a few drops to the face after cleansing and before heavier creams or oils, in the morning and evening. For external use only. Patch test before first use if your skin is sensitive.</p>",
+      "benefits": [
+        "The Ordinary Hyaluronic Acid 2% + B5 (with Ceramides) is a water-based hydrating serum in a 30ml bottle. It combines several forms of hyaluronic acid with ceramides and pro-vitamin B5 (panthenol) to help hydrate the skin and support its moisture barrier.",
+        "The serum is lightweight and absorbs to a non-tacky finish, so it layers well with other products. It is suitable for all skin types, including sensitive skin."
+      ],
+      "howToUse": "Apply a few drops to the face after cleansing and before heavier creams or oils, in the morning and evening. For external use only. Patch test before first use if your skin is sensitive.",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-hyaluronic-acid-2-b5-30ml-2000.png?v=1798890815",
+        "altText": "The Ordinary Hyaluronic Acid 2% + B5 30ml",
+        "width": 2000,
+        "height": 2000
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1142/4733/6275/files/the-ordinary-hyaluronic-acid-2-b5-30ml-2000.png?v=1798890815",
+          "altText": "The Ordinary Hyaluronic Acid 2% + B5 30ml",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "preview-the-ordinary-hyaluronic-acid-2-b5-30ml",
+          "title": "Default Title",
+          "availableForSale": true,
+          "price": {
+            "amount": "20.99",
+            "currencyCode": "GBP"
+          },
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
