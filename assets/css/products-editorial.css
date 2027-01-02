@@ -678,6 +678,7 @@ body[data-route="/products/"] .np-store{font-family:var(--np-type-ui,-apple-syst
   }
   #main.np-store[data-novabeauty-signature] .nps-hero-copy>p:not(.nps-kicker) {font-size:clamp(1.0625rem,1.55vw,1.375rem);line-height:1.38;color:#404047;letter-spacing:-.018em;max-width:35ch;margin:0}
   #main.np-store[data-novabeauty-signature] .nb-choices {display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:24px}
+  #main.np-store[data-novabeauty-signature] .nps-hero-copy > p.nb-shop-soon {margin-top:20px}
   #main.np-store[data-novabeauty-signature] .nb-choices a {display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;min-height:46px;border:0;border-radius:40px;padding:0;font-size:1rem;line-height:1.23;text-decoration:none;font-weight:500;color:var(--shop-link)}
   #main.np-store[data-novabeauty-signature] .nb-choices .nb-editorial-link {padding:10px 23px;background:#a71632;color:#fff;box-sizing:border-box}
   #main.np-store[data-novabeauty-signature] .nb-find span {font-size:1.4em}

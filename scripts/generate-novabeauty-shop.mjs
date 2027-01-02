@@ -19,7 +19,7 @@ const pages = [
     description: "Browse NovaBeauty collections and products, with UK prices in pounds sterling including VAT, and checkout through Shopify.",
     robots: "index, follow",
     heading: "Shop NovaBeauty",
-    lead: "Nutraceuticals, skincare, haircare, personal care and Korean beauty."
+    lead: "A considered range of nutraceuticals, skincare, haircare and personal care."
   },
   {
     route: "/products/shop/collection/",
@@ -39,7 +39,7 @@ const pages = [
     description: "View a NovaBeauty product, choose options and add it to your bag. UK prices are shown in pounds sterling including VAT.",
     robots: "index, follow",
     heading: "Product",
-    lead: "Product details and bag options."
+    lead: "See the pack, size and price, then add the product to your bag."
   },
   {
     route: "/products/shop/bag/",
@@ -121,7 +121,7 @@ function render(page) {
 ${header}
 <main id="main" class="npd-main">
   <div class="nbshop-wrap nbshop-hero">
-    <p class="nbshop-kicker">NovaBeauty and Healthcare</p>
+    <p class="nbshop-kicker">NovaBeauty shop</p>
     <h1 data-nb-shop-title>${escapeHtml(page.heading)}</h1>
     <p class="nbshop-lead">${escapeHtml(page.lead)}</p>
     <p class="nbshop-vat">When the shop is open, UK prices are shown in pounds sterling and include VAT.</p>
@@ -135,6 +135,10 @@ ${header}
       <h2 id="nbshop-empty-title">Shop opening soon</h2>
       <p>The NovaBeauty shop is being connected to Shopify. Products will appear here once the storefront is published.</p>
     </section>
+  </div>
+  <div class="nbshop-wrap nbshop-sticky-bag" data-nb-sticky-bag>
+    <p>Your bag stays with you while you browse.</p>
+    <a class="nbshop-button" href="/products/shop/bag/">View bag <span data-nb-shop-bag-count></span></a>
   </div>
 </main>
 ${footer}
