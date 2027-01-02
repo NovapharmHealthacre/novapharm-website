@@ -1,0 +1,53 @@
+/* NovaBeauty Shopify shop. Matches the existing NovaBeauty retail presentation. */
+body[data-nb-shop] { background:#fff; color:#1d1d1f; }
+.nbshop-wrap { width:min(1120px, calc(100% - 40px)); margin:0 auto; }
+.nbshop-hero { padding:48px 0 20px; }
+.nbshop-kicker { margin:0 0 10px; color:#9D1B32; font-size:12px; font-weight:650; letter-spacing:.14em; text-transform:uppercase; }
+.nbshop-hero h1, .nbshop-empty h2, .nbshop-section h2 { margin:0 0 12px; font-weight:650; letter-spacing:0; }
+.nbshop-hero h1 { font-size:clamp(36px, 6vw, 64px); line-height:1.05; }
+.nbshop-lead, .nbshop-empty p, .nbshop-vat { color:#515154; line-height:1.55; max-width:42rem; }
+.nbshop-nav { display:flex; flex-wrap:wrap; gap:16px 22px; padding:8px 0 20px; border-bottom:1px solid #ececef; }
+.nbshop-nav a { color:#1d1d1f; text-decoration:none; }
+.nbshop-nav a[aria-current="page"] { color:#9D1B32; }
+.nbshop-status { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.nbshop-section { padding:36px 0 8px; }
+.nbshop-collection-grid, .nbshop-product-grid, .nbshop-collection-preview { display:grid; gap:16px; }
+.nbshop-collection-grid { grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); }
+.nbshop-product-grid { grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); padding-bottom:48px; }
+.nbshop-collection, .nbshop-card, .nbshop-empty, .nbshop-bag-summary { border:1px solid #ececef; background:#fff; }
+.nbshop-collection { display:flex; min-height:92px; align-items:flex-end; padding:18px; text-decoration:none; color:#1d1d1f; }
+.nbshop-card a { display:block; color:inherit; text-decoration:none; padding:0 0 16px; }
+.nbshop-card-media, .nbshop-detail-media { background:#f5f5f7; }
+.nbshop-card-media img, .nbshop-detail-media img, .nbshop-bag-line img { display:block; width:100%; height:auto; }
+.nbshop-card-media { aspect-ratio:1; display:grid; place-items:center; }
+.nbshop-card-media img { height:100%; object-fit:contain; }
+.nbshop-card h3, .nbshop-card-vendor, .nbshop-price { margin:10px 16px 0; }
+.nbshop-card-vendor { color:#6e6e73; font-size:13px; }
+.nbshop-card-note { margin:8px 16px 0; color:#6e6e73; font-size:14px; }
+.nbshop-breadcrumb { display:flex; gap:8px; align-items:center; padding:16px 0 0; color:#6e6e73; }
+.nbshop-breadcrumb a { color:#1d1d1f; }
+.nb-shop-soon { margin-top:16px; color:#515154; max-width:42rem; }
+.nbshop-price { font-weight:650; }
+.nbshop-price span { display:block; margin-top:4px; color:#6e6e73; font-size:13px; font-weight:450; }
+.nbshop-empty { margin:28px 0 56px; padding:32px; }
+.nbshop-collection-preview { list-style:none; padding:0; margin:24px 0; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); }
+.nbshop-collection-preview a { display:block; padding:14px 16px; border:1px solid #ececef; color:#1d1d1f; text-decoration:none; }
+.nbshop-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:0; background:#9D1B32; color:#fff; text-decoration:none; cursor:pointer; }
+.nbshop-button[disabled] { opacity:.55; cursor:not-allowed; }
+.nbshop-button-quiet { background:#fff; color:#9D1B32; border:1px solid #9D1B32; }
+.nbshop-detail { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:36px; padding:32px 0 64px; }
+.nbshop-option { display:grid; gap:6px; margin:0 0 14px; }
+.nbshop-option select, .nbshop-option input, .nbshop-bag-line input { min-height:44px; padding:8px 10px; border:1px solid #d2d2d7; background:#fff; }
+.nbshop-description { margin-top:24px; line-height:1.6; }
+.nbshop-bag { display:grid; gap:18px; padding:28px 0 64px; }
+.nbshop-bag-line { display:grid; grid-template-columns:96px minmax(0, 1fr); gap:16px; padding-bottom:18px; border-bottom:1px solid #ececef; }
+.nbshop-bag-line h2 { margin:0 0 8px; font-size:20px; }
+.nbshop-bag-line a { color:inherit; text-decoration:none; }
+.nbshop-text-button { margin-top:8px; border:0; background:none; color:#9D1B32; cursor:pointer; padding:0; }
+.nbshop-bag-summary { padding:20px; }
+.nbshop-form-status { min-height:1.4em; }
+.nbshop-image-fallback { display:block; width:100%; height:100%; background:#f5f5f7; }
+@media (max-width: 800px) {
+  .nbshop-detail, .nbshop-bag-line { grid-template-columns:1fr; }
+  .nbshop-wrap { width:min(1120px, calc(100% - 28px)); }
+}

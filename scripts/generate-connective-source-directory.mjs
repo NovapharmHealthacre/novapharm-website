@@ -418,7 +418,7 @@ if (!existsSync(path(sourceFile))) {
   write(collectionPath,cleanCollection);
   // A repeated build must not retain a stale guide when the input is withdrawn.
   if(existsSync(path(guidePage))){
-    assert(read(guidePage).includes('data-npr-indicative-price-reference'),'Unexpected existing price reference page');
+    assert(read(guidePage).includes('data-npr-indicative-price-reference') || read(guidePage).includes('http-equiv="refresh"'),'Unexpected existing price reference page');
     rmSync(path(guidePage));
   }
   if(existsSync(path(guideFile))){

@@ -99,8 +99,8 @@ const megaNavigation = {
     ["Connect", [["Discuss an opportunity", "/contact/?enquiry=Oncology"]]]
   ],
   products: [
-    ["Explore NovaBeauty", [["NovaBeauty and Healthcare", "/products/"], ["Shop all products", "/products/#nps-all-products"], ["Beauty", "/products/nutraxin/collagen/"], ["Health & wellbeing", "/products/health-and-wellbeing/"], ["Gifts & collections", "/corporate-gifts/"]]],
-    ["Discover our brands", [["Nutraxin", "/products/nutraxin/"], ["Vitabiotics", "/products/health-and-wellbeing/?brand=vitabiotics"], ["Centrum", "/products/health-and-wellbeing/?brand=centrum"], ["View all brands", "/products/#nb-brands"]]],
+    ["Explore NovaBeauty", [["NovaBeauty and Healthcare", "/products/"], ["Shop now", "/products/shop/"], ["Nutraceuticals & Supplements", "/products/shop/collection/?handle=nutraceuticals-supplements"], ["Dermatological Skincare", "/products/shop/collection/?handle=dermatological-skincare"], ["Haircare", "/products/shop/collection/?handle=haircare"], ["Personal Care", "/products/shop/collection/?handle=personal-care"], ["Gifts & collections", "/corporate-gifts/"]]],
+    ["Shop collections", [["Nutraceuticals & Supplements", "/products/shop/collection/?handle=nutraceuticals-supplements"], ["Dermatological Skincare", "/products/shop/collection/?handle=dermatological-skincare"], ["Haircare", "/products/shop/collection/?handle=haircare"], ["Personal Care", "/products/shop/collection/?handle=personal-care"]]],
     ["Professional & customer care", [["ESCO Anand", "/products/esco/"], ["Strategic portfolio", "/products/strategic-portfolio/"], ["My account", "/products/nutraxin/account/"], ["Track your order", "/products/track/"], ["Customer care", "/contact/"], ["Business account", "/account-application/"]]]
   ],
   intelligence: [
@@ -143,7 +143,7 @@ function footer() {
         </div>
         <div><h2>Company</h2><a href="/about/">Overview</a><a href="/our-story/">Our story</a><a href="/about/company/">Company profile</a><a href="/leadership/">Leadership</a><a href="/about/governance/">Governance</a><a href="/partner-with-us/">Partners</a><a href="/investor-information/">Investors</a><a href="/careers/">Careers</a></div>
         <div><h2>Capabilities</h2><a href="/distribution/">Distribution</a><a href="/services/">Services</a><a href="/regulatory-services/">Regulatory &amp; Quality</a><a href="/cro/">Clinical Research &amp; CRO</a><a href="/technology/">Technology</a></div>
-        <div><h2>Products</h2><a href="/products/nutraxin/">Nutraxin</a><a href="/products/esco/">ESCO Anand</a><a href="/products/strategic-portfolio/">Strategic portfolio</a><a href="/contact/?enquiry=Product%20opportunity">Discuss an opportunity</a></div>
+        <div><h2>Products</h2><a href="/products/">NovaBeauty</a><a href="/products/shop/">Shop</a><a href="/products/esco/">ESCO Anand</a><a href="/products/strategic-portfolio/">Strategic portfolio</a><a href="/contact/?enquiry=Product%20opportunity">Discuss an opportunity</a></div>
         <div><h2>Connect</h2><a href="/news-insights/">Insights</a><a href="/contact/">Contact</a><a href="/account-application/">${esc(accountCtaLabel)}</a><a href="https://portal.novapharmhealthcare.com/">Secure Portal</a><a href="/products/track/">Check order status</a><a href="/products/nutraxin/account/">Personal orders &amp; account</a><a href="mailto:support@novapharmhealthcare.com">Customer support</a><a href="/trust-centre/">Trust centre</a></div>
       </div>
       <div class="npd-footer-legal"><a href="/legal/privacy/">Privacy</a><a href="/legal/cookies/">Cookies</a><a href="/legal/terms/">Terms</a><a href="/legal/accessibility/">Accessibility</a><button class="footer-link-button" type="button" data-cookie-settings>Cookie settings</button></div>
@@ -479,7 +479,7 @@ function nutraxinBagMain() {
       <div class="nx-checkout-identity-meta"><strong data-nb-guest hidden>Guest checkout available</strong><span><a href="/products/nutraxin/account/">Sign in or create a customer account</a>. Account access activates only after verified email and production security checks.</span></div>
     </div>
     <div class="nx-bag-grid">
-      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/health-and-wellbeing/" class="nx-shop-link">Continue shopping</a></section>
+      <section aria-label="Items in your bag"><div data-nx-bag-items><p class="nx-bag-empty">Loading your saved selections...</p></div><a href="/products/" class="nx-shop-link">Continue shopping</a></section>
       <aside class="nx-bag-summary" aria-label="Order summary"><h2>Bag summary</h2><dl>
         <div><dt>Products</dt><dd data-nx-bag-subtotal>Pending</dd></div>
         <div><dt>Delivery</dt><dd data-nx-bag-delivery>Calculated in Bag</dd></div>

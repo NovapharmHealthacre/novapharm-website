@@ -37,7 +37,10 @@ for (const file of pages.sort()) {
     // Legacy route aliases are not content pages. Admit only self-domain,
     // immediate, noindex redirects with a readable, matching fallback link.
     const content = attr(redirectMeta, 'content') ?? '';
-    const match = /^0;\s*url=(\/(?!\/)[a-z0-9_\/-]*[a-z0-9_\/-])$/i.exec(content);
+    // Path aliases stay query-free. Retired catalogue URLs may land on the
+    // NovaBeauty shop collection or product pages, which identify the item
+    // with a single handle query.
+    const match = /^0;\s*url=(\/(?!\/)[a-z0-9_\/-]*[a-z0-9_\/-]|\/products\/shop\/(?:collection|product)\/\?handle=[a-z0-9]+(?:-[a-z0-9]+)*)$/i.exec(content);
     const target = match?.[1];
     const canonical = attr(nodes.find(x => x.tagName === 'link' && (attr(x, 'rel') ?? '').split(/\s+/).includes('canonical')), 'href');
     const robots = attr(nodes.find(x => x.tagName === 'meta' && attr(x, 'name')?.toLowerCase() === 'robots'), 'content') ?? '';

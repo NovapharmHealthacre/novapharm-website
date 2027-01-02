@@ -15,10 +15,12 @@ if (!main.includes('id="np-products-title">Beautifully considered.<br>Essentiall
 if (!main.includes('id="np-products-collections"') || main.includes('id="nps-essentials"') || /data-nps-brand="nutraxin"|\/assets\/media\/products\/nutraxin\//i.test(main)) throw new Error("Products overview must retain its collections without withdrawn brand imagery or featured items.");
 const featured = [...main.matchAll(/<article class="nps-product" data-nps-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
 if (featured.length !== 0) throw new Error("Withdrawn featured products must not be rendered.");
-for (const route of ["/products/health-and-wellbeing/","/products/esco/","/products/strategic-portfolio/","/products/marketplace/","/products/track/"]) {
+for (const route of ["/products/shop/","/products/esco/","/products/strategic-portfolio/","/products/marketplace/","/products/track/"]) {
   if (!main.includes('href="'+route+'"') || !existsSync(path.join(root,route.slice(1),"index.html"))) throw new Error("Missing Products destination: "+route);
 }
-if (!main.includes("data-nps-quick") || !main.includes("data-nps-bag-items") || !main.includes('href="/products/nutraxin/bag/"') || !html.includes("nutraxin-retail-store.js")) throw new Error("Shared shopping journey missing.");
+if (main.includes("nps-brand-mark") || main.includes("Brand marks identify catalogue collections") || /Floradix|Seven Seas/.test(main)) throw new Error("Retired consumer brand marks remain on the Products page.");
+if ((main.match(/\/products\/shop\/product\/\?handle=/g) || []).length < 25) throw new Error("Products page must list the 25 NovaBeauty shop products.");
+if (!main.includes("data-nps-quick") || !main.includes("data-nps-bag-items") || !main.includes('href="/products/shop/bag/"') || !html.includes("nutraxin-retail-store.js")) throw new Error("Shared shopping journey missing.");
 const approvedDelivery=JSON.parse(readFileSync(path.join(root,"config/retail/approved-nutraxin-reprice-release-20261127.json"),"utf8"));
 if(approvedDelivery.approval!=="granted" || !Number.isSafeInteger(approvedDelivery.deliveryGrossPence) || approvedDelivery.deliveryGrossPence<0) throw Error("Approved delivery schedule missing");
 const deliveryDisclosure='<a href="/legal/returns/" data-nutraxin-delivery-disclosure>Standard UK delivery for Nutraxin is £'+(approvedDelivery.deliveryGrossPence/100).toFixed(2)+' per eligible order.</a>';

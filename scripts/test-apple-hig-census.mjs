@@ -53,6 +53,20 @@ test('only the reviewed same-origin RTL bootstrap is allowed on a redirect', () 
   const injected = redirect.replace('</head>', '<script>alert(1)</script></head>');
   assert.notEqual(verify(injected).status, 0);
 });
+test('retired catalogue redirect to a shop handle query passes', () => {
+  const shop = redirect
+    .replaceAll('/services/', '/products/shop/collection/?handle=haircare')
+    .replace('Continue to Services', 'Continue to the shop');
+  const r = verify(shop);
+  assert.equal(r.status, 0);
+  assert.equal(r.report.results[0].kind, 'legacy-redirect');
+});
+test('redirect query strings outside the shop handle routes fail closed', () => {
+  const unexpected = redirect.replace('0; url=/services/', '0; url=/products/?brand=centrum');
+  const r = verify(unexpected);
+  assert.notEqual(r.status, 0);
+  assert.match(r.report.results[0].problems.join(' '), /invalid legacy redirect target/);
+});
 test('external redirect fails closed', () => {
   const r = verify(redirect.replace('0; url=/services/', '0; url=https://example.com/'));
   assert.notEqual(r.status, 0);

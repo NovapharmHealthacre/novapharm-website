@@ -61,9 +61,7 @@ if (approvedRetail.length) {
       product.imageRightsConfirmed === true && product.publicListingApproved === true,
       "Duplicate or unapproved retail identity");
     seenGtin.add(product.ean);
-    expectedCanonicalFiles.add("products/health-and-wellbeing/" + product.ean + "/index.html");
   }
-  expectedCanonicalFiles.add("products/health-and-wellbeing/index.html");
 }
 
 const registeredFiles = register.map((page) => page.file);

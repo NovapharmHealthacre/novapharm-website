@@ -1,0 +1,43 @@
+{
+  "schema": "novapharm-novabeauty-shop-catalogue-v1",
+  "source": "Shopify Admin catalogue for cpzy-tjrp4a-7i.myshopify.com",
+  "currency": "GBP",
+  "productCount": 25,
+  "collections": [
+    { "title": "Nutraceuticals & Supplements", "handle": "nutraceuticals-supplements" },
+    { "title": "Dermatological Skincare", "handle": "dermatological-skincare" },
+    { "title": "Haircare", "handle": "haircare" },
+    { "title": "Personal Care", "handle": "personal-care" }
+  ],
+  "products": [
+    { "handle": "optimum-nutrition-micronised-creatine-monohydrate-634g", "title": "Optimum Nutrition Micronised Creatine Monohydrate, 634g", "vendor": "Optimum Nutrition", "collection": "nutraceuticals-supplements" },
+    { "handle": "wellgard-pure-collagen-powder-400g", "title": "Wellgard Pure Collagen Powder, 400g", "vendor": "Wellgard", "collection": "nutraceuticals-supplements" },
+    { "handle": "zipvit-omega-3-fish-oil-2000mg-120-softgels", "title": "Zipvit Omega 3 Fish Oil 2000mg, 120 softgels", "vendor": "Zipvit", "collection": "nutraceuticals-supplements" },
+    { "handle": "bio-kult-everyday-120-capsules", "title": "Bio-Kult Everyday, 120 capsules", "vendor": "Bio-Kult", "collection": "nutraceuticals-supplements" },
+    { "handle": "solgar-magnesium-glycinate-240mg-60-caps", "title": "Solgar Magnesium Glycinate 240mg, 60 caps", "vendor": "Solgar", "collection": "nutraceuticals-supplements" },
+    { "handle": "optibac-every-day-30-capsules", "title": "Optibac Every Day, 30 capsules", "vendor": "Optibac", "collection": "nutraceuticals-supplements" },
+    { "handle": "vitabiotics-ultra-vitamin-d3-1000iu-96-tablets", "title": "Vitabiotics Ultra Vitamin D3 1000IU, 96 tablets", "vendor": "Vitabiotics", "collection": "nutraceuticals-supplements" },
+    { "handle": "centrum-advance-multivitamin-100-tablets", "title": "Centrum Advance multivitamin, 100 tablets", "vendor": "Centrum", "collection": "nutraceuticals-supplements" },
+    { "handle": "bulk-creatine-monohydrate-powder-500g", "title": "Bulk Creatine Monohydrate Powder, 500g", "vendor": "Bulk", "collection": "nutraceuticals-supplements" },
+    { "handle": "high5-zero-electrolyte-tablets-berry-20-tabs", "title": "HIGH5 ZERO Electrolyte Tablets, Berry, 20 tabs", "vendor": "HIGH5", "collection": "nutraceuticals-supplements" },
+    { "handle": "la-roche-posay-cicaplast-baume-b5-100ml", "title": "La Roche-Posay Cicaplast Baume B5+, 100ml", "vendor": "La Roche-Posay", "collection": "dermatological-skincare" },
+    { "handle": "cerave-moisturising-cream-dry-to-very-dry-skin", "title": "CeraVe Moisturising Cream, dry to very dry skin", "vendor": "CeraVe", "collection": "dermatological-skincare" },
+    { "handle": "cerave-hydrating-cleanser-236ml", "title": "CeraVe Hydrating Cleanser, 236ml", "vendor": "CeraVe", "collection": "dermatological-skincare" },
+    { "handle": "cerave-blemish-control-cleanser-salicylic-acid-473ml", "title": "CeraVe Blemish Control Cleanser (salicylic acid), 473ml", "vendor": "CeraVe", "collection": "dermatological-skincare" },
+    { "handle": "cerave-am-facial-moisturising-lotion-spf50", "title": "CeraVe AM Facial Moisturising Lotion SPF50", "vendor": "CeraVe", "collection": "dermatological-skincare" },
+    { "handle": "cerave-foaming-cleanser-normal-to-oily-skin", "title": "CeraVe Foaming Cleanser, normal to oily skin", "vendor": "CeraVe", "collection": "dermatological-skincare" },
+    { "handle": "the-ordinary-natural-moisturizing-factors-ha", "title": "The Ordinary Natural Moisturizing Factors + HA", "vendor": "The Ordinary", "collection": "dermatological-skincare" },
+    { "handle": "paulas-choice-skin-perfecting-2-bha-liquid-exfoliant", "title": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant", "vendor": "Paula's Choice", "collection": "dermatological-skincare" },
+    { "handle": "the-ordinary-glycolic-acid-7-exfoliating-toner", "title": "The Ordinary Glycolic Acid 7% Exfoliating Toner", "vendor": "The Ordinary", "collection": "dermatological-skincare" },
+    { "handle": "the-ordinary-hyaluronic-acid-2-b5-30ml", "title": "The Ordinary Hyaluronic Acid 2% + B5, 30ml", "vendor": "The Ordinary", "collection": "dermatological-skincare" },
+    { "handle": "color-wow-dream-coat-supernatural-spray", "title": "Color Wow Dream Coat Supernatural Spray", "vendor": "Color Wow", "collection": "haircare" },
+    { "handle": "revlon-professional-uniqone-hair-treatment", "title": "Revlon Professional UniqOne Hair Treatment", "vendor": "Revlon Professional", "collection": "haircare" },
+    { "handle": "cerave-moisturising-lotion-473ml", "title": "CeraVe Moisturising Lotion, 473ml", "vendor": "CeraVe", "collection": "personal-care" },
+    { "handle": "bio-oil-skincare-oil-200ml", "title": "Bio-Oil Skincare Oil, 200ml", "vendor": "Bio-Oil", "collection": "personal-care" },
+    { "handle": "aveeno-skin-relief-moisturising-lotion-500ml", "title": "Aveeno Skin Relief Moisturising Lotion, 500ml", "vendor": "Aveeno", "collection": "personal-care" }
+  ],
+  "legacyProductRedirects": {
+    "5000309008108": "/products/shop/product/?handle=centrum-advance-multivitamin-100-tablets",
+    "5021265243372": "/products/shop/product/?handle=vitabiotics-ultra-vitamin-d3-1000iu-96-tablets"
+  }
+}

@@ -77,6 +77,7 @@
     "test:backend-activation": "node scripts/test-backend-activation.mjs",
     "test:production-security": "node scripts/test-production-security.mjs",
     "test:cookies": "node scripts/test-cookie-consent.mjs && node scripts/test-consent-analytics.mjs && node --test scripts/test-pharmacy-partners.mjs",
+    "test:novabeauty-shop": "node --test scripts/test-novabeauty-shopify-shop.mjs",
     "test:backup-restore": "node scripts/test-backup-restore.mjs",
     "test:preview-security": "node scripts/test-preview-security.mjs",
     "test:session-restart": "node scripts/test-session-restart.mjs",
@@ -168,7 +169,7 @@
     "test:commerce-stock-live": "node --test scripts/test-commerce-stock-live.mjs",
     "test:visual-search": "node --test scripts/test-intelligence-visual-search.mjs",
     "native:branding:validate": "node --test scripts/test-native-intelligence-brand-icons.mjs",
-    "test:multibrand-retail": "node --test scripts/test-multibrand-retail.mjs scripts/test-connective-consumer-research.mjs scripts/test-connective-source-directory.mjs scripts/test-connective-photo-assets.mjs"
+    "test:multibrand-retail": "node --test scripts/test-multibrand-retail.mjs scripts/test-connective-consumer-research.mjs scripts/test-connective-source-directory.mjs scripts/test-connective-photo-assets.mjs scripts/test-novabeauty-products-landing.mjs"
   },
   "engines": {
     "node": "24.x",
