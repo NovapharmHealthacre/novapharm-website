@@ -1,7 +1,7 @@
 {
   "name": "NovaPharm Healthcare",
   "short_name": "NovaPharm",
-  "description": "NovaPharm Healthcare is a UK-based pharmaceutical and healthcare company focused on pharmaceutical market access, nutraceuticals, medical devices and healthcare intelligence, and developing regulated wholesale distribution capabilities subject to applicable authorisations.",
+  "description": "An active UK-based, compliance-first and technology-enabled B2B pharmaceutical company developing regulated trading, sourcing and wholesale distribution capabilities for oncology, specialty and licensed medicines.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -25,6 +25,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Products",
+      "short_name": "Products",
+      "description": "Explore NovaPharm public product ranges",
+      "url": "/products/"
+    },
+    {
+      "name": "Contact NovaPharm",
+      "short_name": "Contact",
+      "description": "Send a public business enquiry",
+      "url": "/contact/"
     }
   ]
 }

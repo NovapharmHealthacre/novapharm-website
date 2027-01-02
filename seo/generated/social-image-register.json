@@ -2,22 +2,22 @@
   {
     "route": "/",
     "page": "https://novapharmhealthcare.com/",
-    "url": "/assets/media/home/earth-reference-1400.jpg",
+    "url": "/assets/media/home/supply-network-hero.jpg",
     "type": "image/jpeg",
     "width": 1672,
     "height": 941,
-    "alt": "Illustrative atmospheric Earth horizon at sunrise, cropped from the approved NovaPharm homepage composition",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/home/earth-reference-1400.jpg"
+    "alt": "Governed pharmaceutical supply network visual",
+    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/home/supply-network-hero.jpg"
   },
   {
     "route": "/about/",
     "page": "https://novapharmhealthcare.com/about/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
+    "url": "/assets/media/modules/about-operating-model.jpg",
     "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
+    "width": 1600,
+    "height": 900,
+    "alt": "Representative operating-model review",
+    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/modules/about-operating-model.jpg"
   },
   {
     "route": "/about/company/",
@@ -58,36 +58,6 @@
     "height": 900,
     "alt": "Representative cross-functional service delivery",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/modules/services-connected-execution.jpg"
-  },
-  {
-    "route": "/distribution/",
-    "page": "https://novapharmhealthcare.com/distribution/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
-    "route": "/market-access/",
-    "page": "https://novapharmhealthcare.com/market-access/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
-    "route": "/markets/",
-    "page": "https://novapharmhealthcare.com/markets/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
   },
   {
     "route": "/capabilities/",
@@ -352,12 +322,12 @@
   {
     "route": "/leadership/nishita-trivedi/",
     "page": "https://novapharmhealthcare.com/leadership/nishita-trivedi/",
-    "url": "/assets/media/leadership/nishita-trivedi-960.jpg",
+    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
     "type": "image/jpeg",
-    "width": 960,
-    "height": 1200,
-    "alt": "Dr Nishita Trivedi, Chief Technology Officer and Responsible Person at NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/leadership/nishita-trivedi-960.jpg"
+    "width": 1200,
+    "height": 630,
+    "alt": "NovaPharm Healthcare",
+    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
   },
   {
     "route": "/news-insights/batch-to-buyer-pharmaceutical-traceability/",
@@ -420,16 +390,6 @@
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/insights/three-pillar-sourcing.jpg"
   },
   {
-    "route": "/products/nutraxin/account/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/account/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
     "route": "/products/nutraxin/artoflex-90-tablets/",
     "page": "https://novapharmhealthcare.com/products/nutraxin/artoflex-90-tablets/",
     "url": "/assets/media/products/nutraxin/artoflex-90-tablets.png",
@@ -438,26 +398,6 @@
     "height": 700,
     "alt": "Nutraxin artoflex 90 tablets catalogue pack reference",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/artoflex-90-tablets.png"
-  },
-  {
-    "route": "/products/nutraxin/bag/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/bag/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
-    "route": "/products/nutraxin/collagen/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/collagen/",
-    "url": "/assets/media/products/nutraxin/collagen-gold-30-tablets.png",
-    "type": "image/png",
-    "width": 980,
-    "height": 654,
-    "alt": "Nutraxin Gold Quality Collagen box and 30-tablet bottle",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png"
   },
   {
     "route": "/products/nutraxin/collagen-complex-90-tablets/",
@@ -490,16 +430,6 @@
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/collagen-gold-30-tablets.png"
   },
   {
-    "route": "/products/nutraxin/gift-cards/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/gift-cards/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
     "route": "/products/nutraxin/l-carnitine-60-tablets/",
     "page": "https://novapharmhealthcare.com/products/nutraxin/l-carnitine-60-tablets/",
     "url": "/assets/media/products/nutraxin/l-carnitine-60-tablets.png",
@@ -508,16 +438,6 @@
     "height": 700,
     "alt": "Nutraxin l carnitine 60 tablets catalogue pack reference",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/l-carnitine-60-tablets.png"
-  },
-  {
-    "route": "/products/nutraxin/magnesium/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/magnesium/",
-    "url": "/assets/media/products/nutraxin/magnesium-complex-60-tablets.png",
-    "type": "image/png",
-    "width": 700,
-    "height": 700,
-    "alt": "Nutraxin Magnesium Complex and Vitamin B6 box and 60-tablet bottle",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/magnesium-complex-60-tablets.png"
   },
   {
     "route": "/products/nutraxin/magnesium-complex-60-tablets/",
@@ -560,26 +480,6 @@
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/multivitamin-mineral-energy-60-tablets.png"
   },
   {
-    "route": "/products/nutraxin/multivitamins/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/multivitamins/",
-    "url": "/assets/media/products/nutraxin/multivitamin-mineral-energy-60-tablets.png",
-    "type": "image/png",
-    "width": 700,
-    "height": 700,
-    "alt": "Nutraxin Multivitamin Mineral Energy box and 60-tablet bottle",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/multivitamin-mineral-energy-60-tablets.png"
-  },
-  {
-    "route": "/products/nutraxin/order-request/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/order-request/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
-  },
-  {
     "route": "/products/nutraxin/vitamin-b12-60-sublingual-tablets/",
     "page": "https://novapharmhealthcare.com/products/nutraxin/vitamin-b12-60-sublingual-tablets/",
     "url": "/assets/media/products/nutraxin/vitamin-b12-60-sublingual-tablets.png",
@@ -588,16 +488,6 @@
     "height": 700,
     "alt": "Nutraxin vitamin b12 60 sublingual tablets catalogue pack reference",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-b12-60-sublingual-tablets.png"
-  },
-  {
-    "route": "/products/nutraxin/vitamin-c/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/vitamin-c/",
-    "url": "/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png",
-    "type": "image/png",
-    "width": 700,
-    "height": 700,
-    "alt": "Nutraxin Vitamin C 1000 mg box and 30-tablet bottle",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-1000mg-30-tablets.png"
   },
   {
     "route": "/products/nutraxin/vitamin-c-1000mg-30-tablets/",
@@ -618,16 +508,6 @@
     "height": 700,
     "alt": "Nutraxin vitamin c 500mg chewable 30 tablets catalogue pack reference",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-c-500mg-chewable-30-tablets.png"
-  },
-  {
-    "route": "/products/nutraxin/vitamin-d/",
-    "page": "https://novapharmhealthcare.com/products/nutraxin/vitamin-d/",
-    "url": "/assets/media/products/nutraxin/vitamin-d3-120-tablets.png",
-    "type": "image/png",
-    "width": 700,
-    "height": 700,
-    "alt": "Nutraxin Vitamin D3 1000 IU box and 120-tablet bottle",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/vitamin-d3-120-tablets.png"
   },
   {
     "route": "/products/nutraxin/vitamin-d3-120-tablets/",
@@ -698,15 +578,5 @@
     "height": 700,
     "alt": "Nutraxin womens multivitamin complex 60 tablets catalogue pack reference",
     "absoluteUrl": "https://novapharmhealthcare.com/assets/media/products/nutraxin/womens-multivitamin-complex-60-tablets.png"
-  },
-  {
-    "route": "/pharmacy-partners/",
-    "page": "https://novapharmhealthcare.com/pharmacy-partners/",
-    "url": "/assets/brand/novapharm-open-graph-1200x630-white.jpg",
-    "type": "image/jpeg",
-    "width": 1200,
-    "height": 630,
-    "alt": "NovaPharm Healthcare",
-    "absoluteUrl": "https://novapharmhealthcare.com/assets/brand/novapharm-open-graph-1200x630-white.jpg"
   }
 ]
