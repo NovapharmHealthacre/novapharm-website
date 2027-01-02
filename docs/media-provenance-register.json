@@ -697,6 +697,456 @@
       "reviewStatus": "Owner-approved corporate Capabilities design, generated-source provenance identified, derivative visually corroborated; image does not depict a real NovaPharm facility, medicine approval or active service.",
       "detailedRegister": "https://github.com/NovapharmHealthacre/novapharm-website/pull/397",
       "derivativeMatchEvidence": "Review against screenshot's Earth-horizon region: 9×8 greyscale difference hash within 4 bits of cropped-file inventory hash (supporting visual match, not bit-for-bit verification)."
+    },
+    {
+      "id": "novabeauty-optimum-nutrition-micronised-creatine-monohydrate-634g",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/optimum-nutrition-micronised-creatine-monohydrate-634g/optimum-nutrition-micronised-creatine-monohydrate-634g.png",
+      "creator": "Optimum Nutrition",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/optimum-nutrition-micronised-creatine-monohydrate-634g/optimum-nutrition-micronised-creatine-monohydrate-634g.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/optimum-nutrition-micronised-creatine-monohydrate-634g",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#optimum-nutrition-micronised-creatine-monohydrate-634g"
+    },
+    {
+      "id": "novabeauty-wellgard-pure-collagen-powder-400g",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/wellgard-pure-collagen-powder-400g/wellgard-pure-collagen-powder-400g.png",
+      "creator": "Wellgard",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/wellgard-pure-collagen-powder-400g/wellgard-pure-collagen-powder-400g.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Local delivery copy converted from the CloudFront PNG to JPEG so the public file stays within the 800 KB ceiling. Pack artwork is otherwise unchanged.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/wellgard-pure-collagen-powder-400g",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#wellgard-pure-collagen-powder-400g"
+    },
+    {
+      "id": "novabeauty-zipvit-omega-3-fish-oil-2000mg-120-softgels",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/zipvit-omega-3-fish-oil-2000mg-120-softgels/zipvit-omega-3-fish-oil-2000mg-120-softgels.jpg",
+      "creator": "Zipvit",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/zipvit-omega-3-fish-oil-2000mg-120-softgels/zipvit-omega-3-fish-oil-2000mg-120-softgels.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/zipvit-omega-3-fish-oil-2000mg-120-softgels",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#zipvit-omega-3-fish-oil-2000mg-120-softgels"
+    },
+    {
+      "id": "novabeauty-bio-kult-everyday-120-capsules",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/bio-kult-everyday-120-capsules/bio-kult-everyday-120-capsules.jpg",
+      "creator": "Bio-Kult",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/bio-kult-everyday-120-capsules/bio-kult-everyday-120-capsules.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/bio-kult-everyday-120-capsules",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#bio-kult-everyday-120-capsules"
+    },
+    {
+      "id": "novabeauty-solgar-magnesium-glycinate-240mg-60-caps",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/solgar-magnesium-glycinate-240mg-60-caps/solgar-magnesium-glycinate-240mg-60-caps.png",
+      "creator": "Solgar",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/solgar-magnesium-glycinate-240mg-60-caps/solgar-magnesium-glycinate-240mg-60-caps.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Local delivery copy converted from the CloudFront PNG to JPEG so the public file stays within the 800 KB ceiling. Pack artwork is otherwise unchanged.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/solgar-magnesium-glycinate-240mg-60-caps",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#solgar-magnesium-glycinate-240mg-60-caps"
+    },
+    {
+      "id": "novabeauty-optibac-every-day-30-capsules",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/optibac-every-day-30-capsules/optibac-every-day-30-capsules.png",
+      "creator": "Optibac",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/optibac-every-day-30-capsules/optibac-every-day-30-capsules.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/optibac-every-day-30-capsules",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#optibac-every-day-30-capsules"
+    },
+    {
+      "id": "novabeauty-vitabiotics-ultra-vitamin-d3-1000iu-96-tablets",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets.png",
+      "creator": "Vitabiotics",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/vitabiotics-ultra-vitamin-d3-1000iu-96-tablets",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#vitabiotics-ultra-vitamin-d3-1000iu-96-tablets"
+    },
+    {
+      "id": "novabeauty-centrum-advance-multivitamin-100-tablets",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/centrum-advance-multivitamin-100-tablets/centrum-advance-multivitamin-100-tablets.jpg",
+      "creator": "Centrum",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/centrum-advance-multivitamin-100-tablets/centrum-advance-multivitamin-100-tablets.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/centrum-advance-multivitamin-100-tablets",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#centrum-advance-multivitamin-100-tablets"
+    },
+    {
+      "id": "novabeauty-bulk-creatine-monohydrate-powder-500g",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/bulk-creatine-monohydrate-powder-500g/bulk-creatine-monohydrate-powder-500g.jpg",
+      "creator": "Bulk",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/bulk-creatine-monohydrate-powder-500g/bulk-creatine-monohydrate-powder-500g.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/bulk-creatine-monohydrate-powder-500g",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#bulk-creatine-monohydrate-powder-500g"
+    },
+    {
+      "id": "novabeauty-high5-zero-electrolyte-tablets-berry-20-tabs",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/high5-zero-electrolyte-tablets-berry-20-tabs/high5-zero-electrolyte-tablets-berry-20-tabs.png",
+      "creator": "HIGH5",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/high5-zero-electrolyte-tablets-berry-20-tabs/high5-zero-electrolyte-tablets-berry-20-tabs.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/high5-zero-electrolyte-tablets-berry-20-tabs",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#high5-zero-electrolyte-tablets-berry-20-tabs"
+    },
+    {
+      "id": "novabeauty-la-roche-posay-cicaplast-baume-b5-100ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/la-roche-posay-cicaplast-baume-b5-100ml/la-roche-posay-cicaplast-baume-b5-100ml.jpg",
+      "creator": "La Roche-Posay",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/la-roche-posay-cicaplast-baume-b5-100ml/la-roche-posay-cicaplast-baume-b5-100ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/la-roche-posay-cicaplast-baume-b5-100ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#la-roche-posay-cicaplast-baume-b5-100ml"
+    },
+    {
+      "id": "novabeauty-cerave-moisturising-cream-dry-to-very-dry-skin",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-moisturising-cream-dry-to-very-dry-skin/cerave-moisturising-cream-dry-to-very-dry-skin.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-moisturising-cream-dry-to-very-dry-skin/cerave-moisturising-cream-dry-to-very-dry-skin.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-moisturising-cream-dry-to-very-dry-skin",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-moisturising-cream-dry-to-very-dry-skin"
+    },
+    {
+      "id": "novabeauty-cerave-hydrating-cleanser-236ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-hydrating-cleanser-236ml/cerave-hydrating-cleanser-236ml.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-hydrating-cleanser-236ml/cerave-hydrating-cleanser-236ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-hydrating-cleanser-236ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-hydrating-cleanser-236ml"
+    },
+    {
+      "id": "novabeauty-cerave-blemish-control-cleanser-salicylic-acid-473ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-blemish-control-cleanser-salicylic-acid-473ml/cerave-blemish-control-cleanser-salicylic-acid-473ml.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-blemish-control-cleanser-salicylic-acid-473ml/cerave-blemish-control-cleanser-salicylic-acid-473ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-blemish-control-cleanser-salicylic-acid-473ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-blemish-control-cleanser-salicylic-acid-473ml"
+    },
+    {
+      "id": "novabeauty-cerave-am-facial-moisturising-lotion-spf50",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-am-facial-moisturising-lotion-spf50/cerave-am-facial-moisturising-lotion-spf50.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-am-facial-moisturising-lotion-spf50/cerave-am-facial-moisturising-lotion-spf50.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-am-facial-moisturising-lotion-spf50",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-am-facial-moisturising-lotion-spf50"
+    },
+    {
+      "id": "novabeauty-cerave-foaming-cleanser-normal-to-oily-skin",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-foaming-cleanser-normal-to-oily-skin/cerave-foaming-cleanser-normal-to-oily-skin.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-foaming-cleanser-normal-to-oily-skin/cerave-foaming-cleanser-normal-to-oily-skin.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-foaming-cleanser-normal-to-oily-skin",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-foaming-cleanser-normal-to-oily-skin"
+    },
+    {
+      "id": "novabeauty-the-ordinary-natural-moisturizing-factors-ha",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-natural-moisturizing-factors-ha/the-ordinary-natural-moisturizing-factors-ha.png",
+      "creator": "The Ordinary",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-natural-moisturizing-factors-ha/the-ordinary-natural-moisturizing-factors-ha.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/the-ordinary-natural-moisturizing-factors-ha",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#the-ordinary-natural-moisturizing-factors-ha"
+    },
+    {
+      "id": "novabeauty-paulas-choice-skin-perfecting-2-bha-liquid-exfoliant",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant-30ml.png",
+      "creator": "Paula's Choice",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant-30ml.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant-30ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#paulas-choice-skin-perfecting-2-bha-liquid-exfoliant"
+    },
+    {
+      "id": "novabeauty-the-ordinary-glycolic-acid-7-exfoliating-toner",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-glycolic-acid-7-exfoliating-toner/the-ordinary-glycolic-acid-7-exfoliating-toner-240ml.jpg",
+      "creator": "The Ordinary",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-glycolic-acid-7-exfoliating-toner/the-ordinary-glycolic-acid-7-exfoliating-toner-240ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/the-ordinary-glycolic-acid-7-exfoliating-toner-240ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#the-ordinary-glycolic-acid-7-exfoliating-toner"
+    },
+    {
+      "id": "novabeauty-the-ordinary-hyaluronic-acid-2-b5-30ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-hyaluronic-acid-2-b5-30ml/the-ordinary-hyaluronic-acid-2-b5-30ml.png",
+      "creator": "The Ordinary",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/the-ordinary-hyaluronic-acid-2-b5-30ml/the-ordinary-hyaluronic-acid-2-b5-30ml.png",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/the-ordinary-hyaluronic-acid-2-b5-30ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#the-ordinary-hyaluronic-acid-2-b5-30ml"
+    },
+    {
+      "id": "novabeauty-color-wow-dream-coat-supernatural-spray",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/color-wow-dream-coat-supernatural-spray/color-wow-dream-coat-supernatural-spray.jpg",
+      "creator": "Color Wow",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/color-wow-dream-coat-supernatural-spray/color-wow-dream-coat-supernatural-spray.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/color-wow-dream-coat-supernatural-spray",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#color-wow-dream-coat-supernatural-spray"
+    },
+    {
+      "id": "novabeauty-revlon-professional-uniqone-hair-treatment",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/revlon-professional-uniqone-hair-treatment/revlon-professional-uniqone-hair-treatment.webp",
+      "creator": "Revlon Professional",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/revlon-professional-uniqone-hair-treatment/revlon-professional-uniqone-hair-treatment.webp",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/revlon-professional-uniqone-hair-treatment",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#revlon-professional-uniqone-hair-treatment"
+    },
+    {
+      "id": "novabeauty-cerave-moisturising-lotion-473ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-moisturising-lotion-473ml/cerave-moisturising-lotion-473ml.jpg",
+      "creator": "CeraVe",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/cerave-moisturising-lotion-473ml/cerave-moisturising-lotion-473ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/cerave-moisturising-lotion-473ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#cerave-moisturising-lotion-473ml"
+    },
+    {
+      "id": "novabeauty-bio-oil-skincare-oil-200ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/bio-oil-skincare-oil-200ml/bio-oil-skincare-oil-200ml.jpg",
+      "creator": "Bio-Oil",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/bio-oil-skincare-oil-200ml/bio-oil-skincare-oil-200ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/bio-oil-skincare-oil-200ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#bio-oil-skincare-oil-200ml"
+    },
+    {
+      "id": "novabeauty-aveeno-skin-relief-moisturising-lotion-500ml",
+      "sourceType": "owner-directed-catalogue-packshot",
+      "source": "https://d3gl5ezu3adjru.cloudfront.net/products/aveeno-skin-relief-moisturising-lotion-500ml/aveeno-skin-relief-moisturising-lotion-500ml.jpg",
+      "creator": "Aveeno",
+      "originalUrl": "https://d3gl5ezu3adjru.cloudfront.net/products/aveeno-skin-relief-moisturising-lotion-500ml/aveeno-skin-relief-moisturising-lotion-500ml.jpg",
+      "licence": "Owner directed use of the NovaBeauty CloudFront packshot for this shop candidate. Underlying brand-artwork rights remain an owner-controlled confirmation before production publication.",
+      "acquisitionDate": "2027-01-02",
+      "modificationPermitted": true,
+      "modifications": "Byte copy of the CloudFront packshot for governed local delivery.",
+      "generatedPrompt": null,
+      "publicBase": "/assets/media/novabeauty/aveeno-skin-relief-moisturising-lotion-500ml",
+      "pagesUsingIt": [
+        "/products/"
+      ],
+      "reviewStatus": "approved_for_pr_candidate_owner_review",
+      "detailedRegister": "assets/data/novabeauty-shop-catalogue.json#aveeno-skin-relief-moisturising-lotion-500ml"
     }
   ]
 }
