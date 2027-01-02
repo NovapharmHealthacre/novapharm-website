@@ -168,15 +168,16 @@ assert.match(contactCss, /np-contact-reference-submit/);
 assert.match(contactCss, /@media \(max-width: 700px\)/);
 
 const products = text("products/index.html");
-const approvedCollections = ['href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const approvedCollections = ['href="/products/shop/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
 const productsMain=products.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
 assert.ok(productsMain,"Products main missing");
-const collectionPositions = approvedCollections.map((marker) => products.slice(products.indexOf('id="np-products-collections"')).indexOf(marker));
+const collectionPositions = approvedCollections.map((marker) => productsMain.indexOf(marker));
 assert.ok(collectionPositions.every((pos) => pos >= 0) &&
   collectionPositions.every((pos, i) => i === 0 || pos > collectionPositions[i - 1]),
-  "approved Products experience must retain health and wellbeing, ESCO and strategic pharmaceutical collections in order");
+  "approved Products experience must retain the shop, ESCO and strategic pharmaceutical collections in order");
 assert.match(products, /<h1 id="np-products-title">Beautifully considered\.<br>Essentially yours\.<\/h1>/);
-assert.match(products, /data-photo-mode="original-packshot"/, "genuine product photography remains present");
+assert.match(productsMain, /href="\/products\/shop\/product\/\?handle=/, "NovaBeauty shop products remain listed");
+assert.doesNotMatch(productsMain, /nps-brand-mark|Floradix/, "retired consumer brand marks must stay off the Products page");
 assert.doesNotMatch(productsMain, /href="\/products\/nutraxin\/"|data-nps-brand="nutraxin"|data-nps-slug=/i, "Withdrawn catalogue or featured products remain in the Products main");
 assert.match(products, /href="\/products\/strategic-portfolio\/"/);
 const deliveryApproval = JSON.parse(text("config/retail/approved-nutraxin-reprice-release-20261127.json"));

@@ -130,13 +130,13 @@ if (regulatoryStages !== 7) failures.push(`Regulatory page: expected 7 governanc
 const nutraxinProducts = (pages.nutraxin.match(/class="nx-product-card"/g) ?? []).length;
 if (nutraxinProducts !== 19) failures.push(`Nutraxin catalogue: expected 19 product cards, found ${nutraxinProducts}.`);
 
-const collectionPanels = ['href="/products/health-and-wellbeing/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
+const collectionPanels = ['href="/products/shop/"','href="/products/esco/"','href="/products/strategic-portfolio/"'];
 if (/data-nps-brand="nutraxin"|\/assets\/media\/products\/nutraxin\//i.test(pages.products)) failures.push("Withdrawn promotional brand or pack image remains in Products.");
-const collections = pages.products.slice(pages.products.indexOf('id="np-products-collections"'));
+const collections = pages.products.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? "";
 const panelPositions = collectionPanels.map((marker) => collections.indexOf(marker));
 if (panelPositions.some((position) => position < 0) ||
     panelPositions.some((position, index) => index > 0 && position <= panelPositions[index - 1])) {
-  failures.push("Products hierarchy: approved consumer and professional collections must appear in order.");
+  failures.push("Products hierarchy: shop and professional collections must appear in order.");
 }
 
 // The sole inline-vector exception is the byte-exact, owner-approved NovaBeauty wordmark.

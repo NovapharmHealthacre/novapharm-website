@@ -23,6 +23,10 @@ body[data-nb-shop] { background:#fff; color:#1d1d1f; }
 .nbshop-card-media img { height:100%; object-fit:contain; }
 .nbshop-card h3, .nbshop-card-vendor, .nbshop-price { margin:10px 16px 0; }
 .nbshop-card-vendor { color:#6e6e73; font-size:13px; }
+.nbshop-card-note { margin:8px 16px 0; color:#6e6e73; font-size:14px; }
+.nbshop-breadcrumb { display:flex; gap:8px; align-items:center; padding:16px 0 0; color:#6e6e73; }
+.nbshop-breadcrumb a { color:#1d1d1f; }
+.nb-shop-soon { margin-top:16px; color:#515154; max-width:42rem; }
 .nbshop-price { font-weight:650; }
 .nbshop-price span { display:block; margin-top:4px; color:#6e6e73; font-size:13px; font-weight:450; }
 .nbshop-empty { margin:28px 0 56px; padding:32px; }

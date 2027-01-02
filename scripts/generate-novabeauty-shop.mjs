@@ -126,6 +126,7 @@ ${header}
     <p class="nbshop-lead">${escapeHtml(page.lead)}</p>
     <p class="nbshop-vat">When the shop is open, UK prices are shown in pounds sterling and include VAT.</p>
   </div>
+  <nav class="nbshop-wrap nbshop-breadcrumb" aria-label="Breadcrumb"><a href="/products/">Products</a><span aria-hidden="true">/</span><a href="/products/shop/">Shop</a></nav>
   ${nav(page.page)}
   <p class="nbshop-status" data-nb-shop-status role="status" aria-live="polite"></p>
   <div class="nbshop-wrap" data-nb-shop-root>

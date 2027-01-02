@@ -153,9 +153,8 @@ test("Brand logos use stable collection filters and exact catalogue brand matchi
  const brands=["biogaia","bioglan","centrum","salus","seven-seas","vicks","vitabiotics"];
  for(const path of ["../src/content/products-editorial.html","../products/index.html"]){
   const html=readFileSync(new URL(path,import.meta.url),"utf8");
-  for(const brand of brands){
-   assert(html.includes('href="/products/health-and-wellbeing/?brand='+brand+'" class="nps-brand-mark'));
-  }
+  assert(!html.includes("nps-brand-mark"));
+  assert(!html.includes("Brand marks identify catalogue collections"));
   assert(!html.includes('href="/products/nutraxin/" class="nps-brand-mark'));
   assert(!html.includes('/assets/media/brands/nutraxin.png'));
  }

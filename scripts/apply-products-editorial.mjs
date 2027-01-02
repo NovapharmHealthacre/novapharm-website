@@ -17,6 +17,7 @@ const mains=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/g)||[];
 if (mains.length!==1) throw new Error("Expected exactly one generated Products main.");
 html=html.replace(mains[0],()=>template);
 if(!html.includes('href="'+sheet+'"')) html=html.replace("</head>",'  <link rel="stylesheet" href="'+sheet+'">\n</head>');
+if(!html.includes('href="/assets/css/novabeauty-shop.css"')) html=html.replace("</head>",'  <link rel="stylesheet" href="/assets/css/novabeauty-shop.css">\n</head>');
 if(!html.includes('src="/assets/js/nutraxin-retail-store.js"')) html=html.replace("</body>",'<script type="module" src="/assets/js/nutraxin-retail-store.js"></script>\n</body>');
 const escoLink='<a href="/products/esco/">ESCO Anand</a>';
 const local=html.match(/<nav class="npd-local-nav"[\s\S]*?<\/nav>/)?.[0];
@@ -30,7 +31,7 @@ if (meg && !meg.includes('href="/products/esco/"')) {
 // Retain the established Products identity without the discontinued brand in metadata.
 html=html.replace(/Products \| Nutraxin (?:&amp;|&) Pharmaceutical Portfolio \| NovaPharm/g,"Products | Health and Wellbeing | NovaPharm");
 html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Discover NovaBeauty and Healthcare, health and wellbeing products, ESCO Anand equipment and the NovaPharm strategic pharmaceutical portfolio.">');
-const required=['Beautifully considered.','Essentially yours.','data-novabeauty-signature','data-nps-quick','data-nps-bag-items','href="/products/esco/"','href="/products/strategic-portfolio/"','href="/products/health-and-wellbeing/"','Regulated wholesale supply has not commenced'];
+const required=['Beautifully considered.','Essentially yours.','data-novabeauty-signature','data-nps-quick','data-nps-bag-items','href="/products/esco/"','href="/products/strategic-portfolio/"','href="/products/shop/"','href="/products/shop/product/?handle=centrum-advance-multivitamin-100-tablets"','Regulated wholesale supply has not commenced'];
 if (required.some(x=>!html.includes(x)) || (html.match(/<h1\b/g)||[]).length!==1 || (html.match(/<main\b/g)||[]).length!==1) throw new Error("Approved Products copy, routes, headings or regulated footer failed validation.");
 writeFileSync(pagePath,html,"utf8");
 console.log("Applied approved luxury Products design, genuine images, retained collection routes and preserved regulated footer.");

@@ -15,7 +15,7 @@
       "path": "index.html",
       "route": "/",
       "purpose": "Corporate positioning and governed supply-network overview",
-      "heroAsset": "home-supply-network",
+      "heroAsset": "home-earth-horizon",
       "secondaryAsset": null,
       "signals": [
         "Regulatory sequence",
@@ -29,7 +29,6 @@
       "path": "about/index.html",
       "route": "/about/",
       "purpose": "Operating model and company positioning",
-      "heroAsset": "about-operating-model",
       "secondaryAsset": null,
       "signals": [
         "Evidence",

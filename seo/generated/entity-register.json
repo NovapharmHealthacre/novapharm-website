@@ -9,12 +9,27 @@
     "canonicalUrl": "https://novapharmhealthcare.com",
     "id": "https://novapharmhealthcare.com/#organization",
     "companyNumber": "16716501",
-    "description": "An active UK-based, compliance-first and technology-enabled B2B pharmaceutical company developing regulated trading, sourcing and wholesale distribution capabilities for oncology, specialty and licensed medicines.",
+    "description": "NovaPharm Healthcare is a UK-based pharmaceutical and healthcare company focused on pharmaceutical market access, nutraceuticals, medical devices and healthcare intelligence, and developing regulated wholesale distribution capabilities subject to applicable authorisations.",
     "image": "https://novapharmhealthcare.com/assets/brand/novapharm-healthcare-logo.png",
     "role": "UK corporate entity preparing regulated B2B pharmaceutical market-entry, sourcing and distribution capabilities",
+    "headquarters": "United Kingdom",
+    "industry": "Pharmaceuticals and Healthcare",
+    "divisions": [
+      {
+        "name": "NovaPharm Intelligence",
+        "url": "https://novapharmhealthcare.com/technology/",
+        "id": "https://novapharmhealthcare.com/#intelligence"
+      },
+      {
+        "name": "NovaPharm Distribution",
+        "url": "https://novapharmhealthcare.com/distribution/",
+        "id": "https://novapharmhealthcare.com/#distribution"
+      }
+    ],
     "verifiedSources": [
       "https://find-and-update.company-information.service.gov.uk/company/16716501",
-      "https://novapharmhealthcare.com"
+      "https://novapharmhealthcare.com",
+      "https://www.linkedin.com/company/novapharm-healthcare/"
     ],
     "lastVerified": "2026-07-14"
   },
@@ -25,8 +40,8 @@
     "alternateNames": [
       "Vishal Om Prakash Chakravarty"
     ],
-    "canonicalUrl": "https://novapharmhealthcare.com/leadership/vishal-chakravarty/",
-    "id": "https://novapharmhealthcare.com/leadership/vishal-chakravarty/#person",
+    "canonicalUrl": "https://vishal.novapharmhealthcare.com/about/",
+    "id": "https://vishal.novapharmhealthcare.com/#person",
     "description": "Vishal leads NovaPharm's strategic direction, UK market entry, supplier relationships, pharmaceutical sourcing, regulatory pathway coordination, PLPI strategy, partnerships and board governance.",
     "image": "https://novapharmhealthcare.com/assets/media/leadership/vishal-chakravarty-1200.jpg",
     "role": "Chief Executive Officer",
@@ -82,9 +97,9 @@
     ],
     "canonicalUrl": "https://novapharmhealthcare.com/leadership/helly-panchal/",
     "id": "https://novapharmhealthcare.com/leadership/helly-panchal/#person",
-    "description": "Dr Helly supports NovaPharm's technical and formulation strategy, with a focus on product assessment, scientific review and supply-chain innovation.",
+    "description": "Dr Helly serves as Chief Financial Officer and a statutory director of NovaPharm Healthcare.",
     "image": null,
-    "role": "Chief Medical Director",
+    "role": "Chief Financial Officer",
     "organizationRelationship": "https://novapharmhealthcare.com/#organization",
     "verifiedSources": [
       "https://find-and-update.company-information.service.gov.uk/officers/bq-JYKh-sLwG0D5J5ooGbQb37xQ/appointments",
@@ -100,7 +115,7 @@
     "canonicalUrl": "https://novapharmhealthcare.com/leadership/nishita-trivedi/",
     "id": "https://novapharmhealthcare.com/leadership/nishita-trivedi/#person",
     "description": "Dr Nishita serves on NovaPharm’s board and leads technology governance as Chief Technology Officer. Her Responsible Person designation is governed separately.",
-    "image": null,
+    "image": "https://novapharmhealthcare.com/assets/media/leadership/nishita-trivedi-960.jpg",
     "role": "Chief Technology Officer and Responsible Person",
     "organizationRelationship": "https://novapharmhealthcare.com/#organization",
     "verifiedSources": [
