@@ -91,11 +91,16 @@ function productCard(product) {
   `;
 }
 
+function showPricesWhenCatalogueIsVisible() {
+  const note = document.querySelector(".nbshop-vat");
+  if (note) note.textContent = "UK prices are shown in pounds sterling and include VAT.";
+}
+
 function renderCollections(collections) {
   const known = new Map(config.collections.map((item) => [item.handle, item]));
   const source = collections.length ? collections : config.collections;
   return source
-    .filter((collection) => collection.handle && collection.handle !== "frontpage")
+    .filter((collection) => collection.handle && collection.handle !== "frontpage" && collection.handle !== "korean-beauty")
     .map((collection) => {
       const title = collection.title || known.get(collection.handle)?.title || collection.handle;
       const href = `${collectionHref(collection.handle)}${previewRequested ? "&preview=catalogue" : ""}`;
@@ -157,6 +162,7 @@ async function renderHome() {
         <div class="nbshop-product-grid">${products.map(productCard).join("")}</div>
       </section>
     `;
+    showPricesWhenCatalogueIsVisible();
     setStatus(`${products.length} products shown from the Shopify catalogue preview`);
     return;
   }
@@ -183,6 +189,7 @@ async function renderHome() {
         <div class="nbshop-product-grid">${catalogue.products.map(productCard).join("")}</div>
       </section>
     `;
+    showPricesWhenCatalogueIsVisible();
     setStatus(`${catalogue.products.length} products available`);
   } catch {
     root.innerHTML = openingSoonMarkup("The shop catalogue is not available yet. Please check back shortly.");
@@ -212,6 +219,7 @@ async function renderCollection() {
     if (titleNode) titleNode.textContent = collection.title;
     document.title = `${collection.title} | NovaBeauty shop | NovaPharm Healthcare`;
     root.innerHTML = `<div class="nbshop-product-grid">${products.map(productCard).join("")}</div>`;
+    showPricesWhenCatalogueIsVisible();
     setStatus(`${products.length} products in ${collection.title}`);
     return;
   }
@@ -235,6 +243,7 @@ async function renderCollection() {
       return;
     }
     root.innerHTML = `<div class="nbshop-product-grid">${products.map(productCard).join("")}</div>`;
+    showPricesWhenCatalogueIsVisible();
     setStatus(`${products.length} products in ${collection.title}`);
   } catch {
     root.innerHTML = openingSoonMarkup("This collection is not available yet. Please check back shortly.");
@@ -367,6 +376,7 @@ async function renderProduct() {
         if (status) status.textContent = error.message || "This item could not be added to the bag.";
       }
     });
+    showPricesWhenCatalogueIsVisible();
     setStatus(product.title);
   } catch {
     root.innerHTML = openingSoonMarkup("This product is not available yet. Please check back shortly.");

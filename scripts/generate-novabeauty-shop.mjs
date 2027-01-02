@@ -39,7 +39,7 @@ const pages = [
     description: "View a NovaBeauty product, choose options and add it to your bag. UK prices are shown in pounds sterling including VAT.",
     robots: "index, follow",
     heading: "Product",
-    lead: "Product details and bag options."
+    lead: "See the pack, size and price, then add the product to your bag."
   },
   {
     route: "/products/shop/bag/",
@@ -121,7 +121,7 @@ function render(page) {
 ${header}
 <main id="main" class="npd-main">
   <div class="nbshop-wrap nbshop-hero">
-    <p class="nbshop-kicker">NovaBeauty and Healthcare</p>
+    <p class="nbshop-kicker">NovaBeauty shop</p>
     <h1 data-nb-shop-title>${escapeHtml(page.heading)}</h1>
     <p class="nbshop-lead">${escapeHtml(page.lead)}</p>
     <p class="nbshop-vat">When the shop is open, UK prices are shown in pounds sterling and include VAT.</p>

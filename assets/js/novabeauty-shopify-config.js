@@ -24,7 +24,6 @@ window.NOVABEAUTY_SHOPIFY = Object.freeze({
     { title: "Nutraceuticals & Supplements", handle: "nutraceuticals-supplements" },
     { title: "Dermatological Skincare", handle: "dermatological-skincare" },
     { title: "Haircare", handle: "haircare" },
-    { title: "Personal Care", handle: "personal-care" },
-    { title: "Korean Beauty", handle: "korean-beauty" }
+    { title: "Personal Care", handle: "personal-care" }
   ])
 });
