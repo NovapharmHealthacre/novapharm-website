@@ -99,7 +99,7 @@ const megaNavigation = {
     ["Connect", [["Discuss an opportunity", "/contact/?enquiry=Oncology"]]]
   ],
   products: [
-    ["Explore NovaBeauty", [["NovaBeauty and Healthcare", "/products/"], ["Shop all products", "/products/#nps-all-products"], ["Beauty", "/products/nutraxin/collagen/"], ["Health & wellbeing", "/products/health-and-wellbeing/"], ["Gifts & collections", "/corporate-gifts/"]]],
+    ["Explore NovaBeauty", [["NovaBeauty and Healthcare", "/products/"], ["NovaBeauty shop", "/products/shop/"], ["Shop all products", "/products/#nps-all-products"], ["Beauty", "/products/nutraxin/collagen/"], ["Health & wellbeing", "/products/health-and-wellbeing/"], ["Gifts & collections", "/corporate-gifts/"]]],
     ["Discover our brands", [["Nutraxin", "/products/nutraxin/"], ["Vitabiotics", "/products/health-and-wellbeing/?brand=vitabiotics"], ["Centrum", "/products/health-and-wellbeing/?brand=centrum"], ["View all brands", "/products/#nb-brands"]]],
     ["Professional & customer care", [["ESCO Anand", "/products/esco/"], ["Strategic portfolio", "/products/strategic-portfolio/"], ["My account", "/products/nutraxin/account/"], ["Track your order", "/products/track/"], ["Customer care", "/contact/"], ["Business account", "/account-application/"]]]
   ],

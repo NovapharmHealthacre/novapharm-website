@@ -15,7 +15,7 @@ if (!main.includes('id="np-products-title">Beautifully considered.<br>Essentiall
 if (!main.includes('id="np-products-collections"') || main.includes('id="nps-essentials"') || /data-nps-brand="nutraxin"|\/assets\/media\/products\/nutraxin\//i.test(main)) throw new Error("Products overview must retain its collections without withdrawn brand imagery or featured items.");
 const featured = [...main.matchAll(/<article class="nps-product" data-nps-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
 if (featured.length !== 0) throw new Error("Withdrawn featured products must not be rendered.");
-for (const route of ["/products/health-and-wellbeing/","/products/esco/","/products/strategic-portfolio/","/products/marketplace/","/products/track/"]) {
+for (const route of ["/products/shop/","/products/health-and-wellbeing/","/products/esco/","/products/strategic-portfolio/","/products/marketplace/","/products/track/"]) {
   if (!main.includes('href="'+route+'"') || !existsSync(path.join(root,route.slice(1),"index.html"))) throw new Error("Missing Products destination: "+route);
 }
 if (!main.includes("data-nps-quick") || !main.includes("data-nps-bag-items") || !main.includes('href="/products/nutraxin/bag/"') || !html.includes("nutraxin-retail-store.js")) throw new Error("Shared shopping journey missing.");

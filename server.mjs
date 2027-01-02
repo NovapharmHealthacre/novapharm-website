@@ -255,7 +255,7 @@ function securityHeaders(extra = {}, { allowPrivateInline = false } = {}) {
       `style-src 'self'${allowPrivateInline ? " 'unsafe-inline'" : ""}`,
       "font-src 'self'",
       "img-src 'self' data: https:",
-      "connect-src 'self'",
+      "connect-src 'self' https://*.myshopify.com",
       "frame-src 'none'",
       "object-src 'none'",
       "worker-src 'self'",
